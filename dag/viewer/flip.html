@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The flip and the two hands of light</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The flip and the two hands of light</h1>
+  <nav class="sec"><a href="#ring">Two speeds</a><a href="#boosts">Relativity</a><a href="#lap">One lap</a><a href="#split">The split</a><a href="#vacuum">The vacuum</a><a href="#lean">In Lean</a><a href="#weigh">How much is new</a><a href="#open-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="flux.html">The flux and the golden ladder</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="icosian.html">The icosians and ABC stacking</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis5.html">The Brandt Hamiltonian (thesis chapter 5)</a><a href="thesis7.html">The mass spectrum and the quarks (thesis chapter 7)</a><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a><a href="quarks.html">The quarks (thesis chapter 7)</a><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span><b>Proved:</b> light led round a spinning hole has exactly two speeds, at every latitude; at the horizon they are one, and between the horizons they are −z and −z̄, z the shape of the hole’s torus, which is what the lattice of quantum gravity carries at each point. On the rim they are the spin’s speed with light’s own added by Einstein’s rule, forward and backward; the ergosphere, light’s two orbits and the horizon are read off that one pair, and its mean is the turn of the plaquette. The flip z ↦ −1/z is a spin with the values ±½: a quantum ring with the flip in it has its energy in whole flips of h/2 times their rate, a half spin for every quantum and a higher vacuum, and the hole splits its lowest pair by the drag of space. Most of it is known physics, proved here in Lean and joined. <b>Open:</b> the quantum lattice on a piece of the hole, and any correction it makes to the two speeds.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
+@media (max-width:820px){.story{font-size:16px}}</style>
+
+<style>.big{font-size:20px;text-align:center;margin:18px 0;font-family:var(--mono)} .gold{color:#b9820a} table.whole td,table.whole th{text-align:left!important;font-family:inherit;vertical-align:top;line-height:1.5} table.whole td:first-child{min-width:200px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;margin-right:6px;white-space:nowrap} .t-p{background:color-mix(in srgb,#2e9e6b 22%,transparent)} .t-k{border:1px solid var(--line)} .t-o{background:color-mix(in srgb,#d9a21b 25%,transparent)}</style>
+<section class="story" id="ask">
+  <h2>The question</h2>
+  <p>Lead light round a spinning black hole, both ways, with a ring of mirrors. One flash goes with the spin, the other against it. How fast does each go round?</p>
+  <p>There are exactly two speeds, one for each way (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_every_latitude</a>). Follow them in from far away. They draw together, and at the horizon they are one. Inside, no light goes round at all, and the two speeds become a point and its mirror image. That point is the <b>shape</b> of the hole there, the same quantity that the quantum lattice of this project carries at each point of space (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_is_the_shape</a>).</p>
+  <p class="not"><b>What this is and is not.</b> The two speeds are textbook physics, and so is the fact that a two-dimensional metric is known, up to its size, from the directions of light in it. What is done here is the proof in Lean from Kerr’s metric, and the join to the lattice and to the flip. It predicts no number that could be measured today.</p>
+</section>
+
+<section class="story" id="ring">
+  <h2>Two speeds become one shape</h2>
+  <p>Lower the ring toward the hole. On the left you look down on the spin axis; on the right are the two speeds themselves.</p>
+</section>
+<div class="fig"><div class="controls"><label class="muted">far <input type="range" id="fall" min="0" max="1000" value="140" style="width:300px"> inner horizon</label> <label class="muted">spin a/M <input type="range" id="spin" min="600" max="995" value="900"> <b id="aval"></b></label> <span id="stops"></span></div>
+  <div class="two"><div class="chart"><h4 id="top-h"></h4><div class="cap">Seen from above the pole. Blue: the flash that goes with the spin. Orange: the one sent against it. Radii on a square-root scale</div><div id="c-top"></div></div>
+  <div class="chart"><h4>The two speeds</h4><div class="cap">Angle per unit of far-off time, in units of 1/M, as numbers in the plane. Thin line: the whole way in</div><div id="c-plane"></div><div id="c-kv" class="kv" style="margin-top:10px"></div></div></div>
+  <p class="cap2" id="say"></p></div>
+
+<section class="story">
+  <p>Far out the two are nearly opposite. The hole drags space round with it, so the flash against the spin is held back. At r = 2M it stands still, and closer in it is carried forward too (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">bwd_sign</a>). At the horizon both speeds are the hole’s own (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">rates_meet</a>, <a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">drag_rp</a>).</p>
+  <p>Outside 2M the flash that goes with the spin is home first, by</p>
+  <p class="big">8πJ / (r − 2M)</p>
+  <p>of far-off time, J being the hole’s spin (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">home_first</a>). Inside 2M a flash can carry less than nothing in energy, and only a backward one (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">debt_iff</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">debt_runs_back</a>). If the hole swallows it, the hole loses energy and spin, but its area does not shrink (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">debt_is_paid</a>). That is Penrose’s way of mining a hole.</p>
+  <p>Between the horizons the metric on the sheet spanned by time and angle is that of a torus of shape z, a point of the upper half-plane (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerr_interior_torus</a>). The two speeds are then −z and −z̄ (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_is_the_shape</a>). The real part of z is the drag of space, with a minus sign. The shapes together solve the field equations that the lattice is built on (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrWhole.lean">kerr_whole_fieldEquations</a>, <a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerrShape_eq_gowdyPt</a>). <a href="torus.html#own">The way through the inside, on the table of shapes</a>.</p>
+</section>
+
+<section class="story" id="boosts">
+  <h2>It is relativity, and the mean is a holonomy</h2>
+  <p>Read each flash as a speed on the rim √(r² + a²). Far out the two are 1 and −1, the speed of light. Closer in they are what Einstein’s rule for adding speeds gives. The hole’s spin has one speed, a/√(r² + a²), and light adds its own to it, forward or backward (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">two_boosts</a>). In rapidities, which simply add, the forward flash has η + ζ and the backward one η − ζ: η from the spin, ζ from light.</p>
+  <p>The reason is one line. Every circle round the hole, at any latitude, is a flat strip seen by someone running along it (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">boosted_circle</a>). The spin is the running. The mass only slows the strip’s clock. With no mass the running could not be seen at all, since a boost changes nothing in flat space. The mass makes it show, and that is frame dragging. The full write-up is <a href="../../paper/two_speeds_2026-12-31.md">a note in the repository</a>.</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>The orbits are where a speed peaks</h4><div class="cap">Angle per unit of far-off time against r, for the spin chosen above. Dots: where light goes round with no mirrors</div><div id="c-peaks"></div></div>
+  <div class="chart"><h4>Two boosts, and the turn of the plaquette</h4><div class="cap">Top: the rapidities. Bottom: the plaquette (r + ia)/√(r² + a²), and its angle ψ</div><div id="c-dial"></div></div></div><p class="cap2" id="boostsay"></p></div>
+<section class="story">
+  <ul>
+    <li><b>The horizon</b> is where light has nothing to add: ζ = 0 (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">horizon_iff</a>).</li>
+    <li><b>The edge of the ergosphere</b>, r = 2M in this plane, is where the two are equal, ζ = η, so the backward flash stands still (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">shell_iff</a>).</li>
+    <li><b>The two orbits of light</b> are where a speed stops changing with r: the inner one for the forward flash, the outer one for the backward (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">orbit_iff_peak_fwd</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">orbit_iff_peak_bwd</a>).</li>
+    <li><b>The holonomy.</b> Half the sum of the two rapidities is η. On the lattice a square of links, a plaquette, comes back turned by an angle, and this project reads each plane in which a hole spins as one plaquette (<a class="mono" href="../../Vendor/Whole/Dec25/WeakCoupling/GluedHole.lean">temperature_is_plaquettes</a>, <a class="mono" href="../../Vendor/Whole/Dec25/WeakCoupling/GluedHole.lean">every_glue_is_a_hole</a>). Its angle ψ is η after the Wick rotation: sin ψ = tanh η (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">mean_is_plaquette</a>).</li>
+    <li><b>Carter’s constant</b>, the fourth number a falling body keeps (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrGeodesic/Carter.lean">carter_const</a>), is for light its speed along the sphere in the running frame, squared, times Σ = r² + a² cos² θ (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">carter_is_strip_speed</a>).</li>
+    <li><b>Beyond the horizon</b> light’s part ζ becomes imaginary: the boost turns into a rotation, and the spin’s part stays as it was (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">inside_is_a_turn</a>).</li>
+    <li><b>The flip</b> exchanges η between the two horizons, and the two plaquettes’ angles add up to a quarter turn (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">flip_swaps_the_boosts</a>).</li>
+    <li><b>Time does not close.</b> Go once round, keeping to what a clock at rest calls the same time, and far-off time has slipped by 4πJ/(r − 2M). The two flashes miss each other by twice that (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">clock_does_not_close</a>).</li>
+  </ul>
+  <p class="not"><b>By reading.</b> That a plane of spin is a plaquette is this project’s dictionary. The numbers agree exactly; no theorem says that a hole turns a lattice.</p>
+</section>
+
+<section class="story" id="lap">
+  <h2>One lap is the flip</h2>
+  <p>Now the flip, z ↦ −1/z. As a matrix it is (0, −1; 1, 0), and that is −i times 2J, where J is a spin with the two values ½ and −½ (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">flip_is_J</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">two_values</a>). A thing with such a spin comes back upside down after one lap, and right again after two (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">turn_round</a>).</p>
+</section>
+<div class="fig"><div class="controls"><label class="muted">carry the arrow round <input type="range" id="lap" min="0" max="720" value="250" style="width:320px"></label> <button class="btn sm" id="lapgo">Play</button></div>
+  <div class="two"><div class="chart"><h4>An arrow that turns half as fast as it travels</h4><div class="cap">Grey: where it started. Heavy: where it is now</div><div id="c-lap"></div></div><div class="chart"><h4 id="lap-h"></h4><div class="cap">Units with ħ = 1, so h = 2π</div><div id="c-lapkv" class="kv" style="margin-top:14px"></div></div></div></div>
+<section class="story">
+  <p>Put the flip into one link of a ring of N springs, and make the ring quantum. Moving everything on by one cell, N times, is then the flip of every cell (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">once_round_is_the_flip</a>). Three things follow:</p>
+  <ul>
+    <li>Its energy comes in whole flips: each quantum adds h/2 times the rate at which a cell is flipped (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">whole_flips</a>). Planck’s rule is proved here for this ring, not assumed.</li>
+    <li>Each quantum has a half spin, k + ½ (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">quanta_spin</a>).</li>
+    <li>The waves come in pairs, one each way round, at the same energy (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">two_hands</a>). The lowest pair has the spins ½ and −½ (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">lowest_pair</a>).</li>
+  </ul>
+  <p>Codes have a place here too. The flip leaves the state of a binary code alone, up to a factor, exactly when the code is its own dual (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">code_rests_iff</a>). The sixteen words behind the lattice E₈ are such a code (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">e8_rests</a>).</p>
+</section>
+
+<section class="story" id="split">
+  <h2>The hole tells the two hands apart</h2>
+  <p>On a bare ring the two hands cost the same. Round a spinning hole they do not. A wave that winds m times has m times the speed for its frequency, so the pair ±½ is split by exactly the drag of space (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">lowest_pair_split</a>). In energy that is h/2 for every half turn that the dragged space makes (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">split_is_flips</a>).</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>The lowest pair as the ring is lowered</h4><div class="cap">Frequency, for the spin chosen above. Blue: spin ½. Orange: spin −½. Between them: the drag. Left end: the horizon</div><div id="c-pair"></div></div>
+  <div class="chart"><h4 id="lev-h"></h4><div class="cap">Across: the spin of the wave. Up: its frequency. Without spin the two sides would match</div><div id="c-lev"></div></div></div><p class="cap2" id="pairsay"></p></div>
+<section class="story"><p>Inside 2M the backward hand’s frequency, seen from far off, is below zero (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">backward_owes</a>). It is the same debt as Penrose’s.</p></section>
+
+<section class="story" id="vacuum">
+  <h2>The flip lifts the vacuum</h2>
+  <p>Take every wave off the ring. Half a quantum is left in each, and with the flip in the ring those halves add up to more (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">flip_lifts_the_vacuum</a>). On a fine ring the difference is h/8 for every time light goes round in a unit of time (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">lift_is_an_eighth</a>). It is the known difference between the Casimir energies of a circle with a sign and without one, here exact on the lattice.</p>
+</section>
+<div class="fig"><div class="controls"><label class="muted">cells N <input type="range" id="nsl" min="1" max="60" value="8"> <b id="nval"></b></label></div>
+  <div class="two"><div class="chart"><h4>The frequencies of the ring</h4><div class="cap">Each dot is one wave. Blue: with the flip. Hollow: without</div><div id="c-vac"></div></div><div class="chart"><h4>Half a quantum in each</h4><div class="cap">Summed in the page, in units of ħc</div><div id="c-vackv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="lean">
+  <h2>The statement in Lean</h2>
+  <p>Kerr’s metric is the project’s own (<span class="mono">kerr M a r θ dt dr dθ dφ</span>). On the sheet of time and angle it splits as in <a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerr_killing_form</a>, and the drag is read off there.</p>
+</section>
+<div class="card"><pre class="lean">def drag (M a r θ : ℝ) : ℝ := 2 * M * r * a / bigA M a r θ</pre><pre class="lean">def torusX (M a r θ : ℝ) : ℝ := -drag M a r θ</pre><pre class="lean">def torusY (M a r θ : ℝ) : ℝ := sig a r θ * √(-kerrDelta M a r) / (bigA M a r θ * sin θ)</pre><pre class="lean">theorem light_every_latitude {θ : ℝ} (hs : 0 &lt; sin θ) (hS : 0 &lt; KerrTorus.sig a r θ) (hA : 0 &lt; KerrTorus.bigA M a r θ) (hD : 0 ≤ RH.HeckeHoles.kerrDelta M a r) (w : ℝ) :
+    RH.QueensKerr.kerr M a r θ 1 0 0 w = 0 ↔ w = KerrTorus.drag M a r θ + KerrTorus.sig a r θ * √(RH.HeckeHoles.kerrDelta M a r) / (KerrTorus.bigA M a r θ * sin θ) ∨
+      w = KerrTorus.drag M a r θ - KerrTorus.sig a r θ * √(RH.HeckeHoles.kerrDelta M a r) / (KerrTorus.bigA M a r θ * sin θ)</pre><pre class="lean">theorem light_is_the_shape {θ : ℝ} (hs : 0 &lt; sin θ) (hS : 0 &lt; KerrTorus.sig a r θ) (hA : 0 &lt; KerrTorus.bigA M a r θ) (hD : RH.HeckeHoles.kerrDelta M a r &lt; 0) (w : ℂ) :
+    ((KerrTorus.bigA M a r θ * sin θ ^ 2 / KerrTorus.sig a r θ : ℝ) : ℂ) * (w - (KerrTorus.drag M a r θ : ℝ)) ^ 2 - ((KerrTorus.sig a r θ * RH.HeckeHoles.kerrDelta M a r / KerrTorus.bigA M a r θ : ℝ) : ℂ) = 0 ↔
+      w = -((KerrTorus.torusX M a r θ : ℂ) + KerrTorus.torusY M a r θ * Complex.I) ∨ w = -((KerrTorus.torusX M a r θ : ℂ) - KerrTorus.torusY M a r θ * Complex.I)</pre><pre class="lean">theorem two_boosts (hM : 0 &lt; M) (hr : 0 &lt; r) (hD : 0 ≤ Del M a r) :
+    √(r ^ 2 + a ^ 2) * fwd M a r = tanh (spinBoost a r + openBoost M a r) ∧ √(r ^ 2 + a ^ 2) * bwd M a r = tanh (spinBoost a r - openBoost M a r)</pre><pre class="lean">theorem quanta_spin {ħ c : ℝ} (hħ : 0 &lt; ħ) (hc : 0 &lt; c) (n : ℕ) : ∃ Ψ : List ℕ → Sm (Fin (n + 1)), ∀ L : List ℕ, (∀ k ∈ L, k ≤ n) →
+    Ψ L ≠ 0 ∧ Ham ħ c (M (-1) n) (Ψ L) = ((ħ * c / Real.sin (Real.pi / (2 * ((n : ℝ) + 1))) + (L.map fun k =&gt; ħ * planckH / 2 * (1 / (Real.pi / freq c n k))).sum : ℝ) : ℂ) • Ψ L ∧
+      Turn n (Ψ L) = Complex.exp (((-(2 * Real.pi * spinOf L / ((n : ℝ) + 1)) : ℝ) : ℂ) * Complex.I) • Ψ L</pre></div>
+
+<section class="story" id="weigh">
+  <h2>How much is new</h2>
+  <p><span class="tag t-k">Known</span> means in the textbooks. <span class="tag t-p">Proved</span> means in Lean on the standard axioms. The literature has not been searched for the joins.</p>
+</section>
+<div class="card" style="overflow-x:auto"><table class="n whole"><tr><th>Claim</th><th>Where it stands</th></tr>
+<tr><td>The two speeds and the delay</td><td><span class="tag t-k">Known</span><span class="tag t-p">Proved</span> from Kerr’s metric (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_every_latitude</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">home_first</a>)</td></tr>
+<tr><td>The two speeds are the shape</td><td><span class="tag t-p">Proved</span> <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_is_the_shape</a>. A few lines of algebra once both are written down. Its use is that the lattice’s variable is now something light does</td></tr>
+<tr><td>The two speeds are two boosts</td><td><span class="tag t-k">Known</span> in its parts. <span class="tag t-p">Proved</span> as one statement: horizon, ergosphere, both orbits and the delay from one pair of rapidities, whose mean is the plaquette (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">two_boosts</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">mean_is_plaquette</a>)</td></tr>
+<tr><td>A half spin changes sign in one lap</td><td><span class="tag t-k">Known</span><span class="tag t-p">Proved</span> <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">turn_round</a></td></tr>
+<tr><td>The quantum ring with the flip</td><td><span class="tag t-k">Known</span> as an oscillator. <span class="tag t-p">Proved</span> its energies in whole flips and its half spins (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">whole_flips</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">quanta_spin</a>). That these are all its levels is textbook and not in Lean</td></tr>
+<tr><td>The pair ±½ split by the drag</td><td><span class="tag t-p">Proved</span> for light on a ring of mirrors (<a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">lowest_pair_split</a>)</td></tr>
+<tr><td>The quantum lattice inside the hole</td><td><span class="tag t-p">Proved</span> the lattice follows every periodic solution of this kind as ħ → 0, while its points stay in one copy of the table (<a class="mono" href="../../Vendor/Whole/Dec30/EinsteinLimit/RateLimit.lean">einstein_limit_rate</a>), and there is a spinning hole with a piece of its inside where that holds (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/HoleLimit.lean">kerr_hypotheses_met</a>). <span class="tag t-o">Open</span> the step between: extending a piece of the hole’s inside to a periodic solution</td></tr>
+<tr><td>What ħ does to the two speeds</td><td><span class="tag t-o">Open</span> a correction from the lattice would be a prediction; none is computed</td></tr></table></div>
+
+<section class="story" id="open-s"><h2>The theorems on this page</h2></section>
+<div class="card" style="overflow-x:auto"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_every_latitude</a></td><td>At every latitude light led round goes at the drag, and as much more or less as Σ√Δ/(A sin θ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">light_is_the_shape</a></td><td>Between the horizons the two rates of light are the shape: with z = x + iy the shape of the hole&#x27;s torus, the metric on ∂_t + w ∂_φ is nothing exactly at w = −z and w = −z̄. Outside, prograde and retrograde are two numbers; inside they are one point of the half-plane and its mirror image.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">bwd_sign</a></td><td>The other goes against it outside 2M, stands still there, and goes with it inside.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">rates_meet</a></td><td>At the horizon the two rates are one, the hole&#x27;s own.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">home_first</a></td><td>The flash that goes with the spin is home first, by 8πJ/(r − 2M): once round takes it 2π/fwd, and the other 2π/(−bwd).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">debt_iff</a></td><td>Such a flash is there exactly inside 2M.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">debt_runs_back</a></td><td>A flash that goes forward in time and owes energy is a backward one, inside 2M. Forward in time: E (r² + a²) − a L &gt; 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">debt_is_paid</a></td><td>The debt is paid in spin: when the hole swallows a backward flash from any circle outside its horizon, its area does not shrink.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">backward_owes</a></td><td>Inside the shell the backward hand owes energy: its frequency, seen from far off, is below nothing exactly there.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">lowest_pair_split</a></td><td>The lowest pair of the ring with the flip is split by the drag itself: its spins are ½ and −½.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean">split_is_flips</a></td><td>And that is whole flips: the energy ħ · drag is h/2 times the number of half turns of the dragged space in a unit of time.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">boosted_circle</a></td><td>A circle round a spinning hole is a flat strip, boosted: on dt, dφ Kerr&#x27;s metric is X&#x27;² − (Δ/(r² + a²)) T&#x27;², with X = R φ and (T&#x27;, X&#x27;) the boost of (dt, dX) by the rapidity η of the spin. For every radius r &gt; 0, every latitude, every mass and spin.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">frame_rate</a></td><td>The frame of the strip turns at a/(r² + a²), the same at every latitude: on the rim that is the spin&#x27;s speed tanh η. It is the rate in the hole&#x27;s wave equation, (ω − m a/(r² + a²))² (Bogoliubov.kerr_mode), so a wave of any winding m is read in this frame. At the horizon it is Ω₊.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">carter_is_strip_speed</a></td><td>Carter&#x27;s constant is the speed along the sphere in the frame of the strip: K = Σ (Σ θ̇² + Ẋ&#x27;²) + μ² a² cos² θ, Ẋ&#x27; = cosh η · R φ̇ − sinh η · ṫ. For light the last term is not there, and K, which carter_const keeps along every geodesic, is Σ times that speed squared.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">inside_is_a_turn</a></td><td>Between the horizons light&#x27;s own part is a turn: with χ = arctan (√(−Δ)/√(r² + a²)) the shape z = x + iy of the hole&#x27;s torus is −R z = tanh (η − iχ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean">flip_swaps_the_boosts</a></td><td>The flip exchanges the spin&#x27;s boost at the two horizons: sinh η₊ · sinh η₋ = 1, so each is the other&#x27;s partner under the tree&#x27;s involution, and the two plaquettes&#x27; angles add up to π/2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrGeodesic/Carter.lean">carter_const</a></td><td>Carter&#x27;s constant is constant along a geodesic.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">two_boosts</a></td><td>The two speeds of light on the rim are the spin&#x27;s speed with light&#x27;s own added, forward and backward, by the addition of speeds of relativity.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">mean_is_plaquette</a></td><td>The mean of the two rapidities of light is the boost of the plane&#x27;s plaquette: the plaquette U = (r + ia)/√(r² + a²) turns by gd η, the Wick turn of the spin&#x27;s rapidity η.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">horizon_iff</a></td><td>The horizon is where light adds nothing.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">shell_iff</a></td><td>The shell is where the two parts are equal: the backward flash stands still.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">orbit_iff_peak_fwd</a></td><td>The inner orbit: light goes round with the spin, freely, exactly where the forward rate is stationary in r.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">orbit_iff_peak_bwd</a></td><td>The outer orbit: light goes round against it, freely, exactly where the backward rate is stationary.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean">clock_does_not_close</a></td><td>Time does not close round a spinning hole: once round, far-off time is 2π · slip off, and the two flashes come home twice that apart.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/WeakCoupling/GluedHole.lean">temperature_is_plaquettes</a></td><td>The temperature of the hole is a sum over its plaquettes: κ r + ½ = ∑ (½tr Uᵢ)².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/WeakCoupling/GluedHole.lean">every_glue_is_a_hole</a></td><td>Any plaquettes of positive trace, glued, are a Myers–Perry hole: the horizon is at the chosen radius, its planes have the traces of the plaquettes, and it is warm exactly when the squares of the half traces add to more than ½.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerr_killing_form</a></td><td>The Kerr metric on the symmetry torus: (A sin² θ/Σ)(dφ − ω dt)² − (ΣΔ/A) dt².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">drag_rp</a></td><td>At the outer horizon the frame dragging is Ω₊.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">drag_rm</a></td><td>At the inner horizon the frame dragging is Ω₋.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerr_interior_torus</a></td><td>Between the horizons the symmetry torus is spacelike, of shape x + i y: the Kerr metric on it is (area/y)((dφ + x dt)² + y² dt²).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerrShape_eq_gowdyPt</a></td><td>The shape of the hole&#x27;s symmetry torus between the horizons is the Gowdy point of those fields.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrWhole.lean">kerr_whole_fieldEquations</a></td><td>The rotating hole solves the two field equations on its whole interior.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/HoleLimit.lean">kerr_hypotheses_met</a></td><td>There is a rotating hole that meets the hypotheses of the clause: M = 41/150, a = 9/150, k = 40/150. At Z = 0, cos u = 3/5, its shape, reflected, is inside the table; so on every circle there are times τ₀ &lt; τ₁ and an interval with the region in the wedge, the base shorter than the circle and all the shapes in one copy of the table.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/EinsteinLimit/RateLimit.lean">einstein_limit_rate</a></td><td>The quantum lattices follow every Gowdy solution of Einstein&#x27;s vacuum equations in the table, on ⌈ħ^(−1/49)⌉ points. For every length L &gt; 0, every wave system, all observables and all evolutions.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">flip_is_J</a></td><td>The flip is the spin, in units of its value, but for the phase −i.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">two_values</a></td><td>It has two values: a qubit.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">turn_round</a></td><td>Once round changes the sign, twice round brings it back.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">round_is_half_h</a></td><td>h/2 = 2πJ: a qubit of spin ½ that goes once round has gone through the action h/2, and that is the least action that changes a sign.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">code_rests_iff</a></td><td>The flip keeps a code&#x27;s state, but for a factor, exactly when the code is its own dual.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean">e8_rests</a></td><td>The sixteen words of E₈&#x27;s code are a state the flip keeps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">once_round_is_the_flip</a></td><td>Once round is the flip.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">quanta_spin</a></td><td>Every quantum of the ring with the flip has the energy h/2 times its rate and the spin k + ½.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">two_hands</a></td><td>The two hands: the wave n − k is the wave k run backward, at the same frequency; its spin is −(k + ½) but for once round the ring&#x27;s N.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Hands.lean">lowest_pair</a></td><td>The lowest pair is the qubit: no wave is slower than 0 and n, whose spins are ½ and, but for once round, −½.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">whole_flips</a></td><td>The energy of the quantum ring with the flip comes in whole flips. For a list L of waves there is a state that is not zero; its energy is the floor ħc / sin(π/2N) and, for each wave in the list, h/2 (h = 2πħ) times the number of flips that a cell makes in a unit of time as that wave goes by; and the flip of every cell gives it the sign −1 to the number of waves in the list.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">flip_lifts_the_vacuum</a></td><td>One flip lifts the vacuum. The bell of the ring with the flip and the bell of the ring without it, both positive everywhere: no wave on either, and the first has ħc tan(π/4N) more.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean">lift_is_an_eighth</a></td><td>The lift is an eighth of h for each time light goes round, as the ring gets fine: light goes round c/N times in a unit of time.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ShannonGravity/Travel.lean">speed_of_light</a></td><td>As the cells become many it goes at the speed c, the speed of light on the ring.</td></tr></table></div>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="flux.html">The flux and the golden ladder</a></span><span><small>Next</small><a href="hartnoll.html">Hartnoll and Yang</a></span></nav>
+<footer>Generated by <span class="mono">scripts/flipview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/flip.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
+
+// the two rates of light round Kerr's hole, the split of the pair, the ring's half quanta (scripts/flipview.py)
+let A = .9, T = 140, NC = 8, LAP = 250, clock = 0, last = 0;
+const M = 1, H1 = a => { const k = Math.sqrt(M * M - a * a); return [M + k, M - k]; }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Kerr's metric on ∂_t, ∂_φ at the latitude th; the rates are the roots w of g_φφ w² + 2 g_tφ w + g_tt = 0, as complex numbers
+const met = (a, r, th) => { const S = r * r + (a * Math.cos(th)) ** 2, s2 = Math.sin(th) ** 2; return [-(1 - 2 * M * r / S), -2 * M * r * a * s2 / S, s2 * (r * r + a * a + 2 * M * r * a * a * s2 / S)]; };
+const roots = (a, r, th = Math.PI / 2) => { const [tt, tf, ff] = met(a, r, th), d = tf * tf - tt * ff, q = Math.sqrt(Math.abs(d)) / ff, m = -tf / ff; return d >= 0 ? {f: [m + q, 0], b: [m - q, 0], drag: m, out: true} : {f: [m, q], b: [m, -q], drag: m, out: false}; };
+const RMAX = 8, HZ = 640;                                     // the slider: 0..HZ from RMAX to the outer horizon, then on to the inner one
+const rOf = t => { const [p, m] = H1(A); return t <= HZ ? p + (RMAX - p) * (1 - t / HZ) ** 2 : p + (m - p) * (t - HZ) / (1000 - HZ); };
+const tOf = r => { const [p] = H1(A); return HZ * (1 - Math.sqrt(Math.max(0, (r - p) / (RMAX - p)))); };
+const SX = .42;
+function drawTop(){ const W = 440, H = 400, cx = W / 2, cy = H / 2, R = r => 186 * Math.sqrt(r / RMAX), r = rOf(T), [p, m] = H1(A), w = roots(A, r), P = (rad, an) => [cx + rad * Math.cos(an), cy - rad * Math.sin(an)], c = (rad, o) => `<circle cx="${cx}" cy="${cy}" r="${rad.toFixed(1)}" ${o}/>`;
+  let s = c(R(2 * M), 'fill="var(--s1)" fill-opacity=".07" stroke="var(--muted)" stroke-dasharray="4 5"') + c(R(p), `fill="#0a0c0f" fill-opacity="${w.out ? 1 : .3}" stroke="var(--ink)" stroke-width="1.6"`) + c(R(m), `fill="#0a0c0f" fill-opacity="${w.out ? 0 : 1}" stroke="${w.out ? 'none' : 'var(--ink)'}"`);
+  s += c(R(r), `fill="none" stroke="${w.out ? 'var(--ink)' : '#d9a21b'}" stroke-width="${w.out ? 1.2 : 2.6}" stroke-opacity="${w.out ? .5 : 1}"`);
+  if (w.out){ for (let k = 0; k < 12; k++){ const q = P(R(r), k * Math.PI / 6); s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.2" fill="var(--muted)"/>`; }
+    [[w.f[0], 'var(--s1)', 7], [w.b[0], 'var(--s2)', -7]].forEach(([v, col, off]) => { const rad = R(r) + off, an = Math.PI / 2 + v * clock, n = 26; let d = ''; for (let i = 0; i <= n; i++){ const q = P(rad, Math.PI / 2 + v * clock * i / n); d += (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1); } const e = P(rad, an);
+      s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-opacity=".45"/><circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="7" fill="${col}" stroke="var(--panel)" stroke-width="1.6"/>`; });
+    const st = P(R(r), Math.PI / 2); s += `<line x1="${cx}" x2="${cx}" y1="${st[1] - 15}" y2="${st[1] + 15}" stroke="var(--ink)" stroke-width="1.4"/>`; }
+  s += txt(cx + R(2 * M) * .71 + 6, cy + R(2 * M) * .71 + 14, 'r = 2M') + txt(cx, H - 6, w.out ? 'the spin is counterclockwise' : 'no light goes round here', 'text-anchor="middle"');
+  svg('c-top', W, H, 'The ring round the hole, from above, with two flashes', s);
+  $('top-h').textContent = w.out ? (Math.abs(r - p) < 1e-9 ? 'At the horizon' : `The ring at r = ${num(r, 2)} M`) : `Between the horizons, r = ${num(r, 2)} M`; }
+function drawPlane(){ const [p, m] = H1(A), W = 480, H = 300, x1 = A / (2 * M * m) * 1.12, x0 = -.24, ym = Math.max(.16, ...Array.from({length: 60}, (_, i) => roots(A, p + (m - p) * (i + .5) / 60).f[1])) * 1.25, sc = Math.min((W - 40) / (x1 - x0), (H - 60) / (2 * ym)), sx = x => 24 + (x - x0) * sc, sy = y => H / 2 - 6 - y * sc, r = rOf(T), w = roots(A, r), Op = A / (2 * M * p), Om = A / (2 * M * m);
+  let s = `<line x1="10" x2="${W - 10}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--line)" stroke-width="1.4"/><line x1="${sx(0)}" x2="${sx(0)}" y1="22" y2="${H - 34}" stroke="var(--line)"/>`;
+  const up = [], dn = []; for (let i = 0; i <= 160; i++){ const q = roots(A, p + (m - p) * Math.min(.99999, Math.max(.00001, i / 160))); up.push(q.f); dn.push(q.b); }
+  s += `<path d="${line(up, sx, sy)}" fill="none" stroke="#d9a21b" stroke-width="1.8"/><path d="${line(dn, sx, sy)}" fill="none" stroke="#d9a21b" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+  const F = []; for (let i = 0; i <= 200; i++) F.push(roots(A, rOf(HZ * i / 200))); const fm = Math.max(...F.map(q => q.f[0])); s += `<line x1="${sx(F[0].b[0])}" x2="${sx(Op)}" y1="${sy(0) + 4}" y2="${sy(0) + 4}" stroke="var(--s2)" stroke-width="2"/><line x1="${sx(F[0].f[0])}" x2="${sx(fm)}" y1="${sy(0) - 4}" y2="${sy(0) - 4}" stroke="var(--s1)" stroke-width="2"/>`;
+  [[Op, 'outer horizon'], [Om, 'inner horizon']].forEach(([x, t]) => { s += `<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(0) - 9}" y2="${sy(0) + 9}" stroke="var(--ink)" stroke-width="1.6"/>` + txt(sx(x), H - 14, t, 'text-anchor="middle"') + `<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(0) + 12}" y2="${H - 28}" stroke="var(--line)" stroke-dasharray="2 4"/>`; });
+  s += txt(sx(0), 15, 'standing still', 'text-anchor="middle"');
+  [[w.f, 'var(--s1)', w.out ? 'with' : '−z̄'], [w.b, 'var(--s2)', w.out ? 'against' : '−z']].forEach(([q, col, t], i) => { s += `<circle cx="${sx(q[0]).toFixed(1)}" cy="${sy(q[1]).toFixed(1)}" r="8" fill="${col}" stroke="var(--panel)" stroke-width="2"/>` + txt(sx(q[0]), sy(q[1]) + (w.out ? (i ? 26 : -16) : (i ? 24 : -14)), t, 'text-anchor="middle" style="fill:var(--ink);font-weight:600"'); });
+  svg('c-plane', W, H, 'The two speeds of light in the complex plane', s);
+  const cplx = q => Math.abs(q[1]) < 5e-7 ? num(q[0], 4) : `${num(q[0], 4)} ${q[1] < 0 ? '−' : '+'} ${num(Math.abs(q[1]), 4)}i`, out2 = r > 2 * M + 1e-9;
+  kv('c-kv', [[w.out ? 'with the spin' : 'one', cplx(w.f)], [w.out ? 'sent against it' : 'its mirror image', cplx(w.b)], ['the drag, half their sum', num(w.drag, 4)], w.out ? ['home first by', out2 ? `${num(8 * Math.PI * M * A / (r - 2 * M), 2)} M` : 'both go the same way'] : ['the shape z', cplx([-w.f[0], Math.abs(w.f[1])])]]);
+  $('say').textContent = !w.out ? 'Time has become a direction in space here. The sheet of time and angle has a shape z, and the two speeds are −z and −z̄.' : out2 ? 'The two flashes part. The one sent against the spin is the slower.' : r > p + 1e-6 ? 'Space is dragged so hard that both flashes go the same way.' : 'The two speeds are one: the speed at which the horizon turns.'; }
+function drawPair(){ const [p] = H1(A), W = 480, H = 280, hi = .5 * Math.max(...Array.from({length: 200}, (_, i) => roots(A, p + (RMAX - p) * i / 199).f[0])) * 1.12, lo = -.5 * A / (2 * M * p) * 1.15, sx = r => 46 + (W - 62) * Math.sqrt((r - p) / (RMAX - p)), sy = v => 16 + (H - 50) * (hi - v) / (hi - lo), up = [], dn = [];
+  for (let i = 0; i <= 200; i++){ const r = p + (RMAX - p) * (i / 200) ** 2, q = roots(A, r); up.push([r, .5 * q.f[0]]); dn.push([r, -.5 * q.b[0]]); }
+  let s = `<path d="${line(up, sx, sy)}${line(dn.slice().reverse(), sx, sy).replace('M', 'L')}Z" fill="#d9a21b" fill-opacity=".16"/><line x1="46" x2="${W - 14}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--muted)"/>` + txt(40, sy(0) + 4, '0', 'text-anchor="end"');
+  s += `<path d="${line(up, sx, sy)}" fill="none" stroke="var(--s1)" stroke-width="2.6"/><path d="${line(dn, sx, sy)}" fill="none" stroke="var(--s2)" stroke-width="2.6"/>`;
+  s += `<line x1="${sx(2 * M)}" x2="${sx(2 * M)}" y1="16" y2="${H - 34}" stroke="var(--muted)" stroke-dasharray="4 5"/>` + txt(sx(2 * M), H - 16, 'r = 2M', 'text-anchor="middle"') + txt(46, H - 16, 'horizon') + txt(W - 14, H - 16, `${RMAX} M`, 'text-anchor="end"');
+  const r = rOf(T); if (T <= HZ){ const q = roots(A, r); s += `<line x1="${sx(r)}" x2="${sx(r)}" y1="${sy(.5 * q.f[0])}" y2="${sy(-.5 * q.b[0])}" stroke="#d9a21b" stroke-width="3"/><circle cx="${sx(r)}" cy="${sy(.5 * q.f[0])}" r="6" fill="var(--s1)" stroke="var(--panel)" stroke-width="1.6"/><circle cx="${sx(r)}" cy="${sy(-.5 * q.b[0])}" r="6" fill="var(--s2)" stroke="var(--panel)" stroke-width="1.6"/>`; }
+  svg('c-pair', W, H, 'The frequencies of the two hands as the ring is lowered', s);
+  const rr = T <= HZ ? r : p, q = roots(A, rr), mm = [.5, 1.5, 2.5], W2 = 460, top = Math.max(2.5 * q.f[0], -2.5 * q.b[0], .1) * 1.14, bot = Math.min(0, -2.5 * q.b[0]) * 1.14, X = m => W2 / 2 + (W2 / 2 - 34) * m / 2.8, Y = v => 18 + (H - 58) * (top - v) / (top - bot); let u = `<line x1="16" x2="${W2 - 16}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`;
+  mm.forEach((m, i) => [[m, m * q.f[0], 'var(--s1)'], [-m, -m * q.b[0], 'var(--s2)']].forEach(([mu, v, col]) => { const x = X(mu); u += `<line x1="${x - 24}" x2="${x + 24}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="${i ? 3 : 5}" stroke-linecap="round"/><line x1="${x}" x2="${x}" y1="${Y(0)}" y2="${Y(v)}" stroke="${col}" stroke-opacity=".25"/>` + txt(x, H - 14, (mu < 0 ? '−' : '') + ['½', '3⁄2', '5⁄2'][i], 'text-anchor="middle"'); }));
+  svg('c-lev', W2, H, 'The frequencies of the waves by their spin at this radius', u); $('lev-h').textContent = `The first six waves, ${rr > p + 1e-6 ? `at r = ${num(rr, 2)} M` : 'at the horizon'}`;
+  $('pairsay').textContent = `At this radius the pair ±½ is split by ${num(.5 * q.f[0] + .5 * q.b[0], 4)}, and the drag is ${num(q.drag, 4)}. The dragged space makes a half turn in ${num(Math.PI / q.drag, 1)} M of time, and each is worth h/2.`; }
+// light's own orbits, r (r − 3M)² = 4 a² M, and the two rapidities
+const orbits = a => [-a, a].map(x => 2 * M * (1 + Math.cos(2 / 3 * Math.acos(x / M))));
+const raps = (a, r) => [Math.asinh(a / r), Math.asinh(Math.sqrt(Math.max(0, r * r - 2 * M * r + a * a) / (2 * M * r)))];
+function drawBoosts(){ const [p] = H1(A), W = 480, H = 300, r = Math.max(p, rOf(T)), [oi, oo] = orbits(A), P = Array.from({length: 241}, (_, i) => p + (RMAX - p) * (i / 240) ** 2), F = P.map(x => [x, roots(A, x).f[0]]), B = P.map(x => [x, roots(A, x).b[0]]), hi = Math.max(...F.map(q => q[1])) * 1.16, lo = Math.min(...B.map(q => q[1])) * 1.5, sx = x => 40 + (W - 56) * Math.sqrt((x - p) / (RMAX - p)), sy = v => 14 + (H - 50) * (hi - v) / (hi - lo);
+  let s = `<line x1="40" x2="${W - 16}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--muted)"/>` + txt(34, sy(0) + 4, '0', 'text-anchor="end"') + `<path d="${line(F, sx, sy)}" fill="none" stroke="var(--s1)" stroke-width="2.6"/><path d="${line(B, sx, sy)}" fill="none" stroke="var(--s2)" stroke-width="2.6"/>`;
+  s += `<line x1="${sx(2 * M)}" x2="${sx(2 * M)}" y1="14" y2="${H - 34}" stroke="var(--muted)" stroke-dasharray="4 5"/>` + txt(sx(2 * M), H - 16, 'ergosphere, 2M', 'text-anchor="middle"') + txt(28, H - 16, 'horizon') + txt(W - 14, H - 16, `${RMAX} M`, 'text-anchor="end"');
+  [[oi, roots(A, oi).f[0], 'var(--s1)', 'inner orbit', -13], [oo, roots(A, oo).b[0], 'var(--s2)', 'outer orbit', 22]].forEach(([x, v, c, t, dy]) => { s += `<circle cx="${sx(x)}" cy="${sy(v)}" r="6.5" fill="${c}" stroke="var(--ink)" stroke-width="1.8"/>` + txt(sx(x) + 4, sy(v) + dy, `${t}, ${num(x, 2)} M`, 'style="fill:var(--ink);font-weight:600"'); });
+  if (T <= HZ){ const q = roots(A, r); s += `<line x1="${sx(r)}" x2="${sx(r)}" y1="${sy(q.f[0])}" y2="${sy(q.b[0])}" stroke="#d9a21b" stroke-width="1.6"/>`; } svg('c-peaks', W, H, 'The two speeds against the radius, with light’s two orbits at their peaks', s);
+  const [e, z] = raps(A, r), psi = Math.asin(Math.tanh(e)), W2 = 460, X = v => W2 / 2 + (W2 / 2 - 30) * Math.max(-1, Math.min(1, v / 2.4)), y0 = 62; let u = `<line x1="20" x2="${W2 - 20}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="2"/><line x1="${X(0)}" x2="${X(0)}" y1="${y0 - 12}" y2="${y0 + 12}" stroke="var(--muted)"/>` + txt(X(0), y0 + 28, 'at rest', 'text-anchor="middle"');
+  u += `<line x1="${X(e - z)}" x2="${X(e)}" y1="${y0}" y2="${y0}" stroke="var(--s2)" stroke-width="5"/><line x1="${X(e)}" x2="${X(e + z)}" y1="${y0}" y2="${y0}" stroke="var(--s1)" stroke-width="5"/><circle cx="${X(e - z)}" cy="${y0}" r="7" fill="var(--s2)"/><circle cx="${X(e + z)}" cy="${y0}" r="7" fill="var(--s1)"/><circle cx="${X(e)}" cy="${y0}" r="7" fill="#d9a21b" stroke="var(--panel)" stroke-width="2"/>`;
+  u += txt(X(e), y0 - 16, 'η', 'text-anchor="middle" style="fill:var(--ink);font-weight:600"') + (z > .35 ? txt(X(e - z), y0 - 16, 'η − ζ', 'text-anchor="middle"') + txt(X(e + z), y0 - 16, 'η + ζ', 'text-anchor="middle"') : '');
+  const cx = 130, cy = 210, R = 74, px = cx + R * Math.cos(psi), py = cy - R * Math.sin(psi); u += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="1.6"/><line x1="${cx}" x2="${cx + R + 14}" y1="${cy}" y2="${cy}" stroke="var(--muted)"/><path d="M${cx + 26},${cy}A26,26 0 0 0 ${cx + 26 * Math.cos(psi)},${cy - 26 * Math.sin(psi)}" fill="none" stroke="#d9a21b" stroke-width="3"/><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#d9a21b" stroke-width="3.4"/><circle cx="${px}" cy="${py}" r="6" fill="#d9a21b"/>` + txt(cx + 34, cy - 10, 'ψ', 'style="fill:var(--ink);font-weight:600"');
+  const row = (k, a, b) => txt(236, 156 + 22 * k, a) + txt(446, 156 + 22 * k, b, 'text-anchor="end" style="fill:var(--ink);font-weight:600"'); u += row(0, 'η, from the spin', num(e, 4)) + row(1, 'ζ, from light', num(z, 4)) + row(2, 'rim speed, forward', num(Math.tanh(e + z), 4)) + row(3, 'rim speed, backward', num(Math.tanh(e - z), 4)) + row(4, 'the plaquette’s angle ψ', num(psi * 180 / Math.PI, 2) + '°'); svg('c-dial', W2, 296, 'The two rapidities and the plaquette', u);
+  $('boostsay').textContent = T > HZ ? 'Between the horizons light no longer goes round; the panels show the horizon.' : Math.abs(r - oi) < .02 ? 'Here the forward flash needs no mirrors: this is light’s inner orbit.' : Math.abs(r - oo) < .04 ? 'Here the backward flash needs no mirrors: this is light’s outer orbit.' : r < p + 1e-6 ? 'At the horizon ζ is 0: both flashes go at the speed of the spin.' : `At this radius far-off time slips by ${r > 2 * M + 1e-6 ? num(4 * Math.PI * A * M / (r - 2 * M), 2) + ' M for each lap.' : 'no fixed amount: nothing can stand still here.'}`; }
+function drawHole(){ $('aval').textContent = num(A, 3); const r = rOf(T); drawTop(); drawPlane(); drawPair(); drawBoosts(); const [oi, oo] = orbits(A), S = [['far out', 0], ['outer orbit', tOf(oo)], ['r = 2M', tOf(2 * M)], ['inner orbit', tOf(oi)], ['horizon', HZ], ['inside', 820]].sort((x, y) => x[1] - y[1]); $('stops').innerHTML = S.map(([t, v]) => `<button class="btn sm${Math.abs(v - T) < 1.5 ? ' on' : ''}" data-t="${v}">${t}</button>`).join(' '); $('stops').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { T = +b.dataset.t; $('fall').value = T; clock = 0; drawHole(); }); }
+$('fall').oninput = e => { T = +e.target.value; clock = still ? 6 : 0; drawHole(); }; $('spin').oninput = e => { A = +e.target.value / 1000; clock = still ? 6 : 0; drawHole(); };
+function tick(now){ const dt = Math.min(60, now - last); last = now; const r = rOf(T), w = roots(A, r); if (w.out && !document.hidden){ clock += dt * .0065; if (Math.max(Math.abs(w.f[0]), Math.abs(w.b[0])) * clock > 2 * Math.PI) clock = 0; drawTop(); } requestAnimationFrame(tick); }
+
+// ---------- one lap ----------
+function drawLap(){ const W = 440, H = 330, cx = W / 2, cy = H / 2, R = 116, g = LAP * Math.PI / 180, at = an => [cx + R * Math.sin(an), cy - R * Math.cos(an)], arr = (an, o, L = 30) => { const [x, y] = at(an), t = an / 2, dx = Math.sin(t), dy = -Math.cos(t), x1 = x - dx * L / 2, y1 = y - dy * L / 2, x2 = x + dx * L / 2, y2 = y + dy * L / 2, h = 8; return `<g ${o}><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/><path d="M${x2.toFixed(1)},${y2.toFixed(1)}l${(-dx * h - dy * h * .6).toFixed(1)},${(-dy * h + dx * h * .6).toFixed(1)}M${x2.toFixed(1)},${y2.toFixed(1)}l${(-dx * h + dy * h * .6).toFixed(1)},${(-dy * h - dx * h * .6).toFixed(1)}"/></g>`; };
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`; for (let d = 0; d < LAP; d += 24) s += arr(d * Math.PI / 180, `stroke="${d < 360 ? 'var(--s1)' : 'var(--s2)'}" stroke-opacity=".38" stroke-width="1.8" fill="none"`);
+  s += arr(0, 'stroke="var(--muted)" stroke-width="4" fill="none"', 40) + arr(g, 'stroke="var(--ink)" stroke-width="4.4" fill="none"', 46); svg('c-lap', W, H, 'An arrow carried round a ring, turning half as fast as it travels', s);
+  const laps = LAP / 360, whole = Math.abs(laps - Math.round(laps)) < 1e-9; $('lap-h').textContent = LAP === 360 ? 'One lap: upside down' : LAP === 720 ? 'Two laps: right again' : `${num(laps, 2)} laps`;
+  kv('c-lapkv', [['laps', num(laps, 2)], ['the arrow has turned by', num(LAP / 2, 0) + '°'], ['the sign', whole ? (Math.round(laps) % 2 ? '−1, the flip' : '+1') : 'on the way'], ['the spin J', '½'], ['2πJ for each lap', num(Math.PI, 4) + ' = h/2'], ['so far', `${num(laps, 2)} × h/2`]]); }
+$('lap').oninput = e => { LAP = +e.target.value; if (Math.abs(LAP - 360) < 5) LAP = 360; drawLap(); }; $('lapgo').onclick = () => { if (still){ LAP = LAP === 360 ? 720 : 360; $('lap').value = LAP; drawLap(); return; } LAP = 0; const go = () => { LAP = Math.min(720, LAP + 2.4); if (Math.abs(LAP - 720) < 1e-6) LAP = 720; $('lap').value = LAP; drawLap(); if (LAP < 720) requestAnimationFrame(go); }; go(); };
+
+// ---------- the half quanta ----------
+const freqs = (n, s) => Array.from({length: n}, (_, k) => 2 * Math.sin((2 * k + s) * Math.PI / (2 * n))), half = f => f.reduce((a, b) => a + b, 0) / 2;
+function drawVac(){ const W = 480, H = 230, a = freqs(NC, 1), b = freqs(NC, 0), sx = x => 40 + (W - 60) * x, sy = v => H - 30 - (H - 56) * v / 2; let s = `<line x1="40" x2="${W - 20}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--muted)"/>` + txt(34, sy(2) + 4, '2c', 'text-anchor="end"') + txt(34, sy(0) + 4, '0', 'text-anchor="end"') + txt(W / 2, H - 8, 'the wave, by its angle from cell to cell: 0 to 2π', 'text-anchor="middle"');
+  const cur = Array.from({length: 101}, (_, i) => [i / 100, 2 * Math.sin(Math.PI * i / 100)]); s += `<path d="${line(cur, sx, sy)}" fill="none" stroke="var(--line)" stroke-width="1.6"/>`; const rr = NC > 30 ? 3 : 5;
+  b.forEach((v, k) => s += `<circle cx="${sx(k / NC).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="${rr}" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.6"/>`); a.forEach((v, k) => s += `<circle cx="${sx((2 * k + 1) / (2 * NC)).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="${rr}" fill="var(--s1)"/>`);
+  svg('c-vac', W, H, 'The frequencies of the ring with the flip and without', s); const d = half(a) - half(b); $('nval').textContent = NC;
+  kv('c-vackv', [['with the flip', num(half(a), 5)], ['without', num(half(b), 5)], ['the flip adds', num(d, 6)], ['the theorem: tan(π/4N)', num(Math.tan(Math.PI / (4 * NC)), 6)], ['times N', num(d * NC, 6)], ['h/8, with ħ = 1', num(Math.PI / 4, 6)]]);
+  let ok = true; for (let n = 1; n <= 60; n++) ok = ok && Math.abs(half(freqs(n, 1)) - half(freqs(n, 0)) - Math.tan(Math.PI / (4 * n))) < 1e-9 && Math.abs(half(freqs(n, 1)) - 1 / Math.sin(Math.PI / (2 * n))) < 1e-8; $('c-vac').dataset.ok = ok; }
+$('nsl').oninput = e => { NC = +e.target.value; drawVac(); };
+
+clock = still ? 6 : 0; drawHole(); drawLap(); drawVac(); if (!still) requestAnimationFrame(t => { last = t; tick(t); });
+// the page's own check: the roots of the metric against the formulas of the theorems, at every latitude, inside and outside
+(() => { let ok = true, n = 0, worst = 0; const near = (x, y) => { const e = Math.abs(x - y); worst = Math.max(worst, e); ok = ok && e < 1e-9; n++; };
+  for (const a of [.3, .7, .95]) for (const th of [.4, 1, Math.PI / 2, 2.3]) for (const r of [.4, .9, 1.2, 1.6, 2, 2.6, 5]){ const S = r * r + (a * Math.cos(th)) ** 2, De = r * r - 2 * r + a * a, B = S * (r * r + a * a) + 2 * r * (a * Math.sin(th)) ** 2, dr = 2 * r * a / B, y = S * Math.sqrt(Math.abs(De)) / (B * Math.sin(th)), w = roots(a, r, th); ok = ok && w.out === (De >= 0); near(w.drag, dr); if (De >= 0){ near(w.f[0], dr + y); near(w.b[0], dr - y); } else { near(w.f[0], dr); near(w.f[1], y); near(w.b[1], -y); } }
+  for (const a of [.3, .7, .95]) for (const r of [2.2, 3, 6]){ const w = roots(a, r); near(-2 * Math.PI / w.b[0] - 2 * Math.PI / w.f[0], 8 * Math.PI * a / (r - 2)); } for (const a of [.3, .7, .95]) for (const r of [2.2, 3, 6]){ const w = roots(a, r), [e, z] = raps(a, r), rho = Math.hypot(r, a); near(rho * w.f[0], Math.tanh(e + z)); near(rho * w.b[0], Math.tanh(e - z)); near(Math.sin(Math.atan2(a, r)), Math.tanh(e)); }
+  for (const a of [.3, .7, .95]){ const [oi, oo] = orbits(a), h = 1e-5, d = (r, k) => (roots(a, r + h)[k][0] - roots(a, r - h)[k][0]) / (2 * h); ok = ok && Math.abs(d(oi, 'f')) < 1e-7 && Math.abs(d(oo, 'b')) < 1e-7; n += 2; } $('c-plane').dataset.ok = ok; $('c-plane').dataset.checked = n; })();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

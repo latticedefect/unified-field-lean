@@ -1,0 +1,62 @@
+-- module Vendor/Whole/Dec24/GravityLaw/HoleLimit.lean 993c803e5a81f9b5
+-- module Vendor/Whole/Dec24/GravityLaw/KerrGeodesic/Carter.lean 6be5505f972d1f7f
+-- module Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean db8188e9744974bd
+-- module Vendor/Whole/Dec24/GravityLaw/KerrWhole.lean 70a0dba74b2ab43b
+-- module Vendor/Whole/Dec25/WeakCoupling/GluedHole.lean 18ec1049823f4943
+-- module Vendor/Whole/Dec30/EinsteinLimit/RateLimit.lean 86e1efd5e1522559
+-- module Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean dbd844c796ee1b18
+-- module Vendor/Whole/Dec30/ShannonGravity/FlipIsJ.lean 10759496b48488c4
+-- module Vendor/Whole/Dec30/ShannonGravity/Hands.lean 6706c3ad9da9a60b
+-- module Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean 985ea0ec2e300ea4
+-- module Vendor/Whole/Dec30/ShannonGravity/QuantumFlip.lean 955bf39f3819bebf
+-- module Vendor/Whole/Dec30/ShannonGravity/Travel.lean 527368141364924e
+-- module Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean e9dfdd44c8dfee51
+'RH.MirrorRing.light_every_latitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.light_is_the_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.bwd_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.rates_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.home_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.debt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.debt_runs_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.debt_is_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.backward_owes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.lowest_pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MirrorRing.split_is_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostedCircle.boosted_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostedCircle.frame_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostedCircle.carter_is_strip_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostedCircle.inside_is_a_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostedCircle.flip_swaps_the_boosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrGeodesic.carter_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.two_boosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.mean_is_plaquette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.shell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.orbit_iff_peak_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.orbit_iff_peak_bwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoBoosts.clock_does_not_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SharedLink.temperature_is_plaquettes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SharedLink.every_glue_is_a_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.kerr_killing_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.drag_rp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.drag_rm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.kerr_interior_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.kerrShape_eq_gowdyPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrWhole.kerr_whole_fieldEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.HoleLimit.kerr_hypotheses_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.EinsteinLimit.einstein_limit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FlipIsJ.flip_is_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FlipIsJ.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FlipIsJ.turn_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FlipIsJ.round_is_half_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FlipIsJ.code_rests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FlipIsJ.e8_rests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hands.once_round_is_the_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hands.quanta_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hands.two_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hands.lowest_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuantumFlip.whole_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuantumFlip.flip_lifts_the_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuantumFlip.lift_is_an_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Travel.speed_of_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25710 MB, largest Lean process 11371 MB, 12 s compiling, done
