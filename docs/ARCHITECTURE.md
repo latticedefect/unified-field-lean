@@ -132,6 +132,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | Root I: quantum gravity at one point of space, 45 clauses | `RH.GravityLaw.Root.RootI` |
 | the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
 | Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
+| on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
 | no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |
 | Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
@@ -140,6 +141,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
+- *Einstein's equation on a lattice.* Dec30: `ThesisDirac` (`FreeWays`, `WaysRicci`, `WaysTree`, `WaysEinstein`, `Protected`), `WaysJoins`
 - *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
 - *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`
 - *the billiard, Hartnoll and Yang.* Dec21: `BilliardBound` · Dec22: `HartnollAdelic` · Dec25: `ColeyProblems`, `HalphenFlow` · Dec28: `VeiledTable`, `HopfLink` · Dec29: `EraKnot`, `GhysLink`, `DedekindSum`
