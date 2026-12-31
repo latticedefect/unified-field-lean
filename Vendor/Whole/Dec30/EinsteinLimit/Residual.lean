@@ -214,9 +214,15 @@ theorem collect {K1 K2 K3 K4 K5 K6 u ħ : ℝ} (k1 : 0 ≤ K1) (k2 : 0 ≤ K2) (
     _ ≤ 1 / ħ * ((K1 + K2 + K3 + K4 + K5 + K6) * (u ^ 3 + ħ * u)) := mul_le_mul_of_nonneg_left s3 (by positivity)
     _ = _ := by ring
 
+/-- The constant of the remainder: `n` coordinates, the constant `c₀` of the Hamiltonian, the bound `A` of the data, the bound `W₀` of `w`, the constant `C₃` of the third-order remainder of the coupling, the constant `B` of the cut-off. -/
+def resK (n c₀ A W₀ C₃ B : ℝ) : ℝ := B * A + c₀ * (n * ((A + 1) ^ 2 * B)) + 2 * c₀ * (n * ((A + 1) ^ 2 * B * (A + n * A))) + c₀ * (n * (2 * A * (n * A) ^ 2 + 2 * A * (n * A) + (n * A) ^ 2)) +
+  c₀ * W₀ * C₃ + c₀ * (n * ((2 * A + 1) * A))
+
+theorem resK_nonneg {n c₀ A W₀ C₃ B : ℝ} (hn : 0 ≤ n) (hc₀ : 0 ≤ c₀) (hA : 0 ≤ A) (hW : 0 ≤ W₀) (hC : 0 ≤ C₃) (hB : 0 ≤ B) : 0 ≤ resK n c₀ A W₀ C₃ B := by unfold resK; positivity
+
 set_option maxHeartbeats 1000000 in
-/-- **The remainder is of third order, and of first order times `ħ`**, uniformly in the data. -/
-theorem residual_le (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 ≤ c₀) (hA : 1 ≤ A) (hW : 0 ≤ W₀) (hC : 0 ≤ C₃) (hr1 : r ≤ 1) (hB : 0 ≤ B) : ∃ K : ℝ, 0 ≤ K ∧
+/-- **The remainder is of third order, and of first order times `ħ`**, with the explicit constant `resK`, and it vanishes beyond the radius of the cut-off. -/
+theorem residual_le_resK (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 ≤ c₀) (hA : 1 ≤ A) (hW : 0 ≤ W₀) (hC : 0 ≤ C₃) (hr1 : r ≤ 1) (hB : 0 ≤ B) :
     ∀ {q q' : Fin N → ℂ} {p : Fin N × Bool → ℝ} {M : Fin N × Bool → Fin N × Bool → ℂ} {χ : (Fin N → ℂ) → ℝ} {w ħ : ℝ}, Cut r B χ → 0 ≤ w → w ≤ W₀ → 0 < ħ → ħ ≤ 1 →
       ‖q‖ ≤ A → ‖q'‖ ≤ A → (∀ j, |p j| ≤ A) → (∀ j k, ‖M j k‖ ≤ A) → (∀ ξ, ‖ξ‖ ≤ r → |rem3 q ξ| ≤ C₃ * ‖ξ‖ ^ 3) → ∀ ζ : Fin N → ℂ,
       ‖-(fderiv ℝ χ (ζ - q) q' : ℝ) - Complex.I * ħ * c₀ * ∑ j, ((ζ j.1).im : ℂ) ^ 2 * (fderiv ℝ (fun ζ => fderiv ℝ χ ζ (bv j)) (ζ - q) (bv j) : ℝ) +
@@ -224,7 +230,7 @@ theorem residual_le (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 �
         (χ (ζ - q) : ℂ) * (Complex.I / ħ) * (c₀ * ∑ j, (2 * (q j.1).im * ((ζ - q) j.1).im * (∑ k, M j k * (crd k (ζ - q) : ℂ)) ^ 2 +
           2 * (((ζ - q) j.1).im : ℂ) ^ 2 * p j * (∑ k, M j k * (crd k (ζ - q) : ℂ)) + (((ζ - q) j.1).im : ℂ) ^ 2 * (∑ k, M j k * (crd k (ζ - q) : ℂ)) ^ 2) +
           c₀ * w * (rem3 q (ζ - q) : ℂ) - Complex.I * ħ * c₀ * ∑ j, (2 * (q j.1).im * ((ζ - q) j.1).im + (((ζ - q) j.1).im : ℂ) ^ 2) * M j j)‖ ≤
-        K / ħ * (‖ζ - q‖ ^ 3 + ħ * ‖ζ - q‖) := by
+        if ‖ζ - q‖ ≤ r then resK (Fintype.card (Fin N × Bool) : ℕ) c₀ A W₀ C₃ B / ħ * (‖ζ - q‖ ^ 3 + ħ * ‖ζ - q‖) else 0 := by
   set n : ℝ := ((Fintype.card (Fin N × Bool) : ℕ) : ℝ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
   have hbv : ∀ j : Fin N × Bool, ‖bv j‖ ≤ 1 := fun j => by
@@ -235,7 +241,6 @@ theorem residual_le (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 �
   set K4 := c₀ * (n * (2 * A * (n * A) ^ 2 + 2 * A * (n * A) + (n * A) ^ 2)) with hK4
   set K5 := c₀ * W₀ * C₃ with hK5
   set K6 := c₀ * (n * ((2 * A + 1) * A)) with hK6
-  refine ⟨K1 + K2 + K3 + K4 + K5 + K6, by positivity, ?_⟩
   intro q q' p M χ w ħ hχ hw0 hw hħ hħ1 hq hq' hp hM h3 ζ
   set ξ := ζ - q with hξ
   have hħn : ‖(ħ : ℂ)‖ = ħ := by rw [Complex.norm_real, Real.norm_of_nonneg hħ.le]
@@ -246,9 +251,10 @@ theorem residual_le (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 �
   · have a1 : fderiv ℝ χ ξ = 0 := hχ.d1_zero ξ hur
     have a2 : ∀ j : Fin N × Bool, fderiv ℝ (fun ζ => fderiv ℝ χ ζ (bv j)) ξ (bv j) = 0 := fun j => hχ.d2_zero ξ j hur
     have a3 : χ ξ = 0 := hχ.zero ξ hur.le
-    simp only [a1, a2, a3, ContinuousLinearMap.zero_apply, Complex.ofReal_zero, mul_zero, zero_mul, Finset.sum_const_zero, neg_zero, sub_zero, add_zero, norm_zero]
-    positivity
+    rw [if_neg (not_le.2 hur)]
+    simp only [a1, a2, a3, ContinuousLinearMap.zero_apply, Complex.ofReal_zero, mul_zero, zero_mul, Finset.sum_const_zero, neg_zero, sub_zero, add_zero, norm_zero, le_refl]
   have hur : u ≤ r := not_lt.1 hur
+  rw [if_pos hur]
   have hu1 : u ≤ 1 := hur.trans hr1
   have sum_le : ∀ (f : Fin N × Bool → ℂ) (c : ℝ), (∀ j, ‖f j‖ ≤ c) → ‖∑ j, f j‖ ≤ n * c := fun f c hf => by
     refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun j _ => hf j).trans (le_of_eq ?_))
@@ -350,8 +356,27 @@ theorem residual_le (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 �
   have k6 : 0 ≤ K6 := by positivity
   exact collect k1 k2 k3 k4 k5 k6 hu0 hħ hħ1
 
+/-- **The remainder is of third order, and of first order times `ħ`**, uniformly in the data. -/
+theorem residual_le (N : ℕ) (c₀ A W₀ C₃ : ℝ) {r B : ℝ} (hc₀ : 0 ≤ c₀) (hA : 1 ≤ A) (hW : 0 ≤ W₀) (hC : 0 ≤ C₃) (hr1 : r ≤ 1) (hB : 0 ≤ B) : ∃ K : ℝ, 0 ≤ K ∧
+    ∀ {q q' : Fin N → ℂ} {p : Fin N × Bool → ℝ} {M : Fin N × Bool → Fin N × Bool → ℂ} {χ : (Fin N → ℂ) → ℝ} {w ħ : ℝ}, Cut r B χ → 0 ≤ w → w ≤ W₀ → 0 < ħ → ħ ≤ 1 →
+      ‖q‖ ≤ A → ‖q'‖ ≤ A → (∀ j, |p j| ≤ A) → (∀ j k, ‖M j k‖ ≤ A) → (∀ ξ, ‖ξ‖ ≤ r → |rem3 q ξ| ≤ C₃ * ‖ξ‖ ^ 3) → ∀ ζ : Fin N → ℂ,
+      ‖-(fderiv ℝ χ (ζ - q) q' : ℝ) - Complex.I * ħ * c₀ * ∑ j, ((ζ j.1).im : ℂ) ^ 2 * (fderiv ℝ (fun ζ => fderiv ℝ χ ζ (bv j)) (ζ - q) (bv j) : ℝ) +
+        2 * c₀ * ∑ j, ((ζ j.1).im : ℂ) ^ 2 * (fderiv ℝ χ (ζ - q) (bv j) : ℝ) * mom p M j (ζ - q) +
+        (χ (ζ - q) : ℂ) * (Complex.I / ħ) * (c₀ * ∑ j, (2 * (q j.1).im * ((ζ - q) j.1).im * (∑ k, M j k * (crd k (ζ - q) : ℂ)) ^ 2 +
+          2 * (((ζ - q) j.1).im : ℂ) ^ 2 * p j * (∑ k, M j k * (crd k (ζ - q) : ℂ)) + (((ζ - q) j.1).im : ℂ) ^ 2 * (∑ k, M j k * (crd k (ζ - q) : ℂ)) ^ 2) +
+          c₀ * w * (rem3 q (ζ - q) : ℂ) - Complex.I * ħ * c₀ * ∑ j, (2 * (q j.1).im * ((ζ - q) j.1).im + (((ζ - q) j.1).im : ℂ) ^ 2) * M j j)‖ ≤
+        K / ħ * (‖ζ - q‖ ^ 3 + ħ * ‖ζ - q‖) := by
+  refine ⟨resK (Fintype.card (Fin N × Bool) : ℕ) c₀ A W₀ C₃ B, resK_nonneg (Nat.cast_nonneg _) hc₀ (by linarith) hW hC hB, ?_⟩
+  intro q q' p M χ w ħ hχ hw0 hw hħ hħ1 hq hq' hp hM h3 ζ
+  refine (residual_le_resK N c₀ A W₀ C₃ hc₀ hA hW hC hr1 hB hχ hw0 hw hħ hħ1 hq hq' hp hM h3 ζ).trans ?_
+  have := resK_nonneg (n := ((Fintype.card (Fin N × Bool) : ℕ) : ℝ)) (Nat.cast_nonneg _) hc₀ (show 0 ≤ A by linarith) hW hC hB
+  split_ifs
+  · exact le_rfl
+  · positivity
+
 end RH.GravityLaw.EinsteinLimit
 
 #print axioms RH.GravityLaw.EinsteinLimit.exists_cutoff
 #print axioms RH.GravityLaw.EinsteinLimit.residual_eq
 #print axioms RH.GravityLaw.EinsteinLimit.residual_le
+#print axioms RH.GravityLaw.EinsteinLimit.residual_le_resK

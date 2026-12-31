@@ -208,10 +208,91 @@ end width
 def momW {N : ℕ} (c₀ : ℝ) (z : Fin N → ℍ) (a b : Fin N → ℝ) (j : Fin N × Bool) : ℝ := (if j.2 then a j.1 else b j.1) / (2 * c₀ * (z j.1).im)
 
 set_option maxHeartbeats 1000000 in
-/-- **A classical lattice wave map that stays in the open table carries a packet.** -/
-theorem exists_rayPath {n : ℕ} {L σ τ t₀ t₁ : ℝ} (hL : 0 < L) {z : ℝ → Fin (n + 1) → ℍ} {a b : ℝ → Fin (n + 1) → ℝ} (hw : IsLatticeWaveMap L n σ τ z a b)
-    (hz : ∀ t ∈ Icc σ τ, ∀ j, z t j ∈ tile) (h0 : σ < t₀) (h01 : t₀ ≤ t₁) (h1 : t₁ < τ) :
-    ∃ u : ℝ → Data (n + 1), RayPath (((n : ℝ) + 1) / (2 * L)) t₀ t₁ u ∧ ∀ t ∈ Icc t₀ t₁, (u t).2.2.2.2 = cz (z t) := by
+/-- The coefficients of the width along a lattice wave map are continuous, and `cD`, `cW` are symmetric. -/
+theorem width_coeffs {n : ℕ} {L σ τ : ℝ} (hL : 0 < L) {z : ℝ → Fin (n + 1) → ℍ} {a b : ℝ → Fin (n + 1) → ℝ} (hw : IsLatticeWaveMap L n σ τ z a b) :
+    ContinuousOn (fun t => cD (((n : ℝ) + 1) / (2 * L)) (cz (z t))) (Icc σ τ) ∧
+    ContinuousOn (fun t => cK (((n : ℝ) + 1) / (2 * L)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))) (Icc σ τ) ∧
+    ContinuousOn (fun t => cW (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))) (Icc σ τ) ∧
+    (∀ t ∈ Icc σ τ, (cD (((n : ℝ) + 1) / (2 * L)) (cz (z t))).IsSymm) ∧
+    (∀ t ∈ Icc σ τ, (cW (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))).IsSymm) := by
+  set c₀ : ℝ := ((n : ℝ) + 1) / (2 * L) with hc₀
+  have hc₀0 : 0 < c₀ := by positivity
+  have hN : ((n : ℝ) + 1) / L = 2 * c₀ := by rw [hc₀]; field_simp
+  set q : ℝ → Fin (n + 1) → ℂ := fun t => cz (z t) with hq
+  set p : ℝ → Fin (n + 1) × Bool → ℝ := fun t => momW c₀ (z t) (a t) (b t) with hp
+  have hy : ∀ t i, 0 < (z t i).im := fun t i => (z t i).im_pos
+  -- the centre
+  have dq : ∀ t ∈ Icc σ τ, HasDerivWithinAt q (fun i => (((z t i).im * a t i : ℝ) : ℂ) + (((z t i).im * b t i : ℝ) : ℂ) * Complex.I) (Icc σ τ) t := fun t ht =>
+    hasDerivWithinAt_pi.2 fun i => by
+      have e : (fun t => q t i) = fun t => (((z t i).re : ℝ) : ℂ) + (((z t i).im : ℝ) : ℂ) * Complex.I := funext fun t => (Complex.re_add_im (z t i : ℂ)).symm
+      rw [e]
+      exact ((hw.dx t ht i).ofReal_comp).add (((hw.dy t ht i).ofReal_comp).mul_const Complex.I)
+  have cq : ContinuousOn q (Icc σ τ) := fun t ht => (dq t ht).continuousWithinAt
+  -- the momentum
+  set p' : ℝ → Fin (n + 1) × Bool → ℝ := fun t j =>
+    -(if j.2 then 0 else (a t j.1 ^ 2 + b t j.1 ^ 2) / (2 * c₀ * (z t j.1).im)) -
+      c₀ * Real.exp (-2 * t) * ((if j.2 then gx (z t j.1) (z t (finRotate (n + 1) j.1)) + gx (z t j.1) (z t ((finRotate (n + 1)).symm j.1)) else
+        gy (z t j.1) (z t (finRotate (n + 1) j.1)) + gy (z t j.1) (z t ((finRotate (n + 1)).symm j.1))) / (z t j.1).im) with hp'
+  have he : ∀ t : ℝ, Real.exp (-t) ^ 2 = Real.exp (-2 * t) := fun t => by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  have dp : ∀ t ∈ Icc σ τ, ∀ j, HasDerivWithinAt (fun t => p t j) (p' t j) (Icc σ τ) t := fun t ht j => by
+    obtain ⟨i, s⟩ := j
+    have hyi := hy t i
+    have hd : (2 * c₀ * (z t i).im) ≠ 0 := by positivity
+    cases s
+    · refine ((hw.db t ht i).div ((hw.dy t ht i).const_mul (2 * c₀)) hd).congr_deriv ?_
+      simp only [hp', hN, he, Bool.false_eq_true, if_false]
+      field_simp; ring
+    · refine ((hw.da t ht i).div ((hw.dy t ht i).const_mul (2 * c₀)) hd).congr_deriv ?_
+      simp only [hp', hN, he, if_true]
+      field_simp; ring
+  have cp : ContinuousOn p (Icc σ τ) := continuousOn_pi.2 fun j t ht => (dp t ht j).continuousWithinAt
+  -- the width
+  have hup : ∀ t, q t ∈ upN (n + 1) := fun t => cz_mem _
+  have cim : ∀ i, ContinuousOn (fun t => (q t i).im) (Icc σ τ) := fun i => Complex.continuous_im.comp_continuousOn ((continuous_apply i).comp_continuousOn cq)
+  have cpj : ∀ j, ContinuousOn (fun t => p t j) (Icc σ τ) := fun j => (continuous_apply j).comp_continuousOn cp
+  have hC3 : ContDiffOn ℝ 3 (cpl (N := n + 1)) (upN (n + 1)) := contDiffOn_cpl (by norm_num)
+  have cH : ContinuousOn (fun ζ => fderiv ℝ (fderiv ℝ (cpl (N := n + 1))) ζ) (upN (n + 1)) :=
+    ((hC3.fderiv_of_isOpen isOpen_upN (m := 2) (by norm_num)).fderiv_of_isOpen isOpen_upN (m := 1) (by norm_num)).continuousOn
+  have cHq : ∀ j k, ContinuousOn (fun t => fderiv ℝ (fderiv ℝ (cpl (N := n + 1))) (q t) (bv j) (bv k)) (Icc σ τ) := fun j k =>
+    ((cH.comp cq fun t _ => hup t).clm_apply continuousOn_const).clm_apply continuousOn_const
+  have cexp : Continuous fun t : ℝ => Real.exp (-2 * t) := by fun_prop
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact continuousOn_pi.2 fun j => continuousOn_pi.2 fun k => by
+        simp only [cD, Matrix.diagonal_apply]
+        split_ifs
+        · exact continuousOn_const.mul ((cim j.1).pow 2)
+        · exact continuousOn_const
+  · exact continuousOn_pi.2 fun j => continuousOn_pi.2 fun k => by
+        simp only [cK, Matrix.of_apply]
+        split_ifs
+        · exact (continuousOn_const.mul (cim j.1)).mul (cpj j)
+        · exact continuousOn_const
+  · exact continuousOn_pi.2 fun j => continuousOn_pi.2 fun k => by
+        simp only [cW, Matrix.add_apply, Matrix.of_apply, Matrix.diagonal_apply]
+        refine ContinuousOn.add ?_ ((continuousOn_const.mul cexp.continuousOn).mul (cHq j k))
+        split_ifs
+        · exact continuousOn_const
+        · exact continuousOn_const.mul (((cpj _).pow 2).add ((cpj _).pow 2))
+        · exact continuousOn_const
+  · exact fun t _ => Matrix.diagonal_transpose _
+  · exact fun t _ => by
+        refine Matrix.IsSymm.add (Matrix.diagonal_transpose _) (Matrix.IsSymm.ext fun j k => ?_)
+        have hsym : IsSymmSndFDerivAt ℝ (cpl (N := n + 1)) (q t) := (hC3.contDiffAt (isOpen_upN.mem_nhds (hup t))).isSymmSndFDerivAt (by simp; norm_num)
+        rw [Matrix.of_apply, Matrix.of_apply, hsym (bv j) (bv k)]
+
+set_option maxHeartbeats 1000000 in
+/-- **A classical lattice wave map with a solution of the equation of the width carries a packet**: the data, their derivatives and the equations `Ray`. -/
+theorem exists_rayPath_of_width {n : ℕ} {L σ τ t₀ t₁ : ℝ} (hL : 0 < L) {z : ℝ → Fin (n + 1) → ℍ} {a b : ℝ → Fin (n + 1) → ℝ} (hw : IsLatticeWaveMap L n σ τ z a b)
+    (h0 : σ < t₀) (h01 : t₀ ≤ t₁) (h1 : t₁ < τ) {M : ℝ → Matrix (Fin (n + 1) × Bool) (Fin (n + 1) × Bool) ℂ}
+    (dM : ∀ t ∈ Icc σ τ, ∀ i j, HasDerivWithinAt (fun s => M s i j)
+      (-(((cW (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))).map (algebraMap ℝ ℂ) +
+        ((cK (((n : ℝ) + 1) / (2 * L)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))).map (algebraMap ℝ ℂ)).transpose * M t +
+        M t * (cK (((n : ℝ) + 1) / (2 * L)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))).map (algebraMap ℝ ℂ) +
+        M t * (cD (((n : ℝ) + 1) / (2 * L)) (cz (z t))).map (algebraMap ℝ ℂ) * M t) i j)) (Icc σ τ) t)
+    (sM : ∀ t ∈ Icc σ τ, (M t).IsSymm) :
+    ∃ u : ℝ → Data (n + 1), (∀ t ∈ Icc t₀ t₁, ∃ u' : Data (n + 1), HasDerivAt u u' t ∧
+        Ray (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (u t).2.2.2.2 u'.2.2.2.2 (u t).2.2.1 u'.2.2.1 (u t).2.2.2.1 u'.2.2.2.1 u'.1 u'.2.1) ∧
+      ∀ t, (u t).1.im = 0 ∧ (u t).2.2.1 = momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t) ∧ (u t).2.2.2.1 = M t ∧ (u t).2.2.2.2 = cz (z t) := by
   have hστ : σ ≤ τ := by linarith
   set c₀ : ℝ := ((n : ℝ) + 1) / (2 * L) with hc₀
   have hc₀0 : 0 < c₀ := by positivity
@@ -254,29 +335,6 @@ theorem exists_rayPath {n : ℕ} {L σ τ t₀ t₁ : ℝ} (hL : 0 < L) {z : ℝ
   have cHq : ∀ j k, ContinuousOn (fun t => fderiv ℝ (fderiv ℝ (cpl (N := n + 1))) (q t) (bv j) (bv k)) (Icc σ τ) := fun j k =>
     ((cH.comp cq fun t _ => hup t).clm_apply continuousOn_const).clm_apply continuousOn_const
   have cexp : Continuous fun t : ℝ => Real.exp (-2 * t) := by fun_prop
-  obtain ⟨M, dM, sM, c, hc, posM⟩ := exists_riccati (J := Fin (n + 1) × Bool) hστ (D := fun t => cD c₀ (q t)) (K := fun t => cK c₀ (q t) (p t)) (W := fun t => cW c₀ (Real.exp (-2 * t)) (q t) (p t))
-    (continuousOn_pi.2 fun j => continuousOn_pi.2 fun k => by
-      simp only [cD, Matrix.diagonal_apply]
-      split_ifs
-      · exact continuousOn_const.mul ((cim j.1).pow 2)
-      · exact continuousOn_const)
-    (continuousOn_pi.2 fun j => continuousOn_pi.2 fun k => by
-      simp only [cK, Matrix.of_apply]
-      split_ifs
-      · exact (continuousOn_const.mul (cim j.1)).mul (cpj j)
-      · exact continuousOn_const)
-    (continuousOn_pi.2 fun j => continuousOn_pi.2 fun k => by
-      simp only [cW, Matrix.add_apply, Matrix.of_apply, Matrix.diagonal_apply]
-      refine ContinuousOn.add ?_ ((continuousOn_const.mul cexp.continuousOn).mul (cHq j k))
-      split_ifs
-      · exact continuousOn_const
-      · exact continuousOn_const.mul (((cpj _).pow 2).add ((cpj _).pow 2))
-      · exact continuousOn_const)
-    (fun t _ => Matrix.diagonal_transpose _)
-    (fun t _ => by
-      refine Matrix.IsSymm.add (Matrix.diagonal_transpose _) (Matrix.IsSymm.ext fun j k => ?_)
-      have hsym : IsSymmSndFDerivAt ℝ (cpl (N := n + 1)) (q t) := (hC3.contDiffAt (isOpen_upN.mem_nhds (hup t))).isSymmSndFDerivAt (by simp; norm_num)
-      rw [Matrix.of_apply, Matrix.of_apply, hsym (bv j) (bv k)])
   have cM : ∀ j k, ContinuousOn (fun t => M t j k) (Icc σ τ) := fun j k t ht => (dM t ht j k).continuousWithinAt
   -- the two phases
   obtain ⟨S, hS⟩ := exists_antideriv hστ (f := fun t => ∑ j, crd j (fun i => (((z t i).im * a t i : ℝ) : ℂ) + (((z t i).im * b t i : ℝ) : ℂ) * Complex.I) * p t j -
@@ -289,7 +347,7 @@ theorem exists_rayPath {n : ℕ} {L σ τ t₀ t₁ : ℝ} (hL : 0 < L) {z : ℝ
     exact (Complex.continuous_ofReal.comp_continuousOn ((cim i).mul (ca i))).add ((Complex.continuous_ofReal.comp_continuousOn ((cim i).mul (cb i))).mul continuousOn_const))
   obtain ⟨β, hβ⟩ := exists_antideriv hστ (f := fun t => Complex.I * c₀ * ∑ j, ((q t j.1).im : ℂ) ^ 2 * M t j j)
     (continuousOn_const.mul (continuousOn_finsetSum _ fun j _ => ((Complex.continuous_ofReal.comp_continuousOn (cim j.1)).pow 2).mul (cM j j)))
-  refine ⟨fun t => ((S t : ℂ), β t, p t, M t, q t), ⟨h01, fun t ht => ?_, fun t _ => Complex.ofReal_im _, fun t ht => ?_, c, hc, fun t ht => ?_⟩, fun t _ => rfl⟩
+  refine ⟨fun t => ((S t : ℂ), β t, p t, M t, q t), fun t ht => ?_, fun t => ⟨Complex.ofReal_im _, rfl, rfl, rfl⟩⟩
   · have htI : t ∈ Icc σ τ := ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have hnb : Icc σ τ ∈ 𝓝 t := Icc_mem_nhds (by linarith [ht.1]) (by linarith [ht.2])
     refine ⟨((_ : ℝ), _, p' t, fun j k => _, _), ((hS t htI).ofReal_comp).prodMk ((hβ t htI).prodMk ((hasDerivAt_pi.2 fun j => (dp t htI j).hasDerivAt hnb).prodMk
@@ -315,8 +373,18 @@ theorem exists_rayPath {n : ℕ} {L σ τ t₀ t₁ : ℝ} (hL : 0 < L) {z : ℝ
       field_simp; ring
     · intro ξ
       exact width_form c₀ (Real.exp (-2 * t)) (q t) (p t) (sM t htI) ξ
-  · exact cz_mem_tc.2 (hz t ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-  · exact posM t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+
+/-- **A classical lattice wave map that stays in the open table carries a packet.** -/
+theorem exists_rayPath {n : ℕ} {L σ τ t₀ t₁ : ℝ} (hL : 0 < L) {z : ℝ → Fin (n + 1) → ℍ} {a b : ℝ → Fin (n + 1) → ℝ} (hw : IsLatticeWaveMap L n σ τ z a b)
+    (hz : ∀ t ∈ Icc σ τ, ∀ j, z t j ∈ tile) (h0 : σ < t₀) (h01 : t₀ ≤ t₁) (h1 : t₁ < τ) :
+    ∃ u : ℝ → Data (n + 1), RayPath (((n : ℝ) + 1) / (2 * L)) t₀ t₁ u ∧ ∀ t ∈ Icc t₀ t₁, (u t).2.2.2.2 = cz (z t) := by
+  obtain ⟨c1, c2, c3, c4, c5⟩ := width_coeffs hL hw
+  obtain ⟨M, dM, sM, c, hc, posM⟩ := exists_riccati (show σ ≤ τ by linarith) c1 c2 c3 c4 c5
+  obtain ⟨u, h2, h3⟩ := exists_rayPath_of_width hL hw h0 h01 h1 dM sM
+  have hI : ∀ t ∈ Icc t₀ t₁, t ∈ Icc σ τ := fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  refine ⟨u, ⟨h01, h2, fun t _ => (h3 t).1, fun t ht => ?_, c, hc, fun t ht => ?_⟩, fun t _ => (h3 t).2.2.2⟩
+  · rw [(h3 t).2.2.2]; exact cz_mem_tc.2 (hz t (hI t ht))
+  · rw [(h3 t).2.2.1]; exact posM t (hI t ht)
 
 end RH.GravityLaw.EinsteinLimit
 

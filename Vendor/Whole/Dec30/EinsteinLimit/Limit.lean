@@ -234,15 +234,13 @@ theorem expect_follow {L : ℝ} (hL : 0 < L) {n : ℕ} {f : ℕ → Obs} {v : �
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast; field_simp
 
-/-- **Every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices.** For every length `L` there is a number of points `N ħ`, tending to infinity as `ħ → 0`, such that for every wave system, all observables `f`
-and all solutions `V` of the Schrödinger equation of the lattice with Planck's constant `ħ` and no renormalisation, the lattices with `N ħ + 1` points satisfy `Root.ClassicalLimit`: every Gowdy metric that solves Einstein's
-vacuum equations, `P`, `P'` of class `C³`, `λ` of class `C²`, all periodic, during any time interval in which its points stay in one open copy of the table, is followed by unit states of the lattice in all fields at all these times. -/
-theorem einstein_limit {L : ℝ} (hL : 0 < L) : ∃ N : ℝ → ℕ, Tendsto N (𝓝[>] 0) atTop ∧ ∀ {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs)
-    (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)), (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) →
-      ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
+/-- **A choice of the number of points that serves every wave map in the table satisfies `ClassicalLimit`.** -/
+theorem classicalLimit_of_choice {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : Tendsto N (𝓝[>] 0) atTop)
+    (hchoice : ∀ {Z : ℝ × ℝ → ℂ} {T0 a b : ℝ}, IsWave L T0 Z → T0 < a → a ≤ b → (∀ t ∈ Icc a b, ∀ θ, Z (t, θ) ∈ tileC) → ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), Fol.{u} L (N ħ) ħ a b Z η)
+    {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
   classical
-  obtain ⟨N, hN, hchoice⟩ := exists_choice.{u} hL
-  refine ⟨N, hN, fun {κ} T f V hV P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' _ hvac h0 ⟨g, hg⟩ => ?_⟩
+  intro P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' _ hvac h0 ⟨g, hg⟩
   by_cases hle : τ₀ ≤ τ₁
   swap
   · exact ⟨fun ħ => vac T (N ħ + 1) (eps_nonneg (gRen (fun _ _ => 1) ħ) (N ħ) 0), fun ħ _ => norm_vac T _ _, fun τ hτ => absurd (hτ.1.trans hτ.2) hle⟩
@@ -315,6 +313,15 @@ theorem einstein_limit {L : ℝ} (hL : 0 < L) : ∃ N : ℝ → ℕ, Tendsto N (
   have h6 := hdiff.add hexp
   rw [zero_add] at h6
   exact h6.congr fun ħ => sub_add_cancel _ _
+
+/-- **Every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices.** For every length `L` there is a number of points `N ħ`, tending to infinity as `ħ → 0`, such that for every wave system, all observables `f`
+and all solutions `V` of the Schrödinger equation of the lattice with Planck's constant `ħ` and no renormalisation, the lattices with `N ħ + 1` points satisfy `Root.ClassicalLimit`: every Gowdy metric that solves Einstein's
+vacuum equations, `P`, `P'` of class `C³`, `λ` of class `C²`, all periodic, during any time interval in which its points stay in one open copy of the table, is followed by unit states of the lattice in all fields at all these times. -/
+theorem einstein_limit {L : ℝ} (hL : 0 < L) : ∃ N : ℝ → ℕ, Tendsto N (𝓝[>] 0) atTop ∧ ∀ {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs)
+    (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)), (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) →
+      ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
+  obtain ⟨N, hN, hchoice⟩ := exists_choice.{u} hL
+  exact ⟨N, hN, fun T f V hV => classicalLimit_of_choice hL hN hchoice T f V hV⟩
 
 /-- **Lattices of tables that satisfy `ClassicalLimit` exist**: a wave system, observables that separate the points of the table, evolutions of all the lattices, and the number of points `N ħ → ∞`. -/
 theorem einstein_limit_exists {L : ℝ} (hL : 0 < L) : ∃ (T : WaveSystem ℕ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)) (N : ℝ → ℕ),
