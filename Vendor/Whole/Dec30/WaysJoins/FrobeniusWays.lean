@@ -1,7 +1,7 @@
 import Vendor.Whole.Dec30.WaysJoins.Crosses
 
 /-!
-# The 24 ways are the Frobenius maps at 2, and what is not a metric is a character of the field of four elements
+# The 24 ways are the Frobenius maps at 2, and what is not a metric is a character of the multiplicative group of the field of four elements
 
 Tom, 2026-12-30: "see if we can use the mechanism of number theory frobiewus and get to the physics".
 
@@ -15,10 +15,10 @@ The 24 steps from a site to its neighbours are Frobenius of a curve over the fie
 * **`frob_residue`**: on the crosses `v ↦ π v π⁻¹` is `x ↦ x²`: it keeps one and exchanges two.
 * **`heavy_omega`**, **`heavy_frobenius`**: what is left over of an even field on the ways beyond its metric is one complex number. The units turn it by cube roots of 1, and Frobenius is complex conjugation on it.
 
-**What it teaches.** Division by Frobenius sorts the lengths. What does not feel it, the ten numbers of a metric, is free. What does feel it, the two characters of the field of four elements that are not trivial, is pulled back by 12 (`left_over_twelve`).
+**What it teaches.** Take the mean of a length over each of the three classes at 2. For a metric the three means are equal. How they differ is the two characters of the multiplicative group of the field of four elements that are not trivial, and that is what the curvature multiplies by 12 (`left_over_twelve`).
 
-**Triviality check.** Tables over the 24 units and the 24 ways, decided by the kernel. That the degree 2 maps at 2 are Frobenius is known. The join is that these are the ways of Einstein's lattice, and that the residue at 2 is what splits a metric from the rest.
-**Readings.** That the real part of the quaternion is time. That is the choice of the folder `ThesisDirac`, where time is the axis 0.
+**Triviality check.** Tables over the 24 units and the 24 ways, decided by the kernel; `ways_are_frobenius` is `d4_eq` with `i + j` in place of `1 + i`. That the degree 2 maps at 2 are Frobenius is known. The join is that these are the ways of Einstein's lattice, and that the residue at 2 is what splits a metric from the rest.
+**Readings.** That `π = i + j` is the Frobenius of the curve: Deuring's theorem gives the quaternions, and the choice among the twelve of trace 0 is free, since the units carry one to another. That the real part of the quaternion is time: that is the choice of the folder `ThesisDirac`, where time is the axis 0. The class of a way `u π` is that of the unit `u`, and of `π u` its square (checked, not stated).
 -/
 
 set_option autoImplicit false

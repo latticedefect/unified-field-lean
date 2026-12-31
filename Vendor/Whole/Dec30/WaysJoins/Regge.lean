@@ -10,10 +10,11 @@ Tom, 2026-12-30: "okay how do we join and strenthen and update the viewer please
 
 **Where it was.** `FreeWays.lean` found the rule by asking what no move of the sites changes: twice the way, less half of the 16 that make a triangle with it, plus half of the 12 opposite to it. Its header said for some hours that this is not Regge's. It is.
 
-**What it teaches.** Regge's calculus (1961) has the curvature of a space in the angles round its triangles. On this lattice, for small changes, those angles are one sum over 29 lengths with the numbers 2, −½ and ½, and everything shown for that sum is shown for Regge's equation: that it is Ricci's (`wayCurv_is_linRicci`), Einstein's weak equation with the load (`ways_weak_einstein`), no range (`long_waves_free`), and the two heavy numbers (`left_over_twelve`).
+**What it teaches.** Regge's calculus (1961) has the curvature of a space in the angles round its triangles. On this lattice, for small changes, his equation of a link, those angles weighted by how the areas change with the link, is one sum over 29 lengths with the numbers 2, −½ and ½. To first order about the flat lattice everything shown for that sum is shown for it: that it is Ricci's (`wayCurv_is_linRicci`), Einstein's weak equation with the load (`ways_weak_einstein`), no range (`long_waves_free`), and the two heavy numbers (`left_over_twelve`).
 
 **Triviality check.** `term_rate` is one derivative, `simplex_rate` a sum over a simplex, and the rest a table over 24 ways, decided by the kernel. That Regge's action on lattices tends to Einstein's is known (Roček and Williams 1981), and by numbers for this one (R. Kulkarni, preprints of 2026, not reviewed). New is the closed form and the proof.
-**What it is not.** One choice of the diagonals, the same at every site; that any choice gives the same is computed. First order only.
+**By hand:** that `Σ ∂A/∂s · deficit` is the change of `Σ area · deficit` (Schläfli's identity), and that what the angles have lost is the deficit (from `angles_close`).
+**What it is not.** One choice of the diagonals, the same at every site; that any choice gives the same is computed. First order only, and the equations of the links: those of the diagonals are empty at this order (computed).
 -/
 
 set_option autoImplicit false

@@ -8,6 +8,7 @@ import Vendor.Whole.Dec30.WaysJoins.Round
 import Vendor.Whole.Dec30.WaysJoins.RoundEinstein
 import Vendor.Whole.Dec30.WaysJoins.LightEinstein
 import Vendor.Whole.Dec30.WaysJoins.HurwitzStars
+import Vendor.Whole.Dec30.WaysJoins.Splitting
 
 /-! `#print axioms` for every theorem of `RH.WaysJoins`. Only `propext`, `Classical.choice`, `Quot.sound` are acceptable. -/
 
@@ -130,3 +131,10 @@ import Vendor.Whole.Dec30.WaysJoins.HurwitzStars
 #print axioms RH.WaysJoins.departure_is_frobenius
 #print axioms RH.WaysJoins.rounder
 #print axioms RH.WaysJoins.rounder_by_three
+#print axioms RH.WaysJoins.across_fourth
+#print axioms RH.WaysJoins.qmat_vec
+#print axioms RH.WaysJoins.carried_eq
+#print axioms RH.WaysJoins.eighth_kept
+#print axioms RH.WaysJoins.eighth_frobenius
+#print axioms RH.WaysJoins.eighth_eigenform
+#print axioms RH.WaysJoins.eighth_washed

@@ -9,19 +9,20 @@ import Vendor.Whole.Nov11.FourD
 
 Tom, 2026-12-30: "see if we can use the mechanism of number theory frobiewus and get to the physics".
 
-Take all Hurwitz quaternions of one norm as the steps from a site. Up to the fourth power they look the same in all directions, whatever the norm, so each such star carries Einstein's weak equation. The first way in which they do not look the same is, norm by norm, a Frobenius trace.
+Take all Hurwitz quaternions of one norm as the steps from a site. Up to the fourth power they look the same in all directions, whatever the norm, so each such star carries Einstein's weak equation. The first way in which they do not look the same is, norm by norm, a coefficient of one cusp form.
 
 **Used by name.** `RH.EichlerHurwitz.sum_S_unit_mul`, `heckeTr`, `heckeTr_eq_zero`, `invDim_checks`; `RH.EichlerLink.eichler_link_one`, `heckeTr_six_two`, `heckeTr_six_three`; `RH.HurwitzWalk.ramanujanAtTwo_of_forms`, `heckeTr_le_of_ramanujan`, `equidistribution_six_three`; `RH.FourD.hurwitz_moment_two`, `hurwitz_moment_four`; `RH.DLadder.Four.card_S_prime'`.
 
 * **`star_round`**, **`einstein_on_star`**, `star_count`: the Hurwitz quaternions of any norm `m` are round to the fourth power, and Einstein's weak equation is one number along each. At an odd prime `p` they are `24 (p + 1)`: the `p + 1` steps of Hecke's operator, each a turned copy of the 24 units.
-* **`departure_is_frobenius`**, `departure`: in the second and the fourth power no star departs from roundness. In the sixth the departure along time, of the star of norm `m`, is `24 a(m)`, with `a(m)` the coefficients of one eigenform of weight 8 on `Γ₀(2)`, at a prime the trace of Frobenius. At 2, the 24 ways, it is `−8`; at 3 it is `12`.
-* **`rounder`**: from Deligne's bound for the forms of level 2 the departure per vector, at an odd prime `p`, on vectors made of length 1, is at most `2√p/(p + 1)`; for the 24 units it is 1. The bound is `RH.GLnGalois.formsRamanujan_of_gln`, from two theorems of constantterm/gln named there.
+* **`departure_is_frobenius`**, `departure`: in the second and the fourth power no star departs from roundness. In the sixth the departure along time, of the star of norm `m`, is `24 a(m)`, with `a(m)` the coefficients of one eigenform of weight 8 on `Γ₀(2)`; `a(2) = −8`, for the 24 ways, and `a(3) = 12`. At an odd prime such a number is the trace of Frobenius (Deligne, not in this file).
+* **`rounder`**: if the forms of level 2 have Deligne's bound (`FormsRamanujan`), the departure per vector, at an odd prime `p`, on vectors made of length 1, is at most `2√p/(p + 1)`; for the 24 units it is 1. `RH.GLnGalois.formsRamanujan_of_gln` supplies the bound from two theorems of constantterm/gln, named there from an accepted Lean proof that is not built here. With nothing assumed it is at most 1 (`heckeTr_prime_le`). Beside it `RH.HurwitzGauge.abs_hurwitzKappa_le_ramanujan`, the same bound for every spin.
 * **`rounder_by_three`**: along the powers of 3 the departure per vector goes to 0, with nothing assumed.
 
-**What it teaches.** A tensor of the second order, and so a metric, its curvature and the stress, is tested by fourth powers, and there Frobenius has no trace: the units keep no tensor of that kind (`invDim 4 = 0`). That is why Einstein's equation comes out exactly on a lattice. Where Frobenius begins is where the lattice begins to show, at the sixth power. That is the first term by which the lattice breaks the symmetry of turns. And the steps at a prime give the symmetry back, at the rate that Ramanujan's bound allows. The main term is Einstein's and the error is a cusp form, as in every count of the tree.
+**What it teaches.** A symmetric tensor is tested by fourth powers, and there the units keep nothing uneven (`invDim 4 = 0`). So on every star the weak equation is the change of an action. That is not why the curvature of the ways is Einstein's. Its action has six factors of direction, and of the five forms that the lattice allows there one is blind to the moves of the sites, and it is Einstein's (computed): that freedom does it, not the missing trace.
+At the sixth power a star of steps first shows the lattice (`RH.FourD.hurwitz_not_isotropic_six`), and so does a scalar wave. A wave of the metric shows it earlier, by a form of the eighth degree: `Splitting.lean`. The steps at an odd prime give the symmetry back, at the rate that Ramanujan's bound allows. The steps at 2 do not: 2 is the lattice's own prime, and its star is always one turned copy of the 24.
 
-**Triviality check.** `star_round` is an average over the 24 units, which turn every star into itself. The link of the sixth power with the form is Eichler's, proved in the tree; that such walks spread as fast as they can is Lubotzky, Phillips and Sarnak's. New is what it says: which power, and that a metric is on the side without a trace.
-**What it is not.** The departure is that of the star of steps, seen along the axis of time. By hand, the whole departure in the sixth power is this one number times one fixed polynomial, since the units on both sides keep only one. How it enters the speed of a wave on the lattice is not worked out here.
+**Triviality check.** `star_round` is an average over the 24 units, which turn every star into itself. The link of the sixth power with the form is Eichler's, proved in the tree; that such walks spread as fast as they can is Lubotzky, Phillips and Sarnak's.
+**What it is not.** The departure is that of the star of steps, seen along the axis of time. The whole departure in the sixth power is this one number times one fixed polynomial (computed; by hand, since the units on both sides keep only one).
 -/
 
 set_option autoImplicit false
@@ -120,7 +121,7 @@ theorem departure (m : ℕ) : (heckeTr 6 m : ℚ) = ∑ x ∈ S m, (64 * qr x 0 
   have t : ((htr x : ℤ) : ℚ) = 2 * qr x 0 := by rw [htr_cast]; simp [qr]
   simp only [RH.LefschetzTau.symTrace]; push_cast; rw [t]; ring
 
-/-- **The first departure of the lattice from the same in all directions is Frobenius.** In the second and the fourth power no star departs, at any norm. In the sixth the departure of the star of norm `m` is `24 a(m)`, with `a(m)` the coefficients of one cusp form of weight 8 on `Γ₀(2)`, an eigenform: at a prime the trace of Frobenius. At 2, the 24 ways, it is `−8`, and at 3 it is `12`. -/
+/-- **The first departure of a star from the same in all directions is a cusp form.** In the second and the fourth power no star departs, at any norm. In the sixth the departure of the star of norm `m` is `24 a(m)`, with `a(m)` the coefficients of one cusp form of weight 8 on `Γ₀(2)`, an eigenform; `a(2) = −8`, for the 24 ways, and `a(3) = 12`. -/
 theorem departure_is_frobenius : (∀ m, heckeTr 2 m = 0 ∧ heckeTr 4 m = 0) ∧
     ∃ g : CuspForm (Gamma0 2) (((6 : ℕ) : ℤ) + 2), IsNormalizedEigenformWt (((6 : ℕ) : ℤ) + 2) 2 g ∧ (∀ m, (heckeTr 6 m : ℂ) = 24 * (qExpansion 1 g).coeff m) ∧ (qExpansion 1 g).coeff 2 = -8 ∧ (qExpansion 1 g).coeff 3 = 12 := by
   refine ⟨fun m => ⟨heckeTr_eq_zero (by norm_num) m, heckeTr_eq_zero (by norm_num) m⟩, ?_⟩
