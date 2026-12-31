@@ -44,9 +44,12 @@ The proof of §3 compares with fixed bounds and loses `e^{−C(n+1)²}`. Measure
 * Together the square of the relative error is at most a constant times `ħ m³⁶ m¹² = ħ m⁴⁸` (`relE_poly`), so `ħ m⁴⁸ → 0` is enough: `m = ħ^(−1/49)`. The power is what the estimates give and has no meaning.
 
 ## 6. The target and what is open in it (`Target.lean`, `Demands.lean`)
-`RootIIJoint`: (1) `N ħ ≥ ħ^(−α)`; (2) every solution is followed by unit states of bounded energy; (3) such states follow nothing but solutions of the field equations. Proved: (1), and (2) without the bound of the energy.
-* **The bound of the energy, on paper.** At the first time `a` the packet has energy `c₀(ħ² ∑ y_j²‖∇_jφ‖² + e^{−2a} ∫ cpl |φ|²)/‖φ‖²`, `c₀ = m/(2L)`; `|p_j| ≤ C/m` and `cpl ≤ C/m` near the path, and the rest is a power of `m` times `ħ`. Afterwards the energy does not increase
-  (`gowdy_energy_antitone`), and the lowest energy is not negative.
+`RootIIJoint`: (1) `N ħ ≥ ħ^(−α)`; (2) every solution is followed by unit states of bounded energy; (3) such states follow nothing but solutions of the field equations. Proved: (1) with `α = 1/49`, and (2) (`everySolution_rate`). Open: (3).
+* **The bound of the energy** (`EnergyStart.lean`, `EnergyFollow.lean`, `EnergyRate.lean`). At the first time `a` the packet has energy `c₀(ħ² ∑ y_j²‖∇_jφ‖² + e^{−2a} ∫ cpl |φ|²)/‖φ‖²`, `c₀ = m/(2L)`; `|p_j| ≤ C/m` and `cpl ≤ C/m` near the path, and the rest is a power of `m` times `ħ`. Afterwards the energy does not increase
+  (`gowdy_energy_antitone`), and the lowest energy is not negative (`energyLe_of_start`). The bound is `4e C² L + 2 e^{−2a} (C + 2)²/L + 1` with the constant `C` of the classical lattice (`energy_start`): it does not depend on `n`, on `ħ` or on the
+  accuracy `η`. For the last the stability lemma is stated with one constant for all accuracies (`exists_lattice_stable`).
+* **(3), on paper, not in Lean.** States of bounded energy that follow `(P, P')` have a kinetic and a gradient energy that may exceed those of the path by a defect. In the field equations the two enter as their difference, and that the defects are
+  equal is the virial theorem for the difference of the state and its path (`d/dt ⟨ξ·p⟩`, with `ξ → 0`). In Lean it needs a cut-off near the path that keeps the states away from the walls of the table.
 
 ## 7. What is not claimed
 * **The converse.** Solutions are followed; nothing says that every path followed by states is a solution. The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the

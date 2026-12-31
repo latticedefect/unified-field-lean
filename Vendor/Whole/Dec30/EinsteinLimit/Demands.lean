@@ -4,8 +4,10 @@ import Vendor.Whole.Dec30.EinsteinLimit.RateLimit
 /-!
 # What is proved of `RootIIJoint`
 
-**`rootIIJoint_rate`**: demand (1), the number of points is at least a power of `1/ħ`, with the power `1/49`; and demand (2) without the bound of the energy: on that number of points the lattices follow every Gowdy solution of Einstein's vacuum
-equations in the table.
+* **`everySolution_rate`**: demand (2) on `⌈ħ^(−1/49)⌉` points: every Gowdy solution of Einstein's vacuum equations in the table is followed by unit states of bounded energy, for every wave system, all observables and all evolutions.
+* **`rootIIJoint_rate`**: demands (1) and (2) of `RootIIJoint`, with no hypothesis: `N ħ ≥ ħ^(−1/49)`, and every solution followed.
+
+Its third demand, `OnlySolutions`, that states of bounded energy follow nothing else, is open.
 -/
 
 set_option autoImplicit false
@@ -31,13 +33,28 @@ theorem exists_obs_flows (T : WaveSystem ℕ) {L : ℝ} (hL : 0 < L) : ∃ (f : 
   choose V hV using key
   exact ⟨f, V, hf, fun ħ hħ n => hV ħ n hħ⟩
 
-/-- **Demand (1), and demand (2) without the bound of the energy.** -/
+/-- **Every Gowdy solution of Einstein's vacuum equations in the table is followed by unit states of bounded energy**, on `⌈ħ^(−1/49)⌉` points: the second demand of `RootIIJoint`. -/
+theorem everySolution_rate {κ : Type*} (T : WaveSystem κ) {L : ℝ} (hL : 0 < L) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : EverySolution T L f V ptsN := by
+  intro P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' _ hvac h0 ⟨g, hg⟩
+  by_cases hle : τ₀ ≤ τ₁
+  swap
+  · exact ⟨fun ħ => vac T (ptsN ħ + 1) (eps_nonneg (gRen (fun _ _ => 1) ħ) (ptsN ħ) 0), fun ħ _ => norm_vac T _ _, ⟨0, .of_forall fun ħ τ hτ => absurd (hτ.1.trans hτ.2) hle⟩,
+      fun τ hτ => absurd (hτ.1.trans hτ.2) hle⟩
+  have hW : IsWave L T0 fun r => ((g • gowdyPt P P' (Gowdy.pt r.1 r.2) : ℍ) : ℂ) := isWave_smul g (isWave_of_vacuum hP hP' hl pP pP' hvac)
+  obtain ⟨E, hE⟩ := ptsN_choice_energy hL hW h0 hle fun t ht θ => coe_mem_tileC.2 (hg t ht θ)
+  obtain ⟨x, h1, h2, h3⟩ := states_of_metric hL tendsto_ptsN T f V hV hW h0 (fun ħ x => ∀ τ ∈ Icc τ₀ τ₁, EnergyLe T L ħ (ptsN ħ) τ E (V ħ (ptsN ħ) τ 0 x)) fun η hη => by
+    filter_upwards [self_mem_nhdsWithin, hE η hη] with ħ hħ hF
+    exact hF T (V ħ (ptsN ħ)) (hV ħ hħ (ptsN ħ))
+  exact ⟨x, fun ħ _ => h1 ħ, ⟨E, h2⟩, h3⟩
+
+/-- **Demands (1) and (2), with observables and an evolution that exist.** -/
 theorem rootIIJoint_rate (T : WaveSystem ℕ) {L : ℝ} (hL : 0 < L) : ∃ (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)) (N : ℝ → ℕ),
-    Separating f ∧ (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) ∧ (∃ α : ℝ, 0 < α ∧ ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ħ ^ (-α) ≤ N ħ) ∧
-      ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
+    Separating f ∧ (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) ∧ (∃ α : ℝ, 0 < α ∧ ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ħ ^ (-α) ≤ N ħ) ∧ EverySolution T L f V N := by
   obtain ⟨f, V, hf, hV⟩ := exists_obs_flows T hL
-  exact ⟨f, V, ptsN, hf, hV, ⟨1 / 49, by norm_num, .of_forall ptsN_ge⟩, einstein_limit_rate hL T f V hV⟩
+  exact ⟨f, V, ptsN, hf, hV, ⟨1 / 49, by norm_num, .of_forall ptsN_ge⟩, everySolution_rate T hL f V hV⟩
 
 end RH.GravityLaw.EinsteinLimit
 
+#print axioms RH.GravityLaw.EinsteinLimit.everySolution_rate
 #print axioms RH.GravityLaw.EinsteinLimit.rootIIJoint_rate

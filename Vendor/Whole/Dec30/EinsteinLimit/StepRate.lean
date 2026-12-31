@@ -126,7 +126,7 @@ theorem gI_pos {N : ℕ} {Q : (Fin N → ℂ) → ℝ} {c : ℝ} (h : IsForm2 Q 
   rw [this]
   exact NeZero.pos _
 
-/-- **Along a `RayPath` with bounded data the lattice follows the centre**, with the relative error `δ`. -/
+/-- **Along a `RayPath` with bounded data the lattice follows the centre**, with the relative error `δ`; at the start the state is the normed packet. -/
 theorem follow_rayPath_rel {n : ℕ} {L t₀ t₁ ħ A W₀ C₃ c r B δ : ℝ} (hL : 0 < L) (h01 : t₀ ≤ t₁) (hħ : 0 < ħ) (hħ1 : ħ ≤ 1) {χ : (Fin (n + 1) → ℂ) → ℝ} (hχ : Cut r B χ) (hr : 0 < r) (hr1 : r ≤ 1)
     {κ : Type*} (T : WaveSystem κ) {V : ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)} (hV : IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n V) {u : ℝ → Data (n + 1)}
     (hA : 1 ≤ A) (hW : 0 ≤ W₀) (hC : 0 ≤ C₃) (hc : 0 < c)
@@ -134,7 +134,7 @@ theorem follow_rayPath_rel {n : ℕ} {L t₀ t₁ ħ A W₀ C₃ c r B δ : ℝ}
       Ray (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (u t).2.2.2.2 u'.2.2.2.2 (u t).2.2.1 u'.2.2.1 (u t).2.2.2.1 u'.2.2.2.1 u'.1 u'.2.1 ∧ DataBound A c r C₃ (u t) u' ∧ Real.exp (-2 * t) ≤ W₀)
     (hħr : 8 * Real.exp 1 * (((n + 1 : ℕ) : ℝ) + 1) * ħ ≤ c * r ^ 2) (hrN : 8 * ((n + 1 : ℕ) : ℝ) * r ≤ 1)
     (hδ : 0 ≤ δ) (hδE : relE (n + 1) (resK ((Fintype.card (Fin (n + 1) × Bool) : ℕ) : ℝ) (((n : ℝ) + 1) / (2 * L)) A W₀ C₃ B) c ħ ≤ δ ^ 2) :
-    ∃ x : HN (n + 1), ‖x‖ = 1 ∧ ∀ t ∈ Icc t₀ t₁, (∃ α : ℂ, ‖V t 0 x - α • pkS ħ hχ (u t)‖ ^ 2 ≤ 6 * δ * (t₁ - t₀)) ∧
+    ∃ x : HN (n + 1), ‖x‖ = 1 ∧ (0 < ‖pkS ħ hχ (u t₀)‖ ∧ V t₀ 0 x = ((‖pkS ħ hχ (u t₀)‖⁻¹ : ℝ) : ℂ) • pkS ħ hχ (u t₀)) ∧ ∀ t ∈ Icc t₀ t₁, (∃ α : ℂ, ‖V t 0 x - α • pkS ħ hχ (u t)‖ ^ 2 ≤ 6 * δ * (t₁ - t₀)) ∧
       ∀ η, r ≤ η → ‖indV (measurableSet_far η (u t).2.2.2.2) (V t 0 x)‖ ^ 2 ≤ 6 * δ * (t₁ - t₀) := by
   set φ : ℝ → HN (n + 1) := fun t => pkS ħ hχ (u t) with hφ
   have hne : ∀ t ∈ Icc t₀ t₁, φ t ≠ 0 := fun t ht h0 => by
@@ -150,7 +150,11 @@ theorem follow_rayPath_rel {n : ℕ} {L t₀ t₁ ħ A W₀ C₃ c r B δ : ℝ}
   have hφ0 : 0 < ‖φ t₀‖ := norm_pos_iff.2 (hne t₀ ht₀)
   set y₀ : HN (n + 1) := ((‖φ t₀‖⁻¹ : ℝ) : ℂ) • φ t₀ with hy₀
   have ny₀ : ‖y₀‖ = 1 := by rw [hy₀, norm_smul, Complex.norm_real, norm_inv, norm_norm, inv_mul_cancel₀ hφ0.ne']
-  refine ⟨V 0 t₀ y₀, by rw [LinearIsometryEquiv.norm_map, ny₀], fun t ht => ?_⟩
+  have hinit : V t₀ 0 (V 0 t₀ y₀) = ((‖φ t₀‖⁻¹ : ℝ) : ℂ) • φ t₀ := by
+    have e := congrArg (fun S : HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1) => S y₀) (hV.comp t₀ 0 t₀)
+    rw [hV.refl] at e
+    exact e
+  refine ⟨V 0 t₀ y₀, by rw [LinearIsometryEquiv.norm_map, ny₀], ⟨hφ0, hinit⟩, fun t ht => ?_⟩
   have step : ∀ s : ℝ, ∃ φ' h R : HN (n + 1), s ∈ Icc t₀ t₁ → HasDerivAt φ φ' s ∧ φ' = -(Complex.I * ((rate L (gRen (fun _ _ => 1) ħ) (cCl ħ) n s : ℝ) : ℂ)) • h + R ∧
       (⟪φ s, h⟫_ℂ).im = 0 ∧
       HasDerivAt (fun r => ⟪φ r, V r 0 (V 0 t₀ y₀)⟫_ℂ) (⟪φ', V s 0 (V 0 t₀ y₀)⟫_ℂ + -Complex.I * ((rate L (gRen (fun _ _ => 1) ħ) (cCl ħ) n s : ℂ) *
@@ -165,10 +169,6 @@ theorem follow_rayPath_rel {n : ℕ} {L t₀ t₁ ħ A W₀ C₃ c r B δ : ℝ}
       exact mul_le_mul_of_nonneg_right hδE (sq_nonneg _)
     · exact ⟨0, 0, 0, fun h => absurd h hs⟩
   choose φ' h R hstep using step
-  have hinit : V t₀ 0 (V 0 t₀ y₀) = ((‖φ t₀‖⁻¹ : ℝ) : ℂ) • φ t₀ := by
-    have e := congrArg (fun S : HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1) => S y₀) (hV.comp t₀ 0 t₀)
-    rw [hV.refl] at e
-    exact e
   obtain ⟨α, hα⟩ := track_rel (φ := φ) (φ' := φ') (h := h) (R := R) (y := fun s => V s 0 (V 0 t₀ y₀)) (ρ := fun s => rate L (gRen (fun _ _ => 1) ħ) (cCl ħ) n s)
     (l := fun s => lamN T (n + 1) 0 (eps (gRen (fun _ _ => 1) ħ) n s)) (fun s hs => (hstep s hs).1) (fun s hs => (hstep s hs).2.1) (fun s hs => (hstep s hs).2.2.1)
     (fun s hs => (hstep s hs).2.2.2.1) (fun s => by rw [LinearIsometryEquiv.norm_map, LinearIsometryEquiv.norm_map, ny₀]) hδ

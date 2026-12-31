@@ -13,7 +13,7 @@ satisfies
 2. `EverySolution`: every periodic Gowdy metric that solves Einstein's vacuum equations is followed by unit states of bounded energy, in every smeared field at every time of an interval in which its points stay in one open copy of the table;
 3. `OnlySolutions`: if unit states of bounded energy follow a periodic metric of class `C²` inside the table, then `P` and `P'` solve Einstein's field equations.
 
-**It is a proposition, not a theorem.** Proved: `rootIIJoint_rate` (`Demands.lean`), that is (1) with `α = 1/49`, and (2) without the bound of the energy. With the evolution frozen (2) fails (`not_everySolution_frozen`).
+**It is a proposition, not a theorem.** Proved: `rootIIJoint_rate` (`Demands.lean`), that is (1) with `α = 1/49`, and (2). Open: (3). With the evolution frozen (2) fails (`not_everySolution_frozen`).
 
 **Why `ħ` runs to `0` with the points** (Tom, 30 December: "e=hv and I wouldn't call it light down there its flip bits", "h / pi is the flip", "its the minimum quantum of action"). At a fixed `ħ`, with the points taken to infinity, only
 flip bits are left. For light the hand is `−ħ` or `+ħ` with nothing between, so the flip `h/π = 2ħ` is the smallest change of action it can make. That is his picture. In the Lean: light has exactly two hands, of helicity `±1`

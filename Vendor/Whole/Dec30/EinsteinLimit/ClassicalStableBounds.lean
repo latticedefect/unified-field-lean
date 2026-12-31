@@ -38,12 +38,14 @@ theorem IsWave.exists_norm_le (hZ : IsWave L T0 Z) (hσ : T0 < σ) (hστ : σ �
   exact ⟨B, hB0, fun n t ht j => hB (t, pt L n j) ⟨ht, pt_mem hL j⟩⟩
 
 /-- **The lattice solution near a Gowdy wave, with uniform bounds.** -/
-theorem exists_lattice_bounds (hL : 0 < L) (hσ : T0 < σ) (hστ : σ < τ) (hZ : IsWave L T0 Z) {η : ℝ} (hη : 0 < η) :
-    ∃ μ A D : ℝ, 0 < μ ∧ 1 ≤ A ∧ 1 ≤ D ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, 1 ≤ dens L n ∧ D / dens L n ≤ 1 ∧ D / dens L n ≤ μ / 2 ∧
+theorem exists_lattice_bounds (hL : 0 < L) (hσ : T0 < σ) (hστ : σ < τ) (hZ : IsWave L T0 Z) :
+    ∃ μ A D : ℝ, 0 < μ ∧ 1 ≤ A ∧ 1 ≤ D ∧ ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ, ∀ n ≥ n₀, 1 ≤ dens L n ∧ D / dens L n ≤ 1 ∧ D / dens L n ≤ μ / 2 ∧
       ∃ (z : ℝ → Fin (n + 1) → ℍ) (a b : ℝ → Fin (n + 1) → ℝ), LatticeBounds L n σ τ μ A D z a b ∧
         ∀ t ∈ Icc σ τ, ∀ j : Fin (n + 1), ‖((z t j : ℍ) : ℂ) - Z (t, j * (L / (n + 1)))‖ < η := by
   obtain ⟨μ, M, hμ, hM, hs⟩ := sampled_of_wave hZ hL hσ hστ.le
   obtain ⟨B, hB0, hB⟩ := hZ.exists_norm_le hσ hστ.le hL
+  have hAμ : 0 ≤ (M + 1) / μ := by positivity
+  refine ⟨μ / 2, 1 + B + (M + 1) / μ, M + 3, by positivity, by linarith, by linarith, fun η hη => ?_⟩
   obtain ⟨R, hR⟩ : ∃ R, R = min (min μ 1) η := ⟨_, rfl⟩
   have hR0 : 0 < R := by rw [hR]; exact lt_min (lt_min hμ one_pos) hη
   have hRμ : R ≤ μ := by rw [hR]; exact (min_le_left _ _).trans (min_le_left _ _)
@@ -51,8 +53,7 @@ theorem exists_lattice_bounds (hL : 0 < L) (hσ : T0 < σ) (hστ : σ < τ) (hZ
   have hRη : R ≤ η := by rw [hR]; exact min_le_right _ _
   obtain ⟨n₀, hn₀⟩ := exists_large hL hμ hM hR0 ((1 + Real.exp τ ^ 2) * gap L σ τ μ M)
   obtain ⟨n₁, hn₁⟩ := exists_large (μ := μ / 2) (M := M + 3) hL (by positivity) (by linarith) hR0 0
-  have hAμ : 0 ≤ (M + 1) / μ := by positivity
-  refine ⟨μ / 2, 1 + B + (M + 1) / μ, M + 3, by positivity, by linarith, by linarith, max n₀ n₁, fun n hn => ?_⟩
+  refine ⟨max n₀ n₁, fun n hn => ?_⟩
   obtain ⟨c1, c2, c3, c4⟩ := hn₀ n ((le_max_left _ _).trans hn)
   obtain ⟨-, e2, e3, -⟩ := hn₁ n ((le_max_right _ _).trans hn)
   have hN : 0 < dens L n := by linarith

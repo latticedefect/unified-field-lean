@@ -234,32 +234,30 @@ theorem expect_follow {L : ℝ} (hL : 0 < L) {n : ℕ} {f : ℕ → Obs} {v : �
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast; field_simp
 
-/-- **A choice of the number of points that serves every wave map in the table satisfies `ClassicalLimit`.** -/
-theorem classicalLimit_of_choice {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : Tendsto N (𝓝[>] 0) atTop)
-    (hchoice : ∀ {Z : ℝ × ℝ → ℂ} {T0 a b : ℝ}, IsWave L T0 Z → T0 < a → a ≤ b → (∀ t ∈ Icc a b, ∀ θ, Z (t, θ) ∈ tileC) → ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), Fol.{u} L (N ħ) ħ a b Z η)
-    {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
-    (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
+/-- **States that sit on a wave map with any accuracy give its fields in the limit.** At each accuracy the states may have a further property `Good`; then the states that are chosen have it too, for small `ħ`. -/
+theorem states_of_follow {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : Tendsto N (𝓝[>] 0) atTop) {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) {w : ℝ × ℝ → ℍ} {T0 τ₀ τ₁ : ℝ} (hW : IsWave L T0 fun r => (w r : ℂ)) (h0 : T0 < τ₀)
+    (Good : ∀ ħ, HN (N ħ + 1) → Prop) (hall : ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ∃ x : HN (N ħ + 1), ‖x‖ = 1 ∧
+      (∀ t ∈ Icc τ₀ τ₁, ‖indV (measurableSet_far η (smp L (N ħ) (fun r => (w r : ℂ)) t)) (V ħ (N ħ) t 0 x)‖ ≤ η) ∧ Good ħ x) :
+    ∃ x : ∀ ħ, HN (N ħ + 1), (∀ ħ, ‖x ħ‖ = 1) ∧ (∀ᶠ ħ in 𝓝[>] (0 : ℝ), Good ħ (x ħ)) ∧ ∀ τ ∈ Icc τ₀ τ₁, ∀ (v : ℕ) (h : Test L),
+      Tendsto (fun ħ => ⟪x ħ, (latGowdy T L ħ (N ħ) f (V ħ (N ħ))).W τ v h (x ħ)⟫_ℂ) (𝓝[>] 0) (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (w (τ, θ)) : ℝ) : ℂ) * Complex.I))) := by
   classical
-  intro P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' _ hvac h0 ⟨g, hg⟩
-  by_cases hle : τ₀ ≤ τ₁
-  swap
-  · exact ⟨fun ħ => vac T (N ħ + 1) (eps_nonneg (gRen (fun _ _ => 1) ħ) (N ħ) 0), fun ħ _ => norm_vac T _ _, fun τ hτ => absurd (hτ.1.trans hτ.2) hle⟩
-  -- the solution as a wave map in the table
-  set w : ℝ × ℝ → ℍ := fun r => g • gowdyPt P P' (Gowdy.pt r.1 r.2) with hw
-  have hW : IsWave L T0 fun r => (w r : ℂ) := isWave_smul g (isWave_of_vacuum hP hP' hl pP pP' hvac)
-  have hin : ∀ t ∈ Icc τ₀ τ₁, ∀ θ, (w (t, θ) : ℂ) ∈ tileC := fun t ht θ => coe_mem_tileC.2 (hg t ht θ)
-  have hall := hchoice hW h0 hle hin
   -- states that follow it better and better
-  obtain ⟨m, hm, hmF⟩ := diagonal_nat (P := fun _ k ħ => Fol.{u} L (N ħ) ħ τ₀ τ₁ (fun r => (w r : ℂ)) (1 / ((k : ℝ) + 1))) fun _ => ⟨0, fun k _ => hall _ (by positivity)⟩
+  obtain ⟨m, hm, hmF⟩ := diagonal_nat (P := fun _ k ħ => ∃ x : HN (N ħ + 1), ‖x‖ = 1 ∧
+      (∀ t ∈ Icc τ₀ τ₁, ‖indV (measurableSet_far (1 / ((k : ℝ) + 1)) (smp L (N ħ) (fun r => (w r : ℂ)) t)) (V ħ (N ħ) t 0 x)‖ ≤ 1 / ((k : ℝ) + 1)) ∧ Good ħ x) fun _ => ⟨0, fun k _ => hall _ (by positivity)⟩
   have hmF := hmF 0
-  set x : ∀ ħ : ℝ, HN (N ħ + 1) := fun ħ => if hh : 0 < ħ ∧ Fol.{u} L (N ħ) ħ τ₀ τ₁ (fun r => (w r : ℂ)) (1 / ((m ħ : ℝ) + 1)) then
-    Classical.choose (hh.2 T (V ħ (N ħ)) (hV ħ hh.1 (N ħ))) else vac T (N ħ + 1) (eps_nonneg (gRen (fun _ _ => 1) ħ) (N ħ) 0) with hx
+  set x : ∀ ħ : ℝ, HN (N ħ + 1) := fun ħ => if hh : ∃ x : HN (N ħ + 1), ‖x‖ = 1 ∧
+      (∀ t ∈ Icc τ₀ τ₁, ‖indV (measurableSet_far (1 / ((m ħ : ℝ) + 1)) (smp L (N ħ) (fun r => (w r : ℂ)) t)) (V ħ (N ħ) t 0 x)‖ ≤ 1 / ((m ħ : ℝ) + 1)) ∧ Good ħ x then
+    Classical.choose hh else vac T (N ħ + 1) (eps_nonneg (gRen (fun _ _ => 1) ħ) (N ħ) 0) with hx
   have nx : ∀ ħ, ‖x ħ‖ = 1 := fun ħ => by
     simp only [hx]
     split_ifs with hh
-    · exact (Classical.choose_spec (hh.2 T (V ħ (N ħ)) (hV ħ hh.1 (N ħ)))).1
+    · exact (Classical.choose_spec hh).1
     · exact norm_vac T _ _
-  refine ⟨x, fun ħ _ => nx ħ, fun τ hτ v h => ?_⟩
+  refine ⟨x, nx, ?_, fun τ hτ v h => ?_⟩
+  · filter_upwards [hmF] with ħ hh
+    simp only [hx, dif_pos hh]
+    exact (Classical.choose_spec hh).2.2
   have hτ0 : T0 < τ := h0.trans_le hτ.1
   -- the solution at the time `τ`
   have hwc : Continuous fun θ => w (τ, θ) := by
@@ -268,13 +266,10 @@ theorem classicalLimit_of_choice {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : 
     exact ((hW.smooth (τ, θ) hτ0).continuousAt).comp (f := fun θ : ℝ => (τ, θ)) (by fun_prop)
   have hhc : Continuous h.1 := h.2.1.continuous
   set Φ : ℕ → ℝ := fun n => ∑ j : Fin (n + 1), L / ((n : ℝ) + 1) * (h.1 (j * (L / (n + 1))) * (f v).1 (w (τ, j * (L / (n + 1))))) with hΦ
-  have hint : (∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ))) = ∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (w (τ, θ)) :=
-    intervalIntegral.integral_congr fun θ _ => by simp only [hw]; rw [(f v).2 g]
-  have hΦlim : Tendsto (fun ħ => Φ (N ħ)) (𝓝[>] 0) (𝓝 (∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ)))) := by
-    rw [hint]
+  have hΦlim : Tendsto (fun ħ => Φ (N ħ)) (𝓝[>] 0) (𝓝 (∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (w (τ, θ)))) := by
     exact (tendsto_riemann hL (hhc.mul ((f v).1.continuous.comp hwc))).comp hN
   have hexp : Tendsto (fun ħ => Complex.exp ((Φ (N ħ) : ℂ) * Complex.I)) (𝓝[>] 0)
-      (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ)) : ℝ) : ℂ) * Complex.I))) :=
+      (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (w (τ, θ)) : ℝ) : ℂ) * Complex.I))) :=
     ((Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)).tendsto _).comp hΦlim
   -- the expectation against the solution
   obtain ⟨H, hH⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := L)).exists_bound_of_continuousOn hhc.continuousOn
@@ -286,10 +281,9 @@ theorem classicalLimit_of_choice {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : 
       (tendsto_one_div_add_atTop_nhds_zero_nat.comp hm).eventually (gt_mem_nhds (show 0 < min η₀ (ε / 8) by positivity))
     filter_upwards [self_mem_nhdsWithin, hmF, hmη] with ħ hħ hF hsmall
     have hħ : 0 < ħ := hħ
-    have hh : 0 < ħ ∧ Fol.{u} L (N ħ) ħ τ₀ τ₁ (fun r => (w r : ℂ)) (1 / ((m ħ : ℝ) + 1)) := ⟨hħ, hF⟩
     have hxs : ∀ t ∈ Icc τ₀ τ₁, ‖indV (measurableSet_far (1 / ((m ħ : ℝ) + 1)) (smp L (N ħ) (fun r => (w r : ℂ)) t)) (V ħ (N ħ) t 0 (x ħ))‖ ≤ 1 / ((m ħ : ℝ) + 1) := by
-      have := (Classical.choose_spec (hh.2 T (V ħ (N ħ)) (hV ħ hh.1 (N ħ)))).2
-      simp only [hx, dif_pos hh]
+      have := (Classical.choose_spec hF).2.1
+      simp only [hx, dif_pos hF]
       exact this
     have hflow := hV ħ hħ (N ħ)
     have e1 : ⟪x ħ, (latGowdy T L ħ (N ħ) f (V ħ (N ħ))).W τ v h (x ħ)⟫_ℂ = ⟪V ħ (N ħ) τ 0 (x ħ), phaseOp (smear L (fun _ => f) (N ħ) v h) (V ħ (N ħ) τ 0 (x ħ))⟫_ℂ := by
@@ -313,6 +307,40 @@ theorem classicalLimit_of_choice {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : 
   have h6 := hdiff.add hexp
   rw [zero_add] at h6
   exact h6.congr fun ħ => sub_add_cancel _ _
+
+/-- The states of a Gowdy metric in the table, from states that sit on the wave map. -/
+theorem states_of_metric {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : Tendsto N (𝓝[>] 0) atTop) {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) {P P' : Coord 2 → ℝ} {T0 τ₀ τ₁ : ℝ} {g : W} (hW : IsWave L T0 fun r => ((g • gowdyPt P P' (Gowdy.pt r.1 r.2) : ℍ) : ℂ))
+    (h0 : T0 < τ₀) (Good : ∀ ħ, HN (N ħ + 1) → Prop) (hall : ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ∃ x : HN (N ħ + 1), ‖x‖ = 1 ∧
+      (∀ t ∈ Icc τ₀ τ₁, ‖indV (measurableSet_far η (smp L (N ħ) (fun r => ((g • gowdyPt P P' (Gowdy.pt r.1 r.2) : ℍ) : ℂ)) t)) (V ħ (N ħ) t 0 x)‖ ≤ η) ∧ Good ħ x) :
+    ∃ x : ∀ ħ, HN (N ħ + 1), (∀ ħ, ‖x ħ‖ = 1) ∧ (∀ᶠ ħ in 𝓝[>] (0 : ℝ), Good ħ (x ħ)) ∧ ∀ τ ∈ Icc τ₀ τ₁, ∀ (v : ℕ) (h : Test L),
+      Tendsto (fun ħ => ⟪x ħ, (latGowdy T L ħ (N ħ) f (V ħ (N ħ))).W τ v h (x ħ)⟫_ℂ) (𝓝[>] 0)
+        (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ)) : ℝ) : ℂ) * Complex.I))) := by
+  obtain ⟨x, h1, h2, h3⟩ := states_of_follow hL hN T f V hV (w := fun r => g • gowdyPt P P' (Gowdy.pt r.1 r.2)) hW h0 Good hall
+  refine ⟨x, h1, h2, fun τ hτ v h => ?_⟩
+  have hint : (∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ))) = ∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (g • gowdyPt P P' (Gowdy.pt τ θ)) :=
+    intervalIntegral.integral_congr fun θ _ => by show _ * _ = _ * _; rw [(f v).2 g]
+  rw [hint]
+  exact h3 τ hτ v h
+
+/-- **A choice of the number of points that serves every wave map in the table satisfies `ClassicalLimit`.** -/
+theorem classicalLimit_of_choice {L : ℝ} (hL : 0 < L) {N : ℝ → ℕ} (hN : Tendsto N (𝓝[>] 0) atTop)
+    (hchoice : ∀ {Z : ℝ × ℝ → ℂ} {T0 a b : ℝ}, IsWave L T0 Z → T0 < a → a ≤ b → (∀ t ∈ Icc a b, ∀ θ, Z (t, θ) ∈ tileC) → ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), Fol.{u} L (N ħ) ħ a b Z η)
+    {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
+  classical
+  intro P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' _ hvac h0 ⟨g, hg⟩
+  by_cases hle : τ₀ ≤ τ₁
+  swap
+  · exact ⟨fun ħ => vac T (N ħ + 1) (eps_nonneg (gRen (fun _ _ => 1) ħ) (N ħ) 0), fun ħ _ => norm_vac T _ _, fun τ hτ => absurd (hτ.1.trans hτ.2) hle⟩
+  -- the solution as a wave map in the table
+  have hW : IsWave L T0 fun r => ((g • gowdyPt P P' (Gowdy.pt r.1 r.2) : ℍ) : ℂ) := isWave_smul g (isWave_of_vacuum hP hP' hl pP pP' hvac)
+  have hall := hchoice hW h0 hle fun t ht θ => coe_mem_tileC.2 (hg t ht θ)
+  obtain ⟨x, h1, -, h3⟩ := states_of_metric hL hN T f V hV hW h0 (fun _ _ => True) fun η hη => by
+    filter_upwards [self_mem_nhdsWithin, hall η hη] with ħ hħ hF
+    obtain ⟨x, a, b⟩ := hF T (V ħ (N ħ)) (hV ħ hħ (N ħ))
+    exact ⟨x, a, b, trivial⟩
+  exact ⟨x, fun ħ _ => h1 ħ, h3⟩
 
 /-- **Every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices.** For every length `L` there is a number of points `N ħ`, tending to infinity as `ħ → 0`, such that for every wave system, all observables `f`
 and all solutions `V` of the Schrödinger equation of the lattice with Planck's constant `ħ` and no renormalisation, the lattices with `N ħ + 1` points satisfy `Root.ClassicalLimit`: every Gowdy metric that solves Einstein's

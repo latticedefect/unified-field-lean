@@ -266,10 +266,11 @@ theorem energy_le_sum (hB : LatticeBounds L n σ τ μ A D z a b) (hN : 1 ≤ de
 
 /-- **The linearised classical lattice near a Gowdy wave grows at most like `(n + 1)²`**, on every compact interval of times,
     with a constant that does not depend on the number of points. -/
-theorem exists_lattice_stable {L T0 σ τ : ℝ} (hL : 0 < L) (hσ : T0 < σ) (hστ : σ < τ) {Z : ℝ × ℝ → ℂ} (hZ : IsWave L T0 Z) {η : ℝ} (hη : 0 < η) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (z : ℝ → Fin (n + 1) → ℍ) (a b : ℝ → Fin (n + 1) → ℝ), IsLatticeWaveMap L n σ τ z a b ∧
+theorem exists_lattice_stable {L T0 σ τ : ℝ} (hL : 0 < L) (hσ : T0 < σ) (hστ : σ < τ) {Z : ℝ × ℝ → ℂ} (hZ : IsWave L T0 Z) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ η : ℝ, 0 < η → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (z : ℝ → Fin (n + 1) → ℍ) (a b : ℝ → Fin (n + 1) → ℝ), IsLatticeWaveMap L n σ τ z a b ∧
       (∀ t ∈ Icc σ τ, ∀ j : Fin (n + 1), ‖((z t j : ℍ) : ℂ) - Z (t, j * (L / (n + 1)))‖ < η) ∧
       (∀ t ∈ Icc σ τ, ∀ j, |a t j| ≤ C ∧ |b t j| ≤ C) ∧
+      (∀ t ∈ Icc σ τ, ∀ j, ‖((z t (finRotate (n + 1) j) : ℍ) : ℂ) - z t j‖ ≤ C / ((n : ℝ) + 1)) ∧
       ∀ u π : ℝ → Fin (n + 1) × Bool → ℝ,
         (∀ t ∈ Icc σ τ, ∀ i, HasDerivWithinAt (fun s => u s i)
           (Matrix.mulVec (cK (((n : ℝ) + 1) / (2 * L)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))) (u t) i +
@@ -278,7 +279,7 @@ theorem exists_lattice_stable {L T0 σ τ : ℝ} (hL : 0 < L) (hσ : T0 < σ) (h
           (-(Matrix.mulVec (cW (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t))) (u t) i +
             Matrix.mulVec (Matrix.transpose (cK (((n : ℝ) + 1) / (2 * L)) (cz (z t)) (momW (((n : ℝ) + 1) / (2 * L)) (z t) (a t) (b t)))) (π t) i)) (Icc σ τ) t) →
         ∀ t ∈ Icc σ τ, ∑ i, (u t i ^ 2 + π t i ^ 2) ≤ C * ((n : ℝ) + 1) ^ 2 * ∑ i, (u σ i ^ 2 + π σ i ^ 2) := by
-  obtain ⟨μ, A, D, hμ, hA, hD, n₀, h⟩ := exists_lattice_bounds hL hσ hστ hZ hη
+  obtain ⟨μ, A, D, hμ, hA, hD, h⟩ := exists_lattice_bounds hL hσ hστ hZ
   have hA0 : 0 ≤ A := by linarith
   have hD0 : 0 ≤ D := by linarith
   set G := lowC μ A * varG σ τ μ A D * highC σ A / L ^ 2 with hG
@@ -286,9 +287,13 @@ theorem exists_lattice_stable {L T0 σ τ : ℝ} (hL : 0 < L) (hσ : T0 < σ) (h
   have hvar : 0 ≤ varG σ τ μ A D := (Real.exp_pos _).le
   have hhigh : 0 ≤ highC σ A := by unfold highC; positivity
   have hG0 : 0 ≤ G := by positivity
-  refine ⟨1 + A + G, by linarith, n₀, fun n hn => ?_⟩
+  have hDL : 0 ≤ D * L := by positivity
+  refine ⟨1 + A + G + D * L, by linarith, fun η hη => ?_⟩
+  obtain ⟨n₀, h⟩ := h η hη
+  refine ⟨n₀, fun n hn => ?_⟩
   obtain ⟨c1, c2, c3, z, a, b, hB, hnear⟩ := h n hn
-  refine ⟨z, a, b, hB.map, hnear, fun t ht j => ⟨(hB.a_le t ht j).trans (by linarith), (hB.b_le t ht j).trans (by linarith)⟩, fun u π hu hπ t ht => ?_⟩
+  refine ⟨z, a, b, hB.map, hnear, fun t ht j => ⟨(hB.a_le t ht j).trans (by linarith), (hB.b_le t ht j).trans (by linarith)⟩, fun t ht j => (hB.next t ht j).le.trans ?_, fun u π hu hπ t ht => ?_⟩
+  · rw [dens, div_div_eq_mul_div]; exact div_le_div_of_nonneg_right (by linarith) (by positivity)
   have hv : IsVariation L n σ τ z a b u π := ⟨hu, hπ⟩
   have hS : 0 ≤ ∑ i, (u σ i ^ 2 + π σ i ^ 2) := Finset.sum_nonneg fun i _ => by positivity
   have s1 := sum_le_energy (u := u) (v := π) hB hμ c1 ht
@@ -296,7 +301,7 @@ theorem exists_lattice_stable {L T0 σ τ : ℝ} (hL : 0 < L) (hσ : T0 < σ) (h
   have s3 := mul_le_mul_of_nonneg_left (energy_le_sum (u := u) (v := π) hB c1 (left_mem_Icc.2 hστ.le)) (mul_nonneg hlow hvar)
   calc ∑ i, (u t i ^ 2 + π t i ^ 2) ≤ lowC μ A * varG σ τ μ A D * (highC σ A * dens L n ^ 2 * ∑ i, (u σ i ^ 2 + π σ i ^ 2)) := by linarith
     _ = G * (((n : ℝ) + 1) ^ 2 * ∑ i, (u σ i ^ 2 + π σ i ^ 2)) := by rw [hG, dens]; field_simp
-    _ ≤ (1 + A + G) * (((n : ℝ) + 1) ^ 2 * ∑ i, (u σ i ^ 2 + π σ i ^ 2)) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    _ ≤ (1 + A + G + D * L) * (((n : ℝ) + 1) ^ 2 * ∑ i, (u σ i ^ 2 + π σ i ^ 2)) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     _ = _ := by ring
 
 end RH.GravityLaw.EinsteinLimit
