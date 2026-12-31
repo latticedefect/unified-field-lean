@@ -17135,3 +17135,22 @@ Tom, 2026-12-31: "Prove it", "we have e8 everyehwere", "just search".
 **Triviality.** That `Λ³` of three families is one-dimensional, and `E₆`'s cubic unique, is known; so is the massless family of an antisymmetric coupling. New in the tree: the signs, and the proof on its roots by raising, with no list of the 1620 triples. The statement, by enumeration, is in emad-ii/physics (`Reflection/`).
 
 **Not here.** Several Higgs values with different charges at once; loops; that nature's matter is this 27.
+## 650. The Euler factor of the epoch curve at an odd power of the denominator is `1`, 2026-12-31
+
+Tom, 2026-12-31: "prove the additive factor at the odd powers".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/OddCusps.lean`, 4 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** OpenAI's `IsModel`, `Economical`, `IsModel.localPair_eq`, `localPolynomial_eq`, `redPair` (`OAI.NumberTheory.Transcendence.Modularity.EC`). `RH.CongruentNumber.economical_of_Δ` (Dec25), whose proof is copied with `c₄` in place of `Δ`, and `isUnit_intCast_iff`. `epoch_baseChange` (§626), `padic_isUnit`, `pow_qVal_dvd`, `not_dvd_qRest`, `epoch_elliptic`, `era_end_moves_holes` (§647).
+
+**The argument.** Let `ℓ` be odd with `ℓ^{2k+1} ∥ Q`, `Q = ℓ^{2k+1} Q'`, and `b = P/Q'`, a unit of `ℤ_ℓ`.
+- In units of `ℓ^{−(k+1)}` the roots `0, 1, −P/Q` become `0, ℓ^{2k+2}, −ℓ b`. So over `ℚ_ℓ` the epoch curve is a change of variables of `M = y² = x(x − ℓ^{2k+2})(x + ℓ b)` (`epoch_rescaled_odd`).
+- `c₄(M) = 16(A² + AB + B²) = ℓ² ε`, with `ε = 16(b² + ℓ^{2k+1} b + ℓ^{4k+2})` a unit. A model with `c₄ = π² ε` is economical (**`economical_of_c₄`**): a smaller integral model would have `c₄ = π^{−2} ε`.
+  Here `Δ` cannot decide minimality, since `v(Δ) = 4k + 8 ≥ 12` once `k ≥ 1`.
+- So `M` is a model in OpenAI's sense, its reduction has `Δ ≡ c₄ ≡ 0`, `redPair = (0, 0)`, Mathlib's `localPolynomial` is `1`, and `a_ℓ = 0` (**`epoch_ap_odd`**).
+- **`era_end_cusps`**: at the end of an era the primes of `Q` to an odd power go from `a_ℓ = 0` to `a_ℓ = (−1/ℓ)`. The primes of `P − Q` to an odd power go from no node to `a_ℓ = 0`.
+
+**What it teaches.** The cusps of the bounces are honest additive primes: the Euler factor is `1` there, and the curve has no Frobenius trace at all. With the even powers (§628), every odd prime of every epoch's denominator is now read off Mathlib's local polynomial.
+
+**Not here.** The prime `2`. The local root number `(−1/ℓ)` at these primes (Rohrlich) stays named in `EpochRootSign`.
+

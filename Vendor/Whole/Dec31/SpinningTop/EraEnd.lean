@@ -18,7 +18,7 @@ When `1 < u = P/Q < 2` the next bounce ends the era: `u ↦ 1/(u − 1)`, that i
 **What it teaches.** Inside an era the denominator `Q` stays and its primes stay cusps. At the end of an era the denominator changes from `Q` to `P − Q`, and the roles swap: the old cusps become nodes, and the primes that would have opened as nodes
 become the new cusps. In both kinds of bounce the holes of `P + Q` close and the kept number's primes all become holes.
 
-**Not here.** That at an odd power the cusp's Euler factor is `1` in Mathlib's minimal model (additive reduction); the prime `2`.
+**Not here.** The prime `2`. That at an odd power the cusp's Euler factor is `1` (additive reduction) is `OddCusps.lean`'s `epoch_ap_odd`.
 -/
 
 set_option autoImplicit false

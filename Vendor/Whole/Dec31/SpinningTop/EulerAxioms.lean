@@ -4,6 +4,7 @@ import Vendor.Whole.Dec31.SpinningTop.HandleGap
 import Vendor.Whole.Dec31.SpinningTop.HandleKerr
 import Vendor.Whole.Dec31.SpinningTop.BounceHoles
 import Vendor.Whole.Dec31.SpinningTop.EraEnd
+import Vendor.Whole.Dec31.SpinningTop.OddCusps
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -70,3 +71,7 @@ import Vendor.Whole.Dec31.SpinningTop.EraEnd
 #print axioms RH.SpinningTop.handle_is_kerr
 #print axioms RH.SpinningTop.bounce_moves_holes
 #print axioms RH.SpinningTop.era_end_moves_holes
+#print axioms RH.SpinningTop.economical_of_c₄
+#print axioms RH.SpinningTop.epoch_rescaled_odd
+#print axioms RH.SpinningTop.epoch_ap_odd
+#print axioms RH.SpinningTop.era_end_cusps
