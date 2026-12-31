@@ -11,6 +11,9 @@ import Vendor.Whole.Dec30.WaysJoins.HurwitzStars
 import Vendor.Whole.Dec30.WaysJoins.Splitting
 import Vendor.Whole.Dec30.WaysJoins.WaveSpeed
 import Vendor.Whole.Dec30.WaysJoins.RungForm
+import Vendor.Whole.Dec30.WaysJoins.SpinGrow
+import Vendor.Whole.Dec30.WaysJoins.RungEigen
+import Vendor.Whole.Dec30.WaysJoins.RungFrobenius
 
 /-! `#print axioms` for every theorem of `RH.WaysJoins`. Only `propext`, `Classical.choice`, `Quot.sound` are acceptable. -/
 
@@ -387,3 +390,66 @@ import Vendor.Whole.Dec30.WaysJoins.RungForm
 #print axioms RH.WaysJoins.rung_tau
 #print axioms RH.WaysJoins.rung_one
 #print axioms RH.WaysJoins.rung_first
+#print axioms RH.WaysJoins.one_time
+#print axioms RH.WaysJoins.prod_le
+#print axioms RH.WaysJoins.cosh_real
+#print axioms RH.WaysJoins.unit_of_mul
+#print axioms RH.WaysJoins.cosh_large
+#print axioms RH.WaysJoins.along_inStep
+#print axioms RH.WaysJoins.phase_inStep
+#print axioms RH.WaysJoins.cos_sq_le
+#print axioms RH.WaysJoins.wave_cosh
+#print axioms RH.WaysJoins.time_rule
+#print axioms RH.WaysJoins.space_rule
+#print axioms RH.WaysJoins.same_everywhere
+#print axioms RH.WaysJoins.beside_two
+#print axioms RH.WaysJoins.holes_sixteen
+#print axioms RH.WaysJoins.strain_constant
+#print axioms RH.WaysJoins.constant_free
+#print axioms RH.WaysJoins.wave_boost
+#print axioms RH.WaysJoins.wave_factor
+#print axioms RH.WaysJoins.spins_and_grows
+#print axioms RH.WaysJoins.back_add
+#print axioms RH.WaysJoins.back_neg
+#print axioms RH.WaysJoins.back_sub
+#print axioms RH.WaysJoins.back_back
+#print axioms RH.WaysJoins.back_zero
+#print axioms RH.WaysJoins.back_even
+#print axioms RH.WaysJoins.back_site
+#print axioms RH.WaysJoins.back_ways
+#print axioms RH.WaysJoins.back_hurw
+#print axioms RH.WaysJoins.back_beside
+#print axioms RH.WaysJoins.sum_back
+#print axioms RH.WaysJoins.back_inj
+#print axioms RH.WaysJoins.back_gram
+#print axioms RH.WaysJoins.back_corners
+#print axioms RH.WaysJoins.curv_back
+#print axioms RH.WaysJoins.halved_back
+#print axioms RH.WaysJoins.strain_back
+#print axioms RH.WaysJoins.back_hole
+#print axioms RH.WaysJoins.partner
+#print axioms RH.WaysJoins.grows_and_decays
+#print axioms RH.WaysJoins.boost_and_turn
+#print axioms RH.WaysJoins.index_four
+#print axioms RH.WaysJoins.relIndex_G4
+#print axioms RH.WaysJoins.one_period
+#print axioms RH.WaysJoins.zero_of_two
+#print axioms RH.WaysJoins.eta_real
+#print axioms RH.WaysJoins.twice_continuous
+#print axioms RH.WaysJoins.theta_pos
+#print axioms RH.WaysJoins.rung_cusp
+#print axioms RH.WaysJoins.rung_zero
+#print axioms RH.WaysJoins.rung_even
+#print axioms RH.WaysJoins.hecke_rung
+#print axioms RH.WaysJoins.rung_eigenform
+#print axioms RH.WaysJoins.odd_prime
+#print axioms RH.WaysJoins.heckeT_rung
+#print axioms RH.WaysJoins.lowerRight_four
+#print axioms RH.WaysJoins.rung_isEigenform
+#print axioms RH.WaysJoins.rung_bound
+#print axioms RH.WaysJoins.rung_circle
+#print axioms RH.WaysJoins.poly_five
+#print axioms RH.WaysJoins.rung_galois
+#print axioms RH.WaysJoins.four_prime
+#print axioms RH.WaysJoins.prime_split
+#print axioms RH.WaysJoins.split_is_frobenius

@@ -17,10 +17,11 @@ Tom, 2026-12-30: "see if we can use the mechanism of number theory frobiewus and
 
 **Used by name.** The derivatives of the theta functions of the sphere packing port (`SPPort.serre_D_two_H₂`, `serre_D_two_H₃`, `serre_D_two_H₄`, `ramanujan_E₂`, `Delta_eq_H₂_H₃_H₄`); `RH.E8Harmonic.hasSum_prod_pi`; `RH.LeechLock.tau`.
 
-**What it teaches.** `N(m)/4 = 1, −12, 54, −88, …` are the coefficients of `η(2z)¹²`, the one newform of weight 6 and level 4 (LMFDB 4.6.a.a). At a prime `p` such a coefficient is a trace of Frobenius, `α + ᾱ` with `α` on the circle of radius `p^(5/2)`. With `r(p) = 8 (p + 1)` the splitting on an odd prime rung is `split3 n · |α + ᾱ| / (p (p + 1))`: Tom's "the split is frobius around the circle", with Frobenius a point of a fixed circle and the splitting its shadow on the real axis. (In `split_circle` it is the other way: there the splitting is the radius.) In this file are the function `H₂ H₃ H₄ / 4`, its square, and the numbers up to 7. That `H₂ H₃ H₄ = 16 η(2z)¹²` with `τ = 2z`, that this is a newform, and that its coefficients are traces of Frobenius (Eichler and Shimura, Deligne) are not stated here.
+**What it teaches.** `N(m)/4 = 1, −12, 54, −88, …` are the coefficients of `η(2z)¹²`, the one newform of weight 6 and level 4 (LMFDB 4.6.a.a). At a prime `p` such a coefficient is a trace of Frobenius, `α + ᾱ` with `α` on the circle of radius `p^(5/2)`. With `r(p) = 8 (p + 1)` the splitting on an odd prime rung is `split3 n · |α + ᾱ| / (p (p + 1))`: Tom's "the split is frobius around the circle", with Frobenius a point of a fixed circle and the splitting its shadow on the real axis. (In `split_circle` it is the other way: there the splitting is the radius.) In this file are the function `H₂ H₃ H₄ / 4`, its square, and the numbers up to 7. That `H₂ H₃ H₄ = 16 η(2z)¹²` with `τ = 2z` and that this is a Hecke eigenform is `rung_eigenform`; that its coefficients at all but finitely many primes are traces of Frobenius is `rung_galois`, on constantterm/gln's theorems.
 
 **Triviality check.** The identity of theta functions is classical: `θ₂⁴θ₃⁴θ₄⁴ = 16 η¹²`, and the harmonic theta series of `ℤ⁴` in the fourth degree is the one cusp form there. `rung_tau` is `rung_square` read coefficient by coefficient. New is only what it is joined to.
-**Not shown.** That `N` is multiplicative; the bound `|N(p)| ≤ 8 p^(5/2)`; the sign of `N(p)` in the motion.
+**Shown elsewhere.** That `N/4` is a Hecke eigenform (`RungEigen.lean`); the bound `|N(p)| ≤ 8 p^(5/2)` and the Frobenius (`RungFrobenius.lean`).
+**Not shown.** The sign of `N(p)` in the motion.
 -/
 
 set_option autoImplicit false
