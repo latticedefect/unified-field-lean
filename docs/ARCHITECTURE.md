@@ -266,6 +266,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | the circle and the handle: a moving body's Frobenius is on Ramanujan's circle `|α| = √p`; over `ℝ` the node of the middle axis is the line `ℝˣ` of boosts and the nodes of the two stable axes are circles in `ℂ`; at `ℓ ≡ −1 (mod 4N)` Frobenius's sign is `+1` at the line, `−1` at the circles | `RH.SpinningTop.circle_and_handle`, `real_node_circle` |
 | the handle's gap is the tree's gap: a moving top's trace is `2√ℓ cos θ` (a turn), the handle's pair has trace `ℓ + 1 = 2√ℓ cosh η` (a boost), and `(ℓ + 1) − λ = 2√ℓ(cosh η − cos θ) ≥ (√ℓ − 1)²`, `RH.BoostRotation`'s gap at strong coupling | `RH.SpinningTop.handle_gap` |
 | the handle is the Kerr hole of the prime: its pair is the horizons `ℓ/2`, `½` (ratio `ℓ`), the flip's rapidity is `½ log(r₊/r₋)`, and a moving body's gap to it is `4(M − a cos θ) ≥ 4(M − a) = (√ℓ − 1)²`, four times the mass above extremality | `RH.SpinningTop.handle_is_kerr` |
+| the Bianchi II bounce moves the holes: on the epoch's curve `u ↦ u − 1` closes the handles (`a_ℓ = 1`) at the primes of `P + Q`, makes every prime of the kept number `P` a handle (out of a circle when `ℓ ≡ 3 mod 4`), and opens nodes `(−1/ℓ)` at the primes of `P − Q`; each handle is the Kerr hole of `ℓ` | `RH.SpinningTop.bounce_moves_holes` |
 | `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
 
 **Folders**

@@ -2,6 +2,7 @@ import Vendor.Whole.Dec31.SpinningTop.MotionMeets
 import Vendor.Whole.Dec31.SpinningTop.CircleHandle
 import Vendor.Whole.Dec31.SpinningTop.HandleGap
 import Vendor.Whole.Dec31.SpinningTop.HandleKerr
+import Vendor.Whole.Dec31.SpinningTop.BounceHoles
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -66,3 +67,4 @@ import Vendor.Whole.Dec31.SpinningTop.HandleKerr
 #print axioms RH.SpinningTop.circle_and_handle
 #print axioms RH.SpinningTop.handle_gap
 #print axioms RH.SpinningTop.handle_is_kerr
+#print axioms RH.SpinningTop.bounce_moves_holes

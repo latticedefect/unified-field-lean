@@ -16962,3 +16962,21 @@ Tom, 2026-12-31: "okay forget ym for the moment we're deep in number theory.. gr
 to the handle than the hole is to extremality.
 
 **Not here.** That `θ` is a polar angle of the hole's geometry: it is the angle of the Euler term's Poisson kernel. The Bianchi II bounce (`bounce_is_flip`, §618) is not joined to this hole.
+## 645. The Bianchi II bounce moves the holes of the primes, 2026-12-31
+
+Tom, 2026-12-31: "join the Bianchi II bounce to the hole".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/BounceHoles.lean`, `bounce_moves_holes`, standard axioms, no hypothesis named.
+
+**Used by name.** `epoch_ap` (§626), `not_both`, `odd_of_two` (§621), `RH.Bootstrap.Kerr.rung_horizons`, `RH.KerrDoubling.rung_horizon_ratio` (§643). Read, not used: `bounce_is_flip` (§618), whose bounce is a racket's flip, and `handle_is_kerr` (§643), whose handle is the Kerr hole of `ℓ`.
+
+**The statement.** For coprime `P`, `Q` (`Q > 0`, `P`, `P ± Q` nonzero), the bounce inside an era, `u = P/Q ↦ (P − Q)/Q = u − 1`, and an odd prime `ℓ ∤ Q`:
+- `ℓ ∣ P + Q`: before, `a_ℓ = 1`, a handle; after, `ℓ ∤ (P − Q) P`, no node. The bounce closes the holes of `P + Q`.
+- `ℓ ∣ P`: before, `a_ℓ = (−1/ℓ)`; after, `a_ℓ = 1`. Every prime of the kept number becomes a handle, out of a circle when `ℓ ≡ 3 (mod 4)`.
+- `ℓ ∣ P − Q`: before, `ℓ ∤ P (P + Q)`, no node; after, `a_ℓ = (−1/ℓ)`. New nodes, handles exactly at `ℓ ≡ 1 (mod 4)`.
+- At each handle the Kerr hole of `ℓ` has horizons `ℓ/2`, `½`, ratio `ℓ`, and the flip's rapidity is `½ log(r₊/r₋)`.
+
+**What it teaches.** One bounce near the bang is one flip, and on the primes it is a move of holes: those of `P + Q` close, the kept number's primes all become holes, and the primes of `P − Q` begin as nodes. A row of bounces walks the holes
+through the primes. Example: `u = 7/3` closes the hole at `5`, turns the circle at `7` (`7 ≡ 3 mod 4`) into a hole, and `P − Q = 4` opens nothing odd.
+
+**Not here.** A map from one Bianchi II solution in Lean to its rational `u = P/Q`: the flip and the epoch's curve are joined through the row (`einstein_row`), not through one solution. The bounce at the end of an era, `u ↦ 1/(u − 1)`.
