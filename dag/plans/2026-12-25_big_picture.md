@@ -8599,3 +8599,11 @@ Tom: "it should be connected to the modular curve and the qubits", "make sure th
 **What it says.** One lemma (`flip_unbiased`, the functional form of the tree's `inner_fixed_odd_vendored`): a flip-invariant functional sees nothing of what the flip reverses, on a flip-fixed state. On the golden qubit it is "definite in `Z`, unbiased in `X`" (`golden_energy_unbiased_from_flip`); on the Fourier flip, the dilation and the Poisson lattice sum it is zero dilation charge (`dilation_charge_zero_from_flip`). On the modular curve dilating space is the modular dilation `D_{2t}`, the Fourier transform is `S` with weight `(τ/i)^{d/2}`, the self-dual Gaussian is at `τ = i`, and the `d/2` of the unitary flow cancels the weight (`fourier_reverses_flow`, `packing_modular_dictionary`).
 
 **What it teaches.** The packing's `d/4` law and kissing law are the qubit's uncertainty statement for the Fourier flip, and the `d/2` in the dilation cancels the weight of `S`.
+
+### 10.519 The 30th: the centre counterexample is the tree's fabric
+
+Tom: "Wire them". Join 562 (`RH.CentreFabric`, 10 theorems, standard axioms).
+
+**What it says.** The `ℤ/2` theory of joins 554 and 555 is the tree's fabric `gaugeSum` on the cube (`zb_zero_eq_gaugeSum`), its twist is the tree's `wrap` (`wrap_eq_twWord`), and the count that every twisted configuration frustrates at least `L²` faces is the fabric code's second distance (`twisted_flux_area`). The heat inequality fails for `gaugeSum` on every cube of side at least 2 (`heat_fails_fabric`).
+
+**What it teaches.** The face code has two distances, one for the closed surfaces and one for the twisted fluxes, exchanged by Wegner's duality. The first gives the area law at strong coupling. The second, on the ordered side, makes the twist cost an area, and that is what breaks the heat inequality for the centre.
