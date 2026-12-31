@@ -16531,7 +16531,6 @@ import Vendor.Whole.Dec30.TreeStitch.ErhCopies
 import Vendor.Whole.Dec30.TreeStitch.ArithCopies
 import Vendor.Whole.Dec30.TreeStitch.LatticeCopies
 import Vendor.Whole.Dec30.TreeStitch.WaveCopies
-import Vendor.Whole.Dec30.TreeStitch.WeilCopies
 import Vendor.Whole.Dec30.TreeStitch.HoleJoins
 import Vendor.Whole.Dec30.TreeStitch.GaugeJoins
 import Vendor.Whole.Dec30.TreeStitch.RoadCopies
@@ -16546,7 +16545,6 @@ import Vendor.Whole.Dec30.TreeStitch.IslandJoins
 import Vendor.Whole.Dec30.TreeStitch.CodeJoins
 import Vendor.Whole.Dec30.TreeStitch.CopiesMisc
 import Vendor.Whole.Dec30.TreeStitch.CopiesAlpoge
-import Vendor.Whole.Dec30.TreeStitch.CopiesWeil
 import Vendor.Whole.Dec30.TreeStitch.CopiesBsd
 import Vendor.Whole.Dec30.TreeStitch.SameGauge
 import Vendor.Whole.Dec30.TreeStitch.SameNumber

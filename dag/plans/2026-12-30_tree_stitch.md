@@ -50,7 +50,7 @@ result; `same_statement A B as n` proves two theorems are one statement by `rfl`
 | `SameGauge`, `SameNumber` | 34 theorems proved in two or three folders, each checked one statement by `rfl` (list below) | 34 |
 | `TwistJoins` | a hard twist never outweighs its soft class, class by class; `TwistedTorus.Z0`, `Z1` = Seth's twisted tori; Loeffler's class at 2 in no held-colour block; ym_gap's eight vacua = the fabric's `ℤ/2` sum, with Wegner's duality | 9 |
 
-**In all**: 24 modules, about 400 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`.
+**In all**: 24 modules, about 400 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
 
 **Measured on the statement graph** (`scripts/graph_update.py --only Vendor.Whole.Dec30.TreeStitch`, 2026-12-30 22:30): 412 TreeStitch statements, using
 theorems of 151 folders. December folders used by no other December folder: **80 before, 42 after**. Folders that used nothing and were used by nothing:
