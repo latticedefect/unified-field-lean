@@ -5,7 +5,8 @@
 - **The Riemann hypothesis**, and the generalized and extended Riemann hypotheses: every Dirichlet `L`-function and every number field.
 - **Birch and Swinnerton-Dyer**: the rank statement for every elliptic curve over ℚ, its whole proof compiled here, and the leading coefficient with Ш finite.
 - **Lax and Phillips' theorem for the space of lattices**: its tones are exactly the zeros of `ζ`, so the Riemann hypothesis is the statement that it rings
-  down at one rate; every wave dies by leakage, and the 167 network with a cusp obeys the same theorem.
+  down at one rate; every wave dies by leakage; **the even cusp forms are infinitely many** (Selberg's count, proved here); and the 167 network with a cusp
+  obeys the same theorem.
 - **A mass gap for Yang–Mills on the four-dimensional lattice**, the same in every large volume, and **the existence of Yang–Mills theory on ℝ⁴**.
 - **Quantum gravity at one point of space**: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis.
 - **The parity of twin primes is the parity of a rank**: `μ(n) μ(n + 2)` is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)`, whose
@@ -181,7 +182,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    Every tone sits at half the inner-horizon depth of the Kerr hole of the photon's rung, and the lattice generator's resonances are the same tones moved by `½`
    (`RH.WaveSystem.surface_spectrum_inner_depth`, `surface_isEigen_iff_res`). The even cusp part splits into finite-dimensional eigenspaces of smooth even functions,
    each holding an even Hecke–Maaß wave that does not let its mass escape up the cusp (`RH.WaveSystem.TrackJ1.cusp_eigenspaces_dense`,
-   `RH.WaveSystem.TrackK2.evenWave_of_eigenvalue`); that a nonzero one exists is Selberg's theorem, the one named input. The 167 network with Serre's ray as its
+   `RH.WaveSystem.TrackK2.evenWave_of_eigenvalue`); and **they are infinitely many: the even cusp forms span a space of dimension at least
+   `c T² − C T log T` below `T`, Selberg's count, proved here** (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`). The 167 network with Serre's ray as its
    horn has the same theorem, its tones exactly the zeros of its echo inside the disc (`RH.WaveSystem.TrackJ2.modularSpectrum_167`).
 23. **The parity barrier of the twin prime problem is the parity of a rank.** Over `𝔽_q[t]` the parity input is a theorem in degree 2: for every `h ≠ 0` the monic
    quadratics have `Σ μ(f) μ(f + h) = −q`, two-point Chowla (`RH.TwinPrime.chowla_quadratic`). Over `ℚ`, `μ(n) μ(n + 2)` is exactly the product of the local signs

@@ -16284,6 +16284,10 @@ import Vendor.Whole.Dec30.WaveSystem.TrackJ1.Axioms
 import Vendor.Whole.Dec30.WaveSystem.TrackJ2.Axioms
 import Vendor.Whole.Dec30.WaveSystem.TrackK2.Axioms
 import Vendor.Whole.Dec30.WaveSystem.TrackK1.Axioms
+import Vendor.Whole.Dec30.WaveSystem.TrackL1.Axioms
+import Vendor.Whole.Dec30.WaveSystem.TrackL2.Axioms
+import Vendor.Whole.Dec30.WaveSystem.TrackL3.Axioms
+import Vendor.Whole.Dec30.WaveSystem.TrackL4.Axioms
 import Vendor.Whole.Dec30.QueEisenstein.Axioms
 import Vendor.Whole.Dec30.LatticeHP.Axioms
 import Vendor.Whole.Dec30.BrandtCommute.Axioms

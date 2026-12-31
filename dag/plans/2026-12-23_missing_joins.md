@@ -15552,3 +15552,7 @@ In a null test, none of 1062 other eigenforms matched three of six lattice ratio
 **Not here.**
 - The cell defects over 𝔽₃: the Plücker relation of `Gr(2, 4)` has three terms, but no ternary defect is in the tree.
 - That `B5_167`, `B7_167` are the Brandt module's Hecke operators: they are data checked by Ward and commutation.
+
+## 570. Selberg's even count: the even cusp forms of the modular surface span an infinite-dimensional space, `≥ cT² − C T log T` below `T`, 2026-12-30
+
+Tom: "what about selberg?", "Build it". Lean: `Vendor/Whole/Dec30/WaveSystem/TrackL1/`–`TrackL4/` (standard axioms). Test space of walled modes (`even_test_space_below_one`); transform, Plancherel and the energy tail (`test_transform`); Maaß–Selberg on the critical line, `φ`'s winding `O(T log T)`, `ζ`'s winding on `Re s = 1` `O(log U)`, the Bessel bound (`norm_truncLine_sq`, `phase_integral_zero`, `zeta_winding`, `integral_bessel_le`); the count (`even_cusp_count`, **`cusp_infinite`**, **`cusp_ne_bot`**). Selberg's count is Weyl's law minus the winding of the scattering phase. It proves the content of the named statement `RH.WaveSystem.EvenSector.SelbergEven` up to one step: `KopE` not zero on the even cusp forms.

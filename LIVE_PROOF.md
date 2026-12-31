@@ -14,7 +14,8 @@
 > The statuses in force are the list just below and the tables of §§1–4. §5 is a dated record: an "open", "left" or "still" there was true on its date only. A status is one of four.
 > - **Proved**: a theorem of this tree on the three standard axioms.
 > - **Proved, accepted Lean**: the input is a statement copied from a Lean proof that an outside check accepted and that is not built here (constantterm/gln, OpenAI). It is proved, and so is what rests on it.
-> - **Proved on a published theorem**: the input is published and not yet in Lean (Lindenstrauss; Shen, Zhu and Zhu; Selberg's even cusp forms).
+> - **Proved on a published theorem**: the input is published and not yet in Lean (Lindenstrauss; Shen, Zhu and Zhu). Selberg's even cusp forms are proved here as a count, `≥ cT² − C T log T` below `T`
+>   (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`); `SelbergEven` needs one step more: `KopE` not zero on them.
 > - **Open**: nothing in the tree, in accepted Lean or in print covers it.
 >
 > When a theorem closes or widens something, its row in §§1–4 and the list below change the same day. An entry in §5 alone leaves the tables wrong; that is how this page went stale.
