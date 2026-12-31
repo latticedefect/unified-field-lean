@@ -17154,3 +17154,15 @@ Tom, 2026-12-31: "prove the additive factor at the odd powers".
 
 **Not here.** The prime `2`. The local root number `(−1/ℓ)` at these primes (Rohrlich) stays named in `EpochRootSign`.
 
+## 651. The charged primon gas: every nontrivial Dirichlet character right of the line, with no counterterm, 2026-12-31
+
+Tom, 2026-12-31: "do the dirchlet charcter version please".
+
+**Lean.** `Vendor/Whole/Dec31/PrimonGas/{ChiSum, Charged}.lean`, standard axioms (`Axioms.lean`).
+- `thetaChi_bound`: for every `χ ≠ 1`, `‖θ(u, χ)‖ ≤ K √u log² u` for `u ≥ 16`: `ψ(u, χ) = Σ_a χ(a) ψ(u; N, a)`, the main terms `u/φ(N)` cancel since `Σ_a χ(a) = 0`, and `psiAP_bound_uniform` (the tree's GRH) bounds the rest; `ψ − θ = O(√u log u)` (Mathlib).
+- `primeSeriesRight`: the record's `RH.DRHDoors.PrimeSeriesRight N χ`, proved: `Σ_{p ≤ x} χ(p) p^{−s}` converges locally uniformly on `Re s > ½`; partial summation as for `ζ` (`PrimeSum`) with no density term.
+- **`charged_gas`**: `∏_{p ≤ x} (1 − χ(p) p^{−s})^{−1} → L(s, χ)` at every `Re s > ½`, through the door's own steps (`lFunction_ne_zero_of_primeSeriesRight`: `H · L = 1` on `Re s > 1`, then by the identity theorem).
+
+**What it teaches.** The neutral primon gas needs one counterterm right of the line (join 646); a gas whose species carry the charges `χ(p)` of a nontrivial character needs none: the charges are equidistributed over the residue classes, the densities cancel, and the bare Euler product converges to `L(s, χ)`. Classical as mathematics (it follows from GRH); new in Lean, and the record's `PrimeSeriesRight` is closed.
+
+**Not here.** Deep RH on the line (`DeepRHChar`), beyond GRH.

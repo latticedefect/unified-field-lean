@@ -1,3 +1,5 @@
+-- module Vendor/Whole/Dec31/PrimonGas/Charged.lean ec40de9b7118e4ee
+-- module Vendor/Whole/Dec31/PrimonGas/ChiSum.lean fe1cdd5531dd412a
 -- module Vendor/Whole/Dec31/PrimonGas/Deep.lean 63aadc430c3bddd9
 -- module Vendor/Whole/Dec31/PrimonGas/Gas.lean 9fd70da52eda0c8a
 -- module Vendor/Whole/Dec31/PrimonGas/PrimeSum.lean 76ad0cd7ababd33b
@@ -7,4 +9,7 @@
 'RH.PrimonGas.deep_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonGas.boson_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonGas.fermion_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 33839 MB, largest Lean process 6139 MB, 8 s compiling, done
+'RH.PrimonGas.thetaChi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimonGas.primeSeriesRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimonGas.charged_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 30031 MB, largest Lean process 10824 MB, 42 s compiling, done

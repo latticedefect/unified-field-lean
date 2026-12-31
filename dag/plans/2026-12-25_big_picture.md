@@ -8824,3 +8824,20 @@ the line (the October door's argument), and Hardy's zeros are there. So the crit
 primon gas, a reading, not a theorem here. The convergence itself is classical (it follows from von Koch's bound); what is new is
 the Lean, the closing of the record's open direction, and the reading. **Not here:** the same for Dirichlet characters right of
 the line, which `psiAP_bound_uniform` should give the same way; deep RH on the line itself (`DeepRHChar`), which is beyond RH.
+
+### 10.538 The 31st: the charged primon gas needs no counterterm
+
+Tom: "do the dirchlet charcter version please". Join 651.
+
+Give each species `p` of the primon gas a charge, the value `χ(p)` of a Dirichlet character `χ ≠ 1`. The partition function at the
+primes up to `x` is `∏_{p ≤ x}(1 − χ(p) p^{−s})^{−1}`, which tends to `L(s, χ)` for `Re s > 1`. The neutral gas of 10.537 diverged below
+its Hagedorn point and needed the density of species subtracted. The charged gas does not: for every `χ ≠ 1` the bare products tend
+to `L(s, χ)` at every `s` right of the critical line (`RH.PrimonGas.charged_gas`, standard axioms). The reason is one line of the proof.
+The charged Chebyshev sum `ψ(x, χ) = Σ_a χ(a) ψ(x; N, a)` has the main terms `x/φ(N)` of the residue classes multiplied by `Σ_a χ(a) = 0`,
+so only the errors are left, `O(√x log² x)` by the tree's GRH (`thetaChi_bound`, from `psiAP_bound_uniform`); partial summation then makes
+the prime series converge by itself (`primeSeriesRight`, the record's `PrimeSeriesRight`, open since November), and the Euler factors
+follow it to `L(s, χ)` by the identity theorem.
+
+**What it teaches.** The divergence of the primon gas is the density of its species, and charge neutrality cancels it: a gas whose
+charges are equidistributed over the classes has a thermodynamic limit right of the line with no renormalisation at all. As mathematics
+this is a classical consequence of GRH; what is new is the Lean and the closing of the record's statement.

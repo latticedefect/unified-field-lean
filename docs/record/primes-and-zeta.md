@@ -400,6 +400,11 @@ renormalised has a nonzero limit at every `Re s > ½` (`boson_gas`), and the fer
 `ζ(2s)` (`fermion_gas`). The line is where this stops, read but not proved: a nonvanishing limit across it would make `ζ`
 zero-free on the line, and Hardy's zeros are there.
 
+A gas whose species carry the charges `χ(p)` of a nontrivial Dirichlet character needs no counterterm. For every `χ ≠ 1`,
+`θ(x, χ) = O(√x log² x)` (`RH.PrimonGas.thetaChi_bound`, the main terms cancelling over the residue classes), the prime series
+`Σ_{p ≤ x} χ(p) p^{−s}` converges locally uniformly on `Re s > ½` (`primeSeriesRight`, the record's `PrimeSeriesRight`), and the bare
+Euler product tends to `L(s, χ)` there (`charged_gas`).
+
 ## Twin primes among polynomials over a finite field
 
 Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. Degree 2, `q` odd: `q(q − 2 + χ(−1))/4` (`RH.TwinPrime.card_twin_quadratic`). Degree 3,

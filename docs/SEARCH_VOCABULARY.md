@@ -143,7 +143,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @primongas: Primon gas; Julia's gas; deep Riemann hypothesis; renormalised Euler product; Hagedorn counterterm; thermodynamic limit of the Euler product
 - plain: the gas with one species per prime; its partition function is ζ, and right of the critical line it has a limit once the density of species is subtracted
-- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn`
+- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas`
 - formulas: `primesBelow` `1 \+ \(p : ℂ\) \^ \(-s\)` `EN N s`
 - where: Dec31/PrimonGas, Oct30/ZetaPoleDoor, Nov21/DrhChallenge, Nov12/PrimonGasLeeYang, Dec24/PrimeErrors, Nov16/BlowupReader
 
