@@ -6,9 +6,9 @@ import Vendor.Whole.Dec25.SpinCharacters.Table
 
 Tom, 2026-12-30: "see if we can use the mechanism of number theory frobiewus and get to the physics".
 
-On the lattice a long gravitational wave does not run at one speed. The two shapes of the wave run at `1 + c q²` and `1 − c q²` times the speed of light, `q` its wave number, and `c` depends on the direction. This file has the algebra of that `c`. That the waves run so is computed, not proved.
+On the lattice a long gravitational wave does not run at one speed. The two shapes of the wave run at `1 + c q²` and `1 − c q²` times the speed of light, `q` its wave number, and `c` depends on the direction. This file has the algebra of that `c`. That the waves run so is proved in `WaveSpeed.lean` (`waves_part`, `speeds_near`, `split_spinor`).
 
-**Computed.** A free wave of the curvature of the ways, `wayCurv ψ = 0` with a frequency in place of the wave number along time, has `ω = q (1 ± c q²)` to this order, with `c = |a⁸ + 14 a⁴b⁴ + b⁸| / 12`, where `(a, b)`, of length 1, is the spinor of the direction of the wave: `1/12` along an axis of space, `1/16` along a diagonal of a face, `0` along a diagonal of the cube. (By two programs, in eight directions, to three digits.)
+**Computed first, and now proved.** A free wave of the curvature of the ways, `wayCurv ψ = 0` with a frequency in place of the wave number along time, has `ω = q (1 ± c q²)` to this order, with `c = |a⁸ + 14 a⁴b⁴ + b⁸| / 12`, where `(a, b)`, of length 1, is the spinor of the direction of the wave: `1/12` along an axis of space, `1/16` along a diagonal of a face, `0` along a diagonal of the cube. (By two programs, in eight directions, to three digits.)
 
 **Used by name.** `RH.EichlerHurwitz.qmat`, `invDim_checks`; `RH.EichlerLink.eichler_link_one`; `RH.SpinCharacters.heckeTr_eight_two`, `heckeTr_eight_three` (the form is `RH.SpinCharacters.eigenform_eight`); `RH.HurwitzWalk.equidistribution_eight_three`.
 
@@ -19,7 +19,7 @@ On the lattice a long gravitational wave does not run at one speed. The two shap
 
 **What it teaches.** The number theory of the ways comes out in something one could measure in such a world: the two shapes of a gravitational wave part. How much, in which direction, is one polynomial, and it is the one that Hurwitz's units keep at spin 4, on which Hecke's operators act by the numbers of a form of weight 10.
 
-**Triviality check.** `across_fourth` is an identity of polynomials. That `a⁸ + 14 a⁴b⁴ + b⁸` belongs to the symmetries of the cube is Klein's. The join is with the lattice's waves, and that is the computed part.
+**Triviality check.** `across_fourth` is an identity of polynomials. That `a⁸ + 14 a⁴b⁴ + b⁸` belongs to the symmetries of the cube is Klein's. The join is with the lattice's waves, and that is in `WaveSpeed.lean`. The 16 of `eighth_frobenius` is the scale of a quaternion of norm 2 in the eighth degree, `2⁴`; the direction it turns to has the same `c`.
 **What it is not.** A statement on the world. The size is that of the lattice, `q²` in units of its links.
 -/
 
