@@ -15387,3 +15387,73 @@ Tom: "Deploy the cusp forms and the graph with a cusp", "seems like you should f
 **Verification.** Builds and axiom lines checked by this session; statements read in the source. The `Fin 15` instance clash traced to `Ports/GrhCompact/Lib/General/LinearAlgebra/Base.lean`'s global `Classical.decEq` and erased locally. No independent checker agent was run.
 
 **Open.** `dim K = 25` at the cell 12 (an argument-principle count); real resonances at the twelve cells without a loop; the edge signs at levels other than 167; the converse for several violating modes; the physical cells ⊕ ray system (non-unitary because of the photon).
+
+## 556. Light toward the singularity: Taub's universes have no horizon, and universes with three different sides come as near to that as one likes, 2026-12-30
+
+Tom: "is there any open problems on singularities we should be able to solve them now", "OMG dude we have blackholes everywhre", "we should try and solve with all the peices we have". Lean: `Vendor/Whole/Dec30/LightTravel/` (`RH.LightTravel`: `LightTravel.lean`, `Far.lean`, `Axioms.lean`), standard axioms, no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader.
+
+**The question.** B. Brehm, arXiv:1606.08058 (2016), Question 7.1: is there a vacuum Bianchi IX universe, other than Taub's with two equal sides, in which no particle horizon forms? He expects one. F. Béguin and T. Dutilleul (Commun. Math. Phys. 399, 2023, doi 10.1007/s00220-022-04583-8) has NOT been read here, only its abstract, which does not mention horizons: the open archive refuses automated downloads. So "still open" is not confirmed.
+
+**What was there**, used by name: `mixmasterMetric`, `quad_bianchiNine`; `Flow` with `pair_accel`, `sum_sq`, `energy_mono`; `gapE` and the constraint written with it (inside `Flow.cusp_equal`); `exists_mixmaster`, `mixmaster_relabel`; `RH.ColeyProblems.IsGenericIX`. Read for the same question and not used: `KerrWhole.lean`, where the interior of the hole is `Σ(−du² + dθ²) + …` with `0 < u < π`; `PenroseFocusing`; `TaubNUT.lean`. Light's reach was there for other spaces: `RH.GravityLaw.Root.cone_lt` for the Gowdy universes, `tortoise_is_time` outside a Kerr hole, `aeon_length` for the Friedmann aeon. For Bianchi IX it was not found, searched as particle horizon, horizon radius, conformal time, tortoise, light cone, optical length and `exp (b 0 t + b 1 t)`.
+
+**What is here.**
+- **`light_rate`**: from the metric, light along the third axis moves at the rate `e^(b₀ + b₁)`; `travel` is its integral, an angle.
+- **`era_bounds`**, **`era_formula`**: in an era the angle is the change of that rate over the sum of the two velocities. `gapE_eq`: the constraint makes that sum the unevenness of the two sides.
+- **`taub_no_horizon`**: with two equal sides the angle grows without bound toward the singularity.
+- `close`: solutions from near data stay near, with one constant along a line of data through a Taub universe.
+- **`exists_generic_far`**: for every `C` there is a universe with no two sides equal in which light covers an angle of at least `C`.
+
+**What it teaches.** The angle has no bound that holds for all universes with three different sides. So if every one of them has a horizon, no uniform estimate can show it: a proof has to follow the one solution all the way down.
+
+**Not here.** The answer. For each `C` it is another universe, and its angle may be finite. What is missing is one universe that comes back near a Taub universe infinitely often, near enough each time. In a floating-point search for a second long era the best found gave an angle of `0.06` (not a proof of anything).
+
+**`P13` is weaker than Coley's problem.** `RH.ColeyProblems.pastAttractor` is the closure over all universes with three different sides, while Coley asks about generic ones. By its abstract, S. Liebscher et al. (arXiv:1004.1989) seems to give the tree's `P13` already. The wording in `Gravity.lean` and `docs/record/gravity.md` has not been changed.
+
+**In the tree and in no record until now: resolution of singularities of surfaces.** `Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/ResolutionOfSurfaces/`, 51 files, compiled. Of the four equivalent conditions of Lipman's theorem (Stacks 0BGP) for a two-dimensional integral Noetherian scheme, in every characteristic, `LipmanEquivalence.lean` proves (3) ⇒ (2) ⇒ (1) ⇒ (4): `exists_resolution_of_hasResolutionByNormalizedBlowUps`, `exists_regular_alteration_of_exists_resolution`, `finite_normalization_and_normal_completions_of_exists_regular_alteration`. The way back rests on the complete local case, which the port carries as a hypothesis (`hasResolutionByNormalizedBlowUps_of_isResolution_of_rational`). Dimension two only.
+
+## 558. The light of one era, averaged over the directions of approach, is `π / sinh |b₀ − b₁|`: Euler's Gamma function at an imaginary number, 2026-12-30
+
+Tom: "pi would be triangles around a circle", "euleur", "and now we undersatnd imaginary much better through numebr theory", "Put the averaged era formula in Lean and join it to the tree's Gamma theorem". Lean: `Vendor/Whole/Dec30/LightTravel/EraAverage.lean`, `EraLimit.lean` (`RH.LightTravel`; 7 more theorems with `#print axioms` in `Axioms.lean`), standard axioms, no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader.
+
+**What was there**, used by name: join 556 (`lightRate`, `travel`, `gapE_eq`, `light_rate`); `exists_mixmaster`, `Flow.pair_accel`, `Flow.energy_mono`; `RH.HawkingRungs.gamma_planck` (`|Γ(iy)|² = π/(y sinh πy)`, 22 November, for Hawking's thermal weight). The law was not found, searched as `π / sinh`, csch, Lorentzian, Breit–Wigner, Cauchy density and the reflection formula. Its function was there under other names, found on a second, wider search the same day:
+- `RH.KerrPhase.conjRap` with `sinh_conjRap` (`sinh x* = 1/sinh x`), and `RH.KerrPhase.rap`, `gap_div_mass`, `spin_div_mass` for a Kerr hole (29 December): used now, below;
+- `csch_partial_fractions` (`intake/raw/thesis_rh/lean_rh_final/ClassicalRH/Confluence/RamanujanAnnihilator.lean`, Lean 4.28): `Σ_{k ∈ ℤ} (−1)^k/(π(x² + k²)) = 1/(x sinh πx)`, the same number as an alternating sum over the whole numbers; not wired;
+- `RH.ThroatNodes` `norm_Gamma_one_sq`, and thesis chapter 13 on the BTZ hole: `|Γ(1 + iy)|² = πy/sinh πy`.
+
+**What is here.**
+- **`era_light`**: for two different sides `e^p, e^q`, a rate `c > 0` of the third and a difference `w` of the first two velocities, there are vacuum Bianchi IX universes whose light over the time `T` tends, as the third side goes to `0`, to `eraPart`, which tends to `eraLight = e^(p+q)/A` as `T → ∞`.
+- `eraSum_spec`, `eraSum_unique`: `A` is the positive solution of the constraint with the third wall absent.
+- **`era_average`**: with `p − q = x ≠ 0` fixed and the era going deeper, `(1/2c) ∫_(−W)^W eraLight dw → π / sinh |x|`, for every `c, W > 0`.
+- **`pi_div_sinh_eq_gamma`**, **`era_average_gamma`**: that is `y |Γ(iy)|²`, `y = |x|/π`. `pi_div_sinh_eq_planck`: and `2π e^|x| / (e^(2|x|) − 1)`.
+- `HoleJoin.lean`: **`omega_div_kappa`**: for every Kerr hole with `0 < a < M` the twist over the boost, `Ω/κ`, is `1/sinh y` at both horizons, `y = ½ log(r₊/r₋)`. **`era_average_hole`**: the averaged light of the era is `π Ω₊/κ₊` of the hole with `y = |x|`, that is `r₊/r₋` the square of the ratio of the two sides; `exists_hole`: there is one for every `x ≠ 0`. `era_average_conj`: and `π sinh |x|*`, the conjugate rapidity.
+
+**Checked in numbers, outside Lean.** The full three-wall equations at six starts agree to four digits. The Lean definitions evaluated by themselves approach `π/sinh` for four choices of `x, c, W`; with a wrong constraint (the term `2c A` left out) the average goes to `0`.
+
+**What it teaches.** The `π` is the integral over the directions, and the `sinh` is the constraint: the width of the peak over its height is `2 sinh |x|`. As the two sides become equal the average grows like `π/|x|`, and the hole of the same rapidity becomes extremal, `κ → 0`. With `T = κ/2π` the average is `Ω/(2T)`, half the angular potential in Hawking's factor for a rotating hole. The hole is matched by one number; none is found inside the universe.
+
+**Not here.** The average of the light of universes with a third wall: the limit is taken for each `w` by itself and the average is of the limit. The directions are weighed evenly in `w`, a choice. The Gamma value is an equality of functions; no radiation of the universe is claimed. Brehm's Questions 7.1 and 7.2 are not answered.
+
+## 564. The mean light of the universes that start away from Taub's: the missing step at the power one, and the answer on paper, finite, 2026-12-30
+
+Tom: "Try Question 7.2. Search the tree in every form first, then ask if the average light is infinite", "most unlocks is recognitzing hey that is the same thing". Lean: `Vendor/Whole/Dec30/LightTravel/MeanLight.lean`, `WaveJoin.lean` (`RH.LightTravel`; 9 more theorems in `Axioms.lean`), standard axioms, no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader.
+
+**The question.** B. Brehm, arXiv:1606.08058, Question 7.2: over a compact set of data that keeps away from Taub's universes, is the light's angle integrable? He has every power `p < 1`. My guess of the same day, infinite, was wrong.
+
+**In plain words.** Each time round, a universe that began away from Taub's is pushed further from them, so its chances of a very long stay add up to something finite. **Shape:** a step that leaves one state alone. **Same as:**
+- the averaged light `π/sinh(Δ/2)` is the kernel `KA` of the trace formula (`Vendor/Whole/Dec24/GravityLaw/ClassicalLimit/Kernels.lean`), whose sine transform `π tanh(πr)` counts the waves of the modular table (`RH.QUE.kinv_zero_spec`): now **`mean_light_sine`**;
+- `Ω/κ = 1/sinh y` (join 558) was here at the rung of a prime, twice: `RH.HoleComplexTime.prime_ratio`, `RH.ChemicalPotential.potential_over_temperature`. So the averaged light is `π` times a potential over a temperature;
+- the pairing `S P − Σ bᵢ bᵢ'` is `−½` the rate of the DeWitt form of the sides: **`hasDerivAt_size`**;
+- the peak `δ/r²` is Poisson's kernel of the half-plane, as a prime's density is that of the disc (`RH.DensityFabric.integral_poissonK_sym`).
+
+**Proved in Lean.** With `δ = e^(−σ/2)`, `r² = w² + (δ sinh(|Δ|/2))²`:
+- **`cut_integral_le`**: where `δ ≤ c r`, `∫ δ/r² dw` is at most the geometric mean of `2πc` and `π/sinh(|Δ|/2)`. **`section_mean_le`**: against a density `M/σ²` the mean of a pass is at most a constant times `√c`.
+- **`mean_light_finite`**: if at the `n`-th pass the light is at most `A δ/r²`, `δ ≤ c_n r`, the density is at most `M/σ²`, and `Σ √c_n < ∞`, the mean of the whole light is finite. **`uncut_mean_infinite`**: without the cut one pass has an infinite mean.
+- `hasDerivAt_pairing`, **`two_wall_sign`**: the pairing changes only at the walls, with one sign for one or two walls once `bᵢ ≤ −1`.
+
+**On paper, for Bianchi IX.** (1) The light of a pass is at most `C δ/r²` (Brehm, Proposition 5.3). (2) `δ/r ≤ c_n` at the `n`-th pass, `c_n` exponentially small, uniformly on the compact set (his Theorem 2 and the line before (7.2.2b)). (3) The volume in `(Σ, β)` grows by `(P₀/P)²` (his `D_t ω₅ = 2N² ω₅`, with `N²` the rate of `−log P` in his time), so the `n`-th pass has the density `(P/P₀)²`. (4) Toward the singularity `P Σ βᵢ(1 − Σᵢ) = −2 · pairing`, `β = −2b`, does not grow but for terms with the smallest wall, which are exponentially small: so `P ≤ C/σ` at a pass, and the density is at most `M/σ²`. Then `mean_light_finite` applies: **the mean is finite**. His own estimate stops at (7.2.2b) because it keeps `w²` of `r²` and drops the other half.
+
+**What is borrowed or unchecked.** (1) and (2) are Brehm's, from an arXiv paper, not in Lean. (3) and the small terms in (4) are on paper only. Bianchi VIII has other signs and was not looked at. Whether the question was answered after 2016 is not known here.
+
+**In numbers, outside Lean.** 20,000 universes from a compact set on the full equations: the largest `δ/r` at the passes 1 to 4 is `0.1`, `8·10⁻⁶`, `5·10⁻¹²`, `2·10⁻³²`; the sample mean of `δ/r²` is `0.04`, `4·10⁻⁸`, `3·10⁻¹⁵`, `3·10⁻³⁶`; `P Σ βᵢ(1 − Σᵢ)` never exceeds `1.06` times its start.
+
+**What it teaches.** Over all universes, Taub's neighbours included, one pass already has an infinite mean; away from them the mean is finite. The whole divergence sits at Taub's universes, and the dynamics keeps everything else off them.

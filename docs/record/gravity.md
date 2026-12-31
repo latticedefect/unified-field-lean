@@ -890,6 +890,20 @@ gives the vacuum on top and the first rung (`waves_ferromagnet`); a ferromagnet 
 not be Ramanujan (`ferromagnet_without_ramanujan`); Ramanujan is the absence of bound magnons along the tree of
 `p`-adic lattices (`tempered_iff`, `rp_iff_no_bound_magnon`).
 
+## How far light goes toward the singularity
+
+In a closed vacuum universe (Bianchi IX) light moves along an axis at a rate read off the metric (`RH.LightTravel.light_rate`). With two equal sides,
+Taub's universes, it goes round without bound toward the singularity (`taub_no_horizon`). With three different sides there is no common bound: for
+every `C` some universe lets it cover at least `C` (`exists_generic_far`). The light of one era near a Taub universe is a limit of the light of
+vacuum universes (`era_light`), and averaged evenly over the directions of approach it is `π / sinh |b₀ − b₁|`, the logarithms of the two nearly equal
+sides, in the limit of a deep era (`era_average`). By the tree's theorem on Hawking's thermal factor that is Euler's Gamma function at an imaginary
+number, `y |Γ(iy)|²` (`era_average_gamma`), and it is `π Ω₊/κ₊`, the twist over the boost, of the Kerr hole whose `r₊/r₋` is the square of the ratio of the
+two sides (`era_average_hole`); these are equalities of functions, and no hole is found in the universe. Whether a universe with three different sides can have no horizon at all
+(B. Brehm, arXiv:1606.08058, Question 7.1) is not answered here. His Question 7.2 asks whether the mean angle is finite over data that keep away from Taub's
+universes: the step he is missing is proved (`mean_light_finite`), and with his estimates and a bound on the spread, both on paper, the answer is yes; without the
+restriction one pass already has an infinite mean (`uncut_mean_infinite`). As a function of the distance of the two sides the averaged light is the kernel that counts
+the waves of the billiard table: its sine transform is `π² tanh(πr)` (`mean_light_sine`).
+
 ## A de Sitter vacuum, certified
 
 An eleven-field potential of M-theory has a minimum with positive energy, located by interval certificates

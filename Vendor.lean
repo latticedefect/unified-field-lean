@@ -16455,6 +16455,11 @@ import Vendor.Whole.Dec30.FiveProved.CentreHeat
 import Vendor.Whole.Dec30.FiveProved.CentreHeatAxioms
 import Vendor.Whole.Dec30.LightTravel.LightTravel
 import Vendor.Whole.Dec30.LightTravel.Far
+import Vendor.Whole.Dec30.LightTravel.EraAverage
+import Vendor.Whole.Dec30.LightTravel.EraLimit
+import Vendor.Whole.Dec30.LightTravel.HoleJoin
+import Vendor.Whole.Dec30.LightTravel.MeanLight
+import Vendor.Whole.Dec30.LightTravel.WaveJoin
 import Vendor.Whole.Dec30.LightTravel.Axioms
 import Vendor.Whole.Dec30.FiveProved.TwistCost
 import Vendor.Whole.Dec30.FiveProved.TwistCostAxioms

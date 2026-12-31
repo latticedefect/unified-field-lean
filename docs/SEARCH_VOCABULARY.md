@@ -170,6 +170,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
 - where: Dec28/GhostField
 
+### @lightreach: Conformal time; particle horizons; the periods of a universe's elliptic curve
+- plain: how far light goes from the bang, or toward it; for Boyle and Turok's round universe it is a period of its curve
+- names: `conformal time` `particle horizon` `horizon radius` `Taub` `tortoise` `clock_inv` `aeon_length` `end_of_time` `life_of_lt` `conformalLength` `lightRate` `taub_no_horizon` `cone_lt` `tortoise_is_time`
+- where: Dec25/AeonCurve, Dec28/TwistedTime, Dec24/GravityLaw, Dec25/HalphenFlow, Dec30/LightTravel
+
 ### @twistor: Twistors; conformal cyclic cosmology; aperiodic tilings; gravitational collapse of the wave function
 - plain: Penrose's ideas, each as a theorem on the tree's objects
 - names: `twistor` `PenroseSky` `AeonCurve` `PenroseTiles` `PenroseCollapse` `PenroseFigures` `crossover` `spin network` `Escher`

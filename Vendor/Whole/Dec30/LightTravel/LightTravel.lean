@@ -13,8 +13,9 @@ in which no particle horizon forms? A horizon forms when light covers only a fin
 singularity.
 
 **What the tree had**, used by name: the metric `mixmasterMetric` and its line element `quad_bianchiNine`; the vacuum flow `Flow` with
-`hasDerivAt_sumB`, `sum_sq`; the unevenness of two sides `gapE` and the constraint written with it (inside `Flow.cusp_equal`). Nothing in
-the tree said how far light goes.
+`hasDerivAt_sumB`, `sum_sq`; the unevenness of two sides `gapE` and the constraint written with it (inside `Flow.cusp_equal`). Light's reach was
+there for other spaces: for the Gowdy universes `RH.GravityLaw.Root.cone_lt` (after the time `T₀` no light cone reaches farther than `e^(−T₀)`), outside a
+Kerr hole `RH.GravityLaw.KerrGeodesic.tortoise_is_time`, between its horizons `KerrWhole.lean`; for Bianchi IX it was not found.
 
 * `lightRate b k t = e^(∑ b − bₖ)`, `travel b k T E = ∫_T^E lightRate`. **`light_rate`**: it is read off the metric: a step `(1, 0, 0, r)`
   along the third axis is null exactly when `|r|` is that rate.
