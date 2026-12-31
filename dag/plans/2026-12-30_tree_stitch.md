@@ -4,7 +4,7 @@ Tom: "we have a lot of lean but a lot of stuff not connected, you have to serach
 stuff together please and list them keep going and keep a record please"; then "even if they are dishcarged", "we have like 2-3 things of math that are the
 same thing".
 
-Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585 and §588; this file is the running list.
+Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588 and §597; this file is the running list.
 
 ## How the sweep was done
 
@@ -49,8 +49,13 @@ result; `same_statement A B as n` proves two theorems are one statement by `rfl`
 | `CopiesAlpoge`, `CopiesMisc`, `CopiesWeil`, `CopiesBsd` | 36 definitions written in two or three folders, each proved one by `rfl` | 36 |
 | `SameGauge`, `SameNumber` | 34 theorems proved in two or three folders, each checked one statement by `rfl` (list below) | 34 |
 | `TwistJoins` | a hard twist never outweighs its soft class, class by class; `TwistedTorus.Z0`, `Z1` = Seth's twisted tori; Loeffler's class at 2 in no held-colour block; ym_gap's eight vacua = the fabric's `ℤ/2` sum, with Wegner's duality | 9 |
+| `LinksDef` | JensenHyperbolic, ThesisCh8, TrialityJoin joined through their theorems: Jensen's theorem for every even real entire function of small growth with real zeros; ym_gap's units are `F₄`'s short roots; the triality input on gln | 5 |
+| `LinksGauge` | FluxSpectrum, ThresholdJoins (with LehmerMahler), HalfBalance, CarriedColour, SwapGrowth: the swap = the clog's rate; Klein's star carries both minima; RH = every zero balances BSD's leg; cube flux sectors | 17 |
+| `LinksCodes` | SlotCycle, LeechIsometry, ShellTwoAdic, RungPrice, DoublingLadder, AmplituhedronParity, PositroidBoundary, KissingSlope: Turyn's slot cycle in Leech; BW₁₆ a slice of Leech; kissing numbers from one slope; Henry's permutations = positroid cells | 23 |
+| `LinksGravity` | GeneratorSquare, FreeBoundary, GhostField, VeiledTable, HeckeUnfolded, LightMass, DiracHands, HoleStretch, LightTravel: Hecke operators preserve the quantised constraint; the photon's weight `m_c/83`; the cheapest clog self-dual | 19 |
+| `LinksNumber` | RhTieOut, VertexWalks, GaussianLadder, TwistHasse, TwoClassGenus, CurveExplicit, EichlerProof, OneFrobenius, CollatzWindow, FormalConjectures, LehmerMahler, WeilSums, ThesisCh5: `τ(p)` from point counts; SU(2) characters of every curve; RH for the golden field in the whole plane | 17 |
 
-**In all**: 24 modules, about 400 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
+**In all**: 29 modules, about 480 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
 
 **Measured on the statement graph** (`scripts/graph_update.py --only Vendor.Whole.Dec30.TreeStitch`, 2026-12-30 22:30): 412 TreeStitch statements, using
 theorems of 151 folders. December folders used by no other December folder: **80 before, 42 after**. Folders that used nothing and were used by nothing:
@@ -64,8 +69,6 @@ All `#print axioms` standard, no `sorry`, each module built alone under `scripts
 
 | from | join | size |
 |---|---|---|
-| codes | Turyn's slot cycle as a monomial automorphism of `√8Λ` | a page, a 24×24 check |
-| codes | PositroidBoundary's cells as Henry's bounded affine permutations | one to two pages |
 | islands | `RH.GhostField`: its Krein index is `RH.IndexFlow`'s `HasNeg` in other words; a join would teach nothing | not done, on purpose |
 | copies | WavePrimeDoor's Satake products against CurveExplicit's: private in WavePrimeDoor | needs the `private` removed |
 
@@ -165,14 +168,34 @@ theorem using another copy; 36 of them are helper lemmas the sphere-packing port
 
 ## The islands
 
-Of the six folders that used no other folder: `ScratchPoincareEm` (LightJoins), `TwinGoldFqt` (NumberJoins), `JensenHyperbolic` (NumberJoins2),
-`CircuitPrice` (CodeJoins), `ThesisCh8` (IslandJoins) are joined; `GhostField` is left, above.
+Of the six folders that used no other folder: `ScratchPoincareEm` (LightJoins), `TwinGoldFqt` (NumberJoins), `JensenHyperbolic` (NumberJoins2, then
+through its theorems in LinksDef), `CircuitPrice` (CodeJoins), `ThesisCh8` (IslandJoins, then LinksDef) and `GhostField` (LinksGravity, thin) are all joined.
+
+## The 42 folders nothing used (second pass, 2026-12-30 night)
+
+After the first pass 42 December folders were still used by no other folder's theorem. Four builder agents, one per subject, each sent a table of
+joins before writing Lean; all were checked here (joins §597). Every one of the 42 is now joined through its theorems, except: MassRule, ThesisDirac,
+LeechDesigns and ThesisCh5 were already used by other sessions' newer files (QuarkStaircase, WaysJoins, `RH.WaysJoins.leech_round`, ThesisCh7), which
+the graph had not read; WeilWired waits on the AxiomWeil rebuild (its join imports `WeilDischarge`).
+
+**Measured** on the graph refreshed after this pass (96,488 statements, 331,889 edges): of 383 December folders, 4 are used by no theorem of
+another folder: WeilWired, LeechDesigns, MassRule and ThesisDirac, and the last three are used by files the graph has not read yet. That is down from 80
+before the sweep and 42 after its first pass. 76 folders are used only through TreeStitch. No folder is an island: the 10 that use no other folder and that
+nothing else uses (ScratchPoincareEm, RhTieOut, TwinGoldFqt, DeBruijnStrip, JensenHyperbolic, PenroseCollapse, WeilCurves, GhostField, CircuitPrice,
+ThesisCh8) are each joined by TreeStitch.
+
+## The sorries
+
+17 of the tree's 22 `sorry` statements have a proof attached (`SorryLinks`; Door1's `noNegPlane_step` added in the second pass). The 5 left are open
+statements: `HeckeMatch.geomFibreCount` (and Deuring's matching, which follows from it), Connes–Consani's `sonin_trace_identity`, `eps_form_bound`,
+`band_concentration`.
 
 ## Blocked
 
 - **Deligne's bound for `τ` in one environment**: `RH.TowerShape.towerLefschetz` into `RH.RamanujanTau.deligneBound_of_towerLefschetz`. The two import
   cones clash on the root-level `reprMap` (`Ports/AxiomWeil/StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm.lean:173`); it needs that
-  name put in a namespace.
+  name put in a namespace. **Renamed 2026-12-30** (`leadingReprMap`, two port files, Tom: "Rename, build later"): the rebuild of about 2,164
+  port modules is pending, left for a quiet time; building any module in AxiomWeil's cone starts it. Further clashes may still surface.
 - **Klein's quartic as `E³` at `p ≡ 1 (mod 7)`** (`RH.KleinCount.DeuringE`): needs Frobenius in `ℤ[ω]` for the CM curve, not in the tree.
 
 ## Rejected (checked, not joins)

@@ -34,7 +34,7 @@ in `(m ^ n ⊓ J) ⊔ m ^ (n + 1)`. -/
 private theorem leadingMem_of_isHomogeneous (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ}
     (ω : Fin t → R) (J : Ideal R) {f : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)}
     (hf : f.IsHomogeneous n)
-    (h : reprMap R ω f
+    (h : leadingReprMap R ω f
       ∈ (IsLocalRing.maximalIdeal R ^ n ⊓ J) ⊔ IsLocalRing.maximalIdeal R ^ (n + 1)) :
     leadingMem R ω J f := by
   intro k
@@ -180,7 +180,7 @@ theorem singleStep_of_leadingData
   classical
   set m := IsLocalRing.maximalIdeal R with hm
   have reprMap_homog_mem : ∀ {h : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)} {k : ℕ},
-      h.IsHomogeneous k → reprMap R ω h ∈ m ^ k := by
+      h.IsHomogeneous k → leadingReprMap R ω h ∈ m ^ k := by
     intro h k hh
     refine Ideal.sum_mem _ fun α hα => hm ▸ Ideal.mul_mem_left _ _ ?_
     rw [← sum_eq_of_isHomogeneous_of_mem_support R hh hα]
@@ -189,7 +189,7 @@ theorem singleStep_of_leadingData
     intro i
     rw [← MvPolynomial.mem_homogeneousSubmodule]
     exact hg i
-  have hlift : ∀ i, ∃ ai : R, ai ∈ m ^ (d i) ⊓ J ∧ reprMap R ω (g i) - ai ∈ m ^ (d i + 1) := by
+  have hlift : ∀ i, ∃ ai : R, ai ∈ m ^ (d i) ⊓ J ∧ leadingReprMap R ω (g i) - ai ∈ m ^ (d i + 1) := by
     intro i
     have hgi𝓛 : g i ∈ 𝓛 := by
       rw [hspan]; exact Ideal.subset_span ⟨i, rfl⟩
@@ -291,9 +291,9 @@ theorem singleStep_of_leadingData
         rw [show (∏ j, ω j ^ (e.val j)) = ∏ j, ω j ^ ((Finsupp.equivFunOnFinite.symm e.val) j) from
           Finset.prod_congr rfl (fun j _ => by rfl)]
         exact hp
-    have hreprx : reprMap R ω f - x ∈ m ^ (n + 1) := by
-      have : reprMap R ω f - x
-          = (reprMap R ω f - ∑ e ∈ cc.support, residueSection R (IsLocalRing.residue R (cc e))
+    have hreprx : leadingReprMap R ω f - x ∈ m ^ (n + 1) := by
+      have : leadingReprMap R ω f - x
+          = (leadingReprMap R ω f - ∑ e ∈ cc.support, residueSection R (IsLocalRing.residue R (cc e))
               * ∏ j, ω j ^ (e.val j))
             + ((∑ e ∈ cc.support, residueSection R (IsLocalRing.residue R (cc e))
                 * ∏ j, ω j ^ (e.val j)) - x) := by ring
@@ -305,7 +305,7 @@ theorem singleStep_of_leadingData
     have hf𝓛 : f ∈ 𝓛 := (hchar f).mpr hflead
     have reprMap_mul_homog : ∀ {e D : ℕ} (u v : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)),
         u.IsHomogeneous e → v.IsHomogeneous D →
-        reprMap R ω (u * v) - reprMap R ω u * reprMap R ω v ∈ m ^ (e + D + 1) := by
+        leadingReprMap R ω (u * v) - leadingReprMap R ω u * leadingReprMap R ω v ∈ m ^ (e + D + 1) := by
       intro e D u v hu hv
       classical
       rw [mul_eq_sum_monomial_mul u v]
@@ -318,30 +318,30 @@ theorem singleStep_of_leadingData
       have hsplit := reprMap_sum_defect R ω hω u.support
         (fun β => MvPolynomial.monomial β (MvPolynomial.coeff β u) * v) hterm
       have hpart : (∑ β ∈ u.support,
-            reprMap R ω (MvPolynomial.monomial β (MvPolynomial.coeff β u) * v))
-          - reprMap R ω u * reprMap R ω v ∈ m ^ (e + D + 1) := by
-        have hru : reprMap R ω u * reprMap R ω v
+            leadingReprMap R ω (MvPolynomial.monomial β (MvPolynomial.coeff β u) * v))
+          - leadingReprMap R ω u * leadingReprMap R ω v ∈ m ^ (e + D + 1) := by
+        have hru : leadingReprMap R ω u * leadingReprMap R ω v
             = ∑ β ∈ u.support, residueSection R (MvPolynomial.coeff β u) * (∏ j, ω j ^ (β j))
-              * reprMap R ω v := by
-          rw [reprMap, Finset.sum_mul]
+              * leadingReprMap R ω v := by
+          rw [leadingReprMap, Finset.sum_mul]
         rw [hru, ← Finset.sum_sub_distrib]
         apply Ideal.sum_mem
         intro β hβ
         have hβdeg : ∑ j, β j = e := sum_eq_of_isHomogeneous_of_mem_support R hu hβ
         exact reprMap_monomial_mul R ω hω β hβdeg (MvPolynomial.coeff β u) v hv
-      have key : reprMap R ω (∑ β ∈ u.support, MvPolynomial.monomial β (MvPolynomial.coeff β u) * v)
-          - reprMap R ω u * reprMap R ω v
-          = (reprMap R ω (∑ β ∈ u.support, MvPolynomial.monomial β (MvPolynomial.coeff β u) * v)
-              - ∑ β ∈ u.support, reprMap R ω (MvPolynomial.monomial β (MvPolynomial.coeff β u) * v))
-            + ((∑ β ∈ u.support, reprMap R ω (MvPolynomial.monomial β (MvPolynomial.coeff β u) * v))
-                - reprMap R ω u * reprMap R ω v) := by ring
+      have key : leadingReprMap R ω (∑ β ∈ u.support, MvPolynomial.monomial β (MvPolynomial.coeff β u) * v)
+          - leadingReprMap R ω u * leadingReprMap R ω v
+          = (leadingReprMap R ω (∑ β ∈ u.support, MvPolynomial.monomial β (MvPolynomial.coeff β u) * v)
+              - ∑ β ∈ u.support, leadingReprMap R ω (MvPolynomial.monomial β (MvPolynomial.coeff β u) * v))
+            + ((∑ β ∈ u.support, leadingReprMap R ω (MvPolynomial.monomial β (MvPolynomial.coeff β u) * v))
+                - leadingReprMap R ω u * leadingReprMap R ω v) := by ring
       rw [key]
       exact Ideal.add_mem _ hsplit hpart
     rw [hspan, Ideal.mem_span_range_iff_exists_fun] at hf𝓛
     obtain ⟨p, hp⟩ := hf𝓛
     set q : Fin r → MvPolynomial (Fin t) (IsLocalRing.ResidueField R) :=
       fun i => if d i ≤ n then MvPolynomial.homogeneousComponent (n - d i) (p i) else 0 with hq
-    set c : Fin r → R := fun i => reprMap R ω (q i) with hc
+    set c : Fin r → R := fun i => leadingReprMap R ω (q i) with hc
     have hqhom : ∀ i, (q i).IsHomogeneous (n - d i) := by
       intro i
       rw [hq]; simp only
@@ -361,7 +361,7 @@ theorem singleStep_of_leadingData
       simp only [hq]
       split_ifs <;> simp
     refine ⟨c, hci, ?_⟩
-    have hsumdef_r : reprMap R ω (∑ i, q i * g i) - ∑ i, reprMap R ω (q i * g i) ∈ m ^ (n + 1) := by
+    have hsumdef_r : leadingReprMap R ω (∑ i, q i * g i) - ∑ i, leadingReprMap R ω (q i * g i) ∈ m ^ (n + 1) := by
       have hPhom : ∀ i ∈ (Finset.univ : Finset (Fin r)), (q i * g i).IsHomogeneous n := by
         intro i _
         have := (hqhom i).mul (hghom i)
@@ -370,36 +370,36 @@ theorem singleStep_of_leadingData
         · have hq0 : q i = 0 := by rw [hq]; simp only; rw [if_neg hle]  -- PORT: CORE
           rw [hq0, zero_mul]; exact MvPolynomial.isHomogeneous_zero _ _ _
       exact reprMap_sum_defect R ω hω Finset.univ _ hPhom
-    have hterm3 : ∀ i, reprMap R ω (q i * g i) - c i * a i ∈ m ^ (n + 1) := by
+    have hterm3 : ∀ i, leadingReprMap R ω (q i * g i) - c i * a i ∈ m ^ (n + 1) := by
       intro i
       by_cases hle : d i ≤ n
       · have hmul := reprMap_mul_homog (q i) (g i) (hqhom i) (hghom i)
         rw [show (n - d i) + d i + 1 = n + 1 from by omega] at hmul
-        have hcq : reprMap R ω (q i) = c i := by rw [hc]
-        have hstar : reprMap R ω (g i) - a i ∈ m ^ (d i + 1) := (ha i).right
-        have habsorb : c i * (reprMap R ω (g i) - a i) ∈ m ^ (n + 1) := by
+        have hcq : leadingReprMap R ω (q i) = c i := by rw [hc]
+        have hstar : leadingReprMap R ω (g i) - a i ∈ m ^ (d i + 1) := (ha i).right
+        have habsorb : c i * (leadingReprMap R ω (g i) - a i) ∈ m ^ (n + 1) := by
           rw [show n + 1 = (n - d i) + (d i + 1) from by omega, pow_add]
           exact Ideal.mul_mem_mul (hci i) hstar
-        have key : reprMap R ω (q i * g i) - c i * a i
-            = (reprMap R ω (q i * g i) - reprMap R ω (q i) * reprMap R ω (g i))
-              + c i * (reprMap R ω (g i) - a i) := by
+        have key : leadingReprMap R ω (q i * g i) - c i * a i
+            = (leadingReprMap R ω (q i * g i) - leadingReprMap R ω (q i) * leadingReprMap R ω (g i))
+              + c i * (leadingReprMap R ω (g i) - a i) := by
           rw [hcq]; ring
         rw [key]
         exact Ideal.add_mem _ hmul habsorb
       · have hq0 : q i = 0 := by rw [hq]; simp only; rw [if_neg hle]  -- PORT: CORE
-        have hc0 : c i = 0 := by rw [hc]; simp only; rw [hq0, reprMap]; simp
-        rw [hq0, zero_mul, hc0, zero_mul, sub_zero, reprMap]
+        have hc0 : c i = 0 := by rw [hc]; simp only; rw [hq0, leadingReprMap]; simp
+        rw [hq0, zero_mul, hc0, zero_mul, sub_zero, leadingReprMap]
         simp only [MvPolynomial.support_zero, Finset.sum_empty]
         exact Submodule.zero_mem _
     have hcombine : x - ∑ i, c i * a i
-        = (x - reprMap R ω f)
-          + (reprMap R ω f - ∑ i, reprMap R ω (q i * g i))
-          + (∑ i, (reprMap R ω (q i * g i) - c i * a i)) := by
+        = (x - leadingReprMap R ω f)
+          + (leadingReprMap R ω f - ∑ i, leadingReprMap R ω (q i * g i))
+          + (∑ i, (leadingReprMap R ω (q i * g i) - c i * a i)) := by
       rw [Finset.sum_sub_distrib]; ring
     rw [hcombine]
     apply Ideal.add_mem
     · apply Ideal.add_mem
-      · have : x - reprMap R ω f = -(reprMap R ω f - x) := by ring
+      · have : x - leadingReprMap R ω f = -(leadingReprMap R ω f - x) := by ring
         rw [this]; exact neg_mem hreprx
       · rw [hfsum]; exact hsumdef_r
     · exact Ideal.sum_mem _ (fun i _ => hterm3 i)

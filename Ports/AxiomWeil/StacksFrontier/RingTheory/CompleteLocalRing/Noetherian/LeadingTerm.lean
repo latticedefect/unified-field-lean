@@ -36,7 +36,7 @@ public import WeilPortMathlib.Reducible.RingTheory.Valuation.Basic  -- PORT: 16e
 
 This file defines the single-step approximation property `SingleStep R J a d` of an ideal `J`,
 spans `m ^ n` by monomials in generators `ω` of the maximal ideal `m`
-(`pow_maximalIdeal_eq_span_monomials`), and develops the representative map `reprMap R ω` from
+(`pow_maximalIdeal_eq_span_monomials`), and develops the representative map `leadingReprMap R ω` from
 `MvPolynomial (Fin t) (ResidueField R)` to `R` and the leading-term predicate `leadingMem R ω J`.
 -/
 
@@ -156,9 +156,9 @@ theorem pow_maximalIdeal_eq_span_monomials
 /-!
 ### The representative map and the leading-term ideal
 
-`reprMap R ω f` lifts each coefficient of `f ∈ S` to `R` through `residueSection` and
+`leadingReprMap R ω f` lifts each coefficient of `f ∈ S` to `R` through `residueSection` and
 substitutes `ω` for the variables. `leadingMem R ω J f` holds when every homogeneous component
-`f_n` of `f` has `reprMap R ω f_n ∈ (m^n ⊓ J) ⊔ m^(n+1)`.
+`f_n` of `f` has `leadingReprMap R ω f_n ∈ (m^n ⊓ J) ⊔ m^(n+1)`.
 -/
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -169,16 +169,17 @@ noncomputable def residueSection (R : Type*) [CommRing R] [IsLocalRing R] :
     IsLocalRing.ResidueField R → R := Quotient.out
 
 /-- The representative in `R` of `f ∈ MvPolynomial (Fin t) (ResidueField R)`:
-`reprMap R ω f = Σ_{α ∈ supp f} residueSection R (coeff α f) * ∏_j ω j ^ (α j)`. -/
-noncomputable def reprMap (R : Type*) [CommRing R] [IsLocalRing R] {t : ℕ} (ω : Fin t → R)
+`leadingReprMap R ω f = Σ_{α ∈ supp f} residueSection R (coeff α f) * ∏_j ω j ^ (α j)`. -/
+-- PORT: renamed from `reprMap`, a root-level name that grh-compact also declares (`Lib.Cohomology.Etale.Defs`), 2026-12-30
+noncomputable def leadingReprMap (R : Type*) [CommRing R] [IsLocalRing R] {t : ℕ} (ω : Fin t → R)
     (f : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)) : R :=
   ∑ α ∈ f.support, residueSection R (MvPolynomial.coeff α f) * ∏ j, ω j ^ (α j)
 
 /-- A polynomial `f` lies in the leading-term ideal of `J` when every homogeneous component
-`f_n` has its representative `reprMap R ω f_n` in `(m^n ⊓ J) ⊔ m^(n+1)`. -/
+`f_n` has its representative `leadingReprMap R ω f_n` in `(m^n ⊓ J) ⊔ m^(n+1)`. -/
 noncomputable def leadingMem (R : Type*) [CommRing R] [IsLocalRing R] {t : ℕ} (ω : Fin t → R)
     (J : Ideal R) (f : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)) : Prop :=
-  ∀ n : ℕ, reprMap R ω (MvPolynomial.homogeneousComponent n f)
+  ∀ n : ℕ, leadingReprMap R ω (MvPolynomial.homogeneousComponent n f)
       ∈ (IsLocalRing.maximalIdeal R ^ n ⊓ J) ⊔ (IsLocalRing.maximalIdeal R ^ (n + 1))
 
 /-- `ω^α ∈ m^(∑ α)`: a degree-`|α|` monomial in the generators lies in `m^{|α|}`. -/
@@ -250,16 +251,16 @@ private theorem sum_mul_prod_pow_mem_pow_succ (R : Type*) [CommRing R] [IsLocalR
   exact Ideal.mul_mem_mul (hc i hi)
     (by rw [← hdeg i hi]; exact prod_pow_mem_maximalIdeal_pow R ω hω (γ i))
 
-/-- `reprMap` over its own support agrees, mod `m^{n+1}`, with the sum over any
+/-- `leadingReprMap` over its own support agrees, mod `m^{n+1}`, with the sum over any
 finset of degree-`n` exponents containing the support. -/
 theorem reprMap_eq_sum_on (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} (ω : Fin t → R)
     (hω : IsLocalRing.maximalIdeal R = Ideal.span (Set.range ω))
     (f : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)) (s : Finset (Fin t →₀ ℕ))
     (hsub : f.support ⊆ s) (hdeg : ∀ α ∈ s, ∑ j, α j = n) :
-    reprMap R ω f - ∑ α ∈ s, residueSection R (MvPolynomial.coeff α f) * ∏ j, ω j ^ (α j)
+    leadingReprMap R ω f - ∑ α ∈ s, residueSection R (MvPolynomial.coeff α f) * ∏ j, ω j ^ (α j)
       ∈ IsLocalRing.maximalIdeal R ^ (n+1) := by
   classical
-  rw [reprMap, ← Finset.sum_sdiff hsub]
+  rw [leadingReprMap, ← Finset.sum_sdiff hsub]
   have hrw : (∑ α ∈ f.support, residueSection R (MvPolynomial.coeff α f) * ∏ j, ω j ^ (α j))
       - ((∑ x ∈ s \ f.support, residueSection R (MvPolynomial.coeff x f) * ∏ j, ω j ^ x j)
          + ∑ x ∈ f.support, residueSection R (MvPolynomial.coeff x f) * ∏ j, ω j ^ x j)
@@ -273,12 +274,12 @@ theorem reprMap_eq_sum_on (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} (
   exact neg_mem (residueSection_zero_mem_maximalIdeal R)
 
 /-- For homogeneous degree-`n` polynomials,
-`reprMap (p+q) - reprMap p - reprMap q ∈ m^{n+1}`. -/
+`leadingReprMap (p+q) - leadingReprMap p - leadingReprMap q ∈ m^{n+1}`. -/
 theorem reprMap_add_defect (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} (ω : Fin t → R)
     (hω : IsLocalRing.maximalIdeal R = Ideal.span (Set.range ω))
     (p q : MvPolynomial (Fin t) (IsLocalRing.ResidueField R))
     (hp : p.IsHomogeneous n) (hq : q.IsHomogeneous n) :
-    reprMap R ω (p + q) - reprMap R ω p - reprMap R ω q ∈ IsLocalRing.maximalIdeal R ^ (n+1) := by
+    leadingReprMap R ω (p + q) - leadingReprMap R ω p - leadingReprMap R ω q ∈ IsLocalRing.maximalIdeal R ^ (n+1) := by
   classical
   set s : Finset (Fin t →₀ ℕ) := (p + q).support ∪ p.support ∪ q.support with hs
   have hpq : (p + q).IsHomogeneous n := hp.add hq
@@ -305,16 +306,16 @@ theorem reprMap_add_defect (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} 
   ring
 
 /-- For a finite family of homogeneous degree-`n` polynomials,
-`reprMap (∑ P b) - ∑ reprMap (P b) ∈ m^{n+1}`. -/
+`leadingReprMap (∑ P b) - ∑ leadingReprMap (P b) ∈ m^{n+1}`. -/
 theorem reprMap_sum_defect (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} (ω : Fin t → R)
     (hω : IsLocalRing.maximalIdeal R = Ideal.span (Set.range ω)) {ι : Type*} (T : Finset ι)
     (P : ι → MvPolynomial (Fin t) (IsLocalRing.ResidueField R))
     (hP : ∀ b ∈ T, (P b).IsHomogeneous n) :
-    reprMap R ω (∑ b ∈ T, P b) - ∑ b ∈ T, reprMap R ω (P b)
+    leadingReprMap R ω (∑ b ∈ T, P b) - ∑ b ∈ T, leadingReprMap R ω (P b)
       ∈ IsLocalRing.maximalIdeal R ^ (n + 1) := by
   classical
   induction T using Finset.induction with
-  | empty => simp [reprMap]
+  | empty => simp [leadingReprMap]
   | insert b T hbT ih =>
     rw [Finset.sum_insert hbT, Finset.sum_insert hbT]
     have hT : ∀ c ∈ T, (P c).IsHomogeneous n := fun c hc => hP c (Finset.mem_insert_of_mem hc)
@@ -323,13 +324,13 @@ theorem reprMap_sum_defect (R : Type*) [CommRing R] [IsLocalRing R] {t n : ℕ} 
     ring
 
 /-- For `f` homogeneous of degree `d` and `∑ β = e`,
-`reprMap (X^β·b · f) ≡ (lift b)·ω^β·reprMap f (mod m^{e+d+1})`. -/
+`leadingReprMap (X^β·b · f) ≡ (lift b)·ω^β·leadingReprMap f (mod m^{e+d+1})`. -/
 theorem reprMap_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t d e : ℕ} (ω : Fin t → R)
     (hω : IsLocalRing.maximalIdeal R = Ideal.span (Set.range ω))
     (β : Fin t →₀ ℕ) (hβ : ∑ j, β j = e) (b : IsLocalRing.ResidueField R)
     (f : MvPolynomial (Fin t) (IsLocalRing.ResidueField R)) (hf : f.IsHomogeneous d) :
-    reprMap R ω (MvPolynomial.monomial β b * f)
-      - residueSection R b * (∏ j, ω j ^ (β j)) * reprMap R ω f
+    leadingReprMap R ω (MvPolynomial.monomial β b * f)
+      - residueSection R b * (∏ j, ω j ^ (β j)) * leadingReprMap R ω f
       ∈ IsLocalRing.maximalIdeal R ^ (e + d + 1) := by
   classical
   set s : Finset (Fin t →₀ ℕ) := Finset.image (fun α => β + α) f.support with hs
@@ -359,10 +360,10 @@ theorem reprMap_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t d e : �
     rw [hs, Finset.sum_image hinj]
     exact Finset.sum_congr rfl (fun α _ => by rw [MvPolynomial.coeff_monomial_mul])
   rw [hsum] at e1
-  have hexp : residueSection R b * (∏ j, ω j ^ (β j)) * reprMap R ω f
+  have hexp : residueSection R b * (∏ j, ω j ^ (β j)) * leadingReprMap R ω f
       = ∑ α ∈ f.support, (residueSection R b * residueSection R (MvPolynomial.coeff α f))
           * ∏ j, ω j ^ ((β + α) j) := by
-    rw [reprMap, Finset.mul_sum]
+    rw [leadingReprMap, Finset.mul_sum]
     refine Finset.sum_congr rfl fun α _ => ?_
     rw [show (∏ j, ω j ^ ((β + α) j)) = (∏ j, ω j ^ (β j)) * (∏ j, ω j ^ (α j)) from by
       rw [← Finset.prod_mul_distrib]
@@ -424,7 +425,7 @@ theorem mul_mul_mem_inf_sup_pow_add (R : Type*) [CommRing R] [IsLocalRing R] (J 
 theorem leadingMem_zero (R : Type*) [CommRing R] [IsLocalRing R] {t : ℕ} (ω : Fin t → R)
     (J : Ideal R) : leadingMem R ω J 0 := by
   intro n
-  rw [map_zero, reprMap]
+  rw [map_zero, leadingReprMap]
   simp only [MvPolynomial.support_zero, Finset.sum_empty]
   exact Submodule.mem_sup_right (Submodule.zero_mem _)
 
@@ -463,7 +464,7 @@ theorem leadingMem_monomial_mul (R : Type*) [CommRing R] [IsLocalRing R] {t : �
     have hω_mem : (∏ j, ω j ^ (β j)) ∈ IsLocalRing.maximalIdeal R ^ e := by
       rw [he]; exact prod_pow_mem_maximalIdeal_pow R ω hω β
     have hmain : residueSection R b * (∏ j, ω j ^ (β j))
-        * reprMap R ω (MvPolynomial.homogeneousComponent (n-e) f)
+        * leadingReprMap R ω (MvPolynomial.homogeneousComponent (n-e) f)
         ∈ (IsLocalRing.maximalIdeal R ^ (e + (n-e)) ⊓ J)
           ⊔ (IsLocalRing.maximalIdeal R ^ (e + (n-e) + 1)) :=
       mul_mul_mem_inf_sup_pow_add R J e (n-e) (residueSection R b) _ _ hω_mem (hf (n-e))

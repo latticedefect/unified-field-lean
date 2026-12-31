@@ -23,12 +23,12 @@ import Vendor.Whole.Oct31.ConnesConsani.Open
 # The tree's `sorry`s, each tied to the theorem that proves its statement
 
 `dag/routes.jsonl` marks 22 theorems of the tree that use `sorry`, all on the November road to RH and Connes–Consani's
-skeleton. For 16 of them a theorem elsewhere, mostly in `RH.SorryFill` (Dec24), proves the same statement word for word,
+skeleton. For 17 of them a theorem elsewhere, mostly in `RH.SorryFill` (Dec24), proves the same statement word for word,
 hypotheses and conclusion, but nothing said so. Each `same_statement` here checks by `rfl` that the `sorry` and its proof are
 one statement. The `sorry` stays in its file (those files are imported by the proofs, so they cannot import them back); the
 statement is proved, and the graph now links the two.
 
-Left: 6 `sorry`s with no proof of the same statement (`dag/plans/2026-12-30_tree_stitch.md`).
+Left: 5 `sorry`s with no proof of the same statement (`dag/plans/2026-12-30_tree_stitch.md`).
 -/
 
 namespace RH.TreeStitch.SorryLinks
@@ -50,5 +50,6 @@ same_statement RiemannHypothesis.TowerLimitClosed.atomic_zero_side RH.SorryFill.
 same_statement YMClosure.LeeYangNSpinFull.ruelle_polydisc_bound RH.SorryFill.LeeYang.ruelle_polydisc_bound as ruelle_polydisc_bound_proved
 same_statement RH.Thesis.CC.Open.photonFree_lt_two RH.SorryFill.ConnesConsani.photonFree_lt_two as photonFree_lt_two_proved
 
+same_statement RH.Door1.noNegPlane_step RH.SorryFill.Door1.noNegPlane_step as noNegPlane_step_proved
 end RH.TreeStitch.SorryLinks
 
