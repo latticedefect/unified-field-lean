@@ -1,6 +1,6 @@
 # Widening the window: a gauge in which every link fluctuates like `1/√β`
 
-**Status.** Sections 1 and 2 are read off the Lean. The identity of section 3 is proved (`Frame.lean`), and so are the two sums of section 4 (`Sums.lean`) and the three kernels of section 6 (`Smooth.lean`, `Colour.lean`), for imaginary fields. The rest of sections 5 to 7 is a proof on paper, not in Lean. **The proved window is still `l ≤ c β^{1/(12+δ)}`** (`RH.SwapGrowth.window_power`). What section 7 would give is `l ≤ c β^{1/(8+δ)}`.
+**Status.** Sections 1 and 2 are read off the Lean. The identity of section 3 is proved (`Frame.lean`), and so are the two sums of section 4 (`Sums.lean`), the kernels of section 6 (`Smooth.lean`, `Colour.lean`, `Centre.lean`) and section 5, the lowest wave near the flat field (`Wave.lean`, `Near.lean`, `Choice.lean`). Sections 6 and 7 are a proof on paper, not in Lean, apart from those kernels. **The proved window is still `l ≤ c β^{1/(12+δ)}`** (`RH.SwapGrowth.window_power`). What section 7 would give is `l ≤ c β^{1/(8+δ)}`.
 
 The box is `t × a × l × l` with one unit of flux through `l × l`, `l ≤ t, a ≤ m`, `m` of the size `l (1 + log l)`. `L = 1 + log m`. `C`, `c` are numbers that do not depend on the box.
 
@@ -40,16 +40,20 @@ Let `N(h)` be the largest of `|h|`, `|ω|`, `|∇ω|` over the box: **`q ≥ (c/
 **Proved** for `l ≤ t, a`, with one number for every box: `|f| ≤ 2904 ∑_μ (∑_x |T_μ f − f|²)^{1/2}` (`value_dif`) and `|f| ≤ 484 (1 + log 4l²) (∑_x |Δf|²)^{1/2}` (`value_lap`), `f` an imaginary field. The second says `G²(0) ≤ C L²`, one logarithm more than the computed value; that is where the `L²` comes from.
 How: the walk that takes a lazy step in each direction carries the squares of a field to its largest value with a factor `(121/(n+1))²` after `n ≤ 4l²` steps, and smooths a difference by `2/√(n+1)`; after `4l²` steps the twist has halved the field. There is no sum over waves.
 
-## 5. The remainder stays local
-The lowest wave `Γ = 1 + ω'` (normalised) solves `Δω' = −(div h)(1 + ω') + O(|h||∇ω'| + |h|²) + λ(1 + ω')`, with `λ` the energy. Two orders:
-* For `N ≤ c/m²`: `|ω' − ω| ≤ ‖G‖ · C N² ≤ C m² N² ≤ N`, the same for the differences.
-* So `ΔIm Γ(u) = −div h + E`, `|E(x)| ≤ C N²`: a bound by the fields near `x`, with no power of `m`. The faces have the same kind of remainder (`FF_expand`).
+## 5. The remainder stays local (**proved**)
+`H` is the largest `|u_μ − 1|`, `N` a bound of `H`, `|ω|` and `|∇ω|`.
+* The equation of the lowest wave: `∑_μ (2ψ − V_μψ − V_μ⁻¹ψ) = λψ`, `V_μ = u_μT_μ`, `0 ≤ λ ≤ 4H²` (`low_eq`, `low_le`). As a source for the flat operator: `Δψ = α + ∑ (β_μ − T_μβ_μ)`, `|α| ≤ 8H²|ψ| + 4H|∇ψ|`, `|β_μ| ≤ H|ψ|` (`Lap_source`, `srcA_le`, `srcB_le`).
+* If `2048 m L H ≤ 1`, `L = 1 + log 1024m²`, `ψ` is within a quarter of its size of a real constant (`near_const`), and two lowest waves of one field are equal up to a sign (`low_unique`).
+* If `20000 m² H ≤ 1`, the frame `Γ = ±ψ/|ψ|` has `|Γ − 1| ≤ 4N` and `ΔIm Γ(u) = −div h + E`, **`|E(x)| ≤ 177 N²`** at every site, with no power of `m` (`low_second`). The faces have the same kind of remainder (`FF_expand`).
+* One measurable `Γ` serves all fields that a gauge transformation brings within `H` of `1` (`exists_frame`), and there the gauge is fixed exactly for every even weight (`near_box`).
+
+The frame is Tom's of 25 December, "every site has own color frame but could compress a section to one color" (`RH.SharedLink.edgeCost`, `Dec25/WeakCoupling/SharedFrame.lean`): among the waves of quaternions of one total size it is the one with the least total mismatch across the links, and the frame is its direction at each site. What was missing there, a bound on the mismatch, is `near_const` and `low_second` for fields near the flat one.
 
 Hence `|f − q| ≤ θq + C m⁴ N⁴/θ` for `N ≤ c/m²`: the hypothesis of `laplace_abs` with `B = C m⁴`, `c → c/L`, and `N` for the norm.
 
 ## 6. Far fields
-Three kernels of the flat twisted box are needed, from bounded fields to bounded fields. **Proved** for imaginary fields and every box: `‖G‖ ≤ 4 l²` (`kernel_sup`), `‖G∇‖ ≤ 8 l` (`kernel_div`), `‖∇G∇‖ ≤ 8 (1 + log 16 l²)` (`kernel_two`). Computed for `t = a = 2l`, `l ≤ 12`: `0.031 m²`, `0.70 m`, `2.1 L`. The real part of the lowest wave is not twisted: for it the same is needed with
-the constant wave taken out, and `m` in place of `l`.
+Three kernels of the flat twisted box are needed, from bounded fields to bounded fields. **Proved** for imaginary fields and every box: `‖G‖ ≤ 4 l²` (`kernel_sup`), `‖G∇‖ ≤ 8 l` (`kernel_div`), `‖∇G∇‖ ≤ 8 (1 + log 16 l²)` (`kernel_two`). Computed for `t = a = 2l`, `l ≤ 12`: `0.031 m²`, `0.70 m`, `2.1 L`. The real part of the lowest wave is not twisted: for a field whose real part has mean zero
+the same is **proved** with `m` in place of `l`, from bounded sources and from differences of bounded fields (`cen_mix`, `cen_grad`).
 
 Let `f < s₁ = c/(m⁴L²)`.
 1. In the tree gauge the field is within `C m √s₁ ≤ c/(mL)` of `1` (`coercive2`). There `Δ_u` is a small perturbation of `Δ`, since `‖G∇‖ · c/(mL)` is small: the lowest wave is unique up to sign and `|∇Γ| ≤ C L · c/(mL)`.
@@ -72,7 +76,5 @@ The odd cubic term. For a function `Ψ` with gradient bounded on a symmetric con
 `π/l²`, is as small as the turn `1/√β` that every face makes by itself.
 
 ## What is left to put in Lean
-1. The kernels for the real part of the lowest wave (a field with mean zero and no twist).
-2. The lowest wave near the flat field: unique, measurable, with its two orders (section 5).
-3. The far fields (section 6).
-4. `laplace_abs` with `N` in place of the norm, and the box and the window from it, as in `SharpBox.lean` and `Window.lean`.
+1. The far fields (section 6).
+2. `laplace_abs` with `N` in place of the norm, and the box and the window from it, as in `SharpBox.lean` and `Window.lean`.

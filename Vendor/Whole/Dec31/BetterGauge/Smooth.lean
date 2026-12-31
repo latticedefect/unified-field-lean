@@ -353,16 +353,19 @@ theorem Steps.dif_Q (h : Steps u v) (μ : Fin 4) (n : ℕ) : ‖(1 - u μ) * Q u
   · refine (norm_sum_le _ _).trans ((sum_le_card_nsmul _ _ 1 fun ν _ => lz_le (h.nu ν) (h.nv ν)).trans ?_)
     rw [card_erase_of_mem (mem_univ μ)]; simp
 
+/-- `j` steps in one direction against the walk. -/
+theorem Steps.pow_dif (h : Steps u v) (ν : Fin 4) (n j : ℕ) : ‖(1 - u ν ^ j) * Q u v ^ n‖ ≤ j * (4 / √(n + 1)) := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    have e : (1 - u ν ^ (j + 1)) * Q u v ^ n = (1 - u ν ^ j) * Q u v ^ n + u ν ^ j * ((1 - u ν) * Q u v ^ n) := by rw [pow_succ]; noncomm_ring
+    rw [e]
+    refine (norm_add_le _ _).trans ((add_le_add ih ((norm_mul_le _ _).trans (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one' (h.nu ν) j)))).trans ?_)
+    push_cast; linarith [h.dif_Q ν n]
+
 /-- **A twist kills what is left**: if `l` steps in one direction are `−1`, then `‖Qⁿ‖ ≤ 2l/√(n+1)`. -/
 theorem Steps.Q_small (h : Steps u v) {ν : Fin 4} {l : ℕ} (hl : u ν ^ l = -1) (n : ℕ) : ‖Q u v ^ n‖ ≤ 2 * l / √(n + 1) := by
-  have h1 : ∀ j : ℕ, ‖(1 - u ν ^ j) * Q u v ^ n‖ ≤ j * (4 / √(n + 1)) := fun j => by
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      have e : (1 - u ν ^ (j + 1)) * Q u v ^ n = (1 - u ν ^ j) * Q u v ^ n + u ν ^ j * ((1 - u ν) * Q u v ^ n) := by rw [pow_succ]; noncomm_ring
-      rw [e]
-      refine (norm_add_le _ _).trans ((add_le_add ih ((norm_mul_le _ _).trans (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one' (h.nu ν) j)))).trans ?_)
-      push_cast; linarith [h.dif_Q ν n]
+  have h1 := h.pow_dif ν n
   have h2 := h1 l
   have e : ‖(1 - -1) * Q u v ^ n‖ = 2 * ‖Q u v ^ n‖ := by
     rw [sub_neg_eq_add, one_add_one_eq_two, two_mul, ← two_smul ℝ, norm_smul]; norm_num
@@ -394,12 +397,10 @@ theorem geom_steps (q : V →L[ℝ] V) (N : ℕ) (w : V) : w = ∑ n ∈ range N
       rw [pow_succ]; simp [map_sub]
     rw [add_assoc, this]; exact ih
 
-/-- What the wave operator sees bounds the field, by the steps of the walk. -/
-theorem Steps.inv_le (h : Steps u v) {ν : Fin 4} {l : ℕ} (hl : u ν ^ l = -1) (w : V) : ‖w‖ ≤ 1 / 8 * ∑ n ∈ range (16 * l ^ 2), ‖(Q u v ^ n) (wv u v w)‖ := by
-  set N := 16 * l ^ 2
+/-- What the wave operator sees bounds a field that `N` steps of the walk halve. -/
+theorem Steps.inv_half (h : Steps u v) {N : ℕ} {w : V} (hN : ‖(Q u v ^ N) w‖ ≤ 1 / 2 * ‖w‖) : ‖w‖ ≤ 1 / 8 * ∑ n ∈ range N, ‖(Q u v ^ n) (wv u v w)‖ := by
   have h1 := geom_steps (Q u v) N w
   have h2 : (1 - Q u v) w = (1 / 16 : ℝ) • wv u v w := by rw [h.wv_eq]; show _ = (1 / 16 : ℝ) • ((16 : ℝ) • (1 - Q u v) w); rw [smul_smul]; norm_num
-  have h3 : ‖(Q u v ^ N) w‖ ≤ 1 / 2 * ‖w‖ := ((Q u v ^ N).le_opNorm w).trans (mul_le_mul_of_nonneg_right (h.Q_half hl) (norm_nonneg _))
   have h4 : ‖∑ n ∈ range N, (Q u v ^ n) ((1 - Q u v) w)‖ ≤ 1 / 16 * ∑ n ∈ range N, ‖(Q u v ^ n) (wv u v w)‖ := by
     rw [mul_sum]
     refine (norm_sum_le _ _).trans (sum_le_sum fun n _ => le_of_eq ?_)
@@ -408,6 +409,9 @@ theorem Steps.inv_le (h : Steps u v) {ν : Fin 4} {l : ℕ} (hl : u ν ^ l = -1)
     conv_lhs => rw [h1]
     exact norm_add_le _ _
   linarith
+
+theorem Steps.inv_le (h : Steps u v) {ν : Fin 4} {l : ℕ} (hl : u ν ^ l = -1) (w : V) : ‖w‖ ≤ 1 / 8 * ∑ n ∈ range (16 * l ^ 2), ‖(Q u v ^ n) (wv u v w)‖ :=
+  h.inv_half (((Q u v ^ _).le_opNorm w).trans (mul_le_mul_of_nonneg_right (h.Q_half hl) (norm_nonneg _)))
 
 /-- **`‖G‖ ≤ 2 l²`.** -/
 theorem Steps.green_sup (h : Steps u v) {ν : Fin 4} {l : ℕ} (hl : u ν ^ l = -1) (w : V) : ‖w‖ ≤ 2 * l ^ 2 * ‖wv u v w‖ := by
@@ -504,6 +508,78 @@ theorem Steps.green_two (h : Steps u v) {ν : Fin 4} {l : ℕ} (hl0 : 1 ≤ l) (
   have h3 := sum_inv_log (16 * l ^ 2) (by nlinarith)
   push_cast at h3
   have h5 := mul_le_mul_of_nonneg_left h3 (show 0 ≤ 32 * ‖g‖ by positivity)
+  linarith
+
+/-- One difference after `n` steps of the walk. -/
+theorem Steps.q_dif (h : Steps u v) (μ : Fin 4) (n : ℕ) (g : V) : ‖(Q u v ^ n) ((1 - u μ) g)‖ ≤ 4 * ‖g‖ * (1 / √((n : ℝ) + 1)) := by
+  have hc : Commute (1 - u μ) (Q u v ^ n) := ((Commute.one_left _).sub_left (h.comm_Q (h.comm μ) (h.commv μ))).pow_right n
+  have e : (Q u v ^ n) ((1 - u μ) g) = ((1 - u μ) * Q u v ^ n) g := by rw [hc.eq]; rfl
+  rw [e]
+  calc _ ≤ 4 / √((n : ℝ) + 1) * ‖g‖ := (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right (h.dif_Q μ n) (norm_nonneg _))
+    _ = _ := by ring
+
+/-- Two differences after `n` steps of the walk. -/
+theorem Steps.q_two (h : Steps u v) (μ κ : Fin 4) (n : ℕ) (g : V) : ‖(Q u v ^ n) ((1 - u μ) ((1 - u κ) g))‖ ≤ 32 * ‖g‖ * (1 / ((n : ℝ) + 1)) := by
+  set a := n / 2
+  set b := n - n / 2
+  have hab : a + b = n := by omega
+  have hc : Commute (1 - u μ) (Q u v ^ b) := ((Commute.one_left _).sub_left (h.comm_Q (h.comm μ) (h.commv μ))).pow_right b
+  have e : (Q u v ^ n) ((1 - u μ) ((1 - u κ) g)) = (Q u v ^ a) ((1 - u μ) ((Q u v ^ b) ((1 - u κ) g))) := by
+    have e1 : Q u v ^ n * ((1 - u μ) * (1 - u κ)) = Q u v ^ a * ((1 - u μ) * (Q u v ^ b * (1 - u κ))) := by
+      rw [← hab, pow_add, mul_assoc, ← mul_assoc (Q u v ^ b), ← hc.eq, mul_assoc]
+    exact congrArg (fun T : V →L[ℝ] V => T g) e1
+  have k1 : ((n : ℝ) + 1) / 2 ≤ √((a : ℝ) + 1) * √((b : ℝ) + 1) := by
+    rw [← sqrt_mul (by positivity)]
+    refine le_sqrt_of_sq_le ?_
+    have a1 : ((n : ℝ) + 1) / 2 ≤ a + 1 := by
+      have : n ≤ 2 * a + 1 := by omega
+      have : (n : ℝ) ≤ 2 * a + 1 := by exact_mod_cast this
+      linarith
+    have a2 : ((n : ℝ) + 1) / 2 ≤ b + 1 := by
+      have : n ≤ 2 * b := by omega
+      have : (n : ℝ) ≤ 2 * b := by exact_mod_cast this
+      linarith
+    rw [sq]; exact mul_le_mul a1 a2 (by positivity) (by positivity)
+  have sa : 0 < √((a : ℝ) + 1) := sqrt_pos.2 (by positivity)
+  have sb : 0 < √((b : ℝ) + 1) := sqrt_pos.2 (by positivity)
+  rw [e]
+  calc _ ≤ 4 * ‖(Q u v ^ b) ((1 - u κ) g)‖ * (1 / √((a : ℝ) + 1)) := h.q_dif μ a _
+    _ ≤ 4 * (4 * ‖g‖ * (1 / √((b : ℝ) + 1))) * (1 / √((a : ℝ) + 1)) := by gcongr; exact h.q_dif κ b g
+    _ = 16 * ‖g‖ / (√((a : ℝ) + 1) * √((b : ℝ) + 1)) := by field_simp; ring
+    _ ≤ 16 * ‖g‖ / (((n : ℝ) + 1) / 2) := div_le_div_of_nonneg_left (by positivity) (by positivity) k1
+    _ = _ := by field_simp; ring
+
+/-- **A field from a source and four differences.** -/
+theorem Steps.green_mix (h : Steps u v) {N : ℕ} {w a : V} {b : Fin 4 → V} (hN : ‖(Q u v ^ N) w‖ ≤ 1 / 2 * ‖w‖) (hw : wv u v w = a + ∑ μ, (1 - u μ) (b μ)) :
+    ‖w‖ ≤ N / 8 * ‖a‖ + √N * ∑ μ, ‖b μ‖ := by
+  have hb : 0 ≤ ∑ μ, ‖b μ‖ := sum_nonneg fun _ _ => norm_nonneg _
+  have h1 : ∀ n ∈ range N, ‖(Q u v ^ n) (wv u v w)‖ ≤ ‖a‖ + 4 * (∑ μ, ‖b μ‖) * (1 / √((n : ℝ) + 1)) := fun n _ => by
+    rw [hw, map_add, map_sum, mul_sum, sum_mul]
+    refine (norm_add_le _ _).trans (add_le_add (((Q u v ^ n).le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one' h.Q_le n))) ?_)
+    exact (norm_sum_le _ _).trans (sum_le_sum fun μ _ => h.q_dif μ n _)
+  have h2 := sum_le_sum h1
+  rw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, ← mul_sum] at h2
+  have h3 := mul_le_mul_of_nonneg_left (sum_inv_sqrt N) (show 0 ≤ 4 * ∑ μ, ‖b μ‖ by positivity)
+  have h4 := h.inv_half hN
+  linarith
+
+/-- **Its differences from the same.** -/
+theorem Steps.green_grad (h : Steps u v) {N : ℕ} (hN1 : 1 ≤ N) {w a : V} {b : Fin 4 → V} (ν : Fin 4) (hN : ‖(Q u v ^ N) ((1 - u ν) w)‖ ≤ 1 / 2 * ‖(1 - u ν) w‖) (hw : wv u v w = a + ∑ μ, (1 - u μ) (b μ)) :
+    ‖(1 - u ν) w‖ ≤ √N * ‖a‖ + 4 * (1 + log N) * ∑ μ, ‖b μ‖ := by
+  have hb : 0 ≤ ∑ μ, ‖b μ‖ := sum_nonneg fun _ _ => norm_nonneg _
+  have hc : Commute (1 - u ν) (wv u v) := (Commute.one_left _).sub_left (Commute.sum_right _ _ _ fun μ _ => ((Commute.ofNat_right _ 2).sub_right (h.comm ν μ)).sub_right (h.commv ν μ))
+  have hw' : wv u v ((1 - u ν) w) = (1 - u ν) a + ∑ μ, (1 - u ν) ((1 - u μ) (b μ)) := by
+    have e : wv u v ((1 - u ν) w) = (1 - u ν) (wv u v w) := (congrArg (fun T : V →L[ℝ] V => T w) hc.eq).symm
+    rw [e, hw, map_add, map_sum]
+  have h1 : ∀ n ∈ range N, ‖(Q u v ^ n) (wv u v ((1 - u ν) w))‖ ≤ 4 * ‖a‖ * (1 / √((n : ℝ) + 1)) + 32 * (∑ μ, ‖b μ‖) * (1 / ((n : ℝ) + 1)) := fun n _ => by
+    rw [hw', map_add, map_sum, mul_sum, sum_mul]
+    refine (norm_add_le _ _).trans (add_le_add (h.q_dif ν n _) ?_)
+    exact (norm_sum_le _ _).trans (sum_le_sum fun μ _ => h.q_two ν μ n _)
+  have h2 := sum_le_sum h1
+  rw [sum_add_distrib, ← mul_sum, ← mul_sum] at h2
+  have h3 := mul_le_mul_of_nonneg_left (sum_inv_sqrt N) (show 0 ≤ 4 * ‖a‖ by positivity)
+  have h5 := mul_le_mul_of_nonneg_left (sum_inv_log N hN1) (show 0 ≤ 32 * ∑ μ, ‖b μ‖ by positivity)
+  have h4 := h.inv_half hN
   linarith
 
 end green
