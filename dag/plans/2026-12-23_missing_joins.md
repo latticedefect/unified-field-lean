@@ -16488,3 +16488,19 @@ Tom: "Do rank 24". Lean: `Vendor/Whole/Dec30/TreeStitch/Rank24Gln.lean` (`RH.Tre
 **Triviality.** The eigenform lemma transcribes the weight-12 proof for any weight; the symmetric square is linear algebra; the rest is composition.
 
 **Open.** Weissauer's and Chenevier–Lannes's theorems in Lean; at rank 32 the Siegel side.
+
+## 615. Root II is a theorem: the quantum lattices of tables follow every Gowdy solution of Einstein's equations, and what they follow solves the field equations, 2026-12-31
+
+Tom: "Prove demand 3". `Vendor/Whole/Dec30/EinsteinLimit/Only*.lean` (22 files), `RH.GravityLaw.EinsteinLimit`, standard axioms, no `sorry`; on paper `ONLY.md`; an independent checker confirmed it, with corrections of the wording, applied, and its own theorems, `OnlyCheck.lean`.
+
+- **`rootIIJoint`**: `RootIIJoint` with no hypothesis. **`onlySolutions_rate`**: its third demand, for every wave system and every evolution of the lattices on `⌈ħ^(−1/49)⌉ + 1` points: what unit states of bounded energy follow solves Einstein's field equations for `P`, `P'`. **`follow_field`** puts the two directions side by side for one pair `(P, P')`, with nothing asked of `λ`.
+- **The two equations are two conservation laws** (`fieldEquations_of_weakLaw`). The motions `z ↦ z + s` and `z ↦ e^s z` move all tables together and change neither the kinetic energy nor the distances. Their currents `⟨k(w), w_t⟩`, `k = 1` and `k = z`, are linear in the velocity.
+- **The law on the lattice** (`current_law`, `velocity_law`, `weak_step`): `d/dt` of the current is the sum over the bonds, and the current is the velocity of a function of the positions, each up to errors that tend to `0`.
+- **The walls** (`energy_far`, `exists_slow`): the walls of the table break the symmetry, and a small part of the state may be so fast that it matters there. With `u = (1 + S/μ)⁻¹ y`, `S` the Hamiltonian, `μ ‖y − u‖²` is at most `k` for one `μ` in a finite list that depends only on the energy and `k`
+  (`exists_split`); so `‖y − u‖ · ‖S u‖ ≤ k`, and the rest of the state is slow.
+- **The states sit on the path** (`concentrate`): bounded energy makes neighbouring tables close, so the fields, which are averages, fix every point.
+- **It tests the evolution** (`frozen_onlySolutions_fails`): with the evolution replaced by the identity the third demand is false, for all observables.
+
+**What it says.** Einstein's equations for the Gowdy metric are what is left of a symmetry: the law that the circle of tables conserves the two currents of the half plane. A quantum state of bounded energy keeps them, however it is made, and so it can only move along solutions of the two field equations.
+
+**Not here.** The momentum constraint: the total momentum round the circle need not be zero (`follows_nonzero_flux`), so what is followed need not be a vacuum metric (`followed_not_vacuum`). The arithmetic of the waves: the Hamiltonian is the same for every wave system (`ham_indep`). A fixed `ħ`. Metrics that touch the walls of the table. Metrics with no symmetry. Newton's constant.

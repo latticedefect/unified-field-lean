@@ -34,16 +34,16 @@ Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two 
 - **Many points on a circle, at one time.** `RH.GravityLaw.FreeString.continuumCore` and `circleExistence`, no hypothesis: at small coupling the circle of tables is a free
   string, and what survives is light: one massless free field, the wave that is the same at every table (`light_on_tables`). The table's curvature and walls do not enter,
   and the statement does not ask that they do.
-- **The quantum circle of tables follows Einstein's solutions.** `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, no hypothesis: the lattice with Planck's constant `ħ`, not renormalised, on `⌈ħ^(−1/49)⌉` points,
-  follows every Gowdy solution of Einstein's vacuum equations as `ħ → 0`, by states of bounded energy (`everySolution_rate`), while its points stay in one copy of the table. It does not know the momentum constraint (`follows_nonzero_flux`).
+- **The quantum circle of tables follows Einstein's solutions, and what it follows solves the field equations (Root II).** `RH.GravityLaw.EinsteinLimit.rootIIJoint`, no hypothesis: the lattice with Planck's constant `ħ`, not renormalised, on `⌈ħ^(−1/49)⌉` points,
+  follows every Gowdy solution of Einstein's vacuum equations as `ħ → 0`, by states of bounded energy (`everySolution_rate`), while its points stay in one copy of the table; and what such states follow
+  solves Einstein's field equations for `P`, `P'` (`onlySolutions_rate`). It does not know the momentum constraint (`follows_nonzero_flux`), so what is followed need not be a vacuum metric (`followed_not_vacuum`).
 - **Also:** abc, Beal and Fermat; the Weil conjectures in every dimension (`RH.WeilDischarge.weilConjectures`); Ramanujan's bound for the supersingular
   networks at every prime level (`RH.FltInputs.ramanujan_every_level`); Ogg's theorem (`RH.OggTheorem.ogg`). The rest: `README.md`, `docs/record/`.
 - **Proved in accepted Lean, named here, not built.** constantterm/gln (`Vendor/Whole/Dec29/{GLnWaves, GLnGalois}/`): Ramanujan's bound and the zeros on
   the line for the billiard's waves, Deligne's bound, Sato–Tate. A named statement copied from an accepted Lean proof is proved, and so is what
   rests on it (Tom 2026-12-30: "if I cited an accepted lean proof as a hypotheiss it should be proved or we claim it").
-- **Open on the two targets, three things:** Root II (`RH.GravityLaw.EinsteinLimit.RootIIJoint`, the target since 2026-12-30; `RootII`, `RootIIRen` are earlier forms): two of its
-  three demands are proved (`rootIIJoint_rate`), and open is that states of bounded energy follow nothing but solutions (`OnlySolutions`); the Yang–Mills gap at weak coupling
-  (`SmallBox N β` at large `β`), and its transport along OpenAI's family.
+- **Open on the two targets, two things, both of Yang–Mills:** the gap at weak coupling (`SmallBox N β` at large `β`), and its transport along OpenAI's family. Root II is a theorem in the form Tom adopted on 2026-12-30 (`rootIIJoint`);
+  its earlier forms `RootII`, `RootIIRen`, with the points taken to infinity first at a fixed `ħ`, stay open.
 
 When a theorem closes or widens one of these, change its row in `LIVE_PROOF.md` §§1–4 and `dag/STATE.md` "Now" the same day. A line in the register alone
 leaves the tables stale, and agents are briefed from the tables (Tom 2026-12-30: "live proof is likely very very stale and poisioning the agents").

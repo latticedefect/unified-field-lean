@@ -59,7 +59,7 @@ flowchart TB
   RUN[/"OPEN<br/>RunBound"/]
   CIRC["A circle of points,<br/>at one time"]
   ALL["A gap at every coupling"]
-  QG(["<b>TARGET: quantum gravity</b><br/>Root II, as RootIIJoint"])
+  QG(["<b>TARGET: quantum gravity</b><br/>Root II, as RootIIJoint:<br/><b>proved</b>"])
   OLD["Earlier form: RootIIRen,<br/>points first, at a fixed ħ"]
   YM(["<b>TARGET: the mass gap</b><br/>on ℝ⁴, SU(3)"])
 
@@ -76,10 +76,10 @@ flowchart TB
   QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
 
   LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0, on ħ^(−1/49) points,<br/>with bounded energy"]
-  BND[/"OPEN<br/>OnlySolutions:<br/>nothing else is followed"/]
+  BND["What they follow solves<br/>Einstein's field equations"]
   EIN -->|einstein_limit_rate| LIM
-  LIM -->|rootIIJoint_rate| BND
-  BND --> QG
+  LIM -->|onlySolutions_rate| BND
+  BND -->|rootIIJoint| QG
 
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
@@ -87,8 +87,8 @@ flowchart TB
   classDef target fill:#fff8e1,stroke:#b26a00,color:#111,stroke-width:3px
   classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
   class FLT,GLN,RH,BSD,WEIL,SP,YMX input
-  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM proved
-  class GOW,NOZ,RUN,ALL,OLD,BND open
+  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND proved
+  class GOW,NOZ,RUN,ALL,OLD open
   class QG,YM target
   class ONE one
   linkStyle 22,23 stroke:#c62828,stroke-width:2px
@@ -112,7 +112,7 @@ flowchart TB
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
 | Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0`, on `⌈ħ^(−1/49)⌉` points. They do not know the momentum constraint (`follows_nonzero_flux`) |
-| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint_rate` | its first two demands: enough points, and every solution followed by states of bounded energy. **Open**, the third: that such states follow nothing else (`OnlySolutions`) |
+| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint` | proved, no hypothesis: enough points, every solution followed by states of bounded energy, and what such states follow solves the field equations for `P`, `P'` (`onlySolutions_rate`). Not in it: the momentum constraint, a fixed `ħ`, metrics with no symmetry |
 | `GowdyCore'` | the earlier form of Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
@@ -120,7 +120,7 @@ flowchart TB
 
 **What the picture says.**
 - The two targets meet in one statement: the networks satisfy it, for the waves it is Ramanujan's bound, for the lattice it is the mass gap.
-- Three things are open: Root II for gravity, the gap at weak coupling and its transport to `ℝ⁴` for Yang–Mills. Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
+- Two things are open on the two targets, both of Yang–Mills: the gap at weak coupling and its transport to `ℝ⁴`. Root II, with `ħ → 0` and ever more points together, is a theorem (`RH.GravityLaw.EinsteinLimit.rootIIJoint`). Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
 - Two joins are missing: a Hecke object in the lattice theory at weak coupling, and Yang–Mills on a dynamical metric, where the two targets would be one.
 - The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`). Its cusp part is
   infinite-dimensional, Selberg's even count `≥ cT² − C T log T` below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`; `Dec30/WaveSystem/TrackL1`–`TrackL4`). Even Hecke–Maaß waves exist with no hypothesis (`RH.WaveSystem.Bump.even_waves`; `Dec30/WaveSystem/Bump`: the eigenwave chain for any bump, and the shrinking bumps as an approximate identity).
