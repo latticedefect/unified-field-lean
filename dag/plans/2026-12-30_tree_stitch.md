@@ -4,7 +4,7 @@ Tom: "we have a lot of lean but a lot of stuff not connected, you have to serach
 stuff together please and list them keep going and keep a record please"; then "even if they are dishcarged", "we have like 2-3 things of math that are the
 same thing".
 
-Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588 and §597; this file is the running list.
+Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588, §597 and §603; this file is the running list.
 
 ## How the sweep was done
 
@@ -54,8 +54,11 @@ result; `same_statement A B as n` proves two theorems are one statement by `rfl`
 | `LinksCodes` | SlotCycle, LeechIsometry, ShellTwoAdic, RungPrice, DoublingLadder, AmplituhedronParity, PositroidBoundary, KissingSlope: Turyn's slot cycle in Leech; BW₁₆ a slice of Leech; kissing numbers from one slope; Henry's permutations = positroid cells | 23 |
 | `LinksGravity` | GeneratorSquare, FreeBoundary, GhostField, VeiledTable, HeckeUnfolded, LightMass, DiracHands, HoleStretch, LightTravel: Hecke operators preserve the quantised constraint; the photon's weight `m_c/83`; the cheapest clog self-dual | 19 |
 | `LinksNumber` | RhTieOut, VertexWalks, GaussianLadder, TwistHasse, TwoClassGenus, CurveExplicit, EichlerProof, OneFrobenius, CollatzWindow, FormalConjectures, LehmerMahler, WeilSums, ThesisCh5: `τ(p)` from point counts; SU(2) characters of every curve; RH for the golden field in the whole plane | 17 |
+| `LinksGlnShtuka` | gln's Deligne bound and `Δ`'s representation into the shtuka picture (from `CountCL` and Lehmer), rank 16's gap, `Δ`'s spin circle, inner horizon, touch and phases, the potential, Lehmer's spread to prime powers | 13 |
+| `LinksGlnWaves` | gln's Ramanujan bound for the waves into ten folders: Hohenberg–Kohn for the waves, Born positivity at every rung, the exponent `1/6`, Hartnoll–Yang's glued phase, Collatz's root classes, the Frobenius window | 14 |
+| `LinksGlnCounts` | the whole shtuka picture of the rank-16 lattices from their neighbour counts alone | 2 |
 
-**In all**: 29 modules, about 480 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
+**In all**: 32 modules, about 510 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
 
 **Measured on the statement graph** (`scripts/graph_update.py --only Vendor.Whole.Dec30.TreeStitch`, 2026-12-30 22:30): 412 TreeStitch statements, using
 theorems of 151 folders. December folders used by no other December folder: **80 before, 42 after**. Folders that used nothing and were used by nothing:
@@ -190,10 +193,29 @@ ThesisCh8) are each joined by TreeStitch.
 statements: `HeckeMatch.geomFibreCount` (and Deuring's matching, which follows from it), Connes–Consani's `sonin_trace_identity`, `eps_form_bound`,
 `band_concentration`.
 
+## What the joins change on the open lists (2026-12-30, before the AxiomWeil rebuild)
+
+Tom: "if you have a list of everything you connceted they may be impactful or close open gas". Every TreeStitch theorem's hypotheses were matched
+against the theorems that prove them, and against the open lists of `LIVE_PROOF.md` §§1–4 and `dag/STATE.md` "Now".
+
+| open item | what the joins do | Lean |
+|---|---|---|
+| the shtuka picture of the rank-16 lattices (four inputs since 13 December) | down to `CountCL genusNbr` and Lehmer at the primes; given `CountCL`, Lehmer is a count of the same lattices, so it rests on the neighbour counts alone | `LinksGlnShtuka.shtuka_picture_of_gln`, `LinksGlnCounts.shtuka_picture_of_counts` |
+| rank 16's gap, `Δ` on the spin circle and the inner horizon, the potential of the primes | no hypothesis left beyond gln's (and the genus spectrum for the gap) | `LinksGlnShtuka` |
+| Lehmer at prime powers (join 581, recorded as waiting on the rebuild) | `τ(p) ≠ 0` gives `τ(pᵏ) ≠ 0`, on gln | `tau_pow_ne_zero_of_gln` |
+| the Yang–Mills chain from strong coupling to the gap | `NoZeros` not needed inside the proved box range; `LowestBound` needed only past `11/25`, `3/20`, `1/6` | `ChainJoins.gap_in_units_su2_wide`, `start_to_finish_su3_box`; `GaugeJoins.gap_of_lowest_wide` (joins 575, 580) |
+| Alpöge–Sussman's cube bound, a named hypothesis | holds without it for SU(2) at `β ≥ 1` with `K = ℓ⁴(72 + 6 log β)`; theirs is needed only for a constant that does not grow with `β` | `FeedJoins.cubeBoundAt_log` (join 583) |
+| the inputs of the prime-sum door and of the symmetric-power tower | the exponent `1/6` and Born positivity at every rung, on gln | `LinksDef.ramanujanExponent_sixth_of_gln`, `LinksGlnWaves.symPowBorn_of_gln`, `waveExponent_sixth_of_gln` |
+| ten folders' theorems on Ramanujan for the waves (DensityFunctional, CMTorus, Collatz, TwinLink, WindowAverage, WaveDoors, …) | proved on gln | `LinksGlnWaves` |
+| the tree's `sorry`s | 17 of 22 tied to proofs; 5 open statements left | `SorryLinks` |
+
+Unchanged: Root II (`OnlySolutions`), the gap at weak coupling and its transport, `LimitsAreArea` (published), `CountCL` at `p ≥ 5`, Lehmer on its classes.
+
 ## Blocked
 
-- **Deligne's bound for `τ` in one environment**: `RH.TowerShape.towerLefschetz` into `RH.RamanujanTau.deligneBound_of_towerLefschetz`. The two import
-  cones clash on the root-level `reprMap` (`Ports/AxiomWeil/StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm.lean:173`); it needs that
+- **Deligne's bound for `τ` by Weil II, built in one environment**: `RH.TowerShape.towerLefschetz` into `RH.RamanujanTau.deligneBound_of_towerLefschetz`.
+  The bound itself is proved in this environment on constantterm/gln (`RH.GLnGalois.deligneBound_of_gln`) and fed to its consumers (`LinksGlnShtuka`,
+  join 603); this is the second proof, built in the tree. The two import cones clash on the root-level `reprMap` (`Ports/AxiomWeil/StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm.lean:173`); it needs that
   name put in a namespace. **Renamed 2026-12-30** (`leadingReprMap`, two port files, Tom: "Rename, build later"): the rebuild of about 2,164
   port modules is pending, left for a quiet time; building any module in AxiomWeil's cone starts it. Further clashes may still surface.
 - **Klein's quartic as `E³` at `p ≡ 1 (mod 7)`** (`RH.KleinCount.DeuringE`): needs Frobenius in `ℤ[ω]` for the CM curve, not in the tree.

@@ -272,6 +272,7 @@ The one object: a lattice changed at a prime, its quadratic, its charge, and one
 | the glue as one object over every prime and infinity, its unconditional part | `RH.GlobalShtuka.unconditional` |
 | rank 16 from the neighbour count `CountCL` alone | `RH.GLnGalois.rank16_of_gln` |
 | `CountCL` is the Hecke relation of one Siegel form | `RH.EichlerProof.countCL_iff_schottkyEigen` |
+| the whole shtuka picture of the rank-16 lattices from their neighbour counts, on gln's Deligne bound | `RH.TreeStitch.LinksGlnCounts.shtuka_picture_of_counts` |
 
 **Folders**
 - *the shtuka.* Dec13: `RhoDelta`, `ShtukaRungs` · Dec14: `AbsoluteShtuka`, `CdBalance`, `GaussianShtuka`, `MassCongruence`, `ShtukaMassLaw`, `ShtukaThree` · Dec15: `CdData`, `FamilyNodes`, `GlobalShtuka`, `HurwitzShtuka` · Dec16: `OctavianLift`, `ShtukaRH` · Dec17: `GaussianLadder` · Dec24: `SpectralShtuka` · Dec25: `IcosianEveryLevel`, `RungPrice`
