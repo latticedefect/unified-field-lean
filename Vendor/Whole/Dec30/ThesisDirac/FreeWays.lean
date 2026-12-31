@@ -3,7 +3,7 @@ import Vendor.Whole.Dec30.ThesisDirac.WayPhases
 /-!
 # The curvature of a way: what the 24 ways measure that no moving of the cells can change
 
-Tom, 2026-12-30: "Free the coordinates / I look for the freedom of coordinates on the ways that Einstein's equation needs". Twenty-seventh file of the folder. `WaysField.lean` ends on it: with one mass at all sites no positive cost bends light enough, and Einstein's own is not positive and is saved by the freedom of coordinates, which the action on the ways has not.
+Tom, 2026-12-30: "Free the coordinates / I look for the freedom of coordinates on the ways that Einstein's equation needs". Twenty-seventh file of the folder. `WaysField.lean` ends on it: no positive cost bends light enough. Einstein's own is not positive, and it is the one that the freedom of coordinates leaves, which the action on the ways has not.
 
 **Where it was.** Tom's `gr_derivation.md` (chapter 11, part IV) lists as open "the rank-2 metric tensor g_μν(x) with diffeomorphism covariance", and "the nonlinear Einstein tensor". Chapter 4 reports, from Turok's slides, the Ward identity of the coordinates as what restricts a Lagrangian. In Lean the tree has the freedom for weak fields in smooth space (`RH.GravityLaw.Linearised`, `linRicci_symGrad`). New here: the same on the lattice, exactly.
 
@@ -44,7 +44,7 @@ def spoke (v w : Fin 4 → ℤ) : ℤ := (if w = v then 8 else 0) - (if gram v w
 /-- Four times the weight of the way from `x + p` to `x + q`: 1 if both are side by side with `v` (each such way is met twice), `−2` if it ends at `x + v`. -/
 def rim (v : Fin 4 → ℤ) (p : (Fin 4 → ℤ) × (Fin 4 → ℤ)) : ℤ := (if gram v p.1 = 1 ∧ gram v p.2 = 1 then 1 else 0) - (if p.2 = v then 2 else 0)
 
-/-- **The curvature of a way.** Twice the way itself, less half of the 16 ways that make a triangle with it, and half of the 12 ways that stand opposite to it in a tetrahedron of ways. -/
+/-- **The curvature of a way.** Twice the way itself, less half of the 16 ways that make a triangle with it, plus half of the 12 ways that stand opposite to it in a tetrahedron of ways. -/
 def wayCurv (ψ : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℝ) (x v : Fin 4 → ℤ) : ℝ := (∑ w ∈ ways, (spoke v w : ℝ) * ψ x w + ∑ p ∈ corners, (rim v p : ℝ) * ψ (x + p.1) (p.2 - p.1)) / 4
 
 theorem way_counts : (∀ v ∈ ways, (ways.filter fun w => gram v w = 1).card = 8) ∧ ∀ v ∈ ways, (corners.filter fun p => gram v p.1 = 1 ∧ gram v p.2 = 1).card = 24 := by

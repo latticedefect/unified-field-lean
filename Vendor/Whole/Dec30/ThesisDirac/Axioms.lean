@@ -740,7 +740,6 @@ import Vendor.Whole.Dec30.ThesisDirac.Protected
 #print axioms RH.ThesisDirac.long_waves_free
 #print axioms RH.ThesisDirac.wayCurv_long_waves
 #print axioms RH.ThesisDirac.even_is_turn
-#print axioms RH.ThesisDirac.light_no_mass
 #print axioms RH.ThesisDirac.one_site_number
 #print axioms RH.ThesisDirac.load_kept
 #print axioms RH.ThesisDirac.quad_sum
@@ -751,3 +750,8 @@ import Vendor.Whole.Dec30.ThesisDirac.Protected
 #print axioms RH.ThesisDirac.ways_weak_einstein
 #print axioms RH.ThesisDirac.light_twice
 #print axioms RH.ThesisDirac.einstein_iff
+#print axioms RH.ThesisDirac.light_not_pulled
+#print axioms RH.ThesisDirac.light_long_waves
+#print axioms RH.ThesisDirac.weights_one_mass
+#print axioms RH.ThesisDirac.load_one_mass
+#print axioms RH.ThesisDirac.third_keeps

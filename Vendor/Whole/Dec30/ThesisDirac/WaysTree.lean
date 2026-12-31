@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 Twenty-ninth file of the folder. `WaysRicci.lean` has the linear Ricci tensor written out by hand, as `ricTwo`. Here it is joined to the tensor the tree already has.
 
-* **`wayCurv_is_linRicci`**: put on every way the integral of `h(w, w)` along it, `h` a quadratic field of symmetric matrices. The curvature of the way `v` is `Ric(v, v) − ⅓ R g(v, v)`, where `Ric` is `RH.GravityLaw.Linearised.linRicci` around the metric 1, the first derivative of the Ricci tensor of the metric `1 + ε h`.
+* **`wayCurv_is_linRicci`**: put on every way the integral of `h(w, w)` along it, `h` a quadratic field of symmetric matrices. The curvature of the way `v` from the site 0 is `Ric(v, v) − ⅓ R g(v, v)`, where `Ric` is `RH.GravityLaw.Linearised.linRicci` around the metric 1, the first derivative of the Ricci tensor of the metric `1 + ε h`.
 * `road_is_integral`: `roadField` is that integral. `bent_second`, `linRicci_bent`: the second derivatives and the tensor of the field.
 
 **What it teaches.** The number that 29 ways of the lattice give, with no derivative in it, and the tensor that differential geometry gives, are the same.
