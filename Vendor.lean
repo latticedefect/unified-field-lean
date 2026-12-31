@@ -16632,3 +16632,6 @@ import Vendor.Whole.Dec31.WeilGap.Injective
 import Vendor.Whole.Dec31.WeilGap.Jensen
 import Vendor.Whole.Dec31.WeilGap.Distinct
 import Vendor.Whole.Dec31.WeilGap.Gap
+import Vendor.Whole.Dec31.WeilGap.TailRate
+import Vendor.Whole.Dec31.WeilGap.CutRate
+import Vendor.Whole.Dec31.WeilGap.Rate

@@ -380,6 +380,13 @@ closes along the mollified cuts of the kernel of `ξ`, the state null on the who
 sees values at the zeros and never their orders, so it is the count of distinct zeros that gaps the box: light's pattern,
 gapped in a box and massless in infinite volume.
 
+The gap closes exponentially fast in the level: `bottom x ≤ C x² e^{−πx/(2e⁶)}` for every `x ≥ e¹²`
+(`RH.WeilGap.bottom_le_exp`). The box cuts off the tail of the kernel of `ξ`, `|Φ(u)| ≤ C e^{9|u|/2 − π e^{2|u|}}`, and
+that tail is double-exponentially small in the box size `L = log x / 2` (`xiTail_weight_le_dexp`), so the mollified cut
+is null up to `C e^{4X} e^{−(π/2)e^{2X}}` (`weilBInf_molCut_self_le`). The bottom computed on a basis
+(`compute/receipts/2026-11-12_door_ground_states`) is `1.3·10⁻³` at `x = 2`, `5.5·10⁻⁸` at `3`, `7.6·10⁻¹³` at `4`,
+roughly `e^{−11x}`: the exponential law is the shape, the bound's constant is far from sharp, and no lower bound is proved.
+
 ## Twin primes among polynomials over a finite field
 
 Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. Degree 2, `q` odd: `q(q − 2 + χ(−1))/4` (`RH.TwinPrime.card_twin_quadratic`). Degree 3,

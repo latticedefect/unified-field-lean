@@ -16882,3 +16882,15 @@ Tom, 2026-12-31: "the circle is ramajana and the off the line is the handle rack
 **What it teaches.** The racket has three circles and one line. The moving body and the two stable axes rotate: a wobble comes back. The handle boosts: it does not come back, and that is the flip.
 
 **Not here.** Frobenius's circle at the stable nodes over `𝔽_ℓ` as the norm-one torus is `RH.FreyCollapse.freyAB_nonsplit_torus`, not restated here.
+
+## 636. The size of the Weil gap: it closes exponentially fast in the level, 2026-12-31
+
+Tom, 2026-12-31: "Size of the gap".
+
+**Lean.** `Vendor/Whole/Dec31/WeilGap/{TailRate, CutRate, Rate}.lean`, standard axioms (`Axioms.lean`). **`bottom_le_exp`**: `bottom x ≤ C x² e^{−πx/(2e⁶)}` for every `x ≥ e¹²`.
+- `xiTail_weight_le_dexp`: the tail `Φ − Φ_X` of the kernel of `ξ` has every weighted `L¹` norm `O(e^{−(π/2)e^{2X}})`, from `xiKernel_abs_le_dexp`.
+- `weilBInf_molCut_self_le`: the mollified cut is null up to `C e^{4X} e^{−(π/2)e^{2X}}`, through `weilBInf_mol` and `abs_weilBInf_xiCut_le` (Nov17) with the sharper tail in place of `e^{−4X}`.
+
+**What it teaches.** The gap closes exponentially in `x`, double-exponentially in the box size, because what the box cuts off is the kernel's tail, `e^{−π e^{2L}}`-small. The receipt's computed bottom falls like `e^{−11x}`: the law's shape is proved, its constant is not sharp.
+
+**Not here.** A lower bound on the size; the sharp constant.

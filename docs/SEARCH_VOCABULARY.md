@@ -138,7 +138,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @weilgap: Spectral gap of the Weil form; bottom of the Weil quadratic form over unit windows; coercivity; zeros as a uniqueness set; distinct zeros on the line
 - plain: the Weil form is a system in a box of size log x/2; it has a gap in every box and goes massless as the box grows
-- names: `WeilGap` `weil_gap` `bottom` `bottom_pos` `bottom_nonneg` `bottom_tendsto_zero` `bottom_antitone` `term_le_weilForm` `Ordinates` `OrdinatesSuperlinear` `ordinatesSuperlinear` `cosEntire` `GroundExists` `minimizingCompact` `thmA0` `N0star` `Ndist` `sum_divisor_le` `Jensen` `uniqueness set` `ground state`
+- names: `WeilGap` `weil_gap` `bottom` `bottom_pos` `bottom_nonneg` `bottom_tendsto_zero` `bottom_antitone` `term_le_weilForm` `Ordinates` `OrdinatesSuperlinear` `ordinatesSuperlinear` `cosEntire` `GroundExists` `minimizingCompact` `thmA0` `N0star` `Ndist` `sum_divisor_le` `bottom_le_exp` `xiTail_weight_le_dexp` `weilBInf_molCut_self_le` `size of the gap` `rate` `Jensen` `uniqueness set` `ground state`
 - formulas: `bottom x` `0 < .*bottom` `N0star T \(2 \* T\)`
 - where: Dec31/WeilGap, Nov18/GroundStateExists, Nov21/HodgeKernel, Nov17/HodgeCount, Dec25/ZetaDirac, P2M (Zeta23)
 

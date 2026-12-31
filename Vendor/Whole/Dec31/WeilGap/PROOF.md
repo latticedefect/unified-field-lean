@@ -48,6 +48,31 @@ that is `≥ T log(T/2π)/(12π)` (`Distinct.ordinatesSuperlinear`). In print: S
 Status: all three proved, no hypothesis, standard axioms (`Axioms.lean`). RH enters through `RH.riemann_hypothesis`
 in 1 and 3.
 
+## 4. The size of the gap: it closes exponentially fast in the level
+
+Tom, 2026-12-31: "Size of the gap".
+
+**Statement** (`Rate.bottom_le_exp`): `bottom x ≤ C x² e^{−π x/(2e⁶)}` for every `x ≥ e¹²`.
+
+**Proof.** The kernel decays double-exponentially, `|Φ(u)| ≤ C e^{9|u|/2 − π e^{2|u|}}` (`xiKernel_abs_le_dexp`).
+Beyond the cut, `|u| > X`, split `π e^{2|u|} ≥ (π/2)e^{2X} + (π/2)e^{2|u|}`: every weighted `L¹` norm of the tail
+`Φ − Φ_X` is `O(e^{−(π/2)e^{2X}})` (`TailRate.xiTail_weight_le_dexp`). The mollified cut `e_X = ρ ⋆ Φ_X` has
+`B_∞(e_X, e_X) = B_∞(Φ_X, ρ ⋆ e_X)` (`weilBInf_mol`), and `abs_weilBInf_xiCut_le` bounds this by the tail norms times
+quantities of `ρ ⋆ e_X` that are uniform in `X`, except `y^{3/2} = O(e^{3X})` from its level (`CutRate`). So
+`|W(e_X)| ≤ C e^{4X} e^{−(π/2)e^{2X}}`. The level of `e_X` is `x = e^{2X+6}` and `∫ e_X² ≥ 2m²` (`Massless`), so
+`bottom x ≤ |W(e_X)|/(2m²)`, and `e^{4X} = x²e^{−12}`, `e^{2X} = x e^{−6}`.
+
+**What it says.** The gap closes exponentially in the level `x`, which is double-exponentially in the size `L` of the box,
+because what the box cuts off is the tail of the kernel of `ξ`, and that tail is `e^{−π e^{2L}}`-small.
+
+**Numbers, outside Lean** (`compute/receipts/2026-11-12_door_ground_states`, the bottom computed on a basis): `9.0·10⁻²`
+at `x = 1.5`, `1.3·10⁻³` at `2`, `5.5·10⁻⁸` at `3`, `7.6·10⁻¹³` at `4`: `log` of the bottom falls by about `10` then `11` per
+unit of `x`, consistent with exponential decay in `x` and much faster than the bound's `π/(2e⁶) ≈ 0.0039`. The shape is
+proved; the constant is not sharp.
+
+**Not proved: a lower bound.** `bottom_pos` is qualitative (compactness). A rate from below would need a quantitative
+form of the uniqueness step: how small a packet of the box can be at every ordinate at once.
+
 ## What it teaches
 
 The Weil form at level `x` is a quantum system in a box of size `L = log x / 2`, and its spectrum is read at the zeros.

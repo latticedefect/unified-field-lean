@@ -231,6 +231,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | every Jensen polynomial of `Ξ` has only real zeros | `RH.JensenHyperbolic.jensen_hyperbolic` |
 | two-point Chowla for quadratics over `𝔽_q[t]` | `RH.TwinPrime.chowla_quadratic` |
 | the Weil form has a gap in every box, `bottom x > 0` at every level, and the gap closes as the box grows, `bottom x → 0` | `RH.WeilGap.weil_gap` |
+| the gap closes exponentially fast: `bottom x ≤ C x² e^{−πx/(2e⁶)}` for `x ≥ e¹²` | `RH.WeilGap.bottom_le_exp` |
 
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
