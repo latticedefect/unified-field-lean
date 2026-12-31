@@ -52,6 +52,7 @@ Further results, by subject:
 | The walk between `E8 ⊕ E8` and `D16⁺` has one vacuum and a positive gap at every prime | `RH.D16Rung.massGap_lattices_every_prime` | this project |
 | `E8` and the Leech lattice are the densest packings in dimensions 8 and 24 | `RH.PackingJoins.spherePackingConstant_eight`, `spherePackingConstant_twentyFour` | Math Inc's proofs, joined to this project's lattices |
 | From Einstein's equations to the Hecke waves, 45 clauses | `RH.GravityLaw.Root.RootI` | this project |
+| Root II: quantum lattices of tables follow every Gowdy solution of Einstein's vacuum equations in the table as `ħ → 0`, and what they follow solves the equations for its two waves | `RH.GravityLaw.EinsteinLimit.rootIIJoint` | this project |
 | No zero of a Hecke wave's `L`-function on the edge of its strip | `RH.GravityLaw.Root.waveEdge` | this project |
 | Mode stability of the Kerr black hole below extremality for scalar waves at every real frequency other than `0` and `mΩ₊` | `RH.GravityLaw.Greybody.hole_noMode_all` | this project |
 | A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |

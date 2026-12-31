@@ -11,6 +11,9 @@
 - **Quantum gravity at one point of space**: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis; and **the continuum of
   points**: the circle of tables becomes a free closed string with a Hilbert space, a cyclic vacuum and a unitary evolution, so Root I's inputs are
   Lindenstrauss's published theorem alone.
+- **Einstein's equations from a quantum lattice (Root II)**: a circle of quantum tables, with Planck's constant `ħ` and a number of tables that grows as `ħ → 0`, follows every
+  Gowdy solution of Einstein's vacuum equations inside the modular table, by states of bounded energy; and whatever such states follow there solves Einstein's equations for
+  the metric's two gravitational waves. No hypothesis.
 - **The parity of twin primes is the parity of a rank**: `μ(n) μ(n + 2)` is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)`, whose
   `L`-function has sign `(−1)^rank`.
 - **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
@@ -47,13 +50,13 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | [**The Yang–Mills gap**](https://latticedefect.github.io/unified-field-lean/yangmills.html) | a mass gap on the four-dimensional lattice, the same in every large volume: SU(2) for `β ≤ 11/25`, SU(3) for `β ≤ 3/20`, every SU(N) with `N ≥ 4` for `β ≤ 1/6` | weak coupling and the continuum |
 | [**The quarks of chapter 7**](https://latticedefect.github.io/unified-field-lean/quarks.html) · [the chapter](https://latticedefect.github.io/unified-field-lean/thesis7.html) | every pair of the chapter on one axis, its share of the Ramanujan bound: the golden form on the one `A₄` of `B₂(167)` inside the bound, the photon outside by `tan²` of the Wick angle, and the top over the Higgs as the exponent pair `pairSum φ (2/3)` just off the line; the Higgs mass of a Frobenius turn is four times the pair's depth | why the top is the Higgs, and charm |
 | [**Einstein's equation on a lattice**](https://latticedefect.github.io/unified-field-lean/latticegravity.html) | Regge's calculus as one sum; the 24 ways as the Frobenius maps at 2; Einstein's weak equation on the star of every norm; what a gravitational wave feels of the lattice | the equation for large curvature on the lattice itself |
-| [**Quantum gravity: Root I and Root II**](https://latticedefect.github.io/unified-field-lean/roots.html) | Root I, gravity at one point of space, 45 clauses with no hypothesis; the continuum of points, the circle of tables at a fixed coupling as a free closed string | Root II's Gowdy half: the circle at a coupling that changes with time |
+| [**Quantum gravity: Root I and Root II**](https://latticedefect.github.io/unified-field-lean/roots.html) | Root I, gravity at one point of space, 45 clauses with no hypothesis; the continuum of points, the circle of tables at a fixed coupling as a free closed string; **Root II, a whole circle of points: as `ħ → 0` the quantum lattices follow every Gowdy solution of Einstein's vacuum equations, and what they follow solves the equations for its two waves** (`rootIIJoint`) | the momentum constraint, which the lattice does not know; the circle at a fixed `ħ` with the points taken to infinity; metrics with no symmetry |
 | [**The shtuka over ℚ**](https://latticedefect.github.io/unified-field-lean/shtuka.html) | the candidate definition is met, with nothing assumed, at ranks 2, 4 and 8; at rank 16 every field of the picture, on constantterm/gln and Chenevier and Lannes's published count, with Lehmer entering only the phases of `Δ`; the other fifteen fields as one theorem with no Lehmer hypothesis (`picture_but_phases_of_published`) | one object at every rank; Lehmer on three residue classes |
 | [**Ramanujan’s τ**](https://latticedefect.github.io/unified-field-lean/tau.html) | Deuring’s count, Eichler–Selberg for `τ(n)` at every `n`, `τ`’s tower over every `𝔽_{pⁿ}`, and Deligne’s bound in two halves that meet at the tower | both halves in one Lean environment |
 | [**Birch and Swinnerton-Dyer**](https://latticedefect.github.io/unified-field-lean/bsd.html) | over ℚ the order of `L(E, s)` at `s = 1` is the rank (OpenAI’s proof, compiled here) | building OpenAI’s proof of the leading coefficient here; other number fields |
 | [**Density functionals**](https://latticedefect.github.io/unified-field-lean/density.html) | the densities at the primes determine a wave, and the rank of a curve is read off them | the size of their truncated product at the centre |
 | [**Hartnoll and Yang**](https://latticedefect.github.io/unified-field-lean/hartnoll.html) | the billiard at a singularity, its quantum waves and their evolution | Lindenstrauss’s published theorem in Lean, for the classical limit; the build of constantterm/gln, which proves Ramanujan’s bound and the zeros for those waves |
-| [**The wave on the modular surface**](https://latticedefect.github.io/unified-field-lean/surfacewave.html) | **Lax and Phillips' theorem for the space of lattices: its tones are exactly the zeros of `ζ`**, halved; every wave dies by leakage; the tones sit at half the depth of a Kerr inner horizon; the even cusp part splits into Hecke–Maaß waves; the 167 network with Serre's ray obeys the same theorem, with its bound states counted at every prime level | the Laplacian's closure on all of the continuous part; the tones as a basis; a Lean proof here of Selberg’s theorem, that an even cusp form exists |
+| [**The wave on the modular surface**](https://latticedefect.github.io/unified-field-lean/surfacewave.html) | **Lax and Phillips' theorem for the space of lattices: its tones are exactly the zeros of `ζ`**, halved; every wave dies by leakage; the tones sit at half the depth of a Kerr inner horizon; the even cusp part splits into Hecke–Maaß waves; the 167 network with Serre's ray obeys the same theorem, with its bound states counted at every prime level; the even cusp forms are infinitely many (Selberg's theorem, proved here) | the Laplacian's closure on all of the continuous part; the tones as a basis |
 | [**A pair of primes as a black hole**](https://latticedefect.github.io/unified-field-lean/pairhole.html) | read as a Hecke hole, a pair of primes has its horizons on the primes, past Ramanujan's edge, swapped by the inversion that makes the codes; the codes' holes sit on the edge; Kuznetsov's phase is the hole's distance from extremal; five more readings of the pair | anything about which pairs are prime |
 | [**Boyle and Turok**](https://latticedefect.github.io/unified-field-lean/turok.html) | the classical background of their universe, when its two sheets are twisted, and its entropy with a first law | that the entropy counts states; the quantum theory of its fields |
 | [**Penrose**](https://latticedefect.github.io/unified-field-lean/penrose.html) | theorems about eight of his ideas | that gravity collapses the wavefunction, and that our universe followed another |
@@ -119,7 +122,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    the critical line for `ζ`. Proved on it:
    - the supersingular networks spread out by Serre's law at every prime `ℓ`, and obey Ramanujan's bound at every prime level
      (`RH.PastExtremal.EntryMult.serreMoments_supersingular`, `RH.PastExtremal.every_level_root`);
-   - one root for both open targets: every state above the vacuum is past extremal, which is Ramanujan's bound for the waves and the mass gap for the
+   - one root for both targets: every state above the vacuum is past extremal, which is Ramanujan's bound for the waves and the mass gap for the
      lattice (`RH.PastExtremal.rp_iff_root`, `uniformGap_iff_root`);
    - the rank of an elliptic curve over ℚ is read off the densities at the primes: their product vanishes at the centre to order `rank + 1`, and the
      ground state of all of them is at `σ = ½` (`RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`).
@@ -204,9 +207,17 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 24. **The continuum of points, for every wave system, with no hypothesis.** At small coupling the circle of tables moves as a free closed string, and its
    renormalised vertex operators `cos(p_v log height / g_n)`, `p_v = 1/(v + 1)`, have the two uniform bounds and, in every limit, the clauses SpeedOne,
    Interacting and Clustering (`RH.GravityLaw.FreeString.continuumCore`). The limit has a Hilbert space with a cyclic vacuum and a unitary evolution
-   (`circleExistence`). On constantterm/gln's statements Root I's inputs are then Lindenstrauss's theorem alone (`rootIInputs_iff_area`), and Root II is
+   (`circleExistence`). On constantterm/gln's statements Root I's inputs are then Lindenstrauss's theorem alone (`rootIInputs_iff_area`), and Root II at a fixed `ħ` is
    its Gowdy half (`rootII_iff`, `rootIIRen_iff`). The limit is one massless free field: it has no mass gap (`no_mass_gap`), and its one massless wave is
    the network's light, the wave that is the same at every table (`light_on_tables`, `cm_is_light`).
+25. **Root II: quantum lattices of tables and Einstein's equations, in both directions, with no hypothesis** (`RH.GravityLaw.EinsteinLimit.rootIIJoint`). A Gowdy universe is a circle of points, each a ball on the modular table that
+   pulls on its neighbours; its metric has two waves, `P` and `P'`. Quantise the lattice of `⌈ħ^(−1/49)⌉ + 1` such points with Planck's constant `ħ` and no renormalisation. As `ħ → 0`:
+   - every periodic Gowdy solution of Einstein's vacuum equations is followed by unit states of bounded energy, for as long as its points stay in one copy of the table (`everySolution_rate`);
+   - whatever periodic metric such states follow there solves Einstein's equations for `P` and `P'` (`onlySolutions_rate`). With the evolution frozen this is false (`frozen_onlySolutions_fails`).
+
+   The second direction is a symmetry. Two motions of the half plane, `z ↦ z + s` and `z ↦ e^s z`, move all the points together and leave the lattice unchanged. Their two currents are conserved, and in the limit the two
+   conservation laws are Einstein's two equations (`fieldEquations_of_weakLaw`). The lattice does not know the equations for the third function `λ`, among them the momentum constraint, so what is followed need not be a vacuum
+   metric (`followed_not_vacuum`).
 
 ### Minor milestones
 
@@ -491,7 +502,7 @@ the two tables of [Where it stands](#where-it-stands).
 |---|---|---|
 | The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
 | Root I's waves and its many points | Lindenstrauss's limits (published); the continuum of points is proved (`RH.GravityLaw.FreeString.continuumCore`; the limit is one free field); Ramanujan's bound for the waves and their zeros on the line are proved, in constantterm/gln (below: `RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`) | `RH.GravityLaw.Root.RootIInputs`: `LimitsAreArea` |
-| Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
+| Quantum gravity on a whole circle at a fixed `ħ`, the points taken to infinity: the earlier form of Root II (with `ħ → 0` and the points together it is a theorem, `rootIIJoint`) | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
 | One shtuka over ℚ at every rank | at rank 16 only Lehmer, `τ(p) ≠ 0` past `3.96 × 10¹⁴` on three residue classes: `CountCL` is Chenevier and Lannes's published Théorème V.2.2, the Ikeda lift of `Δ` read on lattices, and `DeligneDelta` and Deligne's bound are proved in constantterm/gln (below); at rank 24 the Frobenius equation on gln, Weissauer and Chenevier and Lannes's Théorème E (`RH.TreeStitch.Rank24Gln.globalHolonomy_rank24_of_published`); at rank 32 the systems the theta series sees are done on gln, so the Siegel side is left (`RH.TreeStitch.Rank32Gln.globalHolonomy_rank32_of_gln`); above rank 24, the classes | `RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`, `mu16_eq_chenevierLannes`, `RH.GLnGalois.rank16_of_gln`, `RH.EichlerProof.countCL_iff_schottkyEigen` |
 | The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |
 | The size of the truncated product of the densities at the centre | the deep Riemann hypothesis there | `RH.DensityFabric.DeepRHCentre` |
@@ -570,13 +581,14 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | Dirac's operator as a hop between the 12 neighbours of the face-centred cubic lattice, with one massless electron, gauge symmetry on the links, and his equation in a field as the lattice gets fine | `RH.ThesisDirac.hop_is_dirac`, `RH.ThesisDirac.minimal_coupling` | [page](https://latticedefect.github.io/unified-field-lean/thesis10.html) · [record](docs/record/gravity.md) |
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](docs/record/the-step.md) |
 | The continuum of points: the circle of tables at small coupling as a free closed string, with a Hilbert space, a cyclic vacuum and a unitary evolution | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
+| Root II: as `ħ → 0` the quantum lattices of tables follow every Gowdy solution of Einstein's vacuum equations by states of bounded energy, and what such states follow solves Einstein's equations for its two waves | `RH.GravityLaw.EinsteinLimit.rootIIJoint`, `RH.GravityLaw.EinsteinLimit.follow_field` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) · [record](docs/record/gravity.md#root-ii-is-a-theorem) |
 
 **Open.**
 
 | Statement | Lean name | More |
 |---|---|---|
 | The Yang–Mills gap at weak coupling, and with it the continuum: what the Millennium problem asks for | `RH.OneBox.SmallBox` at large `β` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) |
-| Quantum gravity for a whole circle of points: its Gowdy half, the circle at a coupling that changes with time (`rootII_iff`) | `RH.GravityLaw.Root.RootII`, repaired as `RootIIRen` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
+| Quantum gravity past Root II: the momentum constraint on the lattice, the circle at a fixed `ħ` with the points taken to infinity, metrics with no symmetry | `RH.GravityLaw.RootIILimit.RootIIRen` for the fixed `ħ` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 | The classical limit of the waves on the modular surface (Lindenstrauss, published); their Ramanujan bound and zeros are proved in constantterm/gln | `LimitsAreArea` | [page](https://latticedefect.github.io/unified-field-lean/hartnoll.html) |
 | One shtuka over ℚ at every rank; at rank 16, Lehmer past `3.96 × 10¹⁴` on three residue classes (`CountCL` is Chenevier and Lannes's published theorem) | `RH.PhaseIndependence.LehmerTau` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html#rank16-s) |
 | The Collatz conjecture, in both of its halves | `RH.Collatz.CollatzConjecture` | [page](https://latticedefect.github.io/unified-field-lean/collatz.html) |
@@ -607,9 +619,12 @@ what we think it means, each kept apart from what is proved under it.
 
 ## What is new here
 
-- **One root for the two open targets.** Ask that no state of a step other than its vacuum have two horizons. For the networks of curves that is proved.
+- **One root for the two targets.** Ask that no state of a step other than its vacuum have two horizons. For the networks of curves that is proved.
   For the waves it is Ramanujan's bound, and in its strict form for the lattice it is the mass gap (`rp_iff_root`, `uniformGap_iff_root`).
   [Networks and waves](docs/record/networks-and-waves.md)
+- **Einstein's equations are two conservation laws of a quantum lattice.** A circle of quantum tables conserves the two currents of the half plane, and a state of bounded energy can move only where they are conserved.
+  As `ħ → 0` that leaves the solutions of Einstein's equations for the two waves of a Gowdy universe, and every such solution inside the table is reached (`RH.GravityLaw.EinsteinLimit.follow_field`).
+  [Gravity and the waves](docs/record/gravity.md#root-ii-is-a-theorem)
 - **Hysteresis measures a gap.** A black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's
   bound and the trivial eigenvalue (`RH.Hysteresis.band_eq`). [Its page](https://latticedefect.github.io/unified-field-lean/hysteresis.html)
 - **The rank of an elliptic curve is read off densities.** The densities at the primes determine a wave that satisfies Ramanujan's bound, as the density
@@ -637,14 +652,15 @@ what we think it means, each kept apart from what is proved under it.
 ## What is open
 
 1. **The coupling has to run with the scale.** The Yang–Mills gap at weak coupling comes down to one inequality on one box whose side grows with `β`
-   (`RH.OneBox.SmallBox`). The quantised metric is open at the same place: its renormalisation has to run to zero as the points are refined, no faster
-   than `1/n²` (`core_window`).
+   (`RH.OneBox.SmallBox`). The quantised metric at a fixed `ħ` is open at the same place: its renormalisation has to run to zero as the points are refined, no faster
+   than `1/n²` (`core_window`). With `ħ → 0` and ever more points together it is a theorem (`rootIIJoint`).
 2. **The waves' classical limit** (`RootIInputs`). The continuum of points is proved. The classical limit is Lindenstrauss's published theorem, stated here by name; Ramanujan's bound and
    the zeros on their line are proved in constantterm/gln, which Andrew Sutherland's comparator accepted on 30 December (`RH.GLnWaves.ramanujan_of_gln`,
    `waveZerosOnLine_of_gln`).
 3. **A Hecke object in Wilson's theory.** The walks of the shtuka have their gap from Ramanujan's bound. The step from the walks to the lattice is open.
 4. **The object above rank 8**, as one object over all primes and infinity. At rank 16 the walk between the two lattices, `CountCL`, is Chenevier and Lannes's published theorem, the Ikeda lift of `Δ` read on lattices; with gln's Deligne bound and representation the whole picture there waits on Lehmer (`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`).
-5. **One structure under the two sets of proofs.** OpenAI's and Alpöge's proofs both price tensors. Every cold price of the first gives a price of the
+5. **The momentum constraint.** The quantum lattice has Einstein's equations for the two waves of a Gowdy universe, and not the condition that the total momentum round the circle is zero (`followed_not_vacuum`).
+6. **One structure under the two sets of proofs.** OpenAI's and Alpöge's proofs both price tensors. Every cold price of the first gives a price of the
    second (`RH.PictureJoins.toFlat`). The way back is open.
 
 [The full list](docs/record/open.md) names every open statement in Lean. [LIVE_PROOF.md](LIVE_PROOF.md) goes through the gravity and Yang–Mills chains
@@ -677,7 +693,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 | [docs/record/](docs/record/README.md) | the record: every result by subject, the dictionary, the claims, the theorems with their Lean names, the open list. New results are written there |
 | [docs/notes/](docs/notes/README.md) | seven notes, each one place in the picture, written out |
 | [dag/viewer/](dag/viewer/) | the site, live at [latticedefect.github.io/unified-field-lean](https://latticedefect.github.io/unified-field-lean/overview.html); the overview lists every page |
-| [LIVE_PROOF.md](LIVE_PROOF.md), [dag/STATE.md](dag/STATE.md) | the two open targets link by link, and the project's working map |
+| [LIVE_PROOF.md](LIVE_PROOF.md), [dag/STATE.md](dag/STATE.md) | the two targets link by link, gravity and Yang–Mills, and the project's working map |
 | [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md) | the long account, body of work by body of work |
 | `Vendor/Whole/` | the working Lean, by date and subject |
 | `Theorems/`, `Solutions/`, `Definitions/` | the statements of the first phase, both roots among them, their proofs, and the definitions they use |

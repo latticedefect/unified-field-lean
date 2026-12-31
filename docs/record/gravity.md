@@ -15,6 +15,7 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [Both open targets stop at one wall: the coupling has to run with the scale](#both-open-targets-stop-at-one-wall-the-coupling-has-to-run-with-the-scale)
 - [What the running has to be, on both sides](#what-the-running-has-to-be-on-both-sides)
 - [Root II with the circle's average treated apart](#root-ii-with-the-circles-average-treated-apart)
+- [Root II is a theorem](#root-ii-is-a-theorem)
 - [The limit of the lattices of the whole metric exists](#the-limit-of-the-lattices-of-the-whole-metric-exists)
 - [The flip is the energy](#the-flip-is-the-energy)
 - [Heat, entropy, the gap and the area law are one inequality](#heat-entropy-the-gap-and-the-area-law-are-one-inequality)
@@ -154,6 +155,26 @@ the adjoint (`blocked_length_unbounded`). By a hand expansion of the block step 
 down to strong coupling, `1.03` times what asymptotic freedom allows; for SU(2) Lean has it as an upper bound
 (`steps_sharp`). So a comparison that loses a bounded amount over all its doublings gives a gap at each coupling and
 still not the gap of the continuum.
+
+## Root II is a theorem
+
+`RH.GravityLaw.EinsteinLimit.rootIIJoint`, 31 December 2026, no hypothesis, standard axioms; confirmed by an independent checker. The Lean is `Vendor/Whole/Dec30/EinsteinLimit/`, the proof on paper `NOTES.md` and `ONLY.md` there.
+
+**The statement.** A Gowdy universe has two functions `P`, `P'` of the time and of an angle, its two gravitational waves, and a third, `λ`. Its points `P' + i e^{−P}` lie in the half plane. The lattice has `N + 1` such points on a circle of length `L`, its Hamiltonian
+is `(ħ/2a)(∑ −y_j²Δ_j + (e^{−2t}/ħ²) ∑ d(z_j, z_{j+1})²)`, `a = L/(N + 1)`, with nothing renormalised. With `N = ⌈ħ^(−1/49)⌉` points and `ħ → 0`:
+
+1. every periodic solution of Einstein's vacuum equations (`P`, `P'` of class `C³`, `λ` of class `C²`) is followed by unit states of bounded energy, on every interval of times in which its points stay in one open copy of the table (`everySolution_rate`). To be followed means that every smeared field, a
+   function of the positions averaged round the circle, has in the state the value it has on the metric;
+2. whatever periodic metric of class `C²` in the table such states follow solves Einstein's equations for `P` and `P'` (`onlySolutions_rate`).
+
+`follow_field` has the two directions for one pair `(P, P')`, with nothing asked of `λ`.
+
+**Why it is true.** For 1, a round packet on a classical solution of the lattice stays on it: the small disturbances of the lattice grow at most like the square of the number of points (`exists_lattice_stable`), so a power of `1/ħ` is a number of points that `ħ` can afford. For 2, the lattice is unchanged when
+all its points are moved by one motion of the half plane. The currents of `z ↦ z + s` and `z ↦ e^s z` are linear in the velocities, so they survive the limit, and their conservation is Einstein's two equations (`fieldEquations_of_weakLaw`). The walls of the table break the symmetry; the part of a state that is fast
+enough to matter there is split off at the start (`exists_slow`).
+
+**What it leaves open.** The equations for `λ`, with the momentum constraint: the lattice also follows metrics that no `λ` makes a vacuum metric (`followed_not_vacuum`). A fixed `ħ` with the points taken to infinity, the earlier forms `RootII` and `RootIIRen`. Metrics whose points touch the walls of the table, and
+metrics with no symmetry. Newton's constant. The Hamiltonian is the same for every wave system (`ham_indep`), so nothing of the arithmetic of the Hecke waves is in the theorem.
 
 ## Root II with the circle's average treated apart
 
