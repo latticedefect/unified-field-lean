@@ -269,6 +269,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | the handle's gap is the tree's gap: a moving top's trace is `2√ℓ cos θ` (a turn), the handle's pair has trace `ℓ + 1 = 2√ℓ cosh η` (a boost), and `(ℓ + 1) − λ = 2√ℓ(cosh η − cos θ) ≥ (√ℓ − 1)²`, `RH.BoostRotation`'s gap at strong coupling | `RH.SpinningTop.handle_gap` |
 | the handle is the Kerr hole of the prime: its pair is the horizons `ℓ/2`, `½` (ratio `ℓ`), the flip's rapidity is `½ log(r₊/r₋)`, and a moving body's gap to it is `4(M − a cos θ) ≥ 4(M − a) = (√ℓ − 1)²`, four times the mass above extremality | `RH.SpinningTop.handle_is_kerr` |
 | the Bianchi II bounce moves the holes: on the epoch's curve `u ↦ u − 1` closes the handles (`a_ℓ = 1`) at the primes of `P + Q`, makes every prime of the kept number `P` a handle (out of a circle when `ℓ ≡ 3 mod 4`), and opens nodes `(−1/ℓ)` at the primes of `P − Q`; each handle is the Kerr hole of `ℓ` | `RH.SpinningTop.bounce_moves_holes` |
+| the bounce at the end of an era, `P/Q ↦ Q/(P − Q)`: the holes of `P + Q` close and the primes of `P` become handles as inside an era, but the denominator changes, so the old cusps (primes of `Q`) become nodes `(−1/ℓ)` and the primes of `P − Q` become the new cusps | `RH.SpinningTop.era_end_moves_holes` |
 | `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
 
 **Folders**

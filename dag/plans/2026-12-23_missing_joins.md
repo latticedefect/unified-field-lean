@@ -17083,3 +17083,22 @@ Tom, 2026-12-31: "join the Bianchi II bounce to the hole".
 through the primes. Example: `u = 7/3` closes the hole at `5`, turns the circle at `7` (`7 ≡ 3 mod 4`) into a hole, and `P − Q = 4` opens nothing odd.
 
 **Not here.** A map from one Bianchi II solution in Lean to its rational `u = P/Q`: the flip and the epoch's curve are joined through the row (`einstein_row`), not through one solution. The bounce at the end of an era, `u ↦ 1/(u − 1)`.
+## 647. The bounce at the end of an era: the cusps become nodes and the primes of `P − Q` become cusps, 2026-12-31
+
+Tom, 2026-12-31: "do the bounce at the end of the era".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/EraEnd.lean`, `era_end_moves_holes`, standard axioms, no hypothesis named.
+
+**Used by name.** `bkl_epoch` (§622: for `Q < P < 2Q`, `bkl(P/Q) = Q/(P − Q)`), `epoch_ap` (§626), `epoch_ap_even` (§628), `not_both`, `odd_of_two` (§621). Read, not used: `epoch_cusp` (§622).
+
+**The statement.** For coprime `0 < Q < P < 2Q`, the bounce `P/Q ↦ Q/(P − Q)` (new `P' = Q`, `Q' = P − Q`, `P' + Q' = P`) and an odd prime `ℓ`:
+- `ℓ ∣ P + Q`: `a_ℓ = 1` before; after, `ℓ ∤ Q P (P − Q)`, no node.
+- `ℓ ∣ P`: `a_ℓ = (−1/ℓ)` before, `a_ℓ = 1` after.
+- `ℓ ∣ Q`: `a_ℓ = (−1/ℓ)` after; before, where `ℓ` divides `Q` an even number of times, `a_ℓ = ((P Q/ℓ^v)/ℓ)`.
+- `ℓ ∣ P − Q`: no node before (`ℓ ∤ Q P (P + Q)`); after, where `ℓ` divides `P − Q` an even number of times, `a_ℓ = ((Q (P − Q)/ℓ^v)/ℓ)`.
+
+**What it teaches.** The two kinds of bounce do the same thing to `P + Q` and to `P`: the holes of `P + Q` close and every prime of `P` becomes a hole. They differ on the denominator. Inside an era `Q` stays, so its primes stay cusps and the primes of `P − Q`
+open as nodes. At the end of an era the denominator becomes `P − Q`: the old cusps become nodes `(−1/ℓ)`, holes at `ℓ ≡ 1 (mod 4)`, and the primes of `P − Q` become the new cusps. Example: `u = 7/5` (era end) closes the holes at
+`3` (from `12`), makes `7` a hole, turns the cusp at `5` into a node with `(−1/5) = +1`, a hole, and makes `2` the new denominator.
+
+**Not here.** That the Euler factor at an odd power of the denominator is `1` (additive reduction) in Mathlib's minimal model. The prime `2`.
