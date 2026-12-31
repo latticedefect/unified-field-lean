@@ -36,7 +36,8 @@ Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two 
   and the statement does not ask that they do.
 - **The quantum circle of tables follows Einstein's solutions, and what it follows solves the field equations (Root II).** `RH.GravityLaw.EinsteinLimit.rootIIJoint`, no hypothesis: the lattice with Planck's constant `ħ`, not renormalised, on `⌈ħ^(−1/49)⌉` points,
   follows every Gowdy solution of Einstein's vacuum equations as `ħ → 0`, by states of bounded energy (`everySolution_rate`), while its points stay in one copy of the table; and what such states follow
-  solves Einstein's field equations for `P`, `P'` (`onlySolutions_rate`). It does not know the momentum constraint (`follows_nonzero_flux`), so what is followed need not be a vacuum metric (`followed_not_vacuum`).
+  solves Einstein's field equations for `P`, `P'` (`onlySolutions_rate`). The momentum constraint is a condition on the states (`follows_nonzero_flux`):
+  with their energy that of the metric's waves and their total momentum round the circle zero, they follow every Gowdy vacuum metric in the table and only vacuum metrics, all of Einstein's equations (`rootIIVacuum`, no hypothesis).
 - **Also:** abc, Beal and Fermat; the Weil conjectures in every dimension (`RH.WeilDischarge.weilConjectures`); Ramanujan's bound for the supersingular
   networks at every prime level (`RH.FltInputs.ramanujan_every_level`); Ogg's theorem (`RH.OggTheorem.ogg`). The rest: `README.md`, `docs/record/`.
 - **Proved in accepted Lean, named here, not built.** constantterm/gln (`Vendor/Whole/Dec29/{GLnWaves, GLnGalois}/`): Ramanujan's bound and the zeros on

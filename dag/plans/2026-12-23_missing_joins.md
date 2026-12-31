@@ -16518,3 +16518,20 @@ Tom: "why dont we make a bigger deal about carteres constant", "Prove the two jo
 **What it teaches.** Carter's constant is what couples a body's motion to the Frobenius pair of the hole: it is the coefficient of Hecke's quadratic and drops out at the horizons. Inside Ramanujan's bound the pair is complex, the hole has no horizons, and nothing makes it drop out. The electron's root of Carter's constant takes the values that the forms of odd weight have at infinity, the multiplet of `2N` states against the discrete series of weight `2N + 1` (Harish-Chandra; not in Lean).
 
 **Triviality.** `carter_hecke` and its corollaries are the radial equation with the hole of a step substituted; `electron_values_eq_exponents` restates two theorems of the folder as one set equality. Their content is where Carter's constant sits, and that the two sets of values agree.
+
+## 617. The quantum lattices of tables and all of Einstein's vacuum equations, 2026-12-31
+
+Tom: "Momentum constraint / I start on the missing condition: total momentum round the circle is zero". `Vendor/Whole/Dec30/EinsteinLimit/Vac*.lean`, `RH.GravityLaw.EinsteinLimit`, standard axioms, no `sorry`; on paper `VACUUM.md`; no independent check was finished.
+
+`rootIIJoint` has Einstein's equations for `P` and `P'`. The two equations for `λ` have a periodic solution exactly when the total momentum `∮⟨w_θ, w_t⟩ dθ` is zero at one time.
+
+- **`rootIIVacuum`**, no hypothesis, on `⌈ħ^(−1/49)⌉ + 1` points. `FollowsVacuum`: the states follow the metric (`Follows`), and at every time their energy above the lowest one tends to the energy of the metric's waves and their total momentum `momQ` to zero.
+  **`everyVacuum_rate`**: every Gowdy solution of Einstein's vacuum equations in the table is followed so. **`onlyVacuum_rate`**: what is followed so is, with some periodic `λ`, a solution of all of Einstein's vacuum equations.
+- **One square** (`bond_square`, `kin_ge`, `Fw.excess`): the energy of states that follow a wave is in the limit at least that of the wave, and what is more bounds the mean square of the steps of the lattice minus the slope of the wave. When it is gone the momentum of the states is that of the metric (`mom_close`, `Fw.form_limit`).
+- **The velocity at one time** (`current_at`): at the first time of an interval on which the states follow a path their currents are those of the path.
+- **States without ripples**: they exist for every wave in the table (`fol_sharp`), and they stay so (`Fw.later`): by the first law the energy falls at twice the rate of the energy of the bonds, and that is in the limit at least that of the wave (`waveE_deriv`). The lowest energy of the lattice tends to zero (`lowest_tendsto`).
+- **`vacuumPair_of_flux`**: the field equations and zero momentum at one time give a periodic `λ` of class `C²`, by the Poincaré lemma on the strip.
+
+**Two conditions that do not work, on paper.** States that a rotation of the lattice leaves alone: this fixes the momentum only up to multiples of `2πħ/a`, which tends to zero. Momentum zero alone: fast ripples of bounded energy, which the fields do not see, can carry a momentum that cancels that of the metric.
+
+**Not here.** A fixed `ħ`; metrics that touch the walls of the table; metrics with no symmetry; Newton's constant.

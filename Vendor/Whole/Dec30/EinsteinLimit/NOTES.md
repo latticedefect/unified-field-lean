@@ -51,7 +51,7 @@ The proof of §3 compares with fixed bounds and loses `e^{−C(n+1)²}`. Measure
 * **(3)**: the proof on paper is in `ONLY.md`. It goes through the conserved currents of the lattice, and needs no comparison of the kinetic with the gradient energy.
 
 ## 7. What is not claimed
-* **The momentum constraint.** What states of bounded energy follow solves the equations for `P` and `P'`, and need not be a vacuum metric (`followed_not_vacuum`). The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the
+* **The momentum constraint, by `rootIIJoint`.** It is in `rootIIVacuum` (`Vacuum.lean`, on paper `VACUUM.md`), as a condition on the states. What states of bounded energy follow solves the equations for `P` and `P'`, and need not be a vacuum metric (`followed_not_vacuum`). The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the
   total momentum round the circle is zero (`Root.total_flux_zero`), and the lattice also follows wave maps that break this (`Flux.lean`, `follows_nonzero_flux`, from the independent checker).
 * **A clause without dynamics.** `ClassicalLimit` alone does not test the evolution of a general `GowdyField`, whose fields `φ τ` may depend on the time; for the lattices, whose fields do not, it does (`Strict.lean`, `frozen_fails`).
 * The state depends on the solution and on the interval of times.

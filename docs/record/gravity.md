@@ -173,7 +173,12 @@ is `(ħ/2a)(∑ −y_j²Δ_j + (e^{−2t}/ħ²) ∑ d(z_j, z_{j+1})²)`, `a = L/
 all its points are moved by one motion of the half plane. The currents of `z ↦ z + s` and `z ↦ e^s z` are linear in the velocities, so they survive the limit, and their conservation is Einstein's two equations (`fieldEquations_of_weakLaw`). The walls of the table break the symmetry; the part of a state that is fast
 enough to matter there is split off at the start (`exists_slow`).
 
-**What it leaves open.** The equations for `λ`, with the momentum constraint: the lattice also follows metrics that no `λ` makes a vacuum metric (`followed_not_vacuum`). A fixed `ħ` with the points taken to infinity, the earlier forms `RootII` and `RootIIRen`. Metrics whose points touch the walls of the table, and
+**All of Einstein's vacuum equations** (`rootIIVacuum`, the same day, no hypothesis; the paper proof is `VACUUM.md`; no independent check was finished). The third function `λ` exists exactly when the total momentum of the two waves round the circle is zero, and the lattice also follows metrics where it is not (`followed_not_vacuum`). So the constraint is a condition on
+the states: their total momentum tends to zero, and their energy above the lowest tends to the energy of the metric's waves, which means that nothing ripples below what the fields can see. Such states follow every Gowdy vacuum metric in the table (`everyVacuum_rate`), and every metric they follow is, with some
+periodic `λ`, a solution of all of Einstein's vacuum equations (`onlyVacuum_rate`). The step is one square: the energy of states that follow a wave is in the limit the energy of the wave plus the mean square of the lattice's steps minus the slope of the wave (`Fw.excess`). When the energy is that of the wave the square is gone, and
+the momentum of the states is that of the metric (`Fw.form_limit`).
+
+**What it leaves open.** A fixed `ħ` with the points taken to infinity, the earlier forms `RootII` and `RootIIRen`. Metrics whose points touch the walls of the table, and
 metrics with no symmetry. Newton's constant. The Hamiltonian is the same for every wave system (`ham_indep`), so nothing of the arithmetic of the Hecke waves is in the theorem.
 
 ## Root II with the circle's average treated apart

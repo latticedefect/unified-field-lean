@@ -83,7 +83,7 @@ large `η`.
   the energy half is proved, `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the
   fields (`UniformDecoupling`). At one time nothing is open (`RH.GravityLaw.FreeString.circleExistence`), so Root II is its Gowdy half (`rootIIRen_iff`).
   **Since 30 December the target is `RH.GravityLaw.EinsteinLimit.RootIIJoint`**, with `ħ → 0` and the number of points growing together; the forms above are its earlier ones. The lattice is proved to follow every Gowdy solution of
-  Einstein's equations in the table on `⌈ħ^(−1/49)⌉` points, by states of bounded energy, and what such states follow solves the field equations for `P` and `P'`: **`RootIIJoint` is a theorem, `rootIIJoint`, with no hypothesis (31 December).** What it leaves open: the momentum constraint, a fixed `ħ`, metrics that touch the walls, metrics with no symmetry. It also follows wave maps that break the momentum constraint (`follows_nonzero_flux`): to have Einstein's equations and no more, the total momentum round the circle has to be set to zero.
+  Einstein's equations in the table on `⌈ħ^(−1/49)⌉` points, by states of bounded energy, and what such states follow solves the field equations for `P` and `P'`: **`RootIIJoint` is a theorem, `rootIIJoint`, with no hypothesis (31 December).** The lattice also follows wave maps that break the momentum constraint (`follows_nonzero_flux`): it is a condition on the states. With the energy of the states that of the metric's waves and their total momentum zero, they follow every vacuum metric in the table and only vacuum metrics: **`rootIIVacuum`, no hypothesis (31 December).** Open: a fixed `ħ`, metrics that touch the walls, metrics with no symmetry.
 
 **2. The waves.**
 

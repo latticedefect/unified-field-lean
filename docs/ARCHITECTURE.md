@@ -76,7 +76,7 @@ flowchart TB
   QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
 
   LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0, on ħ^(−1/49) points,<br/>with bounded energy"]
-  BND["What they follow solves<br/>Einstein's field equations"]
+  BND["What they follow solves<br/>Einstein's field equations;<br/>with momentum zero and no ripples,<br/>all of the vacuum equations"]
   EIN -->|einstein_limit_rate| LIM
   LIM -->|onlySolutions_rate| BND
   BND -->|rootIIJoint| QG
@@ -111,8 +111,9 @@ flowchart TB
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
-| Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0`, on `⌈ħ^(−1/49)⌉` points. They do not know the momentum constraint (`follows_nonzero_flux`) |
-| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint` | proved, no hypothesis: enough points, every solution followed by states of bounded energy, and what such states follow solves the field equations for `P`, `P'` (`onlySolutions_rate`). Not in it: the momentum constraint, a fixed `ħ`, metrics with no symmetry |
+| Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0`, on `⌈ħ^(−1/49)⌉` points. The momentum constraint is a condition on the states (`follows_nonzero_flux`, `rootIIVacuum`) |
+| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint` | proved, no hypothesis: enough points, every solution followed by states of bounded energy, and what such states follow solves the field equations for `P`, `P'` (`onlySolutions_rate`). Not in it: the momentum constraint (next row), a fixed `ħ`, metrics with no symmetry |
+| the quantum lattices of tables | all of Einstein's vacuum equations, `RootIIVacuum` | `RH.GravityLaw.EinsteinLimit.rootIIVacuum` | proved, no hypothesis: unit states of bounded energy, whose energy above the lowest tends to that of the metric's waves and whose total momentum round the circle tends to zero (`FollowsVacuum`), follow every Gowdy vacuum metric in the table; and what such states follow is, with some periodic `λ`, a solution of all of Einstein's vacuum equations |
 | `GowdyCore'` | the earlier form of Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
