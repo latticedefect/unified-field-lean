@@ -10,7 +10,7 @@ Claims:
 - the opening hole is the shared picture (M = 1, a = 0.9); it is speeded up to a = 0.99 as we swing round to look down its axis
 - the flash of a lamp at rest: the null directions of the metric on the equator, each followed at its first speed for a while ("drawn large"): a circle
   dragged round; the lamp is inside it outside the shell, on its rim exactly on the shell, r = 2M -> d_t is null there: Dec24/PenroseProcess/PenroseProcess.lean
-  kerr_dt, kerr_dt_pos_iff; the rates: classical, from the same metric (p3_penrose null_rates)
+  kerr_dt, kerr_dt_pos_iff; the rates: Dec30/ShannonGravity/MirrorRing.lean light_round_iff (p3_penrose null_rates)
 - the burst: a body of unit mass and unit energy (at rest far away) at a turning point at r breaks into two flashes at turning points: energies
   E = (1 +- sqrt(2M/r))/2, so sum 1 and product (1 - 2M/r)/4, a quarter of the squared rate of a clock at rest -> PenroseProcess.lean split_energies,
   split_energies_metric, split_roots. sqrt(2M/r) is the body's speed past something at rest there: E = gamma sqrt(-g_tt) = 1 -> classical, two lines. (No
@@ -27,7 +27,7 @@ Claims:
 - the wedge is the shell: the flash behind has E = w L with w = (a - sqrt D)/(r^2 + a^2 - a sqrt D), D = r^2 - 2Mr + a^2 (from Turning, the step in the
   proof of split_energies), and w is the rate at which light aimed backwards is carried round there, the smaller root of g(d_t + w d_phi) = 0: light at a
   turning point has E = w L. So the tilt of the move is that rate: 0 at the rim, r = 2M, Omega = a/(r+^2 + a^2), the slope of the line of equal area, at the
-  horizon; it is why the lamp of beat 0 and the wave of beat 8 obey the same rule. Computed and algebra; not a theorem in the tree. The flash is drawn held
+  horizon; it is why the lamp of beat 0 and the wave of beat 8 obey the same rule. MirrorRing.lean flash_rate, wedge, debt_is_paid. The flash is drawn held
   on its circle, at the clock of the marks on the hole
 - perfect steps from full spin end at M/sqrt 2: 29.3% taken -> extractable_extremal, numbers; the shell closes with the spin (r+ -> 2M). Eight dimensions, three
   equal spins, at the extremal spin: 59.2% -> MyersPerryProcess.lean cell_irr, cell_numbers (mass parameter). Only for equal spins: with one spin alone, which

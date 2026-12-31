@@ -8,7 +8,8 @@ planes of spin: two more dimensions each.
 
 Claims:
 - in the ergosphere both senses of light round the hole go the hole's way; at its edge one stands still: the rates are the two null
-  directions of the metric on a circle, (-g_tf +- sqrt(g_tf^2 - g_tt g_ff))/g_ff -> classical; d_t spacelike exactly there:
+  directions of the metric on a circle, (-g_tf +- sqrt(g_tf^2 - g_tt g_ff))/g_ff -> Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean
+  light_round_iff, bwd_sign; d_t spacelike exactly there:
   Vendor/Whole/Dec24/PenroseProcess/PenroseProcess.lean kerr_dt_pos_iff, kerr_dt_ergoregion. (Light is led round by mirrors: a circle
   is not a free path.)
 - the tipping wedge is those two rates; red: the directions in it with negative energy -(g_tt + g_tf w), which exist exactly where

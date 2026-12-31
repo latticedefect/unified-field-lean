@@ -16052,6 +16052,70 @@ solution can only be the insertions, and `Renormalised'` leaves these free at a 
 
 **Not here.** The converse, and the momentum constraint. A useful rate: the constants of the proof lose `e^{−C(n+1)²}`, so its `N ħ` grows like `√log(1/ħ)` at best. Solutions that touch the walls of the table: `ClassicalLimit` asks for the open table. The limit `n → ∞` at a fixed `ħ`. The metric with no symmetry.
 
+## 594. The flip is energy: `h/2` as a phase, the vacuum's energy and the radiation's on its two sides, the sixteen words of `E₈`'s code, and `(2j log p)²/N` on the spin axis `j` of Frobenius at `p`, 2026-12-30
+
+Tom: "the flip is temperature" (8 November), "the number of spin axes is its holonomy" (16 November), "yes the spring are the spin axis myers perry blackhole", "prove it for all primes", "it is energy", "whay its h/2", "so there is cormisc bacgkroudn radaition
+there is vaccume energy", "This is the bedrock", "I can't beleieve you're not using thte codes and tensors here". Lean: `Vendor/Whole/Dec30/ShannonGravity/FrobeniusAxes.lean` (`RH.FrobeniusAxes`, 40 theorems, 25 with `#print axioms`) and
+`FlipWords.lean` (`RH.FlipWords`, 7 theorems, 7 with `#print axioms`), standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a second reader.
+
+**What was there**, used by name. The flip: `RH.FlipTemperature.flip_pow`, `flipRate_eq_temp`. The radiation: `RH.RadiationEntropy.cub_flip`, `scalar_exact`, `cub_eq_E4`. The words and the tensor: `RH.ColourStack.E4_at`, `RH.ThroatLattice.fourSum_cells`,
+`throat_e8_selfdual`, `cell_hadamard`, `kramers_wannier`, `RH.OpenAIERH.Tensor.walsh`, `code_eq_tpow`. **Frobenius as one open hole for each spin axis and one closed, at every prime and in every even dimension, was there since 24 December**:
+`RH.PlaneJoins.photonCount_boosts`, `photonCount_cosh`, `photonCount_sum_cosh`, `boosts_that_move`, `spin_vertex_planes`, `spin_vertex_myersPerry`; and from Frobenius itself at 8, 16, 24, 32 in `GlobalHoles` and `LadderHoles`. (The first version of this
+join called the count new. It was not.)
+
+**The flip.** Units with `ħ = 1`. **`flip_is_half_h`**: the least action that changes the sign of a state is `h/2`; `two_flips`: the least that brings it back is `h`. **`energy_is_flips`**: at a horizon of surface gravity `κ` the flip of `flip_pow` is the energy
+`κ/2` over one thermal period, `h/2`; so the energy is `h/2` times the rate of the flips, which is the temperature. **`vacuum_and_radiation`**: on a closed universe the vacuum's energy `√κ/240` and a scalar's radiation `(π²/30) V T⁴` are one number, the `1` of
+`E₄`, seen from the two sides of `z ↦ −1/z`: the second is the first times `(hT/√κ)⁴`.
+
+**The words.** **`flip_is_tensor`**: on `n` cells, each flipped or not, the flip is the `n`-th tensor power of the hole `(1, 1; 1, −1)`. **`energy_is_words`**: the vacuum's energy with the radiation is `√κ/240` times the sum over the sixteen words of `E₈`'s code,
+`E⁸ + 14 E⁴O⁴ + O⁸`; **`flip_keeps_words`**: the flip keeps it because the code is its own dual. **`axis_odds`**: at the two horizons of an axis the odds of a flipped cell are exchanged by Kramers and Wannier's duality; `closed_is_self_dual`: at the closed hole they are `√2 − 1`.
+
+**The axes.** `D = 2c + 2`, any prime `p`; `frob_charpoly`, `pair_is_hole`, `open_count`, `centre_closed`, `axis_boost`. **`axis_energy`**: on the axis `j` the flip in a ring of `N` springs holds `(2j log p)²/N` at the least, the same in every dimension, nothing at the
+closed hole; `prime_energy`: `(log p)²/N` at the hole of `p` itself. **`axis_on_exponent`**, `axis_ramanujan`: the axis `j` is the tree's `pairSum` at `β = ½ − j`, so `j` is its distance from the critical line. `heat_between_horizons`: between the shapes of the two
+horizons the energy goes by `(A₊/A₋)²`. **`glued_axes`**: the open holes, each read as its plaquette, are the planes of one Myers–Perry hole in `D` dimensions. **`one_more_axis`**: `photon_step` and `glue_plane` are the same step.
+
+**What it teaches.** One map, `z ↦ −1/z`, is the flip of the ring, the exchange of the two horizons, the exchange of the vacuum's energy with the radiation's, and on bits a tensor with one hole for each cell. The code is what lets the energy keep its form.
+
+**Triviality.** `flip_is_half_h` is that `π` is the least positive `S` with `e^{iS} = −1`, a phase being an action over `ħ`. `E₄ = θ_{E₈}` and the Hamming enumerator are classical. `axis_energy` is `flip_cost` at the areas of the axis. Any plaquettes of positive trace glue to a
+hole. Not here: one number that ties the `h/2` of a flip to the energy it holds on a ring; the temperature of the real sky or the measured energy of the vacuum; that the cells of space are these cells; light in place of a scalar (it has `E₂` beside `E₄`, `light_exact`);
+the Frobenius of matter; odd `D`.
+
+## 595. Light on the code: two copies of `E₈`'s words less one closed string, the string is `φ₂₄`, and both are made of the gluon's two words, 2026-12-30
+
+Tom: "is it or does light use it all perfectly and wave though it togeter", "I think you had the gluon". Lean: `Vendor/Whole/Dec30/ShannonGravity/LightWords.lean` (`RH.LightWords`, 17 theorems, 13 with `#print axioms`, standard, no `sorry`;
+`lake build` under `scripts/memguard.sh`; not checked by a second reader).
+
+**What was there**, used by name. `RH.RadiationEntropy.light_exact` (light's energy through `E₄` and `E₂`, with `T` left over), `light_count` (`2(n² − 1)` modes); the circle `contHeat_kos`, `contHeat_flip`, `zed_eq_eta`; `RH.ColourStack.disc_at`; `mass_cells`,
+`spin_cells`; `D_Delta_eq_E₂_mul_Delta`; `RH.CodeLadder.phi24`, whose value `16Δ` was cited there; the cell of four letters and its spins, `RH.FluxWords`; `RH.FlipWords.energy_is_words` (join 594).
+
+**What is new.** **`light_is_two_less_string`**: at every temperature the energy of light on a closed universe is that of two scalars less that of a closed string on the great circle `2π/√κ`; **`vacuum_of_light`**: `(11/120)√κ = 2 · √κ/240 + √κ/12`, the last the string's
+lowest energy with the sign turned. **`disc_words`**, **`string_is_delta`**, **`rate_of_phi24`**: on the axis `Δ = φ₂₄(E, O)/16`, the partition function of the string's waves, and `(d/dy) log φ₂₄ = −2π E₂`. **`light_on_words`**: light with its vacuum's energy is
+`(√κ/120) W₈(E, O) − (√κ/24π) (d/dy) log φ₂₄(E, O)` at `y = √κ/(hT)`: both of Gleason's invariants, once each. **`light_flipped`**, **`left_over_is_the_string`**: the flip gives both pieces back and one `T`, and that `T` is the string's, for the wave of frequency zero.
+**`two_cells`**: each word of `E₈`'s code is two cells of four letters, both gluons (4 words) or both scalars (12). **`words_from_gluons`**, **`light_from_gluons`**: with `a`, `b` the weights of `0000` (spin `+1`) and `1111` (spin `−1`), `W₈ = (a + b)² + 12ab` and
+`φ₂₄ = ab(a − b)⁴`.
+
+**What it teaches.** The code that carries the vacuum's energy is not enough for light: light takes the other invariant as well, with a minus sign, and that is the `−2` in the count of its modes. What the flip does not return is one `T`, for the wave of frequency zero;
+on the circle of tables the wave of frequency zero is the one that survives as light (join 587).
+
+**Triviality.** `2n² − 2` read as two terms, `Δ = φ₂₄/16` and `D Δ = E₂ Δ` are classical. Not here: Gleason's theorem; that the string moves; that the two zero modes are one wave; that the letters of the lattice's cell are the two ways of a real exchange of gluons (their
+weights are one, `cosetWeight_eq_word`); a number for the real sky.
+
+## 596. Light is the balanced Eisenstein mode: colour only in threes, and at every prime its first piece is its second boosted twice more, 2026-12-30
+
+Tom: "colour is perfectly balanced in light" (28 December), "yeah its got to boost twice on the first one light is perectly coloured balance esisnetien mode". Lean: `Vendor/Whole/Dec30/ShannonGravity/LightColours.lean` (`RH.LightColours`, 13 theorems,
+13 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a second reader).
+
+**What was there**, used by name. `RH.ColourStack`: `crystals_are_E8`, `fourSum_eq` (`a⁴ + 8ab³`), `colours_make_disc` (`(b(a³ − b³))³ = 27Δ`), `tick`, `never_balanced`, `golay_values`; `RH.RungsTouch.eisenstein_photon_at_touch`, `eisenstein_touches`;
+`RH.CarriedColour.light_balanced` (another balance: no deficit where all colours commute); `RH.LightWords.light_on_words` (join 595), `RH.FrobeniusAxes.prime_energy` (join 594).
+
+**What is new.** **`string_in_colours`**: `φ₂₄ = (16/27)(b(a³ − b³))³` on the cells. **`light_in_colours`**: light with its vacuum's energy is `(√κ/120)(a⁴ + 8ab³) − (√κ/8π)(d/dy) log (b(a³ − b³))`. **`colour_in_threes`**, **`light_is_balanced`**: neither piece changes when
+all colours turn by a third. **`light_series`**: the energy is `√κ ∑ (2σ₃(n) − 2σ₁(n)) e^(−n√κ/T)`; **`light_first`**: at `n = 1` nothing is left; **`light_at_prime`**: at a prime `2((1 + p³) − (1 + p)) = 2(p³ − p)`, the two inner horizons balance. **`two_boosts`**: the
+pieces are Eisenstein's photon at three touches of `p` and at one. **`pieces_on_ring`**: on a ring of `N` springs the flip at their holes holds `(3 log p)²/N` and `(log p)²/N`.
+
+**What it teaches.** Light's two pieces are the same kind of mode at every prime, two boosts apart, and they cancel where nothing is boosted. Its colours are there, three at a time, so a turn of the colours does not see it.
+
+**Triviality.** The colour forms are the Borweins' and `σ_k(p) = 1 + pᵏ`; new is that they are light's energy. Not here: that the colours of the layers are the colours of quarks; matter, the cusp forms; a reason for the two boosts beyond the weights 4 and 2.
+
 ## 590. The Higgs mass of a Frobenius turn is four times the pair's depth: the golden shares are `1 − m²/4`, and the photon's mass expression is negative, `−4 tan² w_q`, 2026-12-30
 
 Tom: "see if you can use the e8 and connection to geometry I thought there was something sneaky about one of the quarks I found out once that is something else really", "base-12 digit table don't be so quick to dismiss", "Lean and page". Lean: `Vendor/Whole/Dec30/ThesisCh7/HiggsDepth.lean` (`RH.ThesisCh7`), axioms in `ThesisCh7/HiggsDepthAxioms.lean`, all 5 standard; receipt `compute/sage/thesis_ch7/higgs_depth_axioms.out`.
@@ -16164,6 +16228,23 @@ Tom: "can't we close and linnk thises", "these seems pretty important", "fix the
 
 **What it teaches.** The folders that nothing used were mostly ends of chains that had not met their neighbours: the swap and the clog are one rate; the Lehmer number and the hyperbolic triangle's least area are one diagram; `τ(p)` is a count of points; the Hecke operators preserve the quantised constraint, not only the evolution; Henry's affine permutations are the positroid cells. Strict Hasse (`RH.OneFrobenius.trace_sq_lt`) turned out to be the hub of five number-theory joins.
 
+## 598. Light and matter have one law for the energy of the flip, `(2 arcosh (max (M/a) (a/M)))²/N`, and matter never rests, 2026-12-30
+
+Tom: "Do matter", after "it is energy". Lean: `Vendor/Whole/Dec30/ShannonGravity/MatterFlip.lean` (`RH.MatterFlip`, 17 theorems, 13 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a second reader).
+
+**What was there**, used by name. `RH.HoleComplexTime`: `HorizonPt`, `horizon_flip`, `horizon_wall` (past full spin the horizon points are on the circle `|z| = 1`, the other wall of the table), `rp_iff_circle`; `RH.PictureJoins.LehmerTurn`: `|τ(p)| = 2p^(11/2)/cosh u`
+exactly under Deligne's bound with Lehmer's statement, "infinite rapidity on the other clock" left as a reading; `RH.LadderHoles.sq_ne_four_pow_eleven`, `tau_small`; `lehmer_lt_396156469247999`; `RH.RingFlux.flux_cost`; `disc_words` (join 595), `string_in_colours` (join 596).
+
+**What is new.** **`flip_law`**: at every horizon point of the half plane, of any hole with mass and spin, the flip moves the point by `2 arcosh (max (M/a) (a/M))`; **`flip_energy`**: on a ring of `N` springs it holds the square of that over `N`; **`flip_rests_iff`**: nothing exactly
+when `M = a`. **`matter_energy`**: for `Δ` at `p` it is `(2u)²/N`, so `u` is half of what the flip moves. **`matter_never_rests`**: on `DeligneBound` (a theorem on constantterm/gln's accepted Lean, `deligneBound_of_gln`; named here, its build deferred), at every prime with `τ(p) ≠ 0`
+the energy is more than nothing, `4p¹¹` being no square; `matter_far`: so at every prime below `396156469247999`; **`matter_small`**: at `2, 3, 5, 7, 11` with no hypothesis. **`place_iff`**: `τ(p) ≠ 0` is that the hole has a horizon point on the half plane; `centre_has_no_place`.
+**`matter_in_colours`**: `Δ = tick³/27`; `matter_first`: at the first place matter has `1` and light nothing.
+
+**What it teaches.** Mass over spin for light, spin over mass for matter, and rest where they are equal, at the corner where the two walls meet. The balance in colour does not tell them apart (the guess before this work was that it would): `Δ` is made of colours in threes as light is, and it
+is the form whose rate is light's string. What tells them apart is the wall, and that light can close and `Δ` cannot.
+
+**Triviality.** `flip_law` is a distance between the two roots of a quadratic. `place_iff` is `λ ≠ 0` in other words, no step toward Lehmer. Not here: cusp forms of other levels (the law holds for their pairs, the primes are done for `Δ`); that such a hole is a body with a mass.
+
 ## 600. Root II restated with the two limits together, and two of its three demands proved: on `⌈ħ^(−1/49)⌉` points the lattice follows every Gowdy solution by states of bounded energy, 2026-12-30
 
 Tom: "Restate Root II", then "Adopt it". `Vendor/Whole/Dec30/EinsteinLimit/{Target, Demands, RateLimit}.lean`, `RH.GravityLaw.EinsteinLimit`, standard axioms, no `sorry`; no second reader yet.
@@ -16179,6 +16260,40 @@ Tom: "Restate Root II", then "Adopt it". `Vendor/Whole/Dec30/EinsteinLimit/{Targ
 disturbances growing like `e^{n}` this argument would give no power. *A reading, not a theorem:* near a solution the disturbances are gravitational waves on it, and a wave carries its energy along and does not multiply it.
 
 **Not here.** (3), that such states follow nothing else. The number `49` has no meaning: it is what these estimates give.
+
+## 601. The zeros of `ζ` and matter of every kind under the law of the flip: a zero's boost is at rest at every prime, its turn at no prime but perhaps one, 2026-12-30
+
+Tom: "both" (the zeros, and all cusp forms). Lean: `Vendor/Whole/Dec30/ShannonGravity/ZeroFlip.lean` (`RH.ZeroFlip`, 13 theorems, 11 with `#print axioms`) and `CuspFlip.lean` (`RH.CuspFlip`, 6 theorems, 5 with `#print axioms`), standard, no `sorry`; `lake build` under
+`scripts/memguard.sh`; not checked by a second reader.
+
+**What was there**, used by name. `RH.MatterFlip.flip_energy` (join 598); `RH.TrappedLight.beam_latitude` and `rh_iff_zeros_trapped` (a zero is trapped light, at the latitude `t log p` on the ergosphere of each prime); `RH.HeatRamanujan.pairSum`; `RH.PrimeDimensions.log_primes_independent`;
+`riemannZeta_ne_zero_of_mem_Ioo`; `RH.riemann_hypothesis`; `RH.FreyStitch.hasse_bound`; `RH.HeckeTouch.cusp_sq_le`; `RH.GLnGalois.eigenvalue_le_two`; `RamanujanPetersson`; `band_ne_zero_iff_rapidity`.
+
+**The zeros.** **`depth_energy`**: the real part `β` of a pair holds `((2β − 1) log q)²/N`; **`rh_iff_depth_rests`**, `depth_rests`: that this is nothing for every zero at every prime is the Riemann hypothesis. **`zero_energy`**: the height `t` holds `(2 arcosh (1/|cos(t log p)|))²/N`.
+**`one_prime_at_most`**: `t log p` is a whole number of quarter turns for at most one prime; **`zero_keeps_turning`**: at every other prime the hole of the zero has a place on the half plane and the flip there holds more than nothing.
+
+**Matter.** **`band_energy`**: any value within Ramanujan's bound and not `0` is `2√q/cosh u` and holds `(2u)²/N`, nothing exactly at the edge; `value_place_iff`. **`curve_energy`**: every elliptic curve over `𝔽_p` with `a_p ≠ 0` has `u > 0`, no hypothesis; **`curve_place_iff`**: it has a place exactly
+when `a_p ≠ 0`. `network_energy`: every value off the photon of a network with Ramanujan's bound. **`cusp_energy`**: every classical eigenform, on constantterm/gln's accepted theorems, named, their build deferred. `wave_energy`: the waves of the table on `RamanujanPetersson`.
+
+**What it teaches.** A zero has two motions. The boost is at rest, and that is the Riemann hypothesis. The turn cannot be at rest at two primes, because no power of one prime is a power of another. Matter is on the same wall and has only the turn.
+
+**Triviality.** `rh_iff_depth_rests` is `Re s = ½` in other words. `one_prime_at_most` is unique factorisation with `t ≠ 0`. The matter statements are the known bounds put through the law. Not here: whether any zero has the one exceptional prime; whether an eigenform can sit at the edge `|a_p| = 2√(p^(k−1))`;
+the primes that divide the level.
+
+## 602. One flip: the chain from `h/2` to the zeros of `ζ` as one statement with no hypothesis, 2026-12-30
+
+Tom: "One statement". Lean: `Vendor/Whole/Dec30/ShannonGravity/OneFlip.lean` (`RH.OneFlip`, 12 theorems, 10 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a second reader).
+
+**`one_flip : Statement`**, 13 clauses. *What it is*: `phase` (`h/2`), `rate` (`h/2` times the temperature), `cells` (the tensor power of one hole). *The vacuum*: `vacuum` (the sixteen words of `E₈`'s code), `balance` (the words go to themselves, the vacuum's energy to Stefan and Boltzmann's
+law). *Light*: `light` (made of the weights of the gluon's two words). *The law*: `swap` (the two horizons of every hole), `law` (`held M a / N` at the least, `held M a = (2 arcosh (max (M/a) (a/M)))²`), `rest` (nothing exactly at `M = a`). *The cases*: `axes` (Frobenius at `p` in the
+dimension `2c + 2`, the axis `j` has `(2j log p)²`), `photon` (`(log q)²`), `matter` (`Δ` where `τ(p) ≠ 0`, every elliptic curve over `𝔽_p` where `a_p ≠ 0`: more than nothing), `zeros` (the boost nothing at every prime, the turn more than nothing at every prime but at most one).
+
+**What was there**: joins 594 to 601. **What is new**: that the axes, the photon, `Δ`, the curves and the zeros are values of one function `held` of a mass and a spin (`held_axis`, `held_photon`, `held_depth`, `matter_held`, `curve_held`, `zero_boost_held`, `zero_turn_held`); and
+**`matter_held`**: that `Δ` never rests needs no bound of Deligne's, only that `4p¹¹` is no square (join 598 had it on `DeligneBound`; the bound says that it turns and is not boosted).
+
+**What it teaches.** Energy is how far a thing is from its own flip.
+
+**Triviality.** The statement gathers; the content is in the joins before it. Not here: that space is such a ring; how the flip goes from cell to cell; a number for the real sky; cusp forms in general, which need the named bounds.
 
 ## 603. The tree stitched, part 11: constantterm/gln's Deligne and Ramanujan bounds fed to the theorems that still asked for them; the shtuka picture of the rank-16 lattices from their neighbour counts alone, 2026-12-30
 
@@ -16198,6 +16313,24 @@ Tom: "if you have a list of everything you connceted they may be impactful or cl
 **Triviality.** Each is a composition of proved theorems with gln's named statements; nothing new is estimated. The content is which inputs are left: `CountCL` and Lehmer for the shtuka, nothing for the rest.
 
 **Open.** `CountCL genusNbr` at the primes `p ≥ 5`; Lehmer at the primes past `396156469247999` in three classes; `LimitsAreArea` (Lindenstrauss, published) for Root I, unchanged.
+
+## 604. How the flip travels: each cell swings from one horizon to the other and the next does the same a moment later, and one quantum of it is `h/2` times the rate of the flips, 2026-12-31
+
+Tom: "do you undrestand this si the definity and how energy travels", "whay its h/2", "Yes, travel". Lean: `Vendor/Whole/Dec30/ShannonGravity/Travel.lean` (`RH.Travel`, 35 theorems, 14 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a
+second reader).
+
+**What was there**, used by name. `RH.GravityLaw.UnfoldedLattice.couplingLink_gauge`; the lattice's classical motion `RH.GravityLaw.RootIILimit.IsLatticeWaveMap`, and `vert`, `gx_vert`, `gy_vert`, `waveMap_of_linear` (plain springs solve it on the line `x = 0`); `YMCentre.Compactified.antiperiodicCycleEnergy`,
+`antiperiodic_sup_bound` (the cycle that closes with a sign, there for the gluons `W±` under a centre twist); `RH.FluxSum.wave_keeps_flux`; `flip_is_half_h`, `held_boost`.
+
+**What is new.** **`handed_on`**: the flip in one link can be moved to the next at no cost in the springs, and the cell it passes goes to its flip. `flip_vert`: on the line of the two horizons, `z = i e^φ`, the flip is `φ ↦ −φ`. **`motion_of_sign`**: every solution of the spring equation with `φ(j + N) = −φ(j)`
+is a motion of the ring with the flip in it (`RingMotion`, the tree's equations with links; `tree_motion`). **`flip_travels`**: `φ = A cos(qj − ωt)`, `q = (2k + 1)π/N`, `ω = 2c sin(q/2)`: every cell does what the one before it did, `q/ω` later, its energy with it; in `π/ω` every cell is flipped, in twice that it is
+back; the ends of the swing are the two horizons of the hole `M = a cosh A`. **`speed_le`**, **`speed_of_light`**: at most `c` cells in a unit of time, and `c` in the limit. **`energy_is_flip_rate`**: `ω = (h/2) · (1/(π/ω))`, on every ring; **`half_quantum`**: `ω` times the time light takes to go round tends
+to `(2k + 1) h/2`. **`cannot_stand`**: at rest only with every cell at `i`. **`one_flip_moves`**: `RH.OneFlip.one_flip` with these, 19 clauses, no hypothesis.
+
+**What it teaches.** It is `h/2` because one round of a ring with the flip turns a shape into its flip and only two rounds bring it back. The same sign closes the gluons `W±`.
+
+**Triviality.** On the line of the horizons the equations are plain springs; new is the sign and what it does. That a quantum of frequency `ω` has the energy `ħω` is Planck's, a reading here. Not here: motion off that line (matter's wall is a turn of it about `i`); the quantum ring with the flip; the clock of a real
+universe, under which the stiffness runs; the energy held at rest, which sets how far the cells swing and is not tied to `h/2`.
 
 ## 605. The wave of the lattice spins in space and grows or decays in time, at every wave number; the numbers of the rungs are a Hecke eigenform and traces of Frobenius, 2026-12-31
 
@@ -16246,6 +16379,48 @@ Tom: "can you read what we have before joining waves on very rung". Lean: `Vendo
 
 **Not shown.** That `N(m)` is not 0 on every odd rung: none is below 120,000 (computed), and it is a question of Lehmer's kind for `η(2z)¹²`. Where it is 0 the two waves would run together at this order. Even rungs; strong fields; an action on lengths for the rungs above 1.
 
+## 608. The flip is `J`: a qubit whose half turn is the flip; the ring with the flip in it as a quantum system, its energy in whole flips and its spin in halves; the vacuum the flip lifts; the two hands, 2026-12-31
+
+Tom: "h/2=j", "the flip is the j", "its a quibit", "that's what the codes are likely", "at the matrixs spin and flip", "Yes, quantum", "its a flip and rotate no?", "and we have chiralisty so bulk prograde retrograde". Lean: `Vendor/Whole/Dec30/ShannonGravity/{FlipIsJ, Oscillators, QuantumFlip, Hands}.lean` (`RH.FlipIsJ`,
+`RH.Oscillators`, `RH.QuantumFlip`, `RH.Hands`, 101 theorems, 56 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a second reader).
+
+**What was there**, used by name. `RH.HalfTurns.crossM` (the flip as a half turn of space), `RH.ToricCode.walshOn`, `walshOn_indicator`, `perp`, `RH.CodeLadder.rowCode_eq_ker`, `edge_entropy`'s hole, `flip_is_half_h`; `RH.Travel.freq`, `flipAt`, `energy_is_flip_rate`, `cannot_stand`; `couplingLink`;
+`RH.GravityLaw.KerrGeodesic.nullOrbit_In_iff`, `geodesic_extremal_meet`, `geodesic_extremal_retrograde`, `schwarzschild_photon_iff`; `RH.GravityLaw.KerrWhole.chirality_reversal` (the two hands in the interior, `θ − u` and `θ + u`).
+
+**And written in the storyboard** (`scripts/explainer/STORYBOARD_3B1B.md`), read only after the Lean was done (Tom: "this is written down did you not read the storyboard"). IV.3: one lap of the ring turns an arrow upside down and two bring it back, "the way waves of matter do", and the rate of flips is the temperature (`RH.FlipTemperature.flip_pow`,
+`flipRate_eq_temp`, 8 November). IV.1: every motion is a zoom and a turn, one complex number (`boost_sky`, `boost_event`). V.5: the code is what the flip cannot see (`tetracode_flip`, `crystals_are_E8`). III.4 and V.2: light both ways round a ring of mirrors about a spinning hole, and the drag; a wave `(ω, m)` moves the hole by `ω − mΩ₊`
+(`superradiant_iff_area`, `hole_area_change`, `superradiance_is_penrose_step`), so the hands `m` and `−m` are split by `2mΩ₊`. V.10: the two hands of the curvature, their centres two spins apart (`hand_values`). IV.7 and `RH.OneUnit.scalar_zero_point`: the energy of empty space.
+
+**What is new.** **The flip is `J`**: **`flip_is_J`**, `(0, −1; 1, 0) = −i · 2J` for a spin with the two values `±½` (**`two_values`**); **`cell_flip_is_J`**, on an even or odd cell the flip (the Hadamard gate) is `2J'`; **`every_matrix`**, every `2 × 2` matrix of determinant one with half its trace not `±1` is `c + s(−i·2J)`, `c² + s² = 1`;
+**`round_is_half_h`**, `h/2 = 2πJ`; **`closed_hole_of_a_flip`**, the closed hole of spin `½` has `A/4 = h/2`. **Codes**: **`code_rests_iff`**, the flip keeps the state of a linear code, but for a factor, exactly when the code is its own dual; **`e8_rests`**. **The quantum ring**: **`planck`**, `HR = RH + ħωR` from `[∂, x] = 1`, for any springs;
+**`all_levels`**, any list of quanta on the bell is a state that is not zero; **`springs_are_the_ring`**; **`whole_flips`**, the energy is `ħc/sin(π/2N)` and `h/2` times the rate of the flips for each quantum, and the flip of every cell gives `−1` to their number. **`flip_lifts_the_vacuum`**, **`lift_is_an_eighth`**: with no
+quantum on it the ring with the flip has `ħc tan(π/4N)` more than the ring without, `h/8` for each time light goes round, in the limit. **The two hands**: **`once_round_is_the_flip`**, one cell on, `N` times, is the flip; **`quanta_spin`**, each quantum has the spin `k + ½`; **`two_hands`**, **`lowest_pair`**, forward and backward come in
+pairs at one frequency, the lowest with the spins `±½`; **`bulk_splits_the_hands`**, round a hole that spins a circle of light that goes with it is inside `3M`, one that goes against it outside, and slower.
+
+**What it teaches.** The flip is a rotation: once round the ring. Because it is there, every quantum has a half spin, two rounds bring it back, and the vacuum is lifted. Planck's rule, a reading in join 604, is a theorem for this ring. The qubit of the flip is the lowest pair of waves, one each way; on the ring they cost the same, and
+the spin of a hole's bulk is what tells them apart.
+
+**Triviality.** `flip_is_J` is one line. The oscillator is the textbook's, and the lift is the known difference of the Casimir energies of a circle with a sign and without, here exact on the lattice. New are the statements that join them: the flip and the spin as one matrix, self-dual codes as its rest states, and the ring's rotation once round as the flip.
+
+**Open.** The ring off the line of the horizons, where the springs are not harmonic; that the levels are all of them and the bell the least (textbook, not written).
+
+## 609. Light both ways round a ring of mirrors about a spinning hole: the two rates, the drag, the wedge, and the ring's lowest pair split by the drag itself, 2026-12-31
+
+Tom: "this is written down did you not read the storyboard", "Prove them". Lean: `Vendor/Whole/Dec30/ShannonGravity/MirrorRing.lean` (`RH.MirrorRing`, 25 theorems, 19 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; the formulas agree with the storyboard's `null_rates` at five places; the page is `dag/viewer/flip.html`, `scripts/flipview.py`; not checked by a second reader).
+
+**What was there**, used by name. The storyboard, III.4 and V.2, which had the rates computed and marked "not a theorem in the tree"; `RH.GravityLaw.KerrGeodesic.ring_eq`, `quad_orbit_BL`, `quad_orbit_In`; `RH.PenroseProcess.Turning`, `area_grows_iff`; `omp`, `rp`, `angMom`; `RH.Hands.spinOf`. **And read only afterwards** (Tom: "read what we have before making assumption"): `RH.GravityLaw.KerrTorus` (24 December) has the drag `ω = 2Mra/A` at every latitude (`drag`, `kerr_killing_form`), its values `Ω₊`, `Ω₋` at the horizons (`drag_rp`, `drag_rm`), and that it is `−Re z` for the
+shape `z` of the hole's torus; `KerrVelocity.kerrQ_tendsto`, `KerrInterior`, `KerrWhole`, `HoleLimit` have the shapes in the hole's own metric; `Bogoliubov.kerr_mode`, `Greybody.hole_wave` have the wave `e^{i(mφ − ωt)}` with `ω − m a/(r² + a²)` in its equation, for every real `m` (not the drag, as first written here, but the rate of the frame of join 613; at the horizon the two are one). So the drag and its value at the horizon are not new here.
+
+**What is new.** With `s = √Δ`: **`light_round_iff`**, light led round the circle `r` in the equator goes at `(a ± s)/(r² + a² ± as)` and at no other rate; **`bwd_sign`**, the backward one goes against the spin outside `2M`, stands still there, and goes with it inside; **`rates_meet`**, at the horizon both are `Ω₊`; **`drag_eq`**, half their sum is
+`2Mar/((r² + a²)² − a²Δ)`; **`home_first`**, outside `2M` the forward flash is home first, by `8πJ/(r − 2M)`; **`flash_rate`**, `E = rate · L` for a flash at a turning point; **`debt_iff`**, **`debt_runs_back`**, one that owes energy is there exactly inside `2M`, and is a backward one; **`wedge`**, **`debt_is_paid`**, its rate runs from `0` on the
+shell to `Ω₊` at the horizon and never past it, so the area does not shrink; **`hands_split`**, the hands `m` and `−m` differ in frequency by `2m` times the drag, `2mΩ₊` at the horizon; **`backward_owes`**; **`lowest_pair_split`**, **`split_is_flips`**, the pair `±½` is split by the drag itself, `h/2` for each half turn of the dragged space. On the tree's drag: **`light_every_latitude`**, the two rates at every latitude; **`light_is_the_shape`**, between the horizons they are `−z` and `−z̄`, `z` the shape of the hole's torus.
+
+**What it teaches.** The bare ring cannot tell its two hands apart; the hole can, and the difference for the lowest pair is one flip, `h/2`, for each half turn that space makes there. The two hands are the shape: outside the horizon prograde and retrograde are two numbers, at the horizon one, and inside one point `z` of the half-plane and its mirror image, which is what the lattice's tables carry. Close in, the backward hand is carried forward, its frequency is below nothing, and that is the debt Penrose's process lives on.
+
+**Triviality.** The rates are the null directions of Kerr on a circle and the delay is Sagnac's, textbook. New are the proofs from the tree's metric, and the lowest pair's split as flips.
+
+**Open.** Nothing on this step. The lattice and the hole: `ClassicalLimit` is proved (`einstein_limit_rate`), and it reaches a region of the hole for which the solution has a periodic extension (`ClassicalLimit.followsOn`); the extension itself is not proved for the hole.
+
 ## 610. Fifteen of the sixteen fields of the rank-16 shtuka picture, with no Lehmer hypothesis, 2026-12-31
 
 Tom: "Package the 15 fields. State the picture minus the phases as one theorem, with no Lehmer hypothesis". Lean: `Vendor/Whole/Dec30/TreeStitch/PictureButPhases.lean` (`RH.TreeStitch.PictureButPhases`, 4 theorems, the structure `ShtukaPictureButPhases` and the Prop `Phases`; `#print axioms` standard, no `sorry`, built under `scripts/memguard.sh`).
@@ -16267,6 +16442,38 @@ Tom: "okay unless this unlocks something massive go to bed or do 32". Lean: `Ven
 **What it teaches.** The arithmetic that theta sees at rank 32 is gln's, as at rank 16; what is left is the Siegel side, the eigen-systems no theta series of degree one sees.
 
 **Triviality.** A transcription of the weight-12 proof at weight 16, and a composition.
+
+## 612. The two speeds of light round a spinning hole are two boosts; their mean is the plaquette of the plane of spin; the horizon, the ergosphere and light's two orbits are read off the pair, 2026-12-31
+
+Tom: "we know the two speeds to the inner ourter orbits ergosphers and that it cause the alttice to do holomony its realivaility". Lean: `Vendor/Whole/Dec30/ShannonGravity/TwoBoosts.lean` (`RH.TwoBoosts`, 16 theorems, 10 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; the page is `dag/viewer/flip.html`, "It is relativity"; not checked by a second reader).
+
+**What was there**, used by name. `RH.SharedLink.plane` and `temperature_is_plaquettes`, `every_glue_is_a_hole` (each plane of a hole's spin read as one SU(2) plaquette `U = (r + ia)/√(r² + a²)`, Tom 2026-11-16: "the number of spin axes is its holonomy"); `WickAngle.gd`, `cos_gd`, `sin_gd` (a boost read as a turn); `nullOrbit_In_iff`, `ring_eq` (light's free circles); `RH.MirrorRing`
+(join 609). Close by and not used: `ErgoHecke.contraction_eq_rotation`, `KerrOrbits.orbit_param`, `SurfaceGravity.velocity_mul`, `KerrPhase.complex_surface_gravity_rap`.
+
+**What is new.** With `sinh η = a/r` and `sinh ζ = √(Δ/2Mr)`, `ρ = √(r² + a²)`: **`two_boosts`**, `ρ · fwd = tanh(η + ζ)`, `ρ · bwd = tanh(η − ζ)`, at every radius outside the horizon; **`mean_is_plaquette`**, the plaquette of the plane turns by `gd η`; **`horizon_iff`**, `ζ = 0`; **`shell_iff`**, `ζ = η` exactly at `2M`; **`orbit_iff_peak_fwd`**,
+**`orbit_iff_peak_bwd`**, a circle is light's own, with no mirrors, exactly where a rate is stationary in `r`; **`clock_does_not_close`**, far-off time slips by `4πJ/(r − 2M)` in one lap, and the delay of the two flashes is twice that.
+
+**What it teaches.** Light's two speeds are the spin's speed with light's own added, forward and backward, by relativity's rule. What light adds dies at the horizon; what is left is the spin, and that is the plaquette's holonomy. So the horizon, the ergosphere and the two orbits are not four facts but one pair of rapidities.
+
+**Triviality.** `two_boosts` is the addition theorem of `tanh` once the two are named, and the parts are textbook. New is the one statement and its join to the tree's plaquette.
+
+**Open.** That a lattice's plaquette is turned by a hole: `plane` is the tree's reading, with no dynamics.
+
+## 613. Every circle round a spinning hole is a flat strip, boosted by the spin, with its clock slowed by the mass; between the horizons light's boost is a turn; the flip exchanges the spin's boost at the two horizons, 2026-12-31
+
+Tom: "its realivaility", "write it up". Lean: `Vendor/Whole/Dec30/ShannonGravity/BoostedCircle.lean` (`RH.BoostedCircle`, 15 theorems, 12 with `#print axioms`, standard, no `sorry`; `lake build` under `scripts/memguard.sh`; not checked by a second reader). **The write-up: `paper/two_speeds_2026-12-31.md`**, with joins 608, 609, 612. The page: `dag/viewer/flip.html`.
+
+**What was there**, used by name. Carter's form of the metric (`RH.GravityLaw.KerrGeodesic.quad_BL`, `fB`, `fW`, `fX`); `KerrTorus.torusX`, `torusY`; `RH.TwoBoosts`; `rp_mul_rm`; `RH.KerrPhase.conjRap`, `sinh_conjRap`, `gd_conjRap`; `Bogoliubov.kerr_mode`; `RH.HoleComplexTime.flip_swaps_horizons`.
+
+**What is new.** **`boosted_circle`**: on a circle at any radius and latitude, with `X = Rφ`, `R = √(r² + a²) sin θ`, `sinh η = a sin θ/√Σ`, Kerr's metric is `X′² − (Δ/(r² + a²)) T′²`, `(T′, X′)` the boost of `(t, X)` by `η`. **`light_on_circle`**: so join 612 holds at every latitude, with `ζ` the same on all of them. **`frame_rate`**: the frame
+turns at `a/(r² + a²)`, the rate in the hole's wave equation. **`edge_iff`**: the edge of the ergosphere is `ζ = η` at every latitude. **`inside_is_a_turn`**: between the horizons `−Rz = tanh(η − iχ)`, `tan χ = √(−Δ)/√(r² + a²)`. **`lap_slips`**: once round moves the frame's clock, unless `a = 0`. **`flip_swaps_the_boosts`**: `sinh η₊ sinh η₋ = 1`, and the two
+plaquettes' angles add up to `π/2`; for the hole of `q` they are `1/√q` and `√q` (`prime_boosts`). **Carter's constant** (Tom: "i thougt we had carter constant"; the tree has it, `KerrGeodesic.carter`, `carter_const`): **`carter_is_strip_speed`**, `K = Σ(Σθ̇² + Ẋ′²) + μ²a² cos²θ`, so for light it is `Σ` times the square of the speed along the sphere in the frame of the strip; **`energy_is_strip_clock`**, `E(r² + a²) − aL` is that frame's clock.
+
+**What it teaches.** The spin is in the boost and the mass in the clock. Without mass the boost cannot be seen; the mass slows the clock, and then it shows, and that is frame dragging. Crossing the horizon is the Wick rotation of light's own part, with the spin's untouched.
+
+**Triviality.** Two lines from Carter's form. The light-ring criterion of join 612 is Cunha, Berti and Herdeiro's (their `H±` are the two rates), and the delay of join 609 is Tartaglia's of 1998. Not found in the few papers looked at: the metric on a circle read as a boost, and the joins to the plaquette, the shape and the flip.
+
+**Open.** As in the note's §10: a hole that acts on a lattice; the lattice on a piece of the hole; the shift of the two speeds at a fixed `ħ`.
 
 ## 614. Rank 24 on gln, Weissauer and Chenevier–Lannes: the Frobenius equation of the Niemeier genus, seven of its eleven constituents built here, 2026-12-31
 

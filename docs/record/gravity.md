@@ -25,6 +25,7 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [Bose condensation sits on the edges of the band](#bose-condensation-sits-on-the-edges-of-the-band)
 - [The light cone of a prime](#the-light-cone-of-a-prime)
 - [Trapped light, and the ergosphere of a prime](#trapped-light-and-the-ergosphere-of-a-prime)
+- [The two speeds of light round a spinning hole](#the-two-speeds-of-light-round-a-spinning-hole)
 - [Mass is the turning of the charged part round the Higgs value](#mass-is-the-turning-of-the-charged-part-round-the-higgs-value)
 - [Entropy](#entropy)
 - [The Ricci flow of a closed universe is Einstein's equations in imaginary time, and its universes are modular](#the-ricci-flow-of-a-closed-universe-is-einsteins-equations-in-imaginary-time-and-its-universes-are-modular)
@@ -379,6 +380,18 @@ over Ramanujan's bound by `4h²` and under the vacuum by `(p − 1)(q − 1)` (`
 prime exactly for twins (`middle_is_light_iff`). Computed on 1,092 odd waves, not proved: the tie is `−0.062`, `−0.044`, `−0.021` at `h = 1, 2, 3`, and Kuznetsov's
 formula gives `−0.060`, `−0.042`, `−0.022`. At a twin pair whose lower member is `±1 mod 5` the icosians over it number `120 (p (p + 2) + 1)`
 (`twin_square_counts`), and every twin pair after `(5, 7)` has such a member (`twin_has_split`).
+
+## The two speeds of light round a spinning hole
+
+The write-up is [`paper/two_speeds_2026-12-31.md`](../../paper/two_speeds_2026-12-31.md); the pictures are on [the flip and the two hands of light](https://latticedefect.github.io/unified-field-lean/flip.html). Joins 608, 609, 612, 613.
+
+- Every circle round a Kerr hole, at any radius and latitude, is a flat strip seen by someone who runs along it: the spin is the boost, and the mass is only in the strip's clock. *Lean:* `RH.BoostedCircle.boosted_circle`, `frame_rate`.
+- So light's two speeds round the hole are the spin's speed with light's own added forward and backward, `tanh(η ± ζ)`. The horizon is where light adds nothing, the edge of the ergosphere where the two parts are equal. *Lean:* `RH.BoostedCircle.light_on_circle`, `edge_iff`, `RH.TwoBoosts.horizon_iff`.
+- Carter's constant is, for light, `Σ` times the square of its speed along the sphere in the frame of the strip. *Lean:* `RH.BoostedCircle.carter_is_strip_speed`, `RH.GravityLaw.KerrGeodesic.carter_const`.
+- Between the horizons light's part is a turn, and the two speeds are the shape `z` of the hole's torus and its mirror image. *Lean:* `RH.BoostedCircle.inside_is_a_turn`, `RH.MirrorRing.light_is_the_shape`.
+- The mean of the two rapidities is the plaquette that the tree reads for the plane of spin; the flip exchanges it between the two horizons. *Lean:* `RH.TwoBoosts.mean_is_plaquette`, `RH.BoostedCircle.flip_swaps_the_boosts`.
+
+Known before: the two rates, the light-ring criterion (Cunha, Berti, Herdeiro) and the delay (Tartaglia). Readings: that a plane of spin is a plaquette. Open: a hole acting on a lattice, and what `ħ` does to the two speeds.
 
 ## Mass is the turning of the charged part round the Higgs value
 
