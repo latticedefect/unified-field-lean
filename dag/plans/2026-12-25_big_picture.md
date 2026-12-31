@@ -8565,3 +8565,11 @@ Tom: "so what is the surprising unlock". Join 553 (`SlopeArithmetic.lean`; the s
 **What it says.** The magic function's slope at the kissing radius is the theta series' first coefficient read through the kissing law: `−ζ(−3)` on `E₈` (`e8_slope_zeta`); on Leech the kissing number is `(2/ζ(−11))(σ₁₁(2) − τ(2))` (`leech_kissing_zeta`) and the slope quotient `−ζ(−11)/1382 = −1/65520` (`leech_slope_zeta_u`).
 
 **What it teaches.** The packing slope is the Hecke gap of weight 12 times a zeta value; Ramanujan's 691 makes it a unit fraction.
+
+### 10.515 The 30th: the heat inequality on the centre
+
+Brief of the 30th: continue the weak-coupling attack on `twLoss ≤ loss`. Join 554 (`RH.CentreHeat`, 55 theorems, standard axioms).
+
+**What it says.** Take the centre `ℤ/2` of SU(2), on the same box, with the same twist and the same Migdal–Kadanoff step. The twist raises the mean action at every coupling (Ginibre, `twRatio_antitone`). Yet at weak coupling the twisted box loses more free energy at the step than the plain one, on every box with `4ta < 4^{bc}` (`heat_fails_centre`). An abelian twist has no flat field, so it costs a sheet of `bc` plaquettes (`card_le_en`, `minimal_is_sheet`). The step's coupling `4β − log 2` (`mkw_ratio`) falls short of that sheet's cost by a factor 4 per coarse plaquette.
+
+**What it teaches.** Of the two ingredients of the open input, the first holds for the centre and does not carry the inequality. So the second is where SU(2) has to differ from `ℤ/2`, and the object that makes the difference is the twisted flat field. SU(2) can carry its twist with no action because `i` and `j` anticommute (`RH.TwistedTorus.bg`). That is the same `j² = −1` that blocked the Hopf route to Ginibre (join 546): the frustration that defeats a correlation inequality is what lets the heat inequality hold.
