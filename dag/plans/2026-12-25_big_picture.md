@@ -8573,3 +8573,11 @@ Brief of the 30th: continue the weak-coupling attack on `twLoss ≤ loss`. Join 
 **What it says.** Take the centre `ℤ/2` of SU(2), on the same box, with the same twist and the same Migdal–Kadanoff step. The twist raises the mean action at every coupling (Ginibre, `twRatio_antitone`). Yet at weak coupling the twisted box loses more free energy at the step than the plain one, on every box with `4ta < 4^{bc}` (`heat_fails_centre`). An abelian twist has no flat field, so it costs a sheet of `bc` plaquettes (`card_le_en`, `minimal_is_sheet`). The step's coupling `4β − log 2` (`mkw_ratio`) falls short of that sheet's cost by a factor 4 per coarse plaquette.
 
 **What it teaches.** Of the two ingredients of the open input, the first holds for the centre and does not carry the inequality. So the second is where SU(2) has to differ from `ℤ/2`, and the object that makes the difference is the twisted flat field. SU(2) can carry its twist with no action because `i` and `j` anticommute (`RH.TwistedTorus.bg`). That is the same `j² = −1` that blocked the Hopf route to Ginibre (join 546): the frustration that defeats a correlation inequality is what lets the heat inequality hold.
+
+### 10.516 The 30th: what a twist costs
+
+Join 555 (`RH.TwistCost`, 8 theorems, standard axioms), following join 554 on the SU(2) side.
+
+**What it says.** On a fixed box at weak coupling, SU(2)'s twisted ratio falls at most like a power of `β` (`twR_lower`, from the twisted determinant of `RH.TwistedTorus.box_limit`), so the twist's free energy is at most `6N log β` (`twist_cost_su2`). The centre's is at least `2β` times the transverse area (`twist_cost_centre`).
+
+**What it teaches.** The centre fails the heat inequality because its twist costs an area, and the step's coupling shortfall is multiplied by that area. SU(2)'s twist costs only a logarithm, because the twisted flat field exists. At a fixed box the remaining SU(2) comparison is a lattice artifact (on paper: the plain box carries the toron logarithm of the four-dimensional Yang–Mills integral). So the open input lives where the box has many sites compared with `√β`, and there, at one loop, it is the step's coupling against the running coupling.
