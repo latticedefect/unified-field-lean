@@ -8,7 +8,7 @@
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysField.lean 44b9ab446f3eb9f1
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysTree.lean 8eeb1e814c6e4926
 -- module Vendor/Whole/Dec30/WaysJoins/CellLaws.lean 5abe9e713718b11b
--- module Vendor/Whole/Dec30/WaysJoins/CellRules.lean ef12c6f20f2201e8
+-- module Vendor/Whole/Dec30/WaysJoins/CellRules.lean 4db7c22bcbf9ee65
 -- module Vendor/Whole/Dec30/WaysJoins/CellWaves.lean 876143f1be244a71
 -- module Vendor/Whole/Dec30/WaysJoins/Crosses.lean 5833e1c31012b1ba
 -- module Vendor/Whole/Dec30/WaysJoins/Forced.lean 6e7e59e7d044161d
@@ -21,10 +21,11 @@
 -- module Vendor/Whole/Dec30/WaysJoins/ReggeTableB.lean 77b2615966ff2eff
 -- module Vendor/Whole/Dec30/WaysJoins/Round.lean 2b091ba0e981c66c
 -- module Vendor/Whole/Dec30/WaysJoins/RoundEinstein.lean 985ee328c47e12a9
--- module Vendor/Whole/Dec30/WaysJoins/RungEigen.lean 3091b9369c37dc0f
--- module Vendor/Whole/Dec30/WaysJoins/RungForm.lean 15265181311493d6
--- module Vendor/Whole/Dec30/WaysJoins/RungFrobenius.lean b0f56d710afac9f8
--- module Vendor/Whole/Dec30/WaysJoins/RungSplit.lean 7d47c4a79de91b6e
+-- module Vendor/Whole/Dec30/WaysJoins/RungEigen.lean c1381a4daab41f8f
+-- module Vendor/Whole/Dec30/WaysJoins/RungForm.lean 7208d74ac9ed70df
+-- module Vendor/Whole/Dec30/WaysJoins/RungFrobenius.lean 14a92f2d664cfcbe
+-- module Vendor/Whole/Dec30/WaysJoins/RungSplit.lean 59fb4e42c09ef076
+-- module Vendor/Whole/Dec30/WaysJoins/RungWaves.lean 3bd7243f3f200d29
 -- module Vendor/Whole/Dec30/WaysJoins/SpinGrow.lean 076b83929e127132
 -- module Vendor/Whole/Dec30/WaysJoins/Splitting.lean 8e0ffd207cf255f3
 -- module Vendor/Whole/Dec30/WaysJoins/WaveCosines.lean b648a4ef2c5ef503
@@ -116,6 +117,11 @@
 'RH.WaysJoins.rung_galois' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.split_is_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.first_rung_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.rung_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.waves_without_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.first_and_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.gravity_on_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -140,4 +146,4 @@
 'RH.HalphenFlow.flow_ricci_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Jitterbug.isDesign_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.e8Shell_isDesign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 31888 MB, largest Lean process 10453 MB, 37 s compiling, done
+memguard: lowest available 31598 MB, largest Lean process 10563 MB, 37 s compiling, done
