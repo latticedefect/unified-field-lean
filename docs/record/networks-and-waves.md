@@ -387,16 +387,18 @@ eigenvector, an even Hecke–Maaß wave with `EvenCoeffL2` and no escape of mass
 cusp vector the smoothing does not kill, an even wave exists (`exists_evenWave`).
 
 Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum; with the Cauchy
-Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even sector, that a nonzero even cusp form exists (the odd ones exist and are counted, `T²/24` up to `23 T^{5/3}`, by the tree's Weyl law on the table,
+Gram matrix it would give a similarity to the lattice model, not a unitary equivalence). **The even cusp forms exist** (the odd ones exist and are counted, `T²/24` up to `23 T^{5/3}`, by the tree's Weyl law on the table,
 `RH.GravityLaw.WeylLaw.table_weyl_law`; for the even ones it is Selberg's theorem, through the
 trace formula or Weyl's law), entered as `SelbergEven` (`RH.WaveSystem.EvenSector`). **Selberg's even count is proved** (join 570): the even cusp forms span an
 infinite-dimensional space, at least `c T² − C T log T − 1` dimensions below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`, `cusp_ne_bot`);
-what `SelbergEven` adds is that `KopE` is not zero on them. Also open: the symmetric square on the
+and **the even Hecke–Maaß waves exist, with no hypothesis** (join 579, `RH.WaveSystem.Bump.even_waves`): as the smoothing bump shrinks it tends to the identity
+(`approx_identity`), so some shrunk bump does not kill a nonzero even cusp form (`selbergEven_bump`), and the eigenwave chain, rebuilt for any bump
+(`exists_evenWaveB`), turns that form into a wave. `SelbergEven` itself fixes one bump, whose Selberg transform could vanish at every even eigenvalue. Also open: the symmetric square on the
 critical line directly (below), and the boundedness of each even wave on the table, which the cusp part of the classical limit needs.
 
 **The even sector in one theorem** (`RH.WaveSystem.EvenSector`). `even_sector` states, clause by clause from proved theorems, the constants plus the continuous part
 (`¼ + t²` through the Eisenstein transform) plus the cusp part, which splits into finite-dimensional eigenspaces each holding an even Hecke–Maaß wave with no escape of
-mass, with the cusp end's Lax–Phillips eigenvalues the zeros of `ζ`; `even_waves_of_selberg` gives the even waves from Selberg's theorem. It closes link B4's "the even
+mass, with the cusp end's Lax–Phillips eigenvalues the zeros of `ζ`; `even_waves_of_selberg` gives the even waves from Selberg's theorem, and `RH.WaveSystem.Bump.even_waves` gives them with no hypothesis. It closes link B4's "the even
 sector with Eisenstein series is not stated" of `LIVE_PROOF.md`.
 
 **The classical limit, and the symmetric square** (`Vendor/Whole/Dec30/QueEisenstein/`, `RH.QueEisenstein`, 16 modules, 95 theorems, standard axioms). Of the three

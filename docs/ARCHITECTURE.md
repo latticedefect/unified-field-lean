@@ -113,7 +113,7 @@ flowchart TB
 - Four things are open, two on each side: `ContinuumCore` and Root II for gravity, the gap at weak coupling and its transport to `ℝ⁴` for Yang–Mills. Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
 - Two joins are missing: a Hecke object in the lattice theory at weak coupling, and Yang–Mills on a dynamical metric, where the two targets would be one.
 - The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`). Its cusp part is
-  infinite-dimensional, Selberg's even count `≥ cT² − C T log T` below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`; `Dec30/WaveSystem/TrackL1`–`TrackL4`).
+  infinite-dimensional, Selberg's even count `≥ cT² − C T log T` below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`; `Dec30/WaveSystem/TrackL1`–`TrackL4`). Even Hecke–Maaß waves exist with no hypothesis (`RH.WaveSystem.Bump.even_waves`; `Dec30/WaveSystem/Bump`: the eigenwave chain for any bump, and the shrinking bumps as an approximate identity).
 - Not found yet: a theorem that carries the ranks, `τ`, or E₈ and Leech to one of the four open boxes. Search before believing it: it may be here under another name.
 
 The statement graph, every theorem with what it uses, is `dag/graph.jsonl`, and [a page of the site](https://latticedefect.github.io/unified-field-lean/graph.html).

@@ -16288,6 +16288,9 @@ import Vendor.Whole.Dec30.WaveSystem.TrackL1.Axioms
 import Vendor.Whole.Dec30.WaveSystem.TrackL2.Axioms
 import Vendor.Whole.Dec30.WaveSystem.TrackL3.Axioms
 import Vendor.Whole.Dec30.WaveSystem.TrackL4.Axioms
+import Vendor.Whole.Dec30.WaveSystem.Bump.Axioms
+import Vendor.Whole.Dec30.WaveSystem.Bump.ApproxAxioms
+import Vendor.Whole.Dec30.WaveSystem.Bump.SelbergAxioms
 import Vendor.Whole.Dec30.QueEisenstein.Axioms
 import Vendor.Whole.Dec30.LatticeHP.Axioms
 import Vendor.Whole.Dec30.BrandtCommute.Axioms

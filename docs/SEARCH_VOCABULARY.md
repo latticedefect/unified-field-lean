@@ -78,7 +78,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @waves: Maass cusp forms, odd and even; Hecke eigenforms of weight zero
 - plain: the standing waves of the modular table; the quantum states of a universe near its bang
-- names: `HeckeWave` `Maa[sß]` `exists_hecke_wave` `waves_span` `WaveBasis` `table_weyl_law` `EvenWave` `IsTableFn` `hypLap` `SelbergEven` `cusp form` `even_cusp_count` `cusp_infinite` `cusp_ne_bot` `Selberg's even count` `truncLine` `pseudo-Laplacian`
+- names: `HeckeWave` `Maa[sß]` `exists_hecke_wave` `waves_span` `WaveBasis` `table_weyl_law` `EvenWave` `IsTableFn` `hypLap` `SelbergEven` `cusp form` `even_cusp_count` `cusp_infinite` `even_waves` `selbergEven_bump` `approx_identity` `exists_evenWaveB` `KopB` `Bump` `bε` `cusp_ne_bot` `Selberg's even count` `truncLine` `pseudo-Laplacian`
 - where: Dec21/BilliardBound, Dec24/GravityLaw, Dec29/GLnWaves, Dec30/WaveSystem
 
 ### @wavezeros: Riemann hypothesis for the L-functions of Maass forms; square-root cancellation; Rankin–Selberg, symmetric square and cube

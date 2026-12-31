@@ -15624,3 +15624,7 @@ twist has points over `ℚ₁₃₉` and, numerically, everywhere else, and none
 
 **Triviality.** Homogeneity, finite root checks, one Hensel lift. Not here: the Galois group `A₅`, the points at the other places of the `−139`
 twist, and its having no rational point (BSD-conditional).
+
+## 579. Selberg's even theorem, closed: even Hecke–Maaß cusp forms exist, with no hypothesis, 2026-12-30
+
+Tom: "why are you not finishing? One step remains." Lean: `Vendor/Whole/Dec30/WaveSystem/Bump/` (standard axioms). The even-sector eigenwave chain for any bump (`Bump`: smooth, zero for `u ≥ 1/100`; `KopB`, `KopB_symm`, `PopCB_compact`, `exists_cusp_eigenB`, `KopB_LopB`, `KopB_HopE`, **`exists_evenWaveB`**; `KopB_hb : KopB hb = KopE`), the kernel calculus taken from `GravityLaw.WaveBasis` for every smooth cut-off profile; the shrunk bumps `hb(u/ε)` as an approximate identity (**`approx_identity`**: the mass is one constant per `ε` by the `SL(2,ℝ)`-invariance of the area); joined with join 570's nonzero even cusp form: **`selbergEven_bump`**, **`even_waves`**. One fixed bump can kill every even cusp form, since its Selberg transform can vanish at every even eigenvalue; letting it shrink cannot. `even_waves` is the conclusion of `even_waves_of_selberg` without `SelbergEven`.

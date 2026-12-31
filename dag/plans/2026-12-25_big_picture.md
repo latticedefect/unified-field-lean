@@ -8647,3 +8647,9 @@ modulo those primes, the 120° turns of the icosahedral Frobenius. Modulo 139 it
 139-adic point (`one_root_139`, `simple_root_139`, `local_point_139`): a 72° turn.
 
 **What it teaches.** One prime forbids rational points at a 120° turn and cannot at a 72° turn; there, BSD's `𝔽₄` of Sha is the predicted obstruction.
+
+### 10.525 The 30th, night: Selberg's even theorem, closed
+
+Join 579. Even Hecke–Maaß cusp forms on `SL₂(ℤ)` exist, with no hypothesis (`RH.WaveSystem.Bump.even_waves`): join 570's count gives a nonzero even cusp form; a shrinking bump tends to the identity, so it does not kill that form (`approx_identity`, `selbergEven_bump`); the eigenwave chain, rebuilt for any bump, turns the form into a Laplace and Hecke eigenfunction with no escape of mass (`exists_evenWaveB`). With the count, Selberg's theorem for the even sector is proved in Lean.
+
+**What it teaches.** One smoothing kernel can be blind to the whole cusp spectrum; a family of kernels shrinking to a point cannot be, and the theorem needs only the family.
