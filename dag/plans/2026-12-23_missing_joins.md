@@ -15831,3 +15831,23 @@ place where the two targets part: the circle of tables, as stated, asks for ligh
 
 **Triviality.** `light_on_tables` is `only_light` at `k = 0` with `ring_alive`, plus two short steps on the string's side; the content is that the ring is such a network and that the two operators are one. `grid_goes_massless` is
 `gap_bounded` divided by the number of points. **Not here:** that a massless field is the only possible limit. It is not: with a tuned coupling a mass can survive.
+
+## 589. One Satake pair: the golden steps are how near it comes to condensing, the photon's boost is its overshoot by the Wick angle, and the pair sits stably off the critical line, 2026-12-30
+
+Tom: "Build the interference / Write the complex action on the graph with Satake phases", "so the frobenius doesn't close and then just is trapped there and wiggles", "it needs to sit off the line stably", "lets go". Lean: `Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean` (`RH.ThesisCh7`), axioms in `ThesisCh7/PairInterferenceAxioms.lean`, all 11 standard; receipt `compute/sage/thesis_ch7/pair_interference_axioms.out`. Built under memguard.
+
+**Used by name.** `WickAngle.wickAngle`, `WickAngle.tan_wickAngle` (`Vendor/Whole/Nov17/YmGapNewer/WickAngle.lean`); join 569's golden values.
+
+**What is here.** A pair with fugacities `αt`, `ᾱt`, `α = √q e^{iθ}`, has factor `1 − at + qt²`.
+- `pair_min`, `pair_min_at`: the factor's lowest value is `1 − a²/4q`, reached at `t = a/2q`.
+- `depth_eq_sin_sq`: that value is `sin²θ`, and the share is `cos²θ`.
+- `inside_never_condenses`, `golden_never_condenses`: for `a² < 4q` the factor is positive at every real `t`; this holds for the golden values at 3, 5, 7.
+- `photon_condenses`: the photon's factor is `(1 − t)(1 − qt)`.
+- `photon_overshoot`: its lowest value is `−tan²w_q`.
+- `wick_at_49`: `tan w₄₉ = 24/7`.
+- `min_point_off_line`, `off_line_in_s`: `t* = cos θ/√q`, inside the critical circle by the factor `|cos θ|`, i.e. `Re s = ½ + log(1/|cos θ|)/log q`.
+- `stable_min`: the factor rises by `qh²` under any move `h`.
+
+**What it teaches.** This is the pre-Astra chapter's "failure of phases to close", built for one pair. Its Frobenius phases never close, so it never condenses. It sits off the line at a fixed depth `sin²θ`, stably. The golden down-type shares are `1 −` that depth. The photon closes and overshoots by `tan²w_q`, the Wick boost.
+
+**Not here.** Interference between pairs at complex fugacity. The quark readings (H1, H2, the charm lead `(24/7)² = 11.755`) are speculative and not stated in Lean. Top is not placed.
