@@ -1,3 +1,38 @@
+-- module Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean a5995cb53f5a29e2
+-- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean 19945ad9999398c3
+-- module Vendor/Whole/Dec24/GravityLaw/Gowdy.lean 0db75c0bad564341
+-- module Vendor/Whole/Dec24/GravityLaw/Gowdy/Ricci.lean d4675afd445c06a6
+-- module Vendor/Whole/Dec24/GravityLaw/Gowdy/WaveMap.lean 795bbac687d10d5d
+-- module Vendor/Whole/Dec24/GravityLaw/HoleLimit.lean 993c803e5a81f9b5
+-- module Vendor/Whole/Dec24/GravityLaw/ManyPoints.lean bb5f6419a194882e
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean 226aa8e828feac98
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Lattice.lean 5d7cc853614b6c1d
+-- module Vendor/Whole/Dec24/GravityLaw/Root/LatticeFlow.lean 3323a8a28265cf13
+-- module Vendor/Whole/Dec24/GravityLaw/Root/OpenInputs.lean 4e45735aeb19a1a6
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean b768b7577445cf47
+-- module Vendor/Whole/Dec24/GravityLaw/WaveBasis.lean eabd55b2afcdcf60
+-- module Vendor/Whole/Dec25/RootIILimit/DirQuiet.lean 818918ab4bb92d4f
+-- module Vendor/Whole/Dec25/RootIILimit/Existence.lean 9999d91b04cfd69e
+-- module Vendor/Whole/Dec25/RootIILimit/FlipLaw.lean e11a5585202e7f4b
+-- module Vendor/Whole/Dec25/RootIILimit/HeatDrop.lean 5cf699cc3157a9be
+-- module Vendor/Whole/Dec25/RootIILimit/HeatShort.lean 0637148b20bc0c45
+-- module Vendor/Whole/Dec25/RootIILimit/KickMoves.lean 103b730919ebc9d5
+-- module Vendor/Whole/Dec25/RootIILimit/KickSign.lean af180a863444da95
+-- module Vendor/Whole/Dec25/RootIILimit/Moves.lean f395116d9f347e1d
+-- module Vendor/Whole/Dec25/RootIILimit/SpeedExact.lean ed77a745fa84ac2c
+-- module Vendor/Whole/Dec25/RootIILimit/SplitFloor.lean 8830e318091d1e0c
+-- module Vendor/Whole/Dec25/RootIILimit/SplitGap.lean 9a1db4f25c5cdd6f
+-- module Vendor/Whole/Dec25/RootIILimit/SplitHeat.lean 5776387964ef4f15
+-- module Vendor/Whole/Dec25/RootIILimit/SplitStatement.lean 87c560d56e8dd724
+-- module Vendor/Whole/Dec25/RootIILimit/SplitTied.lean 2be4557dcd06fb53
+-- module Vendor/Whole/Dec25/RootIILimit/ThermalCollapse.lean ed00a4d32616306e
+-- module Vendor/Whole/Dec26/GeneratorSquare/AnyFamily.lean 92066d3eceb3f0fc
+-- module Vendor/Whole/Dec26/GeneratorSquare/Walls.lean baf5dd5f17278b2d
+-- module Vendor/Whole/Dec30/FreeString/Core.lean 38b4f41781eb8479
+-- module Vendor/Whole/Dec30/FreeString/Energies.lean 62e6b7caaa4e48d3
+-- module Vendor/Whole/Dec30/FreeString/Light.lean 6f7ee13abf366a6e
+-- module Vendor/Whole/Dec30/FreeString/Roots.lean 425c7608d2f1e04a
+-- module Vendor/Whole/Dec30/FreeString/Theory.lean 8b05e893346d8205
 'RH.GravityLaw.Root.RootI' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.rootI_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiNine.table_of_bianchiNine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,4 +79,13 @@
 'RH.GravityLaw.RootIILimit.Heat.long_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.heat_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.kick_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9609 MB, largest Lean process 7962 MB, 6 s compiling, done
+'RH.GravityLaw.FreeString.continuumCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.circleExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.rootIInputs_iff_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.rootII_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.rootIIRen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.no_mass_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.light_on_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.cm_is_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.grid_goes_massless' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8160 MB, largest Lean process 9531 MB, 83 s compiling, done

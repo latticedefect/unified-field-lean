@@ -8,7 +8,9 @@
   down at one rate; every wave dies by leakage; **the even cusp forms are infinitely many, and even Hecke–Maaß waves exist** (Selberg's theorem, proved here); and the 167 network with a cusp
   obeys the same theorem.
 - **A mass gap for Yang–Mills on the four-dimensional lattice**, the same in every large volume, and **the existence of Yang–Mills theory on ℝ⁴**.
-- **Quantum gravity at one point of space**: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis.
+- **Quantum gravity at one point of space**: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis; and **the continuum of
+  points**: the circle of tables becomes a free closed string with a Hilbert space, a cyclic vacuum and a unitary evolution, so Root I's inputs are
+  Lindenstrauss's published theorem alone.
 - **The parity of twin primes is the parity of a rank**: `μ(n) μ(n + 2)` is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)`, whose
   `L`-function has sign `(−1)^rank`.
 - **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
@@ -42,7 +44,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | Page | Proved | Not proved, or not here |
 |---|---|---|
 | [**The Yang–Mills gap**](https://latticedefect.github.io/unified-field-lean/yangmills.html) | a mass gap on the four-dimensional lattice, the same in every large volume: SU(2) for `β ≤ 11/25`, SU(3) for `β ≤ 3/20`, every SU(N) with `N ≥ 4` for `β ≤ 1/6` | weak coupling and the continuum |
-| [**Quantum gravity: Root I and Root II**](https://latticedefect.github.io/unified-field-lean/roots.html) | Root I, gravity at one point of space, 45 clauses with no hypothesis | Root II, a whole circle of points at once |
+| [**Einstein's equation on a lattice**](https://latticedefect.github.io/unified-field-lean/latticegravity.html) | Regge's calculus as one sum; the 24 ways as the Frobenius maps at 2; Einstein's weak equation on the star of every norm; what a gravitational wave feels of the lattice | the equation for large curvature on the lattice itself |
+| [**Quantum gravity: Root I and Root II**](https://latticedefect.github.io/unified-field-lean/roots.html) | Root I, gravity at one point of space, 45 clauses with no hypothesis; the continuum of points, the circle of tables at a fixed coupling as a free closed string | Root II's Gowdy half: the circle at a coupling that changes with time |
 | [**The shtuka over ℚ**](https://latticedefect.github.io/unified-field-lean/shtuka.html) | the candidate definition is met, with nothing assumed, at ranks 2, 4 and 8 | one object at every rank; two inputs are left at rank 16 |
 | [**Ramanujan’s τ**](https://latticedefect.github.io/unified-field-lean/tau.html) | Deuring’s count, Eichler–Selberg for `τ(n)` at every `n`, `τ`’s tower over every `𝔽_{pⁿ}`, and Deligne’s bound in two halves that meet at the tower | both halves in one Lean environment |
 | [**Birch and Swinnerton-Dyer**](https://latticedefect.github.io/unified-field-lean/bsd.html) | over ℚ the order of `L(E, s)` at `s = 1` is the rank (OpenAI’s proof, compiled here) | building OpenAI’s proof of the leading coefficient here; other number fields |
@@ -193,12 +196,21 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    proved in OpenAI's modularity (`OAI.NumberTheory.RankCircuits.XL.DL.euler`, compiled here) and whose product over the level with the factor at 2 is a named
    statement checked with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
    (`RH.FreyChain.twin_parity_rank`, `twinParityZ_iff_ranks`). The tree's Frey stitch builds the same curve, `freyAB n 2`, the sheet-swap quotient at `−2/n`,
-   and its two Fricke signs at the twin level agree (`RH.TwinPrime.twinFrey_sheet`, `two_fricke_signs` with `RH.FreyChain.chi8_mul_chi8'`). The average of
+   and its two Fricke signs at the twin level agree (`RH.TwinPrime.twinFrey_sheet`, `two_fricke_signs` with `RH.FreyChain.chi8_mul_chi8'`). At a twin prime pair `p`, `p + 2` the parity is forced: `(−1)^rank E_p(ℚ) = −(−2/p)`,
+   fixed by `p mod 8` (`RH.TwinPrime.twin_prime_rank_parity`). The average of
    those signs is the one input left.
+24. **The continuum of points, for every wave system, with no hypothesis.** At small coupling the circle of tables moves as a free closed string, and its
+   renormalised vertex operators `cos(p_v log height / g_n)`, `p_v = 1/(v + 1)`, have the two uniform bounds and, in every limit, the clauses SpeedOne,
+   Interacting and Clustering (`RH.GravityLaw.FreeString.continuumCore`). The limit has a Hilbert space with a cyclic vacuum and a unitary evolution
+   (`circleExistence`). On constantterm/gln's statements Root I's inputs are then Lindenstrauss's theorem alone (`rootIInputs_iff_area`), and Root II is
+   its Gowdy half (`rootII_iff`, `rootIIRen_iff`). The limit is one massless free field: it has no mass gap (`no_mass_gap`), and its one massless wave is
+   the network's light, the wave that is the same at every table (`light_on_tables`, `cm_is_light`).
 
 ### Minor milestones
 
 - **Yang–Mills on the lattice.**
+   - Ginibre's inequality for the `ℤ/2` gauge theory at every coupling; and the twist's free energy on a fixed box, at most logarithmic in `β` for SU(2) and
+     growing like `2β` times the transverse area for the centre (`RH.CentreHeat.ginibre`, `RH.TwistCost.twist_cost_su2`, `twist_cost_centre`).
    - On every torus `(ℤ/L)⁴`, `L ≥ 2`, at every `β ≥ 0`, SU(2)'s electric flux is a trace in the space of states twisted by the magnetic flux:
      `∑_{m_t} (−1)^{k·m_t} Z[m_s, m_t] ≥ 0` for each of the 64 't Hooft twists, in every slicing (`RH.CentreDuality.duality`, `dualityAll`), and with it the
      hard twists weigh no more than the soft ones on average (`RH.CentreDuality.twisted_hard_le_soft`).
@@ -445,7 +457,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      the spin stretching the spin differences against the horizon radius, and the crossing theorem of the vortex and the gap gives its count of unstable
      directions, `1` up to `b² = r²` and `n` past it (`RH.HoleStretch.bend_eq_pencil`, `count_by_crossing`);
    - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
-     for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
+     for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`);
+   - the golden curve's twists `y² = −d·P(x)` have no rational point at `d = 43, 67, 83, 131, 227`, while at `139` there is a point over `ℚ₁₃₉`
+     (`RH.GoldenTwists.no_rat_point_43`, `no_rat_point_67`, `no_rat_point_83`, `no_rat_point_131`, `no_rat_point_227`, `local_point_139`).
 
 The large inputs are others' proofs, credited in [Where it stands](#where-it-stands) and [Built on](#built-on); the argument, the statements and the joins
 are this project's. Its own theorems have been checked by Lean and by nobody else.
@@ -550,13 +564,14 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | Hermite's bounds in dimensions 8 and 24, reached only by `E₈` and by the Leech lattice | `RH.HermiteJoin.e8_extremal_iff`, `RH.HermiteJoin.min_two_iff_leech` | on Math Inc's packing proofs · [page](https://latticedefect.github.io/unified-field-lean/codes.html#golay) · [record](docs/record/lattices-and-codes.md) |
 | Dirac's operator as a hop between the 12 neighbours of the face-centred cubic lattice, with one massless electron, gauge symmetry on the links, and his equation in a field as the lattice gets fine | `RH.ThesisDirac.hop_is_dirac`, `RH.ThesisDirac.minimal_coupling` | [page](https://latticedefect.github.io/unified-field-lean/thesis10.html) · [record](docs/record/gravity.md) |
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](docs/record/the-step.md) |
+| The continuum of points: the circle of tables at small coupling as a free closed string, with a Hilbert space, a cyclic vacuum and a unitary evolution | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 
 **Open.**
 
 | Statement | Lean name | More |
 |---|---|---|
 | The Yang–Mills gap at weak coupling, and with it the continuum: what the Millennium problem asks for | `RH.OneBox.SmallBox` at large `β` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) |
-| Quantum gravity for a whole circle of points | `RH.GravityLaw.Root.RootII`, repaired as `RootIIRen` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
+| Quantum gravity for a whole circle of points: its Gowdy half, the circle at a coupling that changes with time (`rootII_iff`) | `RH.GravityLaw.Root.RootII`, repaired as `RootIIRen` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 | The classical limit of the waves on the modular surface (Lindenstrauss, published); their Ramanujan bound and zeros are proved in constantterm/gln | `LimitsAreArea` | [page](https://latticedefect.github.io/unified-field-lean/hartnoll.html) |
 | One shtuka over ℚ at every rank; at rank 16 one input is left | `CountCL` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) |
 | The Collatz conjecture, in both of its halves | `RH.Collatz.CollatzConjecture` | [page](https://latticedefect.github.io/unified-field-lean/collatz.html) |

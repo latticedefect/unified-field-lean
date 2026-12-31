@@ -11,6 +11,10 @@
 -- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
 -- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
 -- module Vendor/Whole/Dec30/FiveProved/TwistAction2D.lean 8cce81c589034519
+-- module Vendor/Whole/Dec30/FreeString/Core.lean 38b4f41781eb8479
+-- module Vendor/Whole/Dec30/FreeString/Light.lean 6f7ee13abf366a6e
+-- module Vendor/Whole/Dec30/FreeString/Roots.lean 425c7608d2f1e04a
+-- module Vendor/Whole/Dec30/FreeString/Theory.lean 8b05e893346d8205
 -- module Vendor/Whole/Dec30/FreyChain/Chain.lean 00b89f7ab36a62bd
 -- module Vendor/Whole/Dec30/FreyChain/TwinFrey.lean bb7e5a29ca1da667
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryElement.lean c64a4f9243b00a87
@@ -207,6 +211,11 @@
 'RH.WaveSystem.TrackL4.even_cusp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.Bump.approx_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.Bump.even_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.continuumCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.circleExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.rootIInputs_iff_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.rootII_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.FreeString.light_on_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackK1.Family.bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackK1.Family.vacuum_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackK1.Family.second_bound_state' depends on axioms: [propext, Classical.choice, Quot.sound]

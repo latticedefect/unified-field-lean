@@ -35,7 +35,8 @@ FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine'
                                     'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
     ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + ['Vendor/Whole/Dec26/GeneratorSquare/' + f + '.lean' for f in ['Square', 'Walls', 'WheelerDeWitt', 'AnyFamily']] + \
     ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw', 'SplitTied', 'SplitFloor', 'ThermalCollapse',
-                                                    'SpeedExact', 'KickSign', 'DirQuiet', 'HeatShort', 'HeatDrop', 'KickMoves']]
+                                                    'SpeedExact', 'KickSign', 'DirQuiet', 'HeatShort', 'HeatDrop', 'KickMoves']] + \
+    ['Vendor/Whole/Dec30/FreeString/' + f + '.lean' for f in ['Core', 'Theory', 'Roots', 'Energies', 'Light']]
 CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
          'generator_sq_all', 'walls_resolvent', 'wheelerDeWitt_all', 'RootI_quantised',
          'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
@@ -43,7 +44,9 @@ CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wav
          'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical', 'lowest_not_followed', 'gowdy_first_law',
          'gRen_rate', 'gRen_eps', 'many_points_vacuum', 'not_rootIISplitTied', 'split_heat_floor', 'split_heat_square',
          'thermal_collapse', 'thermal_weight_tendsto_one', 'zLog_heat_linear', 'log_point', 'heat_short', 'smeared_dead', 'long_dead',
-         'comm_exact', 'still_of_dirQuiet', 'split_dir_moves', 'split_insertion_free', 'heat_ceiling', 'kick_moves']
+         'comm_exact', 'still_of_dirQuiet', 'split_dir_moves', 'split_insertion_free', 'heat_ceiling', 'kick_moves',
+         'continuumCore', 'circleExistence', 'rootIInputs_iff_area', 'rootII_iff', 'rootIIRen_iff', 'no_mass_gap', 'light_on_tables', 'cm_is_light',
+         'grid_goes_massless']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 WAVES = r'''
@@ -312,6 +315,17 @@ the points decouple and each bounces in its own table, as Root I's billiard (<co
 the size of a quantum fluctuation in the window's units, <span class="mono">√(ħZ)</span>, with <span class="mono">Z = zLog(ħ, n) = 1/(1 + ħ log(n + 1))</span>,
 the tree's witness that the window is not empty.</p></div>
 </div></section>
+
+<section id="continuum"><h2>The continuum of points, proved</h2>
+<div class="card"><p class="note" style="margin:0">At small coupling the circle of tables moves as a free closed string. Its renormalised vertex operators
+<span class="mono">cos(p_v log height / g_n)</span>, <span class="mono">p_v = 1/(v + 1)</span>, have the two uniform bounds and, in every limit, the clauses
+SpeedOne, Interacting and Clustering (<code>continuumCore</code>), for every wave system and with no hypothesis. The limit has a Hilbert space with a cyclic
+vacuum and a unitary evolution (<code>circleExistence</code>). So on constantterm/gln's statements Root I's inputs are Lindenstrauss's theorem alone
+(<code>rootIInputs_iff_area</code>), and Root II is its Gowdy half: the circle at a coupling that changes with time (<code>rootII_iff</code>,
+<code>rootIIRen_iff</code>). What survives in the limit is one massless free field. It has no mass gap (<code>no_mass_gap</code>), every solution of the
+continuum clauses loses its lattice gap (<code>grid_goes_massless</code>), and its one massless wave is the network's light, the wave that is the same at
+every table (<code>light_on_tables</code>, <code>cm_is_light</code>). The table's curvature and walls do not survive in it.</p></div>
+</section>
 
 <section id="quantum"><h2>Root II's quantum states, on a few points</h2>
 <div class="row">
