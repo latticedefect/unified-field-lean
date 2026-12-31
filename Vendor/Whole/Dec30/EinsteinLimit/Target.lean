@@ -15,9 +15,10 @@ satisfies
 
 **It is a proposition, not a theorem.** Proved: `rootIIJoint_without_rate`, that is (2) without the bound of the energy, with `N ħ → ∞` and no rate. With the evolution frozen (2) fails (`not_everySolution_frozen`).
 
-**Why `ħ` runs to `0` with the points, in the words of the flips** (Tom, 30 December: "e=hv and I wouldn't call it light down there its flip bits"). At a fixed `ħ` with the points taken to infinity what is left is flips, on paper: each adds or
-takes one quantum `hν` of a mode of the circle, a step on the ladder `0, 1, 2, …` of that mode, and light is the wave the flips make together (for a coupling that does not depend on the time: `FreeString.continuumCore`, `light_on_tables`).
-`E = hν` is also why no light cone is asked here: the commutator of two fields is `ħ` times the classical signal between them, so in this limit all fields commute, and the cone shows only at the order `ħ`.
+**Why `ħ` runs to `0` with the points** (Tom, 30 December: "e=hv and I wouldn't call it light down there its flip bits", "h / pi is the flip", "its the minimum quantum of action"). At a fixed `ħ`, with the points taken to infinity, only
+flip bits are left. For light the hand is `−ħ` or `+ħ` with nothing between, so the flip `h/π = 2ħ` is the smallest change of action it can make. That is his picture. In the Lean: light has exactly two hands, of helicity `±1`
+(`Linearised.exists_helicity_basis`, classical); the limit proved at one coupling is a single real field, the wave that is the same at every table (`FreeString.continuumCore`, `light_on_tables`), which has no hands, so the flip is not in it.
+`E = hν` is why no light cone is asked here: the commutator of two fields is `ħ` times the classical signal between them, so in this limit all fields commute, and the cone shows only at the order `ħ`.
 
 The bound of the energy is in (3) for a reason, on paper: states of unlimited energy can carry fast spinning ripples whose angular momentum pushes the path off a solution. That a metric with the field equations is a vacuum metric needs in
 addition that the total momentum round the circle is zero (`Root.total_flux_zero`, `Flux.lean`).
