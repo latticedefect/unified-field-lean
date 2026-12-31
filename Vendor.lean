@@ -16574,3 +16574,4 @@ import Vendor.Whole.Dec30.TreeStitch.LinksGravity
 import Vendor.Whole.Dec30.TreeStitch.LinksGlnShtuka
 import Vendor.Whole.Dec30.TreeStitch.LinksGlnWaves
 import Vendor.Whole.Dec30.TreeStitch.LinksGlnCounts
+import Vendor.Whole.Dec30.TreeStitch.ChenevierLannes

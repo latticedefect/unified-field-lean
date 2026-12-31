@@ -4,7 +4,7 @@ Tom: "we have a lot of lean but a lot of stuff not connected, you have to serach
 stuff together please and list them keep going and keep a record please"; then "even if they are dishcarged", "we have like 2-3 things of math that are the
 same thing".
 
-Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588, §597 and §603; this file is the running list.
+Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588, §597, §603 and §606; this file is the running list.
 
 ## How the sweep was done
 
@@ -57,8 +57,9 @@ result; `same_statement A B as n` proves two theorems are one statement by `rfl`
 | `LinksGlnShtuka` | gln's Deligne bound and `Δ`'s representation into the shtuka picture (from `CountCL` and Lehmer), rank 16's gap, `Δ`'s spin circle, inner horizon, touch and phases, the potential, Lehmer's spread to prime powers | 13 |
 | `LinksGlnWaves` | gln's Ramanujan bound for the waves into ten folders: Hohenberg–Kohn for the waves, Born positivity at every rung, the exponent `1/6`, Hartnoll–Yang's glued phase, Collatz's root classes, the Frobenius window | 14 |
 | `LinksGlnCounts` | the whole shtuka picture of the rank-16 lattices from their neighbour counts alone | 2 |
+| `ChenevierLannes` | `CountCL` is Chenevier–Lannes's Théorème V.2.2 (published; the tree's `μ₁₆(p)` is their eigenvalue term for term); the shtuka picture of rank 16 on gln, Chenevier–Lannes and Lehmer | 7 |
 
-**In all**: 32 modules, about 510 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
+**In all**: 33 modules, about 517 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
 
 **Measured on the statement graph** (`scripts/graph_update.py --only Vendor.Whole.Dec30.TreeStitch`, 2026-12-30 22:30): 412 TreeStitch statements, using
 theorems of 151 folders. December folders used by no other December folder: **80 before, 42 after**. Folders that used nothing and were used by nothing:
@@ -200,7 +201,7 @@ against the theorems that prove them, and against the open lists of `LIVE_PROOF.
 
 | open item | what the joins do | Lean |
 |---|---|---|
-| the shtuka picture of the rank-16 lattices (four inputs since 13 December) | down to `CountCL genusNbr` and Lehmer at the primes; given `CountCL`, Lehmer is a count of the same lattices, so it rests on the neighbour counts alone | `LinksGlnShtuka.shtuka_picture_of_gln`, `LinksGlnCounts.shtuka_picture_of_counts` |
+| the shtuka picture of the rank-16 lattices (four inputs since 13 December) | down to `CountCL genusNbr` and Lehmer at the primes; `CountCL` is Chenevier–Lannes's published Théorème V.2.2 (checked against the text, 12-31), so it waits on Lehmer past `396156469247999` alone | `LinksGlnShtuka.shtuka_picture_of_gln`, `ChenevierLannes.shtuka_picture_of_published` |
 | rank 16's gap, `Δ` on the spin circle and the inner horizon, the potential of the primes | no hypothesis left beyond gln's (and the genus spectrum for the gap) | `LinksGlnShtuka` |
 | Lehmer at prime powers (join 581, recorded as waiting on the rebuild) | `τ(p) ≠ 0` gives `τ(pᵏ) ≠ 0`, on gln | `tau_pow_ne_zero_of_gln` |
 | the Yang–Mills chain from strong coupling to the gap | `NoZeros` not needed inside the proved box range; `LowestBound` needed only past `11/25`, `3/20`, `1/6` | `ChainJoins.gap_in_units_su2_wide`, `start_to_finish_su3_box`; `GaugeJoins.gap_of_lowest_wide` (joins 575, 580) |
@@ -209,7 +210,7 @@ against the theorems that prove them, and against the open lists of `LIVE_PROOF.
 | ten folders' theorems on Ramanujan for the waves (DensityFunctional, CMTorus, Collatz, TwinLink, WindowAverage, WaveDoors, …) | proved on gln | `LinksGlnWaves` |
 | the tree's `sorry`s | 17 of 22 tied to proofs; 5 open statements left | `SorryLinks` |
 
-Unchanged: Root II (`OnlySolutions`), the gap at weak coupling and its transport, `LimitsAreArea` (published), `CountCL` at `p ≥ 5`, Lehmer on its classes.
+Unchanged: Root II (`OnlySolutions`), the gap at weak coupling and its transport, `LimitsAreArea` (published), Lehmer on its classes. `CountCL` at `p ≥ 5`, listed open until 12-31, is Chenevier–Lannes's published theorem (`ChenevierLannes`, join 606).
 
 ## Blocked
 

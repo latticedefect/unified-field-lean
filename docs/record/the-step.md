@@ -19,6 +19,42 @@ Galois representation at every rank `8k` (`RH.ShtukaFamily.hasGaloisRep_photon`)
 page](https://latticedefect.github.io/unified-field-lean/shtuka.html) gives the definition, a step you can watch, and
 what it does not do yet.
 
+## The shtuka of the rank-16 lattices, on accepted and published theorems
+
+The two even unimodular lattices of rank 16, `E₈ ⊕ E₈` and `D₁₆⁺`, glued at every prime by their `p`-neighbours, carry the
+shtuka picture `RH.PhaseIndependence.Shtuka.ShtukaPicture`: sixteen statements, from the rank-8 photon to rank 16 woven
+with its spectrum and gap, `Δ`'s Satake roots on the spin circle of the rung `p¹¹ + 1` at `Re s = ½`, the independence of
+`Δ`'s angles, ERH and the twists mod 5040. When it was written, on 13 December, it had four inputs: the lattices' neighbour
+count at the odd primes (`CountCL`), `Δ`'s `ℓ`-adic representation (`DeligneDelta`), Deligne's bound (`DeligneBound`) and
+Lehmer at the primes (`LehmerTau`). Now:
+
+- **`DeligneDelta` and `DeligneBound`** follow from constantterm/gln's accepted Lean (`RH.GLnGalois.deligneDelta_of_gln`,
+  `deligneBound_of_gln`), fed into the picture on 30 December (`RH.TreeStitch.LinksGlnShtuka.shtuka_picture_of_gln`).
+- **`CountCL` is a published theorem.** G. Chenevier and J. Lannes, *Automorphic Forms and Even Unimodular Lattices*
+  (Ergebnisse 69, 2019; arXiv:1409.7616), Théorème V.2.2 (i): for every prime `p` the Kneser operator on
+  `[E₈ ⊕ E₈] − [E₁₆]` has the eigenvalue `p⁴(p⁷ − 1)/(p − 1) + p⁷ + τ(p)(p⁴ − 1)/(p − 1)`. That is the tree's `μ₁₆(p)` term
+  for term (`RH.TreeStitch.ChenevierLannes.mu16_eq_chenevierLannes`); the tree's `CLSpectrum genusNbr` is that statement,
+  and it is equivalent to `CountCL` (`chenevierLannes_iff_countCL`) and to the Schottky form's Hecke relation at `D₄`
+  (`schottkyEigen_of_chenevierLannes`). They prove it twice: from Ikeda's lift of `Δ` to degree 4 (Ann. of Math. 154,
+  2001), which spans `S₈(Sp₈(ℤ))`, with Eichler's commutation relations; and, independently of Ikeda, by triality for
+  `PGSO₈` over `ℤ`. The tree has it from the lattices themselves at `p = 2` and `3` (`RH.Rank16Joins.countCLAt_lattices`).
+- **Lehmer** holds at every prime below `396156469247999` and off three classes mod `151653648384000`
+  (`RH.LehmerClasses`). Given `CountCL`, at the rest it says that the cusp count `691·cuspT(p)` is never exactly the
+  window's centre `(1 + p + p² + p³)(1 + p¹¹)` (`RH.SpectralShtuka.lehmer_at_iff_genus_count`).
+
+So **`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`**: the shtuka picture of the rank-16 lattices, every field,
+on constantterm/gln's three statements, Chenevier–Lannes's theorem, and Lehmer at the primes past `396156469247999` in three
+classes. In `shtuka_picture_of`, Lehmer enters one field only, the phases of `Δ` (`delta_phases_of_gln`).
+
+What it teaches. At rank 16 the shtuka is a count of grids. Its Galois side, `Δ`'s representation and Deligne's bound, is the
+automorphic theory of `GL₂` that gln carries. Its geometric side, the walk between the two grids, is Chenevier and Lannes's
+eigenvalue: the Ikeda lift of `Δ`, read on lattices. The one input left, Lehmer, is the statement that the walk's cusp
+count never lands on the centre of its window.
+
+*Not here:* Chenevier–Lannes's and Ikeda's proofs in Lean (named and cited, as Lindenstrauss is for Root I); Lehmer on the
+three classes; the object at every rank at once (the table used at rank `8k` is not a genus,
+`RH.ThetaEveryRank.photonGenus_not_genus`).
+
 ## The quadratic of a step is the quadratic of a spinning black hole
 
 At each prime `q` an eigenvalue `λ` of a step gives `X² − λX + q`. Its two roots are twice the two horizons of a

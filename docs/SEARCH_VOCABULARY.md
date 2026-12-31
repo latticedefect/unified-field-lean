@@ -543,7 +543,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @rank16: E₈ ⊕ E₈ and D₁₆⁺; Schottky form; Ikeda lift; Chenevier–Lannes
 - plain: the only two perfect grids in sixteen dimensions, and the walk between them
-- names: `CountCL` `SchottkyEigen` `genusNbr` `massGap16` `CLSpectrum` `WardBalanced16` `rank16_of_gln` `D16` `Schottky` `Ikeda` `Siegel` `Chenevier` `ShellInertia` `Rank16Holonomy` `massGap_lattices`
+- names: `CountCL` `SchottkyEigen` `genusNbr` `massGap16` `CLSpectrum` `WardBalanced16` `rank16_of_gln` `D16` `Schottky` `Ikeda` `Siegel` `Chenevier` `ChenevierLannesV22` `shtuka_picture_of_published` `ShellInertia` `Rank16Holonomy` `massGap_lattices`
 - numbers: `\b691\b` `\b405\b` `18225` `14670`
 - where: Dec24/D16Rung, Dec25/Rank16Joins, Dec27/EichlerProof, Dec13/Rank16Holonomy, Dec14/ShellDoor, Dec15/ShellInertia, Dec25/ShellTwoAdic, Dec25/RapidityPause, Dec22/QuaternionRung, Dec21/EichlerRelation
 

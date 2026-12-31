@@ -21,12 +21,16 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    (`RH.WittEight.isGenusOfLattices_rank8`, `RH.PlaneJoins.isGenusOfLattices_rank16`).
 
    *Not proved:* the object at every rank at once. It is assembled from named hypotheses
-   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 one is left, `CountCL`: `DeligneDelta` is proved, by constantterm/gln's accepted Lean
+   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 one was left, `CountCL`, now a published theorem (below): `DeligneDelta` is proved, by constantterm/gln's accepted Lean
    (`RH.GLnGalois.deligneDelta_of_gln`; Andrew Sutherland's comparator, 2026-12-30), and modulo 691 it is also
    proved here, `RH.RamanujanBlock.residual_delta`). `CountCL` is proved at `p = 2` and `3` from the lattices
    (`RH.Rank16Joins.countCLAt_lattices`), and at every odd prime it is equivalent to one Hecke eigenvalue of the Schottky
-   form, the Ikeda lift of `Δ` to degree 4, which is in the literature and not in Lean
-   (`RH.EichlerProof.countCL_iff_schottkyEigen`). The table used at rank `8k`, `photonGenus`, is not the genus of any
+   form, the Ikeda lift of `Δ` to degree 4 (`RH.EichlerProof.countCL_iff_schottkyEigen`). It is a published theorem:
+   Chenevier–Lannes, Théorème V.2.2 (i), the Kneser eigenvalue `p⁴(p⁷ − 1)/(p − 1) + p⁷ + τ(p)(p⁴ − 1)/(p − 1)` at every
+   prime, proved from Ikeda's lift and, independently, by triality; it is the tree's `μ₁₆(p)` term for term
+   (`RH.TreeStitch.ChenevierLannes.mu16_eq_chenevierLannes`, `chenevierLannes_iff_countCL`, 2026-12-31). So the shtuka
+   picture of the rank-16 lattices rests on gln's accepted Lean, Chenevier–Lannes, and Lehmer past `396156469247999`
+   on three classes (`shtuka_picture_of_published`). The table used at rank `8k`, `photonGenus`, is not the genus of any
    lattices (`RH.ThetaEveryRank.photonGenus_not_genus`).
 
    *Claim:* the shtuka over ℚ exists at every rank, and its Frobenius equation is the Langlands correspondence there.

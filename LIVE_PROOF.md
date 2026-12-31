@@ -14,7 +14,7 @@
 > The statuses in force are the list just below and the tables of §§1–4. §5 is a dated record: an "open", "left" or "still" there was true on its date only. A status is one of four.
 > - **Proved**: a theorem of this tree on the three standard axioms.
 > - **Proved, accepted Lean**: the input is a statement copied from a Lean proof that an outside check accepted and that is not built here (constantterm/gln, OpenAI). It is proved, and so is what rests on it.
-> - **Proved on a published theorem**: the input is published and not yet in Lean (Lindenstrauss; Shen, Zhu and Zhu). Selberg's even cusp forms are proved here, with no hypothesis: counted, `≥ cT² − C T log T` below `T`
+> - **Proved on a published theorem**: the input is published and not yet in Lean (Lindenstrauss; Shen, Zhu and Zhu; Chenevier and Lannes for the rank-16 count `CountCL`). Selberg's even cusp forms are proved here, with no hypothesis: counted, `≥ cT² − C T log T` below `T`
 >   (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`), and even Hecke–Maaß waves exist (`RH.WaveSystem.Bump.even_waves`, 12-30).
 > - **Open**: nothing in the tree, in accepted Lean or in print covers it.
 >
@@ -692,7 +692,7 @@ All in Lean, standard axioms. Built here unless the entry says "accepted Lean".
 - **`GL_n` over number fields** (**proved, accepted Lean**: constantterm/gln, accepted on 2026-12-30 by Andrew Sutherland's comparator, standard axioms, no `sorry`; 129,496 files on Lean 4.34.1, not built here). Its
   statements are copied into `Vendor/Whole/Dec29/{GLnWaves, GLnGalois}/`. Feeds: Ramanujan's bound and the zeros on the line for every wave of the billiard (`RH.GLnWaves.ramanujan_of_gln`,
   `waveZerosOnLine_of_gln`), their Sato–Tate law (`RH.GLnGalois.satoTate_of_gln`), `Δ`'s `ℓ`-adic representation and Deligne's bound (`deligneDelta_of_gln`, `deligneBound_of_gln`), level 2 and the walk on SU(2)
-  (`formsRamanujan_of_gln`, `hurwitzWalk_of_gln`), and rank 16 up to `CountCL` (`rank16_of_gln`). Not in it: quantum unique ergodicity, BSD.
+  (`formsRamanujan_of_gln`, `hurwitzWalk_of_gln`), and rank 16 up to `CountCL` (`rank16_of_gln`), which is Chenevier–Lannes's published theorem (`RH.TreeStitch.ChenevierLannes`). Not in it: quantum unique ergodicity, BSD.
 - **The Weil conjectures** (2026-12-28, 29). AxiomMath's proof, every dimension, compiled at this pin (`Ports/AxiomWeil`); it is not imported by `Vendor.lean`,
   because two of its names clash with the tree's. `RH.WeilDischarge.weilConjectures` discharges the tree's own statement of them, and with it every theorem that
   took it as a hypothesis; the Riemann hypothesis and Lang–Weil for every smooth proper geometrically irreducible variety over a finite field
@@ -733,9 +733,9 @@ All in Lean, standard axioms. Built here unless the entry says "accepted Lean".
   (`exists_cm7_sqrt_neg_seven`) and Deuring's criterion is an iff for `j = −3375` and `16581375` (`deuring_criterion_neg3375`,
   `deuring_criterion_16581375`). `RH.ClosedPolynomial.hasse_3375` and `ssRootsTwo_eq_coins` are theorems on the standard axioms at
   every prime `q ≥ 5`, `q ≠ 7` (`Vendor/Whole/Dec28/SqrtNegSeven/`).
-- Rank 16: **one input is left, `CountCL`**, the Hecke relation of one Siegel form (`RH.EichlerProof.countCL_iff_schottkyEigen`); it is proved at `p = 2` and `3` (`RH.Rank16Joins.countCLAt_lattices`).
+- Rank 16: **`CountCL` is proved on a published theorem** (2026-12-31): Chenevier–Lannes, Théorème V.2.2 (i), the Kneser eigenvalue `p⁴(p⁷ − 1)/(p − 1) + p⁷ + τ(p)(p⁴ − 1)/(p − 1)` on `[E₈ ⊕ E₈] − [E₁₆]` at every prime, proved there from Ikeda's lift of `Δ` with Eichler's commutation relations and, independently, by triality. It is the tree's `μ₁₆(p)` term for term and the tree's `CLSpectrum genusNbr` (`RH.TreeStitch.ChenevierLannes.mu16_eq_chenevierLannes`, `chenevierLannes_iff_countCL`). It is the Hecke relation of one Siegel form, the Schottky form (`RH.EichlerProof.countCL_iff_schottkyEigen`), and is proved from the lattices at `p = 2` and `3` (`RH.Rank16Joins.countCLAt_lattices`).
   `DeligneDelta` and `DeligneBound` are proved, accepted Lean (`RH.GLnGalois.deligneDelta_of_gln`, `deligneBound_of_gln`), so `CountCL` alone gives the glue as one Galois object and its gap at every
-  prime (`RH.GLnGalois.rank16_of_gln`). The whole shtuka picture of the lattices, every field, follows on gln from `CountCL genusNbr` and Lehmer at the primes (`RH.TreeStitch.LinksGlnShtuka.shtuka_picture_of_gln`, 2026-12-30), and under `CountCL` Lehmer at an odd prime is the lattices' cusp count off the window's centre, so the picture rests on the neighbour counts alone: `CountCL genusNbr`, and `691·cuspT(p) ≠ (1 + p + p² + p³)(1 + p¹¹)` at the primes `p ≥ 396156469247999` in three classes mod `151653648384000` (`RH.TreeStitch.LinksGlnCounts.shtuka_picture_of_counts`). `WardBalanced16 genusNbr` is proved (`RH.WittSixteen.wardBalanced16`). `ShellInertia` is proved; an extension
+  prime (`RH.GLnGalois.rank16_of_gln`). The whole shtuka picture of the lattices, every field, follows on gln from `CountCL genusNbr` and Lehmer at the primes (`RH.TreeStitch.LinksGlnShtuka.shtuka_picture_of_gln`, 2026-12-30), and under `CountCL` Lehmer at an odd prime is the lattices' cusp count off the window's centre, so the picture rests on the neighbour counts alone: `CountCL genusNbr`, and `691·cuspT(p) ≠ (1 + p + p² + p³)(1 + p¹¹)` at the primes `p ≥ 396156469247999` in three classes mod `151653648384000` (`RH.TreeStitch.LinksGlnCounts.shtuka_picture_of_counts`); with `CountCL` published, on Lehmer alone past `396156469247999` (`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`, 2026-12-31). `WardBalanced16 genusNbr` is proved (`RH.WittSixteen.wardBalanced16`). `ShellInertia` is proved; an extension
   unramified at the shells is open, and Gross–Koblitz is not in Lean.
 - `LehmerTau` (`τ(p) ≠ 0`) holds at every prime below `396156469247999` and is open on three residue classes mod
   `151653648384000` (`RH.LehmerClasses.lehmer_lt_396156469247999`, `lehmerTau_iff_residual16384`); it is equivalent to no prime shell of `E₈` being a spherical 8-design, or 11-design (`RH.DimensionVelocity.lehmerTau_iff_no_design`, join 404).
@@ -761,7 +761,7 @@ All in Lean, standard axioms. Built here unless the entry says "accepted Lean".
     `massGap_lattices_691`). Witt holds for every lattice with a frame of sixteen orthogonal roots, by 2-neighbour steps
     from `E8 ⊕ E8` (`RH.D16Rung.inG_of_rootFrame`). Witt's classification is proved (`RH.WittSixteen.wittRank16`), so
     reciprocity at every odd `p` and `WardBalanced16 genusNbr` hold with no hypothesis; the root side's identifications
-    have a second proof from frames (`RH.D16Rung.identifyE8E8_frames`, `identifyD16_frames`). Open: `CountCL` at the primes `p ≥ 5`.
+    have a second proof from frames (`RH.D16Rung.identifyE8E8_frames`, `identifyD16_frames`). `CountCL` at the primes `p ≥ 5` is Chenevier–Lannes's theorem, published, not in Lean.
 - Nodes left on old roads to RH, which is proved, so nothing waits for them: `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `KappaOne`. `ClassSetHeckeLaws` is a definition of the Fermat tree with no proof here. `jacobi_throat` is proved
   (2026-12-29, `RH.JacobiThroat.jacobi_throat`, by the `su(1,1)` coherent state; join 225). Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
