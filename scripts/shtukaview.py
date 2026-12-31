@@ -108,6 +108,8 @@ input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(
   <p class="lede">Over a function field, a shtuka is a vector bundle together with a change of it at a few points, where the changed bundle is the bundle's own Frobenius twist. Drinfeld and Lafforgue used them to prove the
   Langlands correspondence there. Over the rational numbers there is no Frobenius to twist by. At a single prime there are Scholze's p-adic shtukas. For all of ℚ at once we know of no published definition.</p>
   <p class="lede">The tree contains a candidate. This page gives the definition as Lean has it, the ranks where it is built with nothing assumed, and what it does not yet do.</p>
+  <p class="lede"><b>New, 31 December:</b> at rank 16, where a second system of eigenvalues appears with Ramanujan's τ, fifteen of the sixteen fields of the tree's picture hold on accepted and published theorems with no
+  Lehmer hypothesis, and the walk between the two lattices is Chenevier and Lannes's published theorem (<a href="#rank16-s">Rank 16</a>).</p>
 </section>
 
 <section id="def-s">
@@ -141,7 +143,7 @@ input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(
   Frobenius on an explicit sum of characters: powers of the cyclotomic one, and at ℤ² the sign χ₄. The table counts the steps on this page by brute force, and beside each count is the trace.</p>
   <div class="card" style="overflow-x:auto"><table class="n" id="counts"></table></div>
   <p class="lede">At rank 8 the list of classes is the list of actual lattices: E₈ alone, with its true automorphisms, theta series and neighbours ({{isGenusOfLattices_rank8}}). The same is proved at rank 16, where there are two
-  ({{isGenusOfLattices_rank16}}).</p>
+  ({{isGenusOfLattices_rank16}}). There the picture is met on accepted and published theorems in all but one field (<a href="#rank16-s">below</a>).</p>
 </section>
 
 <section id="frey-s">

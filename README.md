@@ -403,7 +403,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `thermZ_eq`, `gowdy_first_law`);
    - Serre's ray of `GL₂(𝔽_q[t])`: a wave sent down it comes back with the factor `ξ(2s − 1)/ξ(2s)` of the function field `𝔽_q(t)`, of size one on `Re s = ½`, as an
      Eisenstein series on the modular surface comes back with `φ(s)` (`RH.OpenEnd.ray_zeta`, `rayPhi_unit`, `two_echoes`);
-   - the walk between `E₈ ⊕ E₈` and `D₁₆⁺` has one vacuum and a gap at every prime (`RH.D16Rung.massGap_lattices_every_prime`); at every rank `8k`
+   - the walk between `E₈ ⊕ E₈` and `D₁₆⁺` has one vacuum and a gap at every prime (`RH.D16Rung.massGap_lattices_every_prime`); its count is
+     Chenevier and Lannes's published eigenvalue, the Ikeda lift of `Δ` read on lattices, and with it and constantterm/gln fifteen of the sixteen
+     fields of the shtuka picture at rank 16 hold with no Lehmer hypothesis, Lehmer entering only the phases of `Δ`
+     (`RH.TreeStitch.ChenevierLannes.mu16_eq_chenevierLannes`, `RH.TreeStitch.PictureButPhases.picture_but_phases_of_published`); at every rank `8k`
      and every prime, the numerator of Siegel's mass divides the cusp determinant of every balanced shtuka (`RH.ShtukaMassLaw.shtuka_mass_law`); three
      copies of `E₈` glued by the fivefold turn give an even unimodular rootless lattice of rank 24, isometric to Turyn's Leech lattice
      (`RH.InversionPath.leech_from_fivefold_turn`, `RH.LeechIsometry.gluings_isometric`);
