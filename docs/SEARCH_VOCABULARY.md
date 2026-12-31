@@ -45,7 +45,8 @@ Each line is a theorem: the two are one object, or one statement.
 | first anisotropy of the Hurwitz lattice, in the sixth power | Hecke eigenvalue of the newform of weight 8, level 2 | how far a star of steps is from round is a trace of Frobenius | `RH.WaysJoins.departure_is_frobenius` |
 | birefringence of gravitational waves on the lattice, `|a⁸ + 14 a⁴b⁴ + b⁸|/12` | the octahedral invariant of degree 8; Hecke eigenvalue of the newform of weight 10, level 2 | the two shapes of a gravitational wave part by one form | `RH.WaysJoins.waves_part`, `RH.WaysJoins.eighth_eigenform` |
 | linearised vacuum equation on the 16-cells of the D₄ lattice | the walk by Hurwitz's 24 units: `8 E + Σ E = 0` | the strain of a cell is minus an eighth of the sum of its neighbours' | `RH.WaysJoins.strain_law` |
-| splitting of a gravitational wave on the rung of norm `m` | coefficient of `η(2z)¹²`, the newform 4.6.a.a; trace of Frobenius at a prime | the split is Frobenius round its circle, seen from the side | `RH.WaysJoins.rung_split`, `RH.WaysJoins.rung_theta` |
+| splitting of a gravitational wave on the rung of norm `m` | coefficient of `η(2z)¹²`, the newform 4.6.a.a; trace of Frobenius at a prime | the split is Frobenius round its circle, seen from the side | `RH.WaysJoins.rung_split`, `rung_theta`, `rung_eigenform`, `split_is_frobenius` |
+| every linear wave that strains a cell is `e^(−at)` times a turn, `a` real and not 0 | turn in space, boost in time; growing and decaying pair | it spins but either grows or decays; the wave is the medium | `RH.WaysJoins.spins_and_grows`, `grows_and_decays`, `boost_and_turn`; the rule itself `RH.OneRule.turn`, `boost` |
 | product of Jacobi's three theta functions to the fourth power | the numbers of the rungs; its square is Ramanujan's `Δ` | the rungs two by two are Ramanujan's numbers | `RH.WaysJoins.rung_tau` |
 | dispersion relation of gravitational waves on the lattice | Cayley's nodal cubic `1 − v² − s² − c² + 2vsc = 0` in the characters of `8_v, 8_s, 8_c` | when a wave can run | `RH.WaysJoins.wave_iff_cubic` |
 | one-loop running of the SU(2) coupling | Ricci flow of the three-sphere | the coupling runs because the sphere is curved | `RH.FiveProved.coupling_ricciFlow_iff` |
@@ -80,7 +81,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @latticegravity: Regge calculus on the D₄ lattice; linearised Einstein equation on links; perfect and strongly perfect lattices; Goldstone's theorem for the metric
 - plain: Einstein's equation read off the lengths of the links of a lattice
-- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `strain_law` `CellWaves` `Cayley's cubic` `waves_part` `birefringence` `forced` `rung_split` `rungNum` `4.6.a.a` `16-cell` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
+- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `strain_law` `CellWaves` `Cayley's cubic` `waves_part` `birefringence` `forced` `rung_split` `rungNum` `4.6.a.a` `rung_eigenform` `split_is_frobenius` `spins_and_grows` `16-cell` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
 - numbers: `2, −½, ½` `Ric(v,v) − ⅓ R g(v,v)` `2/(n+2)`
 - where: Dec30/ThesisDirac, Dec30/WaysJoins, Dec24/GravityLaw/Linearised
 

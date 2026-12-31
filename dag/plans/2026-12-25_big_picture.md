@@ -8683,3 +8683,9 @@ Join 599. Tom, while it was being proved: "the split is frobius around the circl
 **How it went.** The search came late: `RH.JitterbugPhase` had the step at 3 on spin 4, and reading it showed that the splitting is linear in a form of the fourth degree. Seven rungs by arithmetic then gave `1, −12, 54, −88, −99, 540, −418`, which is `η(2z)¹²`. Its square is `Δ`: `2 · 1 · (−12) = −24 = τ(2)`, `2 · 54 + 144 = 252 = τ(3)`. The reader found no wrong theorem and twelve sentences to take back, one of them that weight 10 comes into the splitting of a rung: it belongs to the form of the eighth degree added up over a star, and not to the square of the splitting.
 
 **Next.** `N` as a Hecke eigenform inside the tree, so that the trace of Frobenius is a theorem here; the rule in which the two shapes run together at this order; light by the same way.
+
+### 10.529 The 31st: it spins, and grows or decays; the rungs are Frobenius in Lean
+
+Join 605. Tom, after the last pass: "I think all of this has been done you are rotted and just compacted". Half of it had: `RH.OneRule` has the turn and the boost, `RH.GLnGalois` Deligne's bound for every eigenform, the Fermat tree the cusp form `η(2z)¹²`. I had offered "Frobenius in Lean" as new without a search. What was missing were two joins, and they were short: `rung_eigenform` with `rung_galois`, and `spins_and_grows`. The reader made both stronger: a wave that strains a cell never stands still (`constant_free`), the partner is there with no exception (`partner`), and Frobenius comes with its whole characteristic polynomial.
+
+**What it says.** Tom's sentence "it spints but either grows or decays" is a theorem for every wave of the lattice that strains a cell, at every wave number (`spins_and_grows`, `grows_and_decays`), and the rule behind it is the one of `φ` and of Frobenius (`boost_and_turn`).
