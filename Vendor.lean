@@ -16336,6 +16336,7 @@ import Vendor.Whole.Dec30.KissingSlope.Leech
 import Vendor.Whole.Dec30.KissingSlope.DilationCharge
 import Vendor.Whole.Dec30.KissingSlope.KissingLaw
 import Vendor.Whole.Dec30.KissingSlope.LeechShells
+import Vendor.Whole.Dec30.KissingSlope.SlopeArithmetic
 import Vendor.Whole.Dec30.KissingSlope.E8Slope
 import Vendor.Whole.Dec30.KissingSlope.Axioms
 import Vendor.Whole.Dec30.HalfBoost.HalfBoost

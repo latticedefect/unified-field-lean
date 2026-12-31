@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec30.KissingSlope.E8Slope
+import Vendor.Whole.Dec30.KissingSlope.SlopeArithmetic
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/KissingSlope/` and the main statements of the four
 ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -134,6 +134,13 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.fhatRadial8_deriv_split
 #print axioms RH.KissingSlope.aRadial8_slope_value
 #print axioms RH.KissingSlope.bRadial8_slope_value
+#print axioms RH.KissingSlope.e8_slope_zeta
+#print axioms RH.KissingSlope.e8_kissing_zeta
+#print axioms RH.KissingSlope.sigma_eleven_two
+#print axioms RH.KissingSlope.leech_kissing_zeta
+#print axioms RH.KissingSlope.leech_slope_zeta
+#print axioms RH.KissingSlope.leech_slope_zeta_u
+#print axioms RH.KissingSlope.rungTemp_twentyfour_sigma
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt
 #print axioms SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul

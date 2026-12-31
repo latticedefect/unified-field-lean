@@ -8557,3 +8557,11 @@ Tom: "or its all forced adn the stable dimensions drive it". Join 552 (`RH.TwinP
 **What it says.** The factor `χ₈(n) χ₈′(n + 2)` that joins 532 and 549 carried as a character mod 8 is 1 (`RH.FreyChain.chi8_mul_chi8'`, join 542). So the twin parity is exactly the twin Frey curve's product of local signs, and at the twin level that product equals the vacuum's Fricke sign (`two_fricke_signs_equal`). At a twin prime pair the two nodes split alike (`twin_reduce_alike`), and with the classical local root numbers the rank parity of `E_p : y² = x(x − p)(x + 2)` is `−(−2/p)` (`twin_prime_rank_parity`): odd, so positive, for `p ≡ 11, 17 (mod 24)`, even for `p ≡ 5, 23 (mod 24)` (`twin_prime_rank`). PARI agrees at all 82 twin pairs below 3000 (computed, not in Lean).
 
 **What it teaches.** At the twin primes the parity is forced and leaves only `p mod 8`, so half the twin pairs carry a Frey curve of positive rank. The stable dimension 3 and `K₂ = 6`, `K₃ = 12` sit at the twin middles 6 and 12, and `4 · 6² = F(12)`. The open input is unchanged: that the signs `−(−2/n)(−1)^rank E_n` average to 0 over all `n`.
+
+### 10.514 The 30th: the slope is zeta arithmetic
+
+Tom: "so what is the surprising unlock". Join 553 (`SlopeArithmetic.lean`; the sphere-packing page rewritten).
+
+**What it says.** The magic function's slope at the kissing radius is the theta series' first coefficient read through the kissing law: `−ζ(−3)` on `E₈` (`e8_slope_zeta`); on Leech the kissing number is `(2/ζ(−11))(σ₁₁(2) − τ(2))` (`leech_kissing_zeta`) and the slope quotient `−ζ(−11)/1382 = −1/65520` (`leech_slope_zeta_u`).
+
+**What it teaches.** The packing slope is the Hecke gap of weight 12 times a zeta value; Ramanujan's 691 makes it a unit fraction.
