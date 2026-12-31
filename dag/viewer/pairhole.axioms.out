@@ -3,6 +3,7 @@
 -- module Vendor/Whole/Dec24/InversionPath/ArithJoin.lean bf92e73d18a293e7
 -- module Vendor/Whole/Dec24/InversionPath/HoleJoin.lean f67776050ab03d5e
 -- module Vendor/Whole/Dec24/InversionPath/TwistJoin.lean bf343c5a78b1644c
+-- module Vendor/Whole/Dec30/FreyChain/Chain.lean 00b89f7ab36a62bd
 -- module Vendor/Whole/Dec30/TwinLink/CoxeterChain.lean cbda35879514dfa8
 -- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
 -- module Vendor/Whole/Dec30/TwinLink/FramesChain.lean abd4ce21871aa6a5
@@ -25,6 +26,7 @@
 -- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
 -- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
+-- module Vendor/Whole/Dec30/TwinPrime/TwinForced.lean 74df9a1bd8c63c66
 -- module Vendor/Whole/Dec30/TwinPrime/TwinFrey.lean 8b0bc3298630bfad
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 'RH.HeckeHoles.kerrDelta_hole_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -111,6 +113,16 @@
 'RH.TwinPrime.two_fricke_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.twinFrey_good_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.twin_pair_past_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.chi8_mul_chi8'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twin_parity_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twin_parity_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twinParityZ_iff_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.two_fricke_signs_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_reduce_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_prime_rank_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_prime_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.kissing_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_forced_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.InversionPath.frey_is_sheet_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.InversionPath.frey_hole_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7301 MB, largest Lean process 4212 MB, 168 s compiling, done
+memguard: lowest available 7445 MB, largest Lean process 13172 MB, 91 s compiling, done
