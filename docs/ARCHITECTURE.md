@@ -73,7 +73,7 @@ flowchart TB
   RUN -->|start_to_finish_su3| YM
 
   NET -.->|"MISSING: a Hecke object in the weak-coupling lattice"| ALL
-  QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
+  QG -.-|"MISSING: quantum Yang–Mills on a dynamical metric<br/>(the classical field is there: isGaugeUniverse_iff)"| YM
 
   LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0, on ħ^(−1/49) points,<br/>with bounded energy"]
   BND["What they follow solves<br/>Einstein's field equations;<br/>with momentum zero and no ripples,<br/>all of the vacuum equations"]
@@ -126,7 +126,7 @@ flowchart TB
 **What the picture says.**
 - The two targets meet in one statement: the networks satisfy it, for the waves it is Ramanujan's bound, for the lattice it is the mass gap.
 - Two things are open on the two targets, both of Yang–Mills: the gap at weak coupling and its transport to `ℝ⁴`. Root II, with `ħ → 0` and ever more points together, is a theorem (`RH.GravityLaw.EinsteinLimit.rootIIJoint`). Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
-- Two joins are missing: a Hecke object in the lattice theory at weak coupling, and Yang–Mills on a dynamical metric, where the two targets would be one.
+- Two joins are missing: a Hecke object in the lattice theory at weak coupling, and quantum Yang–Mills on a dynamical metric, where the two targets would be one. The classical field is there: the radiation of every closed universe is an `SU(2)` field (`RH.GaugeUniverse.every_universe_has_a_field`).
 - The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`). Its cusp part is
   infinite-dimensional, Selberg's even count `≥ cT² − C T log T` below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`; `Dec30/WaveSystem/TrackL1`–`TrackL4`). Even Hecke–Maaß waves exist with no hypothesis (`RH.WaveSystem.Bump.even_waves`; `Dec30/WaveSystem/Bump`: the eigenwave chain for any bump, and the shrinking bumps as an approximate identity).
 - Not found yet: a theorem that carries the ranks, `τ`, or E₈ and Leech to one of the open boxes. Search before believing it: it may be here under another name.
@@ -158,6 +158,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |
 | Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
+| the radiation of a closed universe is an `SU(2)` field: Yang–Mills on the metric and Einstein's equations with the field as source, solved together near every moment of every closed universe with radiation | `RH.GaugeUniverse.isGaugeUniverse_iff`, `every_universe_has_a_field`, `static_iff` |
 | the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
 | what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
 | every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0`, on `⌈ħ^(−1/49)⌉` points) | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, `wave_followed` |
@@ -172,6 +173,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
+- *A gauge field on a metric that moves.* Dec31: `GaugeUniverse`
 - *Einstein's equation on a lattice.* Dec30: `ThesisDirac` (`FreeWays`, `WaysRicci`, `WaysTree`, `WaysEinstein`, `Protected`), `WaysJoins`
 - *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
 - *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`, `EinsteinLimit`

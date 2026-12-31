@@ -140,10 +140,11 @@ large `η`.
   Feit's rank-12 genus over `ℤ[ω]` has only pieces of dimension 1, 2 and 4. Loeffler's weight-`(3,3)` form on the rank-3 genus over
   `ℚ(√−7)` is full. That genus has two classes, `O_E³` and the Jacobian of Klein's quartic, and the form's normalised Frobenius classes
   lie in `SU(3)` (joins record §356). Their equidistribution on `SU(3)` is a case of constantterm/gln's Sato–Tate theorem, which holds for every geometric Galois
-  representation of every rank (`RH.GLnSatoTate.wilson_of_law`, for every `SU(N)`, 2026-12-31, join 625); open is only that the form's representation is one with group `SL(3)`. As a named hypothesis (`SatoTateSU3`) it makes
+  representation of every rank (`RH.GLnSatoTate.wilson_of_law`, for every `SU(N)`, 2026-12-31, join 625); and since 2026-12-31 the form's group is proved to be all of `SU(3)` (`RH.SU3Form.loeffler_image`, `loeffler_wilson`, join 637), on those theorems and Loeffler's published form. As a named hypothesis (`SatoTateSU3`) it had made
   the classes sample the one-plaquette law of the `SU(3)` lattice theory, and the plaquette energy becomes a limit of the form's Hecke
   eigenvalues (`RH.LoefflerSU3.wilson_of_loeffler`, `energy_of_loeffler`, join 363).
-- **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Untouched.
+- **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Classical and with one symmetric field it is proved: the radiation of
+  every closed universe is an `SU(2)` field (`RH.GaugeUniverse.isGaugeUniverse_iff`, `every_universe_has_a_field`, join 642). The quantum theory is untouched.
 - **The heat of the lattice and the thermodynamics of the holes.** Joined since 2026-12-25 by Gibbs's inequality on
   the lattice itself (`flipEntropy_le`). Open: that the evolved state is thermal, and any statement uniform in the
   number of points. The free lattice says which one to ask for: the flips and their entropy are uniform and the heat

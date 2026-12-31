@@ -23,6 +23,7 @@ import Vendor.Whole.Dec30.ThesisCh8.F4
 #print axioms RH.ThesisCh8.gen16_roots
 #print axioms RH.ThesisCh8.one_generation
 #print axioms RH.ThesisCh8.charges
+#print axioms RH.ThesisCh8.charges_cancel
 #print axioms RH.ThesisCh8.colour
 #print axioms RH.ThesisCh8.gen10_card
 #print axioms RH.ThesisCh8.gen10_roots

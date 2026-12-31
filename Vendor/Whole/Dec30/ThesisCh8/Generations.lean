@@ -21,6 +21,7 @@ are one `E₆` generation:
   `d^c` (`(0, 4)`, three), `L` (`(±2, −6)`), `e^c` (`(0, 12)`) and `ν^c` (`(0, 0)`): one generation with a right-handed
   neutrino. `charges`: `12 Q = 3·4T₃ + 12Y` takes `8, −4, −8, 4, 0, −12, 12, 0` on them, `Q = 2/3, −1/3, −2/3, 1/3, 0, −1,
   1, 0`.
+* **`charges_cancel`**: the charges of the 16 sum to zero as a theory without anomaly needs, and `∑ T₃²/∑ Q² = 3/8`.
 * **`colour`**: the colour Weyl element `σ` (cycling `x₅ → x₆ → x₇`) keeps the 16 and every charge; its fixed points are the
   four leptons, so the twelve quarks are four colour triplets and the leptons are colour singlets.
 * `gen10`, `gen10_roots`, **`exotics`**: the integer roots `(2, 0, 0; ±2eⱼ)` are the `10`: two Higgs doublets
@@ -115,6 +116,13 @@ theorem one_generation :
 
 /-- The electric charges `12 Q = 3·(4T₃) + 12Y`. -/
 theorem charges : gen16.image (fun y => 3 * t3 y + hyp y) = {8, -4, -8, 4, 0, -12, 12} := by decide
+
+/-- **The charges of a generation cancel**: over the 16 the sums of `Y`, of `Y³` and of `Y T₃²` are zero, and over its twelve quarks the sum of `Y` is: the conditions for the gauge theory of the generation to have no anomaly
+(`U(1)` with gravity, `U(1)³`, `SU(2)² U(1)`, `SU(3)² U(1)`). And `∑ T₃² = ⅜ ∑ Q²`, the weak mixing where the couplings are one. The statement for one family is in https://github.com/emad-ii/physics (2026-12-31); here it is on
+the tree's `E8` roots. -/
+theorem charges_cancel : ∑ y ∈ gen16, hyp y = 0 ∧ ∑ y ∈ gen16, hyp y ^ 3 = 0 ∧ ∑ y ∈ gen16, hyp y * t3 y ^ 2 = 0 ∧
+    (∑ y ∈ gen16.filter fun y => ¬ (y 2 = y 3 ∧ y 3 = y 4), hyp y = 0) ∧
+    8 * ∑ y ∈ gen16, (3 * t3 y) ^ 2 = 3 * ∑ y ∈ gen16, (3 * t3 y + hyp y) ^ 2 := by decide
 
 /-- The colour Weyl element: `x₅ → x₆ → x₇ → x₅`. -/
 def sig (y : Fin 5 → ℤ) : Fin 5 → ℤ := ![y 0, y 1, y 4, y 2, y 3]

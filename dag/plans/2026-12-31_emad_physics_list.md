@@ -1,0 +1,54 @@
+# emad-ii/physics beside our tree: the list
+
+Tom, 2026-12-31: "look at this and see what we can mine", "don't we have this? you didn't serach well", "keep reading both please", "you can make a list of things".
+
+Source: https://github.com/emad-ii/physics at `d4ce3d181` (Emad Mostaque; Lean 4.35.0). Read: `CASCADE.md`, `Musings.md`, the five files of `docs/`, and the statements of about 25 of its Lean files; not every proof.
+No `sorry` and no declared `axiom` by text search; its CI passes on that commit; not built here. Its headline ("one consistent inference entails one law") uses the inference only to say that something exists. The content is in the six equations and the files below.
+
+Marks: **[have]** ours says it, or more · **[join]** both halves exist, the join does not · **[new]** not found here after a search by object · **[leave]** true, no use seen here.
+"Not found" is the result of a search on 2026-12-31, not a proof of absence.
+
+## A. The one that touches an open row
+
+1. **[done 2026-12-31: `Vendor/Whole/Dec31/GaugeUniverse/`, `RH.GaugeUniverse`, join 642] A gauge field that holds up a closed universe.** Their `YangMills.reduction`, `GaugePulse.solves`, `StaticCylinder.compatible`, `ExpandingCylinder.rigidity`. An SU(2) field `Aᵢ = a γᵢ`, the same at every point of the three-sphere, obeys `a'' + 4a(a − 1)(2a − 1) = 0`. Its stress is isotropic, and it solves Einstein's equation with `Λ` on a closed universe.
+   - Ours: `RH.GravityLaw.Friedmann.einstein_iff_turning`, `static_universe_iff`, `static_universe_iff_extremal` (`Dec24/GravityLaw/Friedmann.lean`). The matter there is a radiation fluid `ρ₀/a⁴` with no field named.
+   - The join (now in Lean, for every closed universe): put `φ = 2a − 1`. Then `φ'' = −2φ(φ² − 1)`, a double well, and `E = φ'² + (φ² − 1)²` is constant. So the field is radiation with `κρ₀ = 3E/2` in their normalisation. Every closed universe of ours (`K = 1`) with that radiation constant is then a solution of the Einstein–Yang–Mills equations.
+   - Check: their static solution has `Λ = 3/2`, `κρ₀ = 3/2`, radius 1. Our condition `(3K)² = 4Λ·8πGρ₀` reads `9 = 9`, and `static_value` gives `c² = 1`. By `static_universe_iff_extremal` it is the extremal hole. Their expanding solution `a² = 1 + e^{√2 t}` satisfies our constraint.
+   - Where it goes: `LIVE_PROOF.md` C7, "the half of C7 on a dynamical metric is untouched". This would be a first theorem there. It is classical, with one symmetric field: it says nothing of the quantum theory or the gap, and C7 stays open.
+   - Work: the left-invariant frame of the three-sphere in our chart (`chart K`), the field's stress equal to `radiation a 1 ρ₀`, then `einstein_iff_constraint` for a universe that moves and `einstein_iff` for the static one.
+
+## B. Short joins
+
+2. **[done 2026-12-31: `RH.ThesisCh8.charges_cancel`, in `Generations.lean`] Charges cancel on our own generation.** Theirs: `Determination` (linear and cubic charge traces), `Gauge` (`3/8`). Ours: `RH.ThesisCh8.gen16`, `t3`, `hyp`, with the charges proved, no sum over them found. Computed on our `gen16`: `∑Y = 0`, `∑Y³ = 0`, `∑Y T₃² = 0`, `∑Y` over the triplets `= 0`, `∑T₃²/∑Q² = 3/8`. Four `decide`s.
+3. **[join] No second pole.** Theirs: `smooth_closed_selection`. If `1/P(−Δ)` is reflection positive, `P` has degree 1. Ours: `RH.TurokRecent.two_pole`, `GhostField.krein_index`, `born_negative`, `LogConvexGap`. Missing: the statement joining them.
+4. **[join] An exact gravitational wave.** Theirs: `VacuumWave`, `ds² = η + [A(u)(x² − y²) + 2B(u)xy] du²` is vacuum for any `A`, `B`. Ours: the weak wave (`Linearised.spin_two`) and the general theorem `ricci_ks_eq_zero` for Kerr–Schild metrics. With `k` constant it should follow from that theorem; not checked in Lean.
+5. **[join] What one observer cannot know.** Theirs: `VacuumWave.branching`, two vacuum solutions equal along an observer's whole past and different after. Ours: the domain of dependence in `HoleLimit.lean`. Needs item 4 first.
+6. **[have] The trace-free half of Einstein's equation.** Theirs: `Backreaction.coupled`, `FixedLambda.matter`, and the nine null measurements. Ours, `Dec30/WaysJoins/LightEinstein.lean:100`: a source is conserved and Einstein's equation holds along every light direction, exactly when the whole equation holds with some constant `Λ`; on the 24 ways, `ThesisDirac/WaysEinstein.lean:345`. With `schur`, `covDiv_einstein`, `source_conserved`.
+
+## C. New here
+
+7. **[new] Only in dimension four do the allowed curvature equations share one vacuum set.** `uniform_uniqueVacuum`, `uniform_only_four`. From five on a quadratic curvature term gives a second one. Dimensions 1 to 3 fall out partly by how the class is defined. Ours on four, different statements: `dimension_pull`, `third_is_einstein`. Nothing open here needs it.
+8. **[new] Constant in time is not thermal.** `StationaryCoherence`: a stationary state with every occupation table equal to the thermal one, which is not thermal. The two arrangements `{2,5,7,8}` and `{3,4,6,9}` have one energy, 28, and the coherence between them is not seen by counting. Ours: `gibbs_le`, `gibbs_eq_iff` (the thermal law is the one of largest entropy), about laws of levels and not states.
+9. **[new] One- and two-mode fluctuations fix the thermal state**, given all symmetries of the evolution. `ThermalReconstruction`. The step is arithmetic: every sum of three gaps is again a gap.
+10. **[new] The Λ > 0 hole as a metric.** `Gravity` (Kottler, and with charge). Ours: its radial function for either sign (`TurokRecent.mirror_radial`), and the metric for negative `Λ` (`AdsHole.isEinstein_hole`). Repeating `AdsHole` with `−r²/L²` should give it.
+11. **[new] The duality form of Einstein's equation.** `PatchConnection.dual_iff`: the trace-free part vanishes exactly when turning the internal plane and turning the spacetime plane agree. Ours has self-dual holes (`SelfDualKerr`), not this equivalence.
+
+## D. We have it
+
+12. **[have] Constant `Λ`**: `RH.GravityLaw.Identities.schur`, every dimension from 3.
+13. **[have] Modes of the three-sphere**: `modes_count`, `modes_frequency` (their "shift" 2 on the four-sphere is the same conformal coupling `R/6`), `light_count`, `weyl_count` (lowest Weyl frequency `3/2`), with completeness (`Dec28/RadiationEntropy`). Ours has light and the gas as well.
+14. **[have] Finitely many directions fix a symmetric tensor**: `RH.ThesisDirac.quad_inj`, on the 24 ways of the lattice. Theirs: nine boosted observers and one at rest.
+15. **[have] First law, Bose and Fermi gases**: `gas_first_law`, `gasEntropy_boltzmann`, `hasDerivAt_gS`.
+16. **[have] Two polarisations of helicity ±2**: `spin_two`.
+17. **[have] Three families in E₈**: `RH.ThesisCh8.gen16_roots`. Theirs is the same kind of split, `A₂ × E₆`, 81 = 3 × 27, with the `A₂` placed elsewhere (checked on the 240 roots).
+18. **[have] Thermal vacuum of an accelerated observer**: `Bogoliubov/Rindler.unruh`. The de Sitter form `T = H/2π` was not searched to the end.
+
+## E. Leave
+
+19. **[leave] `P/Q² = A/4`**: `4π` over `(2/r)²`, an identity of units. Their `no_area` and `HorizonModes.fixed_clock` prove that their occupation tables have no area law at a fixed temperature.
+20. **[leave] Fourteen events, nine hidden coordinates, the pulse**: proved, and particular to their eight modes.
+21. **[leave] The entailment theorem and the 128 first entries**: about how the six equations are packaged.
+
+## Order
+
+1 and 2 are done. 4 and 10 are repeats of files we have. 3 and 5 as they are wanted. 7, 8, 9, 11 only if something here comes to need them.

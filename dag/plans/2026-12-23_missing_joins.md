@@ -16922,3 +16922,25 @@ Tom, 2026-12-31: "well does it tell us about the guage theory", "yes prove handl
 **What it teaches.** The handle is the vacuum of the gauge network, and the moving body is its matter. The lag between the boost and the turn is the strong-coupling gap, the same `(√ℓ − 1)²` for every body.
 
 **Not here.** Weak coupling (`SmallBox N β` at large `β`) and the transport to the continuum, the two open links of Yang–Mills: this is one prime and one body, not the lattice `ℤ⁴`.
+
+## 642. The radiation of a closed universe is an `SU(2)` field, 2026-12-31
+
+Tom, 2026-12-31: "Write it", "so lets lift and shift the structure", "and content we have and can improve ours".
+
+**Lean.** `Vendor/Whole/Dec31/GaugeUniverse/` (`Frame`, `Field`, `Coupled`, `Matrices`), 17 theorems with `#print axioms`, standard, no hypothesis. The order of the steps is that of Emad Mostaque's `YangMills`, `StaticCylinder`, `ExpandingCylinder`, `GaugePulse` (https://github.com/emad-ii/physics, `d4ce3d181`), which has one static and one expanding universe in fixed units.
+
+**Used by name.** `RH.GravityLaw.Friedmann`: `flrw`, `radiation_apply`, `einstein_at_iff`, `isUniverse_iff`, `exists_static_iff`, `exists_turning_universe`; `RH.GravityLaw.BianchiNine.su2`, `mpartial`; `RH.ColeyProblems.curv`; `RH.SheetSwap.turning`.
+
+**Proved.**
+- `same_group`: the frame of the sphere in the chart of `flrw a 1` has the structure constants `su2` of the Bianchi IX coframe; that one stops at `sin θ = 0`, this one leaves out one point.
+- `yangMills_iff`: the field `(1 + φ(t)) θ^i` solves Yang–Mills on `flrw a 1` exactly if `φ'' = −2φ(φ² − 1)`, whatever `a` is. `curv_toMatrix`: it is the tree's `SU(2)` curvature.
+- `stress_is_radiation`: its stress is `radiation a 1 ρ₀`, `ρ₀ = 3E/(2e²)`, `E = φ'² + (φ² − 1)²`; `energy_const`.
+- **`isGaugeUniverse_iff`**, `gauge_of_universe`, `universe_of_gauge`: the coupled equations are Friedmann's with that `ρ₀`, both ways.
+- **`field_is_universe`**: the field's equation is Friedmann's at `Λ = −3`, `K = −2`, radiation `3(E − 1)`. So **`every_universe_has_a_field`**, near every moment, at every coupling.
+- `static_iff`: at rest exactly if `Λ > 0`, `2Λκ = 3e²`. `pulse_same_universe`: the pulse `√2/cosh(√2 t)` and the field at rest hold up the same universes.
+
+**What it teaches.** Light and an even gauge field do not feel the size of the universe, so what the metric sees of the field is one number, its energy. And the field obeys the equation of the space it is in: a universe with radiation is two Friedmann universes, one of them the field.
+
+**Triviality.** The field was chosen symmetric, so the equations had to become ordinary ones; that such solutions exist is known (Einstein–Yang–Mills cosmology). New in the tree: Yang–Mills on a curved metric at all, and `field_is_universe`, which I have not seen stated (not searched in the literature).
+
+**Not here.** The quantum field on this metric; its gap; fields that differ from place to place; a field for the whole life of the universe (the time in `every_universe_has_a_field` is short); that the static universe is unstable. C7 stays open.

@@ -16639,3 +16639,4 @@ import Vendor.Whole.Dec31.WeilGap.Rate
 import Vendor.Whole.Dec31.LedgerClose.EvenSector
 import Vendor.Whole.Dec31.WeilGap.Axioms
 import Vendor.Whole.Dec31.LedgerClose.Axioms
+import Vendor.Whole.Dec31.GaugeUniverse.Axioms

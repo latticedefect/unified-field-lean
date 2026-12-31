@@ -202,6 +202,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `era_knot` `ghys` `ghys_dedekind` `reciprocity` `Rademacher` `Dedekind sum` `linking number` `trefoil` `Hopf` `dirac_string` `CollatzKnot`
 - where: Dec29/EraKnot, Dec29/GhysLink, Dec29/DedekindSum, Dec28/HopfLink, Dec29/CollatzKnot
 
+### @gaugeuniverse: Einstein–Yang–Mills on a closed Friedmann universe; homogeneous SU(2) field; sphaleron, meron; double-well potential; left-invariant frame of S³
+- plain: the light of a closed universe is a gauge field that breathes the same way everywhere
+- names: `GaugeUniverse` `IsGaugeUniverse` `IsYangMillsOn` `breathing` `gaugeStress` `stress_is_radiation` `static_iff` `pulse` `sphaleron` `Einstein–Yang–Mills` `double well` `Kottler` `Lovelock`
+- where: Dec31/GaugeUniverse, Dec24/GravityLaw (Friedmann, BianchiNine)
+
 ### @universe: CPT-symmetric universe (Boyle–Turok); Friedmann equations; Landen transformation; gravitational entropy
 - plain: a universe and its mirror through the bang, glued by a sign change of its size
 - names: `turok_swap` `TwistedTime` `twisted_iff_never_turns` `gravitational entropy` `Friedmann` `LandenJoin` `universe_landen` `two sheets` `Boyle` `einstein_iff`
