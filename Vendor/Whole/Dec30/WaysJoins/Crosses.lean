@@ -7,22 +7,18 @@ import Vendor.Whole.Dec30.ThesisCh8.F4
 
 Tom, 2026-12-30: "please eserach rigoursly for things to join onto , everywhr and broadly".
 
-In plain words:  the twelve lengths round a site are the ten numbers of a metric, which nothing pulls back, and two more, which the curvature pulls back twelve times.
-Shape:           a step that leaves one state alone (here ten), and how strongly it moves the rest.
-Searched:        @photon @gap @e8 @colour, `16-cell`, `three frames`, `orthogonal frame`, `Q8`, `8_v`, `tripartite`, `DeWitt`, `perfect form`, the counts 8 + 8 + 8 and 10 + 2.
-Same as:         `Dec30/ThesisCh8/F4.lean:103` `short_triplet`, `d4_eq`: Hurwitz's 24 units are three cosets of `Q₈`, and `1 + i` turns them into the ways: `crosses_from_units`.
-                 `Dec30/ThesisDirac/Protected.lean` `even_is_move`: a metric that is the same everywhere is a move. Here the converse, `free_iff_metric`.
-                 `Dec27/ColourTime/ColourTime.lean:80` `frame`: time and three colours at right angles are one cross, not the three: `frame_is_cross`.
-                 Outside: the two "non-metric bond modes" with a value above zero at `k = 0` in R. Kulkarni's preprints on Regge's calculus on this lattice (2026, not reviewed); what could be read of them has no form for the two and no value.
+Twelve lengths round a site, the same at every site, are the ten numbers of a metric, which nothing pulls back, and two more, which the curvature pulls back twelve times.
+
+**Used by name.** `RH.ThesisCh8.short_triplet`, `d4_eq`, `f4_triality` (Hurwitz's 24 units are three cosets of `Q₈`, and `1 + i` turns them into the ways); `RH.LisiTriality.tri`; `RH.ColourTime.frame`; `even_is_move`, `wayCurv_blind` (a metric that is the same everywhere is a move of the sites).
 
 * **`cross_iff`**, `cross_counts`: two ways belong to one cross if they are at right angles or on one line. That makes three crosses of 8. **`triangle_crosses`**: the three ways of a triangle are in three different ones.
-* **`split`**: every field on the ways that is the same at all sites, and the same for a way and its reverse, is a metric and a twelfth of its own curvature. **`free_iff_metric`**: it has no curvature exactly if it is a metric. **`even_curv`**, **`left_over_two`**, **`left_over_twelve`**: the curvature is one number for each cross, the three add up to nothing, and taken again it is 12 times itself.
-* **`two_threes`**: `F₄` has two threes. Turning the axes of space round moves the three crosses and keeps the classes `8_v`, `8_s`, `8_c`; Lisi's triality moves the classes and keeps every cross; Hurwitz's `ω` moves both.
+* **`split`**: every field on the ways that is the same at all sites, and the same for a way and its reverse, is a metric and a twelfth of its own curvature. **`free_iff_metric`**: it has no curvature exactly if it is a metric. **`left_over_two`**, **`left_over_twelve`**, **`left_over_any`**: what is left over is one number for each cross, the three add up to nothing, every such triple occurs, and the curvature multiplies it by 12.
+* **`two_threes`**: `F₄` has two threes. Turning the axes of space round moves the three crosses and keeps the classes `8_v`, `8_s`, `8_c`; Lisi's triality moves the classes and keeps every cross; Hurwitz's `ω` moves both. `frame_is_cross`: time and the three colours of `RH.ColourTime` are one cross.
 
-**What it teaches.** Goldstone's count is exact on the ways: of the twelve numbers ten are free, the ten that `turns_stay` counts as broken, and no other is. Each cross pairs time with one axis of space, `t x | y z`, `t y | z x`, `t z | x y`, so the two numbers left over say that one axis of space is not like the others, a plane and the plane at right angles to it taken together. That is the one thing twelve lengths can say and a metric cannot, and it costs: 12 at every wave length, however long, while a metric costs `k²`. Chapter 8's colour is the other three, the one that triality turns.
+**What it teaches.** Goldstone's count is exact on the ways: of the twelve numbers ten are free, the ten that `turns_stay` counts as broken, and no other is. Each cross pairs time with one axis of space, `t x | y z`, `t y | z x`, `t z | x y`. The two numbers left over say that the three ways to pair the four axes are not alike, and that a metric cannot say: for a metric each cross has the same mean, `½ tr h`. It costs 12 for a field that is the same at all sites. For long waves it is `12 − k²`, falling to 4 at the edge of the zone and never to 0 (computed), while a metric costs `½ k²` or nothing. Chapter 8's colour is the other three, `8_v`, `8_s`, `8_c`; the element it takes for the turn, `ω`, turns the crosses as well, Lisi's triality only the classes.
 
-**Triviality check.** Tables over the 24 ways, decided by the kernel; `split` is one identity between `(v·w)²` and the crosses. The value 12 is the Laplacian of three points, `3 − J`, times 4.
-**A reading, not proved:** that the two are to be left out of physics because they are heavy. Their mass is of the size of the lattice, and `wayCurv` is put in.
+**Triviality check.** Tables over the 24 ways, decided by the kernel; `split` is one identity between `(v·w)²` and the crosses. The value 12 is `4 (3 − J)` on three points.
+**A reading, not proved:** that the two are to be left out of physics because they are heavy. Their mass is of the size of the lattice. R. Kulkarni's preprints on Regge's calculus on this lattice (2026, not reviewed) have them as "non-metric bond modes" with a value above zero at `k = 0`; what could be read of them has no form and no value.
 -/
 
 set_option autoImplicit false
@@ -152,6 +148,15 @@ theorem left_over_two {φ : (Fin 4 → ℤ) → ℝ} (hφ : ∀ w ∈ ways, φ (
     have r : ((if cross u = cross v then (2 : ℤ) else -1 : ℤ) : ℝ) + ((if cross u = cross w then (2 : ℤ) else -1 : ℤ) : ℝ) + ((if cross u = cross (v - w) then (2 : ℤ) else -1 : ℤ) : ℝ) = 0 := by exact_mod_cast this
     have e : ∀ c, (if cross u = c then (1 : ℝ) else -(1 / 2)) = ((if cross u = c then (2 : ℤ) else -1 : ℤ) : ℝ) / 2 := fun c => by split_ifs <;> norm_num
     rw [e, e, e]; linear_combination φ u / 2 * r
+
+/-- **Every such pair of numbers occurs**: put a number on each cross, the three with the sum 0. That field is all left over: its curvature is 12 times itself. So the twelve numbers are ten of a metric and exactly two more. -/
+theorem left_over_any {c : Fin 3 → ℝ} (hc : c 0 + c 1 + c 2 = 0) (x : Fin 4 → ℤ) {v : Fin 4 → ℤ} (hv : v ∈ ways) : wayCurv (fun _ => fun w => c (cross w)) x v = 12 * c (cross v) := by
+  rw [even_curv (φ := fun w => c (cross w)) (fun w hw => by rw [(by decide +kernel : ∀ v ∈ ways, cross (-v) = cross v) w hw]) x hv]
+  have f : ∑ w ∈ ways, (if cross w = cross v then (1 : ℝ) else -(1 / 2)) * c (cross w) = ∑ k : Fin 3, ∑ w ∈ ways.filter (fun w => cross w = k), (if k = cross v then (1 : ℝ) else -(1 / 2)) * c k := by
+    rw [← Finset.sum_fiberwise_of_maps_to (g := cross) (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
+    exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun w hw => by rw [(Finset.mem_filter.1 hw).2]
+  rw [f]; simp only [Finset.sum_const, cross_counts, nsmul_eq_mul, Fin.sum_univ_three]
+  generalize cross v = k; fin_cases k <;> simp <;> linarith
 
 /-! ## The two threes of `F₄` -/
 

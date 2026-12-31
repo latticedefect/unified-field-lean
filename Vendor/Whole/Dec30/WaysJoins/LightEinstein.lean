@@ -5,20 +5,17 @@ import Vendor.Whole.Dec30.ThesisDirac.WaysEinstein
 
 Tom, 2026-12-30: "please eserach rigoursly for things to join onto , everywhr and broadly".
 
-In plain words:  if along every ray of light the bending is the load, and the load is kept, then gravity is Einstein's, with one constant for all of space.
-Shape:           changes that add up to zero: the load is kept, so the number that light cannot see has to be the same everywhere.
-Searched:        @photon @heat @horizon, `ricci_on_null`, `Raychaudhuri`, `Jacobson`, `null`, `light cone`, `IsLorentzianAt`, `k ⬝ᵥ S *ᵥ k = 0`.
-Same as:         `Dec25/PenroseFocusing/RicciFocus.lean:173` `ricci_on_null`: in a vacuum with a constant the Ricci tensor is zero on light. That is one direction, for `T = 0`; the other direction is new here.
-                 `Dec30/ThesisDirac/WaysEinstein.lean` `einstein_iff`: the same with the 24 ways of each point and a number put in for each. Light has `g(k, k) = 0`, so no number is needed.
-                 `Dec25/PenroseFocusing/Focusing.lean:83` `penrose_focusing`: `Ric(k, k)` is what focuses a bundle of rays.
+If along every ray of light the bending is the load, and the load is kept, then gravity is Einstein's, with one constant for all of space.
+
+**Used by name.** `einstein_iff`, `ricci_of_rest` (`WaysEinstein.lean`). Beside it `RH.PenroseFocusing.ricci_on_null` (in a vacuum with a constant the Ricci tensor is zero on light) and `penrose_focusing` (`Ric(k, k)` is what focuses a bundle of rays).
 
 * **`light_flat`**, **`light_point`**: a symmetric tensor that is zero on all light rays of a point is a number times the metric there, in every dimension.
 * **`einstein_from_light`**: on a connected open part of space-time, for `κ ≠ 0`: `Ric(k, k) = κ T(k, k)` on every ray of every point and `∇·T = 0`, exactly if `G + Λ g = κ T` with one constant `Λ`.
 * **`half_are_light`**: with the sign of time turned, the 12 ways that go in time are rays of light on the lattice.
 
-**What it teaches.** `einstein_iff` had one thing put in, the number `l` with `g(v, v)` at every point. Light takes it away: it does not see it. What light cannot see is Einstein's constant, and it is one constant only because the load is kept. On the lattice the part `⅓ R g(v, v)` drops out on the 12 ways of light for the same reason.
+**What it teaches.** `einstein_iff` had one thing put in, a number `l` with `g(v, v)` at every point. Light takes it away, since `g(k, k) = 0`. What light cannot see is one number at each point, `½ R − Λ`, which changes with the matter. Because the load is kept it differs from `½ R` by the same constant everywhere.
 
-**Triviality check.** `light_flat` tests three rays, `(1, ±1)` and `(1, 3/5, 4/5)`. The argument is known: it is the last step of Jacobson's derivation from the heat of every local horizon (1995), who gets the first condition from `δQ = T δS`. That step, from heat to `Ric(k, k)`, is not here.
+**Triviality check.** `light_flat` tests three rays, `(1, ±1)` and `(1, 3/5, 4/5)`. The argument is known: it is the last step of Jacobson's derivation from the heat of every local horizon (1995), who gets the first condition from `δQ = T δS`. That step, from heat to `Ric(k, k)`, is not here. `wayCurv` is the rule for four plus signs; the rule on the lattice with the sign of time turned is not here either.
 -/
 
 set_option autoImplicit false
