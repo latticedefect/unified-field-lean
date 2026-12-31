@@ -1,3 +1,6 @@
+-- module Vendor/Nov02/BKHeisenberg.lean 30e45527625d8975
+-- module Vendor/Nov02/BKModular.lean 14662fd218f07271
+-- module Vendor/Oct31/FixedOdd.lean e49b3336be2ff7ce
 -- module Vendor/Whole/Dec14/LeechLattice/SP/CohnElkies/EqualityCaseVanishing.lean ccad209c0ec04e1b
 -- module Vendor/Whole/Dec14/LeechLattice/SP/CohnElkies/LPBound.lean cfd136147a485c5b
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Inequalities/BLeadingTerms.lean 600add25fb819a74
@@ -69,6 +72,7 @@
 -- module Vendor/Whole/Dec24/PackingJoins/Viazovska.lean 2d520fe37c859e94
 -- module Vendor/Whole/Dec24/PlaneJoins/CascadeSpins.lean 2397c7e7cf25527b
 -- module Vendor/Whole/Dec24/PlaneJoins/LeechPlane.lean 15104045f2ed1265
+-- module Vendor/Whole/Dec24/ThetaEveryRank/HarmFourierN.lean 16f318a249fbc30c
 -- module Vendor/Whole/Dec24/ThetaEveryRank/Rank32.lean b998b6cf1eb9524f
 -- module Vendor/Whole/Dec24/WittEight/Mordell.lean d82f35a8d9e3ee61
 -- module Vendor/Whole/Dec24/WittSixteen/RankEight/ThetaN.lean 4582333645728a9a
@@ -92,7 +96,8 @@
 -- module Vendor/Whole/Dec30/KissingSlope/DilationCharge.lean 10b6dc9730811f66
 -- module Vendor/Whole/Dec30/KissingSlope/E8Slope.lean c9d2a8870a618db2
 -- module Vendor/Whole/Dec30/KissingSlope/EulerPoisson.lean e010dbcc93f0371f
--- module Vendor/Whole/Dec30/KissingSlope/FlipDilation.lean a29385f2fb9b1e2c
+-- module Vendor/Whole/Dec30/KissingSlope/FlipDilation.lean 2a70a7ed640a34a9
+-- module Vendor/Whole/Dec30/KissingSlope/FlipLemma.lean 633fee3ca4905800
 -- module Vendor/Whole/Dec30/KissingSlope/KissingLaw.lean 1632c047782b2274
 -- module Vendor/Whole/Dec30/KissingSlope/Leech.lean 2f99710452acc7fd
 -- module Vendor/Whole/Dec30/KissingSlope/LeechShells.lean 5687a327609babbf
@@ -106,6 +111,7 @@
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
+-- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean 8b9ed66339724fb6
 -- module Vendor/Whole/Nov16/HawkingPage.lean 68e439566ce05860
 -- module Vendor/Whole/Nov17/LeechLock.lean c1c7fd552e3f752f
 -- module Vendor/Whole/Nov22/HeckeTouch/LatticeStates.lean 0bcfd28b6cd08b60
@@ -229,12 +235,35 @@
 'RH.KissingSlope.rungTemp_twentyfour_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ZetaLadder.two_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ZetaLadder.leech_two_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.odd_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.anticomm_fixed_odd' does not depend on any axioms
 'RH.KissingSlope.flip_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.flip_unbiased_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.definite_unbiased_from_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.golden_definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.golden_energy_unbiased_from_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.gauss_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_gauss_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_gauss_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_reverses_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.packing_modular_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.fourier_dil' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.lattice_sum_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.dilation_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.KissingSlope.S_fixes_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.tsum_dil_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.dilation_charge_zero_from_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.gaussianS_eq_gauss_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_gaussianS_from_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Ricci.inner_fixed_odd_vendored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BerryKeating.Modular.dilation_is_geodesic_translation_vendored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.BerryKeating.Modular.S_smul_diagMat_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BerryKeating.Modular.S_smul_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BerryKeating.Modular.neumann_at_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BerryKeating.Heisenberg.fhat_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThetaEveryRank.Harm.fourier_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.mean_of_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.Z_anticomm_X' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.definite_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -388,4 +417,4 @@
 'RH.PlaneJoins.spin_vertex_myersPerry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.hole_is_four_crystals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.leech_sees_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6640 MB, largest Lean process 9405 MB, 130 s compiling, done
+memguard: lowest available 9860 MB, largest Lean process 10862 MB, 35 s compiling, done
