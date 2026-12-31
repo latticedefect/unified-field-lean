@@ -266,14 +266,15 @@ h3{font-size:15px;margin:0 0 6px}
 <p style="margin-top:0"><b>Root I</b><span class="tag thm">a theorem</span> is one point of space near the singularity. The universe there moves as a
 billiard on the modular table <span class="mono">PGL₂(ℤ)\ℍ</span>, the region <span class="mono">0 ≤ x ≤ ½, x² + y² ≥ 1</span>, and its quantum states are the odd
 Hecke waves, zero on the three walls, each evolving at its own frequency (<code>RH.GravityLaw.Root.RootI</code>, 45 clauses).
-<b>Root II</b><span class="tag open">a statement, open</span> is all the points of a circle at once, the Gowdy space-times: a field that puts a copy of the table
+<b>Root II</b><span class="tag thm">a theorem</span> is all the points of a circle at once, the Gowdy space-times: a copy of the table
 at every point of the circle, with neighbouring points coupled by <span class="mono">e^{−2τ}</span>, which tends to 0 toward the singularity, where the points
-decouple into independent billiards (<code>RH.GravityLaw.Root.RootII</code>). <b>The split</b><span class="tag open">a statement, open</span> is how Root II has to be
-written: the average of the field round the circle apart from the waves round it (<code>RootIISplit</code>).</p>
+decouple into independent billiards. As <span class="mono">ħ → 0</span>, with ever more points, the quantum lattices follow every solution of Einstein’s equations in the table, and what they follow solves
+the equations for its two waves (<code>RH.GravityLaw.EinsteinLimit.rootIIJoint</code>). Its earlier form <span class="tag open">open</span> asks for a field at a fixed <span class="mono">ħ</span>, the points taken to infinity
+(<code>RH.GravityLaw.Root.RootII</code>); <b>the split</b> is how that form has to be written: the average of the field round the circle apart from the waves round it (<code>RootIISplit</code>).</p>
 <p class="note" style="margin-bottom:0">These are pictures of the objects the statements are about, computed from the definitions, not theorems. The waves are
 the real first two odd Hecke waves of the table, computed by the tree's own collocation and checked against the Laplacian, two Hecke operators and the walls.
-The ring follows the classical Gowdy equations, the wave map into the half-plane that the tree states, which is Root II's classical limit. The quantum field
-of Root II is not known to exist; its fluctuation size and the split are drawn to scale from the definitions of <span class="mono">Z</span> and of the
+The ring follows the classical Gowdy equations, the wave map into the half-plane that the tree states, which Root II proves to be its classical limit. The quantum field
+at a fixed <span class="mono">ħ</span> is not known to exist; its fluctuation size and the split are drawn to scale from the definitions of <span class="mono">Z</span> and of the
 admissible test functions, not from a solution. Drag to turn a picture; scroll to zoom.</p>
 </div></section>
 
@@ -316,12 +317,23 @@ the size of a quantum fluctuation in the window's units, <span class="mono">√(
 the tree's witness that the window is not empty.</p></div>
 </div></section>
 
+<section id="root2proved"><h2>Root II, proved</h2>
+<div class="card"><p class="note" style="margin:0">Take the lattice above with Planck’s constant <span class="mono">ħ</span>, nothing renormalised, on <span class="mono">⌈ħ^(−1/49)⌉ + 1</span> points, and let
+<span class="mono">ħ → 0</span>. <b>Every solution is followed:</b> each periodic Gowdy solution of Einstein’s vacuum equations has unit states of bounded energy in which every field, a function of the points averaged round the
+circle, has the value it has on the solution, for as long as the points stay in one copy of the table (<code>everySolution_rate</code>). <b>What is followed is a solution:</b> whatever periodic metric such states
+follow there solves Einstein’s equations for <span class="mono">P</span> and <span class="mono">Q</span> (<code>onlySolutions_rate</code>). Together, with no hypothesis: <code>rootIIJoint</code>, confirmed by an independent checker.</p>
+<p class="note">The second half is a symmetry. The motions <span class="mono">z ↦ z + s</span> and <span class="mono">z ↦ e^s z</span> of the half plane move all the points together and leave the lattice unchanged. Their two
+currents are conserved, they are linear in the velocities, and in the limit the two conservation laws are Einstein’s two equations (<code>fieldEquations_of_weakLaw</code>). The walls of the table break the symmetry; the part of
+a state that is fast enough to matter there is split off at the start (<code>exists_slow</code>). <b>Not in it:</b> the equations for <span class="mono">λ</span>, with the momentum constraint, so what is followed need not be a vacuum
+metric (<code>followed_not_vacuum</code>); a fixed <span class="mono">ħ</span>; points that touch the walls; metrics with no symmetry.</p></div>
+</section>
+
 <section id="continuum"><h2>The continuum of points, proved</h2>
 <div class="card"><p class="note" style="margin:0">At small coupling the circle of tables moves as a free closed string. Its renormalised vertex operators
 <span class="mono">cos(p_v log height / g_n)</span>, <span class="mono">p_v = 1/(v + 1)</span>, have the two uniform bounds and, in every limit, the clauses
 SpeedOne, Interacting and Clustering (<code>continuumCore</code>), for every wave system and with no hypothesis. The limit has a Hilbert space with a cyclic
 vacuum and a unitary evolution (<code>circleExistence</code>). So on constantterm/gln's statements Root I's inputs are Lindenstrauss's theorem alone
-(<code>rootIInputs_iff_area</code>), and Root II is its Gowdy half: the circle at a coupling that changes with time (<code>rootII_iff</code>,
+(<code>rootIInputs_iff_area</code>), and Root II at a fixed <span class="mono">ħ</span> is its Gowdy half: the circle at a coupling that changes with time (<code>rootII_iff</code>,
 <code>rootIIRen_iff</code>). What survives in the limit is one massless free field. It has no mass gap (<code>no_mass_gap</code>), every solution of the
 continuum clauses loses its lattice gap (<code>grid_goes_massless</code>), and its one massless wave is the network's light, the wave that is the same at
 every table (<code>light_on_tables</code>, <code>cm_is_light</code>). The table's curvature and walls do not survive in it.</p></div>
@@ -394,7 +406,7 @@ between the insertions.</p></div>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><table class="st" id="sttab"></table><p class="note" id="stnote"></p>
-<p class="note">Statements that are not theorems: <code>RH.GravityLaw.Root.RootII</code>, its repaired form <code>RootIIRen</code> and <code>RootIISplit</code> (named <code>Prop</code>s, neither proved nor refuted), and one of Root I's four inputs: <code>LimitsAreArea</code>, Lindenstrauss's published theorem, not yet in Lean. <code>ContinuumCore</code> is a theorem since 30 December (<code>RH.GravityLaw.FreeString.continuumCore</code>: at small coupling the circle of tables is a free string, and the limit is one free field). The other two are proved: <code>RamanujanPetersson</code> and <code>WaveZerosOnLine</code> follow from constantterm/gln's theorem on Maass forms, whose Lean Andrew Sutherland's comparator accepted on 30 December and whose files are not compiled here (<code>RH.GLnWaves.ramanujan_of_gln</code>, <code>waveZerosOnLine_of_gln</code>), and the classical limit is what is left (<code>RH.GravityLaw.FreeString.rootIInputs_iff_area</code>). Of the inputs that <code>rootI_conditional</code> lists, <code>WaveEdge</code> and <code>NoEscape</code> are theorems since 25 December.</p></div></section>
+<p class="note">Statements that are not theorems: the earlier forms of Root II, at a fixed <span class="mono">ħ</span>, <code>RH.GravityLaw.Root.RootII</code>, <code>RootIIRen</code> and <code>RootIISplit</code> (named <code>Prop</code>s, neither proved nor refuted), and one of Root I's four inputs: <code>LimitsAreArea</code>, Lindenstrauss's published theorem, not yet in Lean. <code>ContinuumCore</code> is a theorem since 30 December (<code>RH.GravityLaw.FreeString.continuumCore</code>: at small coupling the circle of tables is a free string, and the limit is one free field). The other two are proved: <code>RamanujanPetersson</code> and <code>WaveZerosOnLine</code> follow from constantterm/gln's theorem on Maass forms, whose Lean Andrew Sutherland's comparator accepted on 30 December and whose files are not compiled here (<code>RH.GLnWaves.ramanujan_of_gln</code>, <code>waveZerosOnLine_of_gln</code>), and the classical limit is what is left (<code>RH.GravityLaw.FreeString.rootIInputs_iff_area</code>). Of the inputs that <code>rootI_conditional</code> lists, <code>WaveEdge</code> and <code>NoEscape</code> are theorems since 25 December.</p></div></section>
 <footer class="note" style="margin:20px 0">Generated by <code>scripts/rootsview.py</code>: the waves by Sage on every run, the statuses from
 <code>dag/viewer/roots.axioms.out</code>; the ring and the split are computed in the browser.</footer>
 </main>
