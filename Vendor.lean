@@ -16604,3 +16604,5 @@ import Vendor.Whole.Dec30.TreeStitch.Rank32Gln
 import Vendor.Whole.Dec30.TreeStitch.Rank24Gln
 import Vendor.Whole.Dec31.CarterHecke.CarterHecke
 import Vendor.Whole.Dec31.CurvatureGap.Gap
+import Vendor.Whole.Dec31.CurvatureGap.Loop
+import Vendor.Whole.Dec31.CurvatureGap.Poincare
