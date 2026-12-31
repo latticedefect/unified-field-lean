@@ -134,6 +134,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
 | Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
 | on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
+| there the two shapes of a gravitational wave run at `1 ± c q²`, with `c` the form of the eighth degree that Hurwitz's units keep | `RH.WaysJoins.waves_part`, `eighth_kept` |
 | no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |
 | Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |

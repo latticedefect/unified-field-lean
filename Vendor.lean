@@ -16343,6 +16343,13 @@ import Vendor.Whole.Dec30.WaysJoins.RoundEinstein
 import Vendor.Whole.Dec30.WaysJoins.LightEinstein
 import Vendor.Whole.Dec30.WaysJoins.HurwitzStars
 import Vendor.Whole.Dec30.WaysJoins.Splitting
+import Vendor.Whole.Dec30.WaysJoins.Holes
+import Vendor.Whole.Dec30.WaysJoins.HoleTable
+import Vendor.Whole.Dec30.WaysJoins.HoleTableB
+import Vendor.Whole.Dec30.WaysJoins.CellLaws
+import Vendor.Whole.Dec30.WaysJoins.CellWaves
+import Vendor.Whole.Dec30.WaysJoins.WaveCosines
+import Vendor.Whole.Dec30.WaysJoins.WaveSpeed
 import Vendor.Whole.Dec30.WaysJoins.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin

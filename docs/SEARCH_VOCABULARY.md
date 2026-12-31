@@ -39,7 +39,9 @@ Each line is a theorem: the two are one object, or one statement.
 | Regge's equation of a link, on the lattice with 24 neighbours | one sum over 29 lengths, `wayCurv`; Einstein's weak equation | what the angles are missing is a sum of lengths | `RH.WaysJoins.regge_is_wayCurv` |
 | the 24 links of that lattice | Frobenius of the supersingular curve at 2, with its 24 symmetries | each step is a squaring | `RH.WaysJoins.ways_are_frobenius` |
 | first anisotropy of the Hurwitz lattice, in the sixth power | Hecke eigenvalue of the newform of weight 8, level 2 | how far a star of steps is from round is a trace of Frobenius | `RH.WaysJoins.departure_is_frobenius` |
-| birefringence of gravitational waves on the lattice, `|a⁸ + 14 a⁴b⁴ + b⁸|/12` | the octahedral invariant of degree 8; Hecke eigenvalue of the newform of weight 10, level 2 | the two shapes of a gravitational wave part by one form | `RH.WaysJoins.eighth_eigenform` |
+| birefringence of gravitational waves on the lattice, `|a⁸ + 14 a⁴b⁴ + b⁸|/12` | the octahedral invariant of degree 8; Hecke eigenvalue of the newform of weight 10, level 2 | the two shapes of a gravitational wave part by one form | `RH.WaysJoins.waves_part`, `RH.WaysJoins.eighth_eigenform` |
+| linearised vacuum equation on the 16-cells of the D₄ lattice | the walk by Hurwitz's 24 units: `8 E + Σ E = 0` | the strain of a cell is minus an eighth of the sum of its neighbours' | `RH.WaysJoins.strain_law` |
+| dispersion relation of gravitational waves on the lattice | Cayley's nodal cubic `1 − v² − s² − c² + 2vsc = 0` in the characters of `8_v, 8_s, 8_c` | when a wave can run | `RH.WaysJoins.wave_iff_cubic` |
 | one-loop running of the SU(2) coupling | Ricci flow of the three-sphere | the coupling runs because the sphere is curved | `RH.FiveProved.coupling_ricciFlow_iff` |
 | Migdal–Kadanoff step keeps the box pure (`Purer`) | Perelman's W-functional is monotone | a doubling loses nothing | `RH.FiveProved.purer_iff_mono` |
 | one-box criterion `SmallBox` | cube defect: `16 log Z(L⁴) − log Z((2L)⁴) < 1/80` | a box against the box twice as big | `RH.DefectClimb.smallBox_iff_cubeDefect` |
@@ -72,7 +74,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @latticegravity: Regge calculus on the D₄ lattice; linearised Einstein equation on links; perfect and strongly perfect lattices; Goldstone's theorem for the metric
 - plain: Einstein's equation read off the lengths of the links of a lattice
-- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
+- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `strain_law` `CellWaves` `Cayley's cubic` `waves_part` `birefringence` `16-cell` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
 - numbers: `2, −½, ½` `Ric(v,v) − ⅓ R g(v,v)` `2/(n+2)`
 - where: Dec30/ThesisDirac, Dec30/WaysJoins, Dec24/GravityLaw/Linearised
 

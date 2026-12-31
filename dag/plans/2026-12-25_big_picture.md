@@ -8663,3 +8663,13 @@ Tom: "see if we can use the mechanism of number theory frobiewus and get to the 
 **What it teaches.** That moves of the sites change nothing makes the curvature Einstein's. The symmetries of the curve at 2 then say what is left of the lattice. In the fourth power they keep nothing, so every star of steps gives the weak equation from one action (`star_round`, `einstein_on_star`). In the sixth they keep one form, with the traces of a form of weight 8 (`departure_is_frobenius`), and the steps at an odd prime wash it out as fast as Ramanujan's bound allows (`rounder`, `rounder_by_three`).
 
 **A wave feels it** (computed): on the lattice the two shapes of a gravitational wave run at `1 ± c q²` times the speed of light, `c = |a⁸ + 14 a⁴b⁴ + b⁸| / 12` in the spinor of its direction. That form is the one that the 24 symmetries keep in the eighth degree; Frobenius at 2 multiplies it by 16, and its star sums are the numbers of the form of weight 10 and level 2 (`eighth_kept`, `eighth_frobenius`, `eighth_eigenform`). **Taken back:** an earlier reading of the same day, that a wave first feels the sixth power, which was a mean over five modes and no wave. **Next.** The parting of the two shapes as a theorem, and the same for light.
+
+### 10.527 The 30th: the two shapes part, proved
+
+Join 591. The splitting of 10.526 is a theorem (`waves_part`, `waves_only`, `split_spinor`).
+
+**How it went.** The equation of a wave is a sum over 29 lengths with 4 moves among 12 unknowns, and its condition as a determinant is large. By exact arithmetic it is a constant times `1 − v² − s² − c² + 2vsc`, with `v, s, c` the mean phases over the three classes of holes. That said where to look: on the holes. There the rule of 29 lengths has 17 numbers, holds for every field, and its steps are Hurwitz's 24 units (`strain_law`).
+
+**What it says.** `8 E(Y) + Σ E(Y + z) = 0` for the strain of a cell where there is no curvature. A wave solves it where `σ₀σ₁ + σ₁σ₂ + σ₂σ₀ = 0` (`wave_iff`). In smooth space the three `σ` are one and the root is double, two shapes with one speed; the lattice opens it by `c = |a⁸ + 14a⁴b⁴ + b⁸|/12`.
+
+**Next.** The argument from symmetry as a theorem: a rule that is blind to the moves and has the 24 units can only part the two shapes by this form. It would say the same of light, which in the numbers is not touched to this order, since the units keep no form of the second or the fourth degree.
