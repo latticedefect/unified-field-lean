@@ -23,7 +23,8 @@ Wave plan, section "L6: Selberg's even count", step 3 (L6c). Found-table: `Unifo
   `∫_1^T −φ′/φ(½ + it) dt ≤ C T log T`.
 
 `∫_1^T −φ′/φ = 2 ∫_2^{2T} Re Λ′/Λ(1 + iu) du`, the Gamma part is `≤ C T log T` (digamma growth, Stirling's `log t`), and the zeta
-part is `O(log T)` (module 3). The interval `[0, 1]` is left to module 5, which bounds `‖Λ^a E(·, ½ + it)‖²` there directly.
+part is `O(log T)` (module 3). The interval `[0, 1]` is in module 7 (`PhaseZero.lean`, `phase_integral_zero`); module 5
+bounds `‖Λ^a E(·, ½ + it)‖²` there directly.
 
 **What it teaches.** The scattering phase `φ(½ + it) = Λ(1 − 2it)/Λ(1 + 2it)` winds at rate `4 Re Λ′/Λ(1 + 2it)`; its total
 winding up to `T` is `2T log T + O(T)`, all of it from the Gamma factor (the archimedean place), with the primes (`ζ` on

@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec30.WaveSystem.TrackL3.Bessel
+import Vendor.Whole.Dec30.WaveSystem.TrackL3.PhaseZero
 
 /-!
 # Track L3: the axioms of every theorem
@@ -7,7 +8,7 @@ import Vendor.Whole.Dec30.WaveSystem.TrackL3.Bessel
 `Classical.choice`, `Quot.sound`.
 
 The four results of L6c: (A) `norm_truncLine_sq`, `norm_truncLine_sq_real` (Maass–Selberg on the critical line);
-(B) `phase_eq`, `phase_integral` (the winding of `φ`); (C) `integral_norm_truncLine_sq_le` (the integrated bound);
+(B) `phase_eq`, `phase_integral`, `phase_integral_zero` (the winding of `φ`, from `t = 1` and from `t = 0`); (C) `integral_norm_truncLine_sq_le` (the integrated bound);
 (D) `pairE_eq_inner`, `bessel_truncLine`, `integral_bessel_le` (the Bessel step).
 -/
 
@@ -87,3 +88,13 @@ The four results of L6c: (A) `norm_truncLine_sq`, `norm_truncLine_sq_real` (Maas
 #print axioms RH.WaveSystem.TrackL3.bessel_truncLine
 #print axioms RH.WaveSystem.TrackL3.bessel_line
 #print axioms RH.WaveSystem.TrackL3.integral_bessel_le
+
+-- PhaseZero.lean
+#print axioms RH.WaveSystem.TrackL3.Gres_eq
+#print axioms RH.WaveSystem.TrackL3.Gres_one
+#print axioms RH.WaveSystem.TrackL3.differentiableAt_Gres
+#print axioms RH.WaveSystem.TrackL3.continuousAt_logDeriv_Gres
+#print axioms RH.WaveSystem.TrackL3.logDeriv_Lam_eq_Gres
+#print axioms RH.WaveSystem.TrackL3.phase_bound_zero
+#print axioms RH.WaveSystem.TrackL3.continuousOn_phase_full
+#print axioms RH.WaveSystem.TrackL3.phase_integral_zero
