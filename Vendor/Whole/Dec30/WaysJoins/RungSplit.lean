@@ -7,12 +7,13 @@ Tom, 2026-12-30: "see if we can use the mechanism of number theory frobiewus and
 
 * **`rung_split`**: take the law of the odd rung `m`. In every direction its waves at `1 + s q²`, `s` going to `s₀`, have `|s₀| = 2 |N(m)| / (m r(m)) · split3 n`: `N(m) = rungNum m = Σ (a₀⁴ − 6 a₀² a₁² + a₁⁴)` over the sites of the square grid at the square distance `m`, and `r(m)` the number of those sites. For `m = 1` it is Regge's.
 * **`star_quartic`**, `cone_four`: over a whole rung the fourth powers add up to nothing on the light cone, since the units keep no form of the fourth degree. `classFour_zero`, `classFour_others`: over the three classes of holes they are `N, −N/2, −N/2` along an axis. So there the splitting comes from what the three classes do not share.
-* `rung_eight`: the condition of the rung on the light cone, along an axis: `−r N² / 192`.
+* `rung_eight`: the condition of the rung on the light cone, along an axis: `−r N² / 192`. **`rung_limit`**: along a wave at `1 + s q²`, in every direction, over `q⁸`, it goes to `(3 m² r³ / 16) (s₀² − c²)`.
 
 **What it teaches.** The units keep no form of the fourth degree, but `ω` turns the three classes round, and a form of the fourth degree that it turns by a cube root of 1 does not add up to 0 class by class. `N(m)` is the sum of such a form over the rung, and so belongs to weight 2 + 4 = 6; the `r(m)` in the denominator belongs to weight 2. What `N(m)` is stands in `RungForm.lean`. Rungs 1 and 3 have the same splitting: `2·4/(1·8) = 2·48/(3·32) = 1`.
 
 **Triviality check.** The law of a rung is made here, and is not derived from an action.
-**Not shown.** That the law of a rung has waves at both speeds; on the rungs 1, 3, 5, 7 they were found in the numbers, at `±1, ±1, ±1.8, ±1.5714` times `split3 n`. That no waves depart from light by more than every multiple of `q²`. Even rungs.
+**Shown elsewhere.** That the law of a rung has waves at both speeds where `N(m) ≠ 0` (`rung_waves`, `RungWaves.lean`).
+**Not shown.** That no waves depart from light by more than every multiple of `q²`. Even rungs.
 -/
 
 set_option autoImplicit false
@@ -250,10 +251,9 @@ theorem four_pos (m : ℕ) : (four m).card ≠ 0 := by
   show (a : ℤ) ^ 2 + (b : ℤ) ^ 2 + (c : ℤ) ^ 2 + (d : ℤ) ^ 2 = m
   exact_mod_cast h
 
-/-- **The splitting on each rung.** Take the law of the odd rung `m`. In every direction, if waves of it run at `1 + s q²` with `s` going to `s0`, then `|s0| = 2 |N| / (m r) · split3 n`, `N = rungNum m` the number of the rung and `r` the number of sites of the square grid at the square distance `m`. For `m = 1`, `N = 4` and `r = 8`: Regge's splitting. -/
-theorem rung_split {m : ℕ} (hm : Odd m) {n : Fin 3 → ℝ} (hn : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1) {s : ℝ → ℝ} {s0 : ℝ} (hs : Tendsto s (𝓝[>] 0) (𝓝 s0))
-    (w : ∀ᶠ q in 𝓝[>] (0 : ℝ), (rungLaw m hm).Wave (inTime (q * (1 + s q * q ^ 2)) (ray q n))) :
-    s0 ^ 2 = (2 * rungNum m / (m * (four m).card) * split3 n) ^ 2 := by
+/-- **The condition of the rung along a wave at `1 + s q²`**, over `q⁸`: it goes to `A (s0² − c²)` with `A = 3 m² r³ / 16` and `c = 2 N / (m r) · split3 n`, in every direction `n`. -/
+theorem rung_limit {m : ℕ} (hm : Odd m) {n : Fin 3 → ℝ} (hn : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1) {s : ℝ → ℝ} {s0 : ℝ} (hs : Tendsto s (𝓝[>] 0) (𝓝 s0)) :
+    Tendsto (fun q : ℝ => (rungLaw m hm).cond (inTime (q * (1 + s q * q ^ 2)) (ray q n)) / (q : ℂ) ^ 8) (𝓝[>] 0) (𝓝 (((3 * (m : ℝ) ^ 2 * ((four m).card : ℝ) ^ 3 / 16 * (s0 ^ 2 - (2 * rungNum m / (m * (four m).card) * split3 n) ^ 2) : ℝ)) : ℂ)) := by
   obtain ⟨n0, n1, n2, n3⟩ := rung_numbers hm
   have r0 : ((four m).card : ℂ) ≠ 0 := by exact_mod_cast four_pos m
   have m0 : (m : ℂ) ≠ 0 := by exact_mod_cast hm.pos.ne'
@@ -275,21 +275,25 @@ theorem rung_split {m : ℕ} (hm : Odd m) {n : Fin 3 → ℝ} (hn : n 0 ^ 2 + n 
   have eq := tendsto_nhds_unique ax ei
   rw [(split_values (r := √(1 / 2)) (t := √(1 / 3)) (Real.sq_sqrt (by norm_num)) (Real.sq_sqrt (by norm_num))).1] at eq
   have uv : u = 3 / 4 * (four m).card * (rungNum m : ℂ) ^ 2 := by push_cast at eq; linear_combination -144 * eq
-  -- the waves
   have a := hu n hn s s0 hs
+  rw [n0, n2, n3, uv] at a
+  convert a using 2
+  push_cast; field_simp; ring
+
+/-- **The splitting on each rung.** Take the law of the odd rung `m`. In every direction, if waves of it run at `1 + s q²` with `s` going to `s0`, then `|s0| = 2 |N| / (m r) · split3 n`, `N = rungNum m` the number of the rung and `r` the number of sites of the square grid at the square distance `m`. For `m = 1`, `N = 4` and `r = 8`: Regge's splitting. -/
+theorem rung_split {m : ℕ} (hm : Odd m) {n : Fin 3 → ℝ} (hn : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1) {s : ℝ → ℝ} {s0 : ℝ} (hs : Tendsto s (𝓝[>] 0) (𝓝 s0))
+    (w : ∀ᶠ q in 𝓝[>] (0 : ℝ), (rungLaw m hm).Wave (inTime (q * (1 + s q * q ^ 2)) (ray q n))) :
+    s0 ^ 2 = (2 * rungNum m / (m * (four m).card) * split3 n) ^ 2 := by
   have b : Tendsto (fun q : ℝ => (rungLaw m hm).cond (inTime (q * (1 + s q * q ^ 2)) (ray q n)) / (q : ℂ) ^ 8) (𝓝[>] 0) (𝓝 0) :=
     tendsto_const_nhds.congr' (by
       filter_upwards [w] with q hq
       obtain ⟨E, a, b, c, d⟩ := hq
       rw [(rungLaw m hm).cond_of_wave a b c d, zero_div])
-  have z := tendsto_nhds_unique a b
-  rw [n0, n2, n3, uv] at z
-  have fin : ((s0 : ℝ) : ℂ) ^ 2 = (2 * (rungNum m : ℂ) / (m * (four m).card) * split3 n) ^ 2 := by
-    field_simp
-    have k : ((four m).card : ℂ) * (((s0 : ℝ) : ℂ) ^ 2 * (m : ℂ) ^ 2 * ((four m).card : ℂ) ^ 2 - 4 * (rungNum m : ℂ) ^ 2 * (split3 n : ℂ) ^ 2) = 0 := by linear_combination 16 / 3 * z
-    have := (mul_eq_zero.1 k).resolve_left r0
-    linear_combination this
-  exact_mod_cast fin
+  have z := tendsto_nhds_unique (rung_limit hm hn hs) b
+  have z : 3 * (m : ℝ) ^ 2 * ((four m).card : ℝ) ^ 3 / 16 * (s0 ^ 2 - (2 * rungNum m / (m * (four m).card) * split3 n) ^ 2) = 0 := by exact_mod_cast z
+  have r0 : (0 : ℝ) < (four m).card := by exact_mod_cast Nat.pos_of_ne_zero (four_pos m)
+  have m0 : (0 : ℝ) < m := by exact_mod_cast hm.pos
+  exact sub_eq_zero.1 ((mul_eq_zero.1 z).resolve_left (by positivity))
 
 /-- The sites of the first two odd rungs: 8 and 32. -/
 theorem four_first : (four 1).card = 8 ∧ (four 3).card = 32 := by constructor <;> decide +kernel

@@ -19,7 +19,8 @@ Tom, 2026-12-30: "the split is frobius around the circle", "that how anything mo
 
 **Followed.** `RH.GLnGalois`: `heckeT_eq_smul`, `isUnit_lowerRight`, `isEigenform_levelTwo` (`LevelTwo.lean`), `polynomial_coeff_one`, `deligneDelta_of_compatible` (`Representation.lean`), here at level 4 and weight 6, and with the whole characteristic polynomial. The same pattern: `shell_frobenius` (`Dec29/ThroatNodes/GaloisThroat.lean`), `isEigenform_of_rel` (`Dec29/DimensionVelocity/DeligneMoments.lean`).
 **Triviality check.** `rung_galois` and `rung_circle` are the general theorems at one eigenform; the work is `rung_eigenform`.
-**Not shown.** That the law of an odd prime rung has waves at `1 + s q²` at all (they are there in the numbers, on the rungs 3 to 13, at both signs). The primes left out in `rung_galois`. The sign of `N(p)` in the motion.
+**Shown elsewhere.** That the law of the rung has both waves where `N(p) ≠ 0` (`rung_waves`, `RungWaves.lean`).
+**Not shown.** The primes left out in `rung_galois`. The sign of `N(p)` in the motion.
 -/
 
 set_option autoImplicit false

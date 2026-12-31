@@ -14,6 +14,7 @@ import Vendor.Whole.Dec30.WaysJoins.RungForm
 import Vendor.Whole.Dec30.WaysJoins.SpinGrow
 import Vendor.Whole.Dec30.WaysJoins.RungEigen
 import Vendor.Whole.Dec30.WaysJoins.RungFrobenius
+import Vendor.Whole.Dec30.WaysJoins.RungWaves
 
 /-! `#print axioms` for every theorem of `RH.WaysJoins`. Only `propext`, `Classical.choice`, `Quot.sound` are acceptable. -/
 
@@ -367,6 +368,7 @@ import Vendor.Whole.Dec30.WaysJoins.RungFrobenius
 #print axioms RH.WaysJoins.rung_gap
 #print axioms RH.WaysJoins.rung_eight
 #print axioms RH.WaysJoins.four_pos
+#print axioms RH.WaysJoins.rung_limit
 #print axioms RH.WaysJoins.rung_split
 #print axioms RH.WaysJoins.four_first
 #print axioms RH.WaysJoins.term_norm
@@ -453,3 +455,30 @@ import Vendor.Whole.Dec30.WaysJoins.RungFrobenius
 #print axioms RH.WaysJoins.four_prime
 #print axioms RH.WaysJoins.prime_split
 #print axioms RH.WaysJoins.split_is_frobenius
+#print axioms RH.WaysJoins.kind_shift
+#print axioms RH.WaysJoins.Law.triple_det
+#print axioms RH.WaysJoins.Law.on_holes
+#print axioms RH.WaysJoins.Law.wave_iff
+#print axioms RH.WaysJoins.star_one
+#print axioms RH.WaysJoins.first_rung
+#print axioms RH.WaysJoins.first_rung_waves
+#print axioms RH.WaysJoins.star_three
+#print axioms RH.WaysJoins.two_units
+#print axioms RH.WaysJoins.third_phase
+#print axioms RH.WaysJoins.third_rung
+#print axioms RH.WaysJoins.first_and_third
+#print axioms RH.WaysJoins.gravity_on_three
+#print axioms RH.WaysJoins.bar_bar
+#print axioms RH.WaysJoins.bar_star
+#print axioms RH.WaysJoins.bar_kind
+#print axioms RH.WaysJoins.conj_phase
+#print axioms RH.WaysJoins.conj_sum
+#print axioms RH.WaysJoins.rung_real
+#print axioms RH.WaysJoins.rung_cont
+#print axioms RH.WaysJoins.rung_waves
+#print axioms RH.WaysJoins.first_rungs
+#print axioms RH.WaysJoins.rung_four
+#print axioms RH.WaysJoins.rung_parity
+#print axioms RH.WaysJoins.square_rung
+#print axioms RH.WaysJoins.waves_without_end
+#print axioms RH.WaysJoins.rungSplit_prime

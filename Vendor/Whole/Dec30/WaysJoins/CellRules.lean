@@ -15,7 +15,7 @@ Tom, 2026-12-30: "see if we can use the mechanism of number theory frobiewus and
 
 **Triviality check.** The weights are only asked to be kept. The points of a rung need not be one orbit of the units.
 **Not covered.** Laws that mix the two differences of a cell's three lengths, which `ω` turns into each other: here there is one number at each hole, and a weight does not see the class.
-**Not shown.** That a law has waves near the light cone at all. The number can be 0: 12 on the 24 units, 1 on the 96 quaternions of norm 3 and 128 at the hole have `m = 0` and two real waves in the four directions tried (computed), so at this order they run together.
+**Not shown.** That a law has waves near the light cone at all; for the law of an odd rung `m` with `N(m) ≠ 0` it is `rung_waves` in `RungWaves.lean`, where `Law.wave_iff` is the converse of `Law.cond_of_wave`. The number can be 0: 12 on the 24 units, 1 on the 96 quaternions of norm 3 and 128 at the hole have `m = 0` and two real waves in the four directions tried (computed), so at this order they run together.
 -/
 
 set_option autoImplicit false
