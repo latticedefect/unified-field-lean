@@ -15556,3 +15556,28 @@ In a null test, none of 1062 other eigenforms matched three of six lattice ratio
 ## 570. Selberg's even count: the even cusp forms of the modular surface span an infinite-dimensional space, `≥ cT² − C T log T` below `T`, 2026-12-30
 
 Tom: "what about selberg?", "Build it". Lean: `Vendor/Whole/Dec30/WaveSystem/TrackL1/`–`TrackL4/` (standard axioms). Test space of walled modes (`even_test_space_below_one`); transform, Plancherel and the energy tail (`test_transform`); Maaß–Selberg on the critical line, `φ`'s winding `O(T log T)`, `ζ`'s winding on `Re s = 1` `O(log U)`, the Bessel bound (`norm_truncLine_sq`, `phase_integral_zero`, `zeta_winding`, `integral_bessel_le`); the count (`even_cusp_count`, **`cusp_infinite`**, **`cusp_ne_bot`**). Selberg's count is Weyl's law minus the winding of the scattering phase. It proves the content of the named statement `RH.WaveSystem.EvenSector.SelbergEven` up to one step: `KopE` not zero on the even cusp forms.
+
+## 572. The golden curve's twists by −43 and −67 have no rational points, and an 𝔽₄-line carries no alternating golden pairing, 2026-12-30
+
+Tom: "Chase the 4 at −163", "Find the golden surface as a genus-2 Jacobian in LMFDB and check its BSD data", "and prove this in lean please".
+Lean: `Vendor/Whole/Dec30/GoldenTwists/NoPoints.lean` (`RH.GoldenTwists`, 14 theorems); `#print axioms` in `GoldenTwists/Axioms.lean`, all standard.
+
+**What was there**, used by name or joined: the golden curve `y² + (x³ + x + 1)y = x⁵ − x² − x − 1`, LMFDB `27889.a.27889.1`, the Jacobian of the
+golden plane (`.lake/ym_gap/YMGap/GoldenCurve.lean`, `GoldenJacobian.lean`); the golden plane's Hecke values (`RH.ThesisCh7.golden_values`,
+join 569); the elliptic pairing algebra `Ш ≅ M × M` (`RH.StrongBSD` `sha_double_all`, `sha_card_eq_sq`).
+
+**What is here.** **`sextic`**, **`complete_square`**: the curve is `Y² = P(x)`, `P = 4f + h² = x⁶ + 4x⁵ + 2x⁴ + 2x³ − 3x² − 2x − 3`, so its
+twist by `d` is `Y² = d·P(x)`. **`no_point_of_roots`**: for a prime `p` at which the homogeneous sextic vanishes only at `(0, 0)` mod `p`,
+`Y² = −p·H(a, b)` has no solution with `a, b` coprime (a descent on one prime). **`roots_43`**, **`roots_67`**: true at 43 and 67 (by the
+kernel; `P mod 43`, `P mod 67` are products of two cubics). **`no_point_43`**, **`no_point_67`**, **`no_rat_point_43`**, **`no_rat_point_67`**:
+the twisted curves have no rational point, affine or at infinity. **`alternating_degenerate`**: on `𝔽₄ = 𝔽₂[w]/(w² + w + 1)` every bilinear
+form with `w` self-adjoint and every vector isotropic is degenerate; **`trace_form`**: the trace form is self-adjoint, symmetric,
+nondegenerate and not alternating; **`W_golden`**: `W² + W + 1 = 0`.
+
+**What it teaches.** The golden ring decides the shape of the golden surface's Shafarevich–Tate groups: a Sha of order 4 (an `𝔽₄`-line) can
+carry only a non-alternating Cassels–Tate pairing, the case of Poonen and Stoll in which the principal polarization does not come from a
+rational divisor. BSD puts exactly such a Sha on the twists by `−43` and `−67` (`L(A⁻ᴰ, 1)/Ω = 4, 4`, Sage periods checked against LMFDB's
+real period), and those are the twists whose curves have no rational point, for a reason one prime sees.
+
+**Triviality.** One-prime descent and two finite root checks; the `𝔽₄` statements check sixteen matrices. Not here: the BSD orders (Sage and
+LMFDB, conditional), the Cassels–Tate pairing as an object for abelian surfaces, that the curve's Jacobian is the golden factor of `J₀(167)`.

@@ -8626,3 +8626,14 @@ Tom: "Deploy the cusp forms and the graph with a cusp", "seems like you should f
 ### 10.522 The 30th, night: Selberg's even count
 
 Join 570. The even cusp forms of the modular surface span an infinite-dimensional space, at least `c T² − C T log T − 1` dimensions below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`, `cusp_ne_bot`): of the `≍ T²` walled modes of energy `≤ T²`, the continuous spectrum carries only `O(T log T)`, by Maaß–Selberg on the critical line and `φ`'s winding. Selberg's count is Weyl's law minus the winding of the scattering phase.
+
+### 10.523 The 30th: the golden twists without points
+
+Tom: "and prove this in lean please". Join 572 (14 theorems, standard axioms).
+
+**What it says.** The golden curve's twists by `−43` and `−67` have no rational points (`no_rat_point_43`, `no_rat_point_67`), because its sextic
+has no root modulo 43 or 67. On the line `𝔽₄ = ℤ[φ]/2` no alternating pairing has `φ` self-adjoint (`alternating_degenerate`); the trace form
+does, and is not alternating (`trace_form`).
+
+**What it teaches.** The Sha of order 4 that BSD predicts on those two twists must have a non-alternating Cassels–Tate pairing, and the twists
+that carry it are the ones without rational points.

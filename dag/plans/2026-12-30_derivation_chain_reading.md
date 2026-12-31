@@ -284,3 +284,4 @@ Tom: "Find the golden surface as a genus-2 Jacobian in LMFDB and check its BSD d
   two "unit" twists `−43, −67`, with `Sha ≅ 𝔽₄` and `c` the class of `Pic¹`; the `−163` twist has `|Sha| = 16`.
 - **The 4 at −163 restated with absolute numbers:** `BSD(A⁻ᴰ) = |Sha|·c_D = 4·1, 4·1, 16·4`. The ratio 16 is Sha's 4 (16 against 4) times the
   Tamagawa 4 (the icosahedral half-turn at 163). The unit `c(43)` is not "trivial Sha": it is the smallest Sha these twists allow, an `𝔽₄`-line.
+- **In Lean (join 572, `RH.GoldenTwists`):** the twists by −43 and −67 have no rational points (`no_rat_point_43`, `no_rat_point_67`), and an `𝔽₄`-line carries no alternating `φ`-self-adjoint pairing while the trace form is a non-alternating one (`alternating_degenerate`, `trace_form`).
