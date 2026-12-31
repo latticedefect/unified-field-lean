@@ -16318,6 +16318,11 @@ import Vendor.Whole.Dec30.ThesisDirac.TwoFields
 import Vendor.Whole.Dec30.ThesisDirac.OpenWays
 import Vendor.Whole.Dec30.ThesisDirac.WaysField
 import Vendor.Whole.Dec30.ThesisDirac.WayPhases
+import Vendor.Whole.Dec30.ThesisDirac.FreeWays
+import Vendor.Whole.Dec30.ThesisDirac.WaysRicci
+import Vendor.Whole.Dec30.ThesisDirac.WaysTree
+import Vendor.Whole.Dec30.ThesisDirac.Protected
+import Vendor.Whole.Dec30.ThesisDirac.WaysEinstein
 import Vendor.Whole.Dec30.ThesisDirac.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin

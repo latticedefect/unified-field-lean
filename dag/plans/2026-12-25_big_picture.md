@@ -8581,3 +8581,13 @@ Join 555 (`RH.TwistCost`, 8 theorems, standard axioms), following join 554 on th
 **What it says.** On a fixed box at weak coupling, SU(2)'s twisted ratio falls at most like a power of `β` (`twR_lower`, from the twisted determinant of `RH.TwistedTorus.box_limit`), so the twist's free energy is at most `6N log β` (`twist_cost_su2`). The centre's is at least `2β` times the transverse area (`twist_cost_centre`).
 
 **What it teaches.** The centre fails the heat inequality because its twist costs an area, and the step's coupling shortfall is multiplied by that area. SU(2)'s twist costs only a logarithm, because the twisted flat field exists. At a fixed box the remaining SU(2) comparison is a lattice artifact (on paper: the plain box carries the toron logarithm of the four-dimensional Yang–Mills integral). So the open input lives where the box has many sites compared with `√β`, and there, at one loop, it is the step's coupling against the running coupling.
+
+### 10.517 The 30th: free coordinates
+
+Tom: "Free the coordinates" and "don't we have stuff like goldstone protection". Join 560 (`RH.ThesisDirac`, 745 theorems in the folder, standard axioms).
+
+**What it says.** The lengths of the 24 ways have one curvature in them that no move of the cells changes. It is Ricci's, exactly, with Bianchi's identity at every site (`wayCurv_blind`, `wayCurv_kept`, `wayCurv_is_linRicci`). That curvature set equal to the load is Einstein's weak equation, way by way, and light is slowed twice as much as matter is drawn (`ways_weak_einstein`, `light_twice`).
+
+**What it teaches.** An even change of the metric is only a move of the sites. So no curvature that is blind to moves and reads finitely many ways gives gravity a range, for the reason that light has no mass (`no_pull_back`, `long_waves_free`, `light_long_waves`). That is Goldstone's protection, with the symmetry that §13.1.12 of the thesis asks for. The field inside the cells has a range because no move acts on it.
+
+**Next.** A step whose rest this is. The present one runs Ricci's flow backwards; a law for the lengths would run it forwards.

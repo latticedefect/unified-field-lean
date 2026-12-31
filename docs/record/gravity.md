@@ -1023,7 +1023,11 @@ wherever there is matter, the two numbers are one (`one_load_no_spin`). The ways
 the electron at rest (`rest_load`), and a wave without mass loads them too (`light_loads`). Their weights are a coframe in which every long wave moves (`cone_is_coframe`), with half its divergence where they change (`ways_curved`), and carry all ten
 numbers of a metric (`quad_inj`), each with its Poisson equation and room for one constant (`tensor_rest`). Any weights that are the same at all sites have the curvature zero (`flat_no_answer`). It is not Einstein's equation: near a body light is
 slowed by `2/3` or `4/3` of the pull on matter, by the way the law is taken (`matter_and_light`), and should be by 2; no positive cost that sets no direction apart gives more than `4/3` (`cost_positive`, `light_share`). Of the phases it is shown that
-what hops is kept at every site (`current_kept`) and that the triangles of hops have Maxwell's energy (`triangles_are_maxwell`); Maxwell's equation for them is not solved.
+what hops is kept at every site (`current_kept`) and that the triangles of hops have Maxwell's energy (`triangles_are_maxwell`); Maxwell's equation for them is not solved. The lengths of the
+ways have a curvature that no move of the cells changes to first order (`wayCurv_blind`), with Bianchi's identity at every site (`wayCurv_kept`), and it is Ricci's: `Ric(v, v) − ⅓ R g(v, v)` for every quadratic field (`wayCurv_is_linRicci`). The load
+of a way by its length is `T(v, v) − ⅓ tr T` (`load_by_length`, `load_one_mass`); curvature and load are then proportional on all 24 ways exactly if Einstein's weak equation holds (`ways_weak_einstein`), and light is slowed by twice the
+pull on matter (`light_twice`). An even change of the metric is only a move of the sites, so no rule that is blind to moves and reads finitely many ways gives gravity a range (`no_pull_back`, `long_waves_free`), as no such rule that is blind to turns of the phase gives light a mass
+(`light_long_waves`). In smooth space the 24 ways of every point, with one number for each point and a load that is kept, give Einstein's full equation (`einstein_iff`). The step of the folder does not lead there: its curvature is another one.
 
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
