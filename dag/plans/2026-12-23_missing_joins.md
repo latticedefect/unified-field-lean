@@ -17636,6 +17636,20 @@ Tom, 2026-12-31: "how is that related to chemical potentials or the i, j and the
 - `renormalised_energy_limit`: the `s`-derivatives of `Σ_{p<N} p^{−s} − E_N(s)` converge locally uniformly on `Re s > ½` (Mathlib's `TendstoLocallyUniformlyOn.deriv`).
 
 **What it teaches.** One family, the cutoff energies of the primon gas, read at both ends: right of the line it has a UV limit after the Hagedorn counterterm (join 646); on the line it has no limit, and its average against a window's spectrum is the Weil form, whose box size `L` is the cutoff `log x = 2L`, gapped in every box and massless as `L → ∞` (joins 632, 636). The infrared limit of the box is the ultraviolet limit of the gas. The statements are identities and a derivative; the content is in the two ends. The chemical-potential reading (the ½ as the number potential of `RH.ChemicalPotential`, `χ(p)` and `p^{−it}` as imaginary potentials for charge and energy) is a reading, not a theorem here.
+## 677. The clock's step is Penrose's boost of the sky, 2026-12-31
+
+Tom: "this should connect to penrose", "Prove it". File `Dec31/LatticeWork/Penrose.lean`, `RH.LatticeWork`.
+
+**Joined, by name.** `RH.LongWaveFricke.longBench`, `bench_tendsto` (the long waves of the linear Gowdy lattice; at one touch the vacuum's boost, `longBench_touch`, `longBench_touch_eq_boostMat`, and Fricke's matrix with the crossover, `longBench_mul_crossM`), `RH.PenroseSky.boost_sky`, `sky_moebius`, `RH.HalfTurns.crossM`, `frickeM`, `HoleLattice.zoom`, and `cone_step` (673).
+
+**What is here.** **`step_is_boost`**: the step over any time `t` is Penrose's boost with the rapidity `−t`; `waves_tend_to_boost`, `step_add`. **`sky_follows_cone`**: over any time the sky shrinks by the factor by which gravity's cones narrow. `light_step`: the light of a star gains `e^t`. `interval_zoom`, `light_kept`: in the time `e^{−τ}` the crystal's step is a change of scale, and what light joins stays joined. **`penrose_clock`**: at `log N`, `N ≥ 1`: the sky goes to `w/N`, its light gains `N`, the cones narrow by `N`, `√N · trace = N + 1`, and with Penrose's crossover the step is Fricke's matrix over `√N`, `w ↦ −1/(N w)`.
+
+**What it teaches.** The step of the clock is a change of observer: for the long waves, going toward the singularity for the time `log N` is what setting off at the rapidity `log N` is for the eye.
+
+**Triviality.** `step_is_boost` compares two diagonal matrices. The content is in the theorems joined.
+
+**Not here.** The whole lattice: this is the limit of long waves of the linear one. That one aeon follows another: the crossover is put in. An observer in the Gowdy metric: the sky is that of flat space on which the matrix acts.
+
 ## 679. The factor at `2` at the additive classes, as a readable rule, 2026-12-31
 
 Tom, 2026-12-31: "prove the additive classes at 2"; of three routes he chose "Readable rule, named".
@@ -17662,6 +17676,22 @@ Tom, 2026-12-31: "prove the additive classes at 2"; of three routes he chose "Re
 **What it teaches.** The additive sign at `2` is almost always `±1` or a product of `(−1/·)` of the odd parts. The two exceptions to a single Hilbert-symbol product are `4 ∥ Q`, where it reads `PQ' (mod 8)`, and `4 ∥ P + Q`, where it is `χ(P)χ((P + Q)')`.
 
 **Not here.** A definition of local root numbers, so a proof of the additive values from one.
+
+## 684. Gravity's labels force Hecke's sum: a rule on the `p + 1` covers that forgets the axes of the torus is a multiple of `T_p`, 2026-12-31
+
+Tom: "Go after it", "they teach us connected", "I said chase it". File `Dec31/LatticeWork/HeckeForced.lean`, `RH.LatticeWork`.
+
+**The question.** `HoleLattice.lean`, `HoleCover.lean`, `TouchHeat.lean`: why should the step from one generation to the next, in the time `log p`, act by the Hecke operator at `p`, a sum over `p + 1` covers, when the evolution is one map?
+
+**What was there**, used by name. `deg_isGowdySolution`, `gowdyPt_deg` (the covers are Gowdy universes); `heckeDiag_covers` (their sum is `T_p`, `log p` later); `exists_hecke_gowdyFlow` (on the lattice relabelled together `T_p` commutes with the evolution); `heckeOp_eq_sum`, `rgen`; `cone_step` (673).
+
+**What is here.** `exists_generic`: the shape `2^{1/4} i` solves no quadratic equation with whole coefficients; `ways_apart`: there no change of labels carries one cover into another. **`weights_equal`**: if `f ↦ ∑ c_k f(α_k z)` carries label-free functions to label-free functions, all `c_k` are equal. **`hecke_forced`**, **`hecke_forced_many`**: so it is `c · T_p`, at any number of points relabelled together. **`gravity_forces_hecke`**: on Gowdy's universes, in the step in which the cones narrow by `p`, with the commuting evolution.
+
+**What it teaches.** The sum is made by the symmetry and not by the evolution. Gravity does not know which of the `p + 1` covers it went to, and not knowing is adding.
+
+**Triviality.** It is the transitivity of `SL₂(ℤ)` on the lines of `𝔽_p²`, known. New is that it answers the question above where the points are relabelled together.
+
+**Not here.** The rule is asked to keep every label-free function, not only smooth ones. That a measurement follows such a rule. The table lattice, where each point has its own labels: there the operator commutes at no coupling (`heckeAll_never_commutes`). Any bound on the eigenvalues.
 
 ## 685. Triality on the colours: the tree's two colour readings of E₈ are one picture, 2026-12-31
 

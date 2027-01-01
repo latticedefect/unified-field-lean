@@ -16672,6 +16672,8 @@ import Vendor.Whole.Dec31.DeSitterHole.Axioms
 import Vendor.Whole.Dec31.LatticeWork.Work
 import Vendor.Whole.Dec31.LatticeWork.Wires
 import Vendor.Whole.Dec31.LatticeWork.Clock
+import Vendor.Whole.Dec31.LatticeWork.Penrose
+import Vendor.Whole.Dec31.LatticeWork.HeckeForced
 import Vendor.Whole.Dec31.ThesisCh4.OrbitThreshold
 import Vendor.Whole.Dec31.ThesisCh4.GoldenCore
 import Vendor.Whole.Dec31.ThesisCh4.CharPoly

@@ -549,7 +549,8 @@ not proved).
   `diag(1/√p, √p)` as `ω → 0`, uniformly in the mode (`bench_close`, `bench_tendsto`, `longBench_touch`), and that boost followed by
   Penrose's crossover is `(1/√p)` times Fricke's matrix (`longBench_mul_cross`, `fricke_limit`), so the FLT tree's uniformiser is
   `√p` times the long-wave step times the crossover (`uniformiser_is_longwave_cross`; unconditional at `167`). Not claimed: a Hecke
-  operator of the interacting lattice (the unfolded lattice has one since 2026-12-29, `RH.HeckeUnfolded`, below), or that the generation step is this product; the unramified primes.
+  operator of the interacting lattice (the unfolded lattice has one since 2026-12-29, `RH.HeckeUnfolded`, below), or that the generation step is this product. At every prime, where the points are relabelled together: what makes the sum over the `p + 1` covers is that
+  nothing depends on the labels of the torus; a rule on the covers that forgets them is a multiple of `T_p` (`RH.LatticeWork.gravity_forces_hecke`, join 684, 2026-12-31). On the table lattice, where each point has labels of its own, that operator commutes at no coupling (`heckeAll_never_commutes`).
 - **Where the uniformiser goes: the sign of each functional equation** (2026-12-26, `Vendor/Whole/Dec26/EichlerW2/RootNumber.lean`,
   `RH.EichlerW2`, standard axioms; Tom: "chase it to where it goes"). On the Brandt module the uniformiser `1 + i` acts on each
   eigenvector by its eigenvalue at 2 (`ρ_piH_fvec`), so `W₂` acts on each eigenform of Eichler's link by `w 2^{n/2}`
