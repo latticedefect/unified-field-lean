@@ -19005,3 +19005,24 @@ Tom: "write it up no energy escapes because its perfect transmission with light"
 **What is the reading.** "Perfect transmission" is the name for this: what goes in at `s` comes out at `t`, redshifted. The theorem has no wave that meets a wall, no 429 nodes and no mass in it. That energy which does escape is a mass is a guess.
 
 **Not here.** That the states begin with nothing escaped: it stays a condition on the states at one time. That such states with ripples exist.
+
+## 751. The space of the zeros is quaternionic, and the quaternion commutes with the flow: constantterm/gln's `J` on the zeros' side, 2026-12-31
+
+Tom, 2026-12-31: "keep going on gln".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Quaternions.lean` (`RH.MeetIntegers.Quaternion`), standard axioms, no hypothesis.
+
+**Used by name.** `H`, `turn`, `turn_apply`, `ord` (Eigen); `ord_reflect`, `ord_ne_zero` (Dense); `RH.SorryFill.TowerLimitClosed.reflect`, `reflect_reflect`.
+
+**The argument.** gln's Hilbert space of rational points `H1` (`Challenge.lean` line 18879) has a cup form `ω u v = ⟪J u, v⟫` with `J` antilinear, commuting with the flow (`RationalPointsDuality.star`, line 18998), and `J² = −1` (`ZerosArePoints₂.quaternions`, line 19008), alternating (`IsCup.alternating`). On `ℓ²(zeros of ξ)` put `J a (ρ) = sign(γ_ρ) · conj (a (1 − ρ))`. Then:
+- `norm_quat`: `J` is an isometry;
+- `quat_quat`: `J² = −1`;
+- `quat_add`, `quat_smul`: it is antilinear;
+- `quat_turn`: it commutes with the flow;
+- `quat_eigen`: it sends the eigenvalue `γ` to `−γ`;
+- `cup_alternating`: `⟪J v, v⟫ = 0`;
+- `cup_turn`: the flow keeps the form.
+
+It rests on the functional equation and on no zero being real. The sign is what makes `J²` equal `−1` and not `+1`.
+
+**Not here.** gln's `J` is on the points' side. That the points' flow has one is their statement, and the map between the two spaces is not built.
