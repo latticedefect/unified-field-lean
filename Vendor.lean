@@ -16771,3 +16771,6 @@ import Vendor.Whole.Dec31.MixConverse.Converse
 import Vendor.Whole.Dec31.ExactRipple.ExactRipple
 import Vendor.Whole.Dec31.ExactRipple.Forced
 import Vendor.Whole.Dec31.WavePowers.WavePowers
+import Vendor.Whole.Dec31.WavePowers.PairUnitary
+import Vendor.Whole.Dec31.WavePowers.WaveProducts
+import Vendor.Whole.Dec31.ExactRipple.Lattice

@@ -18620,3 +18620,31 @@ What it joins: `RH.OneLoop.swaps_two_sided` now has both sides as numbers, the s
 `e^{−2βl²/(ta)}` (for `t ≥ a ≥ l`); on the cube the two exponents are `2βl²` and `2β`. The open step of link 5 is unchanged: the rate here is a
 lower bound that does not grow with `l` on the cube, where the lower side grows like `l²`; closing the gap between `2` and `2l²` is the
 action of a spread-out unit of flux. LIVE_PROOF §§1–4 unchanged.
+
+## 734. Two different waves multiply to one cusp form, in every pair of symmetric powers, 2026-12-31
+
+Tom: "do both". Files `Dec31/WavePowers/{PairUnitary, WaveProducts}.lean`, `RH.WavePowers`. It closes "products of different waves", left open in 729.
+
+**What was there**, used by name: `distinct_waves_independent`, `wave_rep`, `generic_wave`, `LanglandsLine` (`DistinctWaves`); `usym`, `symPow_diag`, `symPow_last`, `symPow_col`, `coord_mem`, `simple_conj`, `powerPhases` (729); `trace_frobenius`; `cartan`, `halfReTr`.
+
+**Joined.** No hypothesis: **`pair_simple`**: if a group acts irreducibly on two planes by matrices of determinant one, with enough elements of nonzero trace, and one element has eigenvalues `z`, `w` with `z^(2k) w^(2l) ≠ 1` for all small `(k, l) ≠ (0, 0)`, then `Sym^m ⊗ Sym^n` is irreducible. On constantterm/gln's `LanglandsLine`, `Functoriality`, `EigenformRepresentation`, `RepresentationRamanujan` (named, accepted, not compiled here): `exists_free_place`: some prime gives two waves that are not multiples of each other such a pair of angles; **`wave_products`**: for all `m, n` there is one cuspidal representation of `GL_{(m+1)(n+1)}` over `ℚ`, unramified at every prime, with the roots `e^{iθ_p(2k − m)} e^{iθ'_p(2l − n)}`. `wave_times_wave`: `GL₄`.
+
+**What it teaches.** That two waves are independent plaquettes and that their product does not split are one fact. The independence of their links over the primes gives the one prime at which all the weights of the product differ.
+
+**Triviality.** That a lift exists is `waves_lift`. The content is that it is one form. For a wave with itself it is false: the product contains the trivial form.
+
+**Not here.** Three or more waves. The products as functions.
+
+## 735. The ripples of the quantum lattice do not grow, do not fall faster than `e^(−2t)`, and never appear or vanish, 2026-12-31
+
+Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRipple/Lattice.lean`, `RH.GravityLaw.EinsteinLimit`, no hypothesis on the theory; the states are those that follow a solution (`Fw`), with bounded energy.
+
+**What was there**, used by name: `Fw`, `Fw.form_limit`, `Fw.current`, `bond_square`, `fsq_near`, `kin_ge`, `mean_point_ge`, `exists_core_near`, `waveE_deriv` (`EinsteinLimit`); `gowdy_first_law` (`RootIILimit`).
+
+**Joined.** `exE` is what the states have more than the energy of the solution they follow: ripples that the fields do not see. `Fw.bond_ge`, `Fw.kin_low`: the bonds and the motion each have in the limit at least their half in the solution. **`Fw.ripple_le`**, **`Fw.ripple_ge`**, **`Fw.ripple_between`**: with limits `A` at `s` and `B` at `t ≥ s`, `e^(−2(t − s)) A ≤ B ≤ A`. **`Fw.no_ripple_iff`**: without ripples at one time, without ripples at every time, earlier or later; `Fw.later` was the half for later times.
+
+**What it teaches.** The first law takes twice the bonds from the energy, and the two halves are each bounded below. So the lattice, interacting and on the curved table, can neither make ripples nor lose them. Light, `e^(−(t − s))`, is the geometric mean of the two bounds: as much motion as bonds.
+
+**Triviality.** The upper bound is `Fw.later` with the ripples left in. The lower bound and the earlier times are new.
+
+**Not here: the rate of light for the quantum states.** `forced_le` does not carry over as it stands. By an argument on paper, not in Lean, bounded energy is not enough: a part of the state of vanishing weight can hold a finite energy far from the solution, as motion, where the fields do not see it. A condition that keeps the energy near is needed, such as a bounded norm of `H` on the states. Then: the operator of the vertical field `iχ`, the virial law of `z − w(t, θ_j)`, slow curves with the whole energy, and the limit. `XF_kinetic`, `energy_far` and `steps_near` are there for it.
