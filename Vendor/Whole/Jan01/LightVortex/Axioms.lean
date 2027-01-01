@@ -28,6 +28,7 @@ import Vendor.Whole.Jan01.LightVortex.Leak
 import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
 import Vendor.Whole.Jan01.LightVortex.WaveMasses
 import Vendor.Whole.Jan01.LightVortex.Confinement
+import Vendor.Whole.Jan01.LightVortex.Slip
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -280,3 +281,17 @@ import Vendor.Whole.Jan01.LightVortex.Confinement
 #print axioms RH.LightVortex.confined_iff
 #print axioms RH.LightVortex.quark_power
 #print axioms RH.LightVortex.line_pays
+#print axioms RH.LightVortex.only_thirds_are_held
+#print axioms RH.LightVortex.turns_closed
+#print axioms RH.LightVortex.comes_back_iff
+#print axioms RH.LightVortex.period_is_denominator
+#print axioms RH.LightVortex.cellPhase_is_turn
+#print axioms RH.LightVortex.cellPhase_pow
+#print axioms RH.LightVortex.cellPhase_one
+#print axioms RH.LightVortex.periods
+#print axioms RH.LightVortex.misses_add_to_zero
+#print axioms RH.LightVortex.defect_is_not_held
+#print axioms RH.LightVortex.spin_back_iff
+#print axioms RH.LightVortex.slips_through_the_colours
+#print axioms RH.LightVortex.longer_is_lighter
+#print axioms RH.LightVortex.rung_period

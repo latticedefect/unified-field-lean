@@ -17227,6 +17227,7 @@ import Vendor.Whole.Jan01.LightVortex.Leak
 import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
 import Vendor.Whole.Jan01.LightVortex.WaveMasses
 import Vendor.Whole.Jan01.LightVortex.Confinement
+import Vendor.Whole.Jan01.LightVortex.Slip
 import Vendor.Whole.Jan01.LightVortex.Axioms
 import Vendor.Whole.Jan01.ChowlaAll.Chowla
 import Vendor.Whole.Jan01.ChowlaMany.Many
