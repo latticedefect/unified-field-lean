@@ -36,6 +36,7 @@ BODY = N.STORY + r'''
 
 <section class="story" id="ask">
   <h2>The chapter</h2>
+  <p class="lede"><b>New to this chapter? Read its story first: <a href="chapter7.html">What makes things heavy?</a></b> This page is the chapter in full, section by section.</p>
   <p>Chapter 7 of the thesis is the mass spectrum: one engine for every particle, the hadrons and the electroweak bosons, the lepton tower, the magnetic moments, the mixing angles, and the quarks. Tom on 2026-12-30: "start with quarks they should be clean", and of the digit tables, "ignore the proton for now". This page reads the chapter section by section against the tree's Lean. The quark sector, chapter 7.7, is where the Lean is: <a href="quarks.html">the quarks page</a> has its figures and computations.</p>
   <p>What the tree proves of the chapter, in one paragraph. The chapter's Miller planes are three independent classes of supersingular curves at 167, and between two of them the 2-isogeny graph is a forest of type-A Dynkin diagrams, with edges 2cos(π/h) ({{colour_proper}}, {{red_green_dynkin}},
   {{red_blue_dynkin}}, {{green_blue_dynkin}}, {{pair_edges}}, {{quark_dynkin}}). The golden newform lives on the one A₄ ({{golden_support}}, {{golden_coxeter}}). Its Hecke values at 3, 5 and 7 have exact golden shares of the Ramanujan bound ({{golden_values}}, {{golden_shares}}), and these sit
@@ -48,7 +49,7 @@ BODY = N.STORY + r'''
 
 <section class="story" id="engine">
   <h2>7.1–7.2: the engine and the hadron tables</h2>
-  <p>The chapter's master equation writes every mass as a backbone, an integer of B₂(167), plus eight digits in base 240 through one invertible 8 × 8 map of determinant −768. Its own Conjecture C3, that the eight channel values come from the defect's data, is open in the chapter. Its worked example, the proton, has digits that are the base-240 expansion of the measured m_p/m_e: they restate the measured value. The other hadron and boson tables are of the same kind, and this page does not take them up.</p>
+  <p>The chapter's master equation writes every mass as a backbone, an integer of B₂(167), plus eight digits in base 240 through one invertible 8 × 8 map of determinant −768. Its own Conjecture C3, that the eight channel values come from the defect's data, is open in the chapter. Its worked example is the proton. The first two digits are those of the measured m_p/m_e in base 240. The next six are not: the eight together end at 1836.1526709, and the measured number is 1836.1526734. The other hadron and boson tables are of the same kind, and this page does not take them up.</p>
   <p class="not"><b>The one table kept: the Higgs, in base 12.</b> The Higgs alone is expanded in base Z_A = 12, not 240, with backbone 133 = dim E₇ and digits [6, −1, −5, −2, −1, 4, −3, 3]. That gives m_H = 125.250 GeV. Tom: "base-12 digit table don't be so quick to dismiss". Measured m_H/m_p = 133.437 ± 0.117 against the table's 133.490 (+0.45σ). Only the first digit is resolved today; the next two (6.5 and 2.7 MeV) are a prediction. In E₈'s triality frame, 12 is the number of roots that triality fixes ({{triality_counts}}), and the chapter reads the Higgs as the condensate, every other particle as a defect.</p>
 </section>
 
@@ -94,7 +95,7 @@ BODY = N.STORY + r'''
 <div class="card" style="overflow-x:auto"><table class="n whole" id="t-whole"><tr><th>§</th><th>Section</th><th>Where it stands</th></tr>
 <tr data-part="7.1–7.2"><td>7.0</td><td>The question</td><td><span class="tag t-r">Reading</span> One engine for every mass; the chapter's own marks of computation and identification are kept.</td></tr>
 <tr data-part="7.1–7.2"><td>7.1.1–7.1.2</td><td>The master equation; eight channels, one invertible map</td><td><span class="tag t-n">Numbers</span> The 8 × 8 map has determinant −768, so the digits are whatever the eight channel values give.</td></tr>
-<tr data-part="7.1–7.2"><td>7.1.3</td><td>The proton</td><td><span class="tag t-c">Corrected</span> Its digits are the base-240 expansion of the measured m_p/m_e.</td></tr>
+<tr data-part="7.1–7.2"><td>7.1.3</td><td>The proton</td><td><span class="tag t-c">Corrected</span> The first two digits are those of the measured m_p/m_e in base 240; all eight end at 1836.1526709, against 1836.1526734.</td></tr>
 <tr data-part="7.1–7.2"><td>7.1.4–7.1.5</td><td>Conjecture C3; reproducibility</td><td><span class="tag t-o">Not here</span> C3 is open in the chapter itself.</td></tr>
 <tr data-part="7.1–7.2"><td>7.2.1–7.2.4</td><td>The backbones and their selection rule</td><td><span class="tag t-r">Reading</span> The backbones are integers of B₂(167); which goes with which particle is assigned.</td></tr>
 <tr data-part="7.1–7.2"><td>7.2.5–7.2.11</td><td>Sum rules, the exceptional chain, frustration, the light hadrons, the strange sector, the master table</td><td><span class="tag t-o">Not here</span> Tom: "ignore the proton for now"; the tables are of the proton's kind.</td></tr>

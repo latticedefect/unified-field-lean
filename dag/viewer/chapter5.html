@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Why does anything move?</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>5. Why does anything move?</h1>
+  <nav class="sec"><a href="#ask-s">The question</a><a href="#go-s">Let go</a><a href="#hear-s">Listen</a><a href="#gold-s">Find the gold</a><a href="#big-s">Make it bigger</a><a href="#root-s">Take the root</a><a href="#end-s">Where this stands</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="story.html">The whole story</a><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Nine questions</strong><a href="thesis4.html">4. What is space made of?</a><a href="thesis6.html">6. Why 137?</a><a href="chapter7.html">7. What makes things heavy?</a><a href="chapter8.html">8. Why these forces?</a><a href="thesis9.html">9. How strong is the strong force?</a><a href="chapter10.html">10. Where does the line on the mug come from?</a><a href="thesis11.html">11. What happens when you look?</a><a href="thesis12.html">12. What is gravity?</a></div><div><strong>Numbers</strong><a href="themap.html">The map between two geometries</a><a href="integers.html">Meet the integers</a><a href="surfacewave.html">The wave on the modular surface</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="turntable.html">Every L-function on one turntable</a><a href="balance.html">The balance that never goes negative</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="shtuka.html">The shtuka over ℚ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="tau.html">Ramanujan’s τ</a><a href="density.html">Density functionals</a><a href="hodge.html">Hodge classes</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="collatz.html">The Collatz map</a></div><div><strong>Gravity</strong><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="universelight.html">The light a universe needs</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="relabel.html">Forget the axes</a><a href="onepast.html">Two universes, one past</a><a href="lastlight.html">The last light of a black hole</a><a href="carter.html">Carter’s constant</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="limits.html">Where the equations give out</a><a href="flip.html">The flip and the two hands of light</a><a href="flux.html">The flux and the golden ladder</a><a href="heat.html">Time fixes heat</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="turok.html">Boyle and Turok</a><a href="penrose.html">Penrose</a></div><div><strong>The forces</strong><a href="yangmills.html">The Yang–Mills gap</a><a href="plaquette.html">A prime is a plaquette</a><a href="strings.html">Strings and M-theory</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a></div><div><strong>The chapters in full</strong><a href="runaway.html">Fifteen prisoners and a runaway</a><a href="quarks.html">The quarks of chapter 7</a><a href="thesis5.html">Chapter 5 in full: the Brandt Hamiltonian</a><a href="thesis7.html">Chapter 7 in full: the mass spectrum</a><a href="thesis8.html">Chapter 8 in full: the gauge group</a><a href="thesis10.html">Chapter 10 in full: the Lagrangian</a><a href="chain.html">The derivation chain, in Lean</a><a href="icosian.html">The icosians and ABC stacking</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Nine questions</p><p><span class="vk vk-now">Current</span>The chapter as one story. <b>Proved:</b> the law 3 − B is the sum of the differences between neighbours; fifteen notes, two of them golden, on the two pairs Frobenius swaps; at every prime level all notes but the stillness lie between √2 − 1 and √2 + 1; Dirac’s operator on curves and roads is its square root. <b>The chapter’s readings:</b> that the stillness is light and the gap is weight. Live: lift a curve, play its notes, change the road between the twins, grow the net, stop it when it is flat.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>:root{--gold:#b98300} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--gold:#f0bd3a}} :root[data-theme="dark"]{--gold:#f0bd3a} .stage{margin-bottom:16px} .big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px} .num{font-family:var(--mono);font-size:clamp(17px,2.6vw,26px);text-align:center;margin:12px 0}
+.say{font-size:15px;min-height:3.1em;margin-bottom:12px} .stage.even{grid-template-columns:1fr 1fr} .tap{cursor:pointer;touch-action:manipulation} @media (max-width:820px){.stage,.stage.even{grid-template-columns:minmax(0,1fr)}} .stage>.chart{min-width:0} .ctl label input[type=range]{width:min(420px,52vw)}</style>
+<section id="ask-s">
+  <h2>Why does anything move?</h2>
+  <p class="lead">Drop a stone into a pond. A ring goes out from it, but no water goes with the ring. Each bit of water only goes down and up.</p>
+  <p class="big">So what is it that travels? A difference. The water here stands a little lower than the water beside it, and that is the whole reason that either of them moves. If the pond were level everywhere it would be still, and it would stay still for ever.</p>
+  <p class="big"><a href="thesis4.html">Chapter 4</a> took space apart and was left with a net: fifteen curves that belong to the prime 167, with three roads out of each. A net is not yet a world, because nothing happens in it. Chapter 5 gives it a law of motion. It is the law of the pond.</p>
+</section>
+
+<section id="go-s">
+  <p class="step">One. Let go</p>
+  <h2>It moves because its neighbours differ</h2>
+  <p class="big">Here is the net, seen from the side. Each ball is a curve, and it can go up and down. Each road is a way to step from one curve to another (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/Wires2.lean">isogeny_graph</a>). Press a ball, and it is lifted and let go.</p>
+  <div class="stage"><div class="chart"><canvas id="w1" class="tap" role="img" aria-label="a wave walking on the network of fifteen curves"></canvas></div>
+    <div class="chart"><h4>What the lifted curve feels</h4><div class="cap">Its own height, and the heights at the ends of its three roads</div><canvas id="w2" role="img" aria-label="the height of one curve and of its three neighbours"></canvas><h4 style="margin-top:12px">Its height, as time goes by</h4><canvas id="w3" role="img" aria-label="height against time"></canvas></div></div>
+  <div class="ctl"><button id="g-far">Lift the far end</button><button id="g-one">Lift another</button><button id="g-all">Lift them all</button><button id="g-hold">Hold</button></div>
+  <p class="say" id="gs"></p>
+  <p class="big">The law is short. A curve looks along its three roads and takes the difference in height each time. Add the three up: that is how hard it is pulled. The chapter calls this rule <span class="mono">H</span>. If <span class="mono">B</span> is the table of roads, it is</p>
+  <p class="num">H = 3 − B</p>
+  <p class="big">and it is nothing but those differences (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">brandt_dstar_mul_incid</a>). There is no rubbing in it, so the net never comes to rest. Two of the curves have fewer roads coming in than going out. They are also lighter than the rest, by just as much as keeps the pulls fair (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/Wires2.lean">network_shape</a>).</p>
+  <p class="big">Now press “Lift them all”. Every curve stands high, and nothing happens (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/FrameworkPorts.lean">photon_zero_energy</a>). Nothing ever will. Only the level net is still (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/DiracKernel.lean">ker_dE</a>), and it does not matter how high it stands. The chapter reads this stillness as light: the one thing in the net that carries no difference.</p>
+</section>
+
+<section id="hear-s">
+  <p class="step">Two. Listen</p>
+  <h2>Fifteen notes and no others</h2>
+  <p class="big">The net looks as if it does as it likes. It does not. Whatever you lift, its motion is a handful of pure swings laid on top of each other, each one keeping its own time. There are fifteen of them, and the first does not swing at all: that is the stillness (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh4/CharPoly.lean">charpoly_roots</a>).</p>
+  <p class="big">Lift a curve, and see which notes you get. Press a strip to silence it.</p>
+  <div class="ctl"><button id="h-play">Play what you see</button><button id="h-stop" disabled>Stop</button><button id="h-all">All the notes</button><button id="h-gold">Only the two gold ones</button></div>
+  <div class="stage even"><div class="chart"><h4>The net</h4><div class="cap">Made of the notes that are not silenced</div><canvas id="h1" class="tap" role="img" aria-label="the network moving by the chosen notes"></canvas><p class="say" id="hs"></p></div>
+    <div class="chart"><h4>The notes in it</h4><div class="cap">How fast each swings, and how far it moves the curve that you lifted</div><canvas id="h2" class="tap" role="img" aria-label="fifteen strips, one for each note"></canvas></div></div>
+  <p class="big">You can go round all the curves and you will not find a sixteenth. But two of the strips, the ones drawn in gold, are shy. On eleven of the fifteen curves they are perfectly flat (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh4/GoldenCore.lean">golden_off_cm</a>). You have to lift one of the other four to hear them.</p>
+  <p class="big">They have earned their colour. Each note comes from a number <span class="mono">λ</span>, and its speed is the square root of <span class="mono">3 − λ</span>. For these two <span class="mono">λ</span> is <span class="mono">1/φ</span> and <span class="mono">−φ</span>, where <span class="mono">φ = 1.618…</span> is the golden ratio. For the other twelve no formula exists, however many roots you allow in it. They are as tangled together as twelve numbers can be (<a class="mono" href="../../Vendor/Whole/Dec31/DedekindGalois/QbGalois.lean">galois_S12</a>).</p>
+</section>
+
+<section id="gold-s">
+  <p class="step">Three. Find the gold</p>
+  <h2>Two of the notes belong to twins</h2>
+  <p class="big">Every curve has a number for a name. Eleven of the names are plain whole numbers, counted round a clock of 167. The other four need a square root of minus one: <span class="mono">88 + 22i</span> and <span class="mono">88 − 22i</span>, <span class="mono">79 + 27i</span> and <span class="mono">79 − 27i</span>. They are two pairs of twins. Swap <span class="mono">i</span> for <span class="mono">−i</span> and each twin turns into the other, and the net cannot tell that you did it (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh5/Network.lean">frobenius_symmetry</a>).</p>
+  <p class="big">So lift one twin, and push the other down by the same amount.</p>
+  <div class="ctl"><button id="t-opp" aria-pressed="true">Opposite ways</button><button id="t-same">The same way</button><span style="width:8px"></span><span class="muted" style="font-size:13.5px">roads between the inner twins:</span><span id="t-s" style="display:inline-flex;gap:6px"></span></div>
+  <div class="stage even"><div class="chart"><h4>The net</h4><div class="cap">The four twins are ringed</div><canvas id="t1" role="img" aria-label="two pairs of twins moving, the other eleven curves still"></canvas><p class="say" id="ts"></p></div>
+    <div class="chart"><h4>The twins on their own, in a row</h4><div class="cap">The slow note above, the fast one below. At the right: which pair goes further, and how many times as far</div><canvas id="t2" role="img" aria-label="the two notes of the twins"></canvas></div></div>
+  <p class="big">Eleven curves never stir. If one of them has a road to a twin, it has a road to the other twin as well. One pulls up, one pulls down, and the two cancel, for ever. The twins have the two golden notes to themselves (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh5/Network.lean">golden_is_frobenius_odd</a>).</p>
+  <p class="big">And now you can see why the notes are golden. The four stand in a row, and in the middle one road runs from a twin to its own twin. Suppose the outer pair is at <span class="mono">x</span> and the inner at <span class="mono">y</span>. A step takes <span class="mono">x</span> to <span class="mono">y</span>. It takes <span class="mono">y</span> to <span class="mono">x − y</span>, and the <span class="mono">−y</span> is that middle road, since the twin at its other end is upside down. A pattern that keeps its shape under this must have <span class="mono">λ² = 1 − λ</span>, and that is the golden ratio’s own equation (<a class="mono" href="../../Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean">frobenius_odd_eigenvectors</a>).</p>
+  <p class="big">Take the road away and the gold is gone (<a class="mono" href="../../Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean">no_conjugate_edge_no_phi</a>). Put in a second one, and you get another number, <span class="mono">1 + √2</span> (<a class="mono" href="../../Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean">two_pair_odd_sector</a>). It was one road all along.</p>
+</section>
+
+<section id="big-s">
+  <p class="step">Four. Make it bigger</p>
+  <h2>It will not go lower</h2>
+  <p class="big">A long string has a deeper note than a short one. It is the same with a drum, a bell or a pond. Make the thing large enough, and its lowest note is as low as you please.</p>
+  <p class="big">There is a net like ours for every prime number, and the bigger the prime the bigger the net. This page builds them as you watch. Beside each is a plain ring with as many cells. Both are swinging at their lowest note.</p>
+  <div class="ctl"><label>prime <input id="b-p" type="range" min="0" max="10" step="1" value="0"><span id="b-v" class="mono"></span></label><button id="b-go">Grow</button><button id="b-167">Ours, 167</button></div>
+  <div class="stage even"><div class="chart"><h4>A ring, and a net</h4><div class="cap">The same number of cells, and three ways out of each. <span class="ax1">Up</span> and <span class="ax2">down</span></div><canvas id="b1" role="img" aria-label="a ring and an isogeny network, each at its lowest note"></canvas></div>
+    <div class="chart"><h4>Their notes</h4><div class="cap">Every dot is a note of one of the nets. The lowest of each is large. The line is the lowest note of the ring</div><canvas id="b2" role="img" aria-label="notes of each network against its size"></canvas></div></div>
+  <p class="say" id="bs"></p>
+  <p class="big">The ring sinks towards silence. The nets do not. At every prime there is, all the notes but the stillness lie between two walls:</p>
+  <p class="num">√2 − 1 &nbsp;and&nbsp; √2 + 1</p>
+  <p class="big">(<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh5/EveryLevel.lean">photon_first_every_level</a>). At 167 it is proved on the table itself (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/Wires.lean">cusp_gap</a>). And the lower wall is exactly in the right place. Some nets come as near to it as you like, and none goes through (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_isGLB</a>). This is Ramanujan’s bound, one of the deep theorems of the last century. You can see a little of why it might be so: in the ring the far side is far away, and in the net nothing is.</p>
+  <p class="big">So there is the stillness, and then a gap, and then the first note. A net like this has no slow motions, however large it grows. The chapter reads the gap as weight: even the lightest thing in the net costs something to stir.</p>
+</section>
+
+<section id="root-s">
+  <p class="step">Five. Take the root</p>
+  <h2>Half of it was on the roads</h2>
+  <p class="big">Each note’s speed was a square root, the root of <span class="mono">3 − λ</span>. That is odd, because the law itself has no root in it. Where does it come from?</p>
+  <p class="big">Here is the net again, swinging with one note. Twice in every swing all the curves pass through the level at the same moment. Stop it there.</p>
+  <div class="ctl"><button id="r-flat">Stop when it is flat</button><button id="r-go">Go on</button><span style="width:8px"></span><button id="r-note" aria-pressed="true">One note</button><button id="r-gold">A golden note</button><button id="r-lift">Lift a curve</button><button id="r-loop">Send it round a loop</button></div>
+  <div class="stage"><div class="chart"><canvas id="r1" role="img" aria-label="the network with a flow along its roads"></canvas></div>
+    <div class="chart"><h4>Where it is</h4><div class="cap"><span class="ax1">On the curves</span>, and <span class="ax3">on the roads</span></div><canvas id="r2" role="img" aria-label="the share on the curves and the share on the roads, against time"></canvas><p class="say" id="rs"></p></div></div>
+  <p class="big">Every curve is level. There is no difference anywhere, so by the law there is no pull. And yet a moment later they are all moving. What is carrying it?</p>
+  <p class="big">A flow along the roads. Think of each curve as a tank. Where two tanks stand at different heights, a flow starts up in the road between them, and it goes on for a while after they are level. So there are two half-laws. The heights drive the flow, and the flow changes the heights. Do one and then the other and you have <span class="mono">H</span>, exactly (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">brandt_dirac_sq_vertex</a>). The step from curves to roads and back is its square root. What the one loses the other gains, to the last drop (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">brandt_triple</a>).</p>
+  <p class="big">In 1928 Dirac wanted the square root of the law for a free electron, and he found that there was none unless the electron had more parts than anyone had thought. Here it is the same. There is no root on the fifteen curves alone. You have to let in the roads. His electron then came with a mirror image, which turned out to be antimatter, and here too every note comes twice, once running forward and once back (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">grading_anticomm</a>).</p>
+  <p class="big">There is one more surprise. Press “Send it round a loop”. The flow goes round and round, no tank ever fills, and no curve ever hears of it. The roads have twenty-four silent patterns of their own, counting each road once in each direction, and with the stillness of the curves that makes twenty-five (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/DiracKernel.lean">dirac_zero_modes</a>).</p>
+</section>
+
+<section id="end-s">
+  <h2>Where this stands</h2>
+  <p class="big">Proved: the law is the sum of the differences; its fifteen notes; that two of them are golden, belong to the twins, and come from one road; the walls at <span class="mono">√2 − 1</span> and <span class="mono">√2 + 1</span>, at every prime; and the square root, with the roads in it.</p>
+  <p class="big">The chapter’s readings: that the net is what the world is made of, and <span class="mono">H</span> its energy; that the stillness is light, the twins are the left and right hands of a particle, and the other twelve notes are matter. On this page <span class="mono">H</span> was the stiffness of a net. In <a href="thesis11.html">chapter 11</a> the same <span class="mono">H</span> drives a quantum state.</p>
+  <p class="big">What it owes: a bridge from this root of Dirac’s kind to Dirac’s own electron, with its charge. And why 167. The chapter lists six things that the right prime should have. Five of them are proved to hold at 167 and to fail at its neighbour 163 (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/VacuumPrime.lean">vacuum_prime_conditions</a>), but that these six are the right ones to ask for is a choice.</p>
+  <p class="big">The rest of the chapter, section by section, is on <a href="thesis5.html">its own page</a>. Next: <a href="thesis6.html">chapter 6</a>, where the same table is asked a question, and answers 137.</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/Wires2.lean">isogeny_graph</a></td><td>Items 6, 9: the network is the supersingular 2-isogeny graph at 167, and the thesis&#x27;s matrix is the tree&#x27;s.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/Wires2.lean">network_shape</a></td><td>Items 10, 12, 18, 31, 33, 34, 176: the shape of the network.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">brandt_dstar_mul_incid</a></td><td>§5.5.10: d*d = 3I − B₂(167) = H. The chapter&#x27;s Hamiltonian is the weighted Laplacian of the 2-isogeny network.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">brandt_dirac_sq_vertex</a></td><td>𝒟² on the vertex block is H.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">brandt_triple</a></td><td>The triple at 167: 𝒟 odd, self-adjoint for the weighted product, commuting with the real structure, with the first-order condition.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean">grading_anticomm</a></td><td>γ𝒟 = −𝒟γ: the Dirac operator is odd.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/FrameworkPorts.lean">photon_zero_energy</a></td><td>H167 *ᵥ (fun _ =&gt; 1) = (fun _ =&gt; 0)</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/DiracKernel.lean">ker_dE</a></td><td>ker d is the photon line.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/DiracKernel.lean">dirac_zero_modes</a></td><td>The chapter&#x27;s count, as the sum of the two kernels: 1 + 24 = 25, on 15 + 38 = 53 dimensions.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh4/CharPoly.lean">charpoly_roots</a></td><td>The fifteen eigenvalues of B₂(167), with multiplicity: 3, the golden pair and the twelve roots of Q_b.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh4/GoldenCore.lean">golden_off_cm</a></td><td>The golden vectors vanish on the four CM cells 0, 11, 12, 14 and live on {4, 6, 7, 8}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/DedekindGalois/QbGalois.lean">galois_S12</a></td><td>Gal(Q_b) ≅ S₁₂.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh5/Network.lean">frobenius_symmetry</a></td><td>Frobenius is a symmetry of the operator.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh5/Network.lean">golden_is_frobenius_odd</a></td><td>The golden sector is the Frobenius-odd sector: the two golden vectors change sign under Frobenius, B167 acts on them as (x, y) ↦ (y, x − y) up to sign, and B² + B − 1 kills both.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean">frobenius_odd_eigenvectors</a></td><td>Its eigenvectors: (φ, 1) with eigenvalue 1/φ = φ − 1 and (1 − φ, 1) with eigenvalue −φ. The amplitude on the outer pair is φ, resp. −1/φ, times that on the inner pair.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean">no_conjugate_edge_no_phi</a></td><td>Without the edge joining a cell to its Frobenius conjugate the hop is (x, y) ↦ (y, x), which squares to the identity: eigenvalues ±1, no φ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean">two_pair_odd_sector</a></td><td>A two-pair odd sector has hop [[-c₁, x], [x, -c₂]], with cᵢ the number of edges joining a moved cell to its own conjugate and x the signed coupling of the pairs. Its characteristic polynomial is λ² + (c₁ + c₂) λ + (c₁ c₂ − x²); it is the golden λ² + λ − 1 when there is exactly one conjugate edge and x = ±1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/Wires.lean">cusp_gap</a></td><td>Items 212, 264: the Ramanujan band and the gap Δ₁₆₇ ≥ (√2 − 1)². Every eigenvalue λ of B₂(167) on a vector orthogonal to the masses (the cusp forms) has |λ| ≤ 2√2, so 3 − λ ≥ 3 − 2√2 = (√2 − 1)²: the network&#x27;s mass gap above the photon.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh5/EveryLevel.lean">photon_first_every_level</a></td><td>At every prime level the photon condenses first and no other mode condenses at a real hopping.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_isGLB</a></td><td>(√ℓ − 1)² is the greatest lower bound of the ℓ-gaps of the supersingular tower.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh5/VacuumPrime.lean">vacuum_prime_conditions</a></td><td>Theorem 1.6.L, the conditions that are theorems here (C1, C2, C3, C5, C6), each true at 167 and false at 163: p ≡ 11 (mod 12) (163 ≡ 7); h(−167) = 11, h(−163) = 1 (as 12H); the golden factor at 167 and not at 163; genus 14 against 13; tr T₆₄ = 144 against 117. The Brandt dimensions are 15 and 14.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="thesis4.html">4. What is space made of?</a></span><span><small>Next</small><a href="thesis6.html">6. Why 137?</a></span></nav>
+<footer>Generated by <span class="mono">scripts/chapter5view.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/chapter5.axioms.out</span>. The pictures are computed in this page from the definitions in the Lean.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"B":[[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,1,0,1,0,0,0],[0,1,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,1,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,1,0,0,0,1,0,0,0,0],[0,0,0,1,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,1,0,0,0,0,1,0],[0,0,0,0,1,0,0,1,0,0,0,0,0,1,0],[0,0,1,0,0,0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,0,1,0,0,0,0,1],[0,0,3,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,2,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,0,0,1,1]],"xy":[[0.201,1.0],[0.3193,0.7694],[0.22,0.4968],[0.5489,0.8463],[0.7801,0.8105],[0.6552,0.4433],[0.6746,0.649],[0.9033,0.5298],[1.0,0.6995],[0.3426,0.241],[0.5796,0.2185],[0.0,0.481],[0.2401,0.0],[0.984,0.348],[0.8075,0.1384]]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const n = 15, R = [...Array(n).keys()], B = D.B, PHI = (1 + Math.sqrt(5)) / 2, TAU = 2 * Math.PI, sgn = (x, k = 2) => (x < -.5 * 10 ** -k ? '−' : '') + Math.abs(x).toFixed(k);
+// weights: detailed balance m_i B_ik = m_k B_ki, 6 on an ordinary curve
+const m = Array(n).fill(0); m[1] = 6; for (let go = true; go;){ go = false; for (const i of R) for (const k of R) if (m[i] && !m[k] && B[i][k]){ m[k] = m[i] * B[i][k] / B[k][i]; go = true; } } const M = m.reduce((a, b) => a + b, 0);
+// notes: eigenvectors U[k] of B with Σ m U U = 1, λ falling; pitch W[k] = √(3 − λ)
+const [LAM, U] = (() => { const A = R.map(i => R.map(k => Math.sqrt(m[i] / m[k]) * B[i][k])), V = R.map(i => R.map(k => +(i === k))); for (let s = 0; s < 60; s++) for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ if (Math.abs(A[p][q]) < 1e-15) continue; const h = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(h || 1) / (Math.abs(h) + Math.sqrt(1 + h * h)), c = 1 / Math.sqrt(1 + t * t), z = t * c; for (const X of [A, V]) for (let k = 0; k < n; k++){ const a = X[k][p], b = X[k][q]; X[k][p] = c * a - z * b; X[k][q] = z * a + c * b; } for (let k = 0; k < n; k++){ const a = A[p][k], b = A[q][k]; A[p][k] = c * a - z * b; A[q][k] = z * a + c * b; } } const o = R.slice().sort((a, b) => A[b][b] - A[a][a]); return [o.map(i => A[i][i]), o.map(j => R.map(i => V[i][j] / Math.sqrt(m[i])))]; })();
+const W = LAM.map(l => Math.sqrt(Math.max(0, 3 - l))), GOLD = R.filter(k => Math.abs(LAM[k] ** 2 + LAM[k] - 1) < 1e-9), TW = [4, 8, 7, 6], ROADS = R.flatMap(i => R.filter(k => k > i && B[i][k]).map(k => [i, k]));
+const lift = f0 => U.map(u => R.reduce((s, i) => s + m[i] * u[i] * f0[i], 0)), only = i => R.map(k => +(k === i)), at = (c, t, on) => R.map(i => R.reduce((s, k) => s + (on && !on[k] ? 0 : c[k] * Math.cos(W[k] * t) * U[k][i]), 0));
+const waysOut = i => R.flatMap(k => Array(B[i][k]).fill(k));
+// a canvas drawn in the page's own pixels, so its words keep their size on a phone
+const fit = (id, ratio, lo = 0, hi = 9999) => { const c = $(id), w = Math.max(200, c.clientWidth), h = Math.round(Math.min(hi, Math.max(lo, w * ratio))), d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)){ c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineJoin = 'round'; return [g, w, h]; };
+const word = (g, s, x, y, c = '--muted', al = 'left', f = 13) => { g.fillStyle = css(c); g.font = f + 'px ' + css('--sans'); g.textAlign = al; g.fillText(s, x, y); }, SEEN = id => { const s = {on: false}; new IntersectionObserver(e => { s.on = e[0].isIntersecting; }).observe($(id)); return s; }, press = (ids, on) => ids.forEach(i => $(i).setAttribute('aria-pressed', i === on));
+const rest = (w, h) => D.xy.map(([x, y]) => [w * (.07 + .86 * x), h * (.25 + .62 * y)]), near = (id, e) => { const c = $(id), r = c.getBoundingClientRect(), P = rest(r.width, r.height), x = e.clientX - r.left, y = e.clientY - r.top; return R.reduce((b, i) => Math.hypot(P[i][0] - x, P[i][1] - y) < Math.hypot(P[b][0] - x, P[b][1] - y) ? i : b, 0); };
+// the net from the side: f the heights, o.flow the flow on each road, o.ring the curves to ring, o.mid the number of roads between 7 and 8
+function net(id, f, o = {}){ const [g, w, h] = fit(id, .66, 250, 560), P = rest(w, h), H = h * (o.amp || .2), r0 = Math.max(6, Math.min(13, w / 58)), Q = P.map(([x, y], i) => [x, y - H * f[i]]); g.strokeStyle = css('--line'); g.lineWidth = 1; g.globalAlpha = .8; for (const [i, k] of ROADS){ g.beginPath(); g.moveTo(...P[i]); g.lineTo(...P[k]); g.stroke(); } g.globalAlpha = 1;
+  R.forEach(i => { if (Math.abs(f[i]) < .004) return; g.strokeStyle = css('--muted'); g.globalAlpha = .35; g.beginPath(); g.moveTo(...P[i]); g.lineTo(...Q[i]); g.stroke(); g.globalAlpha = 1; });
+  ROADS.forEach(([i, k], e) => { const c = i === 7 && k === 8 && o.mid !== undefined ? o.mid : Math.max(B[i][k], B[k][i]), dx = Q[k][0] - Q[i][0], dy = Q[k][1] - Q[i][1], l = Math.hypot(dx, dy) || 1; g.strokeStyle = css(o.mid !== undefined && i === 7 && k === 8 ? '--gold' : '--muted'); g.lineWidth = o.mid !== undefined && i === 7 && k === 8 ? 2.6 : 1.7; for (let s = 0; s < c; s++){ const z = (s - (c - 1) / 2) * 5; g.beginPath(); g.moveTo(Q[i][0] - dy / l * z, Q[i][1] + dx / l * z); g.lineTo(Q[k][0] - dy / l * z, Q[k][1] + dx / l * z); g.stroke(); }
+    if (o.flow){ const v = o.flow[e], a = Math.min(1, Math.abs(v)); if (a > .01){ g.strokeStyle = css('--s3'); g.globalAlpha = Math.min(1, .25 + 1.3 * a); g.lineWidth = 2 + 9 * a; g.setLineDash([9, 13]); g.lineDashOffset = -(o.run[e] % 22); g.beginPath(); g.moveTo(...Q[i]); g.lineTo(...Q[k]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; } } });
+  R.forEach(i => { if (!B[i][i]) return; for (let s = 0; s < B[i][i]; s++){ g.strokeStyle = css('--muted'); g.lineWidth = 1.5; g.beginPath(); g.arc(Q[i][0] + (P[i][0] < w / 2 ? -1 : 1) * (r0 + 3 + 3 * s), Q[i][1] + 2, 6 + 3 * s, 0, 7); g.stroke(); } });
+  R.slice().sort((a, b) => P[a][1] - P[b][1]).forEach(i => { const r = r0 * (m[i] / 6) ** .33, a = Math.min(1, 1.6 * Math.abs(f[i])); g.fillStyle = css('--panel'); g.beginPath(); g.arc(...Q[i], r, 0, 7); g.fill(); g.fillStyle = css(f[i] > 0 ? '--s1' : '--s2'); g.globalAlpha = a; g.fill(); g.globalAlpha = 1; g.strokeStyle = css('--ink'); g.lineWidth = i === o.pick ? 3 : 1.4; g.stroke(); if (o.ring && o.ring.includes(i)){ g.strokeStyle = css('--gold'); g.lineWidth = 2.5; g.beginPath(); g.arc(...Q[i], r + 5, 0, 7); g.stroke(); } }); return Q; }
+const axis = (g, w, y) => { g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }, trace = (g, w, y, a, fn, t, span, c, lw = 2) => { g.strokeStyle = css(c); g.lineWidth = lw; g.beginPath(); const s0 = Math.max(0, t - span); for (let x = 0; x <= w; x += 1.5){ const s = t - span + span * x / w; if (s < s0) continue; g.lineTo(x, y - a * fn(s)); } g.stroke(); };
+// ---------- one: f″ = −Hf, lifted at one curve ----------
+const go = {c: lift(only(12)), i: 12, t: 0, run: !still, all: false}, ONE = [4, 11, 0, 2, 7, 13, 5, 10, 1, 9, 3, 14, 8, 6]; let oi = 0, said = 0;
+function g1(now){ const f = at(go.c, go.t); net('w1', f, {pick: go.all ? -1 : go.i, amp: .2}); const i = go.i, N = waysOut(i), v = N.map(k => f[k]), pull = v.reduce((s, x) => s + x - f[i], 0); { const [g, w, h] = fit('w2', .5, 150, 210), y0 = h * .62, a = h * .46, X = [.13, .4, .58, .76].map(x => x * w); axis(g, w, y0); [f[i], ...v].forEach((x, k) => { const bw = w * .1; g.fillStyle = css(x > 0 ? '--s1' : '--s2'); g.globalAlpha = k ? .55 : 1; g.fillRect(X[k], Math.min(y0, y0 - a * x), bw, Math.max(1.5, Math.abs(a * x))); g.globalAlpha = 1; }); word(g, 'itself', X[0] + w * .05, h - 6, '--muted', 'center'); word(g, N.filter(k => k === i).length ? 'its roads (' + N.filter(k => k === i).length + ' lead back to it)' : 'its three roads', w * .63, h - 6, '--muted', 'center'); const p = Math.max(-1, Math.min(1, pull / 2)), x = X[0] + w * .15; if (Math.abs(p) > .05){ g.strokeStyle = g.fillStyle = css('--ink'); g.lineWidth = 3; const yy = y0 - a * .8 * p; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, yy); g.stroke(); g.beginPath(); g.moveTo(x, yy - 8 * Math.sign(p)); g.lineTo(x - 6, yy + 2 * Math.sign(p)); g.lineTo(x + 6, yy + 2 * Math.sign(p)); g.fill(); } word(g, 'pull', x + 9, y0 - 4, '--muted'); }
+  { const [g, w, h] = fit('w3', .3, 90, 130); axis(g, w, h / 2); trace(g, w, h / 2, h * .44, s => R.reduce((z, k) => z + go.c[k] * Math.cos(W[k] * s) * U[k][i], 0), go.t, 26, '--s1'); }
+  if (now - said > 350 || !go.run){ said = now; $('gs').textContent = go.all ? 'All of them stand at 1.00. Not one is higher than its neighbour, so nothing pulls, and nothing moves.' : `It stands at ${sgn(f[i])}. Along its three roads it finds ${v.map(x => sgn(x)).join(', ')}. The differences add up to ${sgn(pull)}: ${Math.abs(pull) < .05 ? 'for a moment there is no pull.' : pull < 0 ? 'it is pulled down.' : 'it is pulled up.'}`; } $('w1').dataset.f = f.map(x => x.toFixed(6)).join(); }
+const lift1 = i => { go.i = i; go.c = lift(only(i)); go.t = 0; go.all = false; go.run = true; $('g-hold').textContent = 'Hold'; g1(1e9); said = 0; }; $('w1').onclick = e => lift1(near('w1', e)); $('g-far').onclick = () => lift1(12); $('g-one').onclick = () => lift1(ONE[oi++ % ONE.length]); $('g-all').onclick = () => { go.c = lift(Array(n).fill(1)); go.all = true; go.t = 0; said = 0; g1(1e9); }; $('g-hold').onclick = () => { go.run = !go.run; $('g-hold').textContent = go.run ? 'Hold' : 'Go on'; }; if (still) $('g-hold').textContent = 'Go on';
+// ---------- two: the same wave, note by note ----------
+const hr = {i: 4, c: lift(only(4)), t: 0, on: Array(n).fill(true)}; let AU = null; const share = k => hr.c[k] * U[k][hr.i];
+function h1(){ net('h1', at(hr.c, hr.t, hr.on), {pick: hr.i, amp: .2}); const [g, w, h] = fit('h2', 1.02, 420, 540), rh = (h - 8) / n, L = 58, RR = 52; R.forEach(k => { const y = 4 + rh * (k + .5), a = share(k), gold = GOLD.includes(k), c = gold ? '--gold' : k ? '--s1' : '--muted'; g.globalAlpha = hr.on[k] ? 1 : .22; g.save(); g.beginPath(); g.rect(L, y - rh / 2, w - L - RR, rh); g.clip(); g.translate(L, 0); axis(g, w - L - RR, y); trace(g, w - L - RR, y, rh * .47 * Math.min(1, Math.abs(a) < 1e-9 ? 0 : .12 + 2.4 * Math.abs(a)), s => Math.cos(W[k] * s), hr.t + 60, 24, c, gold ? 2.8 : 1.8); g.restore(); word(g, k ? W[k].toFixed(3) : 'still', L - 8, y + 4, gold ? '--gold' : '--ink', 'right'); word(g, Math.abs(a) < 1e-9 ? '0' : (100 * a).toFixed(a < .0995 ? 1 : 0) + '%', w - 4, y + 4, '--muted', 'right'); g.globalAlpha = 1; }); $('h2').dataset.s = R.map(share).join(); }
+function hsay(){ const gold = TW.includes(hr.i), off = hr.on.filter(x => !x).length, heard = R.filter(k => k && hr.on[k] && Math.abs(share(k)) > 1e-9).length; $('hs').textContent = !heard ? 'Nothing. The notes that you left on are not in this curve. Lift one of the four that stand close together in pairs, or turn the others back on.' : off ? `${heard} of its notes ${heard === 1 ? 'is' : 'are'} on.` : gold ? 'All fourteen notes are in it, and half of what you put in went into the two golden ones.' : 'Twelve notes are in it. The two golden ones are missing.'; }
+const lift2 = i => { hr.i = i; hr.c = lift(only(i)); hr.t = 0; hsay(); h1(); if (AU) play(); }; $('h1').onclick = e => lift2(near('h1', e)); $('h2').onclick = e => { const r = $('h2').getBoundingClientRect(), k = Math.floor((e.clientY - r.top - 4) / ((r.height - 8) / n)); if (k >= 0 && k < n){ hr.on[k] = !hr.on[k]; hsay(); h1(); if (AU) play(); } }; $('h-all').onclick = () => { hr.on.fill(true); hsay(); h1(); if (AU) play(); }; $('h-gold').onclick = () => { hr.on = R.map(k => GOLD.includes(k)); hsay(); h1(); if (AU) play(); };
+// pitch 1 is 275 Hz; the loudness of a note is its share
+function hush(){ if (AU){ const a = AU; AU = null; a.v.gain.cancelScheduledValues(a.x.currentTime); a.v.gain.setTargetAtTime(0, a.x.currentTime, .03); setTimeout(() => a.x.close(), 200); } $('h-stop').disabled = true; } function play(){ hush(); const X = window.AudioContext || window.webkitAudioContext; if (!X) return; const x = new X(), v = x.createGain(), t = x.currentTime + .03; v.gain.value = .5; v.connect(x.destination); R.forEach(k => { const a = Math.abs(share(k)); if (!k || !hr.on[k] || a < 1e-9) return; const o = x.createOscillator(), g = x.createGain(); o.frequency.value = 275 * W[k]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .01); g.gain.exponentialRampToValueAtTime(1e-4, t + 6); o.connect(g); g.connect(v); o.start(t); o.stop(t + 6.1); }); AU = {x, v}; $('h-stop').disabled = false; const me = AU; setTimeout(() => { if (AU === me) hush(); }, 6400); } $('h-play').onclick = play; $('h-stop').onclick = hush; addEventListener('pagehide', hush);
+// ---------- three: the twins, (x, y) ↦ (y, x − sy) ----------
+const tw = {s: 1, t: 0, same: false, c: null}, LS = s => [(-s + Math.sqrt(s * s + 4)) / 2, (-s - Math.sqrt(s * s + 4)) / 2];
+function t1(){ const L = LS(tw.s), w2 = L.map(l => Math.sqrt(3 - l)), u = L.map(l => { const z = 1 / Math.sqrt(1 + l * l); return [z, l * z]; }), x = u.reduce((a, v, k) => a + v[0] * v[0] * Math.cos(w2[k] * tw.t), 0), y = u.reduce((a, v, k) => a + v[0] * v[1] * Math.cos(w2[k] * tw.t), 0), f = tw.same ? at(tw.c, tw.t) : R.map(i => i === 4 ? x : i === 6 ? -x : i === 8 ? y : i === 7 ? -y : 0); net('t1', f, {ring: TW, mid: tw.s, amp: .17}); $('t1').dataset.f = f.map(z => z.toFixed(7)).join();
+  const [g, w, h] = fit('t2', .78, 300, 420), X = [.1, .32, .54, .76].map(q => q * w), nm = ['88 + 22i', '79 + 27i', '79 − 27i', '88 − 22i']; L.forEach((l, k) => { const y0 = h * (k ? .71 : .25), a = h * .15, big = Math.max(1, Math.abs(l)), c = Math.cos(w2[k] * tw.t), A = [1 / big, l / big, -l / big, -1 / big], q = A.map(z => y0 - a * z * c); axis(g, w * .86, y0); g.strokeStyle = css('--muted'); g.lineWidth = 1.8; [[0, 1], [2, 3]].forEach(([p, r]) => { g.beginPath(); g.moveTo(X[p], q[p]); g.lineTo(X[r], q[r]); g.stroke(); }); g.strokeStyle = css('--gold'); g.lineWidth = 2.6; for (let s = 0; s < tw.s; s++){ const z = (s - (tw.s - 1) / 2) * 5; g.beginPath(); g.moveTo(X[1], q[1] + z); g.lineTo(X[2], q[2] + z); g.stroke(); } A.forEach((z, p) => { g.strokeStyle = css('--muted'); g.globalAlpha = .45; g.lineWidth = 1; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(X[p], y0 - a * z); g.lineTo(X[p], y0 + a * z); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = css('--panel'); g.beginPath(); g.arc(X[p], q[p], 10, 0, 7); g.fill(); g.fillStyle = css(z * c > 0 ? '--s1' : '--s2'); g.globalAlpha = Math.min(1, .15 + 1.2 * Math.abs(z * c)); g.fill(); g.globalAlpha = 1; g.strokeStyle = css('--ink'); g.lineWidth = 1.4; g.stroke(); }); const ra = Math.max(Math.abs(l), 1 / Math.abs(l)); word(g, ra.toFixed(3) + '×', w - 4, y0 - 2, '--gold', 'right', 16); word(g, ra < 1.0001 ? 'alike' : Math.abs(l) < 1 ? 'outer' : 'inner', w - 4, y0 + 16, '--muted', 'right', 12); }); nm.forEach((s, p) => word(g, w < 420 ? s.replace(/ /g, '') : s, X[p], h - 8, '--muted', 'center', w < 420 ? 11 : 13)); $('t2').dataset.l = L.join(); }
+function tsay(){ const r = Math.max(...LS(tw.s).map(Math.abs)); $('ts').textContent = tw.same ? 'Lifted the same way, they pull on everybody, and the whole net is soon awake. The golden notes are not in it.' : tw.s === 1 ? 'One road between the inner twins, as it is at 167. The other eleven do not move. Look at the numbers on the right: 1.618.' : tw.s === 0 ? 'No road between the inner twins. Outer and inner now go equally far, and there is no gold.' : `${tw.s === 2 ? 'Two' : 'Three'} roads between the inner twins. The number is now ${r.toFixed(3)}, which is ${tw.s === 2 ? '1 + √2' : '(3 + √13)/2'}.`; [...$('t-s').children].forEach((b, k) => b.setAttribute('aria-pressed', k === tw.s)); press(['t-opp', 't-same'], tw.same ? 't-same' : 't-opp'); }
+$('t-s').innerHTML = ['none', 'one', 'two', 'three'].map(s => `<button>${s}</button>`).join(''); [...$('t-s').children].forEach((b, k) => { b.onclick = () => { tw.s = k; tw.same = false; tw.t = 0; tsay(); t1(); }; }); $('t-opp').onclick = () => { tw.same = false; tw.t = 0; tsay(); t1(); }; $('t-same').onclick = () => { tw.same = true; tw.s = 1; tw.t = 0; tw.c = lift(R.map(i => +(i === 4 || i === 6))); tsay(); t1(); };
+// ---------- four: the 2-isogeny network at any prime, from the roots of Φ₂(j, Y) over 𝔽_p² ----------
+const PR = (() => { const o = []; for (let p = 23; p <= 1511; p += 2){ let ok = true; for (let d = 3; d * d <= p; d += 2) if (p % d === 0){ ok = false; break; } if (ok) o.push(p); } return o; })(), CA = new Map();
+function build(p){ const mod = x => ((x % p) + p) % p, pw = (a, e) => { let r = 1; a = mod(a); while (e){ if (e & 1) r = r * a % p; a = a * a % p; e >>= 1; } return r; }, inv = a => pw(a, p - 2), rt = new Int32Array(p).fill(-1); for (let a = 0; a < p; a++) if (rt[a * a % p] < 0) rt[a * a % p] = a; let d = 2; while (rt[d] >= 0) d++; const mul = (x, y) => [mod(x[0] * y[0] + d * (x[1] * y[1] % p)), mod(x[0] * y[1] + x[1] * y[0])], add = (...t) => [mod(t.reduce((s, x) => s + x[0], 0)), mod(t.reduce((s, x) => s + x[1], 0))], sc = (c, x) => { c = mod(c); return [c * x[0] % p, c * x[1] % p]; }, half = inv(2);
+  const root = z => { const [a, b] = z; if (!b) return rt[a] >= 0 ? [rt[a], 0] : [0, rt[a * inv(d) % p]]; const s = rt[mod(a * a - d * (b * b % p))]; for (const e of [s, -s]){ const q = rt[mod(a + e) * half % p]; if (q > 0) return [q, b * inv(2 * q % p) % p]; } }, K = [-162000, 40773375, 8748000000, -157464000000000].map(mod), cub = j => { const j2 = mul(j, j); return [add(sc(-1, j2), sc(1488, j), [K[0], 0]), add(sc(1488, j2), sc(K[1], j), [K[2], 0]), add(mul(j2, j), sc(K[0], j2), sc(K[2], j), [K[3], 0])]; };
+  const steps = (j, y0) => { const [c2, c1, c0] = cub(j); if (!y0) for (let y = 0; y < p; y++) if ((((y + c2[0]) * y + c1[0]) % p * y + c0[0]) % p === 0){ y0 = [y, 0]; break; } const e1 = add(c2, y0), e0 = add(c1, mul(e1, y0)), s = root(add(mul(e1, e1), sc(-4, e0))); return [y0, sc(half, add(sc(-1, e1), s)), sc(half, add(sc(-1, e1), sc(-1, s)))]; };
+  let j = 0; for (; j < p; j++){ let a = 0, b = 0; if (j === 0) b = 1; else if (j === 1728 % p) a = 1; else { const k = j * inv(1728 - j) % p; a = 3 * k % p; b = 2 * k % p; } let s = 0; for (let x = 0; x < p; x++){ const v = ((x * x + a) % p * x + b) % p; s += v === 0 ? 0 : rt[v] >= 0 ? 1 : -1; } if (s === 0) break; }
+  const key = x => x[0] * p + x[1], V = [[j, 0]], ix = new Map([[key(V[0]), 0]]), par = [null], dep = [0], E = []; for (let i = 0; i < V.length; i++){ const S = steps(V[i], par[i] === null ? null : V[par[i]]); E.push(S.map(y => { const q = key(y); if (!ix.has(q)){ ix.set(q, V.length); V.push(y); par.push(i); dep.push(dep[i] + 1); } return ix.get(q); })); }
+  const N = V.length, mu = V.map(x => x[1] ? 1 : x[0] === 0 ? 1 / 3 : x[0] === 1728 % p ? 1 / 2 : 1), sq = mu.map(Math.sqrt), sm = Math.sqrt(mu.reduce((a, b) => a + b, 0)), S = x => x.map((_, i) => E[i].reduce((s, k) => s + sq[i] / sq[k] * x[k], 0));
+  // Lanczos on what is at right angles to the stillness, every step made orthogonal to all the earlier ones
+  const Q = [], al = [], be = [], orth = v => { for (let r = 0; r < 2; r++){ let s = v.reduce((a, x, i) => a + x * sq[i], 0) / (sm * sm); v = v.map((x, i) => x - s * sq[i]); for (const q of Q){ s = v.reduce((a, x, i) => a + x * q[i], 0); v = v.map((x, i) => x - s * q[i]); } } return v; }; let v = orth(V.map((_, i) => Math.sin(1 + 7.3 * i) + .3 * Math.cos(i * i))), nv = Math.sqrt(v.reduce((a, x) => a + x * x, 0)); v = v.map(x => x / nv); while (Q.length < N - 1){ Q.push(v); let u = S(v); al.push(u.reduce((a, x, i) => a + x * v[i], 0)); u = orth(u); nv = Math.sqrt(u.reduce((a, x) => a + x * x, 0)); if (nv < 1e-9 || Q.length === N - 1) break; be.push(nv); v = u.map(x => x / nv); }
+  const K2 = al.length, above = x => { let c = 0, q = 1; for (let i = 0; i < K2; i++){ q = al[i] - x - (i ? be[i - 1] ** 2 / q : 0); if (q === 0) q = 1e-300; if (q > 0) c++; } return c; }, ev = [...Array(K2).keys()].map(k => { let lo = -3.01, hi = 3.01; for (let s = 0; s < 46; s++){ const c = (lo + hi) / 2; above(c) > k ? lo = c : hi = c; } return (lo + hi) / 2; });
+  let y = Array(K2).fill(1); const th = ev[0] + 1e-10; for (let r = 0; r < 4; r++){ const c = [], z = []; for (let i = 0; i < K2; i++){ const q = al[i] - th - (i ? be[i - 1] * c[i - 1] : 0); c.push(i < K2 - 1 ? be[i] / q : 0); z.push((y[i] - (i ? be[i - 1] * z[i - 1] : 0)) / q); } for (let i = K2 - 2; i >= 0; i--) z[i] -= c[i] * z[i + 1]; const s = Math.sqrt(z.reduce((a, x) => a + x * x, 0)); y = z.map(x => x / s); } let f = V.map((_, i) => Q.reduce((a, q, k) => a + q[i] * y[k], 0) / sq[i]); const fm = Math.max(...f.map(Math.abs)); f = f.map(x => x / fm);
+  // places: the tree of first visits, drawn in rings round the first curve
+  const kids = V.map(() => []); par.forEach((q, i) => { if (q !== null) kids[q].push(i); }); const lv = Array(N).fill(0); for (let i = N - 1; i >= 0; i--) lv[i] = kids[i].length ? kids[i].reduce((a, k) => a + lv[k], 0) : 1; const th0 = Array(N), DM = Math.max(1, ...dep), pl = (i, a, b) => { const wd = b - a; th0[i] = (a + b) / 2; kids[i].forEach(k => { const c = a + wd * lv[k] / lv[i]; pl(k, a, c); a = c; }); }; pl(0, 0, TAU); let far = 0; for (let s = 0; s < N; s++){ const q = [s], e = Array(N).fill(-1); e[s] = 0; for (let h = 0; h < q.length; h++) for (const k of E[q[h]]) if (e[k] < 0){ e[k] = e[q[h]] + 1; q.push(k); } far = Math.max(far, e[q[N - 1]]); } return {p, N, E, f, far, xy: V.map((_, i) => [dep[i] / DM * Math.cos(th0[i]), dep[i] / DM * Math.sin(th0[i])]), w: ev.map(l => Math.sqrt(3 - l))}; }
+const get = p => { if (!CA.has(p)) CA.set(p, build(p)); return CA.get(p); }, bg = {k: 0, t: 0, grow: !still, last: 0}, ringW = N => 2 * Math.sin(Math.PI / N);
+function b1(){ const o = get(PR[bg.k]), [g, w, h] = fit('b1', w0('b1') < 430 ? 1.75 : .62, 260), tall = h > w, r = tall ? Math.min(w * .4, h * .205) : Math.min(w * .225, h * .4), C = tall ? [[w / 2, h * .24], [w / 2, h * .73]] : [[w * .25, h * .47], [w * .75, h * .47]], s = Math.max(2.2, Math.min(9, 46 / Math.sqrt(o.N))), dot = (x, y, a) => { g.fillStyle = css('--panel'); g.strokeStyle = css('--muted'); g.lineWidth = 1; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); g.stroke(); g.fillStyle = css(a > 0 ? '--s1' : '--s2'); g.globalAlpha = Math.min(1, Math.abs(a) * 1.25); g.beginPath(); g.arc(x, y, s * (1 + .25 * Math.abs(a)), 0, 7); g.fill(); g.globalAlpha = 1; }; g.strokeStyle = css('--line'); g.lineWidth = 1.5; g.beginPath(); g.arc(...C[0], r, 0, 7); g.stroke(); const cr = Math.cos(ringW(o.N) * bg.t), cn = Math.cos(o.w[0] * bg.t); for (let i = 0; i < o.N; i++){ const a = TAU * i / o.N; dot(C[0][0] + r * Math.sin(a), C[0][1] - r * Math.cos(a), Math.cos(a) * cr); } const P = o.xy.map(([x, y]) => [C[1][0] + r * x, C[1][1] + r * y]); g.strokeStyle = css('--muted'); g.lineWidth = 1; g.globalAlpha = o.N > 40 ? .35 : .6; o.E.forEach((e, i) => e.forEach(k => { if (k > i){ g.beginPath(); g.moveTo(...P[i]); g.lineTo(...P[k]); g.stroke(); } })); g.globalAlpha = 1; P.forEach(([x, y], i) => dot(x, y, o.f[i] * cn)); word(g, 'the ring: ' + ringW(o.N).toFixed(3), C[0][0], C[0][1] + r + 26, '--ink', 'center'); word(g, 'the net at ' + o.p + ': ' + o.w[0].toFixed(3), C[1][0], C[1][1] + r + 26, '--ink', 'center'); $('b1').dataset.w = o.w[0]; }
+const w0 = id => $(id).clientWidth;
+function b2(){ const [g, w, h] = fit('b2', .66, 260, 420), X = N => 40 + (w - 52) * N / 130, Y = v => h - 30 - (h - 46) * v / 2.6, lo = Math.SQRT2 - 1, hi = Math.SQRT2 + 1; g.fillStyle = css('--s3'); g.globalAlpha = .1; g.fillRect(40, Y(hi), w - 52, Y(lo) - Y(hi)); g.globalAlpha = 1; [lo, hi].forEach(v => { g.strokeStyle = css('--s3'); g.lineWidth = 2; g.beginPath(); g.moveTo(40, Y(v)); g.lineTo(w - 12, Y(v)); g.stroke(); }); word(g, '√2 + 1', w - 14, Y(hi) - 6, '--s3', 'right'); word(g, '√2 − 1', w - 14, Y(lo) + 16, '--s3', 'right'); axis(g, w, Y(0)); [0, 1, 2].forEach(v => word(g, v, 30, Y(v) + 4, '--muted', 'right')); [0, 25, 50, 75, 100, 125].forEach(N => word(g, N, X(N), h - 10, '--muted', 'center')); word(g, 'pitch', 4, 14); word(g, 'cells', w - 14, Y(0) - 6, '--muted', 'right');
+  g.strokeStyle = css('--s2'); g.lineWidth = 2.4; g.beginPath(); for (let N = 3; N <= 130; N++) g.lineTo(X(N), Y(ringW(N))); g.stroke(); const cur = PR[bg.k]; CA.forEach(o => { g.fillStyle = css('--s1'); g.globalAlpha = o.p === cur ? .9 : .16; o.w.slice(1).forEach(v => { g.beginPath(); g.arc(X(o.N), Y(v), 1.6, 0, 7); g.fill(); }); g.globalAlpha = 1; g.beginPath(); g.arc(X(o.N), Y(o.w[0]), o.p === cur ? 6.5 : 3, 0, 7); g.fill(); }); const o = get(cur); g.fillStyle = css('--s2'); g.beginPath(); g.arc(X(o.N), Y(ringW(o.N)), 6, 0, 7); g.fill(); $('b2').dataset.ok = [...CA.values()].every(o => o.w.every(v => v >= lo && v <= hi)); }
+function bsay(){ const o = get(PR[bg.k]); $('b-v').textContent = o.p; $('b-p').value = bg.k; $('bs').textContent = `At ${o.p} there are ${o.N} curve${o.N > 1 ? 's' : ''}. The net’s lowest note is ${o.w[0].toFixed(3)}. The ring’s is ${ringW(o.N).toFixed(3)}. The far side of the ring is ${Math.floor(o.N / 2)} step${o.N > 3 ? 's' : ''} away, and the far side of the net ${o.far}.`; }
+const bset = k => { bg.k = k; bsay(); b1(); b2(); }; $('b-p').max = PR.length - 1; $('b-p').oninput = () => { bg.grow = false; $('b-go').textContent = 'Grow'; bset(+$('b-p').value); }; $('b-go').onclick = () => { bg.grow = !bg.grow; if (bg.grow && bg.k === PR.length - 1) bg.k = 0; $('b-go').textContent = bg.grow ? 'Hold' : 'Grow'; }; $('b-167').onclick = () => { bg.grow = false; $('b-go').textContent = 'Grow'; bset(PR.indexOf(167)); }; if (bg.grow) $('b-go').textContent = 'Hold';
+// ---------- five: ω′ = df on the roads, f′ = −d*ω on the curves ----------
+const rt = {t: 0, run: !still, stop: null, mode: 'note', c: null, base: null, off: ROADS.map(() => 0), top: 1}, CUR = {'3-4': 1, '4-5': 1, '5-6': 1, '3-6': -1}, flowAt = (t, e) => { const [i, k] = ROADS[e]; if (rt.base) return rt.base[e]; let s = 0; for (const q of R) if (q) s += rt.c[q] * Math.sin(W[q] * t) / W[q] * (U[q][k] - U[q][i]); return s; }, shares = t => { const f = at(rt.c, t), a = R.reduce((s, i) => s + m[i] * f[i] ** 2, 0), b = ROADS.reduce((s, [i, k], e) => s + m[i] * B[i][k] * flowAt(t, e) ** 2, 0); return [a, b]; };
+function setR(mode){ rt.mode = mode; rt.t = 0; rt.stop = null; rt.base = null; rt.run = true; if (mode === 'lift') rt.c = lift(only(5)); else if (mode === 'loop'){ rt.c = Array(n).fill(0); rt.base = ROADS.map(([i, k]) => CUR[i + '-' + k] || 0); } else { const k = mode === 'gold' ? GOLD[0] : 1, z = Math.max(...U[k].map(Math.abs)); rt.c = R.map(q => q === k ? 1 / z : 0); rt.k = k; } if (mode !== 'lift') rt.t = 18; const s = shares(0); rt.sum = s[0] + s[1]; press(['r-note', 'r-gold', 'r-lift', 'r-loop'], 'r-' + mode); r1(); }
+function r1(){ const f = at(rt.c, rt.t), q = ROADS.map((_, e) => flowAt(rt.t, e)); net('r1', f, {flow: q.map(x => -x * .8), run: rt.off, amp: .17}); const [a, b] = shares(rt.t); { const [g, w, h] = fit('r2', .5, 170, 240), span = 16, y = v => 6 + (h - 12) * (1 - v); g.fillStyle = css('--s3'); g.globalAlpha = .3; const x0 = Math.max(0, w * (1 - rt.t / span)); g.fillRect(x0, 6, w - x0, h - 12); g.globalAlpha = 1; g.fillStyle = css('--s1'); g.globalAlpha = .75; g.beginPath(); g.moveTo(x0, y(0)); for (let x = x0; x <= w; x += 3) g.lineTo(x, y(shares(rt.t - span * (1 - x / w))[0] / rt.sum)); g.lineTo(w, y(a / rt.sum)); g.lineTo(w, y(0)); g.fill(); g.globalAlpha = 1; g.strokeStyle = css('--line'); g.strokeRect(.5, 6, w - 1, h - 12); } $('r1').dataset.s = [a, b, rt.sum].join();
+  $('rs').textContent = rt.mode === 'loop' ? 'It goes round and round. Nothing is on the curves, and nothing ever will be.' : !rt.run && rt.stop ? 'Stopped. Every curve is level, and all of it is on the roads.' : `${Math.round(100 * a / rt.sum)} parts in a hundred are on the curves, ${Math.round(100 * b / rt.sum)} on the roads.`; }
+$('r-note').onclick = () => setR('note'); $('r-gold').onclick = () => setR('gold'); $('r-lift').onclick = () => setR('lift'); $('r-loop').onclick = () => setR('loop'); $('r-go').onclick = () => { rt.run = true; rt.stop = null; }; $('r-flat').onclick = () => { if (rt.mode === 'lift' || rt.mode === 'loop') setR('note'); const w = W[rt.k], q = Math.ceil((w * (rt.t + .15) / Math.PI) - .5); rt.stop = Math.PI * (q + .5) / w; rt.run = true; if (still){ rt.t = rt.stop; rt.run = false; r1(); } };
+// ---------- the clock ----------
+const all = () => { g1(1e9); said = 0; h1(); t1(); b1(); b2(); r1(); }; setR('note'); if (still) rt.run = false; hsay(); tsay(); bsay(); all(); const V1 = SEEN('w1'), V2 = SEEN('h1'), V3 = SEEN('h2'), V4 = SEEN('t1'), V5 = SEEN('t2'), V6 = SEEN('b1'), V7 = SEEN('b2'), V8 = SEEN('r1'), V9 = SEEN('r2'); let last = 0, moved = !still; ['click', 'input'].forEach(e => addEventListener(e, () => { moved = true; }));
+const tick = now => { const d = Math.min(.05, (now - last) / 1000); last = now; if (V1.on && go.run){ go.t += 1.5 * d; g1(now); } if (moved){ if (V2.on || V3.on){ hr.t += 1.5 * d; h1(); } if (V4.on || V5.on){ tw.t += 1.7 * d; t1(); } if (V6.on || V7.on){ bg.t += 2.2 * d; if (bg.grow && now - bg.last > 330){ bg.last = now; const s = PR[bg.k] < 200 ? 1 : PR[bg.k] < 600 ? 2 : 5; bg.k = Math.min(PR.length - 1, bg.k + s); if (bg.k === PR.length - 1){ bg.grow = false; $('b-go').textContent = 'Grow'; } bsay(); b2(); } b1(); } }
+  if ((V8.on || V9.on) && rt.run){ rt.t += 1.3 * d; if (rt.stop && rt.t >= rt.stop){ rt.t = rt.stop; rt.run = false; } ROADS.forEach((_, e) => { rt.off[e] -= 90 * d * flowAt(rt.t, e); }); r1(); } requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(all, 120); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', all);
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

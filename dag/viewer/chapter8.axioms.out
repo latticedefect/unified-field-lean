@@ -1,0 +1,32 @@
+-- module Vendor/Whole/Dec30/ThesisCh8/Generations.lean 852897cfaf263cfa
+-- module Vendor/Whole/Dec30/ThesisCh8/Octonion.lean 3c2c255d93998df9
+-- module Vendor/Whole/Dec30/ThesisCh8/Roots.lean 7e0de7da76542dd3
+-- module Vendor/Whole/Dec31/ThesisCh8/Cell.lean ae85e96a1e07bcc9
+-- module Vendor/Whole/Dec31/ThesisCh8/Counts.lean 9727271c6586f898
+-- module Vendor/Whole/Dec31/ThesisCh8/DerOct.lean 9a3af413cd2d0095
+-- module Vendor/Whole/Dec31/ThesisCh8/Fano.lean b849d84afd88538c
+-- module Vendor/Whole/Dec31/ThesisCh8/Su3Stab.lean c64b633ee0d199b9
+'RH.ThesisCh8.Sept.nbr_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.invariant_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.trace_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.fano_is_pg22' depends on axioms: [propext]
+'RH.ThesisCh8.assoc_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.colour_complex_structure' depends on axioms: [propext, Quot.sound]
+'RH.ThesisCh8.colour_frame' depends on axioms: [propext]
+'RH.ThesisCh8.hurwitz_lines_meet_at_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.finrank_der' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.finrank_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.e7_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.adQ_in_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.stab_eq_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.colour_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.neutral_iff_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.gen16_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.one_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.su2L_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.exotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.singlet_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.charges_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26364 MB, largest Lean process 5667 MB, 3 s compiling, done

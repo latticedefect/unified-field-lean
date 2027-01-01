@@ -76,6 +76,7 @@ BODY = N.STORY + r'''
 svg .mv{transition:transform .9s cubic-bezier(.45,.05,.3,1)} .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}</style>
 <section class="story" id="ask">
   <h2>The question</h2>
+  <p class="lede"><b>New to this chapter? Read its story first: <a href="chapter8.html">Why these forces?</a></b> This page is the chapter in full, section by section.</p>
   <p>The forces of the Standard Model come from three groups of symmetries: SU(3) for colour, SU(2) for the weak force, U(1) for hypercharge. Nobody knows why these three. Chapter 8 of the thesis says they come out of the geometry of one cell: colour is what is left of the octonions’ symmetry once one direction, the time axis [111], is held fixed; the particles are read off the 240 shortest vectors of the lattice E₈; and the matter sits in the group F₄.</p>
   <p>The chapter is careful. It marks what is a theorem, what is a computation and what is an identification, and it lists what is missing: which direction is time, an actual SU(2) for the weak force, a real F₄, and whether its order-three colour permutation is the triality of so(8).</p>
   <p>This page takes those gaps one by one, with the tree’s own Lean: the E₈ roots and their counts, the octonions of the thesis and the 240 octavians, and four new files. Three of the gaps close at the level of roots. One claim of the chapter has to be turned round. At the end there is <a href="#whole">a table with every section of the chapter</a> and where it stands.</p>

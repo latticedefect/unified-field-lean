@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. What makes things heavy?</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>7. What makes things heavy?</h1>
+  <nav class="sec"><a href="#ask-s">The question</a><a href="#turn-s">Light comes home</a><a href="#door-s">The rest walk past</a><a href="#left-s">What is left over</a><a href="#lad-s">A ladder</a><a href="#trip-s">Round trips</a><a href="#luck-s">Could it be luck?</a><a href="#end-s">Where this stands</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="story.html">The whole story</a><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Nine questions</strong><a href="thesis4.html">4. What is space made of?</a><a href="chapter5.html">5. Why does anything move?</a><a href="thesis6.html">6. Why 137?</a><a href="chapter8.html">8. Why these forces?</a><a href="thesis9.html">9. How strong is the strong force?</a><a href="chapter10.html">10. Where does the line on the mug come from?</a><a href="thesis11.html">11. What happens when you look?</a><a href="thesis12.html">12. What is gravity?</a></div><div><strong>Numbers</strong><a href="themap.html">The map between two geometries</a><a href="integers.html">Meet the integers</a><a href="surfacewave.html">The wave on the modular surface</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="turntable.html">Every L-function on one turntable</a><a href="balance.html">The balance that never goes negative</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="shtuka.html">The shtuka over ℚ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="tau.html">Ramanujan’s τ</a><a href="density.html">Density functionals</a><a href="hodge.html">Hodge classes</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="collatz.html">The Collatz map</a></div><div><strong>Gravity</strong><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="universelight.html">The light a universe needs</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="relabel.html">Forget the axes</a><a href="onepast.html">Two universes, one past</a><a href="lastlight.html">The last light of a black hole</a><a href="carter.html">Carter’s constant</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="limits.html">Where the equations give out</a><a href="flip.html">The flip and the two hands of light</a><a href="flux.html">The flux and the golden ladder</a><a href="heat.html">Time fixes heat</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="turok.html">Boyle and Turok</a><a href="penrose.html">Penrose</a></div><div><strong>The forces</strong><a href="yangmills.html">The Yang–Mills gap</a><a href="plaquette.html">A prime is a plaquette</a><a href="strings.html">Strings and M-theory</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a></div><div><strong>The chapters in full</strong><a href="runaway.html">Fifteen prisoners and a runaway</a><a href="quarks.html">The quarks of chapter 7</a><a href="thesis5.html">Chapter 5 in full: the Brandt Hamiltonian</a><a href="thesis7.html">Chapter 7 in full: the mass spectrum</a><a href="thesis8.html">Chapter 8 in full: the gauge group</a><a href="thesis10.html">Chapter 10 in full: the Lagrangian</a><a href="chain.html">The derivation chain, in Lean</a><a href="icosian.html">The icosians and ABC stacking</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Nine questions</p><p><span class="vk vk-now">Current</span>The chapter as one story. <b>Proved:</b> only light stands still between steps 2 and 3; the golden wave stops short by exact amounts; what it leaves over at 197, 263 and 349; the trips 4, 50, 34. <b>The chapter’s readings:</b> that this is mass, and 34 × 54 the proton. Live: hands, a door, a ladder, trips, a test for luck.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px}
+.num{font-family:var(--mono);font-size:clamp(17px,2.8vw,28px);text-align:center;margin:12px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums} .num b{color:var(--s2)} .read{border-left:3px solid var(--s2);padding-left:14px}
+:root{--cr:#cf3f4a} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--cr:#f0747c}} :root[data-theme="dark"]{--cr:#f0747c}
+.ctl input[type=range]{width:min(260px,52vw)} .say{min-height:3.1em;font-size:15px;margin-bottom:14px} .stage{margin-bottom:14px} .stage .say{margin-bottom:0} table.sp{border-collapse:collapse;font:14px var(--mono);width:100%} table.sp td{padding:5px 8px 5px 0;border-top:1px solid var(--line)} table.sp td{white-space:nowrap} table.sp td:last-child{text-align:right;color:var(--muted)} @media (max-width:520px){table.sp{font-size:11px} .ctl input[type=range]{width:42vw}} .stage>.chart{min-width:0} .big span.mono{font-size:.97em}</style>
+<section id="ask-s">
+  <h2>What makes things heavy?</h2>
+  <p class="lead">Pick up a book. Nearly all of what you feel is protons and neutrons. A proton weighs as much as 1836 electrons, and a neutron a shade more. Light, which lets you see the book, weighs nothing at all.</p>
+  <p class="big">Why 1836? It goes back, in the end, to a list of about twenty numbers that physics has measured with enormous care and then written in by hand. Nobody knows why they are what they are.</p>
+  <p class="big">Chapter 7 wants to do without the list. It has the network of fifteen curves from <a href="thesis6.html">chapter 6</a>, and one idea about it. Light is what goes round and comes back exactly as it was. Mass is what does not. So at each step below, look for something that nearly closes, and ask by how much it misses.</p>
+  <p class="big">There is a trap on this road. With enough numbers in your pocket you can hit any target. The last step is about that. And where you see a bar beside a paragraph, it is what the chapter reads into the mathematics, not what has been proved.</p>
+</section>
+
+<section id="turn-s">
+  <p class="step">One. Set them turning</p>
+  <h2>Light comes home unchanged</h2>
+  <p class="big">A drum has tones. The network has fifteen. In one of them all the curves do the same thing, and the chapter takes that one for light.</p>
+  <p class="big">You can cross the network in steps of several sizes, and every tone answers each size in its own way. Compare two sizes. Give each tone a hand that turns by how far its two answers differ, once what light does is taken away. Now start the clock.</p>
+  <div class="ctl"><button id="tp">Pause</button><label>clock <input id="tc" type="range" min="0" max="12" step="0.01" value="0"><span id="tcv" class="mono"></span></label><span id="tq" class="ctl" style="margin:0"></span></div>
+  <div class="stage"><div class="chart"><h4>Fifteen tones, fifteen hands</h4><div class="cap">The blue one is light. Under each, how fast it turns</div><canvas id="hd" role="img" aria-label="fifteen hands turning at different rates, one standing still"></canvas></div>
+    <div class="chart"><h4>All the hands laid end to end</h4><div class="cap">How long that is, as the clock runs. Fifteen when they all agree</div><canvas id="zt" role="img" aria-label="length of the sum of the hands against time"></canvas></div></div>
+  <p class="say" id="ts"></p>
+  <p class="big">Light’s hand never moves. That is so for any two sizes of step, and for any network in which every curve has equally many ways out (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">photon_closed</a>). For sizes 2 and 3 no other hand stands still, and no mixture of them does either (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">kernel_is_photon</a>). Each of the others passes the top now and then (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Golden.lean">phase_closes_somewhere</a>). Only one never leaves it.</p>
+  <p class="big read">The chapter’s first thought was to read the length on the right as a mass, counted in electrons. The dashed lines are the up and the down quark. And yes, there are moments when the length is right. But it comes down from fifteen through nearly every value there is, so there always will be. The chapter found its moments by looking for them, sometimes letting the hands grow and fade as well, and says so.</p>
+  <p class="big">So do not ask when a wave looks right. Ask how near it can ever come.</p>
+</section>
+
+<section id="door-s">
+  <p class="step">Two. Aim for the door</p>
+  <h2>Everything else walks past</h2>
+  <p class="big">A tone is two waves running opposite ways. They cancel completely only if they meet in the right way, and you can draw that as a walk. You set out in a straight line. The door is one unit off. The two waves cancel when you are in the doorway.</p>
+  <div class="ctl"><button id="dl">Light</button><span class="muted">the golden wave, steps of size</span><button data-g="3">3</button><button data-g="5">5</button><button data-g="7">7</button><button id="dm" aria-pressed="false">its twin</button></div>
+  <div class="ctl"><label>or aim it yourself <input id="da" type="range" min="0" max="90" step="0.1" value="47"><span id="dav" class="mono"></span></label></div>
+  <div class="stage"><div class="chart"><canvas id="dr" role="img" aria-label="a straight walk that passes a door at some distance"></canvas></div>
+    <div class="chart"><h4>Distance from the door, squared</h4><div class="cap">Along the walk. At zero the two waves cancel</div><canvas id="dc" role="img" aria-label="squared distance along the walk"></canvas></div></div>
+  <p class="say" id="ds"></p>
+  <p class="big">Press Light. Its two waves keep to one line, straight at the door, and go through it one after the other (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">photon_condenses</a>). Nothing else here can. Every other wave keeps to a limit named after Ramanujan, and below that limit its line is tilted. It passes at a distance, and however long it walks the two waves never cancel (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">inside_never_condenses</a>). The nearest it gets, squared, is <span class="mono">sin²</span> of the tilt. How far along it was by then, squared, is <span class="mono">cos²</span> (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">depth_eq_sin_sq</a>).</p>
+  <p class="big">Two of the network’s waves, twins, belong to the golden ratio <span class="mono">φ = 1.618…</span> For them everything is exact (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/GoldenAngles.lean">golden_values</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/GoldenAngles.lean">golden_shares</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">golden_never_condenses</a>). Take how far along each was, squared. For one of them, at 7, it is <span class="mono">5φ²/28 = 0.4675</span>. For both, at 5, <span class="mono">1/20</span>. For the twin, at 3, <span class="mono">φ²/12 = 0.2182</span>.</p>
+  <p class="big read">Now look up how the quarks compare in weight. Up to down: 0.465, give or take 0.024. Down to strange: about 1/19.95. Charm to bottom: 0.2184, to within 0.0004. So three of the golden wave’s numbers are three of the quarks’ ratios, within what can be measured. Which number goes with which pair was chosen after looking. The same search on 1062 other waves never found three. Why these three belong here is not known. The quarks have <a href="quarks.html">a page of their own</a>.</p>
+</section>
+
+<section id="left-s">
+  <p class="step">Three. See if it fits</p>
+  <h2>What is left over</h2>
+  <p class="big">The golden wave belongs to the network at 167. Would it fit at another prime? There is a simple test. A tone <span class="mono">λ</span> is golden when <span class="mono">λ² + λ − 1</span> is zero. So put every tone of a network into that, and multiply the answers. One golden tone is enough to make the product zero. Otherwise something is left over.</p>
+  <div class="ctl" id="lv"></div>
+  <div class="ctl"><span class="muted">primes the chapter does not use</span><span id="lw" class="ctl" style="margin:0"></span></div>
+  <div class="chart"><canvas id="pb" role="img" aria-label="each tone placed on the curve y = x squared plus x minus 1"></canvas></div>
+  <p class="num" id="lp"></p>
+  <p class="say" id="lt"></p>
+  <p class="big">What is left is always a whole number (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/GoldenDet.lean">golden_det</a>, <a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">golden_remainders</a>). Light’s own tone is 3, and it misses by <span class="mono">9 + 3 − 1 = 11</span> in every network, so every leftover divides by 11 (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">remainder_norms</a>).</p>
+  <p class="big read">The chapter gives light the prime 167, the electron 197, the muon 263 and the tau 349. The leftovers are 0, then 319, then 142,351, then 7,684,864 (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/GoldenDet.lean">lepton_dets</a>). That is the right order: nothing, light, heavy, heaviest. It reads this as mass.</p>
+  <p class="big">It is only the order. The muon weighs 207 electrons, and its leftover is 446 times the electron’s. Try the other primes too. At 191 nothing is left, and no particle goes with it. At 269 there is more than at 263, and at 337 very little. The idea is a good one. It does not yet give a weight.</p>
+</section>
+
+<section id="lad-s">
+  <p class="step">Four. Climb</p>
+  <h2>A ladder, and who stands on it</h2>
+  <p class="big">For the weights themselves the chapter tries a ladder. The electron stands at the foot, and each rung is <span class="mono">φ</span> times as heavy as the one below. The muon comes out close to the eleventh rung, and the tau close to the seventeenth.</p>
+  <p class="big">Close is not on. Change the spacing and see whether <span class="mono">φ</span> is special.</p>
+  <div class="ctl"><label>each rung × <input id="lb" type="range" min="1.4" max="2" step="0.0001" value="1.618034"><span id="lbv" class="mono"></span></label><button id="lphi">φ</button><button id="lbet">Find a better one</button></div>
+  <div class="chart"><h4>The electron, the muon and the tau</h4><div class="cap">Weight runs from left to right, each mark ten times the last. The rungs are the thin lines</div><canvas id="ld" role="img" aria-label="rungs of a ladder against the masses of three leptons"></canvas></div>
+  <p class="say" id="ls"></p>
+  <p class="big">So a step of <span class="mono">φ</span> does well, and two others do better. The particles stand near its rungs, the muon 4% above one and the tau nearly 3% below. The chapter has an equation that moves them to the right places, and it admits that one number in it, for the tau, was set with the answer in view.</p>
+  <p class="big">And yet the ladder is real. It is somewhere else. The golden wave has a partner, a list of numbers <span class="mono">c(1), c(2), c(3), …</span> found by way of a theorem of Kohnen. It answers to steps of size 3 just as the golden wave does (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">hecke_3</a>). Run through it.</p>
+  <div class="ctl"><button id="kp">Run</button><label>n <input id="kn" type="range" min="1" max="199" step="1" value="43"></label></div>
+  <div class="chart"><h4>c(n), for n up to 199</h4><div class="cap">Height is size, in golden rungs. The row at the bottom is for the zeros</div><canvas id="kc" role="img" aria-label="coefficients on the golden ladder"></canvas></div>
+  <p class="say" id="ks"></p>
+  <p class="big">Most are zero, and there are rules for when (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">plus_space</a>, <a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">inert_zero</a>). Forty are not. Of those, thirty-six stand on a rung exactly: <span class="mono">1</span>, <span class="mono">φ</span>, <span class="mono">φ²</span> and so on, or one over them, up to a sign. The other four are 2 and <span class="mono">√5</span> (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">norms_below_200</a>). By a theorem of Gross, Kohnen and Zagier these numbers count: one point on a certain surface, multiplied by <span class="mono">φ</span> again and again.</p>
+  <p class="big">There is a golden ladder with someone standing on its rungs, and they are points, not particles. What the one has to do with the other is a question the chapter leaves open.</p>
+</section>
+
+<section id="trip-s">
+  <p class="step">Five. Go round</p>
+  <h2>Heavy things are round trips</h2>
+  <p class="big">The proton is another matter. It is far too heavy to be a wave that nearly closed. It is made of three quarks that cannot be pulled apart, and the chapter says: then look for things in the network that are tied in a loop.</p>
+  <p class="big">Set three of the fifteen curves aside. The other twelve can be painted in three colours so that no step joins two of the same colour (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/QuarkDynkin.lean">colour_proper</a>). Now count trips that end where they began.</p>
+  <div class="ctl" id="tk"></div>
+  <div class="stage"><div class="chart"><canvas id="tr" role="img" aria-label="a walker making closed trips on the coloured network"></canvas></div>
+    <div class="chart"><h4>Trips that come home</h4><canvas id="tt" role="img" aria-label="how many closed trips of each length"></canvas><p class="say" id="tw"></p></div></div>
+  <p class="big">There are 4 trips of one step, 50 of two, and 34 of three (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Backbones.lean">walk_counts</a>). Most of the 34 are dull: waiting at a loop, or stepping out and back. Only six really go round. All six are the same triangle, from each of its corners and in both directions, and its corners are red, green and blue. They have to be. No step joins two of a colour, so a round trip of three must use all three.</p>
+  <p class="big read">It is a pretty picture of why nobody has seen a quark alone. One colour has nowhere to go. Three can go round.</p>
+  <p class="big read">Then the chapter multiplies. The trips of three, times the trips of one and two together:</p>
+  <p class="num">34 × (4 + 50) = <b>1836</b></p>
+  <p class="big">(<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Backbones.lean">proton_backbone</a>, <a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Backbones.lean">orbit_b_values</a>). A proton weighs 1836.15 electrons. Nobody has shown why the thing to do with these counts is to multiply them. But look at the size of that number, and then ask the next question.</p>
+</section>
+
+<section id="luck-s">
+  <p class="step">Six. Be careful</p>
+  <h2>Could it be luck?</h2>
+  <p class="big">The chapter makes other weights the same way. The pion is <span class="mono">278 − 5</span>. The Z is <span class="mono">50 + 47</span> protons, and the Higgs is <span class="mono">144 − 11</span>. How hard is that? Take the counts 4, 50, 34, 278, 54 and 144 and the small numbers 3, 5, 7, 11 and 47 that the chapter likes. Add, subtract or multiply any two. Here is every whole number you can make. Touch one.</p>
+  <div class="ctl"><button id="u2" aria-pressed="true">two at a time</button><button id="u3" aria-pressed="false">allow a third</button><span id="up" class="ctl" style="margin:0"></span></div>
+  <div class="chart"><div class="cap">Each row is 300 numbers. A filled place can be made</div><canvas id="st" style="cursor:pointer" role="img" aria-label="which whole numbers up to 2100 can be made from the counts"></canvas></div>
+  <p class="say" id="us"></p>
+  <p class="big">Down among the small numbers about one in three can be made, so the pion, the Z and the Higgs prove little. Up at 1836 it is lonely. Of the 367 numbers nearest to it, three can be made. Then allow a third count, as the neutron’s <span class="mono">34 × 54 + 3</span> needs, and a quarter of them can.</p>
+  <p class="big">The chapter goes further. It adds eight digits after the whole number, in base 240, and matches the measured weights to eight or nine figures. That sounds like the best part. Try it on a number that means nothing.</p>
+  <div class="ctl" id="sb"></div>
+  <div class="chart" style="max-width:760px"><div id="sp"></div></div>
+  <p class="say" id="ss"></p>
+  <p class="big">Digits can spell anything. Once eight sums of the digits are fixed, the digits are fixed (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Digits.lean">digits_forced</a>). But nothing in the network says what those sums must be. In the Lean they are worked out from the digits, and not the other way round (<a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Digits.lean">proton_constraints</a>). For all three particles here the chapter’s first two digits are the two you see. For the proton the next six do not help: they end at 1836.1526709, and the measured number is 1836.1526734.</p>
+  <p class="big">The chapter also tested one of its own patterns, sums between pairs of particles. Twelve of sixty-six came out special. Chance would have given about fourteen. It printed that.</p>
+  <p class="big">So throw away the digits, and the small numbers. What is left is 1836, a triangle in three colours, and a wave that stops short by the right amounts.</p>
+</section>
+
+<section id="end-s">
+  <h2>Where this stands</h2>
+  <p class="big">Proved: light’s hand stands still, and between sizes 2 and 3 it is the only one. Every other wave walks past the door, and the golden one by exact amounts. The golden wave fits at 167 and leaves a whole number over at 197, 263 and 349. The ladder of points has golden rungs. The twelve take three colours, and the trips number 4, 50 and 34.</p>
+  <p class="big">The chapter’s readings: that what does not close is mass; that those three primes are the electron, the muon and the tau; that the golden amounts are ratios of quarks; that 34 × 54 is the proton.</p>
+  <p class="big">What it owes: a rule that says which number belongs to which particle before anyone looks, and the weight of one particle, any one, that is not put in by hand. Here the electron’s is.</p>
+  <p class="big">Everything else the chapter tries, section by section, is in <a href="thesis7.html">the catalogue</a>. Next: <a href="chapter8.html">chapter 8</a>, which asks where the three colours come from.</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">photon_closed</a></td><td>The photon&#x27;s phase is always closed (item 239): if B₁, B₂ have constant row sums q₁ + 1, q₂ + 1, then ΔL = (q₂ − q₁)I − (B₂ − B₁) kills the constant vector.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">kernel_is_photon</a></td><td>Every cuspidal phase is broken (item 240): over ℚ, ΔL v = 0 forces v constant; with photon_closed, the kernel of the 2 → 3 transition Laplacian at level 167 is exactly the photon line.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Golden.lean">phase_closes_somewhere</a></td><td>The correction of §7.7.1h3 (item 241): for every μ ≠ 0 the phase closes at the nonzero time t = 2πi/μ; in general e^{−tμ} = 1 iff tμ ∈ 2πiℤ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">depth_eq_sin_sq</a></td><td>The depth is sin²θ: with a = 2√q cos θ the lowest value is sin²θ, and the share a²/4q is cos²θ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">photon_condenses</a></td><td>The photon condenses: its factor is (1 − t)(1 − qt), zero at t = 1 and t = 1/q.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">inside_never_condenses</a></td><td>Inside the cone the pair never condenses: if a² &lt; 4q the factor is positive at every real fugacity.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean">golden_never_condenses</a></td><td>So the golden wave never condenses at 3, 5 and 7, in both modes.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/GoldenAngles.lean">golden_values</a></td><td>The golden wave&#x27;s Hecke values: on gold1 + μ gold2, μ² = μ + 1, the steps of degree 2, 3, 5, 7 act by −μ, μ − 1, −1, −2 − μ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/GoldenAngles.lean">golden_shares</a></td><td>The normalised squares a_q² / 4q at q = 3, 5, 7.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/GoldenDet.lean">golden_det</a></td><td>det(1 − B − B²) = (−1)ⁿ(s² − rs − r²) when charpoly B ≡ rX + s (mod X² + X − 1).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/GoldenDet.lean">lepton_dets</a></td><td>det(I − B − B²) at the lepton levels (item 95): −319 = −11·29, 142351 = 11·12941, 7684864 = 2⁸·11·2729.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">golden_remainders</a></td><td>The golden remainders at the lepton levels (item 93): charpoly B₂(p) mod (X² + X − 1) is −93X + 59, −392X − 419, −59456X + 36688 at p = 197, 263, 349; at 167 it is 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Spectral.lean">remainder_norms</a></td><td>The norms of the remainders (items 94, 95): det(rG + sI) = s² − rs − r², which is cp(φ⁻¹)·cp(−φ) up to the sign (−1)^H: 319 = 11·29, −142351 = −11·12941, −7684864 = −2⁸·11·2729; 11 = 3² + 3 − 1 divides each.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">hecke_3</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">plus_space</a></td><td>Plus space. c(n) = 0 for n ≡ 1, 2 (mod 4), n ≤ 1000.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">inert_zero</a></td><td>Kohnen&#x27;s sign condition at 167. c(n) = 0 whenever (−n | 167) = −1, n ≤ 1000.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean">norms_below_200</a></td><td>Receipt 109&#x27;s range. Below 200 every coefficient has norm 0, ±1, ±4, ±5: zero, a unit, 2·unit or √5·unit.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh7/QuarkDynkin.lean">colour_proper</a></td><td>The colouring is proper: no core class meets another class of its own plane.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Backbones.lean">walk_counts</a></td><td>The walk counts and the cavity (items 10, 12, 13, 29): σ₂ = 50, σ₃ = 34, σ₄ = 278; N_B6 = 144 = 12²; L₈ = 47; σ₁σ₃ + 1 = 137.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Backbones.lean">orbit_b_values</a></td><td>Q_b′(1) = σ₁ + σ₂ = 54 = 2·27 = 2|det B₂(167)|, Q_b(0) = 9, Q_b(1) = −47, Q_b(−1) = 1, Q_b(2) = 13, Q_b(3) = 8217 (items 17, 18, 40, 59, 63, 74): the orbit-b factor at the reflection and phonon points.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Backbones.lean">proton_backbone</a></td><td>Proton backbone: σ₃ · Q_b′(1) = 1836.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Digits.lean">digits_forced</a></td><td>Uniqueness, for every particle: since det A = −768 ≠ 0, a rational vector with the same constraint values is the printed digit array.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThesisCh7/Digits.lean">proton_constraints</a></td><td>The proton (item 61): A c_p = (40, 42, 267, −905, 103, 313, −46, 68).</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="thesis6.html">6. Why 137?</a></span><span><small>Next</small><a href="chapter8.html">8. Why these forces?</a></span></nav>
+<footer>Generated by <span class="mono">scripts/chapter7view.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/chapter7.axioms.out</span>. The pictures are computed in this page from the definitions in the Lean.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"B":{"2":[[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,1,0,1,0,0,0],[0,1,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,1,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,1,0,0,0,1,0,0,0,0],[0,0,0,1,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,1,0,0,0,0,1,0],[0,0,0,0,1,0,0,1,0,0,0,0,0,1,0],[0,0,1,0,0,0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,0,1,0,0,0,0,1],[0,0,3,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,2,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,0,0,1,1]],"3":[[0,0,0,0,0,2,0,0,0,0,2,0,0,0,0],[0,0,0,0,1,0,1,0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1,1,0,0,0,0,0,1],[0,0,0,2,0,0,0,0,0,0,0,0,1,1,0],[0,1,0,0,0,0,1,1,0,0,0,0,1,0,0],[1,0,0,0,0,0,0,1,1,0,0,0,1,0,0],[0,1,0,0,1,0,0,0,1,0,0,0,1,0,0],[0,0,1,0,1,1,0,0,0,1,0,0,0,0,0],[0,0,1,0,0,1,1,0,0,1,0,0,0,0,0],[0,1,0,0,0,0,0,1,1,0,1,0,0,0,0],[1,0,0,0,0,0,0,0,0,1,0,0,0,2,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,3,0],[0,0,0,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,2,1,0,0,0],[0,1,1,0,0,0,0,0,0,0,0,0,0,0,2]],"5":[[2,0,0,0,0,0,0,2,2,0,0,0,0,0,0],[0,2,0,0,1,0,1,0,0,0,0,0,0,2,0],[0,0,0,2,0,2,0,1,1,0,0,0,0,0,0],[0,0,2,2,0,0,0,0,0,0,0,0,0,0,2],[0,1,0,0,0,0,1,0,0,1,1,1,0,0,1],[0,0,2,0,0,2,0,0,0,0,2,0,0,0,0],[0,1,0,0,1,0,0,0,0,1,1,1,0,0,1],[1,0,1,0,0,0,0,0,1,1,0,0,1,1,0],[1,0,1,0,0,0,0,1,0,1,0,0,1,1,0],[0,0,0,0,1,0,1,1,1,0,2,0,0,0,0],[0,0,0,0,1,2,1,0,0,2,0,0,0,0,0],[0,0,0,0,3,0,3,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0,2,2],[0,2,0,0,0,0,0,1,1,0,0,0,2,0,0],[0,0,0,2,1,0,1,0,0,0,0,0,2,0,0]],"7":[[0,0,0,0,0,0,0,0,0,0,0,0,4,2,2],[0,0,0,0,0,0,0,1,1,2,1,0,2,0,1],[0,0,2,0,1,0,1,0,0,1,1,0,2,0,0],[0,0,0,0,0,1,0,1,1,2,2,0,0,1,0],[0,0,1,0,0,1,2,0,1,0,1,0,0,1,1],[0,0,0,1,1,2,1,0,0,0,0,1,0,0,2],[0,0,1,0,2,1,0,1,0,0,1,0,0,1,1],[0,1,0,1,0,0,1,0,3,0,0,0,0,1,1],[0,1,0,1,1,0,0,3,0,0,0,0,0,1,1],[0,2,1,2,0,0,0,0,0,3,0,0,0,0,0],[0,1,1,2,1,0,1,0,0,0,2,0,0,0,0],[0,0,0,0,0,3,0,0,0,0,0,2,3,0,0],[2,2,2,0,0,0,0,0,0,0,0,1,1,0,0],[1,0,0,1,1,0,1,1,1,0,0,0,0,2,0],[1,1,0,0,1,2,1,1,1,0,0,0,0,0,0]]},"xy":[[0.201,1.0],[0.3193,0.7694],[0.22,0.4968],[0.5489,0.8463],[0.7801,0.8105],[0.6552,0.4433],[0.6746,0.649],[0.9033,0.5298],[1.0,0.6995],[0.3426,0.241],[0.5796,0.2185],[0.0,0.481],[0.2401,0.0],[0.984,0.348],[0.8075,0.1384]],"col":[3,0,1,1,0,1,2,0,2,2,0,3,3,1,2],"K":[[15,0,-1],[20,1,0],[23,1,0],[35,-1,0],[39,-1,0],[40,0,1],[43,1,-1],[51,1,-1],[52,1,1],[60,-1,1],[67,-1,-1],[68,0,-1],[71,0,1],[79,-1,-1],[80,-1,1],[83,-1,1],[91,1,-1],[92,-2,1],[103,0,1],[104,-1,0],[111,0,-1],[119,0,1],[120,-1,2],[123,2,-1],[131,-1,1],[135,1,1],[136,1,1],[139,0,1],[140,0,-1],[148,1,-2],[151,-1,0],[156,2,-1],[160,1,0],[163,2,0],[164,1,0],[167,0,-1],[172,-1,0],[180,-1,-1],[184,1,1],[187,-2,0]],"L":{"167":[-2.548915521,-2.430347565,-1.326316314,1.859707493,2.411599334,1.559352677,-1.189287464,-0.977398418,-0.068249583,3.0,2.639326679,0.466291077,-1.618033989,1.604237607,0.618033989],"197":[-2.629111662,3.0,-1.948734165,2.271038848,2.225825549,-2.174424801,1.829644923,-1.852184317,1.960026617,-0.931585672,-2.0,-0.530275677,0.369680384,0.896375027,-0.878094902,0.669007146,0.722812702],"263":[-2.568007378,-1.327361857,-2.570767676,1.38242324,3.0,-2.18373632,-1.706747589,2.282332179,2.37255088,1.705039388,2.502631855,2.35387289,-2.13882907,-0.489802847,-1.459891738,-0.436890949,-1.397462167,0.950008511,0.264100548,0.383484266,-0.151528404,1.591662165,-0.357079928],"349":[-2.170177537,-2.512660191,-2.363481528,3.0,2.367059667,2.797426876,1.933292132,-2.600702242,-1.996526408,2.187731775,-1.822510205,0.767985654,-0.734923938,1.915788388,-0.358259939,-2.421223055,0.916891999,2.451459203,1.252051014,-1.310617453,-1.090714493,1.361767737,1.438240287,-0.831462859,0.226774995,0.695550606,-0.107621105,-0.207529408,0.216390031],"191":[-2.681564536,3.0,-2.54864431,-0.887033021,-2.215713657,2.708942287,1.800083061,-1.621388863,1.158001254,1.478315796,2.27865083,1.928623648,-0.92787545,-0.231508728,-1.618033989,-0.238888311,0.618033989],"223":[-2.23045434,1.081031917,3.0,2.110161327,2.103612917,-1.585351191,1.512916728,-2.414213562,2.728236086,-2.764014925,2.69830497,-1.350422874,1.061498851,-1.693822457,-0.360058483,0.623596688,-0.331573746,0.414213562,-0.603661469],"269":[-2.6599079,-2.023262153,-2.692957437,-2.421709652,2.761713546,3.0,2.199757693,-1.328923345,2.061028698,2.500558874,-0.45856416,-2.085081192,-1.129681861,0.282876505,-0.487016016,1.539360049,-0.0,1.982564856,-1.105079431,0.650318388,1.837081316,1.108556484,-0.531633264],"337":[-2.589296201,3.0,-1.790318529,2.562663481,-2.370181052,-2.351591965,2.264058379,2.328346131,-1.962571791,1.157608899,-1.560302253,1.787051591,-2.686947638,2.544209628,-1.645473319,1.56081026,-0.449127275,-1.408388517,0.013479078,-0.211896484,-1.345042289,1.411227209,-0.877314829,-0.7992868,0.904909723,1.546700422,0.31910087,0.647573273]},"d":{"167":0,"197":-319,"263":142351,"349":7684864,"191":0,"223":-121,"269":-3201605,"337":-7139}};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = 2 * Math.PI, PHI = (1 + Math.sqrt(5)) / 2;
+const neg = s => String(s).replace(/-/g, '−'), fx = (v, d) => neg(v.toFixed(d)), big = v => neg(Math.round(v).toLocaleString('en-US'));
+// a canvas drawn at the size it is shown, so that its words stay readable on a phone
+const fit = (id, hh) => { const c = $(id), w = Math.max(240, c.clientWidth || 600), h = Math.round(hh(w)), k = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)){ c.width = Math.round(w * k); c.height = Math.round(h * k); } const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.font = '13px ' + css('--sans'); g.lineCap = 'round'; g.lineJoin = 'round'; return [g, w, h]; };
+const SEEN = id => { const s = {on: false}; new IntersectionObserver(e => { s.on = e[0].isIntersecting; }).observe($(id)); return s; }, word = (g, t, x, y, a = 'center', c = '--muted') => { g.fillStyle = css(c); g.textAlign = a; g.fillText(t, x, y); }, seg = (g, x, y, X, Y, c, w = 2) => { g.strokeStyle = css(c); g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); }, dot = (g, x, y, r, c) => { g.fillStyle = css(c); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const press = (el, on) => el.setAttribute('aria-pressed', on);
+const R = [...Array(15).keys()], B2 = D.B[2];
+// weights from detailed balance m_i B_ik = m_k B_ki; the same ones balance every step
+const m = Array(15).fill(0); m[1] = 1; for (let go = true; go;){ go = false; for (const i of R) for (const k of R) if (m[i] && !m[k] && B2[i][k]){ m[k] = m[i] * B2[i][k] / B2[k][i]; go = true; } }
+const eig = M => { const A = R.map(i => R.map(k => Math.sqrt(m[i] / m[k]) * M[i][k])); for (let s = 0; s < 80; s++) for (let p = 0; p < 15; p++) for (let q = p + 1; q < 15; q++){ if (Math.abs(A[p][q]) < 1e-15) continue; const h = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(h || 1) / (Math.abs(h) + Math.sqrt(1 + h * h)), c = 1 / Math.sqrt(1 + t * t), z = t * c; for (let k = 0; k < 15; k++){ const a = A[k][p], b = A[k][q]; A[k][p] = c * a - z * b; A[k][q] = z * a + c * b; } for (let k = 0; k < 15; k++){ const a = A[p][k], b = A[q][k]; A[p][k] = c * a - z * b; A[q][k] = z * a + c * b; } } return R.map(i => A[i][i]); };
+// ---------- one: ΔL = (q₂ − q₁) − (B_q₂ − B_q₁), hands at the angle μτ ----------
+const PAIR = [[2, 3], [3, 5], [5, 7]], MU = PAIR.map(([a, b]) => eig(R.map(i => R.map(k => (i === k ? b - a : 0) - D.B[b][i][k] + D.B[a][i][k]))).sort((x, y) => Math.abs(x) - Math.abs(y))), LEN = (mu, t) => Math.hypot(mu.reduce((s, u) => s + Math.cos(u * t), 0), mu.reduce((s, u) => s + Math.sin(u * t), 0)), QK = [['up', 2.16 / .51099895], ['down', 4.67 / .51099895]];
+let pr = 0, tc = 0, tplay = !still; $('tq').innerHTML = '<span class="muted">sizes</span>' + PAIR.map(([a, b]) => `<button>${a} and ${b}</button>`).join(''); $('tq').onclick = e => { const b = e.target.closest('button'); if (b){ pr = [...$('tq').querySelectorAll('button')].indexOf(b); hands(); } };
+function hands(){ const mu = MU[pr], [g, w, h] = fit('hd', w => w * .66), cw = w / 5, ch = h / 3, r = Math.min(cw * .36, ch * .36); let up = 0; mu.forEach((u, i) => { const x = cw * (i % 5 + .5), y = ch * (Math.floor(i / 5) + .44), a = u * tc, L = i === 0; const off = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); if (off < .09) up++; g.fillStyle = css(L ? '--s1' : '--muted'); g.globalAlpha = L ? .16 : .09; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); if (!L){ g.globalAlpha = .3; g.fillStyle = css('--s2'); g.beginPath(); g.moveTo(x, y); const e = Math.atan2(Math.sin(a), Math.cos(a)); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + e, e < 0); g.fill(); } g.globalAlpha = 1; seg(g, x, y - r, x, y - r + 5, '--muted', 2); seg(g, x, y, x + r * .9 * Math.sin(a), y - r * .9 * Math.cos(a), L ? '--s1' : '--s2', 3.5); dot(g, x, y, 3, L ? '--s1' : '--s2'); word(g, L ? 'light: 0' : fx(u, 2), x, y + r + 16, 'center', L ? '--s1' : '--muted'); });
+  const [z, W, H] = fit('zt', w => Math.max(210, w * .95)), X = t => 30 + (W - 40) * t / 12, Y = v => H - 26 - (H - 40) * v / 15.5; seg(z, 30, 8, 30, H - 26, '--line'); seg(z, 30, H - 26, W - 6, H - 26, '--line'); [0, 5, 10, 15].forEach(v => word(z, v, 24, Y(v) + 4, 'right')); word(z, 'clock →', W - 8, H - 8, 'right'); z.setLineDash([5, 5]); QK.forEach(([n, v]) => { seg(z, 30, Y(v), W - 6, Y(v), '--s3', 1.5); word(z, n + ' quark', W - 8, Y(v) - 5, 'right', '--s3'); }); z.setLineDash([]); z.strokeStyle = css('--s2'); z.lineWidth = 2; z.beginPath(); for (let t = 0; t <= 12.001; t += .02) z.lineTo(X(t), Y(LEN(mu, t))); z.stroke(); const now = LEN(mu, tc); dot(z, X(tc), Y(now), 6, '--ink');
+  $('tcv').textContent = tc.toFixed(2); $('tc').value = tc; [...$('tq').querySelectorAll('button')].forEach((b, i) => press(b, i === pr)); $('ts').textContent = tc < .005 ? 'The clock has not started. All fifteen hands agree.' : `${up === 1 ? 'Only light’s hand is at the top.' : up === 2 ? 'Light’s hand is at the top, and one more is just passing.' : `Light’s hand is at the top, and ${up - 1} more are just passing.`} End to end the hands come to ${now.toFixed(2)}.`; $('hd').dataset.zero = MU.map(M => M.filter(u => Math.abs(u) < 1e-9).length).join(); }
+$('tc').oninput = () => { tplay = false; $('tp').textContent = 'Run'; tc = +$('tc').value; hands(); }; $('tp').onclick = () => { tplay = !tplay; $('tp').textContent = tplay ? 'Pause' : 'Run'; }; if (still) $('tp').textContent = 'Run';
+// ---------- two: 1 − 2cr + r², r = √q t, c = a/2√q; for light c = (q + 1)/2√q ----------
+const GA = (q, tw) => { const u = tw ? 1 - PHI : PHI; return {3: u - 1, 5: -1, 7: -2 - u}[q]; }; let dq = 7, dw = 'g', twin = false, dr = 0; const cosv = () => dw === 'l' ? (dq + 1) / (2 * Math.sqrt(dq)) : dw === 'g' ? Math.abs(GA(dq, twin)) / (2 * Math.sqrt(dq)) : Math.cos(+$('da').value * Math.PI / 180);
+function door(){ const c = cosv(), L = dw === 'l', s2 = Math.max(0, 1 - c * c), th = L ? 0 : Math.acos(Math.min(1, c)), [g, w, h] = fit('dr', w => Math.min(w * .78, 470)), S = Math.min((w - 90) / 1.25, (h - 60) / 1.02), ox = 44, oy = L ? h * .55 : h - 40, P = (x, y) => [ox + S * x, oy - S * y], ln = 1.3, clip = Math.min(ln, (h - 52) / S / Math.max(.02, Math.sin(th)));
+  g.setLineDash([2, 7]); seg(g, ...P(0, 0), ...P(1.2, 0), '--muted', 1.5); g.setLineDash([]); seg(g, ...P(0, 0), ...P(clip * Math.cos(th), clip * Math.sin(th)), L ? '--s1' : '--s2', 3); const [hx, hy] = P(1, 0), dh = 44; g.fillStyle = css('--s3'); g.globalAlpha = .22; g.fillRect(hx - 13, hy - dh, 26, dh); g.globalAlpha = 1; g.strokeStyle = css('--s3'); g.lineWidth = 3; g.strokeRect(hx - 13, hy - dh, 26, dh); word(g, 'the door', hx, hy + 20, 'center', '--s3'); word(g, 'start', ox, oy + 20);
+  if (!L){ const f = P(c * Math.cos(th), c * Math.sin(th)); g.setLineDash([6, 5]); seg(g, ...f, hx, hy, '--ink', 2); g.setLineDash([]); word(g, 'nearest', f[0] - 8, f[1] - 10, 'right', '--ink'); } const pos = L ? dr * Math.sqrt(dq) : dr; if (pos <= clip){ dot(g, ...P(pos * Math.cos(th), pos * Math.sin(th)), 9, '--ink'); if (L) word(g, 'the faster', P(pos, 0)[0], oy - 58, 'center', '--ink'); } if (L && dr / Math.sqrt(dq) <= clip){ dot(g, ...P(dr / Math.sqrt(dq), 0), 9, '--s1'); word(g, 'the slower', P(dr / Math.sqrt(dq), 0)[0], oy + 42, 'center', '--s1'); }
+  const [z, W, H] = fit('dc', w => Math.max(220, w * .95)), rm = L ? Math.sqrt(dq) * 1.08 : 1.3, lo = L ? 1 - c * c - .15 : -.3, hi = L ? 1.15 : 1.55, X = r => 34 + (W - 44) * r / rm, Y = v => H - 24 - (H - 36) * (v - lo) / (hi - lo), f = r => 1 - 2 * c * r + r * r; seg(z, 34, 8, 34, H - 20, '--line'); seg(z, 34, Y(0), W - 6, Y(0), '--muted', 1.5); [-1, 0, 1].filter(v => v > lo).forEach(v => word(z, neg(v), 28, Y(v) + 4, 'right')); z.strokeStyle = css(L ? '--s1' : '--s2'); z.lineWidth = 3; z.beginPath(); for (let i = 0; i <= 200; i++){ const r = rm * i / 200; z.lineTo(X(r), Y(Math.min(hi, f(r)))); } z.stroke(); if (L) [1 / Math.sqrt(dq), Math.sqrt(dq)].forEach((r, i) => { z.strokeStyle = css('--s3'); z.lineWidth = 2.5; z.beginPath(); z.arc(X(r), Y(0), 7, 0, 7); z.stroke(); word(z, i ? 'the slower' : 'the faster', X(r) + (i ? -12 : 12), Y(0) - 12, i ? 'right' : 'left', '--s3'); }); else { z.setLineDash([5, 5]); seg(z, 34, Y(s2), W - 6, Y(s2), '--ink', 1.3); z.setLineDash([]); word(z, `nearest: ${s2.toFixed(4)}`, W - 8, Y(s2) + (s2 > .1 ? 17 : -7), 'right', '--ink'); } if (dr <= rm) dot(z, X(dr), Y(Math.min(hi, f(dr))), 6, '--ink');
+  press($('dl'), L); document.querySelectorAll('[data-g]').forEach(b => press(b, dw === 'g' && +b.dataset.g === dq)); press($('dm'), twin && dw === 'g'); if (dw !== 's') $('da').value = th * 180 / Math.PI; $('dav').textContent = (L ? 0 : th * 180 / Math.PI).toFixed(1) + '°'; $('ds').textContent = L ? `Light, steps of size ${dq}. One wave is ${dq} times as fast as the other. Each goes straight through the door, and each time they cancel.` : s2 < 1e-9 ? 'Dead on. Only at the very limit can a wave do this.' : `${dw === 'g' ? `The golden wave${twin ? '’s twin' : ''}, steps of size ${dq}. ` : ''}It misses by ${Math.sqrt(s2).toFixed(4)}, which squared is ${s2.toFixed(4)}. Along the way it has gone ${c.toFixed(4)}, squared ${(c * c).toFixed(4)}.`; $('dr').dataset.share = c * c; }
+$('dl').onclick = () => { dw = 'l'; dr = still ? .35 : 0; door(); }; document.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => { dq = +b.dataset.g; dw = 'g'; dr = still ? cosv() : 0; door(); }; }); $('dm').onclick = () => { twin = dw === 'g' ? !twin : twin; dw = 'g'; dr = still ? cosv() : 0; door(); }; $('da').oninput = () => { dw = 's'; door(); };
+// ---------- three: the product of λ² + λ − 1 over the tones ----------
+const WHO = {167: 'light', 197: 'the electron', 263: 'the muon', 349: 'the tau'}, OTH = [191, 223, 269, 337]; let lv = 197, lk = 99; const gold = v => v * v + v - 1; $('lv').innerHTML = Object.keys(WHO).map(p => `<button data-p="${p}">${p}: ${WHO[p]}</button>`).join(''); $('lw').innerHTML = OTH.map(p => `<button data-p="${p}">${p}</button>`).join('');
+function para(){ const T = [...D.L[lv]].sort((a, b) => a - b), n = T.length, k = Math.min(n, Math.floor(lk)), [g, w, h] = fit('pb', w => Math.max(270, Math.min(400, w * .5))), X = v => 16 + (w - 32) * (v + 3) / 6.25, Y = v => h - 48 - (h - 66) * v / 11.6; seg(g, 10, Y(0), w - 10, Y(0), '--muted', 1.5); g.strokeStyle = css('--line'); g.lineWidth = 3; g.beginPath(); for (let v = -3; v <= 3.1; v += .02) g.lineTo(X(v), Y(gold(v))); g.stroke(); [1 / PHI, -PHI].forEach((v, i) => { dot(g, X(v), Y(0), 4, '--s2'); word(g, i ? '−φ' : '1/φ', X(v), Y(0) + 34, 'center', '--s2'); }); let pd = 1; T.forEach((v, i) => { const L = Math.abs(v - 3) < 1e-6, au = Math.abs(gold(v)) < 1e-6, on = i < k; if (on) pd *= au ? 0 : gold(v); g.globalAlpha = on ? 1 : .25; seg(g, X(v), Y(0), X(v), Y(gold(v)), L ? '--s1' : au ? '--s2' : '--s3', 3); dot(g, X(v), Y(gold(v)), au ? 9 : 6, L ? '--s1' : au ? '--s2' : '--s3'); g.globalAlpha = 1; }); word(g, 'light, 11', X(3) - 12, Y(11) + 4, 'right', '--s1'); word(g, 'on this line: golden', X(2.05), Y(0) + 20);
+  const done = k === n, ex = Math.abs(D.d[lv]); $('lp').innerHTML = done ? `left over: <b>${big(ex)}</b>` : `so far: ${Math.abs(pd) < 100 ? Math.abs(pd).toFixed(3) : big(Math.abs(pd))}`; $('lt').textContent = done ? (ex ? `${n} tones at ${lv}, and none of them golden. ${big(ex)} = 11 × ${big(ex / 11)}.` : `${n} tones at ${lv}, and two of them are golden. Nothing is left.`) : `Multiplying the heights, sign aside: ${k} of ${n}.`; document.querySelectorAll('[data-p]').forEach(b => press(b, +b.dataset.p === lv)); if (done) $('pb').dataset['e' + lv] = Math.abs(Math.abs(pd) - ex) / Math.max(1, ex); }
+const lset = e => { const b = e.target.closest('[data-p]'); if (b){ lv = +b.dataset.p; lk = still ? 99 : 0; para(); } }; $('lv').onclick = lset; $('lw').onclick = lset;
+// ---------- four: the leptons against a ladder of any step; Kohnen's c(n) = A + Bφ ----------
+const LEP = [['electron', 1], ['muon', 206.7682827], ['tau', 3477.23]], miss = b => LEP.slice(1).map(([, v]) => { const x = Math.log(v) / Math.log(b); return x - Math.round(x); }), worst = b => Math.max(...miss(b).map(Math.abs)); let base = PHI, bi = 0; const BET = (() => { const o = [], z = worst(PHI) - .02; for (let i = 14000; i < 20000; i++){ const b = i / 1e4; if (worst(b) < z && worst(b) <= worst(b - 1e-4) && worst(b) < worst(b + 1e-4)) o.push(b); } return o; })();
+function ladder(){ const [g, w, h] = fit('ld', w => w < 500 ? 190 : 200), X = v => 26 + (w - 60) * Math.log10(v) / 3.75, y = h * .5, lb = Math.log(base); for (let k = 0; k * lb / Math.LN10 <= 3.75; k++){ const x = X(base ** k), near = LEP.some(([, v]) => Math.round(Math.log(v) / lb) === k); seg(g, x, y - 46, x, y + 46, near ? '--s2' : '--muted', near ? 2.5 : 1); if (near || w > 600) word(g, k, x, y + 62, 'center', near ? '--s2' : '--muted'); } seg(g, X(1), y, w - 10, y, '--line', 2); [1, 10, 100, 1000].forEach(v => { word(g, w < 500 ? v : v === 1000 ? '1000 electrons' : v === 1 ? '1 electron' : v, X(v) - (v === 1 ? 7 : 0), h - 6, v === 1 ? 'left' : 'center'); }); LEP.forEach(([n, v], i) => { dot(g, X(v), y, 7, '--s1'); word(g, n, X(v), y - 54, i ? 'center' : 'left', '--s1'); });
+  const isP = Math.abs(base - PHI) < 1e-5, x = LEP.slice(1).map(([, v]) => Math.log(v) / lb), pc = x.map((u, i) => (LEP[i + 1][1] / base ** Math.round(u) - 1) * 100), q = v => `${Math.abs(v).toFixed(1)}% ${v > 0 ? 'above' : 'below'}`; $('lb').value = base; $('lbv').textContent = base.toFixed(4) + (isP ? ' = φ' : ''); $('ls').textContent = `The muon is at ${x[0].toFixed(2)} rungs, ${q(pc[0])} the nearest. The tau is at ${x[1].toFixed(2)}, ${q(pc[1])}.${!isP && worst(base) < worst(PHI) ? ' Better than φ, and it means nothing that anyone knows of.' : ''}`; $('ld').dataset.x = x.join(); }
+$('lb').oninput = () => { base = +$('lb').value; if (Math.abs(base - PHI) < .0012) base = PHI; ladder(); }; $('lphi').onclick = () => { base = PHI; ladder(); }; $('lbet').onclick = () => { base = BET[bi++ % BET.length]; ladder(); };
+const KM = new Map(D.K.map(([n, a, b]) => [n, [a, b]])), powm = (a, e, p) => { let r = 1; a %= p; for (; e; e >>= 1){ if (e & 1) r = r * a % p; a = a * a % p; } return r; }, inert = n => n % 167 !== 0 && powm(167 - n % 167, 83, 167) !== 1, NAME = (a, b) => { const v = a + b * PHI, N = Math.abs(a * a + a * b - b * b), mu = {1: 1, 4: 2, 5: Math.sqrt(5)}[N], k = Math.round(Math.log(Math.abs(v) / mu) / Math.log(PHI)), p = ['1/φ²', '1/φ', '1', 'φ', 'φ²'][k + 2]; return [(v < 0 ? '−' : '') + (N === 1 ? p : N === 4 ? '2' : '√5'), N === 1, k]; }; let kn = 43, kt = 43, krun = false;
+function kohn(){ const [g, w, h] = fit('kc', w => Math.max(250, Math.min(330, w * .42))), X = n => 44 + (w - 56) * n / 200, Y = k => 24 + (h - 84) * (2.3 - k) / 4.6, zy = h - 30; ['1/φ²', '1/φ', '1', 'φ', 'φ²'].forEach((t, i) => { seg(g, 44, Y(i - 2), w - 8, Y(i - 2), '--line', 2); word(g, t, 36, Y(i - 2) + 4, 'right', '--s2'); }); word(g, '0', 36, zy + 4, 'right'); for (let n = 1; n < 200; n++){ const c = KM.get(n), a = n <= kn ? 1 : .16; g.globalAlpha = a; if (!c) dot(g, X(n), zy, 1.6, '--muted'); else { const [, unit] = NAME(...c), y = Y(Math.log(Math.abs(c[0] + c[1] * PHI)) / Math.log(PHI)); if (unit) dot(g, X(n), y, n === kn ? 9 : 5.5, '--s2'); else { g.strokeStyle = css('--s1'); g.lineWidth = 2.5; g.beginPath(); g.arc(X(n), y, n === kn ? 8 : 5, 0, 7); g.stroke(); } } } g.globalAlpha = .5; seg(g, X(kn), 10, X(kn), zy + 8, '--ink', 1); g.globalAlpha = 1; word(g, 'n = ' + kn, Math.min(w - 40, Math.max(70, X(kn))), h - 6, 'center', '--ink');
+  const c = KM.get(kn); $('kn').value = kn; $('ks').textContent = c ? `c(${kn}) = ${NAME(...c)[0]}. ${NAME(...c)[1] ? 'On a rung.' : 'Not a rung.'}` : `c(${kn}) = 0. ${[1, 2].includes(kn % 4) ? `${kn} leaves ${kn % 4} when you divide by 4, and then it is always zero.` : inert(kn) ? `−${kn} is not a square in the arithmetic of 167, and then it is always zero.` : 'Neither rule asks for it. It happens to vanish.'}`; $('kc').dataset.u = [...KM.values()].filter(c => NAME(...c)[1]).length + ' of ' + KM.size; }
+$('kn').oninput = () => { krun = false; $('kp').textContent = 'Run'; kn = kt = +$('kn').value; kohn(); }; $('kp').onclick = () => { krun = !krun; if (krun && kn >= 199) kt = 0; $('kp').textContent = krun ? 'Pause' : 'Run'; if (still){ krun = false; $('kp').textContent = 'Run'; kn = kt = kn % 199 + 1; kohn(); } };
+// ---------- five: closed trips ----------
+const HUE = ['--cr', '--s3', '--s1', '--muted'], LET = ['R', 'G', 'B', ''], CNAME = ['red', 'green', 'blue', 'set aside'], TRIPS = [1, 2, 3].map(k => { const o = [], go = (p, mult) => { if (p.length === k){ const c = mult * B2[p[k - 1]][p[0]]; for (let i = 0; i < c; i++) o.push(p.slice()); return; } for (const j of R) if (B2[p[p.length - 1]][j]) go([...p, j], mult * B2[p[p.length - 1]][j]); }; R.forEach(i => go([i], 1)); return o.sort((a, b) => new Set(a).size - new Set(b).size); }), ROUND = TRIPS[2].filter(p => new Set(p).size === 3); let tm = 2, ti = 0, tu = 0, tdone = 0; $('tk').innerHTML = ['one step', 'two steps', 'three steps', 'only the ones that go round'].map(t => `<button>${t}</button>`).join(''); const list = () => tm === 3 ? ROUND : TRIPS[tm];
+function trip(){ const [g, w, h] = fit('tr', w => w * .74), xy = D.xy.map(([x, y]) => [34 + (w - 68) * x, 38 + (h - 72) * y]), P = list(), p = P[Math.min(ti, P.length - 1)], k = p.length, loopc = i => { const a = Math.atan2(xy[i][1] - h / 2, xy[i][0] - w / 2); return [xy[i][0] + 19 * Math.cos(a), xy[i][1] + 19 * Math.sin(a), a]; }, tri = new Set(ROUND[0]), rnd = new Set(p).size === 3;
+  for (const i of R) for (const j of R) if (j > i && (B2[i][j] || B2[j][i])) seg(g, ...xy[i], ...xy[j], '--line', 2.5); R.forEach(i => { if (B2[i][i]){ const [x, y] = loopc(i); g.strokeStyle = css('--line'); g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 13, 0, 7); g.stroke(); } }); const s = Math.min(k - 1e-6, tu), at = Math.floor(s), fr = s - at; for (let a = 0; a <= at; a++){ const i = p[a], j = p[(a + 1) % k], f = a < at ? 1 : fr; if (i === j){ const [x, y, t] = loopc(i); g.strokeStyle = css('--s2'); g.lineWidth = 4.5; g.beginPath(); g.arc(x, y, 13, t + Math.PI, t + Math.PI + TAU * f); g.stroke(); } else seg(g, ...xy[i], xy[i][0] + f * (xy[j][0] - xy[i][0]), xy[i][1] + f * (xy[j][1] - xy[i][1]), '--s2', 5); }
+  R.forEach(i => { const c = D.col[i], on = p.includes(i); g.fillStyle = css('--panel'); g.beginPath(); g.arc(...xy[i], 13, 0, 7); g.fill(); g.globalAlpha = c === 3 ? .35 : 1; dot(g, ...xy[i], 12, HUE[c]); g.globalAlpha = 1; if (on){ g.strokeStyle = css('--s2'); g.lineWidth = 3; g.beginPath(); g.arc(...xy[i], 15, 0, 7); g.stroke(); } g.font = '600 12px ' + css('--sans'); g.fillStyle = css('--panel'); g.textAlign = 'center'; g.fillText(LET[c], xy[i][0], xy[i][1] + 4.5); g.font = '13px ' + css('--sans'); }); { const i = p[at], j = p[(at + 1) % k]; if (i === j){ const [x, y, t] = loopc(i), a = t + Math.PI + TAU * fr; dot(g, x + 13 * Math.cos(a), y + 13 * Math.sin(a), 7, '--ink'); } else dot(g, xy[i][0] + fr * (xy[j][0] - xy[i][0]), xy[i][1] + fr * (xy[j][1] - xy[i][1]), 7, '--ink'); }
+  const [z, W, H] = fit('tt', w => Math.max(170, w * .7)), N = TRIPS.map(t => t.length); N.forEach((n, i) => { const y = 14 + i * (H - 20) / 3, bw = (W - 130) * n / 50, now = Math.min(tm, 2) === i; word(z, ['one step', 'two steps', 'three steps'][i], 84, y + 19, 'right', now ? '--ink' : '--muted'); z.globalAlpha = .25; z.fillStyle = css('--s2'); z.fillRect(92, y, bw, 28); z.globalAlpha = 1; if (now) z.fillRect(92, y, bw * (tm === 3 ? 6 * Math.min(1, (tdone) / 6) / n : tdone / n), 28); word(z, n, 98 + bw, y + 19, 'left', '--ink'); });
+  [...$('tk').children].forEach((b, i) => press(b, i === tm)); const kind = rnd ? `It goes round: ${p.map(i => CNAME[D.col[i]]).join(', ')}.` : new Set(p).size === 1 ? 'It stays at a loop.' : k === 2 ? 'Out and back.' : 'It waits at a loop, and steps out and back.'; $('tw').textContent = tdone >= P.length ? `${P.length} trips, all home.` : `Trip ${ti + 1} of ${P.length}. ${kind}`; $('tt').dataset.n = N.join() + ' round ' + ROUND.length; }
+$('tk').onclick = e => { const i = [...$('tk').children].indexOf(e.target.closest('button')); if (i >= 0){ tm = i; ti = tu = tdone = 0; if (still){ ti = list().length - 1; tu = 99; tdone = list().length; } trip(); } };
+// ---------- six: what the counts can make ----------
+const CNT = [4, 50, 34, 278, 54, 144, 3, 5, 7, 11, 47], OPS = [['+', (a, b) => a + b], ['−', (a, b) => a - b], ['×', (a, b) => a * b]], M2 = new Map(); for (const [s, f] of OPS) for (const a of CNT) for (const b of CNT){ const v = f(a, b); if (v > 0 && !M2.has(v)) M2.set(v, `${a} ${s} ${b}`); } M2.set(1836, '34 × 54'); M2.set(97, '50 + 47'); M2.set(133, '144 − 11'); M2.set(273, '278 − 5'); const M3 = new Map(M2); for (const [v, t] of M2) for (const [s, f] of OPS) for (const c of CNT){ for (const [x, tx] of [[f(v, c), s === '×' ? `(${t}) × ${c}` : `${t} ${s} ${c}`], [s === '−' ? c - v : 0, `${c} − (${t})`]]) if (x > 0 && x < 2100 && !M3.has(x)) M3.set(x, tx); } M3.set(1839, '34 × 54 + 3');
+const PT = [['pion', 273, 273.13244, 'electrons'], ['proton', 1836, 1836.1526734, 'electrons'], ['neutron', 1839, 1838.6836617, 'electrons'], ['Z', 97, 97.186734, 'protons'], ['Higgs', 133, 133.49006, 'protons']]; let three = false, pick = 1836; $('up').innerHTML = PT.map(([n, v]) => `<button data-v="${v}">${n}</button>`).join('');
+function strip(){ const M = three ? M3 : M2, [g, w, h] = fit('st', w => 7 * (w < 500 ? 36 : 44) + 8), rh = (h - 8) / 7, L = w < 500 ? 42 : 46, cw = (w - L - 6) / 300, xy = v => [L + cw * (v % 300), 4 + rh * Math.floor(v / 300)], W = Math.max(20, Math.floor(pick / 10)); for (let r = 0; r < 7; r++){ word(g, r * 300, L - 8, 4 + rh * (r + .6), 'right'); g.fillStyle = css('--soft'); g.fillRect(L, 4 + rh * r + 9, cw * 300, rh - 15); } g.fillStyle = css('--s1'); for (const v of M.keys()) if (v < 2100){ const [x, y] = xy(v); g.fillRect(x, y + 9, Math.max(1.1, cw * .9), rh - 15); } PT.forEach(([, v]) => { const [x, y] = xy(v); g.fillStyle = css('--s2'); g.beginPath(); g.moveTo(x + cw / 2, y + 9); g.lineTo(x + cw / 2 - 5, y); g.lineTo(x + cw / 2 + 5, y); g.fill(); }); { const [x, y] = xy(pick); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.strokeRect(x + cw / 2 - 5, y + 6, 10, rh - 9); }
+  let c = 0; for (let v = pick - W; v <= pick + W; v++) c += M.has(v); const who = PT.find(p => p[1] === pick); press($('u2'), !three); press($('u3'), three); document.querySelectorAll('[data-v]').forEach(b => press(b, +b.dataset.v === pick)); $('us').textContent = `${who ? `The ${who[0]} weighs ${who[2].toFixed(2)} ${who[3]}. ` : ''}${M.has(pick) ? `${pick} = ${M.get(pick)}.` : `${pick} cannot be made.`} Of the ${2 * W + 1} numbers nearest to it, ${c} can.`; $('st').dataset.r = [M2.size, c, 2 * W + 1].join(); }
+$('u2').onclick = () => { three = false; strip(); }; $('u3').onclick = () => { three = true; strip(); }; $('up').onclick = e => { const b = e.target.closest('button'); if (b){ pick = +b.dataset.v; if (pick === 1839) three = true; strip(); } }; $('st').onpointerdown = e => { const r = $('st').getBoundingClientRect(), L = r.width < 500 ? 42 : 46, v = Math.floor((e.clientX - r.left - L) / ((r.width - L - 6) / 300)), q = Math.floor((e.clientY - r.top - 4) / ((r.height - 8) / 7)); if (v >= 0 && v < 300 && q >= 0 && q < 7){ pick = Math.max(1, 300 * q + v); strip(); } };
+const SPELL = [['the proton', 1836.1526734], ['the pion', 273.13244], ['the Z', 97.186734]]; let sn = 0, sv = SPELL[0][1]; $('sb').innerHTML = SPELL.map(([n]) => `<button>${n}</button>`).join('') + '<button>a number that means nothing</button>';
+function spell(){ let v = Math.round(sv), e = sv - v; const o = [`<tr><td>${v}</td><td></td><td>off by ${Math.abs(e).toFixed(7)}</td></tr>`]; let s = v, t = ''; for (let k = 1; k <= 3; k++){ const c = Math.round(e * 240 ** k); s += c / 240 ** k; e = sv - s; o.push(`<tr><td>${c < 0 ? '−' : '+'} ${Math.abs(c)}/240${['', '²', '³'][k - 1]}</td><td>${s.toFixed(7)}</td><td>off by ${Math.abs(e).toFixed(7)}</td></tr>`); } $('sp').innerHTML = `<table class="sp">${o.join('')}</table>`; [...$('sb').children].forEach((b, i) => press(b, i === sn)); $('ss').textContent = sn < 3 ? `${SPELL[sn][0][0].toUpperCase() + SPELL[sn][0].slice(1)}: ${sv}. Each digit brings it about 240 times nearer.` : `${sv.toFixed(7)}, made up on the spot. It is spelled just as well.`; $('sp').dataset.e = e; }
+$('sb').onclick = e => { const i = [...$('sb').children].indexOf(e.target.closest('button')); if (i >= 0){ sn = i; sv = i < 3 ? SPELL[i][1] : 100 + Math.random() * 1900; spell(); } };
+const all = () => { hands(); door(); para(); ladder(); kohn(); trip(); strip(); spell(); }; if (still){ dr = cosv(); tc = 1; ti = 33; tu = 99; tdone = 34; } all(); { let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0){ w0 = innerWidth; all(); } }); }
+{ const a = SEEN('hd'), b = SEEN('dr'), c = SEEN('pb'), d = SEEN('kc'), e = SEEN('tr'); let was = false, l = 0; if (!still){ const go = now => { const t = Math.min(.05, (now - l) / 1000); l = now; if (a.on && tplay){ tc += .35 * t; if (tc > 12) tc = 0; hands(); } if (b.on){ dr += (dw === 'l' ? .5 : .32) * t; if (dr > (dw === 'l' ? Math.sqrt(dq) * 1.15 : 1.45)) dr = 0; door(); } if (c.on){ if (!was){ was = true; lk = 0; } if (lk < 40){ lk += 7 * t; para(); } } if (d.on && krun){ kt += 14 * t; if (kt >= 199){ kt = 199; krun = false; $('kp').textContent = 'Run'; } if (Math.floor(kt) !== kn){ kn = Math.max(1, Math.floor(kt)); kohn(); } } if (e.on && tdone < list().length){ const P = list(), v = tm === 3 ? 1.6 : ti < 2 || P[ti].length === 3 && new Set(P[ti]).size === 3 ? 2 : 9; tu += v * t; if (tu >= P[ti].length + .25){ tdone++; tu = 0; if (ti < P.length - 1) ti++; else tu = 99; } trip(); } requestAnimationFrame(go); }; requestAnimationFrame(go); } }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', all);
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

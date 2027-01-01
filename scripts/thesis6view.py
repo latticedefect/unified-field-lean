@@ -106,7 +106,7 @@ BODY = r'''
   <p class="big">From the table alone, with nothing chosen: one number, 137.03186702…, and the proof that there is only one. With the eight corners: the rest of the digits, and the proof that no other digits would do. Every number that goes in is an invariant of the fifteen-row table.</p>
   <p class="big">What is open is the corner table itself: why this invariant stands at that corner. The chapter had the value of 2018 in view when it settled the table, and says so. A reason for the table that does not look at the answer would finish the story.</p>
   <p class="big">It also tells you about a road it took and came back from. There was an earlier derivation, from the shadow of a spinning hole, and it landed on the right number. Then its author saw that the answer had been hidden in the question. It is in the chapter, crossed out.</p>
-  <p class="big">Next: <a href="thesis7.html">chapter 7</a>, where the same eight lamps are tried on the masses of particles.</p>
+  <p class="big">Next: <a href="chapter7.html">chapter 7</a>, where the same eight lamps are tried on the masses of particles.</p>
 </section>
 <section id="thm-s">
   <h2>The theorems on this page</h2>

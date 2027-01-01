@@ -1,0 +1,37 @@
+-- module Vendor/Whole/Dec30/ThesisDirac/ElectronLine.lean 04e602a6b4775415
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 2124c47ba1f24787
+-- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean 2427bc1164d21374
+-- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 4baf9485e3682c09
+-- module Vendor/Whole/Dec30/ThesisDirac/OneWilson.lean 85c31ac231dc0a5b
+-- module Vendor/Whole/Dec30/ThesisDirac/WayPhases.lean 3806625603a7468c
+-- module Vendor/Whole/Dec31/ThesisCh10/Action.lean 19ebd2c22eb978f8
+-- module Vendor/Whole/Dec31/ThesisCh10/Clifford.lean da32e51e906a1edf
+-- module Vendor/Whole/Dec31/ThesisCh10/Continuum.lean 9dbb2beb795d026b
+-- module Vendor/Whole/Dec31/ThesisCh10/Ihara.lean ded1f1071ef54e4d
+-- module Vendor/Whole/Dec31/ThesisCh10/Spacetime.lean 7fda18a3171a125c
+'RH.ThesisDirac.hop_is_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.fcc_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Continuum.symbol_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Continuum.symbol_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Spacetime.fcc_is_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Spacetime.ways_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Spacetime.symbol4_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.linkHop_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.round_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_and_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_thrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.minimal_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.quark_in_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.triangles_are_maxwell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.rest_is_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.only_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_through_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Ihara.ramanujan_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Ihara.ramanujan_circle_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Ihara.eisenstein_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_bare_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Clifford.gam_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Action.saddle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20419 MB, largest Lean process 10382 MB, 12 s compiling, done

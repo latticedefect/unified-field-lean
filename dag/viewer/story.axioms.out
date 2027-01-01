@@ -1,0 +1,32 @@
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean 3f8d6a2d6bec46d6
+-- module Vendor/Whole/Dec24/AlpogePortErh/PortErh.lean 123cedf4b9dbd3c3
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean b768b7577445cf47
+-- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean 571974da96a576fb
+-- module Vendor/Whole/Dec27/PastExtremal/Root.lean 037525ea644c1419
+-- module Vendor/Whole/Dec29/WeilModel/WeilModel.lean 884df2c626f5b919
+-- module Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean 7ec7d3d07c50fb26
+-- module Vendor/Whole/Dec30/ThesisCh5/EveryLevel.lean 64267cdac9bda6b9
+-- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
+-- module Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean c6155a4c9f720cd2
+-- module Vendor/Whole/Dec31/CurvatureGap/Gap.lean c671aba9b198ce87
+-- module Vendor/Whole/Dec31/CurvatureGap/Loop.lean 6e51ace59d058748
+-- module Vendor/Whole/Dec31/RipplesLight/RootIILight.lean 4c1337e9b0cd3104
+-- module Vendor/Whole/Jan01/UnfoldedMomentum/JointVac.lean e5d8ae496cc00949
+'RH.HeckeHoles.hole_two_horizons_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilModel.hasse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLayer.cone_iff_local_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PastExtremal.every_level_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_isEigen_iff_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_rh_iff_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpogePortErh.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.RootI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.EinsteinLimit.rootIIVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RipplesLight.rootII_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.gap_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.gap_every_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.wilson_loop_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlphaNetwork.alpha_from_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25342 MB, largest Lean process 10731 MB, 9 s compiling, done

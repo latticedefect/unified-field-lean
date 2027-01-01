@@ -1,6 +1,7 @@
 # Architecture
 
-Number theory and physics as one theory in kernel-checked Lean 4. Start with the picture, go to the subject, then to its folders.
+Number theory and physics as one theory in kernel-checked Lean 4. The account in words is [the front page](../README.md#what-we-have), and as one live page [the whole story](https://latticedefect.github.io/unified-field-lean/story.html).
+This file is the map under it: start with the picture, go to the subject, then to its folders.
 
 1. [The picture](#the-picture): what rests on what, and what is open.
 2. [By subject](#by-subject): each subject's main theorems and every folder it lives in.
@@ -84,14 +85,19 @@ flowchart TB
   WGAP["<b>The Weil form in a box</b><br/>a gap in every box, closing<br/>like e^(−cx) as the box grows"]
   RH -->|weil_gap| WGAP
 
+  MAT["<b>Matter, from the network at 167</b><br/>the thesis, chapters 4 to 12<br/>α⁻¹ derived from its table"]
+  GRAM[/"OPEN<br/>the mass of a particle"/]
+  NET -->|alpha_from_network| MAT
+  MAT --> GRAM
+
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
   classDef open fill:#fdecea,stroke:#c62828,color:#111
   classDef target fill:#fff8e1,stroke:#b26a00,color:#111,stroke-width:3px
   classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
   class FLT,GLN,RH,BSD,WEIL,SP,YMX input
-  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND,WGAP proved
-  class GOW,NOZ,RUN,ALL,OLD open
+  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND,WGAP,MAT proved
+  class GOW,NOZ,RUN,ALL,OLD,GRAM open
   class QG,YM target
   class ONE one
   linkStyle 22,23 stroke:#c62828,stroke-width:2px
@@ -133,6 +139,7 @@ flowchart TB
 | `GowdyCore'` | the earlier form of Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
+| the network at 167 | `α⁻¹`, and the questions of the thesis | `RH.AlphaNetwork.alpha_from_network` | the number is derived from the table of the network; why each invariant stands at its corner is open, and no particle's mass is derived yet. That nature is built on this network is the thesis's reading. One page to a chapter: [nine questions](https://latticedefect.github.io/unified-field-lean/story.html#mat-s) |
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
 
 **What the picture says.**
@@ -465,7 +472,7 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B
 | Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 
 **Folders**
-- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html)), `FamilyCoupling` · Jan01: `FourColours` (`E₈`'s four colours are family, colour, left and right; why quarks have thirds) · Dec31: `ThesisCh4` (thesis chapter 4, September text, joined: the spectrum of `B₂(167)` and the Krein ladder of the seven levels, the golden Hecke table, Tom's `Framework/Substrate/Ch4`, `Bedrock/Constants` and chapter-4 Brandt files under his names, the E₈ → H₄ shells; the `E₈` root graph from the second moment, 56-regular, `AX = 28X`, the 15 frames with `CX = 0`, `RootGraph`; Moxness's fold normalised, `FoldShells`; the Q-matrices, `QMatrix`, join 778; Arkani-Hamed: the cosmohedron's Catalan numbers as vertex counts and Hecke moments at `q = 1`, finite-spin exponentiation, join 717) · Dec31: `ThesisCh7` (chapter 7's September text joined, speculative mass readings: every particle's digits through chapter 6's `A`, golden closure `X² + X − 1` at 167/197/263/349 by one 2 × 2 evaluation, the colour-plane matrix and its spectrum `11, −4, −6`, the photon the only kernel of the Hecke transition, Tom's `MassBackbones`/`PMNSAngle`/`WeakMixingAngles`/`QuarkSector` under his names; second pass: the lepton levels' orbit-b factors, `#E₁₉₇(𝔽₂₆₃), #E₁₉₇(𝔽₃₄₉)`, the Ollivier curvatures certified, `ℤ[φ]` a PID, `B₃ ↠ SL₂(ℤ)`, the lepton potential; joins §700, §714) · Jan01: `Dec31/ThesisCh10` (chapter 10's effective action: its saddle is ch. 6's Banach equation and unique on `z > 3`, the Gamma integral, Bass–Hashimoto and the Ramanujan circle, the colours `R/G/B_c` of `B₂(167)`, the chiral blocks and Tom's gammas; join 781)
+- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html)), `FamilyCoupling` · Jan01: `FourColours` (`E₈`'s four colours are family, colour, left and right; why quarks have thirds) · Dec31: `ThesisCh4` (thesis chapter 4, September text, joined: the spectrum of `B₂(167)` and the Krein ladder of the seven levels, the golden Hecke table, Tom's `Framework/Substrate/Ch4`, `Bedrock/Constants` and chapter-4 Brandt files under his names, the E₈ → H₄ shells; the `E₈` root graph from the second moment, 56-regular, `AX = 28X`, the 15 frames with `CX = 0`, `RootGraph`; Moxness's fold normalised, `FoldShells`; the Q-matrices, `QMatrix`, join 778; Arkani-Hamed: the cosmohedron's Catalan numbers as vertex counts and Hecke moments at `q = 1`, finite-spin exponentiation, join 717) · Dec31: `ThesisCh7` (chapter 7's September text joined, speculative mass readings: every particle's digits through chapter 6's `A`, golden closure `X² + X − 1` at 167/197/263/349 by one 2 × 2 evaluation, the colour-plane matrix and its spectrum `11, −4, −6`, the photon the only kernel of the Hecke transition, Tom's `MassBackbones`/`PMNSAngle`/`WeakMixingAngles`/`QuarkSector` under his names; second pass: the lepton levels' orbit-b factors, `#E₁₉₇(𝔽₂₆₃), #E₁₉₇(𝔽₃₄₉)`, the Ollivier curvatures certified, `ℤ[φ]` a PID, `B₃ ↠ SL₂(ℤ)`, the lepton potential; joins §700, §714) · Jan01: `Dec31/ThesisCh10` (chapter 10's effective action: its saddle is ch. 6's Banach equation and unique on `z > 3`, the Gamma integral, Bass–Hashimoto and the Ramanujan circle, the colours `R/G/B_c` of `B₂(167)`, the chiral blocks and Tom's gammas; join 781) · Dec31: `ThesisCh8` (the octonions' turns that fix one unit are su(3): `stab_eq_su3`)
 - *the strength of light: derived from the network* (Dec14 `AlphaDigits`, `GapSurvival`; Dec31 `ThesisCh6`, `AlphaNetwork`); *speculative routes* (Dec26, Dec29 `SpinSlip`). Dec14: `AlphaDigits`, `GapSurvival` · Dec26: `JitterbugPhase`, `LightCoupling`, `RunningElectron`, `ScratchAlpha` · Dec29: `LightMass`, `SpinSlip` · Dec31: `ThesisCh6` (chapter 6 joined: Tom's `Framework/Alpha` under his names on `AlphaDigits`; the cavity `144 = 127 + 4 + 13` and the resolvent by sector; `α⁻¹` a root of a degree-16 polynomial, the geometry-only value an algebraic integer; the corner kernel and depth closure of the digits; the mod-3 rows as characters, rational Satake phases by Niven; the degree-16 polynomial irreducible, so the geometry-only value has degree exactly 16, `Degree16.geometry_degree`; the Smith form of `A` and the 7,645 balanced digit vectors, `DigitStructure`, join 774; the rows of `A` as the characters of `SL₂(ℤ)^ab ≅ ℤ/12` = the character of `η²`, `EtaCharacter.abelianization_SL2Z`, `etaAb_injective`; the Weil representation of `(ℤ/12, x²/24) = disc A₃ ⊕ disc A₂(−1)`, `Weil`; `det A` from the six resultants, `Resultants`; `α⁻¹` irrational and `δ` no rational multiple of an occupation, `Occupation`; the slot placements, Pfaffians, mod-`n` rows, `Quick`; join 777; the golden energies pick `c*` and the slots of the depth digits, `GoldenEnergies`; `α⁻¹` of degree exactly 16, `DegreeAlpha.alpha_degree`; join 778) · `AlphaNetwork` (**α⁻¹ from `B₂(167)` alone**: `S` the golden discriminant, `Z_A² = N_{B₆}`, the base `D₄(167) = 6σ₂ − 4σ₀ = 240`, so every integer of the α map is an invariant of the matrix; one fixed point above the photon, in the 21-digit window, `alpha_from_network`, no hypothesis; join 775)
 
 ### The road to the Riemann hypothesis, October and November

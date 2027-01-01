@@ -264,8 +264,11 @@ def md(t):
 
 def readme_section(title):
     """The body of README.md's section `## title`. Every Lean name in it is looked up in the sources, or the generator stops."""
-    text = open(P('README.md'), encoding='utf-8').read()
-    m = re.search(r'^## ' + re.escape(title) + r'\n(.*?)(?=^## )', text, re.S | re.M)
+    home = {'Milestones': 'docs/record/milestones.md', 'Where it stands': 'docs/record/standing.md'}.get(title, 'README.md')   # README's until 2027-01-01
+    text = open(P(*home.split('/')), encoding='utf-8').read()
+    if home != 'README.md':   # their links are written from docs/record/; this page wants them from the root, as README's are
+        text = re.sub(r'\]\((?!https?:|#)([^)\s]+)\)', lambda m: '](' + os.path.normpath(os.path.join('docs/record', m.group(1))) + ')', text)
+    m = re.search(r'^## ' + re.escape(title) + r'\n(.*?)(?=^## |\Z)', text, re.S | re.M)
     if not m:
         sys.exit(f'overview: README.md has no section "{title}"')
     names = {n for n in re.findall(r"`([A-Za-z_][\w.']*)`", m.group(1)) if '.' in n or re.search('[a-z][A-Z]', n) or '_' in n}
@@ -280,7 +283,7 @@ def readme_section(title):
 
 
 def milestones():
-    """README.md's section "Milestones": the major ones, a numbered list, and the minor ones, a list by subject; their items' sub-points; and the paragraph after them."""
+    """docs/record/milestones.md's section "Milestones": the major ones, a numbered list, and the minor ones, a list by subject; their items' sub-points; and the paragraph after them."""
     body = readme_section('Milestones').strip()
     out = []
     body = re.sub(r'\n\s*\n(?=   [^\s-])', '\n\x01', body)   # a paragraph set in under an item belongs to the item
@@ -318,8 +321,26 @@ def milestones():
     return ''.join(out)
 
 
+def have():
+    """README.md's section "What we have": the account of the whole, with its tables and lists."""
+    out = []
+    for b in re.split(r'\n\s*\n', readme_section('What we have').strip()):
+        if b.startswith('### '):
+            out.append(f'<h3>{md(b[4:].strip())}</h3>')
+        elif b.startswith('|'):
+            rows = [[c.strip() for c in re.split(r'(?<!\\)\|', r.strip().strip('|'))] for r in b.split('\n')]
+            out.append('<div class="tblw"><table class="stands"><tr>' + ''.join(f'<th>{md(c)}</th>' for c in rows[0]) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{md(c)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</table></div>')
+        elif re.match(r'- |\d+\. ', b):
+            tag = 'ol' if b[0].isdigit() else 'ul'
+            items = re.split(r'\n(?=- |\d+\. )', b)
+            out.append(f'<{tag} class="ms">' + ''.join('<li>' + md(' '.join(i.split(' ', 1)[1].split())) + '</li>' for i in items) + f'</{tag}>')
+        else:
+            out.append('<p class="pr">' + md(' '.join(b.split())) + '</p>')
+    return ''.join(out)
+
+
 def standing():
-    """README.md's section "Where it stands": its paragraphs and its tables. Every Lean name in it is looked up in the sources, or the generator stops."""
+    """docs/record/standing.md's section "Where it stands": its paragraphs and its tables. Every Lean name in it is looked up in the sources, or the generator stops."""
     body = readme_section('Where it stands')
     out = []
     for b in re.split(r'\n\s*\n', body.strip()):
@@ -393,7 +414,7 @@ def main():
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'overview.html')
-    page = HTML.replace('__CSS__', css).replace('__MILESTONES__', milestones()).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
+    page = HTML.replace('__CSS__', css).replace('__MILESTONES__', milestones()).replace('__HAVE__', have()).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
     print(f'overview: {len(AREAS)} areas, {len(links)} links, {sum(len(l["L"]) for l in links)} statements '
@@ -436,53 +457,20 @@ details.more{border:1px solid var(--line);border-radius:12px;background:var(--pa
 <body>
 <header>
   <h1>Overview</h1>
-  <nav class="sec"><a href="#milestones">Milestones</a><a href="#stands">Where it stands</a><a href="#asked">What the film asked</a><a href="#new">Newest</a><a href="#pages">Every page</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
+  <nav class="sec"><a href="#have">What we have</a><a href="#pages">Every page</a><a href="#new">Newest</a><a href="#stands">Where it stands</a><a href="#milestones">Milestones</a><a href="#asked">What the film asked</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="notebook.html">Notebook</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="graph.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="tip"></div>
 <main>
-<section id="milestones"><h2>Milestones</h2>
-__MILESTONES__
+<section id="have"><h2>What we have</h2>
+<div class="card"><p style="margin:0"><b>New here? Read <a href="story.html">the whole story</a> first.</b> It is one page with one dial on it. Then the <a href="thesis4.html">nine questions</a>, in order. This page is the library: the same account with its theorems, and everything behind it.</p></div>
+__HAVE__
 </section>
 
-<section id="stands"><h2>Where it stands</h2>
-<p class="pr"><b>Number theory and physics as one theory, checked by the Lean proof assistant. What it has proved:</b></p>
-<ul class="pr">
-<li><b>The Riemann hypothesis</b>, and the generalized and extended Riemann hypotheses.</li>
-<li><b>Birch and Swinnerton-Dyer</b>: the rank statement for every elliptic curve over ℚ, compiled here, and the leading coefficient with Ш finite.</li>
-<li><b>Lax and Phillips' theorem for the space of lattices: its tones are exactly the zeros of <code>ζ</code></b>, and the 167 network with a cusp obeys the same theorem.</li>
-<li><b>Selberg's theorem for the modular surface: even Hecke–Maaß cusp forms exist</b>, infinitely many, at least <code>c T² − C T log T</code> dimensions below <code>T</code>.</li>
-<li><b>A mass gap for Yang–Mills on the four-dimensional lattice</b> in every large volume, and <b>the existence of Yang–Mills theory on ℝ⁴</b>.</li>
-<li><b>Quantum gravity at one point of space</b>, from Einstein's equations to a complete set of Hecke waves, and <b>the continuum of its points</b>: the circle of tables becomes a free closed string with a Hilbert space and a unitary evolution.</li>
-<li><b>Einstein's equations from a quantum lattice</b>: as <code>ħ → 0</code> a circle of quantum tables follows every Gowdy solution of Einstein's vacuum equations in the table; with the energy of the metric's waves and total momentum zero, its states follow the vacuum metrics and nothing else. Relabel the lattice as gravity does, all points together, and the same holds in both directions for universes that cross the table's walls.</li>
-<li><b>The parity of twin primes is the parity of a rank</b>, on the twin Frey curve <code>y² = x(x − n)(x + 2)</code>.</li>
-<li><b>abc, Beal and Fermat; Deligne's bound; Jacquet–Langlands and Ramanujan at every prime level; Ogg's theorem; the congruent numbers; the Weil conjectures</b>; and, wired in from Lean proofs by others, <b><code>GL_n</code>'s Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes at every viscosity</b>.</li>
-<li><b>Cosmic censorship fails, weak and strong together; and six or more bodies can fly apart to infinity in a finite time under Newton's gravity</b>: OpenAI's theorems of 31 December, stated here word for word and joined to the tree.</li>
-</ul>
-<p class="pr">Everything called proved rests on Lean's three standard axioms and nothing else.</p>
-__STANDS__
+<section id="pages"><h2>Every page</h2>
+<p class="pr"><b>Current</b> pages say what the tree proves today. <b>Pictures</b> are computed from definitions. A <b>record</b> is dated, and says at its top what has changed since.</p>
+__PAGES__
 </section>
-
-<section id="asked"><h2>What the film asked, and what has happened since</h2>
-<div class="card">
-  <p style="margin-top:0"><a href="film.html">The film</a> tells this project as one story. So many proofs came at once: is there one mechanism under them, and why does it look like physics? Three ideas keep coming back. The places have to balance. A flip swaps two sides, and its mirror is one half. And twist saves from collapse. Its third part, made on 26 December, closes on five open questions.</p>
-  <ul>
-    <li><b>Is every note of the billiard inside the edge? Yes.</b> Ramanujan's bound for the waves of a universe near its singularity follows from constantterm/gln's Lean proof, accepted on 30 December (<code>RH.GLnWaves.ramanujan_of_gln</code>).</li>
-    <li><b>Does the gap survive at the strength of the real world? Open.</b> The proved range has grown, and now covers every SU(N) at strong coupling (<code>RH.CurvatureGap.gap_ranges</code>). <a href="yangmills.html">The page.</a></li>
-    <li><b>Can gravity be made quantum at every point of space at once? Along one direction of space, as <code>ħ → 0</code>, yes.</b> A quantum lattice follows Einstein's solutions, and what it follows solves his equations (<code>RH.GravityLaw.EinsteinLimit.rootIIVacuum</code>). With no symmetry, or at a fixed <code>ħ</code>, it is open. <a href="roots.html">The page.</a></li>
-    <li><b>What is the law of the steps beyond eight dimensions? At rank 16 it is known, up to Lehmer's question</b>, by Chenevier and Lannes's published theorem (<code>RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published</code>). Beyond that it is open.</li>
-    <li><b>Will the claim about fluids stand? The breakdown is proved</b>, by OpenAI in Lean, with no force and at every viscosity (<code>RH.FluidBreakdown.breakdown_every_viscosity</code>). <a href="limits.html">The page.</a></li>
-  </ul>
-  <p><b>Theorems behind the film's pictures</b>, each with no hypothesis:</p>
-  <ul>
-    <li><b>Twist saves from collapse.</b> Converging light must focus; give the rays a little rotation in empty space, without shear, and they never meet. A round space under the Ricci flow ends by the same law (<code>RH.PenroseFocusing.penrose_focusing</code>, <code>twist_never_focuses</code>, <code>einstein_flow_is_ray</code>).</li>
-    <li><b>The proofs end on one balance.</b> The film says that the big proofs turn at the same place. For three of them it is now a theorem: the flag in Beal, the common quotient in the rank and Frey's lattice in abc are all changes of one arithmetic degree (<code>RH.MeetIntegers.IntegerLegs.flag_arakelov</code>, <code>quot_arakelov</code>, <code>frey_arakelov</code>). The step for the zeros of <code>ζ</code> is not joined.</li>
-    <li><b>Spin turns heat into time.</b> Light leaving a spinning hole comes back after one period in complex time. At rest it is imaginary, and is the hole's temperature; at full spin it is real, and the hole is cold (<code>RH.HoleComplexTime.kerr_complex_period</code>).</li>
-    <li><b>A universe's first light is measured by a hole.</b> How far light runs in one deep era of a closed universe, added up over the ways the universe can come in, is <code>π</code> times how fast a Kerr hole turns over how hot it is (<code>RH.LightTravel.era_average_hole</code>). Its sine transform is the function that counts the same table's quantum notes (<code>mean_light_sine</code>). Why is not known.</li>
-    <li><b>From scattering particles to the Leech lattice.</b> Eight particles in the Grassmannian give <code>E₈</code>, and six more always add the same piece; at twenty the Leech lattice appears, with four planes (<code>RH.GrassmannCluster.gr38_typeE8</code>, <code>ladder_step</code>, <code>rung_chi3_leech</code>).</li>
-    <li><b>Quaternions count modular forms.</b> Let the Hurwitz quaternions of one norm turn a particle of any spin above zero. The traces add up to 24 times the Hecke eigenvalues at level 2 (<code>RH.EichlerLink.eichler_link</code>).</li>
-  </ul>
-</div></section>
 
 <section id="new"><h2>Newest: 30 December to 1 January</h2>
 <div class="card">
@@ -498,10 +486,14 @@ __STANDS__
     <li><b>Every tone of a network is a universe.</b> The rule by which Boyle and Turok's universe grows is the characteristic polynomial of one step along a network. So each tone of the 167 network, and of every network of the step at 2 at an odd prime level, is a universe: every one but the even tone never turns back, which is Ramanujan's bound, and the even tone collapses again (<code>RH.Propagator.modes_are_twisted_universes</code>, <code>photon_recollapses</code>, no hypothesis). <a href="jl167.html#uni-s">Play them.</a></li>
     <li><b>Every Dirichlet <code>L</code>-function has its zeros as the notes of a flow</b>, and a mirror pairs the flow of <code>χ</code> with that of <code>χ̄</code> (<code>RH.MeetIntegers.DirichletZeros.eigen_iff</code>, <code>conjc_eigen</code>).</li>
     <li><b>The primes and the zeros weigh the same.</b> Shape a bump and weigh it: two poles, less the primes, less the place at infinity. What is left is never negative, because it is a sum of squares over the zeros of <code>ζ</code> (<code>RH.MeetIntegers.one_space_both</code>). <a href="balance.html">Try to tip it.</a></li>
-    <li><b>Every <code>L</code>-function on one turntable.</b> At each level one flow has two handles, a clock and a ring of numbers, and the turnings it allows are exactly the zeros of all the functions of that level (<code>RH.MeetIntegers.LevelSpace.joint_eigen_iff</code>). <a href="turntable.html">Turn it.</a></li>
     <li><b><code>α⁻¹</code> is the one that got away.</b> The network's equation has sixteen roots. Fifteen are shut in the gaps between its tones, however hard you pull, and the sixteenth stands at 137.03186…; with the chapter's table of corners, at 137.0359990839999978… (<code>RH.ThesisCh6.InterlaceAlpha.alpha_interlace</code>, <code>RH.AlphaNetwork.alpha_from_network</code>). <a href="runaway.html">Pull on the cage.</a></li>
     <li><b>What is space made of?</b> The thesis's chapter 4 as one story, in six steps: spin a cell, stack it, squeeze it, fold it, count it, strip it. The golden ratio was not put in, and it turns up at nearly every one (<code>RH.ThesisCh4.Substrate.golden_extremality_iff</code>, <code>RH.ThesisCh4.RootGraph.other_block_neighbours</code>). <a href="thesis4.html">Read it, and move everything.</a></li>
+    <li><b>Every <code>L</code>-function on one turntable.</b> At each level one flow has two handles, a clock and a ring of numbers, and the turnings it allows are exactly the zeros of all the functions of that level (<code>RH.MeetIntegers.LevelSpace.joint_eigen_iff</code>). <a href="turntable.html">Turn it.</a></li>
+    <li><b>Why does anything move?</b> The thesis's chapter 5 as one story: lift a curve and watch the wave walk, hear its notes, find the golden two, grow the net, and stop it when it is flat (<code>RH.ThesisCh5.Triple.brandt_dstar_mul_incid</code>, <code>RH.ThesisCh5.photon_first_every_level</code>). <a href="chapter5.html">Read it, and let go.</a></li>
     <li><b>Why 137?</b> The thesis's chapter 6 as one story: count the ways home, let the number hear itself, light eight lamps. <code>α⁻¹</code> comes out of one table of fifteen rows (<code>RH.AlphaNetwork.alpha_from_network</code>); why each invariant stands at its corner is open. <a href="thesis6.html">Read it, and ask the number yourself.</a></li>
+    <li><b>What makes things heavy?</b> The thesis's chapter 7 as one story: watch light stand still, walk past a door, climb a golden ladder, count round trips, and test for luck (<code>RH.ThesisCh7.Spectral.kernel_is_photon</code>, <code>RH.ThesisCh7.GoldenDet.lepton_dets</code>). <a href="chapter7.html">Read it, and try.</a></li>
+    <li><b>Why these forces?</b> The thesis's chapter 8 as one story: turn a stack of balls, multiply on seven points, hold one direction still, and find one family of matter three times (<code>RH.ThesisCh8.Sept.stab_eq_su3</code>, <code>RH.ThesisCh8.one_generation</code>). <a href="chapter8.html">Read it, and turn it.</a></li>
+    <li><b>Where does the line on the mug come from?</b> The thesis's chapter 10 as one story: race five waves against light, drop a stone on a crystal, spin every dial, pluck a road, and ring fifteen tones (<code>RH.ThesisCh10.Continuum.symbol_rate</code>, <code>RH.ThesisDirac.rest_is_zeta</code>). <a href="chapter10.html">Read it, and pluck.</a></li>
     <li><b>What is gravity?</b> The thesis's chapter 12 as one story: twist a cell and squeeze it, look at time in a mirror, turn up the coupling, and run a universe back to where it turns (<code>RH.ThesisCh12.Stiffness.rung_stiffness</code>, <code>RH.ThesisCh12.Bounce.bianchi_threshold</code>). <a href="thesis12.html">Read it, and push.</a></li>
     <li><b>Two universes, one past.</b> Flat space, and a space with a gravitational wave on its way, are the same in everything one observer has ever seen, and both solve Einstein's equations everywhere. Then the wave arrives (<code>RH.CascadeBoxes.one_observer</code>, no hypothesis). <a href="onepast.html">Bet which one you are in.</a></li>
     <li><b>What a bounce does to the primes.</b> Near its singularity a closed universe is two whole numbers at each epoch, and an elliptic curve. A bounce moves the curve's bad primes by an exact rule, and its Euler factor is known at all of them, 2 included (<code>RH.SpinningTop.bounce_moves_holes</code>, <code>era_end_moves_holes</code>, no hypothesis).</li>
@@ -541,10 +533,35 @@ __STANDS__
   <p style="margin-bottom:0"><a href="dec29.html">29 December, drawn with its theorems</a> · <a href="tau.html">τ, recomputed in your browser</a> · <a href="notebook.html">every pass, in the notebook</a> · <a href="dec28.html">27 and 28 December</a></p>
 </div></section>
 
-<section id="pages"><h2>Every page</h2>
-<p class="pr"><b>Current</b> pages say what the tree proves today. <b>Pictures</b> are computed from definitions. A <b>record</b> is dated, and says at its top what has changed since.</p>
-__PAGES__
+<section id="stands"><h2>Where it stands</h2>
+<p class="pr">Everything called proved rests on Lean's three standard axioms and nothing else.</p>
+__STANDS__
 </section>
+
+<section id="milestones"><h2>Milestones</h2>
+__MILESTONES__
+</section>
+
+<section id="asked"><h2>What the film asked, and what has happened since</h2>
+<div class="card">
+  <p style="margin-top:0"><a href="film.html">The film</a> tells this project as one story. So many proofs came at once: is there one mechanism under them, and why does it look like physics? Three ideas keep coming back. The places have to balance. A flip swaps two sides, and its mirror is one half. And twist saves from collapse. Its third part, made on 26 December, closes on five open questions.</p>
+  <ul>
+    <li><b>Is every note of the billiard inside the edge? Yes.</b> Ramanujan's bound for the waves of a universe near its singularity follows from constantterm/gln's Lean proof, accepted on 30 December (<code>RH.GLnWaves.ramanujan_of_gln</code>).</li>
+    <li><b>Does the gap survive at the strength of the real world? Open.</b> The proved range has grown, and now covers every SU(N) at strong coupling (<code>RH.CurvatureGap.gap_ranges</code>). <a href="yangmills.html">The page.</a></li>
+    <li><b>Can gravity be made quantum at every point of space at once? Along one direction of space, as <code>ħ → 0</code>, yes.</b> A quantum lattice follows Einstein's solutions, and what it follows solves his equations (<code>RH.GravityLaw.EinsteinLimit.rootIIVacuum</code>). With no symmetry, or at a fixed <code>ħ</code>, it is open. <a href="roots.html">The page.</a></li>
+    <li><b>What is the law of the steps beyond eight dimensions? At rank 16 it is known, up to Lehmer's question</b>, by Chenevier and Lannes's published theorem (<code>RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published</code>). Beyond that it is open.</li>
+    <li><b>Will the claim about fluids stand? The breakdown is proved</b>, by OpenAI in Lean, with no force and at every viscosity (<code>RH.FluidBreakdown.breakdown_every_viscosity</code>). <a href="limits.html">The page.</a></li>
+  </ul>
+  <p><b>Theorems behind the film's pictures</b>, each with no hypothesis:</p>
+  <ul>
+    <li><b>Twist saves from collapse.</b> Converging light must focus; give the rays a little rotation in empty space, without shear, and they never meet. A round space under the Ricci flow ends by the same law (<code>RH.PenroseFocusing.penrose_focusing</code>, <code>twist_never_focuses</code>, <code>einstein_flow_is_ray</code>).</li>
+    <li><b>The proofs end on one balance.</b> The film says that the big proofs turn at the same place. For three of them it is now a theorem: the flag in Beal, the common quotient in the rank and Frey's lattice in abc are all changes of one arithmetic degree (<code>RH.MeetIntegers.IntegerLegs.flag_arakelov</code>, <code>quot_arakelov</code>, <code>frey_arakelov</code>). The step for the zeros of <code>ζ</code> is not joined.</li>
+    <li><b>Spin turns heat into time.</b> Light leaving a spinning hole comes back after one period in complex time. At rest it is imaginary, and is the hole's temperature; at full spin it is real, and the hole is cold (<code>RH.HoleComplexTime.kerr_complex_period</code>).</li>
+    <li><b>A universe's first light is measured by a hole.</b> How far light runs in one deep era of a closed universe, added up over the ways the universe can come in, is <code>π</code> times how fast a Kerr hole turns over how hot it is (<code>RH.LightTravel.era_average_hole</code>). Its sine transform is the function that counts the same table's quantum notes (<code>mean_light_sine</code>). Why is not known.</li>
+    <li><b>From scattering particles to the Leech lattice.</b> Eight particles in the Grassmannian give <code>E₈</code>, and six more always add the same piece; at twenty the Leech lattice appears, with four planes (<code>RH.GrassmannCluster.gr38_typeE8</code>, <code>ladder_step</code>, <code>rung_chi3_leech</code>).</li>
+    <li><b>Quaternions count modular forms.</b> Let the Hurwitz quaternions of one norm turn a particle of any spin above zero. The traces add up to 24 times the Hecke eigenvalues at level 2 (<code>RH.EichlerLink.eichler_link</code>).</li>
+  </ul>
+</div></section>
 
 <section id="map"><h2>How it fits together</h2>
 <div class="card">

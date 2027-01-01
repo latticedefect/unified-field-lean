@@ -6,6 +6,9 @@ Every result of the project, by subject, with its Lean names. [The front page](.
 
 | Page | What it holds |
 |---|---|
+| [Milestones](milestones.md) | the twenty-six major results in full, the minor ones by subject, and what is new here |
+| [Where it stands](standing.md) | each headline theorem, whose proof it is, what rests on a published theorem, whose build is deferred, and what is open |
+| [Every page of the site](pages.md) | each live page, with what it proves and what it does not |
 | [The theorems](theorems.md) | tables of statement, Lean name and whose proof it is |
 | [The picture](the-picture.md) | the mathematics in two pages: one quadratic, one rapidity, one inversion, one table, the balance |
 | [The dictionary](dictionary.md) | number theory, gravity and gauge theory side by side, one row to an identity |

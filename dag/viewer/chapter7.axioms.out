@@ -1,0 +1,33 @@
+-- module Vendor/Whole/Dec30/ThesisCh7/GoldenAngles.lean 1ee2f98174061e97
+-- module Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean afaf029109f768b9
+-- module Vendor/Whole/Dec30/ThesisCh7/QuarkDynkin.lean 147233a5a2e99c6c
+-- module Vendor/Whole/Dec31/ThesisCh7/Backbones.lean 0149288a4f8ec540
+-- module Vendor/Whole/Dec31/ThesisCh7/Digits.lean 720cf5b3c1d02f22
+-- module Vendor/Whole/Dec31/ThesisCh7/Golden.lean 88c5ed73c041cbd5
+-- module Vendor/Whole/Dec31/ThesisCh7/GoldenDet.lean f71ebc915941af06
+-- module Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean b24020dcf5a1b653
+-- module Vendor/Whole/Dec31/ThesisCh7/Spectral.lean a3510f66052a08b9
+'RH.ThesisCh7.Spectral.photon_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Spectral.kernel_is_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Golden.phase_closes_somewhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.depth_eq_sin_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.photon_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.inside_never_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.golden_never_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.golden_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.golden_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.GoldenDet.golden_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.GoldenDet.lepton_dets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Spectral.golden_remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Spectral.remainder_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Kohnen.hecke_3' depends on axioms: [propext, Quot.sound]
+'RH.ThesisCh7.Kohnen.plus_space' does not depend on any axioms
+'RH.ThesisCh7.Kohnen.inert_zero' depends on axioms: [propext]
+'RH.ThesisCh7.Kohnen.norms_below_200' does not depend on any axioms
+'RH.ThesisCh7.colour_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Backbones.walk_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Backbones.orbit_b_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.MassBackbones.proton_backbone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Particles.digits_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.Particles.proton_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20405 MB, largest Lean process 10483 MB, 10 s compiling, done

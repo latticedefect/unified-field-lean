@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time fixes heat</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Time fixes heat</h1>
+  <nav class="sec"><a href="#clock-s">In step with the clock</a><a href="#melt-s">Warm the primes</a><a href="#own-s">A temperature for each prime</a><a href="#twin-s">When counting is not enough</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="story.html">The whole story</a><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Nine questions</strong><a href="thesis4.html">4. What is space made of?</a><a href="chapter5.html">5. Why does anything move?</a><a href="thesis6.html">6. Why 137?</a><a href="chapter7.html">7. What makes things heavy?</a><a href="chapter8.html">8. Why these forces?</a><a href="thesis9.html">9. How strong is the strong force?</a><a href="chapter10.html">10. Where does the line on the mug come from?</a><a href="thesis11.html">11. What happens when you look?</a><a href="thesis12.html">12. What is gravity?</a></div><div><strong>Numbers</strong><a href="themap.html">The map between two geometries</a><a href="integers.html">Meet the integers</a><a href="surfacewave.html">The wave on the modular surface</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="turntable.html">Every L-function on one turntable</a><a href="balance.html">The balance that never goes negative</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="shtuka.html">The shtuka over ℚ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="tau.html">Ramanujan’s τ</a><a href="density.html">Density functionals</a><a href="hodge.html">Hodge classes</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="collatz.html">The Collatz map</a></div><div><strong>Gravity</strong><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="universelight.html">The light a universe needs</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="relabel.html">Forget the axes</a><a href="onepast.html">Two universes, one past</a><a href="lastlight.html">The last light of a black hole</a><a href="carter.html">Carter’s constant</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="limits.html">Where the equations give out</a><a href="flip.html">The flip and the two hands of light</a><a href="flux.html">The flux and the golden ladder</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="turok.html">Boyle and Turok</a><a href="penrose.html">Penrose</a></div><div><strong>The forces</strong><a href="yangmills.html">The Yang–Mills gap</a><a href="plaquette.html">A prime is a plaquette</a><a href="strings.html">Strings and M-theory</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a></div><div><strong>The chapters in full</strong><a href="runaway.html">Fifteen prisoners and a runaway</a><a href="quarks.html">The quarks of chapter 7</a><a href="thesis5.html">Chapter 5 in full: the Brandt Hamiltonian</a><a href="thesis7.html">Chapter 7 in full: the mass spectrum</a><a href="thesis8.html">Chapter 8 in full: the gauge group</a><a href="thesis10.html">Chapter 10 in full: the Lagrangian</a><a href="chain.html">The derivation chain, in Lean</a><a href="icosian.html">The icosians and ABC stacking</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Gravity</p><p><span class="vk vk-now">Current</span><b>Proved, no hypothesis:</b> a system in balance with its own clock at the step β is in the thermal state at 1/β and in no other; gravity’s quantum lattice has one at every temperature, and the gas of the primes only below 1, where its sum is ζ. Meetings that keep the energy leave each prime a temperature of its own. Infinitely many of gravity’s levels have a twin, so counting levels does not show that it is warm. Live: drag the weights and put them in step, warm the primes until they melt, and let two numbers meet.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .eq{font-family:var(--mono);font-size:16px;text-align:center;margin:16px 0}</style>
+<section id="clock-s">
+  <h2>In step with the clock</h2>
+  <p class="big">Here is a ladder of energies, and how likely the system is to be found at each. Drag the dots as you please. Nobody has said anything about heat.</p>
+  <p class="big">Now ask one thing only. Each jump from one level to another has its own beat, set by the clock of the system. Let time run a little way in a direction no clock can show, a step <span class="mono">β</span> into the imaginary, and every jump shrinks or grows by its own amount. Ask that it then match the jump made the other way round.</p>
+  <div class="ctl"><label>levels <select id="lv"><option value="e">evenly spaced</option><option value="p">the primes’ gas, log n</option><option value="r">any old how</option></select></label><label>β <input id="be" type="range" min="0.3" max="3" step="0.01" value="1.2"><span id="bev" class="mono"></span></label><button id="let">Put it in step</button><button id="mess">Disturb it</button></div>
+  <div class="stage"><div class="chart"><h4>How likely each level is</h4><div class="cap">Energy across. Up: likelier, on a logarithmic scale. Drag a dot, or press one to choose a jump</div><canvas id="lad" width="820" height="520" role="img" aria-label="weights on levels" style="touch-action:none;cursor:grab"></canvas></div>
+    <div class="chart"><h4>The jump between the two you chose</h4><div class="cap"><span class="ax1">Carried by the clock</span>, and <span class="ax2">what it has to match</span></div><canvas id="jmp" width="560" height="520" role="img" aria-label="two circles that agree only in balance"></canvas></div></div>
+  <p class="say" id="say"></p>
+  <p class="big">It can be done for every jump at once in exactly one way (<a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Thermal.lean">kms_iff</a>): each level less likely than the one below by <span class="mono">e<sup>−βΔE</sup></span> (<a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Kms.lean">weight</a>), a straight line in the picture. That is the state of a body at the temperature <span class="mono">1/β</span>. The clock knew it all along. Gravity’s quantum lattice has one such state at every temperature (<a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Levels.lean">gravity_kms</a>).</p>
+</section>
+<section id="melt-s">
+  <h2>Warm the primes</h2>
+  <p class="big">The gas of the primes has a level for every whole number, at the energy <span class="mono">log n</span>. Warm it up.</p>
+  <div class="ctl"><label>temperature <input id="tp" type="range" min="0.3" max="0.995" step="0.001" value="0.5"><span id="tpv" class="mono"></span></label></div>
+  <div class="chart"><canvas id="melt" width="1120" height="260" role="img" aria-label="weights of the first sixty whole numbers"></canvas></div>
+  <p class="say" id="ms"></p>
+  <p class="big">As the temperature nears 1 the numbers thin out, over more and more of them, and at 1 there is no state left (<a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Levels.lean">primes_kms</a>). The sum that fails there is <span class="mono">ζ</span>, and the heat at which the primes melt is its pole.</p>
+</section>
+<section id="own-s">
+  <h2>A temperature for each prime</h2>
+  <p class="big">Most things get warm by bumping into each other. Let the gas do only that: two numbers meet, and go apart as two others with the same product, so that energy is kept. Ask that every such meeting be as common as its reverse.</p>
+  <div class="ctl" id="pt"></div>
+  <div class="ctl"><button id="meet">Let two meet</button><button id="same">One temperature for all</button></div>
+  <div class="chart"><h4>How many of each number</h4><div class="cap">Energy across, on a logarithmic scale upward. Each prime with its own temperature</div><canvas id="own" width="1120" height="330" role="img" aria-label="activities of the whole numbers"></canvas></div>
+  <p class="say" id="os"></p>
+  <p class="big">Every meeting balances, and the twos may be hot while the threes are cold. A meeting only deals the same primes out again, so nothing in it compares one prime with another (<a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Collisions.lean">primes_settled</a>). They share one temperature exactly when a higher level is never fuller than a lower one (<a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Collisions.lean">primes_one_temperature</a>). Bumping is not enough for the primes. The clock is.</p>
+</section>
+<section id="twin-s">
+  <h2>When counting is not enough</h2>
+  <p class="big">Could you tell that a thing is in balance by counting how often it is found at each level? For the primes you can: no two whole numbers have the same energy, and a steady state is known from its counts (<a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Counts.lean">primes_counted</a>). In general you can exactly when no two levels share an energy (<a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Counts.lean">counts_iff</a>).</p>
+  <p class="big">Gravity’s quantum lattice fails the test. On three points or more, at every strength of coupling, infinitely many of its levels have a twin (<a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Twins.lean">twins_infinite</a>). So there is a state that never changes, is found at each level exactly as often as the warm one, and is not warm (<a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Twins.lean">gravity_not_counted</a>).</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Kms.lean">weight</a></td><td>The weights of a state in heat balance.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Thermal.lean">kms_iff</a></td><td>The flow fixes the thermal state. A state is in heat balance with the clock of the energies E at the temperature 1/β exactly when Z = ∑ e^{−βE} is finite and it is b ↦ ∑ e^{−βE i} ⟪e i, b e i⟫ / Z.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Levels.lean">primes_kms</a></td><td>The primon gas: heat balance exists exactly for β &gt; 1, in one state, and its sum is ζ(β).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/ThermalFlow/Levels.lean">gravity_kms</a></td><td>The quantum lattice of gravity: at every temperature one state is in heat balance with the clock of the levels, and its weights are the thermal ones.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Collisions.lean">primes_settled</a></td><td>The primon gas settles with a temperature of its own for each prime.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Collisions.lean">primes_one_temperature</a></td><td>The settled primon gas has one temperature iff its activity never grows with the energy.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Counts.lean">counts_iff</a></td><td>A steady state with the thermal counts is always the thermal state, exactly when no two levels have one energy.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Counts.lean">primes_counted</a></td><td>The primes are known from their counts: every steady state of the gas with energies log n is the sum of its counts, and one with the counts n^{−β}/ζ(β) is in heat balance at 1/β.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Twins.lean">twins_infinite</a></td><td>From three points on, infinitely many levels of the lattice of gravity have a twin of the same energy, at every coupling.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/LeadJoins/Twins.lean">gravity_not_counted</a></td><td>Gravity is not known from its counts. From three points on, at every coupling and every temperature, a state of the lattice is constant in time, is found in every level exactly as often as the thermal state, and is not in heat balance.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="flux.html">The flux and the golden ladder</a></span><span><small>Next</small><a href="hysteresis.html">Hysteresis and condensation</a></span></nav>
+<footer>Generated by <span class="mono">scripts/heatview.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/heat.axioms.out</span>. The pictures are computed in this page from the definitions in the Lean.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29], RND = [0, .31, .5, 1.02, 1.37, 1.6, 2.15, 2.4]; let E, w, a = 1, b = 4, be = 1.2, drag = -1; const levels = k => k === 'e' ? [...Array(8).keys()].map(i => .34 * i) : k === 'p' ? [...Array(12).keys()].map(i => Math.log(i + 1)) : RND, norm = () => { const s = w.reduce((x, y) => x + y, 0); w = w.map(x => x / s); };
+const X = e => 60 + 720 * e / Math.max(...E), Y = v => 40 + 430 * Math.min(1, -Math.log10(Math.max(1e-4, v)) / 4), YI = y => 10 ** (-4 * Math.max(0, Math.min(1, (y - 40) / 430)));
+function reset(k){ E = levels(k); w = E.map((e, i) => .1 + .8 * Math.abs(Math.sin(2.3 * i + 1))); norm(); a = 1; b = Math.min(4, E.length - 1); all(); }
+const off = () => { let m = 0; for (let i = 0; i < E.length; i++) for (let j = 0; j < i; j++) m = Math.max(m, Math.abs(Math.log(w[i] / w[j]) + be * (E[i] - E[j]))); return m; };
+function lad(){ const g = $('lad').getContext('2d'); g.clearRect(0, 0, 820, 520); g.strokeStyle = css('--line'); g.lineWidth = 2; g.beginPath(); g.moveTo(40, 480); g.lineTo(800, 480); g.moveTo(40, 30); g.lineTo(40, 480); g.stroke(); const s = E.reduce((x, e) => x + Math.exp(-be * e), 0); g.setLineDash([7, 7]); g.strokeStyle = css('--s3'); g.globalAlpha = .7; g.beginPath(); E.forEach((e, i) => { const q = [X(e), Y(Math.exp(-be * e) / s)]; i ? g.lineTo(...q) : g.moveTo(...q); }); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.strokeStyle = css('--muted'); g.beginPath(); E.forEach((e, i) => { const q = [X(e), Y(w[i])]; i ? g.lineTo(...q) : g.moveTo(...q); }); g.stroke(); E.forEach((e, i) => { g.fillStyle = css(i === a ? '--s1' : i === b ? '--s2' : '--ink'); g.beginPath(); g.arc(X(e), Y(w[i]), i === a || i === b ? 13 : 9, 0, 7); g.fill(); }); }
+let ph = 0; function jmp(){ const g = $('jmp').getContext('2d'), lo = Math.min(a, b), hi = Math.max(a, b), car = w[lo] * Math.exp(-be * (E[hi] - E[lo])), need = w[hi], sc = 200 / Math.max(car, need), ring = (r, c, wd, d) => { g.strokeStyle = css(c); g.lineWidth = wd; g.setLineDash(d); g.beginPath(); g.arc(280, 250, Math.max(3, r * sc), 0, 7); g.stroke(); g.setLineDash([]); const t = ph * (E[hi] - E[lo]); g.fillStyle = css(c); g.beginPath(); g.arc(280 + Math.max(3, r * sc) * Math.cos(t), 250 - Math.max(3, r * sc) * Math.sin(t), 8, 0, 7); g.fill(); }; g.clearRect(0, 0, 560, 520); ring(need, '--s2', 9, []); ring(car, '--s1', 4, []); g.fillStyle = css('--muted'); g.font = '18px ' + css('--sans'); g.textAlign = 'center'; g.fillText(`${car.toFixed(4)} against ${need.toFixed(4)}`, 280, 500); }
+const tell = () => { const m = off(); $('bev').textContent = be.toFixed(2); $('say').dataset.off = m; $('say').textContent = m < 1e-9 ? 'Every jump matches. This is the warm state, and there is no other.' : `Some jump is out by a factor of ${Math.exp(m) > 1e4 ? 'more than 10 000' : Math.exp(m).toFixed(2)}. The dashed line is the only place where all of them agree.`; }, all = () => { lad(); jmp(); tell(); };
+const pos = e => { const r = $('lad').getBoundingClientRect(); return [(e.clientX - r.left) * 820 / r.width, (e.clientY - r.top) * 520 / r.height]; }; $('lad').onpointerdown = e => { const [x, y] = pos(e); let i = E.reduce((q, v, k) => Math.hypot(X(v) - x, Y(w[k]) - y) < Math.hypot(X(E[q]) - x, Y(w[q]) - y) ? k : q, 0); if (Math.hypot(X(E[i]) - x, Y(w[i]) - y) > 45) return; drag = i; $('lad').setPointerCapture(e.pointerId); if (i !== a && i !== b){ b = a; a = i; } all(); }; $('lad').onpointermove = e => { if (drag < 0) return; w[drag] = YI(pos(e)[1]); all(); }; $('lad').onpointerup = () => { drag = -1; norm(); all(); };
+$('lv').onchange = () => reset($('lv').value); $('be').oninput = () => { be = +$('be').value; all(); }; $('mess').onclick = () => { w = w.map(x => x * Math.exp(2.4 * (Math.random() - .5))); norm(); all(); };
+$('let').onclick = () => { const s = E.reduce((x, e) => x + Math.exp(-be * e), 0), to = E.map(e => Math.exp(-be * e) / s), from = w.slice(), t0 = performance.now(); if (still){ w = to; return all(); } const go = now => { const t = Math.min(1, (now - t0) / 900); w = from.map((x, i) => Math.exp((1 - t) * Math.log(x) + t * Math.log(to[i]))); if (t === 1) w = to; all(); if (t < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+const zeta = s => { let z = 0; const N = 30; for (let n = 1; n < N; n++) z += n ** -s; return z + N ** (1 - s) / (s - 1) + .5 * N ** -s + s / 12 * N ** (-s - 1); };
+function melt(){ const T = +$('tp').value, s = 1 / T, z = zeta(s), g = $('melt').getContext('2d'); $('tpv').textContent = T.toFixed(3); g.clearRect(0, 0, 1120, 260); let ten = 0; for (let n = 1; n <= 60; n++){ const v = n ** -s / z; if (n <= 10) ten += v; g.fillStyle = css(PR.includes(n) || [31, 37, 41, 43, 47, 53, 59].includes(n) ? '--s2' : '--s1'); g.fillRect(24 + 18 * (n - 1), 230 - 205 * v, 13, Math.max(1, 205 * v)); } g.strokeStyle = css('--line'); g.beginPath(); g.moveTo(16, 230); g.lineTo(1110, 230); g.stroke(); let half = 0, c = 0; while (half < .5 && c < 1e6){ c++; half += c ** -s / z; } $('ms').textContent = `The sum is ζ(${s.toFixed(3)}) = ${z.toFixed(3)}. The first ten numbers hold ${(100 * ten).toFixed(1)}% of it. ${c < 1e6 ? `To hold half, you need the first ${c.toLocaleString('en')}.` : 'To hold half, you need more than a million.'}`; $('ms').dataset.z = z; } $('tp').oninput = melt;
+const BP = [1.6, .7, 2.2, 1.1], PP = [2, 3, 5, 7], law = n => { let v = 1; PP.forEach((p, i) => { while (n % p === 0){ n /= p; v *= p ** -BP[i]; } }); return n === 1 ? v : 0; }, SM = [...Array(210).keys()].map(i => i + 1).filter(n => law(n) > 0); let met = null;
+function own(){ const g = $('own').getContext('2d'), x = n => 50 + 1030 * Math.log(n) / Math.log(210), y = v => 40 + 245 * Math.min(1, -Math.log10(v) / 5.2); g.clearRect(0, 0, 1120, 330); g.strokeStyle = css('--line'); g.lineWidth = 2; g.beginPath(); g.moveTo(40, 300); g.lineTo(1100, 300); g.stroke(); if (met){ [[met[0], met[1], '--s1'], [met[2], met[3], '--s2']].forEach(([m, k, c]) => { g.strokeStyle = css(c); g.lineWidth = 3; g.beginPath(); g.moveTo(x(m), y(law(m))); g.lineTo(x(k), y(law(k))); g.stroke(); }); } SM.forEach(n => { const on = met && met.includes(n); g.fillStyle = css(PP.includes(n) ? '--s2' : '--ink'); g.globalAlpha = on || !met ? 1 : .35; g.beginPath(); g.arc(x(n), y(law(n)), on ? 9 : 5.5, 0, 7); g.fill(); if (n < 11 || on){ g.fillStyle = css('--muted'); g.font = '15px ' + css('--sans'); g.textAlign = 'center'; g.fillText(n, x(n), y(law(n)) - 13); } }); g.globalAlpha = 1; let up = null; for (let i = 1; i < SM.length && !up; i++) for (let j = 0; j < i; j++) if (law(SM[i]) > law(SM[j]) * (1 + 1e-9)){ up = [SM[j], SM[i]]; break; } const one = BP.every(q => Math.abs(q - BP[0]) < 1e-9), s = met ? `${met[0]} and ${met[1]} meet and leave as ${met[2]} and ${met[3]}. There: ${(law(met[0]) * law(met[1])).toExponential(4)}. Back: ${(law(met[2]) * law(met[3])).toExponential(4)}. ` : ''; $('os').textContent = s + (one ? 'One temperature, and the dots are on one line.' : up ? `Balanced, but not warm: ${up[1]} has more energy than ${up[0]}, and there is more of it.` : 'Balanced, with a temperature for each prime.'); $('os').dataset.err = met ? Math.abs(Math.log(law(met[0]) * law(met[1]) / law(met[2]) / law(met[3]))) : 0; }
+function pt(){ $('pt').innerHTML = PP.map((p, i) => `<label>β at ${p} <input type="range" min="0.3" max="3" step="0.01" value="${BP[i]}" data-i="${i}"></label>`).join(''); $('pt').querySelectorAll('input').forEach(q => { q.oninput = () => { BP[+q.dataset.i] = +q.value; own(); }; }); } $('same').onclick = () => { BP.fill(1.3); pt(); own(); }; $('meet').onclick = () => { for (let t = 0; t < 4000; t++){ const q = () => SM[Math.floor(Math.random() * SM.length)], m = q(), k = q(), l = q(); if (m > 1 && k > 1 && l > 1 && m * k % l === 0 && SM.includes(m * k / l) && l !== m && l !== k && m * k / l > 1){ met = [m, k, l, m * k / l]; break; } } own(); };
+reset('e'); melt(); pt(); own(); let vis = false; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe($('jmp')); if (!still){ let l = 0; const go = now => { const d = Math.min(.05, (now - l) / 1000); l = now; if (vis){ ph += 2.2 * d; jmp(); } requestAnimationFrame(go); }; requestAnimationFrame(go); } matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { all(); melt(); own(); });
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

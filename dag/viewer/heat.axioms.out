@@ -1,0 +1,17 @@
+-- module Vendor/Whole/Dec31/ThermalFlow/Kms.lean 3c547f017fa18a67
+-- module Vendor/Whole/Dec31/ThermalFlow/Levels.lean c9f297102b5382c8
+-- module Vendor/Whole/Dec31/ThermalFlow/Thermal.lean 8244d70b35586d6e
+-- module Vendor/Whole/Jan01/LeadJoins/Collisions.lean 1b7509c3475a37c5
+-- module Vendor/Whole/Jan01/LeadJoins/Counts.lean 33e53d83ad6e3fde
+-- module Vendor/Whole/Jan01/LeadJoins/Twins.lean 9073eac2ce3476a1
+'RH.ThermalFlow.Kms.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThermalFlow.kms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThermalFlow.primes_kms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThermalFlow.gravity_kms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.primes_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.primes_one_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.primes_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.twins_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.gravity_not_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20537 MB, largest Lean process 6002 MB, 8 s compiling, done
