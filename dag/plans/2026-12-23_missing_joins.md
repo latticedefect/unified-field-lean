@@ -17203,3 +17203,31 @@ Tom, 2026-12-31: "search the tree for what breaks the family symmetry", "Prove t
 **Triviality.** `i ε_abc` with equal values is a circulant matrix; the rest is the split into symmetric and antisymmetric. The content is that the signs of `E₈`'s roots leave no other matrix.
 
 **Not here.** Why a step should have its share of the contacts; the phase of `μ`; the scale. That the three colour waves are the three families is a reading.
+## 657. The epoch curve at the prime `2`, 2026-12-31
+
+Tom, 2026-12-31: "do the prime 2".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/TwoAdic.lean`, 10 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Computed first (Sage, `local_data(2)`, all coprime `|P|, Q < 49` and families with `v₂` up to `11`).** For `P`, `Q` odd only `v = v₂(P + Q)` matters: additive at `v ≤ 3`, good with `a₂ = −1` at `v = 4`, split multiplicative at `v ≥ 5`. For `P` even it is always additive.
+For `Q` even, write `Q'` for the odd part of `Q`:
+- additive when `v₂(Q)` is odd, or when `P ≢ Q' (mod 4)`;
+- otherwise good when `v₂(Q) = 4`;
+- otherwise multiplicative when `v₂(Q) ≥ 6`, split when `P ≡ Q' (mod 8)`.
+
+**Used by name.** OpenAI's `IsModel`, `economical_of_semistable`, `IsModel.localPair_eq`, `localPolynomial_eq`, `redPair`, `redPair_equiv`, `tangentPoly`. `RH.CongruentNumber.card_point_nonsingular`, `isUnit_intCast_iff`. `epoch_baseChange`, `epoch_model`, `integer_epoch_curve`, `epoch_elliptic`, `add_unit_of_mem`, `p_mem` (§650). Mathlib's `Polynomial.Splits`.
+
+**Proved.**
+- **`semistable_model`**: for `P`, `Q` odd with `P + Q = 16m` and `βQ = m`, the change `x = 4X + 1`, `y = 8Y + 4X` takes the epoch curve to `Y² + XY = X³ + 4βX² + βX` over `ℤ₂`. Its `c₄ = (1 + 16β)² − 48β` is odd, so it is economical.
+- **`two_good`**: `m` odd gives the reduction `Y² + XY = X³ + X`, with four points (`twoGood_card`): `a₂ = −1`.
+- **`two_split`**: `m` even gives `Y² + XY = X³`, a node whose tangent polynomial is `X(X + 1)`, split: `a₂ = 1`.
+- **`economical_of_Δ_lt`**: a model with `Δ = π^k·unit`, `k < 12`, is economical.
+- **`two_additive`**: the Frey model in units of `Q` has `Δ = 16 Q⁸ P² (P + Q)²`. When that is `2^k·unit` with `1 ≤ k < 12` it is minimal with `Δ ≡ c₄ ≡ 0`: `a₂ = 0`.
+- **`two_odd`**: for `P`, `Q` odd, `a₂ = 1` if `32 ∣ P + Q`, `−1` if `16 ∥ P + Q`, `0` otherwise (`k = 4 + 2v`, `v ≤ 3`).
+- **`two_P_even`**: for `P` even with `16 ∤ P`, `a₂ = 0` (`k = 4 + 2v₂(P)`).
+
+**What it teaches.** At `2` the bounce's sum `P + Q` decides, as it does at the odd primes. Frey's condition `16 ∣ b` is the condition `16 ∣ P + Q` on the epoch, the two roots `1` and `−u` being `2`-adically close. Example: `u = 15/17` has `P + Q = 32`, so the
+epoch is split multiplicative at `2`; `u = −1/17` has `P + Q = 16`, so it has good reduction at `2` with `a₂ = −1`.
+
+**Not here.** `P` divisible by `16`, where `Δ` no longer decides minimality, and `Q` even. For those the Sage rule above is a computation, not a proof.
+

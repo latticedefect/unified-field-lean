@@ -274,6 +274,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | the Bianchi II bounce moves the holes: on the epoch's curve `u ↦ u − 1` closes the handles (`a_ℓ = 1`) at the primes of `P + Q`, makes every prime of the kept number `P` a handle (out of a circle when `ℓ ≡ 3 mod 4`), and opens nodes `(−1/ℓ)` at the primes of `P − Q`; each handle is the Kerr hole of `ℓ` | `RH.SpinningTop.bounce_moves_holes` |
 | the bounce at the end of an era, `P/Q ↦ Q/(P − Q)`: the holes of `P + Q` close and the primes of `P` become handles as inside an era, but the denominator changes, so the old cusps (primes of `Q`) become nodes `(−1/ℓ)` and the primes of `P − Q` become the new cusps | `RH.SpinningTop.era_end_moves_holes` |
 | at a prime dividing `Q` an odd number of times the epoch curve's Euler factor is `1`, additive reduction: rescaled by `ℓ^{k+1}` it is a Frey curve with all three roots `0` mod `ℓ` and `c₄ = ℓ²·unit`, so economical; at the end of an era these cusps become nodes and the primes of `P − Q` to an odd power become cusps | `RH.SpinningTop.epoch_ap_odd`, `economical_of_c₄`, `era_end_cusps` |
+| the epoch curve at `2`, for `P`, `Q` odd: `a₂ = 1` if `32 ∣ P + Q` (split multiplicative), `−1` if `16 ∥ P + Q` (good, four points), `0` otherwise (additive); for `P` even with `16 ∤ P`, additive; the semistable model is `Y² + XY = X³ + 4βX² + βX`, `β = (P + Q)/(16Q)` | `RH.SpinningTop.two_odd`, `two_P_even`, `semistable_model` |
 | `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
 
 **Folders**

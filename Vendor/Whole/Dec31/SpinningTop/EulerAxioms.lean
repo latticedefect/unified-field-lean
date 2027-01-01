@@ -5,6 +5,7 @@ import Vendor.Whole.Dec31.SpinningTop.HandleKerr
 import Vendor.Whole.Dec31.SpinningTop.BounceHoles
 import Vendor.Whole.Dec31.SpinningTop.EraEnd
 import Vendor.Whole.Dec31.SpinningTop.OddCusps
+import Vendor.Whole.Dec31.SpinningTop.TwoAdic
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -75,3 +76,13 @@ import Vendor.Whole.Dec31.SpinningTop.OddCusps
 #print axioms RH.SpinningTop.epoch_rescaled_odd
 #print axioms RH.SpinningTop.epoch_ap_odd
 #print axioms RH.SpinningTop.era_end_cusps
+#print axioms RH.SpinningTop.economical_of_Δ_lt
+#print axioms RH.SpinningTop.twoGood_card
+#print axioms RH.SpinningTop.redPair_twoGood
+#print axioms RH.SpinningTop.redPair_twoNode
+#print axioms RH.SpinningTop.semistable_model
+#print axioms RH.SpinningTop.two_good
+#print axioms RH.SpinningTop.two_split
+#print axioms RH.SpinningTop.two_additive
+#print axioms RH.SpinningTop.two_odd
+#print axioms RH.SpinningTop.two_P_even
