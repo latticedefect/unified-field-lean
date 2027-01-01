@@ -19471,3 +19471,22 @@ of the asymptotic is the same one condition as for characters, Conrad's, with th
 **Corrections.** 203: 11, −4, −6 lie outside [−2√2, 2√2] (`poles_outside`). 246: t·W(t) = −1/N at every level (`tW_every_level`). 264: the 16 of SO(10) by its weights (±½)⁵, even minus signs, is Q_L + u_R^c + e_R^c + d_R^c + L + ν_R^c = 6 + 3 + 1 + 3 + 2 + 1; the chapter's list has 12 (`sixteen`).
 
 **Not here.** That the Heegner rows' theta divisor classes are the signed Kohnen projections (receipt 359's own "remains to be shown").
+
+## 792. The level spaces glued into one, with the flow of `ℝ × Ẑ^×`: every Dirichlet `L`-function at once, constantterm/gln's compact part on the zeros' side, 2027-01-01
+
+Tom, 2027-01-01: "Limit over all levels", "glued".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LimitSpace.lean` (`RH.MeetIntegers.LimitSpace`), 289 lines, standard axioms, no hypothesis.
+
+**Used by name.**
+- OpenAI's `Ẑ^×`: `OAI.NumberTheory.RankCircuits.XL.Auto.UnitHat`, `UnitHat.res`, `UnitHat.cast_res`, `UnitHat.res_surjective` (`Ports/OpenaiErh`, `RankCircuits/XL/Auto/Hat.lean`).
+- `up`, `up_injective`, `emb`, `phase_up`, `zero_changeLevel_iff` (LevelMaps); `HN`, `act`, `phase` (LevelSpace); `phase_eq` (Eigen).
+- Mathlib's `changeLevel_trans`, `MulChar.ext`.
+
+**The argument.** gln's compact part `Flow.ker` (line 10700) is `Ẑ^×` for `ℚ`, and `H1` splits over its characters with a height (`Irrep`, line 18904).
+- The pairs `(N, x)` of a level and a point of it are glued when they meet at a common level (`rel`, `rel_equivalence`, via `up_trans`, `up_congr`). `HAll` is `ℓ²` over the glued points.
+- `incl N` is an isometry (`norm_incl`), and the level maps are the gluing (`incl_emb`: `incl N ∘ emb = incl M`).
+- The flow of `ℝ × Ẑ^×` acts by `χ (res N u) e^{iγt}` (`phaseAll`, well defined by `cast_res`), unitary and an action (`norm_actAll`, `actAll_mul`). It is each level's flow through `res N` (`actAll_incl`).
+- `joint_eigen_iff`: for any `χ₀` at any level, `u ↦ χ₀(res N₀ u) e^{ilt}` is a joint eigencharacter iff `L(χ₀, ½ + il) = 0`. `Ẑ^×` separates the characters (`res_surjective` at a common level, `MulChar.ext`), time separates the zeros, and no primitive characters are needed.
+
+**Not here.** Multiplicities (one coordinate per zero).
