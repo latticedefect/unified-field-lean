@@ -17650,6 +17650,22 @@ Tom: "this should connect to penrose", "Prove it". File `Dec31/LatticeWork/Penro
 
 **Not here.** The whole lattice: this is the limit of long waves of the linear one. That one aeon follows another: the crossover is put in. An observer in the Gowdy metric: the sky is that of flat space on which the matrix acts.
 
+## 678. The zeros as eigenvalues of a unitary flow, with the Weil form as the inner product, 2026-12-31
+
+Tom, 2026-12-31: "make the zeros eigenvalues with a positive inner product".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Eigen.lean`, standard axioms. Uses the proved RH through `RH.SorryFill.TowerLimitClosed.eq_half_add`; no other hypothesis.
+
+**Used by name.** `RiemannHypothesis.Assembly.explicit_formula_windows_weighted`, `RH.SorryFill.TowerLimitClosed.term_eq` (Dec24); `RH.WeilGap.term_le_weilForm`, `cosTransform_eq_zero_of_ordinates`, `ordinatesSuperlinear`, `integral_sq_eq_zero_of_cosTransform` (§632, §636); Mathlib's `lp`.
+
+**The statement.** `toH`: a window `g` of level `x` as `(√m_ρ ĝ(γ_ρ))_ρ ∈ ℓ²(zeros of ξ)`. `norm_sq_toH`: `‖toH g‖² = W_x(g)`. `weilForm_definite`: `W_x(g) = 0 → ∫ g² = 0`. `flow`, `norm_flow`, `flow_add`, `flow_zero`: the coordinate of `½ + iγ` turned by `e^{iγt}`, unitary, a group. `eigen_single`, `eigen_iff`: `flow t v = e^{iλt} v` for all `t`, `v ≠ 0`, iff `ξ(½ + iλ) = 0`.
+
+**What it teaches.** The Weil form, built from the primes, is the squared length in a Hilbert space of the zeros, and it is a length, not only nonnegative: the count of distinct ordinates makes it definite. It is the Hilbert–Pólya picture in the form the tree can prove, as a consequence of RH.
+
+**Triviality.** Given RH and the explicit formula, `norm_sq_toH` is the explicit formula read as a norm, and `eigen_iff` is about a diagonal flow, whose eigenvalues are its entries. The content is that the Weil form is that norm and is definite on windows. The space is built from the zeros; it is not produced from the integers.
+
+**Not here.** That the windows are dense in the space (so that it is the completion of the Weil form); the flow as the line's translation on windows (windows are even, translates are not). The gap does not move.
+
 ## 679. The factor at `2` at the additive classes, as a readable rule, 2026-12-31
 
 Tom, 2026-12-31: "prove the additive classes at 2"; of three routes he chose "Readable rule, named".

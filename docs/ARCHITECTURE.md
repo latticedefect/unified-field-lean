@@ -316,6 +316,8 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | the zeros of `ζ` are the poles, less the infinite place, less the returns of the line to the loops | `RH.MeetIntegers.zeros_from_returns` |
 | the trace formula of the line: constantterm/gln's flow, whose time is the line's, has the zeros as its notes with their multiplicities, and its notes are the poles less the infinite place less the returns | `RH.MeetIntegers.flow_trace`, `note_on_line`, `count_eq` |
 | one space for both sides: on functions on the points of the scaling flow, the loops are the Euler factors of the line's function, and left of `1` the notes it loses are exactly the zeros of `ζ`; no hypothesis | `RH.MeetIntegers.one_space`, `notes_kill_iff`, `note_lineSum_all` |
+| the zeros as eigenvalues: with RH the Weil form is the squared norm of a Hilbert space, positive definite on windows, and a unitary flow on it has exactly the zeros as eigenvalues | `RH.MeetIntegers.norm_sq_toH`, `weilForm_definite`, `eigen_iff` |
+| the windows are dense in the mirror-symmetric part of that space, not in all of it, and with the flow in all of it: it is the flow-invariant completion of the Weil form | `RH.MeetIntegers.dense_even`, `not_dense`, `cyclic` |
 | every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
 | a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
 

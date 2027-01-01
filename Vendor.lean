@@ -16667,6 +16667,8 @@ import Vendor.Whole.Dec31.MeetIntegers.Map
 import Vendor.Whole.Dec31.MeetIntegers.Winding
 import Vendor.Whole.Dec31.MeetIntegers.Notes
 import Vendor.Whole.Dec31.MeetIntegers.OneSpace
+import Vendor.Whole.Dec31.MeetIntegers.Eigen
+import Vendor.Whole.Dec31.MeetIntegers.Dense
 import Vendor.Whole.Dec31.SU3Form.Full
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Dec31.FamilyCoupling.Axioms
