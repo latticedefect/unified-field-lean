@@ -4,6 +4,7 @@ import Vendor.Whole.Jan01.ThesisCh11.Bell
 import Vendor.Whole.Jan01.ThesisCh11.Frames
 import Vendor.Whole.Jan01.ThesisCh11.Gaussian
 import Vendor.Whole.Jan01.ThesisCh11.Tables
+import Vendor.Whole.Jan01.ThesisCh11.Closes
 
 /-! # Thesis chapter 11 (September text): the axioms of every theorem of `ThesisCh11`. Work list
 `dag/plans/2027-01-01_thesis_ch11_lean_todo.md`. -/
@@ -138,3 +139,19 @@ import Vendor.Whole.Jan01.ThesisCh11.Tables
 #print axioms RH.ThesisCh11.Tables.weak_field_product
 #print axioms RH.ThesisCh11.Tables.stelle_integers
 #print axioms RH.ThesisCh11.Tables.orbit_dims
+#print axioms RH.ThesisCh11.Closes.weighted_unitary
+#print axioms RH.ThesisCh11.Closes.weighted_born
+#print axioms RH.ThesisCh11.Closes.mass_pos
+#print axioms RH.ThesisCh11.Closes.mass_ne_zero
+#print axioms RH.ThesisCh11.Closes.flip_unitary
+#print axioms RH.ThesisCh11.Closes.flip_born
+#print axioms RH.ThesisCh11.Closes.integer_facts
+#print axioms RH.ThesisCh11.Closes.map_mulVec_int
+#print axioms RH.ThesisCh11.Closes.map_dot_int
+#print axioms RH.ThesisCh11.Closes.sq_add_invertible
+#print axioms RH.ThesisCh11.Closes.response_eq
+#print axioms RH.ThesisCh11.Closes.K_right_inv
+#print axioms RH.ThesisCh11.Closes.marginal_variance
+#print axioms RH.ThesisCh11.Closes.control_keeps
+#print axioms RH.ThesisCh11.Closes.control_invertible
+#print axioms RH.ThesisCh11.Closes.control_no_golden

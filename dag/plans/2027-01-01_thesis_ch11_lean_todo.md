@@ -13,10 +13,10 @@ Status key: **tree** = already a theorem, joined by name; **new** = proved in `T
 **number** = a floating-point value of the chapter, recorded, no Lean; **ident** = the chapter's own identification tier, a
 reading and not a statement; **spec** = α or mass reading, speculative; **corr** = the chapter is wrong or imprecise here.
 
-**Lean, built** (2027-01-01): `Vendor/Whole/Jan01/ThesisCh11/{Paths, QM, Bell, Frames, Gaussian, Tables, Axioms}.lean`; `Axioms` prints
-130 theorems, every one on `propext`, `Classical.choice`, `Quot.sound` or fewer; no `sorry`. Namespaces: `RH.ThesisCh11` (Paths, QM),
+**Lean, built** (2027-01-01): `Vendor/Whole/Jan01/ThesisCh11/{Paths, QM, Bell, Frames, Gaussian, Tables, Closes, Axioms}.lean`; `Axioms` prints
+146 theorems (with `Closes`, the second pass), every one on `propext`, `Classical.choice`, `Quot.sound` or fewer; no `sorry`. Namespaces: `RH.ThesisCh11` (Paths, QM),
 `RH.ThesisCh11.Bell`, `.Frames`, `.Gaussian`, `.Tables`; Tom's `born_conservation` under his `RH.Thesis.Framework.QuantumMechanics`.
-Joins record §786. Count: 228 items; 113 proved here (some also joined), 57 joined to the tree by name alone, 58 numbers,
+Joins record §786. Count: 228 items; 116 proved here (some also joined), 57 joined to the tree by name alone, 55 numbers,
 identifications, citations and speculative readings as marked; 6 corrections (below).
 
 ## §11.1 The flip operator as Hamiltonian
@@ -24,7 +24,7 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | # | item | use | status |
 |---|---|---|---|
 | 1 | `H = 3I − B₂`, `H𝟏 = 0`, `Tr H = 41`, `Tr H² = 161` | the Hamiltonian | tree `RH.ThesisCh4.H_photon`, `H_traces` |
-| 2 | `U(t) = e^{−iB₂t}` unitary to 8·10⁻¹⁵ / 3·10⁻³⁶ | unitarity | number; the consequence is item 20 |
+| 2 | `U(t) = e^{−iB₂t}` unitary to 8·10⁻¹⁵ / 3·10⁻³⁶ | unitarity | **new** `Closes.flip_unitary`: `U(t)†WU(t) = W` for every `t`, exactly, in the mass pairing; `Closes.flip_born` |
 | 3 | spectrum real ⇒ `e^{−iBt}` unitary (in the mass pairing) | unitarity = Ramanujan | tree: detailed balance `wᵢBᵢⱼ = wⱼBⱼᵢ` is **new** `detailed_balance`; real spectrum `RH.ThesisCh4.charpoly_real` |
 | 4 | tree eigenvalue `λ(s) = q^s + q^{1−s}`; trivial `s ∈ {0,1}` gives `q + 1` | series classification | **new** `lambda_trivial` |
 | 5 | real `s > 1` ⇒ `λ(s) > q + 1` (the lepton domain is off the spectrum) | §11.1a | **new** `lambda_gt_of_one_lt` |
@@ -74,7 +74,7 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 44 | `|λ/2| ≤ √2` for the 14 cusp modes, photon `3/2` outside | Viazovska shell | tree `RH.ThesisCh10.Ihara.ramanujan_circle_167`, `eigenvalue_bound`; ident for "magic function = Deligne" |
 | 45 | `S = D^{−1/2}BD^{1/2}` Hermitian; inertia `(8, 7)`, none null | Krein space `Π₇` | tree `krein_signature`, `RH.ThesisCh4.det_B` |
 | 46 | `J = sign S`, `J² = I`, `tr J = 1` | fundamental symmetry | follows from item 45 (`tr J = 8 − 7`); ident |
-| 47 | `U = e^{−iSt}` Hilbert- and Krein-unitary | one evolution | number; Krein-unitarity is `[S, f(S)] = 0` |
+| 47 | `U = e^{−iSt}` Hilbert- and Krein-unitary | one evolution | **new** `Closes.weighted_unitary` (any real `B` with `WB = BᵀW`); the Krein form is a further function of `S`, not built |
 | 48 | golden pair `Π₁`: `[v,v] = λ|v|²`, `+1/φ`, `−φ` | chirality = straddle | **new** `golden_krein_norms` (the signs: `gp_pos`, `gm_neg`) |
 | 49 | Krein "physical/ghost" ≠ Chapter 7's two places | labelling note | ident |
 | 50 | occupation `N = (λt − 4t²)/(1 − λt + 2t²)`, sign `= sign(λ − 4t)` when denominator positive | Krein sign = occupation sign | **new** `occupation_sign` |
@@ -267,9 +267,9 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 212 | `im P_g ⊂ C`, `H_SC P_g = 0`, `(H²)_SC P_g = 0` | golden protected | **new** `golden_protected` |
 | 213 | golden `H` eigenvalues sum 7, product 11; squares sum 27, product 121 | covariance | **new** `shifted_minpoly` |
 | 214 | `Tr_g C_ε = (2ε + 27)/(ε² + 27ε + 121) → 27/121` | covariance trace | **new** `golden_covariance` (listed open in join 785) |
-| 215 | variances at ε → 0: cut `1278781/279936`, pin `1538903/599887`, marginal `31100/3267` | boundary dependence | **new** `cut_variance`, `pin_variance` (cut and pin by an exact solve); marginal: number (checked in Sage) |
+| 215 | variances at ε → 0: cut `1278781/279936`, pin `1538903/599887`, marginal `31100/3267` | boundary dependence | **new** `cut_variance`, `pin_variance` (cut and pin by an exact solve); marginal **new** `Closes.marginal_variance` (the limit `ε → 0⁺`, with `sq_add_invertible`, `response_eq`) |
 | 216 | `Q_C F_CC Q_C = K_marg(0)⁺Π_C^{−1}` | constant mode | number |
-| 217 | perturbing edge `(3,4)` breaks the golden factor | negative control | number |
+| 217 | perturbing edge `(3,4)` breaks the golden factor | negative control | **new** `Closes.control_keeps`, `control_invertible`, `control_no_golden` |
 | 218 | Gram `G₁₆₇ = [[84,167],[167,334]]`, `det = 167`, `tr = 418 = 2·11·19`, Pauli `209I + 167σ_x − 125σ_z` | banner | **new** `gram_167` |
 | 219 | BTZ phases `e^{iπΔ/2} = −1, −i, 1` at `Δ = 2, 3, 4` | chirality sequence | **new** `btz_phases` |
 | 220 | charpoly `(T − 3)(T² + T − 1)Q_b`, `Q_b(0) = 9` | four-boundary map | tree `RH.ThesisCh4.charpoly_eq`, `qb_evals` |
@@ -298,6 +298,6 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 
 ## Open after this pass (the chapter's physics arrows)
 
-The unitary `e^{−iBt}` itself (no matrix exponential is built), Gleason, the physical tensor-product composition of cells and the
+Gleason, the physical tensor-product composition of cells and the
 prism-boundary transporter, the Krein/ghost dynamics beyond the finite statements, the Newtonian `1/r` on a finite lattice,
 the continuum gravitational limit, `G_{μν} = 8πG T_{μν}`, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.
