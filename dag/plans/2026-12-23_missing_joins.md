@@ -17462,7 +17462,7 @@ Tom, 2026-12-31: "I like his structure of breaking down physics so its good to g
 
 **Triviality.** The metric is the anti-de Sitter file with a sign set free; `static_iff` is `(x − 1)²(x + 2) ≥ 0`; the temperature is the tree's theorem in a mirror.
 
-**Not here.** A quantised field in de Sitter space, so no count of particles at `H/2π`; the case `27 M² H² = 1`; spin.
+**Not here.** A quantised field in de Sitter space, so no count of particles at `H/2π`; the case `27 M² H² = 1`; spin (since then: join 827).
 
 ## 666. The epoch curve at `2`, every remaining case: `16 ∣ P`, and `Q` even, 2026-12-31
 
@@ -19855,7 +19855,7 @@ So the tree's shtuka is a modification between two semistable lattices of the sa
 
 **What it teaches.** Light has no trace, so a space filled with light hides nothing: its `Λ` and its light are both read from its curvature. And every hole in an expanding space costs entropy, `π r₁ r₂`.
 
-**Not here.** A turning hole with `Λ`; a count of states for `π/H²`; the two signs as a global choice on a curved space; a hole followed as it evaporates; a body of mass `M` made from a field of frequency `ω`.
+**Not here.** A turning hole with `Λ` (since then: join 827); a count of states for `π/H²`; the two signs as a global choice on a curved space; a hole followed as it evaporates; a body of mass `M` made from a field of frequency `ω`.
 
 ## 809. Friction from exchange: Ramanujan's bound is a bound on a viscosity, 2027-01-01
 
@@ -19958,7 +19958,7 @@ integers carries a discriminant.
 
 ## 819. Schrödinger's equation from our lattice and from Dirac's equation, with the errors, 2027-01-01
 
-`Vendor/Whole/Jan01/SchrodingerJoin/` (`Box`, `Free`, `Slow`, `Clock`), `RH.SchrodingerJoin`, standard axioms, no `sorry`. Tom: "don't we have schrodinger as well", "why don't you join this stuff". It joins what the tree had in pieces: the lattice's symbol `σ_a(k) → |k|²` (`RH.ThesisCh10.Continuum.symbol_rate`), Dirac's energy and its turn to rest (`RH.SpinSlip.ham`, `turn_to_rest`), and the argument of `01_schrodinger_from_fcc_hopping.sage` (thesis chapter 11). `dag/plans/2026-12-30_thesis_ch11_math.md` had it as "not found on the FCC lattice".
+`Vendor/Whole/Jan01/SchrodingerJoin/` (`Box`, `Free`, `Slow`, `Clock`, `Current`), `RH.SchrodingerJoin`, standard axioms, no `sorry`. Tom: "don't we have schrodinger as well", "why don't you join this stuff". It joins what the tree had in pieces: the lattice's symbol `σ_a(k) → |k|²` (`RH.ThesisCh10.Continuum.symbol_rate`), Dirac's energy and its turn to rest (`RH.SpinSlip.ham`, `turn_to_rest`), and the argument of `01_schrodinger_from_fcc_hopping.sage` (thesis chapter 11). `dag/plans/2026-12-30_thesis_ch11_math.md` had it as "not found on the FCC lattice".
 
 **1. Hopping follows Schrödinger's equation in any potential** (`lattice_follows`). Let `ψ` be a smooth solution of `i ∂_t ψ = −(1/2m) ∇² ψ + V ψ` in a box with its sides joined, `V` any real function of time and place. A particle that hops between the twelve neighbours of the face-centred lattice with `n` points on a side, in the same potential and from the same start, stays within `C t/n²` of `ψ` in the mean over the points, one `C` for all `n`. The hop is the Laplacian up to `3 M a²` (`hop_near`), and errors add and do not grow (`close`).
 
@@ -19966,7 +19966,9 @@ integers carries a discriminant.
 
 **3. A slow electron** (`dirac_to_schrodinger`). A packet of electrons at rest in the sense of `γ⁰`, run by Dirac's equation with the speed of light `c` (`electron_solves`), its clock `e^(−i m c² t)` taken off, is Schrödinger's packet with the same mass up to `C (1 + |t|)/c`, one `C` for all `c ≥ 1`. The limit is classical (Pauli; Foldy and Wouthuysen).
 
-**4. The clock of a world** (`world_schrodinger`, `hop_world`). In every world of the front page a state moves by Schrödinger's equation, and the hopping particle in a fixed potential is such a world, its clock the hopping; so its means all come back (`hop_returns`).
+**4. The clock of a world** (`world_schrodinger`, `hop_world`). In every world of the front page a state moves by Schrödinger's equation, and the hopping particle in a fixed potential is such a world, its clock the hopping; so its means all come back (`hop_returns`). Heisenberg's picture and Schrödinger's give one mean (`two_pictures`).
+
+**5. The current** (`current`, `hop_keeps`): `∂_t |ψ|² + Σ ∂_i jᵢ = 0`, `j = Im(ψ* ∇ψ)/m`, in any real potential, and hopping keeps `Σ |u|²` exactly. Items 9 and 10 of `2027-01-01_derivation_chain_work_list.md`.
 
 **What it teaches.** The mass is the slowness of the hop: the rate is `1/(8 m a²)`. In Dirac's equation the same mass is also a fast clock that no one sees. Take it off and what is left is the hop seen from far away.
 
@@ -19994,13 +19996,14 @@ integers carries a discriminant.
 
 ## 821. One elliptic curve is one fluid at every prime, at the levels with one wave, 2027-01-01
 
-`Vendor/Whole/Jan01/CurveFluid/` (`Modular`, `Eigen`, `Levels`, `Fluid`, `Rank`, `Axioms`, `NOTES.md`), `RH.CurveFluid`, standard axioms, no `sorry`. It takes up the open end of join 809 (`RH.Friction.family_points`). Put together by name: OpenAI's modularity with its level, the Fermat tree's Hecke operators, the eigenvector of every step at once (`RH.BrandtCommute.eigenform_every_level`), Jacquet–Langlands from the networks to the forms (`RH.Physics.brandt_hecke_exact_every_level`), Ramanujan at every prime level, and the rank on the densities.
+`Vendor/Whole/Jan01/CurveFluid/` (`Modular`, `Eigen`, `Levels`, `Fluid`, `Rank`, `Eleven`, `Axioms`, `NOTES.md`), `RH.CurveFluid`, standard axioms, no `sorry`. It takes up the open end of join 809 (`RH.Friction.family_points`). Put together by name: OpenAI's modularity with its level, the Fermat tree's Hecke operators, the eigenvector of every step at once (`RH.BrandtCommute.eigenform_every_level`), Jacquet–Langlands from the networks to the forms (`RH.Physics.brandt_hecke_exact_every_level`), Ramanujan at every prime level, and the rank on the densities.
 
 **1. The curve's form.** A curve with good reduction away from a prime `p` and multiplicative reduction at `p` has its modular form on `Γ₀(p)` (`level_eq`), with first coefficient 1 and `ℓ`-th coefficient `ℓ + 1 − #E(𝔽_ℓ)` (`curve_form`).
 
 **2. One set of speeds.** If `Γ₀(p)` has one form, as at 11, 17 and 19 (`first_wave`, `finrank_seventeen`, `finrank_nineteen`), there is one vector on the supersingular points at `p` with `B(ℓ) v = (ℓ + 1 − #E(𝔽_ℓ)) v` for every prime `ℓ ≠ p` (`curve_speeds`, `speeds_eleven`, `speeds_seventeen`, `speeds_nineteen`).
 
 **3. One fluid.** The gas that runs with those speeds and hops on the `ℓ`-network has the viscosity `(c²/r) ⟨u²⟩ (ℓ + 1)/#E(𝔽_ℓ)`, `⟨u²⟩` the same at every `ℓ` (`curve_fluid`). Over any set of primes the product of these is `∏ (1 + 1/ℓ)` over Birch and Swinnerton-Dyer's `∏ #E(𝔽_ℓ)/ℓ` (`viscosity_product`, algebra).
+**For real curves, with no hypothesis** (`fluid_eleven`, `fluid_seventeen`, `fluid_nineteen`): `y² + y = x³ − x²` at 11, `y² + xy + y = x³ − x² − x` at 17, `y² + y = x³ + x² + x` at 19. An integral model with `Δ = ±p` and `p ∤ c₄` has the prime `p` for its conductor (`primeConductor_of`, `conductor_eleven`); OpenAI's port has the minimality too (`isMinimalByScaling_of_semistable`).
 
 **4. The rank.** For every elliptic curve over ℚ the densities whose excess has the residue `−rank E(ℚ)` are its point counts at all but finitely many primes (`rank_of_counts`; `rank_density_curve_unconditional` had them behind an `∃`). `rank_of_fluid` says it with the viscosities.
 
@@ -20063,6 +20066,40 @@ Tom, 2027-01-01: "keep chasing arakelov", "didn't we have that writed already", 
 
 **Not here.** The theta `h⁰` (`h0Ar = log θ`, Riemann–Roch `arakelov_rr`) of van der Geer–Schoof is a different function, smooth in `w`. This one is piecewise linear with its corners at the slopes, and the two are not compared.
 
+## 824. Worlds side by side: gravity's points are independent only without the coupling; the integers are a gas of primes, 2027-01-01
+
+`Vendor/Whole/Jan01/TwoWorlds/` (`Clocks`, `Each`, `Diagonal`, `Apart`, `FourPoints`, `Gravity`, `Quanta`, `Divide`, `Axioms`, `NOTES.md`), `RH.TwoWorlds`, standard axioms, no `sorry`. It joins the tree's space of many tables (`prodBasis`, `tensorU`, `manyFlow`, `ManyPoints/`) to `RH.FrontPage.World`, and builds no second product. `energy_fibre` of emad-ii/physics is the case of finite tables of `heat_fixes_clock`.
+
+**1. Side by side is a world** (`beside`, `tables`): `Z` multiplies (`part_each`), the warm state is the warm states multiplied (`therm_each`), and from one table the others are not seen (`therm_onT`).
+
+**2. The warm state knows the clock** (`heat_fixes_clock`). Two worlds on one space have the same warm state at one temperature iff their clocks differ only by the zero of the energy: the way back from `kms_iff`.
+
+**3. Independent means not acting on each other** (`apart_iff`). For any energies on `N` tables the warm state is a product iff the clock is one clock for each table.
+
+**4. Gravity's lattice** (`gravity_apart_iff`). With two points or more, at every temperature, the warm state is a product iff the coupling is zero; then each table alone is in its own warm state (`gravity_sees`). The reason is four settings of two neighbours (`four_points`): a sum of parts cancels over them and a squared distance does not.
+
+**5. Many quanta, and the integers** (`gas_bounded`, `gas_part`, `primes_are_a_gas`). The gas over the energies `log p` and our `primes` are one world in two descriptions: unique factorisation. In the warm gas "`a` divides" and "`b` divides" are independent iff `a` and `b` have no common factor (`divides_apart_iff`).
+
+**What it teaches.** The warm state at one temperature holds the whole law of motion, also whether the parts act on each other at all. So gravity's points are tied as soon as there is any coupling, and the primes are not tied at all: that is what it is to be prime.
+
+**Not here.** How strongly the points are tied, and which; the lowest state; infinitely many points. "Tied" is that the means do not multiply, not that the state is entangled.
+
+## 825. What one observer sees of the free field on the sphere is warm at `H/2π`; the closed universe is a world with our modes, 2027-01-01
+
+`Vendor/Whole/Jan01/SphereField/` (`Circle`, `Heat`, `Turn`, `Meridian`, `Half`, `Observer`, `ClosedWorld`, `Axioms`, `NOTES.md`), `RH.SphereField`, 20 theorems on standard axioms, no `sorry`. It is the step between two theorems the tree had: the mirror positivity of the free field on the sphere (`RH.CascadeBoxes.sphere_positive`) and the temperature of a vacuum that is a function of `cosh H(s − t)` (`balanced_iff`, `temperature`), which took that function as given.
+
+**1. The space and the clock.** One side of a mirror gives a Hilbert space (`Hilbert`, `hilbert_nontrivial`), and the observer's turn moves across its product, so it is a clock in imaginary time (`clock_symm`).
+
+**2. The observer is warm.** What the observer sees in real time exists and is one (`observer_sees`), and it is in heat balance at `β = 2π/H` and at no other temperature, for every mass above zero and every dimension of the sphere from one (`observer_warm`). On a circle with a mirror a correlation is a positive measure on the energies (`energies`, Widder's theorem), and one that is balanced at two temperatures is constant (`one_temperature`).
+
+**3. The joins.** Heat balance at `T`, the slope of the horizon at `T` (`RH.OneConstant.empty_is_inside`) and its smooth closing (`edge_temperature`) are one condition (`observer_is_horizon`), and so is the vacuum's (`observer_is_vacuum`).
+
+**4. A world or not.** Time times the three-sphere is a `World` of the front page with the tree's `modes_count` for its list. It can be warm at every temperature, and its sum is `exp` of the tree's `gasLogZ` (`closed_universe`, `field_sum`). The observer's massless conformal field is in no `World`: its correlation dies away (`not_a_world`).
+
+**What it teaches.** The mirror and the closed circle make the heat; the mass, the dimension and the form of the vacuum do not enter. The whole closed universe has a list of energies, everything in it comes back, and nothing picks a temperature. One observer inside an expanding one has one temperature, and no list.
+
+**Not here.** `Kms` for the observer's whole algebra: what is balanced is the field's correlation (`Heat`, `kms_iff_edge`). That the massive field has no list either. The physics is classical (Gibbons and Hawking; Bunch and Davies; Osterwalder and Schrader; Klein and Landau).
+
 ## 826. Four dimensions: a return is one plane for the scale and one for the turn; one such space carries every prime, and as a shadow it fills ten, 2027-01-01
 
 Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking serach and read". Join 813 had put each prime of a set in two planes of its own, in `4n + 2` dimensions, and called four dimensions missing. They were in the tree. `Vendor/Whole/Jan01/LightVortex/{FourSpace, Leaf}.lean`, `RH.LightVortex`, 19 theorems with axioms printed, standard, no `sorry`. **Read whole for it:** `ColourTime`, `OnlyFour`, `OnlyFourAll`, `FourTwice`, `TwoSwings`, `Shadows`, `TwoShadows`, `H4FoldClock`, `HoleQuasicrystal`, `H4Fold` but for its list of 2160 vectors; `Sky`, `Salem` and `TriangleStar` in the parts used; of Boyle and Mygdalas (arXiv:2601.07769) §§IV.A.3, IV.D.2, V.A, and the tree's note on the whole paper.
@@ -20080,3 +20117,19 @@ Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking se
 **What it teaches.** The torus keeps the phases apart and needs a dimension for each. Space-time has four and lets them act one after the other. An observer in the leaf sees endless flat space-time, and its light visits all ten.
 
 **Not here.** That our space-time is this leaf: proposed by Boyle and Mygdalas and by Tom, not derived. Which of the four turns. Any relation between `λ` and a prime. Their seesaw of the scales. `only_four_all` is about equations made of responses that never use a direction twice, with no torsion.
+
+## 827. The turning hole in a universe with `Λ`: an exact solution, its three horizons, its laws, 2027-01-01
+
+`Vendor/Whole/Jan01/TurningLambda/` (`Table`, `Curvature`, `Jets`, `Metric`, `Hole`, `AtRest`, `Forced`, `Horizons`, `Warmth`, `Law`, `Reads`, `Axioms`, `NOTES.md`), `RH.TurningLambda`, 44 theorems on standard axioms, no `sorry`. It closes what joins 665 and 808 left. Built on the tree's curvature from a frame (`RH.DiracTwistor` `FrameAt`, `riemM_frame`), `kerr_isVacuum`, `DeSitterHole`, `AdsHole` and `OneConstant`. The metric is Carter's; the charges and the relations of the areas are known physics (Gibbons, Perry, Pope; Cvetič, Gibbons, Pope).
+
+**1. The metric.** `R_{μν} = Λ g_{μν}` for every mass, spin and either sign of `Λ` (`isEinstein_turning`, `einstein_equation`). At `Λ = 0` it is our Kerr metric (`turning_kerr`), without spin our holes with `Λ` (`still_is_hole`, `still_is_ads`). Inside this family nothing else solves the equation but for four numbers (`forced`).
+
+**2. Three horizons** exist exactly if the spin is under a ceiling, `H a < 2 − √3`, and the mass is in a window (`three_horizons_iff`, `spin_ceiling`); there is no fourth at positive radius, and never three for `Λ < 0` (`no_fourth`, `ads_at_most_two`). Each has its turning rate `a/(r² + a²)`, its surface gravity from the metric and its area (`omega_unique`, `surface_gravity`, `area_eq`).
+
+**3. The laws.** `dE = T dS + Ω dJ − V dρ` with `E = M/(1 + Λa²/3)²`, `J = aE` (`first_law`, `smarr`); at rest it is that of join 808 (`law_at_rest`). With the fourth root of the quartic, at negative radius, the four entropies add up to `2π/H²`, whatever the mass and the spin (`sum_entropies`), and their product knows `J` and not the mass (`product_entropies`). The term `π r₁ r₂` of join 808 is the share of that fourth root (`two_entropies_again`).
+
+**4. What the curvature says.** `Λ/3 + Ψ₂`, with Kerr's own `Ψ₂ = −M/(r − i a cos θ)³` (`reads_both`): the tide of the hole does not see `Λ`. One place off the equator, at `r ≥ |a|`, tells `Λ`, `M` and `a` (`same_hole_lambda`).
+
+**What it teaches.** One fixed amount, `2π/H²`, is shared among four horizons, and the mass and the spin only decide the shares. With spin `Λ` bends the sphere as well as the radius, and the odd factors of the laws come from there.
+
+**Not here.** `E` and `J` are put in and shown to fit, not derived at infinity. A chart through the horizon. Carter's constant with `Λ`; charge. The case where two horizons meet.

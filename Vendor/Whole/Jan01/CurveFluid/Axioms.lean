@@ -3,6 +3,7 @@ import Vendor.Whole.Jan01.CurveFluid.Eigen
 import Vendor.Whole.Jan01.CurveFluid.Levels
 import Vendor.Whole.Jan01.CurveFluid.Fluid
 import Vendor.Whole.Jan01.CurveFluid.Rank
+import Vendor.Whole.Jan01.CurveFluid.Eleven
 
 /-! # `CurveFluid`: the axioms of its theorems -/
 
@@ -22,3 +23,12 @@ import Vendor.Whole.Jan01.CurveFluid.Rank
 #print axioms RH.CurveFluid.viscosity_product
 #print axioms RH.CurveFluid.rank_of_counts
 #print axioms RH.CurveFluid.rank_of_fluid
+#print axioms RH.CurveFluid.val_Δ_le_minimal
+#print axioms RH.CurveFluid.val_Δ_minimal
+#print axioms RH.CurveFluid.primeConductor_of
+#print axioms RH.CurveFluid.conductor_eleven
+#print axioms RH.CurveFluid.conductor_seventeen
+#print axioms RH.CurveFluid.conductor_nineteen
+#print axioms RH.CurveFluid.fluid_eleven
+#print axioms RH.CurveFluid.fluid_seventeen
+#print axioms RH.CurveFluid.fluid_nineteen

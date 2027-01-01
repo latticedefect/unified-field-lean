@@ -35,7 +35,7 @@ be done at every hop (`hops_settle`). The part on mean values was being written 
 
 ## Left
 
-1. **The prime levels with a curve.** `family_points` takes the eigenvalue as the trace of the curve. That a curve of conductor `p` gives one speed with this at every prime at once needs modularity joined to the supersingular Hecke matrix
+1. **[done at 11, 17, 19: `Jan01/CurveFluid/`, `curve_fluid`, `fluid_eleven`, join 821; open from 37 on] The prime levels with a curve.** `family_points` takes the eigenvalue as the trace of the curve. That a curve of conductor `p` gives one speed with this at every prime at once needs modularity joined to the supersingular Hecke matrix
    (`Dec30/BrandtCommute/EigenformEveryLevel.lean` has one eigenvector for all primes). Then the product of the viscosities over the primes is a product of `(ℓ + 1)/#E(𝔽_ℓ)`, the product of Birch and Swinnerton-Dyer's first form.
 2. **Quanta that meet.** The gas is linear. A pressure and the nonlinear term need collisions between quanta, and then `settled_iff` is the local balance.
 3. **A changing coupling.** `gravity_no_arrow` is at a fixed coupling. For the expanding lattice (`IsLatticeFlow`) return is open either way.

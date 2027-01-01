@@ -305,6 +305,8 @@ operator is built on the zeros once they are on the line.
 
 Open: that the number field is the classical Hecke field of a newform; an operator defined from the lattices alone whose spectrum is then the zeros.
 
+**One curve, one set of speeds, one fluid at every prime** ([CurveFluid](../../Vendor/Whole/Jan01/CurveFluid/), join 821; [FrictionJoin](../../Vendor/Whole/Jan01/FrictionJoin/), join 809). Let quanta run along a line with a speed for each room of the network and hop by the step at `ℓ`. They are a viscous fluid (`RH.Friction.kinetic_limit`), and Ramanujan's bound is a bound on the viscosity at every prime level (`viscosity_every_level_free`). At the levels 11, 17 and 19 the one eigenvector belongs to the curve of that conductor, and the viscosity at `ℓ` is `(ℓ + 1)/#E(𝔽_ℓ)` up to one constant (`RH.CurveFluid.curve_fluid`; for `y² + y = x³ − x²`, `fluid_eleven`). Open: the levels with more than one wave, from 37 on.
+
 ## The network at 167 and the forms of level 167: one list of tones, at every prime
 
 In full, with every Lean name: [Jacquet–Langlands on the network](jacquet-langlands.md).

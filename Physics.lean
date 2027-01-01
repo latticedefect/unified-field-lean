@@ -1,9 +1,13 @@
 import Vendor.Whole.Jan01.FrontPage.Two
-import Vendor.Whole.Jan01.SchrodingerJoin.Clock
+import Vendor.Whole.Jan01.SchrodingerJoin.Current
+import Vendor.Whole.Jan01.SphereField.Observer
+import Vendor.Whole.Jan01.TwoWorlds.Gravity
+import Vendor.Whole.Jan01.TwoWorlds.Quanta
 import Vendor.Whole.Jan01.SchrodingerJoin.Slow
 import Vendor.Whole.Jan01.ClosedSums.Axioms
 import Vendor.Whole.Jan01.CompressionJoin.Fold
 import Vendor.Whole.Jan01.FromSymmetry.Axioms
+import Vendor.Whole.Jan01.TurningLambda.Hole
 import Vendor.Whole.Jan01.UnfoldedMomentum.JointVac
 import Vendor.Whole.Jan01.OnTheWall.AllWalls
 import Vendor.Whole.Dec24.GravityLaw.Root.Path
@@ -44,8 +48,13 @@ structure Physics : Prop where
   slow_electron : type_of% @SchrodingerJoin.dirac_to_schrodinger
   /-- The primes are such a world. It can be warm only below the temperature `1`, and its sum is `ζ`. -/
   primes : ∀ β : ℝ, (primes.Bounded β ↔ 1 < β) ∧ (1 < β → ((ThermalFlow.part primes.energy β : ℝ) : ℂ) = riemannZeta β)
+  /-- It is the gas of free quanta with the energies `log p`, one for each prime: unique factorisation. -/
+  primes_gas : Nonempty (Same (TwoWorlds.gas fun p : Nat.Primes => Real.log (p : ℕ)) FrontPage.primes)
   /-- The quantum lattice of gravity is such a world. It can be warm at every temperature. -/
   lattice : ∀ (T : WaveSystem ℕ) (n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) {β : ℝ}, 0 < β → (gravity T n hε).Bounded β
+  /-- Its points are independent of each other only without the coupling, at every temperature. -/
+  tied : ∀ (T : WaveSystem ℕ) {n : ℕ}, 1 ≤ n → ∀ {ε : ℝ} (hε : 0 ≤ ε) {β : ℝ} (hβ : 0 < β),
+    TwoWorlds.Apart (N := n + 1) ((gravity T n hε).warm β (gravity_warm T n hε hβ)).mean ↔ ε = 0
   /-- On a space with no edge a source has a field exactly if it sums to zero on each piece. -/
   closed_space : ∀ {V E : Type} [Fintype V] [Fintype E] (src tgt : E → V) (c : E → ℝ), (∀ e, 0 ≤ c e) → ∀ s : V → ℝ,
     (∃ f, ClosedSums.fieldOp src tgt c f = s) ↔ ClosedSums.Balanced src tgt {e | 0 < c e} s
@@ -63,10 +72,14 @@ structure Physics : Prop where
     ((Waves ε ∧ ∀ N : ℕ, 1 ≤ N → ∀ r : ∀ k, Resp n k, (∃ a b, (r 1).val (con 1) a b ≠ 0) → ∀ K : ℝ, (∀ a b, ∑ k ∈ Finset.Icc 1 N, (r k).val (con K) a b = 0) → K = 0) ↔ n = 4)
   /-- The turning hole of Kerr is empty space. -/
   hole : ∀ M a : ℝ, IsVacuum (KerrVacuum.kerrCos M a) (KerrVacuum.ansatzDomain a (KerrVacuum.kerrH M))
-  /-- It radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
+  /-- And with a cosmological constant `3k` of either sign it is still an exact solution. -/
+  hole_with_lambda : ∀ M a k : ℝ, IsEinstein (TurningLambda.turning M a k) (3 * k) (TurningLambda.holeDomain M a k)
+  /-- Without `Λ` it radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
   hole_is_warm : ∀ {M a : ℝ}, 0 ≤ a → a < M → ∀ {Ω κ : ℝ} {p : Coord 4}, p 1 = rp M a → Real.sin (p 2) ≠ 0 → Horizon.IsHorizonData M a Ω κ p →
     ∀ {om m : ℝ}, 0 < om - m * Ω → ∀ {φ : ℝ → ℂ}, ContDiff ℝ ∞ φ → HasCompactSupport φ → φ ≠ 0 →
     Tendsto (fun δ => Bogoliubov.occupation (Bogoliubov.toU κ (Bogoliubov.packet φ (om - m * Ω) δ))) (𝓝[>] 0) (𝓝 ((1 / (Real.exp ((om - m * Ω) / (κ / (2 * Real.pi))) - 1) : ℝ) : ℂ))
+  /-- Empty space that expands at the rate `H` is warm at `H/2π`: what one observer sees of a free field is in heat balance there and at no other temperature, for every mass and dimension. -/
+  space_is_warm : type_of% @SphereField.observer_warm
   -- Quantum gravity
   /-- At one point of space: from Einstein's equations to the Hecke waves, 45 clauses. -/
   one_point : type_of% Root.RootI
@@ -122,12 +135,16 @@ theorem physics : Physics where
   slow_electron := @SchrodingerJoin.dirac_to_schrodinger
   primes := primes_warm
   lattice T n _ hε _ hβ := gravity_warm T n hε hβ
+  primes_gas := ⟨TwoWorlds.primes_are_a_gas⟩
+  tied T n hn _ hε _ hβ := TwoWorlds.gravity_apart_iff T n hn hε hβ
   closed_space _ _ _ hc s := ClosedSums.field_iff hc s
   information f _ hp := CompressionJoin.shannon_eq_kept_add_lost f hp
   law_of_gravity := natural_empty
   four := only_four_all
   hole := KerrVacuum.kerr_isVacuum
+  hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
+  space_is_warm := @SphereField.observer_warm
   one_point := Root.RootI
   limit := EinsteinLimit.rootIIVacuum
   limit_across := UnfoldedOnly.rootIIVacuumUnfolded

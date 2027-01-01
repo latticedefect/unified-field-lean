@@ -311,8 +311,8 @@ second order.
 
 **Schrödinger.** Averaging over neighbours is a diffusion, not quantum evolution. The Hamiltonian `(3ħ²/ma²) L_FCC` gives
 `−ħ²∇²/2m`, and so does the slow envelope of the Klein–Gordon equation.
-- **Not found on the FCC lattice.** The Schrödinger equations the tree proves are for other systems: the Wheeler–DeWitt waves,
-  the Gowdy lattice, one oscillator mode.
+- **On the FCC lattice: proved 2027-01-01** (`RH.SchrodingerJoin.lattice_follows` in any potential, `hop_to_schrodinger` with the error, join 819); from Dirac's equation at low speed, `dirac_to_schrodinger`. The tree also has Schrödinger's equation for the Wheeler–DeWitt waves,
+  the Gowdy lattice, one oscillator mode. The Klein–Gordon envelope is not written.
 
 **Maxwell.**
 - Potentials live on edges and vertices, with `E = dΦ − Ȧ` and `B = dA`. Because `d₁d₀ = 0`, Gauss's law is kept for all time.

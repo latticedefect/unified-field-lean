@@ -353,6 +353,11 @@ spacetime is a reading. Wired: the colour cycle is the `Gr(3, 6)` column shift (
 glue roots carry both signs (`glue_signs`), and every shell of `E₈` is colour-blind (`colour_blind`, on
 `sum_e8ShellDbl_tri`).
 
+**The four colours are family, colour, left and right** ([FourColours](../../Vendor/Whole/Jan01/FourColours/), join 810). One reordering of the coordinates joins the glue of `E₈` to the generation of matter (`RH.FourColours.matter_glue`). The electric charge reads only left and right, and left minus right is colour: so a quark has thirds (`charge_colour`, `charge_forced`). Triality turns the families and the colours together, not the colours alone (`hand_tri`, `not_colour_alone`).
+**The electron is the fourth colour of the down quark** ([Leptons](../../Vendor/Whole/Jan01/Leptons/), join 820). One root takes the one to the other and leaves the neutral Higgs fields alone, so with `E₈`'s coupling the charged leptons have the six masses of the down quarks for every Higgs value (`RH.Leptons.electron_is_down`, `same_levels`). Nature has not: what sets the masses is outside the 27.
+
+**The mirror of the average is a root of that eight** ([EightReflection](../../Vendor/Whole/Jan01/EightReflection/), join 791). The mirror `x ↦ x − 2 mean(x)` keeps its lattice exactly at the widths that divide eight (`RH.EightReflection.keeps_iff`), eight the largest. On the three colours and time with signs it is the mirror of one root of `E₈` (`split_mirror`), and it swaps time with the centre of the star (`mirror_time`).
+
 ## The projection is the relative difference of the dimensions
 
 Let a projection of `ℝⁿ` keep `A` dimensions and hide `B`, and call (length² kept − length² hidden)/length² the velocity of a vector under it. Over the

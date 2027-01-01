@@ -230,6 +230,8 @@ and compiles in 21 s at 3.3 GB. `Curve.lean` (`AxiomsCurve.lean`, 16 theorems) s
 densities and weakBSD; it imports the density fabric (about 28,000 modules) and compiles in about 4 minutes at 15 GB. The outside
 theorems (`StrongBSD`, `CasselsTateAlternating`) are named statements, to be discharged when their proofs are compiled.
 
+The densities in this statement are the curve's own point counts at all but finitely many primes (`RH.CurveFluid.rank_of_counts`, join 821), where `rank_density_curve_unconditional` had them behind an `∃`.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

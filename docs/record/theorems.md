@@ -59,6 +59,9 @@ Further results, by subject:
 | A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |
 | A mass gap in four-dimensional lattice Yang–Mills with Wilson's weight, uniform in the volume: SU(2) for `β ≤ 11/25`, SU(3) for `β < 9/40`, every SU(N) with `N ≥ 4` for `β < N²/40`; Wilson's area law for every SU(N) at `β < N²/24` | `RH.PatchWide.uniformGap_wide`, `RH.CurvatureGap.gap_ranges`, `wilson_loop_area` | this project |
 | Physics on one page, one theorem | `RH.FrontPage.physics` | this project |
+| Hopping between the twelve neighbours of the face-centred cubic lattice follows every smooth solution of Schrödinger's equation in a periodic box, in any real potential, within `C t/n²` | `RH.SchrodingerJoin.lattice_follows` | this project |
+| A free packet of Dirac's equation is Schrödinger's with the same mass up to `C (1 + \|t\|)/c`, its rest phase removed | `RH.SchrodingerJoin.dirac_to_schrodinger` | this project; the limit is classical (Foldy–Wouthuysen) |
+| For `y² + y = x³ − x²` one vector on the supersingular points at 11 has the eigenvalue `ℓ + 1 − #E(𝔽_ℓ)` for the step at every prime `ℓ ≠ 11` | `RH.CurveFluid.speeds_eleven`, `conductor_eleven` | this project, on OpenAI's modularity and the Fermat tree |
 | A law of gravity in four dimensions that is a form and turns with the Lorentz frame is Einstein's | `RH.FromSymmetry.natural_einstein`, `natural_empty` | this project |
 | Eichler's trace formula at every prime level `p ≥ 5` | `RH.EichlerTrace.eichler_trace_formula`, `brandt_trace` | this project, on Anthropic's Fermat library |
 | The turns of the octonions that fix one unit are `su(3)` | `RH.ThesisCh8.Sept.stab_eq_su3` | this project |

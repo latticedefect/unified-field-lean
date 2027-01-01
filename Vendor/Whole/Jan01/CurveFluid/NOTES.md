@@ -47,6 +47,17 @@ None of his files is about curves; the item is number theory on our side. Nothin
 - `Eigen.lean`: `qCoeff_smul`, `form_ne_zero`, **`hecke_eigenvalue`**, **`curve_eigenvalue`**, **`curve_speeds`**, `speeds_eleven`.
 - `Levels.lean`: `finrank_of_nodes`, `finrank_seventeen`, `finrank_nineteen`, `speeds_seventeen`, `speeds_nineteen`.
 - `Fluid.lean`: `real_eigen`, `walk_eigen`, `meanSq_eq`, **`curve_fluid`**, `viscosity_product` (algebra).
+- `Eleven.lean` (coordinator's request, same day): `val_Δ_le_minimal` (Mathlib's chosen minimal model has `|Δ|` at least that of any
+  integral model), `goodReduction_of_unit`, `val_Δ_minimal` (with `c₄` a unit the change of variables has `|u| = 1`), `multReduction_of_c₄`,
+  **`primeConductor_of`** (integer model, `Δ = ±p`, `p ∤ c₄` ⟹ conductor `p`), the curves `e11 : y² + y = x³ − x²` (11a3, `Δ = −11`,
+  `c₄ = 16`), `e17 : y² + xy + y = x³ − x² − x` (17a4, `Δ = 17`, `c₄ = 33`), `e19 : y² + y = x³ + x² + x` (19a3, `Δ = −19`, `c₄ = −32`),
+  **`conductor_eleven`**, `conductor_seventeen`, `conductor_nineteen`, and **`fluid_eleven`**, `fluid_seventeen`, `fluid_nineteen`:
+  `curve_fluid` with no hypothesis left. Searched first: Mathlib `EllipticCurve/Reduction.lean` (only the definitions and the
+  good/multiplicative/additive trichotomy), `VariableChange.lean` (`variableChange_Δ`, `variableChange_c₄`), `rg` over Vendor, Ports, FLT,
+  Definitions, Theorems for `HasGoodReduction|HasMultiplicativeReduction|IsMinimal ℤ_|.minimal`. **Found only after the proof was written:**
+  OpenAI's `IntegralEquation.isMinimalByScaling_of_semistable` (`Δ` or `c₄` a unit ⟹ minimal) and `isMinimal_of_integral_variableChange`
+  (`Ports/OpenaiErh/OAI/ArithmeticGeometry/WeierstrassCurve/IntegralEquation/Minimal.lean`): the same fact in their framework. Ours is a
+  40-line direct proof on Mathlib's `minimal`; the two could be joined by name.
 - `Rank.lean`: `den_zero_good`, **`rank_of_counts`**, `rank_of_fluid` (restatement).
 
 ## Verdict
@@ -64,8 +75,8 @@ is not built.
 ## Left
 
 1. Forms → curves at general prime level (multiplicities), to have the speeds of every curve of prime conductor (37a, 37b, …).
-2. A concrete curve with `PrimeConductor E 11` proved (minimal model of `y² + y = x³ − x² − 10x − 20`, `Δ = −11⁵`, good reduction away from
-   11). The theorems are for every curve of conductor 11; non-vacuity in Lean needs this.
+2. Done in `Eleven.lean` for 11a3, 17a4, 19a3. The classical 11a1 (`Δ = −11⁵`) would need `|Δ_min| = |Δ|` at 11, which `val_Δ_minimal`
+   gives (`11 ∤ c₄ = 496`); not written.
 3. Goldfeld: RH for `L(E,s)` (in the tree) and the growth of `Π_{ℓ≤x} #E(𝔽_ℓ)/ℓ`, i.e. of `Π η_ℓ`; Mertens for `Π (1 + 1/ℓ)`.
 
 Vendor.lean lines (not added by this agent):

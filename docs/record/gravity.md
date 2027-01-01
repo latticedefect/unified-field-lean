@@ -184,6 +184,8 @@ The points of space compress in another way. Each point folded by itself forgets
 
 **The horizon of a universe.** With its temperature, the first law gives it the entropy `A/4` (`entropy_forced`). With a hole at rest inside, `S₁ + S₂ + π r₁ r₂ = π/H²` (`two_entropies`): empty space has the most entropy, and every hole costs.
 
+**And with spin** ([TurningLambda](../../Vendor/Whole/Jan01/TurningLambda/), join 827). The turning hole with `Λ` solves Einstein's equation for every mass, spin and sign of `Λ` (`RH.TurningLambda.isEinstein_turning`). It has three horizons exactly if `H a < 2 − √3` and the mass is in a window (`three_horizons_iff`). With the fourth root, at negative radius, the entropies add up to `2π/H²` whatever the mass and the spin (`sum_entropies`), and their product knows only the angular momentum (`product_entropies`). Its tide is Kerr's own: it does not see `Λ` (`reads_both`).
+
 **Friction, and where time gets a direction** ([FrictionJoin](../../Vendor/Whole/Jan01/FrictionJoin/), join 809). Quanta that run along a line and hop between rooms become a viscous fluid, and the viscosity is the memory of the hops (`RH.Friction.kinetic_limit`). On the networks of supersingular curves Ramanujan's bound is a bound on that viscosity, at every prime level (`viscosity_every_level_free`). In gravity's quantum lattice at a fixed coupling no folding of what one sees has an entropy that only grows (`gravity_no_arrow`); hops that forget settle (`hops_settle`).
 
 **Waves on the three-sphere** ([SphereWaves](../../Vendor/Whole/Jan01/SphereWaves/), join 811). The massless waves of spin `s` at the frequency `ν` in a closed universe number `ν² − s²` for each hand, for every spin (`RH.SphereWaves.spin_count_freq`): `ν²` for a scalar, `ν² − ¼` for Weyl's, `ν² − 1` for light, `ν² − 4` for the curvature of a gravitational wave (`graviton_mem`, `graviton_count`). The gauge field that can hold such a universe up is made by the lowest waves of Dirac's operator, particles and antiparticles in equal parts (`waves_make_field`, `share_static`).
@@ -372,6 +374,10 @@ the free field on the sphere is reflection positive in every dimension (`sphere_
 
 What one observer cannot know (`one_observer`, join 757): flat space and a gravitational wave are two empty universes with the same metric on every event before the wave arrives and on the whole past of each; afterwards the tides differ. How curvature evolves (`evolution`): in empty space its change in time is fixed by its changes in space, in any dimension, because it has no source (`no_source`).
 The sphere allows a free field only one pole: a second one makes a ghost, in every dimension from one (`sphere_one_pole`).
+
+**The warm state knows the clock** ([TwoWorlds](../../Vendor/Whole/Jan01/TwoWorlds/), join 824), which is the way back from `kms_iff`: one warm state at one temperature, one clock, up to the zero of the energy (`RH.TwoWorlds.heat_fixes_clock`). So the warm state of several tables is a product exactly if each has its own clock (`apart_iff`), and gravity's points are independent exactly at zero coupling, at every temperature (`gravity_apart_iff`). The gas with the energies `log n` is the gas of free quanta with the energies `log p`: unique factorisation as one world in two descriptions (`primes_are_a_gas`).
+
+**One observer's field is warm at `H/2π`, from the mirror alone** ([SphereField](../../Vendor/Whole/Jan01/SphereField/), join 825). What a freely falling observer sees of the free field on the sphere is in heat balance at `β = 2π/H` and at no other temperature, for every mass and dimension (`RH.SphereField.observer_warm`), and that is one condition with the slope of the universe's horizon (`observer_is_horizon`). Nothing is assumed of the vacuum. The whole closed universe is a world with a list of energies and can be warm at any temperature (`closed_universe`); the observer's conformal field has no list (`not_a_world`).
 
 ## Hysteresis: the spectral gap is the width of the loop
 
@@ -1171,6 +1177,8 @@ Hurwitz quaternions of every norm Einstein's weak equation is one number along e
 that is kept give the full equation in smooth space (`einstein_from_light`). The same weak equation holds along the vectors of every shell of `E₈` and of the 196560 of Leech (`einstein_on_e8`, `einstein_on_leech`). Page: `latticegravity.html`.
 
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
+
+**The hop is Schrödinger's equation from far away** ([SchrodingerJoin](../../Vendor/Whole/Jan01/SchrodingerJoin/), join 819). A particle that hops between the twelve neighbours of this lattice, in any real potential, follows every smooth solution of Schrödinger's equation in a box within `C t/n²` (`RH.SchrodingerJoin.lattice_follows`), and every packet in all of space with the error `|t| a²/(16 m) ∫ |k|⁴|φ|` (`hop_to_schrodinger`). The electron of Dirac's equation at low speed obeys the same equation with the same mass, up to `C (1 + |t|)/c` (`dirac_to_schrodinger`). `|ψ|²` changes only by what flows in and out (`current`). The mass is the slowness of the hop, and a fast clock that no one sees.
 
 ## The row of bounces near the bang, 2026-12-31
 
