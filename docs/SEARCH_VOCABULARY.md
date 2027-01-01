@@ -421,6 +421,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `u \^ n.natAbs / \(u⁻¹ - u\)` `\(u⁻¹ \+ q \* u\)`
 - where: Dec31/OneLoop (Propagator), Nov17/YmGapNewer (GoldenTree, PrimeTrees), Dec30/OpenEnd, Dec24/GravityLaw (Root/Propagator: the continuum unitary evolution)
 
+### @tunnelling: Quantum tunnelling; barrier penetration; transmission coefficient; instanton splitting; lattice WKB
+- plain: a wave getting through where it cannot travel, falling off by the same factor at every step of the wall
+- names: `unitarity` `barrier_amplitude` `tunnel_bound` `tunnel_rate` `tunnelling` `barrier_is_boost` `current_const` `Z1_explicit` `splitting_is_swaps` `clog_floor` `cheapest_one_hand` `loop_action` `evanescent` `transmission` (not `Tunnell`: that is the congruent-number theorem)
+- where: Jan01/Barrier, Dec31/OneLoop (Purity, Swaps, ClogBox), Dec29/FractalFabric, Dec29/DiracHands, Dec28/TwistedTime, Dec31/GaugeUniverse
+
 ### @boost: Lorentz boost; rapidity; Wick rotation
 - plain: half the logarithm of the prime, read as a speed
 - names: `rapidity` `rapidity_is_mass` `photon_boost` `mode_mass` `landen_exp` `touch_heat` `photon_temps` `couplingStar` `sech` `boost_` `map_nbrIso` `swap_cosh` `flip_dilation` `complex_surface_gravity` `Lorentz` `Wick` `touch` `ergosphere` `wedge`

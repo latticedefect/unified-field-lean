@@ -16886,6 +16886,7 @@ import Vendor.Whole.Dec31.ExactRipple.StandingWave
 import Vendor.Whole.Dec31.ExactRipple.Exist
 import Vendor.Whole.Jan01.EchoRay.EchoRay
 import Vendor.Whole.Jan01.Snap.Axioms
+import Vendor.Whole.Jan01.Barrier.Axioms
 import Vendor.Whole.Dec31.ExactRipple.Polarized
 import Vendor.Whole.Dec31.ExactRipple.Escape
 import Vendor.Whole.Dec31.ExactRipple.Moving

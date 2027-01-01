@@ -19521,3 +19521,26 @@ Open: the unitary `e^{−iBt}` itself, Gleason, the physical tensor composition 
 **Correction.** The removed field `heegner_multiplier` said every y_D is c₀φᵏ y_K with c₀ ∈ {±1, ±√5, ±2}, for every D. Receipt 109 checked that only for −200 < D < 0; past it Tom's table has c(571) = −3, of norm 9 (`heegner_571`), and seven others. With Gross–Kohnen–Zagier the old field was contradictory, so no `Surface` could exist and every theorem about one was vacuous. Below 200 the norms are 0, ±1, 4, −5 (`heegner_norms_below_200`).
 
 **Not here.** Gross–Kohnen–Zagier and the Heegner points themselves are named inputs of `Surface`, not built.
+
+## 794. Scattering through a barrier on the lattice: unitarity, and tunnelling as the boost of the transfer matrix, 2027-01-01
+
+Tom, 2027-01-01: "what about scattering qed qcd", "stuff that supprots mechanism tunneling", "Prove it". Searched first: the tree's tunnelling is the
+twisted box's flux splitting (`RH.OneLoop.tunnelling`, `splitting_is_swaps`, `RH.ClogBox.Z1_explicit`), the instanton floors and ceilings (`RH.Clog.clog_floor`,
+`ClogCost.clog_ceiling`, `RH.DiracHands.cheapest_one_hand`, `charge_floor`), the double well of the closed universe's field (`RH.GaugeUniverse.yangMills_iff`,
+`static_iff`, `pulse_*`), Boyle–Turok's instanton (`RH.TwistedTime.loop_action`, `first_law`); its scattering is spectral (`RH.OpenEnd.ArithmeticEcho`,
+`Ray.ray_zeta`) and positive geometry (`AmplituhedronABL`, `BCFWFour`). No QED cross section, optical theorem or barrier transmission was in the tree; the
+`Tunnell` files of `Dec25/CongruentNumbers` are Tunnell's congruent-number theorem. New, `Vendor/Whole/Jan01/Barrier/Barrier.lean` (`RH.Barrier`, 10 theorems
+with `#print axioms` in `Axioms.lean`, standard):
+
+- `current_step`, `current_const`: for `ψ(j + 1) = a(j)ψ(j) − ψ(j − 1)` with real `a`, the current `Im(ψ̄(j)ψ(j + 1))` is the same at every link.
+  **`unitarity`**: a wave `u^j + r u^{−j}` in, `t u^j` out, `|u| = 1`, has `|r|² + |t|² = 1`, for every real potential between the leads.
+- `chi_rec`, `barrier_solution`: on a barrier with `a = y + y⁻¹` the wave is `P yʲ + Q y⁻ʲ`. **`barrier_amplitude`**: exactly
+  `(1 + r)(y − y⁻¹) = t uⁿ((y − u)yⁿ + (u − y⁻¹)y⁻ⁿ)`, for every `y ≠ 0`, `y ≠ y⁻¹`: above the band (boost) and in it (rotation).
+- **`tunnel_bound`**, **`tunnel_rate`**, **`tunnelling`**: above the band, `a = y + y⁻¹ > 2`, `|t|((y − 1)yⁿ − (1 + y⁻¹)y⁻ⁿ) ≤ 2(y − y⁻¹)`, and once `n` is large
+  `|t| ≤ 4(y − y⁻¹)/(y − 1) · y⁻ⁿ`; with unitarity, for every scattering wave.
+- `barrier_is_boost`: the barrier's transfer matrix is the boost `tr T_aⁿ = yⁿ + y⁻ⁿ` (`RH.OneLoop.trace_boost`); with `y = e^θ`, `a = 2 cosh θ`, `y⁻ⁿ = e^{−nθ}`.
+
+What it teaches: tunnelling is the boost of one step. The same transfer matrix that carries a wave in the band as a rotation carries it through a
+barrier as a boost, and what gets through falls like `e^{−nθ}`, `θ` the rapidity; that rapidity is the energy of the one Osterwalder–Schrader state of the
+propagator across the barrier (`RH.Propagator.os_mass`), so the tunnelling exponent of `n` sites is `n` times a mass. Unitarity is the current kept link by link.
+Not here: resonant transmission in the band (`|t| = 1` when `sin((n + 1)κ) = 0`), and QED's cross sections. LIVE_PROOF §§1–4 unchanged.
