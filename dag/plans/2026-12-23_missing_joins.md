@@ -17980,3 +17980,18 @@ Tom, 2026-12-31: "do the collatz".
 
 **Not here.** That no nontrivial cycle exists; nothing here rules one out. The rank of these epochs.
 
+## 701. The node's turns at all five silent levels: `24, 12, 6, 4, 2`, 2026-12-31
+
+Tom, 2026-12-31: "Prove it" (the unit counts at `5` and `13`).
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/NodeUnitsAll.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Thesis.Ricci.CMOrders.Lam0`, `mem_Lam0`, `e0`–`e3` (the maximal order of `ℍ(−3, −5)`, `RH.CdBalance.gamma_five`); Pizer's `RH.CdBalance.O13`, `mem_O13`, `g13_0`–`g13_3` (maximal in `ℍ(−2, −13)`); `RH.CdData.isDefiniteRamifiedExactlyAt_*` (the five class-number-one algebras, ramified exactly at `2, 3, 5, 7, 13`); `units_three`, `units_seven`, `twelve_units` (join 695).
+
+- `nrd_lam0`, `units_five`: the units of `Lam0 1` are exactly six, `±1, ±(1 ± i)/2`, the sixth roots of unity.
+- `nrd_o13`, `units_thirteen`: the units of Pizer's order are exactly `±1`.
+- `all_turns`: the unit counts at `2, 3, 5, 7, 13` are `24, 12, 6, 4, 2 = 24/(p − 1)`.
+
+**What it teaches.** At all five silent levels the node's turns are counted by its quaternions, and the count is the number of blocks of the Niemeier lattice with Coxeter number `p` (join 688). The five class-number-one algebras, the five one-node networks, the five prime Niemeier Coxeter numbers and the five primes of rank 24 are one list.
+
+**Not here.** That each order is the node's endomorphism ring (Deuring; `DeuringEvery` a named input).

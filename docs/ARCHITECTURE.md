@@ -373,6 +373,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | the tree's two colour readings of E₈ are one picture: triality's fixed planes are `ColourTime`'s time, its turned planes the colour charge; carried onto `ColourGlue`'s planes it fixes two, turns two by `ω`, and keeps every tetracode charge | `RH.RootTriangle.fixed_planes_are_time`, `frame_map`, `triC_colours`, `triC_keeps_charge` |
 | the silent primes `2, 3, 5, 7, 13` are exactly the prime Coxeter numbers of the Niemeier lattices, each the lattice `A_{p−1}^{24/(p−1)}` | `RH.RootTriangle.prime_coxeter`, `prime_coxeter_classes`, `niemeier_silent` |
 | the one node's turns are counted by quaternion units: `24` (Hurwitz), `12` (`Lam1 0`), `4` (`Lam1 1`) at `2, 3, 7`, each `24/(p − 1)` | `RH.RootTriangle.units_three`, `units_seven`, `turns_match` |
+| at all five silent levels the node's turns are `24, 12, 6, 4, 2 = 24/(p − 1)` quaternion units, in the tree's maximal orders of the five class-number-one algebras | `RH.RootTriangle.units_five`, `units_thirteen`, `all_turns` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
 
 **Folders**
