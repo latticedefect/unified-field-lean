@@ -17,11 +17,10 @@ these parts.
 * `hop_e8`: `z = 1/240` is one over the number of nearest neighbours in `E₈`.
 * **`rule_is_forward`**: so `δ` is the weight `z` of one hop of `E₈` times the determinant of the forward hand of the electron at `t = z`, light left out.
 
-**Another reason for the square, which needs no spin** (2027-01-01, later; `dag/plans/2027-01-01_unified_audit.md` §J). `δ` stands in a count of shares, and the tree's share of a wave is a squared
-amplitude with its factor inside, `‖√c · A‖²` (`RH.OneLagrangian.two_quarters`; `RH.ThesisCh11.round_trip`). So `δ = ‖√(1/240) · det'(1 − zB + 2z²)‖²`: the square and the factor in front are one
-thing. Here the square is counted from two spins, on a `D₄` operator that does not go over to `E₈` (`OnE8.lean`), where the spinor has four times as many. The share is the better reason.
+**The square** (2027-01-01, later; `Sea.lean`, `dag/plans/2027-01-01_unified_audit.md` §K). It is the two spins. Matter excludes, its sea is full, and a step of a full sea is a determinant, over
+both spins. An earlier note here preferred Born's square, `‖√(1/240) · det'‖²`. Both cannot count: together they give `det'⁴`, which misses by 1,583 errors.
 
-**Put in, and not derived.** That a step of time has the weight of one hop of `E₈`. That the hop is multiplied by the determinant, and by that of the forward hand alone.
+**Put in, and not derived.** That a step of time has the weight of one hop of `E₈`. That a hop comes with one step of the whole sea: then `Sea.lean` has why it is a determinant, and why of one hand.
 That the sum is the coupling of light. The operator was looked for after the rule was found.
 -/
 

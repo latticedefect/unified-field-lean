@@ -96,7 +96,8 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | Eichler's trace formula at every prime level `p ≥ 5` | `RH.EichlerTrace.eichler_trace_formula`, `brandt_trace` | on Anthropic's Fermat library |
 | One space whose flow has exactly the zeros of `ζ` as eigenvalues, and whose length is a sum over the zeros and a sum over the primes | `RH.MeetIntegers.one_space_both` | [page](https://latticedefect.github.io/unified-field-lean/themap.html) · [record](the-map.md) |
 | The network at 167 and the cusp forms of level 167, one to one at every other prime | `RH.JL167.jl167_joint` | [page](https://latticedefect.github.io/unified-field-lean/jl167.html) · [record](jacquet-langlands.md) |
-| `α⁻¹ = 137.0359990839999978500…` from the table of the network at 167 | `RH.AlphaNetwork.alpha_from_network` | [page](https://latticedefect.github.io/unified-field-lean/thesis6.html) |
+| `α⁻¹ = 137.0359991494…`, from the network at 167 and matter's sea on the roots of `E₈`, between the values of 2018 and 2022 | `RH.OneLagrangian.light_between`, `RH.CuspDressing.delta_from_roots` | [file](../../Vendor/Whole/Jan01/OneLagrangian/Between.lean) |
+| the same equation with the thesis's table of corners: `137.0359990839999978500…` | `RH.AlphaNetwork.alpha_from_network` | [page](https://latticedefect.github.io/unified-field-lean/thesis6.html) |
 | The turns of the octonions that fix one unit are `su(3)`; one Standard Model family three times in `E₈` | `RH.ThesisCh8.Sept.stab_eq_su3`, `RH.ThesisCh8.gen16_roots` | [page](https://latticedefect.github.io/unified-field-lean/chapter8.html) |
 
 **Open.**

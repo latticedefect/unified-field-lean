@@ -112,11 +112,11 @@ No file read has it: Tom's ten `Framework/Alpha` files, the February files (`c2c
 | part | where it is from | state |
 |---|---|---|
 | `1 − tB + 2t²` | what one step of time does to a wave at rest of the forward hand | proved, `forward_step` |
-| the square | the forward hand has two spins | proved, `two_spins`; the share in §J is the better reason |
-| the vacuum left out | light is the one massless wave, `only_light` | in the tree; that a determinant leaves it out is the usual rule |
+| the square | the forward hand has two spins | proved, `two_spins`, `sea_det` (§K) |
+| the vacuum left out | light is the one massless wave, `only_light` | in the tree; it is not among matter's states (§K) |
 | `1/240` | one hop among the 240 neighbours in `E₈` | `E₈`'s count in the tree; that it weighs a step of time is put in |
 | `z ×` | `δ` is the weight of one event, below | proved, `Event.lean`; that `δ` is made of events is put in |
-| only the forward hand | | **not derived** |
+| only the forward hand | a sea fills one hand, and either gives the same (§K) | proved, `either_hand`; that the sea is there is put in |
 
 Changing one part at a time misses: power 1 `137.03601586`, power 4 `137.03596593`, vacuum in `137.03589678`, steps back allowed `137.03599513`, the step weighed `α` `137.03597557`. The operator was looked for after the rule was found.
 
@@ -209,7 +209,7 @@ Shells at `1/12` with `1/240` in front: `137.0357806`. This is no separate evide
 
 **What stays open.** Why matter expands in the roots is a reading and not a theorem. Nothing derives the square, or `1/240` in front.
 
-## J. Where the square comes from, with the work of the afternoon read (2027-01-01; Tom: "Search the square", "update yourslef we have more data now")
+## J. (Corrected by §K: the square is the two spins) Where the square comes from, with the work of the afternoon read (2027-01-01; Tom: "Search the square", "update yourslef we have more data now")
 
 **Read first:** joins 879, 880, 882, 887 to 894 (those on `α`, the action and the level) and 826 parts 24 to 26; `OneLagrangian/Alpha`, `LightVortex/{Mobius, FlipTurn}` by their records.
 
@@ -233,3 +233,74 @@ One hop has the chance `1/240`, so the amplitude `√(1/240)`; the matter's shel
 **Still put in:** that the amplitude of matter for a hop is its determinant, to the first power and with light left out; that its shells have the weight of one hop of `E₈` for a step. The form was fitted to the rule after the rule was found.
 
 **Measurements:** nothing newer than rubidium 2020 and Harvard 2023 was found. Berkeley reported in June 2025 on a new caesium measurement meant to settle the two. The rule says `137.0359991494`: 3.8 errors above caesium 2018 and 5.2 below rubidium 2020, so a good new measurement can refute it.
+
+## K. Why matter's amplitude is the determinant: matter excludes, and a full sea has one state (2027-01-01; Tom: "chase why matter's hop amplitude is the determinant and link and write this")
+
+**Lean:** `Vendor/Whole/Jan01/CuspDressing/Sea.lean`, `RH.CuspDressing`, standard axioms, no `sorry`, built under memguard. Join 899.
+
+**What was there,** used by name: `RH.Pauli.{Anti, no_two_alike, no_two_in_state, electron_is_anti, at_rest_two}` (join 844), `RH.ThesisDirac.oneWilson`, `forward_step`, `one_hop_and_the_loops`, `RH.GapSurvival.B167_diag`.
+
+**The argument.**
+1. Two electrons are never in one state, and an electron has a lowest energy only as a filled sea: every level of one sign of energy, once (`electron_is_anti`).
+2. When all states are taken there is only one wave of all the quanta together (`full_state`, `one_full_state`).
+3. So a step `M` of every quantum can only multiply the sea by a number, and the number is `det M` (`sea_step`). Exclusion leaves nothing else.
+4. The states of the sea at 167, of one hand: the fourteen waves that are not light, with two spins, 28 (`matter_card`). The step of each is the one Wilson operator's, `1 − zλ + 2z²` (`forward_step`, `wave_step`). The determinant is `det'(1 − zB + 2z²)²` (`sea_det`).
+5. Which hand the sea fills makes no difference: each, in its own direction of time, takes the same step (`either_hand`).
+6. The hop `z` times the step of the sea is the rule for `δ` (`rule_is_sea`), and is the weight that `Event.lean` has for one open hop beside what is closed (`sea_is_cofactor`).
+
+**What it teaches.** The determinant, its square, light left out and one hand were four things put in. They are one: the filled sea of the one Wilson operator.
+
+**Each part is needed** (numbers):
+
+| | `1/α` | errors of CODATA 2022 |
+|---|---|---|
+| the sea | 137.0359991494 | −1.3 |
+| quanta that share a state (`1/det`) | 137.0360664079 | +3201.5 |
+| light in the sea | 137.0358967753 | −4876.3 |
+| one spin | 137.0360158623 | +794.5 |
+| both hands | 137.0359822359 | −806.7 |
+| no matter, `δ = z` | 137.0360326429 | +1593.6 |
+| two spins and Born's square | 137.0359659252 | −1583.4 |
+
+This is not new evidence for the value: the rule was found first, by a search with the size of `δ` known. It is a test of the parts.
+
+**Corrected: §J.** §J had the square as Born's, with no spins counted. Two spins and Born's square cannot both count (last row). Born's reading gives the same number with one spin for each wave, and then the one spin has no reason; the sea gives the two. So `δ` is a weight, as in `gas_of_events`, and not a squared amplitude.
+
+**Still put in.**
+- That a hop comes with one step of the whole sea, at rest, and that `δ` is made of such events.
+- That the step of the sea weighs `1/240`, as the hop does (§L: one price for every step).
+- That the hop is one of `E₈`'s 240 while the sea is that of the operator on `D₄`'s 24 ways, which does not go over to `E₈` (`OnE8.lean`).
+- That the factor `−1/t`, which the operator has before the step of each wave, is the wave's own running and does not count. With it the sea would have `240²⁸` before it.
+
+## L. Why the sea's step weighs `1/240`: one price for every step, and it is the chance of one way in `E₈` (2027-01-01; Tom: "Chase the 1/240 step")
+
+**Lean:** `Vendor/Whole/Jan01/CuspDressing/Price.lean`, `RH.CuspDressing`, standard axioms, no `sorry`, built under memguard. Join 904.
+
+**Read first:** joins 897, 901, 902 (the work of the same afternoon on light), thesis chapter 10 §10.2.1 by its record (§I), `RH.AlphaNetwork`.
+
+**The argument.**
+1. `1 − zB + 2z²` is itself a walk `1 − zC`: go on by the network, less the two ways that turn straight back (`pencil_is_walk`). So the hop and the sea are one cofactor of one matrix, with one price `z` before every step (`one_price`). Light has the same: a way out and a step inside both cost `1/β` (`RH.OneLagrangian.out_or_inside`).
+2. The price is a chance. Mirrors of the lattice carry every root of `E₈` to every other, so a chance that treats the roots alike is the same for all (`roots_alike`), and if nothing is lost it is `1/240` (`chance_240`). Light needs the state with the most room here (`ways_share`); the roots need only the symmetry.
+3. So `δ` comes out with no number put in (`delta_from_roots`).
+
+**Measured.** Keep the hop at `1/240` and ask for the price of the sea's step. If hop and step have one price `1/N`, ask for `N`:
+
+| | step alone, one over | one price, `N` |
+|---|---|---|
+| caesium 2018 | 239.23(20) | 240.0061(16) |
+| CODATA 2018 | 239.52(16) | 240.0038(12) |
+| Harvard 2023 | 240.12(11) | 239.9990(9) |
+| CODATA 2022 | 240.21(16) | 239.9984(12) |
+| rubidium 2020 | 240.42(8) | 239.9967(6) |
+
+That the two are equal is measured to half a part in a hundred. Other prices for the step miss, in errors of CODATA 2022: light's `1/β` by 1,124, `1/24` by 9,455, `1/12` by 10,409, the network's `1/3` by 400,000. No fresh test of the rule, which was found with the size of `δ` known.
+
+**Where matter and light part: open.** Light's unit counts the steps inside beside the ways out, and so its price is `1/137.036`. Matter's here has the 240 ways alone. Counted as light's, the price would be one over `240.0049` and `1/α = 137.0359990661`: `+0.7` errors of caesium 2018, `−0.9` of CODATA 2018, `−6.7` of Harvard, `−5.3` of CODATA 2022, `−12.7` of rubidium. The later measurements are against it. Why matter's unit should leave them out is not known.
+
+**Still put in, after §§K and L.**
+- That matter goes by the 240 roots of `E₈` (the thesis's identification), with the sea on the operator of `D₄`'s ways.
+- That the hop and the sea's steps are steps of one walk. The same is put in for light (join 902, "that a step inside costs `α`").
+- That a hop comes with one step of the whole sea, and that the unit has the ways alone.
+- The factor `−1/t` of each wave.
+
+**Another 240.** `6 tr B² − 4 · 15 = 240` at 167 (`RH.AlphaNetwork.baseNet_eq`). No map from those walks to the roots is known.

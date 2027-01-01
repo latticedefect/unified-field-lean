@@ -1,6 +1,9 @@
 import Vendor.Whole.Jan01.OneLagrangian.Charge
 import Vendor.Whole.Jan01.OneLagrangian.Alpha
 import Vendor.Whole.Jan01.OneLagrangian.Cell
+import Vendor.Whole.Jan01.OneLagrangian.Unit
+import Vendor.Whole.Jan01.OneLagrangian.Hop
+import Vendor.Whole.Jan01.OneLagrangian.Between
 
 #print axioms RH.OneLagrangian.feel_closed
 #print axioms RH.OneLagrangian.light_varied
@@ -47,3 +50,23 @@ import Vendor.Whole.Jan01.OneLagrangian.Cell
 #print axioms RH.OneLagrangian.walls_carried
 #print axioms RH.OneLagrangian.open_is_carried
 #print axioms RH.OneLagrangian.alpha_from_light
+#print axioms RH.OneLagrangian.log_det_trace
+#print axioms RH.OneLagrangian.most_room
+#print axioms RH.OneLagrangian.out_is_one
+#print axioms RH.OneLagrangian.pass_is_one
+#print axioms RH.OneLagrangian.lit_137
+#print axioms RH.OneLagrangian.chances_add_to_one
+#print axioms RH.OneLagrangian.such_passes
+#print axioms RH.OneLagrangian.alpha_is_one_photon
+#print axioms RH.OneLagrangian.alpha_most_room
+#print axioms RH.OneLagrangian.once_fixed
+#print axioms RH.OneLagrangian.twelve_at_most
+#print axioms RH.OneLagrangian.not_among_the_ways
+#print axioms RH.OneLagrangian.walks_are_steps
+#print axioms RH.OneLagrangian.out_or_inside
+#print axioms RH.OneLagrangian.ways_and_steps
+#print axioms RH.OneLagrangian.ways_share
+#print axioms RH.OneLagrangian.cell_and_network
+#print axioms RH.OneLagrangian.which_network
+#print axioms RH.OneLagrangian.light_between
+#print axioms RH.OneLagrangian.two_deltas

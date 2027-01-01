@@ -16,7 +16,7 @@ Tom, 2027-01-01: "go after the gap, prove the 137 are waves of this light".
 
 **What it is not.** The 137 are not 137 separate waves of light: in a cell light has 24. They are the patterns that light can carry. And the seven are not the seven of the walls: of those light carries five (**`walls_carried`**), and only two are dark. So "pinned at the walls" is not why seven are left out, and "dark to light" is; the two counts agree, and the patterns do not. With other things in the place of light the number is another: the twelve contacts themselves leave out 36 (`RH.DrumWalls.nodes_block`), all patterns that change their sign 5, those on pairs at a right angle 36 (computed). That a count made so should come out at seven by chance is not rare, about one in five, since the small kinds have the dimensions 5, 3, 2 and 2.
 
-**What is still put in.** That what light can carry holds one unit together, and each pattern the same; that fifteen go over by the network at 167; `δ`.
+**What is still put in.** The hop by the network at 167, which is inside the cell and not among its ways (`Hop.lean`), and `δ`. That they hold one unit together, and share it as they do, is in `Unit.lean`: no light is lost, and the state is the one with the most room.
 -/
 
 set_option autoImplicit false

@@ -110,7 +110,15 @@ structure Physics : Prop where
   wave_costs : type_of% @OneLagrangian.wave_costs.{0}
   /-- A cell has twelve contacts, and light that comes in at one and goes out at another makes 144 patterns. The light of the action can carry 137 of them: seven are dark to it, whatever the rule, as long as it treats the contacts alike. -/
   light_carries_137 : type_of% (OneLagrangian.light_137 ℝ)
-  /-- If the 137 open waves of a cell hold one unit together, fifteen of them going over by the network at 167, there is one strength, `1/α = 137.035999083999997850…`, and with it the action gives Maxwell's equation with `4πα`. That a cell of nature holds one unit is a reading, and not proved. -/
+  /-- If a cell loses no light, what of it goes out, for light that comes in over the twelve contacts alike, adds up to one; so there are 137 ways whose chances add up to one. -/
+  no_light_lost : type_of% @OneLagrangian.chances_add_to_one
+  /-- The equation for `α` is this: a photon in a cell goes out by one of the 137 ways, each with the chance `α`, or it walks inside on the network at 167 and is back where it was, with `α` for that and for each step; together that is one. That light in a cell does so is a reading, and not proved. -/
+  out_or_inside : type_of% @OneLagrangian.out_or_inside
+  /-- Among the ways the state with the most room, as a wave has it, gives each the same. -/
+  ways_share : type_of% @OneLagrangian.ways_share
+  /-- So there is one strength, `1/α = 137.0359991494…`, and with it the action gives Maxwell's equation with `4πα`. The equation is `1/α = 137 + (the steps on the network at 167) + δ`, and `δ` is a hop among the 240 roots of `E₈` times one step of matter's filled sea, with no digit put in. The number is between the measured values of 2018 and 2022; which is right is for the measurements. -/
+  light_between : type_of% @OneLagrangian.light_between
+  /-- With `δ` by the eight digits that the thesis solves from its table of corners the same equation gives `137.035999083999997850…`, on the value of 2018. The two part at the third digit of `δ`. -/
   alpha_of_waves : type_of% @OneLagrangian.alpha_of_waves
   /-- On the lattice `E₈` a charge that is whole for all that has no colour comes in thirds, by the colour. -/
   charge_in_thirds : type_of% @FourColours.charge_forced
@@ -247,6 +255,10 @@ theorem physics : Physics where
   coulomb := @OneLagrangian.coulomb
   wave_costs := @OneLagrangian.wave_costs
   light_carries_137 := OneLagrangian.light_137 ℝ
+  no_light_lost := @OneLagrangian.chances_add_to_one
+  out_or_inside := @OneLagrangian.out_or_inside
+  ways_share := @OneLagrangian.ways_share
+  light_between := @OneLagrangian.light_between
   alpha_of_waves := @OneLagrangian.alpha_of_waves
   charge_in_thirds := @FourColours.charge_forced
   charges_cancel := @ThesisCh8.charges_cancel

@@ -18,7 +18,7 @@ Tom, 2027-01-01: "so the maxwell lorenzt and then connect to alpha wave mechanis
 
 **What it teaches.** Why a share of the unit is the strength of the charge. Both are the cost of light turned over: a stiff light answers a charge little, and holds little. So "a wave holds `α`" and "two charges push with `α`" are one statement about `κ`.
 
-**What is put in.** That the open waves of a cell hold one unit together; that fifteen of them go over by the network at 167, and `δ`. That the 137 have to do with this light is proved in `Cell.lean`: they are the patterns that it can carry, and the seven left out are dark to it, which are not the seven that the walls pin (`RH.DrumWalls.standing_blocked`). So the chain is whole from the cost to the force and from the cell to the number, and the cell is the reading that joins them. Not here either: that the sum over the waves of a large lattice is `1/r²`; `coulomb` takes the field of a charge at rest as it is in the continuum.
+**What is put in.** That the open waves of a cell hold one unit together (`Unit.lean`: because no light is lost); that the network at 167 is there, with fifteen values (`Hop.lean`: it is inside the cell, and not fifteen of the ways, as it is said here), and `δ`. That the 137 have to do with this light is proved in `Cell.lean`: they are the patterns that it can carry, and the seven left out are dark to it, which are not the seven that the walls pin (`RH.DrumWalls.standing_blocked`). So the chain is whole from the cost to the force and from the cell to the number, and the cell is the reading that joins them. Not here either: that the sum over the waves of a large lattice is `1/r²`; `coulomb` takes the field of a charge at rest as it is in the continuum.
 -/
 
 set_option autoImplicit false

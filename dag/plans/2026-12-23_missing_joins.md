@@ -21767,7 +21767,7 @@ the curve's own product, whose power of `log x` is the rank.
 
 **What it is not.** 137 separate waves: in a cell light has 24. They are the patterns that it can carry. That such a count comes out at seven is no rare chance, about one in five, as the small kinds have the dimensions 5, 3, 2 and 2; other targets in the place of light leave out 36, 12, 5 or none (computed).
 
-**Still put in.** One unit for a cell, the same share for each pattern, fifteen that go over by `B₂(167)`, and `δ`.
+**Still put in.** One unit for a cell, the same share for each pattern (since: no light is lost, and the state with the most room, join 901), fifteen that go over by `B₂(167)`, and `δ`.
 
 ## 898. The holes of the shtuka are never flat sheets; one spin in six or more dimensions always makes one; four dimensions stop it; a charge takes a pair off Frobenius, 2027-01-01
 
@@ -21802,3 +21802,76 @@ threshold only where Ramanujan's bound holds.
 **Not here.** That an unstable direction grows (Gregory–Laflamme, the ultraspinning flow; cited in `HoleDirections`); odd `D`;
 charged holes above four dimensions; what a charge would be on the Frobenius side. Thesis ch. 4's collective sheet (compressed FCC
 springs buckle a flat sheet, `D(q_K) n = 9(1 − √3) n`) is a different object and is not joined here.
+
+## 899. Why matter's amplitude is a determinant: matter excludes, and a full sea has one state; the rule for `δ` is the hop of `E₈` times a step of the sea, 2027-01-01
+
+Tom: "chase why matter's hop amplitude is the determinant and link and write this". `Vendor/Whole/Jan01/CuspDressing/Sea.lean`, `RH.CuspDressing`, standard axioms, no `sorry`. It joins Pauli's exclusion (join 844) to
+the rule for the last term of the `α` equation and to the one Wilson operator.
+
+- **`sea_step`**: when excluding quanta take all the states, a step `M` of each multiplies their wave by `det M`; there is one such wave but for a number (`full_state`, `one_full_state`).
+- **`sea_det`**: matter's sea at 167 is the fourteen waves that are not light, with two spins; its step is `det'(1 − zB + 2z²)²`. **`either_hand`**: each hand, in its own direction of time, takes that step.
+- **`rule_is_sea`**: the hop `1/240` times it is `δ`. **`sea_is_cofactor`**: the same as the weight of one open hop beside what is closed.
+
+**What it teaches.** The determinant, its square, light left out and one hand are one thing, the filled sea. Quanta that share a state would give `1/det` and `137.0360664`, 3,201 errors off.
+
+**Not here.** That a hop comes with one step of the whole sea; that the step weighs `1/240`; the hop on `E₈` beside a sea on `D₄`; the factor `−1/t` of each wave. The rule was found by a search before this. Record: `dag/plans/2027-01-01_unified_audit.md` §K.
+
+## 901. The one unit: what goes into a cell comes out, and `α` is the chance of one way out for a photon with the most room, 2027-01-01
+
+`Vendor/Whole/Jan01/OneLagrangian/Room.lean`, `Unit.lean` (`RH.OneLagrangian`), standard axioms, no `sorry`. Tom: "Go after it", and before it, of the 137, "That is beautiful and exactly what I wanted". Joins 880 and 897 had two things put in: that what light can carry in a cell adds up to one, and that the patterns share it alike. His derivation chain, §6.1.2, has `α` as the chance for each bounce that light leaves by one of 137 open ways.
+
+**Used by name.** `RH.OneLagrangian.dark_fixed`, `dark_seven`, `cell_is_alpha`, `holds_eq`; `RH.DrumWalls.act`, `R`; `RH.ThesisCh10.Action.saddle_exists_unique`, `saddle_iff` (chapter 10's saddle); `RH.OneUnit.hop_pos`. Beside it: `RH.OneUnit.coupling_is_minimum` (the same sharing from the side of the price).
+
+**Proved.**
+- **The one** (`out_is_one`, **`pass_is_one`**): if as much light goes out over the twelve contacts as comes in, the parts of a pass add up to one.
+- **137 chances** (`lit_137`, **`chances_add_to_one`**, `such_passes`): the patterns at right angles to all that is dark have 137 dimensions, and for every pass that loses nothing and has nothing dark in it the chances of the 137 add up to one; there are such passes.
+- **The sharing** (`most_room`, **`alpha_most_room`**): of all states of one photon over the 137 patterns, fifteen of them joined by the network at 167, exactly one has the most room, `log det ρ`, together with the gain of the hop. Each pattern that stands still holds `1/β` of it, and `β` is the equation for `α` without `δ`, in `[137.0315, 137.0322]`.
+- **`δ`** (`alpha_is_one_photon`): with `δ` the state has the total `1 − δ/β`, so `δα`, `3 · 10⁻⁵`, of the photon is not in the 137.
+
+**What it teaches.** `α` is a chance. It is small because the ways are many, and not `1/137` on the nose because fifteen of them are joined. The unit is not a charge or a count that one would have to find: it is that light is not lost.
+
+**Still put in.** That the state is the one with the most room, and that room is a wave's: with the entropy of particles and the same hop a pattern holds `1/189` (computed). That the hop counts with the strength one and is `B₂(167)` on fifteen patterns (corrected in join 902: the fifteen cannot be patterns of the cell, the network is inside). That the price of a pattern is the cost of light in the action. And `δ`.
+
+## 902. The hop: the network at 167 is not among the ways of a cell, it is inside; `1/α` is the ways out and the steps inside, 2027-01-01
+
+`Vendor/Whole/Jan01/OneLagrangian/Hop.lean` (`RH.OneLagrangian`), standard axioms, no `sorry`. Tom: "Go after it". **This corrects joins 880, 897 and 901**, which read the equation for `α` as 137 ways of a cell of which fifteen hop by the network.
+
+**Used by name.** `RH.OneLagrangian.cell_is_alpha`, `light_137`, `dark_seven`, `most_room`; `RH.DrumWalls.R`, `act`; `RH.ThesisCh6.InterlaceAlpha.spec_injective`; `RH.AlphaDigits.resolvent_hasSum`, `NB6`, `bFrust`; `RH.CavityPrimes.golden_decides`.
+
+**Proved.**
+- **Not among the ways** (`twelve_at_most`, **`not_among_the_ways`**): a hop on the 144 patterns that treats the contacts alike has at most twelve values that come once, and the network at 167 has fifteen.
+- **Inside** (**`out_or_inside`**, `ways_and_steps`): the same equation is that a photon goes out by one of the 137 ways, each with the chance `1/β`, or walks inside on the network and is back, with `1/β` and `1/β` for each step, and together that is one. `1/α` is the number of ways and the mean number of steps inside. That is chapter 10's light, with the kernel `1 − uB`, and the network of `RH.ThesisDirac.oneWilson`, which is at every site.
+- **The ways share alike** (`ways_share`): of what goes out the state with the most room gives each way `1/β`, with no hop in it.
+- **Which network** (`cell_and_network`, `which_network`): the 144 patterns of the cell and the seven dark ones are the 144 and the 7 of chapter 6 at 167; among all primes from 5 on only 167 and 431 have that 144, and of the two only 167 has the golden pair.
+
+**What it teaches.** `1/α` is more than 137 because light does not always leave at once: in `2.3 · 10⁻⁴` of the passes it goes round inside first. And a reading can be tested: the old one fails on the symmetry of the cell, with no number in it.
+
+**Not proved.** Why a site has a network inside, and why its walks of six steps should be as many as the patterns of its cell: two numbers agree, and no map is known. That a step inside costs `α`. And `δ`. With the fifteen places as further ways the equation has `152.03` (computed), which is excluded.
+
+## 904. The sea's step weighs `1/240` because every step has one price, and the price is the chance of one way in `E₈`: `δ` with no number put in, 2027-01-01
+
+Tom: "Chase the 1/240 step". `Vendor/Whole/Jan01/CuspDressing/Price.lean`, `RH.CuspDressing`, standard axioms, no `sorry`. It goes on from join 899 and is matter's side of joins 901 and 902.
+
+**Used by name.** `RH.EightReflection.refl`, `RH.ThesisCh4.RootGraph.{dd, dot_values, dot_bound, mem_R, neg_mem}`, `e8RootsDbl_card`; `RH.CuspDressing.{one_hop_and_the_loops, sea_det}`. Beside it: `RH.OneLagrangian.{out_or_inside, ways_share}`.
+
+- **`pencil_is_walk`**, **`one_price`**: `1 − zB + 2z²` is a walk `1 − zC` with the price `z` for each step, and the hop beside the sea is one cofactor of one such walk.
+- **`roots_alike`**, **`chance_240`**: a chance that no mirror of a root changes is the same for all roots, and with nothing lost it is `1/240`.
+- **`delta_from_roots`**: with that chance as the price the cofactor is `δ`.
+
+**What it teaches.** Light and matter are alike in this: a way out and a step inside have one price, and the price is a chance. Light's 137 patterns are not all alike and share by the most room; the 240 roots are alike and share by symmetry.
+
+**Not here.** Why matter goes by the roots; why hop and sea are one walk; why matter's unit leaves out the steps inside, which light's counts (with them `137.0359990661`, 5.3 errors below CODATA 2022). Record: `dag/plans/2027-01-01_unified_audit.md` §L.
+
+## 905. The strength of light in the action is `1/α = 137.0359991494…`, between the values of 2018 and 2022; every page of the record says one thing of `α`, 2027-01-01
+
+`Vendor/Whole/Jan01/OneLagrangian/Between.lean` (`RH.OneLagrangian`), standard axioms, no `sorry`. Tom: "my number is in between", "get it all aligned". The tree had the equation for `α` with two forms of its last term, and the action and the front page had only the older number.
+
+**Used by name.** `RH.CuspDressing.cusp_coupling`, `between`, `deltaRule`, `first_digits` (join 899); `RH.OneLagrangian.cell_is_alpha`, `maxwell`, `gauss_units`, `alpha_of_waves`; `RH.DressedLight.dressed_unique`. Beside it: `RH.CuspDressing.delta_from_roots` (join 904), `RH.OneLagrangian.out_or_inside` (join 902).
+
+**Proved.**
+- **`light_between`**: with `δ` from matter's filled sea there is exactly one strength at which a cell holds one unit, `137.0359991494009…`; it is above CODATA's value of 2018 and below that of 2022; and at it the action of the ways gives Maxwell's equation with `4πα`.
+- **`two_deltas`**: the strength with the thesis's table of corners is the smaller, by less than `7 · 10⁻⁸`. The two part at the third digit of `δ`, 16 and 17.
+
+**Brought in line.** `Physics.lean`, `README.md`, `docs/ARCHITECTURE.md`, `docs/RESULTS.md`, `docs/SEARCH_VOCABULARY.md`, `docs/record/{open, milestones, standing}.md`, `dag/STATE.md`: the number between is first, the table's second, each with its theorem.
+
+**Open.** Why matter goes by the roots (join 904), and why each invariant stands at its corner of the table. Which measurement is right: caesium (2018) and rubidium (2020) do not agree with each other.
