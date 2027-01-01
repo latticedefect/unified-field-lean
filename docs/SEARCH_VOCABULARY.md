@@ -410,7 +410,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @propagator: Feynman propagator; Green's function; resolvent; lattice propagator; tadpole
 - plain: the wave a kick at one site sends to another, a factor `u` for every step
-- names: `lineG` `circG` `line_green` `circ_green` `jacobi` `feynman_real_time` `massless_edge` `greens_function` `photon_greens_function` `spectral_greens_function` `kernel` `resolvent` `rounds_are_rungs` `exists_flow`
+- names: `lineG` `circG` `line_green` `circ_green` `jacobi` `feynman_real_time` `massless_edge` `greens_function` `photon_greens_function` `spectral_greens_function` `kernel` `resolvent` `rounds_are_rungs` `exists_flow` `network_det` `mode_mass_every_level` `line_reflection_positive` `os_mass` `Osterwalder–Schrader`
 - formulas: `u \^ n.natAbs / \(u⁻¹ - u\)` `\(u⁻¹ \+ q \* u\)`
 - where: Dec31/OneLoop (Propagator), Nov17/YmGapNewer (GoldenTree, PrimeTrees), Dec30/OpenEnd, Dec24/GravityLaw (Root/Propagator: the continuum unitary evolution)
 

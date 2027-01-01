@@ -19038,3 +19038,26 @@ Kernel-checked on the table (c(n) ∈ ℤ[φ], n ≤ 1000): the T(p²) eigen-rel
 **Correction.** c(67) = −φ² (`c67_correction`); the chapter prints φ².
 
 **Not here.** Gross's formula c(n) = Σᵢ vᵢ rᵢ(n)/wᵢ over the 15 left orders (13 are not written as orders in Lean); `GoldenSurface.kohnen` is typed `ℤ → ℤ` and cannot hold these values (another session's file, left as is).
+
+## 761. The networks' propagator: its one-loop determinant is Ihara's, every photon-free mode has the mass ½ log 2; and the line propagator's Osterwalder–Schrader mass, 2027-01-01
+
+Tom, 2027-01-01: "anything else you see search", "Prove both". Searched first: `RH.OpenEnd.transfer`, `det_one_sub_transfer` (join 486), Ihara
+at every level (`RH.FltInputs.ihara_rh_every_level`), the golden tree's reflection positivity and transfer eigenvalue
+(`YangMills.GoldenTree.reflection_positive`, `kernel_reflect_shift`), and join 748's propagator. New, `Vendor/Whole/Dec31/OneLoop/NetworkMass.lean`
+(`RH.Propagator`, 9 theorems with `#print axioms`, standard):
+
+- `tm_is_transfer`: OneLoop's `Tm a` is the network's transfer `[[B, −q], [1, 0]]` at `q = 1` on one mode.
+- **`network_det`**: with `a = u⁻¹ + qu`, `uⁿ det(a − B) = det(1 − uT)`: the one-loop determinant of the network's propagator `(a − B)⁻¹` is
+  Ihara's, so its poles are the Ihara roots (`pole_iff`: `qu² − λu + 1 = 0 ⇔ u⁻¹ + qu = λ`). `photon_factor`: the photon `λ = q + 1` factors as
+  `(1 − u)(1 − qu)`, the massless pole `u = 1` at `a = q + 1`.
+- **`mode_mass_every_level`**: on the supersingular 2-isogeny network at every odd prime level, the propagator of every photon-free mode has its
+  poles at `−log|u| = ½ log 2`: one mass for every mode, at every level; the modes differ only in the angle.
+- `line_rank_one`: at `q = 1` the tree's `kernel_reflect_future` is the line propagator across the link `(−1, 0)`:
+  `G(−1 − m − n) = (u²/(1 − u²)) uᵐuⁿ`. **`line_reflection_positive`**, `line_reflection_nonneg`: `Σ conj(f m) G(θm − n) f n = (u²/(1 − u²))|Σ f n uⁿ|² ≥ 0`.
+- **`os_mass`**: `k` steps of time multiply the reflected form by `e^{−kθ}`, `u = e^{−θ}`, and `u + u⁻¹ = 2 cosh θ`: the reconstructed Hamiltonian
+  has one state, of energy `θ`, the rapidity of `T_{2 cosh θ}`.
+
+What it teaches: the mass of a mode is the modulus of its propagator's pole, and its angle is real time. Ramanujan at every level says the
+supersingular network is a theory with one mass: the photon massless, every other mode at `½ log 2`, a circle of complex times. On the line
+the same propagator passes Osterwalder–Schrader, and its energy is the rapidity of the transfer matrix, so the one-loop mass of the twisted box
+(`RH.OneLoop.one_loop_mass`) is a mass in this sense. LIVE_PROOF §§1–4 unchanged.

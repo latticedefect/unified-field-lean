@@ -3,6 +3,7 @@ import Vendor.Whole.Dec31.OneLoop.Transfer
 import Vendor.Whole.Dec31.OneLoop.Swaps
 import Vendor.Whole.Dec31.OneLoop.ClogBox
 import Vendor.Whole.Dec31.OneLoop.Propagator
+import Vendor.Whole.Dec31.OneLoop.NetworkMass
 
 #print axioms RH.OneLoop.circ_purity
 #print axioms RH.OneLoop.lap_purity_exact
@@ -45,3 +46,12 @@ import Vendor.Whole.Dec31.OneLoop.Propagator
 #print axioms RH.Propagator.feynman_real_time
 #print axioms RH.Propagator.feynman_value
 #print axioms RH.Propagator.massless_edge
+#print axioms RH.Propagator.tm_is_transfer
+#print axioms RH.Propagator.network_det
+#print axioms RH.Propagator.pole_iff
+#print axioms RH.Propagator.photon_factor
+#print axioms RH.Propagator.mode_mass_every_level
+#print axioms RH.Propagator.line_rank_one
+#print axioms RH.Propagator.line_reflection_positive
+#print axioms RH.Propagator.line_reflection_nonneg
+#print axioms RH.Propagator.os_mass
