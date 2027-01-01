@@ -29,6 +29,7 @@ import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
 import Vendor.Whole.Jan01.LightVortex.WaveMasses
 import Vendor.Whole.Jan01.LightVortex.Confinement
 import Vendor.Whole.Jan01.LightVortex.Slip
+import Vendor.Whole.Jan01.LightVortex.Twelve
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -295,3 +296,11 @@ import Vendor.Whole.Jan01.LightVortex.Slip
 #print axioms RH.LightVortex.slips_through_the_colours
 #print axioms RH.LightVortex.longer_is_lighter
 #print axioms RH.LightVortex.rung_period
+#print axioms RH.LightVortex.twice_twelve_iff
+#print axioms RH.LightVortex.same_hand_iff
+#print axioms RH.LightVortex.other_hand_iff
+#print axioms RH.LightVortex.two_hands
+#print axioms RH.LightVortex.smallest_cell
+#print axioms RH.LightVortex.pairs_are_one_colour
+#print axioms RH.LightVortex.three_clocks
+#print axioms RH.LightVortex.who_is_open
