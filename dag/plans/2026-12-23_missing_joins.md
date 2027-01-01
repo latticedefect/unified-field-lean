@@ -20222,7 +20222,7 @@ Tom: "Go on" (G1–G3 of `dag/plans/2027-01-01_level_N_theta_plan.md`, step 5). 
 
 ## 826. Four dimensions: a return is one plane for the scale and one for the turn; one such space carries every prime, and as a shadow it fills ten, 2027-01-01
 
-Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking serach and read". Join 813 had put each prime of a set in two planes of its own, in `4n + 2` dimensions, and called four dimensions missing. They were in the tree. `Vendor/Whole/Jan01/LightVortex/{FourSpace, Leaf, FourJoins, Shadow, TimeCount, Forced, Masses, ChargeNorm, Resonance, Twist, Winding, Mobius, EnergySpin, Racket, Triangle, Wave, Leak, ThreeLeptons}.lean`, `RH.LightVortex`, 165 theorems with axioms printed, standard, no `sorry`. **Read whole for it:** `ColourTime`, `OnlyFour`, `OnlyFourAll`, `FourTwice`, `TwoSwings`, `Shadows`, `TwoShadows`, `H4FoldClock`, `HoleQuasicrystal`, `H4Fold` but for its list of 2160 vectors; `Sky`, `Salem` and `TriangleStar` in the parts used; of Boyle and Mygdalas (arXiv:2601.07769) §§IV.A.3, IV.D.2, V.A, and the tree's note on the whole paper.
+Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking serach and read". Join 813 had put each prime of a set in two planes of its own, in `4n + 2` dimensions, and called four dimensions missing. They were in the tree. `Vendor/Whole/Jan01/LightVortex/{FourSpace, Leaf, FourJoins, Shadow, TimeCount, Forced, Masses, ChargeNorm, Resonance, Twist, Winding, Mobius, EnergySpin, Racket, Triangle, Wave, Leak, ThreeLeptons, WaveMasses}.lean`, `RH.LightVortex`, 173 theorems with axioms printed, standard, no `sorry`. **Read whole for it:** `ColourTime`, `OnlyFour`, `OnlyFourAll`, `FourTwice`, `TwoSwings`, `Shadows`, `TwoShadows`, `H4FoldClock`, `HoleQuasicrystal`, `H4Fold` but for its list of 2160 vectors; `Sky`, `Salem` and `TriangleStar` in the parts used; of Boyle and Mygdalas (arXiv:2601.07769) §§IV.A.3, IV.D.2, V.A, and the tree's note on the whole paper.
 
 **1. The return is a motion of four-dimensional space-time.** `RH.PenroseSky.boost (η + iθ)` is a boost by `η` and a turn by `θ` about the same axis: one plane each, two and two. At a prime it is the spin matrix `diag(α, α⁻¹)` of the eigenvalue `α = √p e^(iθ)` of Frobenius, and it moves the events by `log p` and `2θ` (`curve_moves`, no hypothesis). Frobenius is a spinor; the return is what it does to space-time.
 
@@ -20357,6 +20357,17 @@ Not here, and against. That a lepton is such a cavity, and that its wave is equa
 - **The dimensions.** Triality multiplies the wave `2k` by the number by which one turn of time multiplies light on an even lattice of `8k` dimensions, and by no other (`dimension_is_wave`, on `rung_phase`). So there is one wave for 8, one for 16 and one for 24; 24 is the one that triality leaves as it is, and 32 is 8 (`three_dimensions`).
 
 Not here: the masses (`a` and `μ` are three numbers for three masses); which wave is which lepton, Tom's reading; that nature's masses keep triality. `E₈`'s own coupling gives the leptons the masses of the down quarks (`RH.Leptons.electron_is_down`), which is not what is measured.
+
+**22. The three waves and the masses** (Tom: "now join the three waves to the masses"; `WaveMasses.lean`, 8 theorems, no hypothesis). The wave of `8k` dimensions has the level `a + restE μ (2k)`, and its mass is the square of that.
+- **Kept by triality.** The matrix of the masses is then the square of one that triality keeps, and the three waves are its states (`mass_is_square`).
+- **The order is the dimension's.** The levels rise from 8 to 16 to 24 exactly if the phase of `μ` lies between `−60°` and 0 (`rises_with_dimension`). So electron, muon, tau on 8, 16, 24 is one hand of the turn; the other exchanges 8 and 16.
+- **One relation.** With Koide's rule, which the twelve contacts of the crystal give in the reading of `RH.FamilyCoupling.koide_of_contacts`, the levels are `a (1 + √2 cos(δ ± 120°))` and `a (1 + √2 cos δ)` (`level_eq`, `koide_all`), positive and rising for `0 < δ < 15°` (`three_positive`), and two masses give the third (`tau_from_two`).
+- **Why the electron is light.** At `δ = 15°` the wave of 8 dimensions has no mass, and the muon is `(2 − √3)²` of the tau (`electron_closes`). The measured phase is `12.73°`.
+- **The prime two.** Koide's rule says that `2μ/a` has the absolute value `√2` (`koide_is_two`), chapter 7's remark (§7.3.4).
+
+In numbers: the electron and the muon give the tau at 1776.969 MeV, against `1776.93 ± 0.09`; then `δ = 0.2222220`, and `2/9 = 0.2222222`. With `2/9` and the electron's mass alone: 105.6594 and 1776.985, the muon some 450 times its error off. With the thesis's electron (part 19) all three are 0.03 % low.
+
+Put in: that the mass is the square of the level, Koide's rule (the contacts are a reading), the phase, and the size `a`. So three masses are got from two numbers and a rule. Koide's rule is of 1981 and the phase `2/9` is Brannen's of 2006; nothing here says why `2/9`, and join 826 does not use it in Lean. The old fractions `144/13` and `305/18` are not needed for this.
 
 What is left to ask nature, and is not proved: that its charges are such a lattice; that the dimension is the least allowed; that space-time is the leaf of the lattice's step, and which of the four turns.
 

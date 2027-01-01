@@ -26,6 +26,7 @@ import Vendor.Whole.Jan01.LightVortex.Triangle
 import Vendor.Whole.Jan01.LightVortex.Wave
 import Vendor.Whole.Jan01.LightVortex.Leak
 import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
+import Vendor.Whole.Jan01.LightVortex.WaveMasses
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -258,3 +259,11 @@ import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
 #print axioms RH.LightVortex.states_are_waves
 #print axioms RH.LightVortex.dimension_is_wave
 #print axioms RH.LightVortex.three_dimensions
+#print axioms RH.LightVortex.mass_is_square
+#print axioms RH.LightVortex.rises_with_dimension
+#print axioms RH.LightVortex.level_eq
+#print axioms RH.LightVortex.koide_all
+#print axioms RH.LightVortex.three_positive
+#print axioms RH.LightVortex.tau_from_two
+#print axioms RH.LightVortex.electron_closes
+#print axioms RH.LightVortex.koide_is_two
