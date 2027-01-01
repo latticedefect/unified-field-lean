@@ -273,7 +273,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
 - *the ledger of `RH ⟺ X`, closed: every pre-port door stated with the root supplied.* Dec13: `TieOut` · Dec23: `RootFill` · Dec24: `TieOutFill` · Dec25: `PictureJoins` (`TieOutRest`) · Dec29: `RHPhysics` · Dec30: `TreeStitch` · Dec31: `LedgerClose`
-- *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP`
+- *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP` · Jan01: `BoundaryPoisson` (the boundary term of Poisson summation, the height zeta of `P¹(ℚ)`)
 - *other forms of the statement.* Dec14: `ZetaLadder` · Dec19: `SelbergCounterexample` · Dec24: `DeBruijnStrip`, `FieldWeilLevels`, `JensenHyperbolic` · Dec25: `ZetaDirac` · Dec29: `ThesisCh14` · Dec30: `HeatPull`
 - *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage`
 - *the Weil form in a box: its gap and its massless limit.* Dec31: `WeilGap`
@@ -311,7 +311,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 
 **Folders**
 - *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD` · Jan01: `DeepCentre`
-- *congruent numbers.* Dec25: `CongruentNumbers`, `GaussianFrobenius`, `TwoClassGenus`
+- *congruent numbers.* Dec25: `CongruentNumbers`, `GaussianFrobenius`, `TwoClassGenus` · Jan01: `EpochTwist` (21 by OpenAI's point on the Schwarzschild epoch; the twist a half-turn of Frobenius)
 - *abc, Beal, Frey curves.* Dec14: `AbcEffective`, `AbcFormalConjectures`, `AbcRow`, `AbcSubspace`, `BealBridge`, `FreyCollapse`, `FreyStitch` · Dec24: `FourRows` · Dec25: `AlpogeP05Bridge`, `InputJoins`, `NumberFieldAbc` · Dec29: `FormalConjectures` · Dec30: `FreyChain` · Dec31: `SpinningTop` (the tennis racket; the Bianchi II bounce; Myers–Perry)
 - *Ogg, Deuring, supersingular curves.* Dec14: `CMCorners`, `OggShtuka` · Dec23: `DeuringBridge` · Dec24: `EisensteinTorus`, `IcosianStitch`, `OggTheorem`, `TwistHasse` · Dec28: `SqrtNegSeven` · Dec29: `DeuringCount`, `DeuringQ`, `SupersingularQ`
 - *class numbers, trace formulas, `τ`.* Dec24: `LehmerClasses` · Dec29: `EichlerSelberg`, `EichlerSelbergLevel`, `HurwitzP2`, `LehmerMahler`, `TowerShape`, `WeilES`
@@ -357,7 +357,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `WavePowers` (every symmetric power of a wave is one cusp form, and so is every product of two different waves), `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named), `VarietyZeros` (Hasse–Weil for every smooth proper variety, named)
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `WavePowers` (every symmetric power of a wave is one cusp form, and so is every product of two different waves), `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named), `VarietyZeros` (Hasse–Weil for every smooth proper variety, named) · Jan01: `HeckeLegs` (the Hecke polynomial as one area form, legs moved one at a time), `KummerPhoton` (the photon is the split Kummer extension)
 
 ### The step and the shtuka over ℚ
 

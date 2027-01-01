@@ -62,6 +62,10 @@ Marks: **[done]** in Lean here · **[have]** ours says it, or more · **[join]**
    - **A limit they state.** Two choices of curve give the same classes of each motion; that one conjugation does it for a whole local group is a separate question (Example 17.4), taken up in paper X.
    - All three Lean statements have a solution file in their tree. Not built here.
 
+## B3. The series read in full (1 January; Tom: "you barely touched its global langlands")
+
+Four readers, one per cluster (I–III, VII, X, X.A and the guide; V, VI, IX, XI–XIV, XVII; XV–XVI.D, XVIII, XXIX; XIX, XX, XXII–XXVIII), each searching the tree by object first. Done: joins 799 (`HeckeLegs`), 800 (`KummerPhoton`), 801 (`EpochTwist`), 802 (`BoundaryPoisson`). Found and left for later: their `BlochKato.lean`, `GrandRiemannHypothesis.lean` and `GlobalLanglandsGroup.lean` as named statements (Rankin–Selberg on the line for `ψ ⊗ ψ`, Ramanujan over every number field), Lerch's formula (item 14 and `L′(χ₅, 0) = log φ`), the rank of `E₂₁` in the port's idiom, the `E6` split of `E8`, XXII's `F₃² ⋊ Q₈`, the centralizers of IX Example 12.5, Deligne–Drinfeld's words against the `E_n` tail (a guess). Found in the tree: the FLT file's `eisensteinScattering_one_half` is the value assigned at the poles, not the limit (`−1`, now beside it).
+
 ## C. For BSD
 
 13. **[new] A point shared among the zeros.** Theirs (curve XVIII, Theorem 1.1): move the Euler factors a little and a zero of order `r` splits; each rational point splits into `r` orthogonal parts, one on each branch, whose squared lengths add to twice its height. Ours: `weakBSD_rat`, `order_curveL_eq_finrank`, the height pairing in `RH.StrongBSD`. Provable here now: the linear algebra (a real skew operator with simple eigenvalues splits the height).
