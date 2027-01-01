@@ -90,7 +90,7 @@ CSS = r'''
 .ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
 .ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
 .ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ctl label{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
 .ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
 canvas{display:block;width:100%;height:auto}
 .stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}

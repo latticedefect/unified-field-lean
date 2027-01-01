@@ -1,0 +1,27 @@
+-- module Vendor/Whole/Dec31/DeSitterHole/Horizons.lean 3b4eb316717f3b0f
+-- module Vendor/Whole/Dec31/DeSitterHole/Metric.lean 3019dc7e945a4fc0
+-- module Vendor/Whole/Dec31/FluidBreakdown/FluidBreakdown.lean c03d2be41e7ccb30
+-- module Vendor/Whole/Dec31/SixBodies/SixBodies.lean 3e318333a41b3387
+-- module Vendor/Whole/Dec31/VacuumCensorship/Tensors.lean 14bcc40bd9c8a233
+-- module Vendor/Whole/Dec31/VacuumCensorship/TwoFailures.lean 780700ec1b19062d
+'RH.VacuumCensorship.ricci_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.k_eq_kretschmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.kerr_in_their_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.strong_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.weak_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.weyl_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.overspun_ray_not_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VacuumCensorship.two_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.isEinstein_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.two_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.hole_is_hotter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.deSitter_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SixBodies.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SixBodies.bs1A_to_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SixBodies.bs1A_fails_from_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SixBodies.not_bs1A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SixBodies.bs1B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluidBreakdown.breakdown_every_viscosity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluidBreakdown.not_navierStokesA_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 22794 MB, largest Lean process 8007 MB, 5 s compiling, done

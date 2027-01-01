@@ -36,6 +36,10 @@ CITED = [
                                  'wilson_temporal_transfer_is_horizon_equation', 'wilson_transfer_invariant_form']),
     (SUB + 'SpinlessBootstrap', ['frobenius_odd_hop', 'frobenius_odd_eigenvectors', 'no_conjugate_edge_no_phi', 'two_pair_odd_sector', 'golden_hecke_ladder',
                                  'band_relation_is_hecke', 'deligne_gap_is_extremality', 'photon_past_tip']),
+    ('Dec31/ThesisCh5/GraphTriple', ['brandt_dstar_mul_incid', 'brandt_dirac_sq_vertex', 'grading_anticomm', 'real_structure_dirac', 'real_structure_sq', 'order_one']),
+    ('Dec31/ThesisCh5/DiracKernel', ['card_edge', 'connected', 'ker_dE', 'rank_dE', 'finrank_ker_dstarE', 'dirac_zero_modes']),
+    ('Dec31/ThesisCh5/VacuumPrime', ['genus_167', 'genus_163', 'genus_shortlist', 'cavity_lock']),
+    ('Dec31/ThesisCh5/FlipOrbits', ['walks_are_orbit_sums', 'prime_orbits_167']),
 ]
 
 # BrandtModule(167).hecke_matrix(2), as Definitions/Def_RH_Thesis_Framework_Brandt.lean states it (checked by need() in main)
@@ -160,6 +164,17 @@ BODY = N.STORY + r'''
   <div class="chart"><h4>Free energy of one twisted sector</h4><div class="cap">Across: t up to 1/√q. Dot: the photon’s point t = 1/q</div><div id="c-fe"></div></div></div>
   <div id="c-towkv" class="kv" style="margin-top:8px;max-width:760px"></div></div>
 
+<section class="story" id="dirac">
+  <h2>H has a square root: Dirac’s operator on the network</h2>
+  <p>Why 3 − B, and not some other shift of B? Because B is reversible. Give each curve its photon weight, and as much flows from i to j as from j to i. Take a function on the curves and write on every one-way road the difference between its two ends. That is d. Do it back again, with the flow as the weight of each road, and out comes exactly
+  3 − B ({{brandt_dstar_mul_incid}}). So H is the Laplacian of the network, and the 3 is the photon’s own eigenvalue.</p>
+  <p>A Laplacian that is d*d has a square root. Put the curves and the roads side by side and let d carry one to the other and d* carry it back. This is Dirac’s operator on the network: its square on the curves is H ({{brandt_dirac_sq_vertex}}), it is odd for the grading that tells curves from roads ({{grading_anticomm}}), turning
+  every road round is a real structure it commutes with ({{real_structure_dirac}}, {{real_structure_sq}}), and it obeys Connes’s first-order condition ({{order_one}}).</p>
+  <p>It lives in 15 + 38 = 53 dimensions ({{card_edge}}). The network is in one piece ({{connected}}), so the only function with no differences is the constant one, the photon ({{ker_dE}}, {{rank_dE}}). On the roads 24 more modes are silent ({{finrank_ker_dstarE}}), 25 in all ({{dirac_zero_modes}}). The other 28 come in pairs, ±√(3 − λ), two for each of the fourteen
+  cusp modes.</p>
+</section>
+<div class="fig"><div class="chart"><h4>The 53 levels of Dirac’s operator on the network</h4><div class="cap">Each cusp mode λ of B gives a level at √(3 − λ) and its mirror. Green: the golden pair. The column in the middle is the 25 zero modes: orange the photon, grey the 24 on the roads</div><div id="c-dirac"></div></div></div>
+
 <section class="story" id="tension">
   <h2>What the chapter leaves open</h2>
   <p>The hopping has two readings, and they disagree on which way is hot. As a fugacity, z = e<sup>−βE</sup>, small z is cold. The leptons, at z &lt; 1/3, are then in the confined phase, and the α saddle is deep inside it. As the length of the thermal circle, z = β/2πR, small z is hot. The leptons are then large black holes: the muon at r₊ = 103R, the α saddle at 68.5R.</p>
@@ -180,8 +195,8 @@ BODY = N.STORY + r'''
 <tr><td>5.3.1–5.3.5</td><td>The factorisation; photon, golden, wild; S₁₂</td><td><span class="tag t-n">Numbers</span> the factorisation and the three sectors, computed in this page; S₁₂ by the chapter’s mod 5, 11, 13 certificate.</td></tr>
 <tr><td>5.3.3</td><td>The golden pair as an RM abelian surface; period; BSD</td><td><span class="tag t-n">Numbers</span> root number −1, L′ ≠ 0 numerically, rank 2 on it; the period 7.3327. <span class="tag t-p">Proved</span> why the pair is golden: the Frobenius-odd hop ({{frobenius_odd_hop}}, {{two_pair_odd_sector}}), and on the actual matrix the golden vectors are the Frobenius-odd ones ({{golden_is_frobenius_odd}}).</td></tr>
 <tr><td>5.3.6–5.3.6c</td><td>Projections; Hecke universality at q = 2, 3, 5, 7; phase tables</td><td><span class="tag t-p">Proved</span> the golden Hecke ladder ({{golden_hecke_ladder}}); the q = 3 traces ({{b3_167_trace}}, {{b3_167_sq_trace}}). <span class="tag t-r">Reading</span> forces at primes and the angle tables (the chapter itself separates orbit traces from Satake angles).</td></tr>
-<tr><td>5.3.7–5.3.10</td><td>The four-level tower; walk counts; the sector decomposition; chirality</td><td><span class="tag t-p">Proved</span> the walk counts ({{b167_four_trace}}). <span class="tag t-c">Corrected</span> 144 is the trace of T₆₄, not 144 non-backtracking walks; the Lean docstring of <span class="mono">alpha_leading_is_nb6_minus_b</span> still says the latter. <span class="tag t-r">Reading</span> the named integers.</td></tr>
-<tr><td>5.4.1–5.4.3</td><td>Theorem 1.6.L: why 167</td><td><span class="tag t-n">Numbers</span> genus 14 and p ≡ 11 (mod 12) force 167, by the genus formula in the chapter; not in Lean here. <span class="tag t-r">Reading</span> that nature imposes those criteria.</td></tr>
+<tr><td>5.3.7–5.3.10</td><td>The four-level tower; walk counts; the sector decomposition; chirality</td><td><span class="tag t-p">Proved</span> the walk counts ({{b167_four_trace}}), and the walks as sums over prime orbits ({{walks_are_orbit_sums}}, {{prime_orbits_167}}). <span class="tag t-c">Corrected</span> 144 is the trace of T₆₄, not 144 non-backtracking walks; the Lean docstring of <span class="mono">alpha_leading_is_nb6_minus_b</span> still says the latter. <span class="tag t-r">Reading</span> the named integers.</td></tr>
+<tr><td>5.4.1–5.4.3</td><td>Theorem 1.6.L: why 167</td><td><span class="tag t-p">Proved</span> the genus is 14 at 167 and 13 at 163 ({{genus_167}}, {{genus_163}}); 173 and 181 have genus 14 too, and tr T₆₄ = 144, 159, 141 tells the three apart ({{genus_shortlist}}, {{cavity_lock}}). <span class="tag t-o">Open</span> the Galois group S₁₂. <span class="tag t-r">Reading</span> that nature imposes those criteria.</td></tr>
 <tr><td>5.4.4–5.4.6</td><td>Borcherds–Heegner; the golden cascade, a₄₇ = 7; the curve route E₁₉₇; the geodesic rule</td><td><span class="tag t-n">Numbers</span> the exhaustive Hasse windows, a₄₇ = 7. <span class="tag t-r">Reading</span> the cross-chapter meanings.</td></tr>
 <tr><td>5.5.1–5.5.4</td><td>H = 3I − B; the Ramanujan–Deligne gap; the Wilson kernel</td><td><span class="tag t-p">Proved</span> the margin at the Hagedorn point and its sharpness over the tower ({{photon_first}}, {{photon_first_tower}}), for every Ramanujan half-step family and at every prime level ({{photon_first_family}}, {{photon_first_every_level}}); on the 167 network, every cusp eigenvalue in the band and the margin as an operator inequality ({{cusp_in_band}}, {{hagedorn_margin_network}}). <span class="tag t-n">Numbers</span> the gap 0.360673.</td></tr>
 <tr><td>5.5.5 1.6.K</td><td>The local Hecke determinant; the primon gas; the graph RH corollary</td><td><span class="tag t-p">Proved</span> the pencil as the linear kernel ({{pencil_split}}); the critical circle ({{critical_hop}}). <span class="tag t-n">Numbers</span> the directed Euler product.</td></tr>
@@ -196,7 +211,7 @@ BODY = N.STORY + r'''
 <tr><td>5.5.5 (xxxi)</td><td>The spinless bootstrap on AdS₃</td><td><span class="tag t-p">Proved</span> the band relation is the Hecke relation ({{band_relation_is_hecke}}, {{hop_band}}). <span class="tag t-n">Numbers</span> the paper’s theorems are cited, not checked.</td></tr>
 <tr><td>5.5.6–5.5.7</td><td>The 42-dimensional module; the Atkin–Lehner table</td><td><span class="tag t-n">Numbers</span> 42 = 1 + 28 + 13, the split 1 − h(p) by p mod 8; the table as class numbers (Deuring).</td></tr>
 <tr><td>5.5.8–5.5.9</td><td>The closure dichotomy; the velocity spectrum</td><td><span class="tag t-r">Reading</span> The chapter marks both as proposals; the derived potential is the ordered phase of (xiii).</td></tr>
-<tr><td>5.5.10</td><td>The real graph spectral triple</td><td><span class="tag t-n">Numbers</span> 53-dimensional, KO-dimension 0, H = d*d, intersection determinant 9, by the chapter’s exact Sage receipts; not in Lean here.</td></tr>
+<tr><td>5.5.10</td><td>The real graph spectral triple</td><td><span class="tag t-p">Proved</span> H = d*d, Dirac’s operator, the real structure and the first-order condition ({{brandt_dstar_mul_incid}}, {{real_structure_dirac}}, {{order_one}}); 53 dimensions with 25 zero modes ({{dirac_zero_modes}}). It is a commutative triple, not the Standard Model’s. <span class="tag t-n">Numbers</span> intersection determinant 9.</td></tr>
 <tr><td>5.6–5.8</td><td>Forward connections; summary; remaining work</td><td>The chapter’s own tiers: the arithmetic established, the physical assignments hypotheses.</td></tr>
 </table></div>
 
@@ -204,7 +219,7 @@ BODY = N.STORY + r'''
   <h2>What is proved, and what is our way of speaking</h2>
   <p class="not"><b>Proved in Lean.</b> The photon first for every Ramanujan half-step family and at every prime level. The matrix as the Φ₂-correspondence on the 15 supersingular j-invariants; its row sums, asymmetry and traces, and the Hecke trace 144; Frobenius as its symmetry, the golden pair as the Frobenius-odd sector, every cusp eigenvalue in the band and the Hagedorn margin on the network itself. The hopping as the exponent object inverted, and the photon first by a margin that is exact over the tower. The free energy per twisted sector. The hopping as the AdS black hole’s inverse temperature, the holonomy Hessian as the slope of its free energy, condensation exactly at a horizon, none below the Ramanujan edge, the photon’s two horizons. The secant and band forms and the Kerr reading of the margin. The Frobenius-odd hop and why it gives φ. The quartic closed forms, the backtrack line and the ordered saddle. The Wilson step as the horizon equation.</p>
   <p class="not"><b>Computed in this page.</b> The spectrum and eigenvectors of B, the three sectors, the gap, the odd-sector matrix, the hoppings, the free energies, the quartic along the line, the stiffness of the ordered phase, the horizons, and the point counts of X₀(167) with their Weil bound.</p>
-  <p class="not"><b>Numbers, not Lean.</b> S₁₂; the RM surface, its period and rank; Theorem 1.6.L; the one-loop functions behind the quartic; the spectral triple; Eichler–Shimura and Weil, cited.</p>
+  <p class="not"><b>Numbers, not Lean.</b> S₁₂; the RM surface, its period and rank; the Galois group in Theorem 1.6.L; the one-loop functions behind the quartic; Eichler–Shimura and Weil, cited.</p>
   <p class="not"><b>Our way of speaking.</b> That the Eisenstein mode is the photon, the golden pair a chirality channel and the wild orbit matter; that the hopping is a temperature of the vacuum, and in which direction.</p>
   <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer.</p><table class="thm">__ROWS__</table></details>
 </section>
@@ -371,7 +386,13 @@ function drawTow(){ const W = 460, H = 280, X = q => 46 + (q - 1) / 13 * (W - 64
   $('qpick').innerHTML = P.slice(0, 4).map(p => `<button class="btn sm${p === QT ? ' on' : ''}" data-q="${p}">${p}</button>`).join(' '); $('qpick').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { QT = +b.dataset.q; drawTow(); });
   $('c-marg').dataset.ok = P.every(q => Math.abs(margin(q) - mSech(q)) < 1e-12 && Math.abs(margin(q) - mKerr(q)) < 1e-12) && Math.abs(fe(2, .5) - Math.log(3 * Math.sqrt(3) / 4)) < 1e-12 && Math.abs(margin(2) - (1 - R2 / 3)) < 1e-12; }
 
-function drawAll(){ drawGraph(); drawSpec(); drawGold(); drawHop(); drawHor(); drawOrd(); drawFrob(); drawTow(); }
+// ---------- Dirac's operator: ±√(3 − λ) for the cusp modes, and 25 zero modes on 15 + 38 dimensions ----------
+function drawDirac(){ const W = 940, H = 250, X = x => W / 2 + x / 2.5 * (W / 2 - 24), y0 = 196, edges = B.reduce((s, r, i) => s + r.filter((b, j) => b && i !== j).length, 0), zero = 15 + edges - 2 * CUSP.length; let s = `<line x1="16" x2="${W - 16}" y1="${y0}" y2="${y0}" stroke="var(--line)"/>` + [-2, -1, 0, 1, 2].map(v => txt(X(v), y0 + 20, v, 'text-anchor="middle"')).join('');
+  CUSP.forEach(m => { const e = Math.sqrt(3 - m.lam); [e, -e].forEach(x => s += `<line x1="${X(x).toFixed(1)}" x2="${X(x).toFixed(1)}" y1="${y0}" y2="${y0 - 62}" stroke="${COL[m.kind]}" stroke-width="3.4" data-tip="${x < 0 ? '−' : ''}√(3 − ${num(m.lam, 4)}) = ${num(x, 4)}"/><circle cx="${X(x).toFixed(1)}" cy="${y0 - 62}" r="4.6" fill="${COL[m.kind]}"/>`); });
+  for (let k = 0; k < zero; k++) s += `<rect x="${X(0) - 15}" y="${y0 - 7 * (k + 1)}" width="30" height="5.4" rx="2" fill="${k ? 'var(--c0)' : COL.photon}" data-tip="${k ? 'a silent mode on the roads' : 'the photon'}"/>`;
+  s += txt(X(0) + 26, y0 - 7 * zero + 10, `${zero} at zero`, 'style="fill:var(--ink)"') + txt(20, 20, `${15 + edges} levels: 15 curves, ${edges} one-way roads`, 'style="fill:var(--ink)"'); svg('c-dirac', W, H, 'the levels of the Dirac operator of the network at 167', s); $('c-dirac').dataset.ok = edges === 38 && zero === 25; }
+
+function drawAll(){ drawDirac(); drawGraph(); drawSpec(); drawGold(); drawHop(); drawHor(); drawOrd(); drawFrob(); drawTow(); }
 drawAll();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
 '''
@@ -386,7 +407,7 @@ def main():
     need(W + SUB + 'HagedornGibbsBias.lean', 'theorem b_line_degree_three (t : R) :', 'theorem ordered_saddle (z c : R) (h : 3 * z * c ^ 2 = 3 * z - 1) :')
     N.build('thesis5', 'The Brandt Hamiltonian (thesis chapter 5)', CITED, BODY, SCRIPT.replace('__B__', json.dumps(B)),
             [('graph', 'The operator'), ('sectors', 'Three sectors'), ('golden', 'Why φ'), ('hop', 'The hopping'), ('horizon', 'The horizon'),
-             ('ordered', 'The ordered phase'), ('frob', 'Frobenius'), ('tower', 'The margin'), ('tension', 'Open'), ('whole', 'Every section'),
+             ('ordered', 'The ordered phase'), ('frob', 'Frobenius'), ('tower', 'The margin'), ('dirac', 'Dirac’s operator'), ('tension', 'Open'), ('whole', 'Every section'),
              ('open-s', 'What is proved')], {})
 
 

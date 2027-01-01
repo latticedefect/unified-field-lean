@@ -1,0 +1,17 @@
+-- module Vendor/Whole/Dec31/RootTriangle/CyclotomicLattice.lean 1c9c2e4d0811e162
+-- module Vendor/Whole/Dec31/RootTriangle/FirstWave.lean 9412033f912cc1b3
+-- module Vendor/Whole/Dec31/RootTriangle/NiemeierSilent.lean 1798f2ec5aa4fd79
+-- module Vendor/Whole/Dec31/RootTriangle/OneNode.lean f4d96b8fb615abbf
+'RH.RootTriangle.waves_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.one_node_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.first_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.first_wave_is_light_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.e8_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.e8_fixes_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.node_thirteen_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.silent_in_ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.turns_table' does not depend on any axioms
+'RH.RootTriangle.prime_coxeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.prime_coxeter_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.niemeier_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 23214 MB, largest Lean process 10309 MB, 12 s compiling, done

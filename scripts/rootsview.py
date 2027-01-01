@@ -252,6 +252,7 @@ code{font-family:var(--mono);font-size:12.5px}
 .tag.thm{border-color:#2f7d4f;color:#2f7d4f} .tag.open{border-color:var(--hi);color:var(--hi)}
 .st td,.st th{text-align:left;vertical-align:top} .st td:last-child{white-space:nowrap}
 h3{font-size:15px;margin:0 0 6px}
+.wavy{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 4px;max-width:960px}.wavy svg{width:100%;height:auto;display:block}@media(max-width:760px){.wavy{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -333,6 +334,10 @@ ripples the fields do not see, and that their total momentum round the circle te
 together, and not each by itself. On as many points as before it follows every periodic Gowdy vacuum metric, whatever walls it crosses, as long as at no time a relabelling leaves the whole universe as it is
 (<code>RH.GravityLaw.UnfoldedLimit.everySolutionU</code>, <code>unfolded_follows</code>, no hypothesis). One that crosses the wall <span class="mono">|z| = 1</span> is worked out (<code>wavy_followed</code>). Not proved on this lattice: a bound on the
 energy of the states, and the converse, that what is followed solves the equations.</p>
+<div class="wavy"><div><svg id="wavy1" viewBox="0 0 430 430" role="img" aria-label="the shapes of a universe crossing the copies of the table"></svg><p class="note"><b>On the labels.</b> The shapes of one vacuum universe, round its circle, at one time: the line
+<span class="mono">x = ¼</span>, <span class="mono">log y = τ − m(τ) cos θ</span> (<code>wavyPt_im</code>). The thin lines are walls; each colour change is a wall crossed.</p></div>
+<div><svg id="wavy2" viewBox="0 0 430 430" role="img" aria-label="the same universe folded into one copy of the table"></svg><p class="note"><b>Without the labels.</b> The same shapes folded into one copy of the table: at each wall the line turns back. Nothing happens to the universe there; only its name changes.</p></div></div>
+<div class="ctl"><label>time τ <input id="wavyt" type="range" min="0" max="1" step="0.01" value="0.3"></label><span class="mono" id="wavyo"></span></div>
 <p class="note"><b>Open:</b> the converse across the walls; universes that lie wholly on one wall at some time; a fixed <span class="mono">ħ</span>; metrics with no symmetry.</p></div>
 </section>
 
@@ -702,6 +707,23 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+
+/* ---------- the universe that crosses the walls (Examples.lean: wavyPt, wavy_crosses, wavy_followed) ---------- */
+(() => { const el = id => document.getElementById(id), W = 430, H = 430, lo = -5.2, hi = 7.3, X = x => 34 + (W - 50) * x / .5, Y = u => H - 30 - (H - 46) * (u - lo) / (hi - lo), cols = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+  const mode = t => { let s = 0; const n = 400; for (let k = 0; k < n; k++) s += Math.cos(Math.exp(-t) * Math.sin(2 * Math.PI * (k + .5) / n)); return s * 2 * Math.PI / n; };
+  const flips = [([x, y]) => [-x, y], ([x, y]) => [1 - x, y], ([x, y]) => { const r = x * x + y * y; return [x / r, y / r]; }];
+  const fold = (x, y) => { let n = 0; for (let k = 0; k < 400; k++){ if (x < -1e-12){ [x, y] = flips[0]([x, y]); n++; } else if (x > .5 + 1e-12){ [x, y] = flips[1]([x, y]); n++; } else if (x * x + y * y < 1 - 1e-12){ [x, y] = flips[2]([x, y]); n++; } else break; } return [x, y, n]; };
+  // the walls inside the strip 0 ≤ x ≤ ½: a point is on one where the number of folds changes along a row
+  const walls = (() => { let d = ''; const rows = 330, colsN = 260, g = []; for (let j = 0; j <= rows; j++){ const u = lo + (hi - lo) * j / rows, r = []; for (let i = 0; i <= colsN; i++) r.push(fold(.5 * i / colsN * .9999 + .00002, Math.exp(u))[2]); g.push(r); }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < colsN; i++) if (g[j][i] !== g[j][i + 1] || g[j][i] !== g[j + 1][i]) d += `M${X(.5 * (i + .5) / colsN).toFixed(1)} ${Y(lo + (hi - lo) * (j + .5) / rows).toFixed(1)}h1.2`; return `<path d="${d}" stroke="var(--muted)" stroke-width="1.2" opacity=".55"/>`; })();
+  const frame = `<rect x="${X(0)}" y="${Y(hi)}" width="${X(.5) - X(0)}" height="${Y(lo) - Y(hi)}" fill="none" stroke="var(--line)"/>` + [[0, '0'], [.25, '¼'], [.5, '½']].map(([x, l]) => `<text x="${X(x)}" y="${H - 10}" text-anchor="middle" font-size="13" fill="var(--muted)">${l}</text>`).join('') + [-4, 0, 4].map(u => `<text x="${X(0) - 7}" y="${Y(u) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${u}</text>`).join('') + `<text x="${X(0) + 6}" y="${Y(hi) + 16}" font-size="12" fill="var(--muted)">log y</text>`;
+  const one = (() => { let d = ''; for (let i = 0; i <= 80; i++){ const x = .5 * i / 80; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(.5 * Math.log(1 - x * x)).toFixed(1); } return `<path d="${d}V${Y(hi)}H${X(0)}Z" fill="var(--soft,rgba(128,140,180,.14))" stroke="var(--ink)" stroke-width="1.6"/>`; })();
+  const draw = () => { const t = +el('wavyt').value, m = mode(t), N = 900, runs = []; let cur = null; for (let i = 0; i <= N; i++){ const u = t - m * Math.cos(Math.PI * i / N), y = Math.exp(u), f = fold(.25, y); if (!cur || cur.n !== f[2]){ if (cur) cur.p.push([.25, u, f[0], Math.log(f[1])]); cur = {n: f[2], p: []}; runs.push(cur); } cur.p.push([.25, u, f[0], Math.log(f[1])]); }
+    const line = (a, b) => runs.map((r, k) => `<polyline points="${r.p.map(q => X(q[a]).toFixed(1) + ',' + Y(q[b]).toFixed(1)).join(' ')}" fill="none" stroke="${cols[k % 3]}" stroke-width="4" stroke-linecap="round"/>`).join(''), dot = (x, u, l, dx) => `<circle cx="${X(x)}" cy="${Y(u)}" r="6" fill="var(--ink)"/><text x="${X(x) + dx}" y="${Y(u) + 5}" font-size="13" fill="var(--ink)" text-anchor="${dx < 0 ? 'end' : 'start'}">${l}</text>`, a = fold(.25, Math.exp(t - m)), b = fold(.25, Math.exp(t + m));
+    el('wavy1').innerHTML = one + walls + frame + line(0, 1) + dot(.25, t - m, 'θ = 0', 11) + dot(.25, t + m, 'θ = π', 11);
+    el('wavy2').innerHTML = one + frame + line(2, 3) + dot(a[0], Math.log(a[1]), 'θ = 0', a[0] > .3 ? -11 : 11) + dot(b[0], Math.log(b[1]), 'θ = π', b[0] > .3 ? -11 : 11);
+    el('wavyo').textContent = `τ = ${t.toFixed(2)}: ${runs.length - 1} walls between θ = 0 and θ = π`; };
+  el('wavyt').addEventListener('input', draw); draw(); })();
 </script>
 </body>
 </html>

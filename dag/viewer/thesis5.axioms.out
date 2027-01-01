@@ -5,6 +5,10 @@
 -- module Vendor/Whole/Dec30/ThesisCh5/Hop.lean 3f6950393404ea1b
 -- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 0da1aad4f5a6d91e
 -- module Vendor/Whole/Dec30/ThesisCh5/Readings.lean e1738a3306315682
+-- module Vendor/Whole/Dec31/ThesisCh5/DiracKernel.lean 865db0e00db5f36f
+-- module Vendor/Whole/Dec31/ThesisCh5/FlipOrbits.lean 19918316910e924a
+-- module Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean 14287235710eae7e
+-- module Vendor/Whole/Dec31/ThesisCh5/VacuumPrime.lean 91618d20cd2b35d4
 -- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias.lean 218e3e726bd4210c
 -- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean 79aec3a1559c1c33
 'RH.Thesis.Framework.Brandt.b167_photon_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -89,4 +93,22 @@
  Classical.choice,
  Quot.sound]
 'Framework.Substrate.SpinlessBootstrap.photon_past_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 18990 MB, largest Lean process 2742 MB, 2 s compiling, done
+'RH.ThesisCh5.Triple.brandt_dstar_mul_incid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.brandt_dirac_sq_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.grading_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.real_structure_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.real_structure_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.card_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.connected' depends on axioms: [propext, Quot.sound]
+'RH.ThesisCh5.Triple.ker_dE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.rank_dE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.finrank_ker_dstarE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.dirac_zero_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.VacuumPrime.genus_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.VacuumPrime.genus_163' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.VacuumPrime.genus_shortlist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.VacuumPrime.cavity_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.FlipOrbits.walks_are_orbit_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.FlipOrbits.prime_orbits_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 23155 MB, largest Lean process 5929 MB, 4 s compiling, done
