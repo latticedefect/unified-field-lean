@@ -19,8 +19,8 @@ The ring of cell 12 of `B₂(167)` is the endomorphism ring of the `−7` curve 
 * **`frobenius_blind`**: on the seven colours the loop and its reverse have one colour, and `√−7` is 0: 7 ramifies. The Frobenius at 167 turns the loop into its reverse, and the colours cannot
   tell.
 
-**Reading, not proved here.** That the curve's Frobenius at 167 is `±π` under `cell_twelve_is_cm7`: it has norm 167 and trace 0, and `unique_frobenius` leaves no other element; what is
-missing in Lean is that the map of the rings keeps the norm and the trace. That `λ` is the Frobenius at 2: that is the theory of complex multiplication, not in the tree.
+**Proved next** (`FrobeniusShtuka.lean`): the curve's Frobenius at 167 goes to `±π` under every such map of rings (`frobenius_is_pi`), and the kernel ideal of Frobenius is `π O`
+(`shtuka_ideal`). **Reading, not proved here.** That `λ` is the Frobenius at 2: that is the theory of complex multiplication, not in the tree.
 
 **Langlands.** The 15 cells are the double cosets `D^×\D^×(𝔸_f)/Ô^×` of the quaternion algebra ramified at 167 and `∞`, the Hecke operators `B_q` are correspondences on them, and by
 Jacquet–Langlands their eigenvalues are those of the weight-2 forms of level 167 (the tree's `JL167`). This file is at one point of that space: the two Frobenii of one CM curve, and their

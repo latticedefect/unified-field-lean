@@ -5,6 +5,7 @@ import Vendor.Whole.Jan01.PlaneSeven.Stairs
 import Vendor.Whole.Jan01.PlaneSeven.Winding
 import Vendor.Whole.Jan01.PlaneSeven.Holonomy
 import Vendor.Whole.Jan01.PlaneSeven.TwoFrobenius
+import Vendor.Whole.Jan01.PlaneSeven.FrobeniusShtuka
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -115,3 +116,9 @@ import Vendor.Whole.Jan01.PlaneSeven.TwoFrobenius
 #print axioms RH.PlaneSeven.long_walk_split
 #print axioms RH.PlaneSeven.frobenius_blind
 #print axioms RH.PlaneSeven.curve_frobenius
+#print axioms RH.PlaneSeven.dvd_ab
+#print axioms RH.PlaneSeven.frobenius_ideal
+#print axioms RH.PlaneSeven.frobenius_is_pi
+#print axioms RH.PlaneSeven.frobenius_is_pi'
+#print axioms RH.PlaneSeven.shtuka_ideal
+#print axioms RH.PlaneSeven.cell_twelve_fixed
