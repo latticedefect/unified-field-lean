@@ -17574,3 +17574,19 @@ Tom: "the time crystal light cone is aligned with gravity though", "and also the
 **Triviality.** `cone_step` is `e^{−log N} = 1/N`; the gas follows by a power. The content of the work clauses is 670's.
 
 **Not here.** That the gas's heat is the lattice's heat: two systems with one clock. That the step carries a solution to itself. The spinning hole's clock (`time_crystal`, `generator_null_iff`), which is aligned with its own cone, is a second example and not this theorem.
+
+## 675. One space for both sides: functions on the points of the scaling flow; the loops are Euler factors, the zeros are the notes the line loses, 2026-12-31
+
+Tom, 2026-12-31: "build the one space for both sides".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/OneSpace.lean`, standard axioms, no hypothesis.
+
+**Used by name.** `line_eq`, `ringOf` (§663); `scaling_product` (§659); `IsPos`, `toS`, `φ` (§640); Mathlib's `SchwartzMap.tsum_eq_tsum_fourier`, `mellin_differentiableAt_of_isBigO_rpow`, `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`.
+
+**The statement.** `mem_line_pos`: the positive elements of the point `line t` are `n e^t`. `lineSum A x = Σ_{n ≥ 1} A(nx)`, the sum of `A` over the point. `note_lineSum`: for `Re s > 1` its Mellin transform is `ζ(s) M A(s)`, with `ζ` the product over the loops. `lineSum_poisson`, `lineSum_small`: of mean zero it is `O(x^N)` at `0` for every `N`. `note_lineSum_all`: so the identity holds for all `s ≠ 1`. `notes_kill_iff`: for `Re s < 1`, `M(lineSum A)(s) = 0` for every test function of mean zero iff `ζ(s) = 0`. `one_space`.
+
+**What it teaches.** The space of §§659–663 already carries both sides: its closed orbits are the Euler factors of its functions, and the zeros are the characters of the flow that the line's functions never carry. The proof did not need `0 < Re s`: the trivial zeros are lost notes too.
+
+**Triviality.** It is Connes' spectral realisation (Selecta 1999) in its simplest, Poisson-summation form. New here: built on the points of the scaling flow, tied to its loops, in Lean. The converse direction needed the fundamental lemma of the calculus of variations, to find a test function whose note at `s` is not zero.
+
+**Not here.** The zeros as eigenvalues with a positive inner product (what would give RH from the construction); functions on the loops `ℤ[1/p]` and on `ℤ[1/6]`; the full adèle class space. The gap does not move.

@@ -4,6 +4,7 @@
 -- module Vendor/Whole/Dec31/MeetIntegers/Legs.lean a13988495f54e897
 -- module Vendor/Whole/Dec31/MeetIntegers/Map.lean c30e0cb75e8e010b
 -- module Vendor/Whole/Dec31/MeetIntegers/Notes.lean d127b5cc6da95540
+-- module Vendor/Whole/Dec31/MeetIntegers/OneSpace.lean 5b9d926a120f2080
 -- module Vendor/Whole/Dec31/MeetIntegers/Orbits.lean ce423411e5114cc7
 -- module Vendor/Whole/Dec31/MeetIntegers/Scaling.lean 187b9c2c90d5956a
 -- module Vendor/Whole/Dec31/MeetIntegers/Winding.lean 015a006ea455f9ba
@@ -41,10 +42,18 @@
 'RH.MeetIntegers.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.notes_are_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.flow_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.mem_line_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.note_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.note_lineSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.lineSum_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.lineSum_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.note_lineSum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.notes_kill_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.one_space' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.orbits_and_tones' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.degree_eq_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.primeMeasure_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.turn_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.meetLen_eq_polar_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DistinctWaves.distinct_waves_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 29334 MB, largest Lean process 11966 MB, 37 s compiling, done
+memguard: lowest available 29600 MB, largest Lean process 11988 MB, 11 s compiling, done

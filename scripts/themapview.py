@@ -16,6 +16,7 @@ CITED = [(M + 'Scaling', ['mem_per', 'closed_away', 'closed_iff']),
          (M + 'Free', ['ringOf_inverted', 'free_iff', 'loop_iff', 'dense_iff', 'line_injective', 'line_to_loop', 'line_seat_to_loop', 'leg_on_line']),
          (M + 'Winding', ['line_equidistributed', 'two_loops', 'all_loops', 'returns_are', 'primeMeasure_eq_returns', 'zeros_from_returns']),
          (M + 'Notes', ['flowLine_mul', 'note_on_line', 'count_eq', 'notes_are_zeros', 'flow_trace']),
+         (M + 'OneSpace', ['mem_line_pos', 'note_flow', 'note_lineSum', 'lineSum_poisson', 'lineSum_small', 'note_lineSum_all', 'notes_kill_iff', 'one_space']),
          (M + 'Orbits', ['orbits_and_tones']), (M + 'Legs', ['degree_eq_length', 'primeMeasure_at_prime']), (M + 'Crossing', ['turn_weight', 'meetLen_eq_polar_unconditional']),
          ('Dec31/DistinctWaves/Waves', ['distinct_waves_independent'])]
 
@@ -30,6 +31,7 @@ BODY = N.STORY + r'''
   <b>Proved, with constantterm/gln’s loops as the hypothesis:</b> the map from their loops, one to one, keeping time, and forced. That hypothesis is a theorem of their repository, not one of the 29 checked statements.
   <b>Also with no hypothesis:</b> the orbit of ℤ is a line over every loop at once, and the sum over the zeros of ζ is the poles, less the infinite place, less the returns of that line.
   <b>On their accepted flow:</b> its time is the line’s, its notes are the zeros with their multiplicities, and notes against returns is a trace formula.
+  <b>One space, no hypothesis:</b> on functions on the points of the flow, the loops are the Euler factors of the line’s function, and the notes it loses are exactly the zeros.
   <b>Not here:</b> the rest of their curve beyond its loops; anything about the mass gap.</p>
 </section>
 
@@ -106,6 +108,21 @@ BODY = N.STORY + r'''
   <div class="fig"><div class="controls"><label>time on the line <input type="range" id="nt" min="0" max="3" step="0.005" value="0.69"></label><button class="btn sm" id="ngo">play</button></div><div class="chart"><div id="notes"></div></div>
   <p class="cap2">Each dial is a note: the zero ½ + iγ, turning at the rate γ as the line moves. Below, their sum, −2 Σ cos(γξ), against the time on the line. The marks below the axis are the returns of the line. The dials drawn are the first eight zeros; the sum uses thirty.</p></div>
   <p class="note"><b>What is assumed:</b> their flow, one of their 29 accepted statements. <b>What is not claimed:</b> that one space carries both sides. The notes act on the points of their curve, the returns are those of subgroups of ℝ, and they share only the clock. As a formula it is the explicit formula; what is added is that the counts agree and that both sides run on one clock.</p>
+</section>
+
+<section id="one-s">
+  <h2>One space for both sides</h2>
+  <div class="story">
+  <p>The notes above live on the points of constantterm/gln’s curve, the returns on groups of numbers. Is there one space that carries both? Yes: <b>the groups of numbers themselves</b>, with functions on them.</p>
+  <p>Take a bump <span class="mono">A</span> on the positive numbers. At the point <span class="mono">xℤ</span> of the line, add up <span class="mono">A</span> over the positive elements of the point. Those are <span class="mono">x, 2x, 3x, …</span> ({{mem_line_pos}}). That gives a function on the line: <span class="mono">Σ A(nx)</span>. Drag <span class="mono">x</span>.</p>
+  </div>
+  <div class="fig"><div class="controls"><label>x <input type="range" id="ox" min="0.04" max="2" step="0.002" value="0.6"></label></div><div class="chart"><div id="one"></div></div><p class="cap2">Above: the bump A (blue, with a dip so that it has mean zero) and the points x, 2x, 3x, … of xℤ, each marked with the value of A there. Below: the sum, as a function of x. The grey curve is the same without the dip. Near 0 it grows like 1/x; of mean zero it collapses.</p></div>
+  <div class="story">
+  <p>The notes of the flow are the functionals <span class="mono">g ↦ ∫ g(x) x^{s−1} dx</span>: stretching <span class="mono">g</span> by <span class="mono">e^t</span> multiplies the note by <span class="mono">e^{−ts}</span> ({{note_flow}}). Take the note of the function on the line. Right of 1 it is <span class="mono">ζ(s)</span> times the note of <span class="mono">A</span> ({{note_lineSum}}), and <span class="mono">ζ(s)</span> is the product over the loops. <b>The returns are in the function on the line: each loop is one Euler factor of it.</b></p>
+  <p>If <span class="mono">A</span> has mean zero, the sum is smaller than every power of <span class="mono">x</span> near 0. That is Poisson’s formula ({{lineSum_poisson}}, {{lineSum_small}}), and it is what you see in the picture. So every note of it is defined, and it is still <span class="mono">ζ(s)</span> times the note of <span class="mono">A</span> ({{note_lineSum_all}}).</p>
+  <p>Now ask which notes the functions on the line never carry: which <span class="mono">s</span> kill all of them. <b>Left of 1, exactly the zeros of <span class="mono">ζ</span></b> ({{notes_kill_iff}}), the trivial zeros at −2, −4, … as well. One space, the points of the flow: its closed orbits give the returns, and the notes its line loses are the zeros ({{one_space}}).</p>
+  </div>
+  <p class="note">This is Connes’ spectral realisation of the zeros, in its simplest form, built here on the points of the scaling flow rather than on the whole adèle class space. No hypothesis; constantterm/gln’s flow is not used. The zeros are <b>absorbed</b>: they are where a functional vanishes, not eigenvalues of an operator with a positive inner product. That stronger form is what would prove the Riemann hypothesis from the construction, and it is not here.</p>
 </section>
 
 <section id="con-s">
@@ -195,19 +212,27 @@ function drawNotes(){ const t = +$('nt').value, W = 760, H = 360; let g = '';
   for (let p = 2; p < 21; p++){ let pr = true; for (let q = 2; q * q <= p; q++) if (p % q === 0) pr = false; if (!pr) continue; for (let k = 1; p ** k < 20.2; k++){ const x = k * Math.log(p); if (x > a) g += `<line x1="${f1(X(x))}" x2="${f1(X(x))}" y1="${Y(0) + 48}" y2="${Y(0) + 62}" stroke="var(--s2)" stroke-width="2.5"/>` + txt(X(x), Y(0) + 78, p ** k, 'text-anchor="middle"'); } }
   if (t >= a) g += `<line x1="${f1(X(t))}" x2="${f1(X(t))}" y1="160" y2="${Y(0) + 64}" stroke="var(--ink)" stroke-dasharray="4 3"/>`; svg('notes', W, H, 'the notes turning as the line moves, and their sum', g + txt(730, 160, 'time ' + num(t, 3), 'text-anchor="end"')); }
 
+function drawOne(){ const x = +$('ox').value, W = 760, H = 410, bump = u => { const a = (u - 1.2) / .55; return Math.abs(a) < 1 ? Math.exp(-1 / (1 - a * a)) : 0; }, A = u => bump(u) - 2 * bump(2 * u), X = u => 40 + 680 * u / 3.4; let g = `<line x1="40" x2="720" y1="110" y2="110" stroke="var(--line)"/>`, P = [], Q = [];
+  for (let i = 0; i <= 340; i++){ const u = 3.4 * i / 340; P.push([u, A(u)]); } const Ya = v => 110 - 110 * v; g += `<path d="${line(P, X, Ya)}" fill="none" stroke="var(--s1)" stroke-width="1.6"/>`;
+  for (let n = 1; n * x <= 3.4; n++){ const u = n * x, v = A(u); g += `<line x1="${f1(X(u))}" x2="${f1(X(u))}" y1="${f1(Ya(0))}" y2="${f1(Ya(v))}" stroke="var(--s2)" stroke-width="1.6"/><circle cx="${f1(X(u))}" cy="${f1(Ya(v))}" r="3" fill="var(--s2)"/>`; }
+  const sum = (f, y) => { let s = 0; for (let n = 1; n * y <= 3.4; n++) s += f(n * y); return s; }, Xs = y => 40 + 680 * (y - .04) / 1.96, Ys = v => 320 - 7 * v; for (let i = 0; i <= 400; i++){ const y = .04 + 1.96 * i / 400; Q.push([y, sum(A, y)]); }
+  const R = []; for (let i = 0; i <= 400; i++){ const y = .04 + 1.96 * i / 400; R.push([y, Math.min(sum(bump, y), 11)]); }
+  g += `<line x1="40" x2="720" y1="320" y2="320" stroke="var(--line)"/><path d="${line(R, Xs, Ys)}" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="${line(Q, Xs, Ys)}" fill="none" stroke="var(--s1)" stroke-width="2"/><circle cx="${f1(Xs(x))}" cy="${f1(Ys(sum(A, x)))}" r="5" fill="var(--s2)"/>` + txt(40, 20, 'A on (0, ∞), and the points of xℤ') + txt(40, 228, 'Σ A(nx), against x') + txt(720, 402, 'x', 'text-anchor="end"') + txt(Xs(x), 402, num(x, 3), 'text-anchor="middle"');
+  svg('one', W, H, 'a function on the line: the sum of A over the point xZ', g); }
+
 const run = (id, to, f) => { const e = $(id); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 2600); e.value = u * to; f(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
-$('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
+$('ox').addEventListener('input', drawOne); $('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
 $('lt').addEventListener('input', drawOver); $('zn').addEventListener('input', drawZer); $('lgo').addEventListener('click', () => { const e = $('lt'); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 20000); e.value = 60 * u; drawOver(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); });
 ['fp', 'ft'].forEach(i => $(i).addEventListener('input', drawComb)); ['gp', 'gt'].forEach(i => $(i).addEventListener('input', drawLeg)); $('hs').addEventListener('change', drawDials); $('cp').addEventListener('input', drawHub);
 $('fgo').addEventListener('click', () => run('ft', 1, drawComb)); $('ggo').addEventListener('click', () => run('gt', 2, drawLeg));
-drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes();
+drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes(); drawOne();
 '''
 
 
 def main():
     B = lambda f, h: N.block(N.path_of(M + f), h)
     code = {'__FLOW__': B('Scaling', 'def flow'), '__GEN__': B('Scaling', 'def gen'), '__CL__': B('Scaling', 'def Closed'), '__CI__': N.statement(N.path_of(M + 'Scaling'), 'theorem closed_iff'), '__MAP__': B('Map', 'def map')}
-    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('con-s', 'What it connects'),
+    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('con-s', 'What it connects'),
             ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 

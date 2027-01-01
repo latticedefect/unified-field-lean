@@ -16,6 +16,7 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [The points on no loop](#the-points-on-no-loop)
 - [Where the zeros are](#where-the-zeros-are)
 - [The zeros as notes](#the-zeros-as-notes)
+- [One space for both sides](#one-space-for-both-sides)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -103,7 +104,20 @@ So the zeros are not on any one loop, and not on the line by itself. They are wh
 
 One side is the spectrum of a flow and the other is its closed orbits, as in Selberg's trace formula for a surface. As mathematics it is the explicit formula. What is added is that the counts agree and that the two sides share one clock.
 
-**Where it stops.** The notes live on the points of constantterm/gln's curve, and the returns on subgroups of `ℝ`. They share the time and nothing else. One space carrying both would be Connes' adèle class space, and it is not built here.
+**Where it stops.** The notes live on the points of constantterm/gln's curve, and the returns on subgroups of `ℝ`. They share the time and nothing else. One space carrying both is in the next section, in the form of absorbed notes.
+
+## One space for both sides
+
+**Proved, no hypothesis** (`OneSpace.lean`). The space is the one already here: the points `x R` of the scaling flow. A test function `A` on `(0, ∞)` gives a function on its points. At the point `xℤ` of the line it is the sum of `A` over the positive elements of the point, which are `x, 2x, 3x, …` (`mem_line_pos`): `lineSum A x = Σ A(nx)`. The notes of the flow are its eigenfunctionals, `g ↦ ∫ g(x) x^{s−1} dx`; moving `g` by the flow multiplies its note by `e^{−ts}` (`note_flow`).
+
+- **The returns.** For `Re s > 1` the note of the line's function is `ζ(s)` times the note of `A`, and `ζ(s)` is the product over the closed orbits of the same flow (`note_lineSum`, `scaling_product`). Each loop is one Euler factor of the function on the line.
+- **Poisson.** If `A` has mean zero, the line's function is smaller than every power of `x` near `0`, by Poisson's formula (`lineSum_poisson`, `lineSum_small`), and it vanishes for large `x`. So every note of it is defined, and equals `ζ(s)` times the note of `A` for every `s ≠ 1` (`note_lineSum_all`).
+- **The zeros.** For `Re s < 1`, a note kills the line's function of every test function of mean zero if and only if `ζ(s) = 0` (**`notes_kill_iff`**), the trivial zeros `−2, −4, …` included. The zeros are the notes that the points of the line lose.
+- **`one_space`**: both in one statement.
+
+So both sides are on one space. The returns are the closed orbits of the flow, and they enter as the Euler factors of the line's function. The zeros are the notes that function lacks. This is Connes' spectral realisation of the zeros (1999) in its simplest form, built on the points of the scaling flow instead of on the whole adèle class space. It does not use constantterm/gln's flow.
+
+**Where it stops.** The zeros are *absorbed*: they are where a functional vanishes on a space of functions. They are not eigenvalues of an operator with a positive inner product, which is what would give the Riemann hypothesis from the construction. The hypothesis is proved here anyway, by other means. Functions on the loops `ℤ[1/p]` themselves, and on `ℤ[1/6]`, are not used: the loops enter only through the function on the line.
 
 ## What it connects
 
@@ -124,7 +138,7 @@ The last two rows are readings, not consequences of the map. The theorems named 
 - **Assumed:** that the closed loops of constantterm/gln's flow are the primes (`OrbitSystem`). It is a theorem of their repository (`fieldOfIntegers`) and not one of the 29 statements that were checked. Everything about the scaling flow, the seats and the turns holds without it, with the primes themselves as the loops.
 - **Easy, given the lengths:** two loops of the same length always have a map that keeps time. What had to be proved is that the scaling flow has these loops and no others, that the map is forced, and that a leg is a turn.
 - **Missing: the rest of their curve.** Their `A(t)` lives in a continuous geometry and has more in it than its loops. The map starts from the loops, and says nothing of the rest.
-- **Missing: one space for both sides.** The zeros are the notes of constantterm/gln's flow, which runs on the line's time (`flow_trace`), but the notes act on the points of their curve and the returns are those of subgroups of `ℝ`. No single space carries both.
+- **Missing: the zeros as eigenvalues on the one space.** On the points of the flow they are the notes its functions lose (`notes_kill_iff`), not eigenvalues of an operator with a positive inner product. constantterm/gln have eigenvalues on another space (`flow_trace`).
 - **Missing: what `x ℤ[1/6]` is on the other side.** The orbits that come back without closing have no counterpart named in constantterm/gln's curve.
 - **Missing: the waves.** The map does not carry a wave from the surface to the loops.
 - It says nothing about the mass gap.
