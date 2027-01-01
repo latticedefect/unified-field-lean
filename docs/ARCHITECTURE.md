@@ -402,6 +402,7 @@ Loops and escaping orbits. The conjecture is open in both halves. [The record](r
 | proved | Lean |
 |---|---|
 | no second loop with one run of odd steps; with two, `tworun_simons` | `RH.Collatz.steiner` |
+| a Collatz cycle's triple `3^m + g = 2^K` is the epoch `u = g/3^m` with `1 + u = e^Λ`; for `K ≥ 5` it is split multiplicative at `2` (the Kerr hole of `2`), a node `(−1/ℓ)` at each odd `ℓ ∣ g`, and at `3` a node `(g/3)` or additive as `m` is even or odd; with `EpochRootSign` its rank parity is `epochSign(g, 3^m)`, nothing left at `2` | `RH.SpinningTop.collatz_two`, `collatz_gap`, `collatz_three`, `collatz_parity`, `collatz_heat` |
 
 **Folders**
 - *all of it.* Dec27: `Collatz`, `TwoLogs` · Dec28: `CollatzTable` · Dec29: `CollatzKnot`, `CollatzWindow`

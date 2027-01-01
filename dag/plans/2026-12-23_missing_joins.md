@@ -17959,3 +17959,24 @@ Tom, 2026-12-31: "Prove it" (the node's turns as quaternion units).
 - **Chapter 6:** the fixed point, unique above the photon pole and in its `10⁻²¹` window (`AlphaDigits.fixed_unique`, `alpha_theorem`); the resolvent's shape and walk series; the log-derivative and the free-energy minimum (`LightCoupling`); the digit system; the cavity `144 = Z_A²`, `144 − 7 = 137`.
 - **Second batch** (`ThesisCh5/Wires2.lean`, `ThesisCh6/Wires2.lean`, standard axioms): the network as the 2-isogeny graph with Φ₂'s factorisation and its shape (chiral pairs, detailed balance, Aut weights, Frobenius); Fricke and the Atkin–Lehner table; the Hecke algebra at 167; the Bass–Hashimoto pencil and Serre's averaged law; ch. 6's golden pair and `b = 7`, route two to the digits, the Weyl–Ricci values with `a₁₁ = 0`, the golden norms, the lepton levels.
 - **Third batch** (`ThesisCh5/Wires3.lean`, `ThesisCh6/Wires3.lean`): Ogg, E₁₉₇'s traces and points, the golden primes mod 30, the framework counts, the E₈ shells and fourth moment, the golden side, the Landau factor, α's fixed point and the backbones; ch. 6's shares, temperature coordinate, `tr T₆₄ = 144`, the golden identities, Newton's `det = −27`, `G² + G − 1 = 0` on E₈. All found-table wires of chapters 5 and 6 are built (ch. 5: 95, ch. 6: 86 `#print axioms`, standard).
+## 697. The epoch of a Collatz cycle: its Euler factor at every prime, and its one hole at `2`, 2026-12-31
+
+Tom, 2026-12-31: "do the collatz".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/CollatzEpoch.lean`, 7 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Collatz.cycle_iff` and `CycleAbc` (the triple `3^m + g = 2^K` of a cycle), `RH.Collatz.CycleCircle` (`e^Λ` at the constants), read. `two_odd` (§657), `w₂E_split_odd` (§672), `epoch_ap` (§626), `epoch_ap_even` (§628), `epoch_ap_odd` (§650), `epoch_rank_parity` (§622), `not_both`, `RH.Bootstrap.Kerr.rung_horizons`.
+
+**The argument.** A cycle of `K` steps, `m` odd, has the gap `g = 2^K − 3^m` and the triple `3^m + g = 2^K`. As an epoch of the closed universe it is `u = g/3^m`, with `P = g`, `Q = 3^m`, `P + Q = 2^K`, coprime (`collatz_coprime`).
+- **`collatz_heat`**: `1 + u = 2^K/3^m = e^Λ`, the heat of the cycle.
+- **`collatz_two`**: for `K ≥ 5`, `32 ∣ P + Q` with `P, Q` odd, so the epoch is split multiplicative at `2`, `a₂ = 1`, and the table's factor is `−1`. That handle is the Kerr hole of `2`, horizons `1` and `½`. Since `P + Q = 2^K`, it is the only hole the sum opens.
+- **`collatz_gap`**: at every odd prime `ℓ` of the gap, `a_ℓ = (−1/ℓ)`: a hole exactly when `ℓ ≡ 1 (mod 4)`.
+- **`collatz_three`**: at `3`, `a₃ = (g/3)` when `m` is even, a node; `a₃ = 0` when `m` is odd, additive (`qVal_three_pow`, `qRest_three_pow`).
+- **`collatz_parity`**: with `EpochRootSign`, `(−1)^rank = epochSign(g, 3^m)`. The factor at `2` is `−1` and cancels the sign of the formula.
+
+**Checked in Sage.** On 121 pairs `(K, m)` with `K ≥ 5` and `2^K > 3^m`: split multiplicative at `2`, and the root number is `epochSign(g, 3^m)`.
+
+**What it teaches.** A Collatz cycle is an epoch whose heat is `e^Λ`. Its sum `2^K` opens exactly one hole, at `2`, the photon's, and everything else about the epoch is read off the gap `2^K − 3^m` and the power of `3`: the two numbers the cycle condition and abc already see. The rank parity of a cycle's epoch is a product over the primes of its gap.
+
+**Not here.** That no nontrivial cycle exists; nothing here rules one out. The rank of these epochs.
+

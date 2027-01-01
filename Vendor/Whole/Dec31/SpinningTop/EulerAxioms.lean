@@ -11,6 +11,7 @@ import Vendor.Whole.Dec31.SpinningTop.RootTwo
 import Vendor.Whole.Dec31.SpinningTop.RootTwoAdd
 import Vendor.Whole.Dec31.SpinningTop.TwinRule
 import Vendor.Whole.Dec31.SpinningTop.CycleHoles
+import Vendor.Whole.Dec31.SpinningTop.CollatzEpoch
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -148,3 +149,10 @@ import Vendor.Whole.Dec31.SpinningTop.CycleHoles
 #print axioms RH.SpinningTop.hole_divides_form
 #print axioms RH.SpinningTop.cycle_holes
 #print axioms RH.SpinningTop.one_era
+#print axioms RH.SpinningTop.collatz_coprime
+#print axioms RH.SpinningTop.collatz_heat
+#print axioms RH.SpinningTop.collatz_two
+#print axioms RH.SpinningTop.collatz_gap
+#print axioms RH.SpinningTop.qRest_three_pow
+#print axioms RH.SpinningTop.collatz_three
+#print axioms RH.SpinningTop.collatz_parity
