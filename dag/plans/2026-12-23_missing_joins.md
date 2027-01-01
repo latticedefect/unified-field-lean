@@ -17409,3 +17409,21 @@ Tom, 2026-12-31: "Yes, prove them".
 **What it teaches.** With §650, §657 and §628, every prime of every epoch's curve now has its Euler factor in Lean. At `2` the rule is Frey's in disguise: semistable exactly when two of the roots `0, 1, −u` are `2`-adically close and the third sits at `−1 (mod 4)` from them. For `P, Q` odd these are `1` and `−u`; for `Q` even they are `0` and `1` after the rescaling, with `PQ' ≡ 1 (mod 4)`.
 
 **Not here.** The local root number at `2` (`w₂E`), which stays PARI's table in `EpochRootSign`.
+
+## 668. The derivation chain's 6, 12, 7, 13, 11 and its twin primes are the silent levels and the first wave, 2026-12-31
+
+Tom, 2026-12-31: "anything else in derivation chain clean we should look at", then "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/ChainTwins.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `one_node_tfae`, `first_wave` (join 652), `first_wave_is_light_mod_five`, `eisenNum` (join 656), `RH.ZetaLadder.riemannZeta_neg_odd_values`.
+
+- `mass_is_zeta`: the network's mass `(p − 1)/12` is `(1 − p) ζ(−1)`.
+- `silent_above_five`: above `5` a level is silent exactly at `p = Z_B + 1 = 7` and `p = Z_A + 1 = 13`.
+- `twins_round_six`: both twins `5, 7` round `Z_B = 6` are silent.
+- `twins_round_twelve`: round `Z_A = 12`, `13` is silent and `11` carries the first wave (one wave, light modulo `5`); no prime level below `11` has a wave.
+- `phase_closure`: `143 = 11 · 13 = 12² − 1`.
+
+**What it teaches.** The chain's coordination numbers `6` and `12` enter as divisors of the mass denominator, the `12` of `ζ(−1) = −1/12`. Its "7 blocked modes" and `13 = Z_A + 1` are the last two silent levels, and its twin-prime Structure 3 reads: round `6` both twins silent, round `12` the upper silent and the lower carrying the first wave.
+
+**Not here.** That `12` is the kissing number in this role. The pair `(137, 139)`: both networks have 12 nodes and 11 waves, and so does `131` (computed), so `137` is not singled out.
