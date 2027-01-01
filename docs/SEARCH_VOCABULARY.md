@@ -354,8 +354,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @pauli: Pauli exclusion principle; Fermi–Dirac statistics; antisymmetric wave functions; degenerate Fermi gas
 - plain: no two electrons in one state; exchange changes the sign
-- names: `shy` `shy_filled` `primes_shy` `hole_spin_half` `spinHalfNumber` `Fermi–Dirac distribution` `occupation number` `two_kinds` `no_two_in_state` `slater_ne_zero_iff` `same_falls` `anti_least` `electron_is_anti` `at_rest_two` `fermi_least` `packed_turns` `prime_once` `seaEnergy` `fermion_gas` `half_spin_silent` `exclusion` `Pauli` `fermion` `boson` `Slater determinant` `identical particles` `spin-statistics` `filled sea` `Dirac sea` `Fermi sea` `Fermi energy` `degeneracy pressure` `white dwarf` `squarefree`
-- where: Jan01/Pauli, Dec29/SpinSlip (the sea), Dec31/PrimonGas (Gas), Jan01/TorsionForms (Electron)
+- names: `shy` `shy_filled` `primes_shy` `hole_spin_half` `spinHalfNumber` `Fermi–Dirac distribution` `occupation number` `two_kinds` `no_two_in_state` `slater_ne_zero_iff` `same_falls` `anti_least` `electron_is_anti` `sea_step` `one_full_state` `rule_is_sea` `fermion determinant` `one_price` `roots_alike` `chance_240` `delta_from_roots` `no_return` `light_law` `matter_law` `at_rest_two` `fermi_least` `packed_turns` `prime_once` `seaEnergy` `fermion_gas` `half_spin_silent` `exclusion` `Pauli` `fermion` `boson` `Slater determinant` `identical particles` `spin-statistics` `filled sea` `Dirac sea` `Fermi sea` `Fermi energy` `degeneracy pressure` `white dwarf` `squarefree`
+- where: Jan01/Pauli, Jan01/CuspDressing (Sea, Price, Returns), Dec29/SpinSlip (the sea), Dec31/PrimonGas (Gas), Jan01/TorsionForms (Electron)
 
 ### @electronmass: Rest mass of the electron; hierarchy problem; gravitational coupling of the electron; Planck mass
 - plain: how heavy the electron is, and why gravity is so weak on it: 107 golden steps below Planck

@@ -295,12 +295,36 @@ This is not new evidence for the value: the rule was found first, by a search wi
 
 That the two are equal is measured to half a part in a hundred. Other prices for the step miss, in errors of CODATA 2022: light's `1/β` by 1,124, `1/24` by 9,455, `1/12` by 10,409, the network's `1/3` by 400,000. No fresh test of the rule, which was found with the size of `δ` known.
 
-**Where matter and light part: open.** Light's unit counts the steps inside beside the ways out, and so its price is `1/137.036`. Matter's here has the 240 ways alone. Counted as light's, the price would be one over `240.0049` and `1/α = 137.0359990661`: `+0.7` errors of caesium 2018, `−0.9` of CODATA 2018, `−6.7` of Harvard, `−5.3` of CODATA 2022, `−12.7` of rubidium. The later measurements are against it. Why matter's unit should leave them out is not known.
+**Where matter and light part** (open when this was written; settled in §M). Light's unit counts the steps inside beside the ways out, and so its price is `1/137.036`. Matter's here has the 240 ways alone. Counted as light's, the price would be one over `240.0049` and `1/α = 137.0359990661`: `+0.7` errors of caesium 2018, `−0.9` of CODATA 2018, `−6.7` of Harvard, `−5.3` of CODATA 2022, `−12.7` of rubidium. The later measurements are against it. Why matter's unit should leave them out is not known.
 
 **Still put in, after §§K and L.**
 - That matter goes by the 240 roots of `E₈` (the thesis's identification), with the sea on the operator of `D₄`'s ways.
 - That the hop and the sea's steps are steps of one walk. The same is put in for light (join 902, "that a step inside costs `α`").
-- That a hop comes with one step of the whole sea, and that the unit has the ways alone.
+- That a hop comes with one step of the whole sea. (That the unit has the ways alone is proved in §M.)
 - The factor `−1/t` of each wave.
 
 **Another 240.** `6 tr B² − 4 · 15 = 240` at 167 (`RH.AlphaNetwork.baseNet_eq`). No map from those walks to the roots is known.
+
+## M. Why light's unit counts the steps inside and matter's does not: light can come back, and matter cannot (2027-01-01; Tom: "Chase the unit", "its the math number theory that supports")
+
+**Lean:** `Vendor/Whole/Jan01/CuspDressing/Returns.lean`, `RH.CuspDressing`, standard axioms, no `sorry`, built under memguard. Join 907. No measurement is used in it.
+
+**One law: what comes into a place goes out by its ways.** A quantum at the place goes out by a way, or goes inside, walks there and comes back.
+
+| | the sum over its walks | its ways get | nothing is lost when |
+|---|---|---|---|
+| light, which shares a place | the inverse: every round inside comes back to the start | `Σ w / (1 − back)` (`out_sharing`) | ways and rounds inside add up to one (`law_sharing`) |
+| matter, which excludes | the cofactor: one open way, and closed ways that do not meet it | `Σ w` (`out_excluding`) | the ways alone add up to one (`law_excluding`) |
+
+- **`no_return`**: in the cofactor no round through the place is left, whatever the weights to go in and back and whatever is inside.
+- **`light_law`**: for light with the network at 167 inside the law is the equation for `α`.
+- **`matter_law`**: for matter with the 240 roots for its ways, treated alike, the law gives each `1/240`.
+- **`matter_delta`**: `δ` is the same number whatever way there is between the place and the sea.
+
+**What it teaches.** The two units are not two rules. They are one law and the two kinds of quanta (`RH.Pauli.two_kinds`).
+
+**Still put in, all of it, for `δ`:**
+1. Matter goes by the 240 roots of `E₈`, with its sea on the operator of `D₄`'s ways.
+2. The hop and the sea's steps are steps of one walk. The same is put in for light.
+3. A hop comes with one step of the whole sea, and its weight is compared with that of the sea beside it.
+4. The factor `−1/t` of each wave does not count.

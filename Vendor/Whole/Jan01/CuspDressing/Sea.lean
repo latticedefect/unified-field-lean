@@ -22,11 +22,9 @@ sea can only be multiplied by a number, and the number is the determinant (**`se
 
 **What it teaches.** Four parts of the rule were put in one by one: a determinant, its square, light left out, one hand. They are one thing: the filled sea of the one Wilson operator.
 
-**Numbers, not theorems** (2027-01-01; errors of CODATA 2022). The sea: `137.0359991494`, `−1.3`. Quanta that share a state and do not exclude (`1/det`): `137.03606641`, `+3201`. Light in the sea:
-`137.03589678`, `−4876`. One spin: `137.03601586`, `+795`. Both hands at once: `137.03598224`, `−807`. So each part of the sea is needed. These are not new evidence for the value: the rule was found
-first, by a search with the size of `δ` known.
+**How it was found.** The rule came first, by a search, and the sea after it; the tests of its parts by numbers are in `dag/plans/2027-01-01_unified_audit.md` §K.
 
-**Corrected.** The square was read before as Born's, the amplitude being `√z · det'`. Two spins and Born's square cannot both count: together they give `det'⁴`, `137.03596593`, `−1583`. Here the
+**Corrected.** The square was read before as Born's, the amplitude being `√z · det'`. Two spins and Born's square cannot both count: together they give `det'⁴`. Here the
 square is the two spins, and `δ` is a weight, as in `gas_of_events`. Born's reading gives the same number with one spin for each wave, and then needs a reason for the one.
 
 **Put in, and not derived.** That the hop is one of `E₈`'s 240 while the sea is that of the operator on `D₄`'s 24 ways, which does not go over to `E₈` (`OnE8.lean`). That a hop comes with one step of the whole sea, at rest, and that the step weighs `z = 1/240` as the hop does (`Price.lean`: one price

@@ -19,16 +19,11 @@ one number, for two reasons that are apart.
   are not all alike; the roots are, and need no more than the symmetry.
 * **`delta_from_roots`**: so `δ` has no number put in. For every chance on the roots that treats them alike and loses nothing, the cofactor of the one walk, with that chance as the price, is `δ`.
 
-**Numbers, not theorems** (2027-01-01). Keep the hop at `1/240` and ask each measurement for the price of the sea's step: one over `239.23(20)` (caesium 2018), `239.52(16)` (CODATA 2018), `240.12(11)`
-(Harvard 2023), `240.21(16)` (CODATA 2022), `240.42(8)` (rubidium 2020). So that the step costs what the hop costs is measured, to half a part in a hundred. Other prices for the step miss, in errors of CODATA 2022:
-light's `1/β` by 1,124, `1/24` by 9,455, `1/12` by 10,409, the network's own `1/3` by 400,000. This does not test the rule afresh: it was found with the size of `δ` known.
-
-**Where matter and light part.** Light's unit counts the steps inside as well as the ways out, and so its price is `1/137.036` and not `1/137`. Here the unit has the 240 ways alone. With the steps inside counted as
-light's are, the price would be one over `240.005` and `1/α = 137.0359990661`: 0.7 of its errors from caesium 2018, `−0.9` from CODATA 2018, `−6.7` from Harvard, `−5.3` from CODATA 2022, `−12.7` from rubidium. So the later
-measurements are against it and the earlier are not. Why matter's unit should leave them out is not known here.
+**Where matter and light part.** Light's unit counts the steps inside as well as the ways out, and matter's the 240 ways alone. That is no second rule: it is one law, and the difference between quanta that share a
+place and quanta that do not (`Returns.lean`).
 
 **Put in, and not derived.** That matter goes by the 240 roots, which the thesis has as an identification (chapter 10 §10.2.1). That a step of the sea and the hop are steps of one walk, which is the same
-thing that is put in for light. That the unit has the ways alone. And what `Sea.lean` has: that a hop comes with one step of the whole sea.
+thing that is put in for light. And what `Sea.lean` has: that a hop comes with one step of the whole sea.
 
 **Another 240.** The network has the number too: `6 tr B² − 4 · 15 = 240` (`RH.AlphaNetwork.baseNet_eq`). No map from those walks to the roots is known, and it is not used here.
 -/

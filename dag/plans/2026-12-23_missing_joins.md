@@ -21860,7 +21860,7 @@ Tom: "Chase the 1/240 step". `Vendor/Whole/Jan01/CuspDressing/Price.lean`, `RH.C
 
 **What it teaches.** Light and matter are alike in this: a way out and a step inside have one price, and the price is a chance. Light's 137 patterns are not all alike and share by the most room; the 240 roots are alike and share by symmetry.
 
-**Not here.** Why matter goes by the roots; why hop and sea are one walk; why matter's unit leaves out the steps inside, which light's counts (with them `137.0359990661`, 5.3 errors below CODATA 2022). Record: `dag/plans/2027-01-01_unified_audit.md` §L.
+**Not here.** Why matter goes by the roots; why hop and sea are one walk. (Why matter's unit leaves out the steps inside, which light's counts: join 907.) Record: `dag/plans/2027-01-01_unified_audit.md` §L.
 
 ## 905. The strength of light in the action is `1/α = 137.0359991494…`, between the values of 2018 and 2022; every page of the record says one thing of `α`, 2027-01-01
 
@@ -21875,3 +21875,15 @@ Tom: "Chase the 1/240 step". `Vendor/Whole/Jan01/CuspDressing/Price.lean`, `RH.C
 **Brought in line.** `Physics.lean`, `README.md`, `docs/ARCHITECTURE.md`, `docs/RESULTS.md`, `docs/SEARCH_VOCABULARY.md`, `docs/record/{open, milestones, standing}.md`, `dag/STATE.md`: the number between is first, the table's second, each with its theorem.
 
 **Open.** Why matter goes by the roots (join 904), and why each invariant stands at its corner of the table. Which measurement is right: caesium (2018) and rubidium (2020) do not agree with each other.
+
+## 907. Why light's unit counts the steps inside and matter's does not: one law, and light can come back where matter cannot, 2027-01-01
+
+Tom: "Chase the unit". `Vendor/Whole/Jan01/CuspDressing/Returns.lean`, `RH.CuspDressing`, standard axioms, no `sorry`. It closes the point that join 904 left, and joins 901 and 902 to it.
+
+- **`no_return`**, **`out_excluding`**, **`law_excluding`**: of what excludes, one open way and the closed ways that do not meet it, no round through the place is left, so its ways alone add up to one.
+- **`out_sharing`**, **`law_sharing`**: what shares comes back after each round inside, so its ways and its rounds add up to one.
+- **`light_law`**: that is the equation for `α`. **`matter_law`**: each root of `E₈` has `1/240`. **`matter_delta`**: `δ` does not change with the way between the place and the sea.
+
+**What it teaches.** One law for both, what comes in goes out; the two units are the two kinds of quanta.
+
+**Not here.** Why matter goes by the roots; why hop and sea are one walk; why a hop comes with one step of the whole sea. Record: `dag/plans/2027-01-01_unified_audit.md` §M.

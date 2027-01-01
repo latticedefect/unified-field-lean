@@ -18,7 +18,7 @@ these parts.
 * **`rule_is_forward`**: so `δ` is the weight `z` of one hop of `E₈` times the determinant of the forward hand of the electron at `t = z`, light left out.
 
 **The square** (2027-01-01, later; `Sea.lean`, `dag/plans/2027-01-01_unified_audit.md` §K). It is the two spins. Matter excludes, its sea is full, and a step of a full sea is a determinant, over
-both spins. An earlier note here preferred Born's square, `‖√(1/240) · det'‖²`. Both cannot count: together they give `det'⁴`, which misses by 1,583 errors.
+both spins. An earlier note here preferred Born's square, `‖√(1/240) · det'‖²`. Both cannot count: together they give `det'⁴`.
 
 **Put in, and not derived.** That a step of time has the weight of one hop of `E₈`. That a hop comes with one step of the whole sea: then `Sea.lean` has why it is a determinant, and why of one hand.
 That the sum is the coupling of light. The operator was looked for after the rule was found.
