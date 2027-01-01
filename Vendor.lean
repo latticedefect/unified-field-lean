@@ -16713,6 +16713,12 @@ import Vendor.Whole.Dec31.ThesisCh6.Sectors
 import Vendor.Whole.Dec31.ThesisCh6.Algebraic
 import Vendor.Whole.Dec31.ThesisCh6.Digits
 import Vendor.Whole.Dec31.ThesisCh6.Characters
+import Vendor.Whole.Dec31.ThesisCh7.Digits
+import Vendor.Whole.Dec31.ThesisCh7.Backbones
+import Vendor.Whole.Dec31.ThesisCh7.Spectral
+import Vendor.Whole.Dec31.ThesisCh7.Golden
+import Vendor.Whole.Dec31.ThesisCh7.Roots
+import Vendor.Whole.Dec31.ThesisCh7.Axioms
 import Vendor.Whole.Dec31.VacuumCensorship.Axioms
 import Vendor.Whole.Dec31.SixBodies.SixBodies
 import Vendor.Whole.Dec31.FluidBreakdown.FluidBreakdown
