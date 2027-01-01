@@ -12,6 +12,7 @@ import Vendor.Whole.Dec31.SpinningTop.RootTwoAdd
 import Vendor.Whole.Dec31.SpinningTop.TwinRule
 import Vendor.Whole.Dec31.SpinningTop.CycleHoles
 import Vendor.Whole.Dec31.SpinningTop.CollatzEpoch
+import Vendor.Whole.Dec31.SpinningTop.QubitHurwitz
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -156,3 +157,29 @@ import Vendor.Whole.Dec31.SpinningTop.CollatzEpoch
 #print axioms RH.SpinningTop.qRest_three_pow
 #print axioms RH.SpinningTop.collatz_three
 #print axioms RH.SpinningTop.collatz_parity
+#print axioms RH.SpinningTop.Qubit.halfTurn_mul
+#print axioms RH.SpinningTop.Qubit.motion_halfTurn
+#print axioms RH.SpinningTop.Qubit.pauli_mul
+#print axioms RH.SpinningTop.Qubit.pauli_conj_bloch
+#print axioms RH.SpinningTop.Qubit.twoTors_add
+#print axioms RH.SpinningTop.Qubit.two_torsion
+#print axioms RH.SpinningTop.Qubit.symp_pv
+#print axioms RH.SpinningTop.Qubit.pauli_comm_symp
+#print axioms RH.SpinningTop.Qubit.toPt_add
+#print axioms RH.SpinningTop.Qubit.toPt_injective
+#print axioms RH.SpinningTop.Qubit.two_torsion_toPt
+#print axioms RH.SpinningTop.Qubit.lagrangian_iff
+#print axioms RH.SpinningTop.Qubit.span_pv_inj
+#print axioms RH.SpinningTop.Qubit.phase_X
+#print axioms RH.SpinningTop.Qubit.had_X
+#print axioms RH.SpinningTop.Qubit.had_Y
+#print axioms RH.SpinningTop.Qubit.shift_equation
+#print axioms RH.SpinningTop.Qubit.flip_equation
+#print axioms RH.SpinningTop.Qubit.rho_mul
+#print axioms RH.SpinningTop.Qubit.conj_axis
+#print axioms RH.SpinningTop.Qubit.omega_cycle
+#print axioms RH.SpinningTop.Qubit.omega_cube
+#print axioms RH.SpinningTop.Qubit.hurwitz_from_racket
+#print axioms RH.SpinningTop.Qubit.hurwitz_count_is_node
+#print axioms RH.SpinningTop.Qubit.had_eq_circuit
+#print axioms RH.SpinningTop.Qubit.code_is_racket_hadamard

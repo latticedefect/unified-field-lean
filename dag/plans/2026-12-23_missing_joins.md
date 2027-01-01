@@ -18137,3 +18137,25 @@ Tom, 2026-12-31: "anything else you see search its a big document", then "Prove 
 **What it teaches.** The chain's factorisation `240 = 2⁴ × 3 × 5` (§4.1.6) is right, for a reason the chain does not give: the primes of `240` are the primes at rank `8`, and `240 = 2/ζ(−3)` is von Staudt at weight `4`.
 
 **Not here.** The chain's derivation `240 = (5/3) · 144` and its mode-suppression mechanism. Its `Δ = 1728 MeV = 12³` (the `j`-value of the node at `7` and Klein's `1728` are `12³` too; recorded as a line, not a theorem).
+## 709. The tennis racket is a qubit, and its qubit is the node at `2`, 2026-12-31
+
+Tom, 2026-12-31: "do the circuits", "or the qubit stuff codes as well", "look at the circuits", "and check the 2,3,5 work".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/QubitAxes.lean`, `QubitHurwitz.lean`, 26 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `Motion.half_turn`, `Motion.cycle`, `half_turn_last` (the body's half-turns and the renaming of the axes), `frey_equation_iff`, `frey_negY`, `on_curve`, `ptX_sub_A`, `ptX_add_B` (the top on the Frey curve of its legs, the roots belonging to the axes); `RH.SymplecticCodes.sympForm`, `sympForm_zmod2`, `sympForm_self`, `Lagrangian` (whose module says the Pauli group is not built there); `RH.CircuitPrice.hadamard`, `code_eq_layer` (OpenAI's code transform as the Hadamard on every qubit); `RH.RootTriangle.turns_match`, `RH.TwinLink.hurwitz_length` (the 24 turns of the node at `2`, the Hurwitz units among the 120 icosians).
+
+**The argument.**
+- **One Klein group over the axes.** The half-turns `diag(±1)` of the body take motions to motions (`motion_halfTurn`), the Pauli matrices conjugate the Bloch vector by those half-turns (`pauli_conj_bloch`), and the points `T_i = (root_i, 0)` of the Frey curve, with roots `A, 0, −B` belonging to the axes, have order `2`. All three obey the table `third` (`halfTurn_mul`, `pauli_mul`, `twoTors_add`).
+- **The 2-torsion is the Pauli group modulo phases.** `v ↦ v₁T₁ + v₂T₃` is an injective additive map `F₂² → E(ℚ)` (`toPt_add`, `toPt_injective`) onto the points of order dividing `2` (`two_torsion`, `two_torsion_toPt`), with `X, Y, Z ↦ (1, 0), (1, 1), (0, 1)`.
+- **Commuting is the symplectic form.** `σ_i σ_j = (−1)^{ω(v_i, v_j)} σ_j σ_i` (`pauli_comm_symp`).
+- **Stabilizer states are axes.** The Lagrangians of `F₂²` are exactly the three lines of the axes (`lagrangian_iff`, `span_pv_inj`), on the curve the subgroups `{0, T_i}`.
+- **Clifford gates relabel the axes.** `S` swaps `X, Y` and is the shift `x ↦ x + A` over `ℚ` (`shift_equation`). `H` swaps `X, Z` and is `x ↦ −x` with the twist by `−1` (`flip_equation`).
+- **The node at `2`.** The quaternion units `i, j, k` act on pure quaternions as the half-turns (`conj_axis`), `ω = (1 + i + j + k)/2` as the cycle `i ↦ j ↦ k` of the axes (`omega_cycle`, `ω³ = −1`). The 24 products `± p ωᶜ` are exactly `±1, ±i, ±j, ±k, (±1 ± i ± j ± k)/2` (`hurwitz_from_racket`), and `24` is the tree's count of the turns of the node at `2` (`hurwitz_count_is_node`). The quaternions are the Pauli matrices by `rho`, multiplicative (`rho_mul`).
+- **The circuits.** The racket's `H` is `RH.CircuitPrice.hadamard` (`had_eq_circuit`), and OpenAI's code transform on `n` qubits is that gate on every qubit (`code_is_racket_hadamard`). One-qubit gates are free in OpenAI's price (`price_layer_le`).
+
+**What it teaches.** The tennis racket is a qubit: its half-turns are `X, Y, Z` and the curve's points of order `2`. Its symmetries, the half-turns and the renaming of the axes, lift to exactly the 24 Hurwitz units, the turns of the one supersingular node at `2`. The `H` that OpenAI's code transform applies on every qubit is, on the racket's curve, the twist by `−1`, which is where the `(−1/p)` of the Euler factors come from.
+
+**Reading, not Lean.** The ladder `(2, 3, n)`: `(2, 3, 3)` is the 24 here. `(2, 3, 4)`, the binary octahedral 48, is the one-qubit Clifford group, and needs `√2`. `(2, 3, 5)`, the 120 icosians of `RH.TwinLink`, has `E₈` as its lattice over `ℤ[φ]` (`RH.RootTriangle.e8_cyclotomic`). That `sympForm` carried by `toPt` is the Weil pairing `e₂`.
+
+**Not here.** That the 24 here are the tree's icosian list element by element (only the count is joined). The octahedral and icosahedral steps. OpenAI's `RankCircuits` circuits (`Spectral.Exterior.circuit`, integer vectors with a prescribed diagonal Gram) and their place in the rank proof.
