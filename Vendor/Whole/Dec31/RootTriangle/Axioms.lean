@@ -9,6 +9,7 @@ import Vendor.Whole.Dec31.RootTriangle.TrialityPlanes
 import Vendor.Whole.Dec31.RootTriangle.ChainTwins
 import Vendor.Whole.Dec31.RootTriangle.TrialityColours
 import Vendor.Whole.Dec31.RootTriangle.NiemeierSilent
+import Vendor.Whole.Dec31.RootTriangle.NodeUnits
 
 #print axioms RH.RootTriangle.triangle
 #print axioms RH.RootTriangle.smallest_gap
@@ -81,3 +82,8 @@ import Vendor.Whole.Dec31.RootTriangle.NiemeierSilent
 #print axioms RH.RootTriangle.prime_coxeter
 #print axioms RH.RootTriangle.prime_coxeter_classes
 #print axioms RH.RootTriangle.niemeier_silent
+#print axioms RH.RootTriangle.lam1_coords
+#print axioms RH.RootTriangle.nrd_coords
+#print axioms RH.RootTriangle.units_three
+#print axioms RH.RootTriangle.units_seven
+#print axioms RH.RootTriangle.turns_match

@@ -17933,3 +17933,20 @@ Tom, 2026-12-31: "do the cycles".
 
 **Not here.** The converse, that every prime the form represents gives a hole, which needs the primes of `ℚ(√D)`. Which primes the cycle's length `2 log λ` selects.
 - **Second batch** (`ThesisCh5/Wires2.lean`, `ThesisCh6/Wires2.lean`, standard axioms): the network as the 2-isogeny graph with Φ₂'s factorisation and its shape (chiral pairs, detailed balance, Aut weights, Frobenius); Fricke and the Atkin–Lehner table; the Hecke algebra at 167; the Bass–Hashimoto pencil and Serre's averaged law; ch. 6's golden pair and `b = 7`, route two to the digits, the Weyl–Ricci values with `a₁₁ = 0`, the golden norms, the lepton levels.
+
+## 695. The one node's turns, counted as quaternion units: `24`, `12`, `4` at `2`, `3`, `7`, 2026-12-31
+
+Tom, 2026-12-31: "Prove it" (the node's turns as quaternion units).
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/NodeUnits.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Thesis.Ricci.CMOrders.Lam1`, `mem_Lam1`, `f0`–`f3` (Oct31; maximal at every `p = 4m + 3`, `isMaximalOrder_Lam1`); `RH.CdBalance.classNumberOne_two`, `classNumberOne_three`; `RH.TwinLink.hurwitz_length`.
+
+- `lam1_coords`, `nrd_coords`: an element `a + b i + c(1 + j)/2 + d(i + k)/2` of `Lam1 m` has reduced norm `((2a + c)² + (2b + d)² + (4m + 3)(c² + d²))/4`.
+- `units_three`: the units of `Lam1 0 ⊂ ℍ(−1, −3)` are exactly twelve.
+- `units_seven`: the units of `Lam1 1 ⊂ ℍ(−1, −7)` are exactly `±1, ±i`.
+- `turns_match`: `24, 12, 4 = 24/(p − 1)` at `2, 3, 7`, with the tree's 24 Hurwitz units.
+
+**What it teaches.** The node's turns at `2, 3, 7` are counted by the units of the quaternion order: `24`, `12`, `4`, each `24/(p − 1)`, the number of blocks of the Niemeier lattice at `p` (join 688). The network's mass `(p − 1)/24` is one over the node's turns. Closes the count left open in join 660 at these three levels.
+
+**Not here.** That these orders are the nodes' endomorphism rings (Deuring; `DeuringEvery` is a named input). The levels `5` and `13`.
