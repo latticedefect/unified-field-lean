@@ -8,7 +8,7 @@ import Vendor.Whole.Jan01.ClosedSums.Axioms
 import Vendor.Whole.Jan01.CompressionJoin.Fold
 import Vendor.Whole.Jan01.FromSymmetry.Axioms
 import Vendor.Whole.Jan01.TurningLambda.Hole
-import Vendor.Whole.Jan01.LightVortex.FourJoins
+import Vendor.Whole.Jan01.LightVortex.Shadow
 import Vendor.Whole.Jan01.UnfoldedMomentum.JointVac
 import Vendor.Whole.Jan01.OnTheWall.AllWalls
 import Vendor.Whole.Dec24.GravityLaw.Root.Path
@@ -90,6 +90,8 @@ structure Physics : Prop where
   hole : ∀ M a : ℝ, IsVacuum (KerrVacuum.kerrCos M a) (KerrVacuum.ansatzDomain a (KerrVacuum.kerrH M))
   /-- At every prime `p`, for every elliptic curve over `𝔽_p`, Frobenius is the horizon of such a hole: in the time `log p/κ` it moves the four dimensions by the spin matrix of an eigenvalue of Frobenius. -/
   hole_of_prime : type_of% @LightVortex.curve_kerr
+  /-- Space-time of four dimensions lies in the ten of the lattice `E₈ ⊕ U`, with its own metric, so that nothing is lost: what one ray of light in the four meets fixes every continuous function of the ten, different lattice points have different shadows, and what is light in the ten has a mass in the four. That nature is this shadow is not proved. -/
+  shadow : type_of% @LightVortex.the_shadow
   /-- And with a cosmological constant `3k` of either sign the hole of Kerr is still an exact solution. -/
   hole_with_lambda : ∀ M a k : ℝ, IsEinstein (TurningLambda.turning M a k) (3 * k) (TurningLambda.holeDomain M a k)
   /-- Without `Λ` it radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
@@ -116,6 +118,8 @@ structure Physics : Prop where
   /-- A closed slice holds quarks only by multiples of `N`. -/
   colour : type_of% @ClosedSums.su_colour
   -- The primes
+  /-- The four-dimensional shadow of `E₈` counts them: `n` is prime exactly if `240 (n³ + 1)` of its points have the number `2n`, and its zeta function is `ζ(s) ζ(s − 3)` up to a factor. -/
+  shadow_primes : type_of% @LightVortex.prime_iff_shell ∧ type_of% @LightVortex.shadow_zeta
   /-- The zeros of `ζ` are on their line. -/
   zeros : RiemannHypothesis
   /-- They are the tones of the modular surface, halved. -/
@@ -168,6 +172,7 @@ theorem physics : Physics where
   one_wave := @TorsionForms.field_no_turn
   hole := KerrVacuum.kerr_isVacuum
   hole_of_prime := @LightVortex.curve_kerr
+  shadow := @LightVortex.the_shadow
   hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
   space_is_warm := @SphereField.observer_warm
@@ -178,6 +183,7 @@ theorem physics : Physics where
   gap := ⟨fun β h h' => (CurvatureGap.gap_ranges.1 β h h').2, fun β h h' => (CurvatureGap.gap_ranges.2.1 β h h').2, fun N hN β h h' => (CurvatureGap.gap_ranges.2.2 N hN β h h').2⟩
   confinement := @CurvatureGap.wilson_loop_area
   colour := @ClosedSums.su_colour
+  shadow_primes := ⟨@LightVortex.prime_iff_shell, @LightVortex.shadow_zeta⟩
   zeros := RH.riemann_hypothesis
   tones := WaveSystem.surface_isEigen_iff_zeta
 

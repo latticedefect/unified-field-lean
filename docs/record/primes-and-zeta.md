@@ -154,6 +154,10 @@ through the squeeze, which differences the Riesz mean and so sums `1/|ρ|`, abou
 Mathlib's Dirichlet theorem gives a prime in each progression with no bound; unconditionally the best known is
 Linnik's `p ≪ Q⁵`.
 
+## The primes in a four-dimensional shadow
+
+The golden fold sends `E₈` one to one onto points of four-dimensional space, the icosian ring, and each point has a whole number, made of its length and its conjugate's (`RH.LightVortex.weigh_eq`). `240 σ₃(n)` points have the number `2n` (`shadow_shell`), so `n ≥ 2` is prime exactly if `240(n³ + 1)` do (`prime_iff_shell`). The sum of the powers of these numbers is `240 · 2^(−s) ζ(s) ζ(s − 3)` (`shadow_zeta`), Euler's product twice (`shadow_euler`), and by the Riemann hypothesis the zeros of the shadow's heat in the strip lie on `Re s = 1` and `Re s = 7`, with `s = 2` left out (`shadow_zeros`). No hypothesis; [Shadow](../../Vendor/Whole/Jan01/LightVortex/Shadow.lean), join 826.
+
 ## The Dedekind zeta function on the line `Re s = 1`
 
 Every entire continuation of `(s − 1)ζ_K` is nonzero on `Re s ≥ 1` (`ne_zero_of_one_le_re`), which with OpenAI's

@@ -11,6 +11,7 @@ import Vendor.Whole.Jan01.LightVortex.OneClock
 import Vendor.Whole.Jan01.LightVortex.FourSpace
 import Vendor.Whole.Jan01.LightVortex.Leaf
 import Vendor.Whole.Jan01.LightVortex.FourJoins
+import Vendor.Whole.Jan01.LightVortex.Shadow
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -112,3 +113,17 @@ import Vendor.Whole.Jan01.LightVortex.FourJoins
 #print axioms RH.LightVortex.golden_ray
 #print axioms RH.LightVortex.golden_ray_hole
 #print axioms RH.LightVortex.lehmer_zoom
+#print axioms RH.LightVortex.ray_knows_all
+#print axioms RH.LightVortex.shade_orth
+#print axioms RH.LightVortex.shade_step
+#print axioms RH.LightVortex.shade_injective
+#print axioms RH.LightVortex.shadow_mass
+#print axioms RH.LightVortex.light_casts_mass
+#print axioms RH.LightVortex.light_exists
+#print axioms RH.LightVortex.the_shadow
+#print axioms RH.LightVortex.weigh_eq
+#print axioms RH.LightVortex.shadow_shell
+#print axioms RH.LightVortex.prime_iff_shell
+#print axioms RH.LightVortex.shadow_zeta
+#print axioms RH.LightVortex.shadow_euler
+#print axioms RH.LightVortex.shadow_zeros

@@ -90,13 +90,18 @@ flowchart TB
   NET -->|alpha_from_network| MAT
   MAT --> GRAM
 
+  SHA["<b>The shadow</b><br/>four dimensions in the ten of E₈ ⊕ U<br/>keep everything; light casts a mass;<br/>its points count the primes"]
+  LAT -->|shadow_zeta| SHA
+  RH -->|shadow_zeros| SHA
+  EIN -->|leaf_kerr| SHA
+
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
   classDef open fill:#fdecea,stroke:#c62828,color:#111
   classDef target fill:#fff8e1,stroke:#b26a00,color:#111,stroke-width:3px
   classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
   class FLT,GLN,RH,BSD,WEIL,SP,YMX input
-  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND,WGAP,MAT proved
+  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND,WGAP,MAT,SHA proved
   class GOW,NOZ,RUN,ALL,OLD,GRAM open
   class QG,YM target
   class ONE one
@@ -138,6 +143,10 @@ flowchart TB
 | a system and its own motion | its thermal state | `RH.ThermalFlow.kms_iff` | proved, no hypothesis, for any list of energies: heat balance with the flow fixes the state, and there is one iff `Z` is finite. The primon gas: `ζ(β)`, only for `β > 1` (`primes_kms`); the quantum lattice of gravity: at every temperature (`gravity_kms`) |
 | `GowdyCore'` | the earlier form of Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
+| `E₈ ⊕ U` | the shadow | `RH.LightVortex.the_shadow` | proved, no hypothesis: space-time of four dimensions in the ten, with its metric; the lattice's step is a boost and a turn on it; one ray of light fixes every continuous function of the ten (`ray_knows_all`), the lattice is seen whole (`shade_injective`), what is light in the ten has a mass in the four (`light_casts_mass`). That it is our space-time is a proposal |
+| the count of `E₈` | the shadow's points | `RH.LightVortex.shadow_zeta`, `shadow_euler`, `prime_iff_shell` | proved, no hypothesis: Euler's product twice over the points of four-dimensional space; `n` is prime exactly for `240(n³ + 1)` points |
+| RH | the shadow's heat | `RH.LightVortex.shadow_zeros` | its zeros in the strip are on `Re s = 1` and `Re s = 7` |
+| Kerr's hole | the shadow, and every prime | `RH.LightVortex.leaf_kerr`, `curve_kerr` | proved, no hypothesis: the lattice's step on the leaf, and Frobenius at a prime, are horizons of Kerr holes, in a time that is put in |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
 | the network at 167 | `α⁻¹`, and the questions of the thesis | `RH.AlphaNetwork.alpha_from_network` | the number is derived from the table of the network; why each invariant stands at its corner is open, and no particle's mass is derived yet. That nature is built on this network is the thesis's reading. One page to a chapter: [nine questions](https://latticedefect.github.io/unified-field-lean/story.html#mat-s) |
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
@@ -233,7 +242,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 
 **Folders**
 - *the lattice, its transfer operator, ym_gap.* Nov17: `YmGapNewer` · Dec23: `TransferOperator` · Dec24: `OSFields`, `OpenaiLawBridge`, `TransferCluster` · Dec25: `YmGapSupplied`
-- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved` · Dec31: `CurvatureGap`, `FluidBreakdown` (Navier–Stokes (A) is false at every viscosity, OpenAI's theorem) · Jan01: `LightVortex` (light of one hand is a steady fluid; a repeating collapse is a circle or a torus, and one Euler factor; every prime is a return, and one vacuum hole carries the returns of any finite set of primes on its horizon; why four dimensions: a return is one boost plane and one turning plane, one such space carries every prime, and a leaf of four fills the ten of E₈ ⊕ U)
+- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved` · Dec31: `CurvatureGap`, `FluidBreakdown` (Navier–Stokes (A) is false at every viscosity, OpenAI's theorem) · Jan01: `LightVortex` (light of one hand is a steady fluid; a repeating collapse is a circle or a torus, and one Euler factor; every prime is a return, and one vacuum hole carries the returns of any finite set of primes on its horizon; why four dimensions: a return is one boost plane and one turning plane, one such space carries every prime, and the shadow: a leaf of four fills the ten of E₈ ⊕ U, keeps everything of it and counts the primes, `Shadow.lean`)
 - *towards weak coupling.* Dec25: `FixedBox`, `MagneticPath`, `WeakCoupling`, `YmChainJoins` · Dec27: `Condensation`, `DefectClimb`, `OwnTorus`, `PurityStep`, `SameTable`, `WallDrop` · Dec28: `BoundedExcess`, `CarriedColour`, `CurvatureBite`, `FreeTurns`, `OneTorusChain` · Dec29: `ActionBound`, `GapStrip`, `GapToStrip`, `StateAction`, `TwistedTorus`, `TwoEnds`, `YMLight`, `ZeroFree` · Dec30: `SwapGrowth`, `ThesisCh9` · Dec31: `BetterGauge`, `OneLoop` · Jan01: `Barrier` (lattice scattering through a barrier, unitarity and tunnelling as the boost, join 794) · Jan01: `DeltaUniverse` (Δ at every prime as a universe that never turns, E₁₂ as its light, join 804) · Dec31: `ThesisCh9` (chapter 9's September text joined: the floor `(√q − 1)²` at 167 for `q = 2, 3, 5, 7` from the tree's four Ramanujan certificates, the composite Hecke steps `T₁₂, T₂₈, T₆₀, T₂₁₀` with shells and diameters, `T₂₈ = 1 + 2T₂` on the golden plane, the `A₂` harmonic count, Tom's `FourCondensates`/`SevenElevenHarmonicCap`/`QEDLoopCoefficients` under his names; join 722)
 - *flux, colour, confinement, the glueball's mass.* Dec23: `CubeGlue` · Dec24: `CentreFlux`, `ColourLattice`, `FluxSpectrum` · Dec25: `IndexFlow`, `ToricCode`, `TwinObjects`, `VortexJoins` · Dec27: `ClosedLine`, `ColourClimb`, `ColourOrbits`, `PrimeOrbits` · Dec29: `CentreDuality`, `DiracHands`, `FabricDuality`, `FractalFabric`, `KerrClog`
 - *two dimensions, rotors, Lee–Yang.* Dec14: `HeckeLeeYang` · Dec22: `YangMillsTheta` · Dec23: `RotorGap`, `RotorLeeYang` · Dec24: `FlatConnections`, `OneLinkSphere`, `TorusContinuum`, `TwoDTransfer`

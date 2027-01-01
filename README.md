@@ -83,6 +83,7 @@ flowchart LR
   GOW["<b>Physics</b><br/>Einstein's equations from a quantum lattice, ħ → 0"]
   YM2["<b>Physics</b><br/>SU(2) Yang–Mills in two dimensions"]
   GAP["<b>Physics</b><br/>SU(N) mass gap in four dimensions, strong coupling"]
+  SHA["<b>Physics</b><br/>Four dimensions as a shadow of E₈"]
 
   NS["<b>Open</b><br/>Quantum gravity with no symmetry"]
   WC["<b>Open</b><br/>Weak coupling and the continuum"]
@@ -93,6 +94,7 @@ flowchart LR
   HM ===|B| GOW
   HM ===|"C †"| YM2
   RAM ===|D| GAP
+  HM ===|E| SHA
   GOW -.-> NS
   GAP -.-> WC
   BSD --> CN
@@ -103,11 +105,11 @@ flowchart LR
   classDef open fill:#fdecea,stroke:#c62828,color:#111,stroke-dasharray:4 3
   class BSD,RH,FLT input
   class CN,HM,RAM nt
-  class B9,GOW,YM2,GAP ph
+  class B9,GOW,YM2,GAP,SHA ph
   class NS,WC open
 ```
 
-Arrows run from a result to what is built on it; dotted arrows lead to what is open. The thick lines A to D are theorems that join number theory to physics.
+Arrows run from a result to what is built on it; dotted arrows lead to what is open. The thick lines A to E are theorems that join number theory to physics.
 
 | | Theorem | Scope | Lean |
 |---|---|---|---|
@@ -115,6 +117,7 @@ Arrows run from a result to what is built on it; dotted arrows lead to what is o
 | **B** | **Hecke operators are sums over covers.** The degree-`p` covers of a Gowdy solution of Einstein's equations are again solutions, and the sum of a wave over them is the Hecke operator `T_p`. | Every prime `p` | [`cover_isGowdySolution`](Vendor/Whole/Dec24/GravityLaw/HoleCover.lean)<br>[`coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean) |
 | **C** | **Hecke eigenvalues give a Yang–Mills area law.** Averaged over the primes with Wilson's weight, the eigenvalues of distinct Hecke–Maass forms give Wilson's area law for SU(2), at every coupling. † | Two dimensions. † Uses theorems of constantterm/gln | [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean) |
 | **D** | **One spectral condition.** Ramanujan's bound and the lattice mass gap are the same condition on an operator: every eigenvalue but the top one satisfies `λ² ≤ 4q`, strictly for the gap. | Each side has its own proof. Neither follows from the other | [`every_level_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean)<br>[`uniformGap_iff_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean) |
+| **E** | **Four dimensions as a shadow.** Minkowski space lies in the ten dimensions of the lattice `E₈ ⊕ U`, with its own metric, and the projection onto it forgets nothing: one light ray in it determines every continuous function on the ten-torus, and distinct lattice points have distinct shadows. Nonzero null lattice vectors have timelike shadows. The shadow of `E₈` in four dimensions has the zeta function `240 · 2^(−s) ζ(s) ζ(s − 3)`, and `n` is prime exactly if `240(n³ + 1)` of its points have norm `2n`. | No hypothesis. The construction is Boyle and Mygdalas's; that space-time is this shadow is their proposal, not a theorem. The count is for `E₈`, whose shadow is Euclidean | [`the_shadow`](Vendor/Whole/Jan01/LightVortex/Shadow.lean)<br>[`prime_iff_shell`](Vendor/Whole/Jan01/LightVortex/Shadow.lean)<br>[`shadow_zeta`](Vendor/Whole/Jan01/LightVortex/Shadow.lean) |
 
 ## How the project is organised
 

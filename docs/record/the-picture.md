@@ -51,6 +51,10 @@ covers of degree `p` that are again solutions, `log p` earlier in time, and summ
 operator at `p`. The area, the temperature and the first law of the hole are taken from the metric, and the free
 energy from the Einstein action.
 
+**The shadow.** Space-time of four dimensions lies in the ten of the lattice `E₈ ⊕ U` at an irrational slope, and for that reason the projection onto it forgets nothing: one ray of light in the four reads all
+of the ten, and what is light in the ten has a mass in the four (`RH.LightVortex.the_shadow`). In the shadow of `E₈` the points count the primes: its zeta function is `ζ(s) ζ(s − 3)` (`shadow_zeta`). A prime acts
+on the four dimensions as the horizon of a hole does (`curve_kerr`). That our space-time is such a shadow is proposed, not proved.
+
 **One engine under two sets of proofs.** OpenAI's proofs (the extended Riemann hypothesis, abc, Beal, the rank
 statement) and Levent Alpöge's were written independently. Alpöge's are the extended Riemann hypothesis, Artin's
 conjecture and abc over number fields, ported here, and the rest of his forty-one statements, among them effective

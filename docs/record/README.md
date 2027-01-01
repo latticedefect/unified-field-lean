@@ -6,7 +6,7 @@ Every result of the project, by subject, with its Lean names. [The front page](.
 
 | Page | What it holds |
 |---|---|
-| [Milestones](milestones.md) | the thirty-one major results in full, the minor ones by subject, and what is new here |
+| [Milestones](milestones.md) | the thirty-two major results in full, the minor ones by subject, and what is new here |
 | [Where it stands](standing.md) | each headline theorem, whose proof it is, what rests on a published theorem, whose build is deferred, and what is open |
 | [Every page of the site](pages.md) | each live page, with what it proves and what it does not |
 | [The theorems](theorems.md) | tables of statement, Lean name and whose proof it is |

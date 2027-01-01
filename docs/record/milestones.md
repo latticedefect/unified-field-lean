@@ -6,7 +6,7 @@
 
 ### Major milestones
 
-**The thirty-one, by subject.** *Physics as a whole*: 27. *Gravity*: 4, 20, 21, 24, 25, 28. *The forces*: 2, 3. *Matter*: 31. *The zeros and the primes*: 8, 15, 18, 19, 22, 23, 30. *Elliptic curves and abc*: 1, 5, 7, 12, 14. *Networks and modular forms*: 6, 9, 10, 11, 13, 29. *Lattices and codes*: 16, 17, 26.
+**The thirty-two, by subject.** *Physics as a whole*: 27, 32. *Gravity*: 4, 20, 21, 24, 25, 28. *The forces*: 2, 3. *Matter*: 31. *The zeros and the primes*: 8, 15, 18, 19, 22, 23, 30. *Elliptic curves and abc*: 1, 5, 7, 12, 14. *Networks and modular forms*: 6, 9, 10, 11, 13, 29. *Lattices and codes*: 16, 17, 26.
 
 1. **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
    (`RH.CongruentNumber.isCongruent_of_mod_eight`), and a positive `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`
@@ -188,6 +188,10 @@
 31. **The mathematics of the thesis: one network at 167, and `E₈`.** `α⁻¹` is derived from the table of the network, the unique fixed point `137.0359990839999978500…` (`RH.AlphaNetwork.alpha_from_network`); which invariant stands at which corner is open. The turns of the octonions that hold one unit still are exactly `su(3)` (`RH.ThesisCh8.Sept.stab_eq_su3`).
    `E₈`'s 240 roots hold one family of the Standard Model, each member once with its charges, three times over (`RH.ThesisCh8.gen16_roots`, `one_generation`), and a quark's charge must come in thirds, because `E₈` is family, colour, left and right glued by one code (`RH.FourColours.matter_glue`, `charge_forced`). A hop between twelve neighbours is Dirac's equation (`RH.ThesisDirac.hop_is_dirac`), and the
    crystal hides itself at the rate `a²` (`RH.ThesisCh10.Continuum.symbol_rate`). That nature is built on these is the thesis's reading. No particle's mass is derived yet. [Nine questions](https://latticedefect.github.io/unified-field-lean/story.html#mat-s).
+
+32. **The shadow: four dimensions keep everything of ten, and their points count the primes.** Space-time of four dimensions lies in the ten of the lattice `E₈ ⊕ U` with its own metric; one ray of light in it fixes every continuous function of the ten,
+   different lattice points have different shadows, and what is light in the ten has a mass in the four (`RH.LightVortex.the_shadow`, no hypothesis). In the four-dimensional shadow of `E₈`, `n` is prime exactly if `240(n³ + 1)` points have the number `2n`, and
+   the zeta function is `240 · 2^(−s) ζ(s) ζ(s − 3)` (`prime_iff_shell`, `shadow_zeta`). At every prime Frobenius moves the four dimensions as the horizon of a Kerr hole does (`curve_kerr`). The leaf is Boyle and Mygdalas's construction; that nature is this shadow is proposed, not proved.
 
 ### Minor milestones
 

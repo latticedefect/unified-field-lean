@@ -17151,6 +17151,7 @@ import Vendor.Whole.Jan01.LightVortex.OneClock
 import Vendor.Whole.Jan01.LightVortex.FourSpace
 import Vendor.Whole.Jan01.LightVortex.Leaf
 import Vendor.Whole.Jan01.LightVortex.FourJoins
+import Vendor.Whole.Jan01.LightVortex.Shadow
 import Vendor.Whole.Jan01.LightVortex.Axioms
 import Vendor.Whole.Jan01.ChowlaAll.Chowla
 import Vendor.Whole.Jan01.ChowlaMany.Many
