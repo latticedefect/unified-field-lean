@@ -285,7 +285,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
 - *the ledger of `RH ⟺ X`, closed: every pre-port door stated with the root supplied.* Dec13: `TieOut` · Dec23: `RootFill` · Dec24: `TieOutFill` · Dec25: `PictureJoins` (`TieOutRest`) · Dec29: `RHPhysics` · Dec30: `TreeStitch` · Dec31: `LedgerClose`
-- *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP` · Jan01: `BoundaryPoisson` (the boundary term of Poisson summation, the height zeta of `P¹(ℚ)`)
+- *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP` · Jan01: `BoundaryPoisson` (the boundary term of Poisson summation, the height zeta of `P¹(ℚ)`), `Lerch` (`ζ(0, a) = ½ − a`, Lerch's even half, `L′(χ₅, 0) = log φ`)
 - *other forms of the statement.* Dec14: `ZetaLadder` · Dec19: `SelbergCounterexample` · Dec24: `DeBruijnStrip`, `FieldWeilLevels`, `JensenHyperbolic` · Dec25: `ZetaDirac` · Dec29: `ThesisCh14` · Dec30: `HeatPull`
 - *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage` · Jan01: `ChowlaAll` (two-point Chowla over `𝔽_q[t]` in every degree, from Pellet and Stepanov; join 817)
 - *the Weil form in a box: its gap and its massless limit.* Dec31: `WeilGap`
@@ -369,7 +369,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `WavePowers` (every symmetric power of a wave is one cusp form, and so is every product of two different waves), `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named), `VarietyZeros` (Hasse–Weil for every smooth proper variety, named) · Jan01: `HeckeLegs` (the Hecke polynomial as one area form, legs moved one at a time), `KummerPhoton` (the photon is the split Kummer extension)
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `WavePowers` (every symmetric power of a wave is one cusp form, and so is every product of two different waves), `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named), `VarietyZeros` (Hasse–Weil for every smooth proper variety, named) · Jan01: `HeckeLegs` (the Hecke polynomial as one area form, legs moved one at a time), `KummerPhoton` (the photon is the split Kummer extension), `OpenAILanglands` (OpenAI's grand RH, Langlands group, generalized Ramanujan, functoriality, strong Artin, named), `OpenAIBlochKato`, `OpenAIGalois` (Bloch–Kato, weight–monodromy, Fontaine–Mazur, Galois reciprocity, named), `SmallOpen`
 
 ### The step and the shtuka over ℚ
 
@@ -428,7 +428,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 - *neighbours, ranks 16 and 32.* Dec21: `EichlerRelation` · Dec22: `QuaternionRung` · Dec24: `D16Rung` · Dec25: `Rank16Joins`, `RapidityPause` · Dec27: `EichlerProof`, `Rank32Node`
 - *sphere packing and Leech.* Nov02: `SpherePackingMathinc` · Dec14: `LeechLattice` · Dec24: `LeechIsometry`, `MetricCodes` ([codes below MRRW](../dag/viewer/codebound.html)), `PackingJoins` · Dec30: `EnergyLP`, `HermiteJoin`, `KissingSlope`, `LeechDesigns`
 - *codes, and the throat over them.* Dec14: `CodeDescent`, `CodeLadder`, `DeltaStep`, `PrimeLadder`, `Turyn`, `TwistLadder` · Dec20: `SlotCycle` · Dec24: `GolayTheta` · Dec27: `BW32Clifford`, `DoublingLadder` · Dec29: `CircuitPrice`, `ThroatLattice`, `ThroatNodes`
-- *E₈, its shells and colours.* Nov18: `H4Fold` · Dec14: `E8Anisotropy`, `Jitterbug` · Dec20: `LisiTriality` · Dec25: `AbcStacking` · Dec27: `ColourTime`, `SeedShell` · Dec29: `DimensionVelocity`, `DrumWalls`, `PentagonFour`
+- *E₈, its shells and colours.* Nov18: `H4Fold` · Dec14: `E8Anisotropy`, `Jitterbug` · Dec20: `LisiTriality` · Dec25: `AbcStacking` · Dec27: `ColourTime`, `SeedShell` · Dec29: `DimensionVelocity`, `DrumWalls`, `PentagonFour` · Jan01: `ExceptionalSplits` (the `E6` split 72 + 6 + 162 of `E8`'s roots, by triality)
 - *icosians and the golden ladder.* Dec30: `FibSquares`, `GoldenLadder`, `IcosianPrimes` · Dec31: `RootTriangle`, `WholeCounts` (why `φ` is not a multiplicity)
 
 ### Positive geometry

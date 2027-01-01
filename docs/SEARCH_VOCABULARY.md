@@ -620,9 +620,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @mahler: Mahler measure; Lehmer's number; Salem numbers; Coxeter element of E₁₀
 - plain: the smallest stretch a whole-number matrix can have
-- names: `LehmerMahler` `coxStar_charpoly` `Mahler measure` `Salem` `ThresholdJoins` `triangle group`
+- names: `LehmerMahler` `coxStar_charpoly` `Mahler measure` `Salem` `ThresholdJoins` `triangle group` `SmallOpen` `dz_series` `words_series` `En_tail` `Zagier` `DeligneDrinfeldStatement` `commutant` `conductor_rise`
 - numbers: `1\.1762` `1\.17628`
-- where: Dec29/LehmerMahler, Dec25/ThresholdJoins, Dec24/PlaneJoins
+- where: Dec29/LehmerMahler, Dec25/ThresholdJoins, Dec24/PlaneJoins, Jan01/SmallOpen
 
 ## Hodge, Frobenius, purity
 
@@ -654,8 +654,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @gln: Langlands reciprocity for GL(n); cuspidal automorphic representations; Harris–Taylor
 - plain: every wave has a Galois group behind it, in every dimension
-- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `WavePowers` `wave_powers` `wave_products` `wave_times_wave` `pair_simple` `product of two waves` `Rankin–Selberg` `sym_simple` `usym` `symmetric power of a wave` `GLnLanglands` `reciprocity` `Functoriality` `waves_lift` `waves_independent` `waves_area_law` `DistinctWaves` `apart_of_not_proportional` `area_law_from_the_billiard` `chi_congr` `rat_trivial` `exists_sign` `curve_symPow_automorphic` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave` `HeckeLegs` `one_leg` `all_legs` `hecke_poly` `partial Frobenius` `prime_not_network` `vacuum cells` `KummerPhoton` `kummer_order` `Kummer extension` `holo_power_test` `monodromy string`
-- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots, Dec31/GLnLanglands, Dec31/WavePowers, Dec31/GLnHasseWeil, Dec31/DistinctWaves, Jan01/HeckeLegs, Jan01/KummerPhoton
+- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `WavePowers` `wave_powers` `wave_products` `wave_times_wave` `pair_simple` `product of two waves` `Rankin–Selberg` `sym_simple` `usym` `symmetric power of a wave` `GLnLanglands` `reciprocity` `Functoriality` `waves_lift` `waves_independent` `waves_area_law` `DistinctWaves` `apart_of_not_proportional` `area_law_from_the_billiard` `chi_congr` `rat_trivial` `exists_sign` `curve_symPow_automorphic` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave` `HeckeLegs` `one_leg` `all_legs` `hecke_poly` `partial Frobenius` `prime_not_network` `vacuum cells` `KummerPhoton` `kummer_order` `Kummer extension` `holo_power_test` `monodromy string` `OpenAILanglands` `GrandRiemannHypothesisStatement` `GlobalLanglandsGroupStatement` `GeneralizedRamanujanStatement` `LanglandsFunctorialityStatement` `StrongArtinStatement` `ramanujan_every_match` `tempered_at_infinity` `Selberg quarter` `OpenAIBlochKato` `BlochKatoStatement` `OpenAIGalois` `WeightMonodromyStatement` `UnramifiedFontaineMazurStatement` `GaloisReciprocityStatement`
+- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots, Dec31/GLnLanglands, Dec31/WavePowers, Dec31/GLnHasseWeil, Dec31/DistinctWaves, Jan01/HeckeLegs, Jan01/KummerPhoton, Jan01/OpenAILanglands, Jan01/OpenAIBlochKato, Jan01/OpenAIGalois
 
 ### @klein: Klein quartic; Picard modular surface; U(3) forms
 - plain: the 168-fold curve, which is one elliptic curve three times over
@@ -665,8 +665,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @meetintegers: The field of integers; closed orbits of the scaling flow; the primes as periodic orbits
 - plain: meet the integers: one flow whose loops are the primes and whose notes are the zeros
-- names: `MeetIntegers` `closed_iff` `scaling_product` `OrbitSystem.map` `map_unique` `seat` `leg_is_one_turn` `line_to_loop` `all_loops` `line_equidistributed` `zeros_from_returns` `returns` `flow_trace` `one_space` `eigen_iff` `toF_translate` `geometric_side` `one_space_both` `primeSum_eq_returns` `zero_side` `returns_side` `overlap` `mult_eq_zeroMult` `weilDistribution` `translates_dense` `toF` `IsTest` `dense_even` `not_dense` `cyclic` `pair_mem` `norm_sq_toH` `weilForm_definite` `Hilbert space of the zeros` `Hilbert–Pólya` `notes_kill_iff` `lineSum` `note_lineSum_all` `spectral realisation` `absorption spectrum` `note_on_line` `flowLine` `trace formula of the line` `Kronecker` `Weyl equidistribution` `scaling site` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator` `DatedLeg` `full_turn` `degree_is_dates` `hasse_is_a_turn` `mass_is_a_turn` `polarization` `ShortCounts` `short_counts` `count_law` `before_the_first_prime` `cyclic count` `short step` `sums of powers` `BoundaryPoisson` `boundary_unique` `assigned_ne_limit` `scattering_limit_half` `edge_card` `height zeta` `poles_on_line` `F4Reflections` `short_swap` `two_adic_roots`
-- where: Dec31/MeetIntegers, Dec31/GLnRoots, Dec27/SyntheticRR, Dec30/WaveSystem, Dec31/DatedLeg, Dec31/ShortCounts, Jan01/BoundaryPoisson
+- names: `MeetIntegers` `closed_iff` `scaling_product` `OrbitSystem.map` `map_unique` `seat` `leg_is_one_turn` `line_to_loop` `all_loops` `line_equidistributed` `zeros_from_returns` `returns` `flow_trace` `one_space` `eigen_iff` `toF_translate` `geometric_side` `one_space_both` `primeSum_eq_returns` `zero_side` `returns_side` `overlap` `mult_eq_zeroMult` `weilDistribution` `translates_dense` `toF` `IsTest` `dense_even` `not_dense` `cyclic` `pair_mem` `norm_sq_toH` `weilForm_definite` `Hilbert space of the zeros` `Hilbert–Pólya` `notes_kill_iff` `lineSum` `note_lineSum_all` `spectral realisation` `absorption spectrum` `note_on_line` `flowLine` `trace formula of the line` `Kronecker` `Weyl equidistribution` `scaling site` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator` `DatedLeg` `full_turn` `degree_is_dates` `hasse_is_a_turn` `mass_is_a_turn` `polarization` `ShortCounts` `short_counts` `count_law` `before_the_first_prime` `cyclic count` `short step` `sums of powers` `BoundaryPoisson` `boundary_unique` `assigned_ne_limit` `scattering_limit_half` `edge_card` `height zeta` `poles_on_line` `F4Reflections` `short_swap` `two_adic_roots` `Lerch` `hurwitzZeta_at_zero` `lerch_reflected` `OddLerch` `KummerOdd` `stark_five` `stark_eight` `Stark` `log Gamma`
+- where: Dec31/MeetIntegers, Dec31/GLnRoots, Dec27/SyntheticRR, Dec30/WaveSystem, Dec31/DatedLeg, Dec31/ShortCounts, Jan01/BoundaryPoisson, Jan01/Lerch
 
 ## Lattices and codes
 
@@ -682,9 +682,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @e8: E₈ root lattice; octonions, Cayley integers; Coxeter element; McKay correspondence
 - plain: the perfect grid in eight dimensions, 240 nearest neighbours
-- names: `thetaE8|E8Lattice` `octavian` `e8_shell` `e8_extremal` `H4Fold` `e8_glue` `octonion` `E₈` `Gosset` `Coxeter` `McKay` `triality` `ColourTime` `LisiTriality` `E8Anisotropy` `SeedShell` `sgn` `root signs` `structure constants` `bracket of E₈` `Frenkel–Kac` `cocycle`
+- names: `thetaE8|E8Lattice` `octavian` `e8_shell` `e8_extremal` `H4Fold` `e8_glue` `octonion` `E₈` `Gosset` `Coxeter` `McKay` `triality` `ColourTime` `LisiTriality` `E8Anisotropy` `SeedShell` `sgn` `root signs` `structure constants` `bracket of E₈` `Frenkel–Kac` `cocycle` `ExceptionalSplits` `matter_eq` `neutral_card` `E6 split` `triality` `AffineQ8`
 - numbers: `696729600` `\b2160\b` `\b240\b`
-- where: Dec14/E8Anisotropy, Dec20/LisiTriality, Dec27/ColourTime, Dec27/SeedShell, Dec29/DimensionVelocity, Dec24/PlaneJoins, Nov18/H4Fold, Dec16/OctavianLift, Dec25/AbcStacking, Dec30/ThesisCh8, Dec18/TurokCmHartnollMp, Dec31/FamilyCoupling (the signs)
+- where: Dec14/E8Anisotropy, Dec20/LisiTriality, Dec27/ColourTime, Dec27/SeedShell, Dec29/DimensionVelocity, Dec24/PlaneJoins, Nov18/H4Fold, Dec16/OctavianLift, Dec25/AbcStacking, Dec30/ThesisCh8, Dec18/TurokCmHartnollMp, Dec31/FamilyCoupling (the signs), Jan01/ExceptionalSplits
 
 ### @leech: Leech lattice; Golay code; Conway group; moonshine
 - plain: the perfect grid in twenty-four dimensions, with no shortest-length bumps at all
