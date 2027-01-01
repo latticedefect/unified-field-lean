@@ -20733,3 +20733,26 @@ Tom 2027-01-01: "so through the solutions folder and see if we have missed anyth
 **Used by name.** `exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap`, `moduliPlace_orbitClauses`, `inertiaDegAlong_heckeAlphaC_eq_one` (the Fermat tree); `exists_comp_eq_of_dualPair_vendored` (`HeckeMatch`); `ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_geomFibreCount` (`RH.HeckeMatchLevelOne`).
 
 **Left without a Solution.** `RH.Thesis.CC.Skel.sonin_trace_identity` and `eps_form_bound`, Connes and Consani's Theorems 7 and 11. They lie on an old road to RH, which is proved.
+## 861. The one statement everywhere it is known, and the open gap as its last instance, 2027-01-01
+
+Tom, 2027-01-01: "keep going, wire and connect more". Continues joins 853 and 855.
+
+**Lean.** `Vendor/Whole/Jan01/OneTheory/Everywhere.lean`, `RH.OneTheory`, standard axioms (`OneTheory/Axioms.lean`); the new bridges are fields of
+`RH.OneTheory.Theory` (`vacuum_horizons`, `lattice_root`, `open_gap_is_root`; `Accepted.wave_root`, `Accepted.everywhere`).
+
+**Used by name.** `RH.PastExtremal.rp_iff_root`, `uniformGap_iff_root`, `StrictRootAt`, `waveStep`; `RH.GLnWaves.ramanujan_of_gln`;
+`RH.CurvatureGap.gap_ranges`; `RH.FrontPage.Open.Gap` (`Physics.lean`); `RH.HeckeHoles.kerrDelta`; joins 853 and 855.
+
+- **`vacuum_horizons`**: the vacuum of every step, mass `(q + 1)/4` and spin `√q/2`, has `kerrDelta = (r − q/2)(r − ½)`: horizons exactly `q/2` and `½`.
+- **`wave_root_gln`**: on constantterm/gln every wave of the billiard is a root at every prime.
+- **`lattice_root_strong`**: the 4D `SU(N)` lattice is a strict root in every large volume at strong coupling (`SU(2)` to `11/25`, `SU(3)` below `9/40`,
+  `SU(N ≥ 4)` below `N²/40`).
+- **`open_gap_iff`**: `RH.FrontPage.Open.Gap` (every `SU(N)`, every coupling) holds exactly when the lattice is a strict root of the one statement at
+  every coupling.
+- **`everywhere`**: networks, curves, `Δ` and waves at every prime, the lattice at strong coupling, and the open gap as the last instance, in one
+  statement on constantterm/gln's named statements.
+
+**What it teaches.** After today the one statement holds on every arithmetic object of the tree, with no exception: curves and networks with no
+hypothesis, waves and `Δ` on accepted Lean. What is left of the Yang–Mills target is the one instance that is not arithmetic, the lattice at weak
+coupling, and `open_gap_iff` says it is the same statement. The missing join of the picture (a Hecke object in the lattice at weak coupling) is what
+would make that instance arithmetic too.

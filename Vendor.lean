@@ -17227,6 +17227,7 @@ import Vendor.Whole.Jan01.IslandJoins.Axioms
 import Vendor.Whole.Jan01.OneTheory.Theory
 import Vendor.Whole.Jan01.OneTheory.CurveRoot
 import Vendor.Whole.Jan01.OneTheory.DeltaRoot
+import Vendor.Whole.Jan01.OneTheory.Everywhere
 import Vendor.Whole.Jan01.OneTheory.Axioms
 import Vendor.Whole.Jan01.ShrinkingPair.Energy
 import Vendor.Whole.Jan01.ShrinkingPair.Horizon

@@ -16,3 +16,8 @@ import Vendor.Whole.Jan01.OneTheory.Theory
 #print axioms RH.OneTheory.delta_strictRoot
 #print axioms RH.OneTheory.delta_strictRoot_gln
 #print axioms RH.OneTheory.delta_links
+#print axioms RH.OneTheory.vacuum_horizons
+#print axioms RH.OneTheory.wave_root_gln
+#print axioms RH.OneTheory.lattice_root_strong
+#print axioms RH.OneTheory.open_gap_iff
+#print axioms RH.OneTheory.everywhere

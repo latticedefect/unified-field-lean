@@ -32,6 +32,7 @@ import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Jan01.BoundedGaps.Gaps
 import Vendor.Whole.Jan01.OneTheory.CurveRoot
 import Vendor.Whole.Jan01.OneTheory.DeltaRoot
+import Vendor.Whole.Jan01.OneTheory.Everywhere
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -117,6 +118,12 @@ structure Bridges : Prop where
   band_is_su2 : type_of% @RH.OneTheory.band_iff_link
   /-- Every Frobenius of an elliptic curve is a Kerr hole with no horizon, at every prime. -/
   no_horizon : type_of% @RH.OneTheory.curve_no_horizon
+  /-- The vacuum, the one state outside the band, is the Kerr hole with horizons `q/2` and `½`. -/
+  vacuum_horizons : type_of% @RH.OneTheory.vacuum_horizons
+  /-- The 4D lattice is a strict root in every large volume at strong coupling. -/
+  lattice_root : type_of% @RH.OneTheory.lattice_root_strong
+  /-- The open gap at every coupling is exactly the last instance of the one statement. -/
+  open_gap_is_root : type_of% @RH.OneTheory.open_gap_iff
   /-- The tree's lattice gauge theory is OpenAI's, whose continuum is Yang–Mills on `ℝ⁴`. -/
   openai_lattice : type_of% @RH.OpenaiLawBridge.wilsonAction_eq
   /-- Each rational epoch of the billiard is an elliptic curve whose rank is an order of vanishing. -/
@@ -148,6 +155,10 @@ structure Accepted : Prop where
   area_law : type_of% @RH.DistinctWaves.area_law_from_the_billiard
   /-- On constantterm/gln: Ramanujan's `Δ` is a strict root of the one statement at every prime, `τ(p)² < 4p¹¹`. -/
   delta_root : type_of% @RH.OneTheory.delta_strictRoot_gln
+  /-- On constantterm/gln: every wave of the billiard is a root of the one statement at every prime. -/
+  wave_root : type_of% @RH.OneTheory.wave_root_gln
+  /-- On constantterm/gln: the one statement on every object of the tree, the open gap its last instance. -/
+  everywhere : type_of% @RH.OneTheory.everywhere
   /-- On AxiomMath's accepted Lean: primes at most `246` apart, past every `n₀`. -/
   bounded_gaps : type_of% @RH.BoundedGaps.prime_gap_le_246
 
@@ -190,6 +201,9 @@ theorem theory : Theory where
       four_instances := @RH.OneTheory.four_instances
       band_is_su2 := @RH.OneTheory.band_iff_link
       no_horizon := @RH.OneTheory.curve_no_horizon
+      vacuum_horizons := @RH.OneTheory.vacuum_horizons
+      lattice_root := @RH.OneTheory.lattice_root_strong
+      open_gap_is_root := @RH.OneTheory.open_gap_iff
       openai_lattice := @RH.OpenaiLawBridge.wilsonAction_eq
       epoch_rank := @RH.PictureJoins.epoch_order_eq_rank
       handle_is_kerr := @RH.SpinningTop.handle_is_kerr
@@ -205,6 +219,8 @@ theorem theory : Theory where
       wave_ramanujan := @RH.GLnWaves.ramanujan_of_gln
       area_law := @RH.DistinctWaves.area_law_from_the_billiard
       delta_root := @RH.OneTheory.delta_strictRoot_gln
+      wave_root := @RH.OneTheory.wave_root_gln
+      everywhere := @RH.OneTheory.everywhere
       bounded_gaps := @RH.BoundedGaps.prime_gap_le_246 }
 
 end RH.OneTheory
