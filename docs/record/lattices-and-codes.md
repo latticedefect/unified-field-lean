@@ -34,6 +34,7 @@ Drawn on the site: [The shtuka over ℚ](https://latticedefect.github.io/unified
 - [The eight of E₈: three colours and time, each with a sign, and the projection into time](#the-eight-of-e-three-colours-and-time-each-with-a-sign-and-the-projection-into-time)
 - [The projection is the relative difference of the dimensions](#the-projection-is-the-relative-difference-of-the-dimensions)
 - [The seed: ten glued triangles, shell 55 and spin 11/2](#the-seed-ten-glued-triangles-shell-55-and-spin-112)
+- [Theta series on Γ₀(N): Schoeneberg's theorem, and eleven weight-3 forms at 167](#theta-series-on-γn-schoenebergs-theorem-and-eleven-weight-3-forms-at-167)
 - [Objects the tree had written twice](#objects-the-tree-had-written-twice)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
@@ -602,6 +603,46 @@ The exact checker, its soundness and the first cut into four parts are dtq1997's
 certificate, the count and the drift are this project's. A connected part was found first by github.com/cat-state/pent. Open: a part whose interior is
 connected. Lean: [PentagonFour](../../Vendor/Whole/Dec29/PentagonFour/).
 
+## Theta series on Γ₀(N): Schoeneberg's theorem, and eleven weight-3 forms at 167
+
+**Theorem** (`RH.LevelTheta.theta_multiplier`). Let `L ⊂ ℝⁿ` be a full lattice, even and integral, of rank `n = 2k`, and let the level divide `c`:
+every `w ∈ L*` has `cw ∈ L` and `c|w|² ∈ 2ℤ`. For `γ = (a b; c d)` with `ad − bc = 1`, `c ≥ 1`, and any odd prime `p ≡ a (mod c)` with `p ∤ c`,
+
+  `Θ_L((aτ + b)/(cτ + d)) = ((−1)^k |L*/L| / p) (cτ + d)^k Θ_L(τ)`.
+
+Such `p` exist by Dirichlet's theorem (`theta_multiplier_dirichlet`). So `Θ_L` transforms with weight `k` on `Γ₀(N)` and the quadratic
+character of `(−1)^k |L*/L|`; for `E₈` and the Leech lattice the character is `1`. The same law holds with a harmonic weight: for `P` a
+harmonic polynomial of degree `ν` (the span of isotropic powers `ℓ_a(v)^ν`), `Θ_{L,P}(γτ) = (−1)^ν ((−1)^k |L*/L| / p)(cτ + d)^{k+ν} Θ_{L,P}(τ)`
+(`theta_multiplierP`).
+
+**The proof.** Split `L` into the cosets of `cL` and apply Poisson summation to each. This gives
+`Θ_L(γτ) = covol(L)⁻¹ ((τ + d/c)/i)^{n/2} ∑_{m ∈ L*} e^{πi(τ + d/c)|m|²} G_c(a, m)` with the Gauss sums
+`G_c(a, m) = ∑_{x ∈ L/cL} e^{πi(a/c)|x|²} e^{2πi⟨x, m⟩/c}` (`theta_gamma`). Next:
+- `G_c(a, m) = 0` off `L` (`gauss_zero_off`).
+- On `L` it is `e^{−πi(d/c)|m|²} G_c(a, 0)` (`gauss_square`), so the sum collapses to `G_c(a, 0) Θ_L(τ)` (`theta_level`).
+- The modulus follows by orthogonality on `L/cL`: `|G_c(a, 0)|² = c^n |L*/L|` (`gauss_abs_sq`).
+- The phase comes from three steps:
+  - `γ ↦ Tᵐγ` makes `a` a prime `p`.
+  - Comparing the two expansions of `Θ_L` at the cusp `a/c` (one at the cusp of `L`, one at the cusp `−1/p` of `√c L*`) moves the modulus to `p`:
+    `G^L_c(p, 0) = covol(√c L*)⁻¹ (ic²/p)^k G^{√c L*}_p(−1, 0)` (`gauss_reciprocity_dual`).
+  - `√c L*` is unimodular at `p`, so this is the Gauss sum of a nondegenerate quadratic form over `𝔽_p`. It equals `((−1)^k det / p) p^k`: an
+    orthogonal basis and `g² = χ(−1) p` (`sum_quadForm`, `gauss_prime`). In even rank Gauss's sign does not enter.
+- The constants close with `covol(√c L*) = c^k covol(L)⁻¹` (`covolume_scaled`, `covolume_dual`).
+
+No Jordan decomposition at the primes of `2N`, no Chinese remainder step and no prime powers are needed.
+
+**At 167** (`RH.LevelTheta.weight_three_167`, `independent_167`). The eleven reduced forms of discriminant `−167`, `(1,1,42)`, `(2,±1,21)`,
+`(3,±1,14)`, `(4,±3,11)`, `(6,±1,7)`, `(6,±5,8)`, with the weight `(v₁ + iv₂)²`, give eleven theta series of weight 3 on `Γ₀(167)` with the
+character `(−167/·)`, and these eleven are linearly independent over `ℂ`. The proof reads the `q`-expansion coefficients
+`(R(m) + i√167 S(m))/(2A)` at `m = 1, 2, 3, 4, 6, 7, 8, 9, 11, 14, 21` (`shell_sum_binL`, checked by `decide`). The forms `(A, ±B, C)` have
+conjugate coefficients, and the resulting integer system is triangular up to one `2 × 2` block. So the CM part of `S₃(Γ₀(167), χ₋₁₆₇)`, which
+chapter 8 of the thesis counts as 11 of the space's 27, has dimension at least 11.
+
+Open: the other 16 (a dimension or trace formula with character), and packaging these series as Mathlib `ModularForm`s. Used from the tree:
+the Poisson summation and `S`-law of `WittSixteen/RankEight/SPn`, the isotropic Fourier transform of `EichlerTheta/IsoFourier`, the
+`q`-expansion `ThetaEveryRank.hasSum_wSeries`, `|L*/L| = covol(L)²`, and Levent Alpöge's `covol_eq_gram`. Lean:
+[LevelTheta](../../Vendor/Whole/Jan01/LevelTheta/); joins 823, 833, 837, 841, 845.
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft
@@ -618,6 +659,9 @@ Mathlib at the version used here had none of these.
 
 - The classification of the even unimodular lattices of rank 8, 16 and 24, by Mordell, Witt and Niemeier
   (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier`).
+- Schoeneberg's theorem: the theta series of an even lattice of rank `2k` and level `N` transforms on `Γ₀(N)` with weight `k` and the
+  quadratic character of `(−1)^k |L*/L|`, and with weight `k + ν` for a harmonic weight of degree `ν` (`RH.LevelTheta.theta_multiplier`,
+  `theta_multiplierP`); the lattice Gauss-sum reciprocity behind it (`gauss_reciprocity_dual`).
 - The Leech lattice has 196560 shortest vectors, classified into its three shapes (`leechMin_ncard` in
   [LeechLattice](../../Vendor/Whole/Dec14/LeechLattice/LeechLattice.lean)), on Math Inc's port.
 - Reed–Muller duality and minimum weight for every `r` and `m` (`RH.CodeDescent.rm_dual`, `rm_minWeight`); Turyn's
