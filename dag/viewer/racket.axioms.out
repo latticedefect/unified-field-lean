@@ -1,0 +1,38 @@
+-- module Vendor/Whole/Dec31/SpinningTop/CircleHandle.lean 91dd08e59599bc02
+-- module Vendor/Whole/Dec31/SpinningTop/Flip.lean 3cf57c86493e5246
+-- module Vendor/Whole/Dec31/SpinningTop/HalfPeriod.lean bc8dfc2b290e187a
+-- module Vendor/Whole/Dec31/SpinningTop/Joins.lean 65b8ab3998b06a6b
+-- module Vendor/Whole/Dec31/SpinningTop/MotionMeets.lean b254445a989f5351
+-- module Vendor/Whole/Dec31/SpinningTop/Primes.lean 83b67de5db90e234
+-- module Vendor/Whole/Dec31/SpinningTop/RationalSpins.lean 1487c76da8ff97df
+-- module Vendor/Whole/Dec31/SpinningTop/Root.lean 0dce4489455ba237
+-- module Vendor/Whole/Dec31/SpinningTop/Row.lean 7d0a7968665480b0
+-- module Vendor/Whole/Dec31/SpinningTop/Top.lean 249219442a816514
+-- module Vendor/Whole/Dec31/SpinningTop/Universe.lean 43732dd3122397b8
+'RH.SpinningTop.legs_add' depends on axioms: [propext, Quot.sound]
+'RH.SpinningTop.on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Motion.moves_evenly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.wobble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.rate_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.split_iff_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.flip_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.flip_is_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.middle_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.ends_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.half_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.point_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.frobenius_reads_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.bounce_is_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.euc_bkl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.squares_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.rates_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.row_ends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.ends_at_schwarzschild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.golden_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.golden_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.einstein_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.row_is_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.racket_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.top_123_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.circle_and_handle' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 23144 MB, largest Lean process 15899 MB, 63 s compiling, done

@@ -1,0 +1,17 @@
+-- module Vendor/Whole/Dec31/GaugeUniverse/Coupled.lean 3bbab314a7d312d6
+-- module Vendor/Whole/Dec31/GaugeUniverse/Field.lean 98ed6b60f3414c72
+-- module Vendor/Whole/Dec31/GaugeUniverse/Frame.lean dee36911a0d7aac5
+'RH.GaugeUniverse.same_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.yangMills_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.stress_is_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.energy_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.isGaugeUniverse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.gauge_of_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.universe_of_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.field_is_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.every_universe_has_a_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.pulse_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.pulse_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GaugeUniverse.pulse_same_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26877 MB, largest Lean process 5907 MB, 4 s compiling, done
