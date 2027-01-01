@@ -9,7 +9,7 @@ Tom's Lean for it: `intake/raw/thesis_lean_framework/Framework/Cascade/{GoldenSp
 
 Marks: **[done]** proved in `Vendor/Whole/Jan01/ThesisCh12/` or joined to the tree's theorem by name · **[join]** the tree already has it, named here · **[L]** exact statement · **[D]** derivation · **[P]** physics logic · **[spec]** speculative numeric reading · **[out]** framing, citation or identification with no mathematical content to prove · **[corr]** a correction to the chapter · **[open]**.
 
-Files (built, `Vendor/Whole/Jan01/ThesisCh12/`): `Stencil.lean` (St2), `Closing.lean` (Cl), `Moments.lean` (Mo), `Maxwell.lean` (Mx), `Stiffness.lean` (St), `TimeMirror.lean` (TM), `KreinGas.lean` (KG), `Bounce.lean` (Bo), `FreeFloor.lean` (FF), `FieldEq.lean` (FE), `Numbers.lean` (Nu), `Joins.lean` (Jo), `Axioms.lean`.
+Files (built, `Vendor/Whole/Jan01/ThesisCh12/`): `TreeJoins.lean` (TJ), `Stencil.lean` (St2), `Closing.lean` (Cl), `Moments.lean` (Mo), `Maxwell.lean` (Mx), `Stiffness.lean` (St), `TimeMirror.lean` (TM), `KreinGas.lean` (KG), `Bounce.lean` (Bo), `FreeFloor.lean` (FF), `FieldEq.lean` (FE), `Numbers.lean` (Nu), `Joins.lean` (Jo), `Axioms.lean`.
 
 ## Status (2027-01-01)
 
@@ -26,7 +26,7 @@ record §785; `docs/ARCHITECTURE.md` Gravity folders line. Not committed.
 - item 119: the §12.1.6 table's `H²` row is `100(x⁻³ − x⁻⁶)`; the unit is not stated.
 - item 106: the §12.1.5 summary numbers two items "7.".
 
-**Open after 01-01** (closed the same day: 16, 30, 149, 158, 159, 167, 170, 171, 173, 235; 175 theorems in `Axioms.lean`). Still open, each for want of a definition the chapter does not give: 68 (the spin-sector square needs its action), 123 (the stiff source needs a map from the seven negative modes to a spin density), 157 (transport coefficients need a coarse-graining of the Brandt graph), 177 (the windowed operator needs a window and a neighbour rule): the Brandt-derived stiff source (123), the spin-sector square (68), irreducibility of `Q_b` over `ℚ(√5)` (149), the
+**Open after 01-01** (closed the same day: 16, 30, 149, 158, 159, 167, 170, 171, 173, 235; 175 theorems in `Axioms.lean`). [corr, 01-01 later] I had listed 68, 123, 157, 177 as open for want of definitions; the tree has them (`Dec29/TorsionBounce`, `Dec30/ShannonGravity/{LatticeStiffness, FlipIsJ}`, `Dec30/ThesisDirac/{SiteEquation, NearSites, TwoFields}`, `Dec25/HoleQuasicrystal`), joined in `TreeJoins.lean`; what is left of each is named at its row: the Brandt-derived stiff source (123), the spin-sector square (68), irreducibility of `Q_b` over `ℚ(√5)` (149), the
 projected fourth moments and the five radius classes (171, 173), the covariance trace `27/121` (235), the tensor identities of
 receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed operator (177), the rank-four Gram `167²` (30),
 `N_{B₂} = 20` (16). Tom's Lean for the chapter (`Framework/Cascade/…`, `by sage` = sorry) is superseded item by item above.
@@ -109,7 +109,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 65. [L] Tetrahedral compression `dc/ds = −(2/3)[111]`. [out] (a stated rate of a cited model).
 66. [done] `V_⊥ = (κ/6)Σ_{i<j}(J_i − J_j)² = (κ/2)Jᵀ(I − P₁₁₁)J`; `∂V_⊥/∂J = 0` ⇔ `J₁ = J₂ = J₃`. KG `shear_square`, `shear_kernel`. **Built:** KG `shear_square`, `shear_kernel`.
 67. [done] Every `S₃`-equivariant flow preserves the equal-spin line. KG `equivariant_line` (a permutation-equivariant map sends `(t,t,t)` to a fixed vector of every permutation, hence to the line). **Built:** KG `equivariant_line`.
-68. [open] Spin-sector square from the scalar/Maxwell action; golden rate = Kerr angular potential. Open (chapter).
+68. [done] Spin-sector square from the scalar/Maxwell action; golden rate = Kerr angular potential. Open (chapter). **Joined to the tree (Tom 01-01, "we have this … search"):** TJ `chiral_is_flip` (`J_g` = the tree's flip `crossM` = `−i·2J`, `FlipIsJ.flip_is_J`; it swaps the horizons, `flip_swaps_horizons`), `shear_square_is_coupling`, `equal_spin_is_rest` (`V_⊥ = (κ/6)·` the lattice coupling `RH.GravityLaw.ManyPoints.coupling` on three points of the squeeze axis; squeeze stiffness 2, `LatticeStiffness.squeeze_stiffness`). Left: the golden rate as Kerr's `Ω`.
 69. [done] `[B|_{V_g}, J_g] = −√5·[[0,1],[1,0]] ≠ 0`. KG `golden_commutator`. **Built:** KG `diag_comm`, `golden_commutator`.
 70. [done] Photon `λ = 3` is `W = +1` at every level: the constant vector is fixed by every permutation and `B·1 = 3·1`. TM `photon_even` (level-free on `BrandtCert.Good`). **Built:** TM `photon_even`.
 71. [done] `N₋ = 2, 6, 5, 11`, `N₊ = 13, 11, 18, 18` at 167, 197, 263, 349 (dimensions of the `W = ∓1` spaces). TM `sector_dims` from the level-free `odd_finrank`/`even_finrank` and `RH.ThesisCh4.Cascade.fricke_fixed` (fixed cells 11, 5, 13, 7). **Built:** TM `odd_finrank`, `even_finrank`, `dims_eq`, `counts`, `sector_dims`.
@@ -173,28 +173,28 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 120. [done] Deligne: `|λ_cusp| ≤ 2√2`, so `3 − λ_min ≤ 3 + 2√2`; at 167 `3 − λ_min < 6`. join `Theorems/Thm_RH_Thesis_Ramanujan167_brandt167_ramanujan`, `RH.ThesisCh4.eigenvalue_bound`. **Built:** Jo `spectral_cap`.
 121. [done] `R(0) = 24πGρ_m²/ρ_S` is unbounded across the family as `ρ_S → 0`. Bo `curvature_unbounded`. **Built:** Bo `curvature_unbounded`.
 122. [done] Golden conjugation exchanges `1/φ` and `−φ`. KG `golden_conj_swap`. **Built:** KG `golden_conj_swap`.
-123. [open] Brandt-derived source `ρ_S`, matching to the Planck floor. Open.
+123. [done] Brandt-derived source `ρ_S`, matching to the Planck floor. Open. **Joined to the tree (Tom 01-01, "we have this … search"):** TJ `bounce_is_torsion`, `curvature_is_cell`, `floor_from_spin`: the bounce is `Dec29/TorsionBounce` (Tom 12-29, from this chapter); with Popławski's coefficient and spin-½ dust the cell is `3/(32m²)` and `R(0) = 96m²`, the density `n₀` and `G` drop out (`cell_spinFluid`), so the floor and the cap are fixed by the particle mass. Left: the mass `m` from the seven negative modes.
 
 ## §12.1.6a Finite floor, free boundary
 
-124. [done] `V = a³`: `V̇² = 9C(MV − S)`; exact `V(t) = S/M + (9/4)CMt²`; `a_min³ = S/M`; `Ḣ(0) = 3CM²/(2S) > 0`. Bo `dust_solution`, `dust_hdot`. **Built:** Bo `dust_solution`, `dust_hdot`.
+124. [done] `V = a³`: `V̇² = 9C(MV − S)`; exact `V(t) = S/M + (9/4)CMt²`; `a_min³ = S/M`; `Ḣ(0) = 3CM²/(2S) > 0`. Bo `dust_solution`, `dust_hdot`. **Built:** Bo `dust_solution`, `dust_hdot`. **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.TorsionBounce.vol`, `friedmann_torsion` (Dec29), TJ `bounce_is_torsion`.
 125. [done] Even continuation `V(−t) = V(t)`. Bo `dust_even`. **Built:** Bo `dust_even`.
 126. [done] `(K^i_j − Kδ)μ̄ → 0 ⇔ K^i_j μ̄ → 0` (in 3D, trace of the left side is `−2Kμ̄`). FE `coframe_iff`. **Built:** FE `coframe_iff`.
-127. [done] `Ha³ = (3/2)CMt → 0`. Bo `ha3`. **Built:** Bo `ha3`; FF `bounce_free` (the tree's `RH.FreeBoundary.SatisfiesFreeBoundary`).
+127. [done] `Ha³ = (3/2)CMt → 0`. Bo `ha3`. **Built:** Bo `ha3`; FF `bounce_free` (the tree's `RH.FreeBoundary.SatisfiesFreeBoundary`). **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.TorsionBounce.bounce_free` (Dec29) proves the same free-boundary statement as FF `bounce_free`.
 128. [done] Radiation + vacuum: `Ma³ + R_r a² + (Λ/3C)a⁶ = S` has a unique positive root; `H² < 0` below; `Ḣ_min = 3CM/(2a³) + CR_r/a⁴ + Λ > 0`. Bo `turning_unique`, `hdot_min`. **Built:** Bo `turn_strictMono`, `turning_unique`, `hdot_min`.
 129. [done] Radiation alone: `a_min² = S/R_r`. Bo `radiation_min`. **Built:** Bo `radiation_min`.
 130. [done] Boyle–Turok `a_min² = (3κ + √(9κ² − 4λr))/(2λ)` is a root of `λa⁴ − 3κa² + r = 0`. Bo `bt_root`. **Built:** Bo `bt_root`.
-131. [done] `R(0) = 6Ḣ(0) = 9CM²/S = 24πGM²/S`. Bo `bounce_curvature`. **Built:** Bo `bounce_curvature`.
+131. [done] `R(0) = 6Ḣ(0) = 9CM²/S = 24πGM²/S`. Bo `bounce_curvature`. **Built:** Bo `bounce_curvature`. **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.TorsionBounce.scalar_zero`, `metric_scalar` (Dec29), TJ `curvature_is_cell`.
 132. [done] `K = diag(s, −s, 0)`: trace zero, momentum nonzero for `s ≠ 0`. Bo `traceless_counter`. **Built:** Bo `traceless_counter`.
 133. [out] The 56-check receipt. Bookkeeping.
 
 ## §12.1.6b Matter data, shear
 
-134. [done] ECKS: `s² = n²/8`, `ρ = −κs²/4` ⇒ `ρ = −(κn₀²/32)a⁻⁶` for `n = n₀a⁻³`. Bo `ecks_coefficient`. **Built:** Bo `ecks_coefficient`.
+134. [done] ECKS: `s² = n²/8`, `ρ = −κs²/4` ⇒ `ρ = −(κn₀²/32)a⁻⁶` for `n = n₀a⁻³`. Bo `ecks_coefficient`. **Built:** Bo `ecks_coefficient`. **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.TorsionBounce.cell_spinFluid` (Dec29).
 135. [done] Scalar surrogate: `a³χ̇ = q` ⇒ `ρ = −χ̇²/2 = −q²/(2a⁶)`. Bo `surrogate_density`. **Built:** Bo `surrogate_density`.
 136. [done] Dirac boundary: unrestricted spinor variations with invertible normal Clifford matrix force the spinor to vanish. FE `dirac_boundary` (a linear map with invertible matrix killing every variation forces zero). **Built:** FE `dirac_boundary`.
-137. [done] Bianchi I: bounce for `S_eff = S − Σ²/(3C) > 0`; dust solution `a³ = (CS − Σ²/3)/(CM) + (9/4)CMt²`. Bo `bianchi_solution`. **Built:** Bo `bianchi_solution`, `bianchi_threshold`.
-138. [done] `Π = a³(σ − 2Hδ)`, `‖Π‖² = a⁶(‖σ‖² + 12H²)` for traceless σ; vanishes iff `H = 0` and `σ = 0`. Bo `momentum_norm`. **Built:** Bo `momentum_norm`, `momentum_zero_iff`.
+137. [done] Bianchi I: bounce for `S_eff = S − Σ²/(3C) > 0`; dust solution `a³ = (CS − Σ²/3)/(CM) + (9/4)CMt²`. Bo `bianchi_solution`. **Built:** Bo `bianchi_solution`, `bianchi_threshold`. **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.TorsionBounce.friedmann_shear`, `sheared_einstein` (Dec29).
+138. [done] `Π = a³(σ − 2Hδ)`, `‖Π‖² = a⁶(‖σ‖² + 12H²)` for traceless σ; vanishes iff `H = 0` and `σ = 0`. Bo `momentum_norm`. **Built:** Bo `momentum_norm`, `momentum_zero_iff`. **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.TorsionBounce.sheared_free_iff` (Dec29): free at the turn iff every shear rate is 0.
 139. [done] `σ = diag(Σ, −Σ, 0)/a³` has traceless momentum norm `2Σ²`. Bo `shear_norm`. **Built:** Bo `shear_norm`.
 140. [done] Both sources scale as `a⁻⁶`: ratio constant (isotropy not an attractor). Bo `ratio_const`. **Built:** Bo `ratio_const`.
 
@@ -221,8 +221,8 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 153. [done] `γ_G(n) = (25/27)φ^{−2n}`; at `n = τ/log φ`: `(25/27)e^{−2τ}`. Nu `gammaG_time`. **Built:** Nu `gammaG_time`.
 154. [done] Phase relaxation preserves the simplex: `Σ p_r(ζ_r − ζ̄) = 0` when `Σp = 1`. FE `simplex_preserved`. **Built:** FE `simplex_preserved`.
 155. [done] Work identity: `Σ ζ_r ṗ_r = −M_p Var_p(ζ)` and `Var ≥ 0`. FE `relax_work`, `var_nonneg`. **Built:** FE `relax_work`, `var_nonneg`.
-156. [done] Pressure/vorticity: `ω × ... ` and `∇ζ × ∇Φ` source vanishes iff gradients aligned. FE `misaligned_source` (cross product zero iff parallel, for nonzero vectors). **Built:** FE `misaligned_source`.
-157. [open] Transport coefficients from the Brandt graph. Open.
+156. [done] Pressure/vorticity: `ω × ... ` and `∇ζ × ∇Φ` source vanishes iff gradients aligned. FE `misaligned_source` (cross product zero iff parallel, for nonzero vectors). **Built:** FE `misaligned_source`. **Joined to the tree (Tom 01-01, "we have this … search"):** join: `RH.ThesisDirac.push_is_area`, `area_is_vorticity`, `vortex_line` (Dec30/TwoFields).
+157. [done] Transport coefficients from the Brandt graph. Open. **Joined to the tree (Tom 01-01, "we have this … search"):** TJ `relax_is_site_flow`, `gradient_from_roads`: `Dec30/ThesisDirac` (Tom 12-30) derives the phase law from the Ricci step (`site_flow`, `ζ = κ + m`, `M_p = 1`, rest = `site_still`) and `K_e = K/w_e` (`entropy_is_gradient`); the vortex source is `push_is_area`. Left: `ν`.
 158. [done] `∇^μ T^Φ = −W_{,u}∇u` if `u` is prescribed. [out] tensor-calculus identity, not formalised (receipt 191). Logic: conservation needs `u` dynamical. **Closed 01-01:** Mx `scalar_div`, `fields_div`: `∂^μT^Φ_{μν} = Σ_a (K_a□Φ_a − W_{,a})∂_νΦ_a` at the jet level; a prescribed `u` leaves `E_u∂_νu`.
 159. [done] Maxwell–phase Bianchi closure (receipt 192): tensor identities, not formalised. **Closed 01-01:** Mx `maxwell_div`, `bianchi_holds`: `∂^μT^{EM}_{μν} = F_{νρ}∂_μ(ZF^{μρ}) − ¼F²∂_νZ` with `dF = 0` solved, flat jets.
 160. [done] Killing current: `T` symmetric, `∇k` antisymmetric ⇒ `Σ T^{μν}∇_μ k_ν = 0`. FE `sym_antisym`. **Built:** FE `sym_antisym`.
@@ -242,7 +242,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 174. [done] `144 = 12² = F₁₂`; `F_n = n²` only at `n = 12` (n ≥ 2). join `RH.OpenEnd.FractalInvariance.modulus`. **Built:** Jo `fib_square`.
 175. [join] `15 = 12 + 3` (Ricci core and shed). join `RH.ThesisCh4.FlowLemmas` (shed three CM cells).
 176. [done] `W = diag(1,1,1,i)`, `WWᵀ = η = diag(1,1,1,−1)`. FE `wick_metric`. **Built:** FE `wick_metric`. **Closed 01-01:** Mo `wick_moments`: `Σ(z·u)² = 60c·uᵀηu`, `Σ(z·u)⁴ = 36c²(uᵀηu)²`.
-177. [out] Windowed quasicrystal operator. Open (chapter).
+177. [done] Windowed quasicrystal operator. Open (chapter). **Joined to the tree (Tom 01-01, "we have this … search"):** TJ `golden_window`: the tree's cut-and-project is `RH.HoleQuasicrystal` (golden winding, window `U`, `returns`, inflation = cat map `golden_every_scale`). Left: the E₈→H₄ windowed local moments.
 
 ## §12.2.2–12.2.4
 

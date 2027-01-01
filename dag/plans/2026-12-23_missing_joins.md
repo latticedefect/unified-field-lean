@@ -19508,6 +19508,15 @@ polarising the quartic; odd sums vanish by `r ↦ −r`). `Maxwell.lean`: the pe
 Left: 68, 123, 157, 177, each needing a definition the chapter does not give (action of the spin sector; map from the seven negative
 modes to a spin density; coarse-graining of the Brandt graph; window and neighbour rule).
 
+**Third pass (Tom 01-01, "we have this on the open … search, we have stiffness", "and the Frobenius swap").** `TreeJoins.lean`: the
+bounce of §12.1.6–6b is `Dec29/TorsionBounce` (built from this chapter on 12-29; `bounce_is_torsion`, `curvature_is_cell`), and with
+Popławski's spin fluid the floor is `Δ = 3/(32m²)`, `R(0) = 96m²`, independent of `n₀` and `G` (`floor_from_spin`, 123); the chiral
+generator `J_g` is the tree's flip `crossM = −i·2J` that swaps the horizons (`chiral_is_flip`, 68) and the spin-sector square is the
+lattice coupling on three points of the squeeze axis (`shear_square_is_coupling`, 68); the phase law and the gradient coefficients are
+`Dec30/ThesisDirac`'s `site_flow` (`M_p = 1`, `ζ = κ + m`) and `entropy_is_gradient` (`K_e = K/w_e`) (`relax_is_site_flow`, 157); the
+window is `HoleQuasicrystal`'s golden winding (`golden_window`, 177). Left: `m` from the modes, Kerr's `Ω` as the golden rate, `ν`, the
+E₈→H₄ windowed moments.
+
 ## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
 
 Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".

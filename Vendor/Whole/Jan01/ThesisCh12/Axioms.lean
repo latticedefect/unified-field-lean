@@ -6,6 +6,7 @@ import Vendor.Whole.Jan01.ThesisCh12.Numbers
 import Vendor.Whole.Jan01.ThesisCh12.Joins
 import Vendor.Whole.Jan01.ThesisCh12.FreeFloor
 import Vendor.Whole.Jan01.ThesisCh12.Stiffness
+import Vendor.Whole.Jan01.ThesisCh12.TreeJoins
 import Vendor.Whole.Jan01.ThesisCh12.Stencil
 import Vendor.Whole.Jan01.ThesisCh12.Maxwell
 import Vendor.Whole.Jan01.ThesisCh12.Moments
@@ -188,3 +189,13 @@ import Vendor.Whole.Jan01.ThesisCh12.Closing
 #print axioms RH.ThesisCh12.Stencil.RS_le
 #print axioms RH.ThesisCh12.Stencil.hessian_remainder
 #print axioms RH.ThesisCh12.Maxwell.ps_div
+#print axioms RH.ThesisCh12.TreeJoins.bounce_is_torsion
+#print axioms RH.ThesisCh12.TreeJoins.curvature_is_cell
+#print axioms RH.ThesisCh12.TreeJoins.floor_from_spin
+#print axioms RH.ThesisCh12.TreeJoins.chiral_is_flip
+#print axioms RH.ThesisCh12.TreeJoins.gap_axis
+#print axioms RH.ThesisCh12.TreeJoins.shear_square_is_coupling
+#print axioms RH.ThesisCh12.TreeJoins.equal_spin_is_rest
+#print axioms RH.ThesisCh12.TreeJoins.golden_window
+#print axioms RH.ThesisCh12.TreeJoins.relax_is_site_flow
+#print axioms RH.ThesisCh12.TreeJoins.gradient_from_roads

@@ -17013,6 +17013,7 @@ import Vendor.Whole.Jan01.ThesisCh12.FieldEq
 import Vendor.Whole.Jan01.ThesisCh12.Numbers
 import Vendor.Whole.Jan01.ThesisCh12.Joins
 import Vendor.Whole.Jan01.ThesisCh12.Stiffness
+import Vendor.Whole.Jan01.ThesisCh12.TreeJoins
 import Vendor.Whole.Jan01.ThesisCh12.Stencil
 import Vendor.Whole.Jan01.ThesisCh12.Maxwell
 import Vendor.Whole.Jan01.ThesisCh12.Moments
