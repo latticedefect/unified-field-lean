@@ -18423,6 +18423,30 @@ Tom, 2026-12-31: "chase arekelov theory".
 
 **Lattices** (same file). `arDeg L = −log covol L`. `seat_degree`: the seat of `L` on the loop of `p` has renormalised degree `arDeg L` mod `log p`. `rung_degree`: the rung with legs `V` has `arDeg (L ∩ L') = arDeg L − Σ_{v ∈ V} ℓ(v)`, from `log_covolume_common` (Map) and `degree_eq_length` (Legs). gln's `Degrees` (line 10603) is the same degree for hermitian bundles, `deg = vol − ht`, with slopes; the tree has no slope filtration of its own.
 
+
+## 722. Thesis chapter 9 (September text) joined: the floor `(√q − 1)²` on the tree's four level-167 certificates, the composite Hecke steps as graphs, `T₂₈ = 1 + 2T₂` on the golden plane, 2026-12-31
+
+Tom, 2026-12-31: chapter 9 mined as chapters 4–7 ("the agent who read it does it", "join in Lean before certificates").
+
+**Lean.** `Vendor/Whole/Dec31/ThesisCh9/{Gap, Condensates, Graphs, QED, Continuum, Axioms}.lean`, 88 theorems in `Axioms.lean`, standard axioms, no hypothesis. Work list `dag/plans/2026-12-31_thesis_ch9_lean_todo.md` (213 items, 114 done, 12 corrections).
+
+**Used by name.** `YangMills.level167_two_ramanujan`, `level167_three_ramanujan`, `YangMills.Ramanujan167.level167q5_ramanujan`, `level167q7_ramanujan`, `brandt167q5_balance`; `RH.ThesisCh9.val_le`, `floor_eq`, `tower_gap`, `chord_sq_int_iff`, `primeFactors_window`, `fractions_within`, `sigma_degrees`, `pair_decouple`, `fcc_shells`; `RH.SerreLaw.walks_two`, `walks_four`, `walks_six_two`, `walks_eight_two`; `RH.ThesisCh4.HeckeLadder.OnGolden`, `golden_hecke_table`, `weyl_ricci_table`; `RH.Thesis.Framework.Brandt.B167, B3_167, B4_167, B5_167, B7_167, B14_167, B15_167`, `t14_eq_t2_mul_t7`, `t15_eq_t3_mul_t5`, `golden_composites`, `p3b_is_beta0`, `p5b_is_dimF4`; `RH.ThesisCh5.HeckeTable.hecke_traces`, `hecke_six_traces`, `tower_walks`; `RH.Thesis.Framework.Constants.NB₆_eq`; `RH.FibSquares.square_closure`; `RH.ZetaLadder.riemannZeta_neg_odd_values`; `RH.Connect.CoxeterFrobenius.trace_59`; `RH.ThesisCh4.stationary`; the certificates `c167, c197, c263, c349`.
+
+**The argument.**
+- **The gap is the tree's certificates.** Tom's `four_condensates_gapped` was an integer identity; here every cusp value `λ` of the tree's `B_q(167)`, `q = 2, 3, 5, 7`, has `(q + 1) − λ ≥ (√q − 1)²` (`gap_of_ramanujan` from `val_le`), the floors strictly increasing in `q` (`gap_strict_mono`). Along the tower at every prime the floor holds and is sharp (`tower_floor` = `tower_gap`), the chapter's "vertical-tower limit", and the limit tree's moments at `ℓ = 2` are `3, 15, 87, 543` (`tree_moments_two`).
+- **The forces as step lengths.** On the tree's matrices, `T₁₂ = T₄T₃`, `T₂₈ = T₄T₇`, `T₆₀ = T₁₂T₅`, `T₂₁₀ = T₁₄T₁₅ = T₂T₇T₃T₅` (kernel-checked), with traces `30, 72, 172, 560`, degrees `σ₁(n) = 28, 56, 168, 576`, shells `[12, 2]`, `[11, 3]`, `[14]`; `T₆₀`, `T₂₁₀` have every entry positive. Diameters of `T₂, T₃, T₅, T₇`: `5, 5, 4, 3`.
+- **`T₂₈ = 1 + 2T₂` on the golden plane**, so `T₂₈² = 5` there: the golden eigenvalues of the step at the FCC's empty shell `d² = 28` are exactly `±√5`, the golden field's discriminant (`t28_golden`, `t28_sq_golden`). `T₅ = −1` and `T₇ = −2 + T₂` there (`t5_golden`, `t7_golden`).
+- **The harmonic cap.** `Σ_{l ≤ L}(2l + 1) = (L + 1)²`, `= 144 ⇔ L = 11`, with `144 = NB₆` and Cohn's theorem; the `A₂` count `6` at `l = 3, 6, 7, 9, 10, 11` computed by the octahedral character formula (`a2_count`).
+- **Tom's integers under his names**: `trBSquared*`, `vacuum_impedance_*`, `pair_traces` (`22, 22, 16, 16`), `c3_*`, `beta*`, `magic_*` (`20 = tr T₄`, `50 = tr B₂²`, `89 = tr B₂(349)²`), `e197_at_71` (`a₇₁ = 8`, `a₇₁² − 71 = −7`, new).
+
+**Corrections to the chapter** (built): diameters of `T₃, T₅`; every pair of forces needs three steps, not two with gravity (`pairs_need_three`); the golden values `5.854, 0.854` of `T₂₈` are mis-paired, only `±√5`; the shed's edge counts do not reproduce; `σ₁(30) = σ₁(46) = 72` (the ladder column is `σ₁(d²)`) and `T₆₀` has no zero entry; `2 − φ = 1/φ² ≠ 1/φ³`; the orbit subtractions omit `121`; `ζ(−9) = −1/132` brings 11 into the Bernoulli denominators; `41, 53, 59` are convergent denominators that are not `{2, 3, 5}`-smooth; ramification does not force `a₅ ∈ ℤ`; the gravity shift is `−2`, not `−q`; the seventh "blocked" mode is named two ways (monopole / `[111]` time mode).
+
+**What it teaches.** The chapter's four forces are one set of fifteen supersingular classes walked with four step lengths. The gap that every one of them keeps is the certificate of Deligne's bound at 167, the same floor the tower keeps at every level; and composing steps does not create new physics on the golden pair: `T₂₈` is `1 + 2T₂`, whose square is the discriminant `5`.
+
+**The composite bound** (`CompositeBound.lean`, second pass): the four certificates are norm bounds on the mean-zero observables, each step keeps that space and is self-adjoint for the masses, so products multiply the bounds and the square step `T_{q²} = T_q² − q` has `9q²`: `‖T_n u‖² ≤ d(n)² n ‖u‖²` at `n = 4, 12, 28, 60, 210` (`composite_bounds`), i.e. `|λ| ≤ d(n)√n` off the photon (`eigen_bound`). **The fence post at the level** (`FencePost167.lean`): the Frobenius of `𝔽₁₆₇²/𝔽₁₆₇`, the Brandt operator at the ramified prime, is `−1` on the golden plane, so `a₁₆₇ = −1` (`frobenius_golden`).
+
+**Not here.** The golden `a_q` at `109 … 1021` (data: Tom's receipt 163, `compute/receipts/2026-10-30_icosian_167/`). `tr B₅²` at the lepton levels is closed by Eichler's trace formula, join 807. Every glueball, coupling, nuclear and QED match stays a speculative reading.
+
 ## 723. Thesis chapter 7, third pass: orbit-b's walk count, the core's Krein balance, the flip orbits, the Hartnoll–Yang expansion, the era cylinders, 2026-12-31
 
 Tom: "okay let keep going on 7". File `Dec31/ThesisCh7/Remaining.lean` (`RH.ThesisCh7.Remaining`); `Axioms.lean` now prints 231 theorems, all standard. Work list `dag/plans/2026-12-31_thesis_ch7_lean_todo.md`, items 55, 130, 141, 142, 175, 212, 245.
@@ -19717,3 +19741,26 @@ in `Axioms.lean`, standard):
 What it teaches: `Δ` and `E₁₂` are the matter and the light of one step of degree `p¹¹ + 1` at every prime. The cusp form is a universe that never turns, strictly,
 because `p¹¹` is not a square; the Eisenstein series is the one that recollapses, at the rapidity that is the mass of the cusp form's poles; and the Satake angle is
 the shape of the cusp form's time torus. With `RH.GLnGalois.satoTate_of_gln` these curvatures follow the semicircle law over the primes. LIVE_PROOF §§1–4 unchanged.
+
+## 807. Eichler's trace formula at prime level, proved: `Tr B(m) = Σ_{s² ≤ 4m} H_p(4m − s²)` on FLT's class set, with Eichler's embedding theorem and the mass formula, 2027-01-01
+
+Tom, 2027-01-01: "Prove the formula" (after "search the tree for Eichler's trace formula at prime level": in Lean it was proved only at `m = 2, 4`, level by level, `HeckeTwoTrace`; computed in `latch_levels/trace_coins.py` and `compute/receipts/2026-12-14_cm_corners`; an `axiom` in the thesis intake).
+
+**Lean.** `Vendor/Whole/Jan01/EichlerTrace/` (40 files, 9 831 lines), `Axioms.lean`: 18 main theorems, standard axioms, no hypothesis. Plan and parts: `dag/plans/2027-01-01_eichler_trace_formula.md`.
+
+**The theorems** (namespace `RH.EichlerTrace`; `B` the definite quaternion algebra over ℚ ramified exactly at `p ≥ 5`, `Λ` any maximal order, FLT's `ClassSet`, `classSetHeckeMatrix`, `primeHeckeSet`):
+- `eichler_trace_formula`: `Σ_i #{γ ∈ O_i : nrd γ = m}/|O_i^×| = Σ_{s² ≤ 4m} H_p(4m − s²)` for every `m ≥ 1`, with Gross's `H_p` computable (`hurwitzP`, the reduced forms of `RH.Gross23.hurwitz12` weighted by `(1 − {O/p})/2` and `1/u`, the case `p ∣ f` right).
+- `brandt_trace`: `Tr B(ℓ) = Σ_s H_p(4ℓ − s²)` for every prime `ℓ`; `card_classSet`: `h = Σ_s H_p(4 − s²)`; `brandt_trace_sq`: `Tr B(ℓ)² = T(ℓ²) + ℓh`.
+- `mass_formula`: `Σ_i 1/|O_i^×| = (p − 1)/24` at every `p ≥ 5` (the tree had it at 41, 83, 167 by certificate), so `RH.GluedGenus.mass (brandtGenus Λ) = eichlerMass 1 p`.
+- `sum_condEmbeddingCount_eq_classGroup`: **Eichler's embedding theorem**, `Σ_i m(O_e, O_i; O_i^×) = (1 − {O_e/p}) #Pic(O_e)` for every order, on FLT's `condEmbeddingCount`.
+- `card_classGroup_quadOrder`: **Gauss's correspondence for every imaginary quadratic order**, `#ClassGroup(quadOrder e)` = the primitive reduced forms of discriminant `−e`.
+- `exists_quadraticDatum`: `ℚ(√−e)` embeds in `B` when `p` does not split (FLT's Hasse–Minkowski for the pure norm, generalising the tree's `Rat.exists_ternary_eq_neg_prime_of_forall_padic_isotropic` of Ogg's `√−p`).
+- `trace_B5_sq_levels` (`Lepton.lean`): `Tr B(5)² = 136, 124, 178, 200` at `167, 197, 263, 349` for every maximal order: thesis ch. 9 item 148 closed (the chapter's numbers; `+1 = 137` only at 167).
+
+**Used by name.** FLT: `ClassSet`, `classSetHeckeMatrix`, `primeHeckeSet`, `heckeKernel`, `EmbeddingDatum`, `condEmbeddingCount`, `classWeight`, `IsMaximalOrder.mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit`, `IsEichlerOrder.exists_ringEquiv_mem_localBox_iff_of_notMem`, the RamMaxIdele API, `QuadraticForm.exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real`, Čerednik–Drinfeld `exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring`, `ModularCurve.card_eq_ssCountFormula_of_ssPlaces`. The tree: `RH.OggTheorem` (`DeuringEichlerLocal`: `hasUnitColPair_of`, `exists_eq_smul_add_smul_mul_mul`, colPair lemmas; `Root.skolem`), `RH.CdData`, `RH.CdBalance`, `RH.CMCorners` (`hurwitz167`, `eichlerSum`, `traceRange`), `RH.Gross23.hurwitz12`, `RH.HurwitzP2` (reduction of forms), `BrandtCommute` (`K1a.mul_apply_eq`), `HeckeMatch.mem_finiteIdeleStabilizer_iff_of_isOrder`, `PastExtremal.TraceBound.nuTwo_one`/`nuThree_one`.
+
+**The argument.** Part A: the diagonal Brandt entry is `#{γ ∈ O_x : nrd γ = ℓ}/|O_x^×|` (an explicit bijection of Hecke cosets with norm-ℓ elements modulo units). B: sort the elements by trace; `s² = 4m` gives scalars; the rest by conductor, orbit–stabilizer with stabilizer `2u`. D: Eichler's theorem by Skolem–Noether, the double cosets `K^× \ X_f / Λ̂^×`, transitivity at split places (D1) and the count `1 − {O/p}` at the ramified place (D2), the idelic Picard group, Gauss (D4). C: the mass from `h` (Čerednik–Drinfeld count) minus the elliptic terms at `m = 1`. E: the computable side and the values. F: `B(ℓ)² = B(ℓ²) + ℓ` as a lattice count.
+
+**What it teaches.** A Brandt trace is a count of quadratic orders with multiplicity their class number, weighted by whether `p` is inert in them: the coin of each CM order at the letter `p`. What makes the network at `p` is which imaginary quadratic fields do not split at `p`.
+
+**Not here.** The link `classSetHeckeMatrix` ↔ `ssHeckeMatrixC` at level `p` is the tree's `HeckeJoin` (one input (G) there); the formula is stated on the class set. The golden `a_q` at large `q` (ch. 9 item 181) is not a trace and is not given by it.

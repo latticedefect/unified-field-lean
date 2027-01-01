@@ -16859,6 +16859,14 @@ import Vendor.Whole.Dec31.ThesisCh7.Kohnen
 import Vendor.Whole.Dec31.ThesisCh7.H167
 import Vendor.Whole.Dec31.ThesisCh7.Closing
 import Vendor.Whole.Dec31.ThesisCh7.Axioms
+import Vendor.Whole.Dec31.ThesisCh9.Gap
+import Vendor.Whole.Dec31.ThesisCh9.Condensates
+import Vendor.Whole.Dec31.ThesisCh9.Graphs
+import Vendor.Whole.Dec31.ThesisCh9.QED
+import Vendor.Whole.Dec31.ThesisCh9.Continuum
+import Vendor.Whole.Dec31.ThesisCh9.CompositeBound
+import Vendor.Whole.Dec31.ThesisCh9.FencePost167
+import Vendor.Whole.Dec31.ThesisCh9.Axioms
 import Vendor.Whole.Dec31.VacuumCensorship.Axioms
 import Vendor.Whole.Dec31.SixBodies.SixBodies
 import Vendor.Whole.Dec31.FluidBreakdown.FluidBreakdown
@@ -16979,3 +16987,7 @@ import Vendor.Whole.Jan01.BoundaryPoisson.BoundaryUnique
 import Vendor.Whole.Jan01.BoundaryPoisson.HeightZeta
 import Vendor.Whole.Jan01.BoundaryPoisson.F4Reflections
 import Vendor.Whole.Jan01.BoundaryPoisson.DeltaTwo
+import Vendor.Whole.Jan01.EichlerTrace.Assembly
+import Vendor.Whole.Jan01.EichlerTrace.PartC
+import Vendor.Whole.Jan01.EichlerTrace.Lepton
+import Vendor.Whole.Jan01.EichlerTrace.Axioms
