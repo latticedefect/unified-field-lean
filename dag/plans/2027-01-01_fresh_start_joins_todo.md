@@ -27,7 +27,7 @@ The ledger of the reading is `2027-01-01_fresh_start_second_reading.md`.
 8. [done, join 894: `JitterbugSprings`] Springs on the jitterbug: Poisson's ratio `1/3` at the cuboctahedron, `1/(d + 1)` on a 4-design (item 5; derivation chain §9.2.5).
 9. [done, join 894: `StrongCP`] Strong CP from reflection: `θ ∈ {0, π}` (item 7; derivation-chain work list item 12).
 10. [done, join 894: `HorizonFluid`] Damour's horizon fluid, `η/s = 1/4π` from Raychaudhuri (item 8).
-11. The equal-mass sunrise as the `X₁(6)` family (item 9).
+11. [built, join 917: `RH.Sunrise`] The equal-mass sunrise as the `X₁(6)` family (item 9).
 12. [partly done, join 894: genus 14 `GenusFourteen`, the two 168s `FanoFrames`, no rank-24 theta eigenform `ThetaNotEigen`] The small ones of item 10 (no rank-24 theta eigenform; A₂ modes not blocked; genus 14 iff `{167, 173, 181}`; Fano only in
     characteristic 2; the two 168s one; PG(m, 2); Knill–Laflamme empty; every split of E₈; su(3) Killing fields of the cell;
     ½(Bose ± Fermi); Kerr orbits at every spin; the jitterbug's volume; `Tr M = 1, Tr M² = −2`; no subfield of `ℚ(α)`).

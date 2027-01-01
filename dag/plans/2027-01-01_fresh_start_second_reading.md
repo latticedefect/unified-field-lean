@@ -64,7 +64,7 @@ and NB₆ = 144 = M₄(E₈).
    `P = κ/8π`, the relation `Σ′ + θΣ = −Pθ + ζθ² + 2ησ² + T` holds exactly for `η = 1/16π`, `ζ = −1/16π` and no other constants.
    With `S = A/4` (`entropy_quarter`) this gives `η/s = 1/4π`. Raychaudhuri stays a hypothesis, as in `penrose_focusing`. The tree
    has no viscosity or membrane statement.
-9. **The equal-mass sunrise is the `X₁(6)` family** (57:74, 58:160–168; reader F). `(a+b+c)(ab+bc+ca) = t·abc` maps to `y² = x³ +
+9. **[built: `RH.Sunrise.sunrise_is_X1_6`, with Laporta's `C₄` curve as the 2-isogenous quotient, join 917]** **The equal-mass sunrise is the `X₁(6)` family** (57:74, 58:160–168; reader F). `(a+b+c)(ab+bc+ca) = t·abc` maps to `y² = x³ +
    (t² − 6t − 3)x² + 16tx`, with a point `(4t, 4t(t − 1))` of order 6, and at `t = 1` (the electron's shell) the cubic is
    `(a+b)(b+c)(c+a)`. All checked in Sage. This is Bloch–Vanhove's fact. The factor `(t − 1)³(t − 9)` is also the extremal-Kerr
    orbit polynomial `(r² − 6Mr − 3M²)² − 64M³r` (checked), but no map joins the orbit and the loop.

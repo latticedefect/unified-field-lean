@@ -22242,3 +22242,34 @@ Tom, 1 January: "keep mining". `Vendor/Whole/Jan01/ChallengeJoins/Zeros.lean`, `
 
 **Proved.** `riemann_hypothesis` (their `EllipticCurveRiemannHypothesis`): for every elliptic curve over ℚ, `L(E, s)` is entire, equals `E.LSeries` right of `3/2`, and `Λ(s) = (√N/2π)^s Γ(s) L(s)` has `Λ(2 − s) = ±Λ(s)` and every zero on `Re s = 1`; from `RH.DensityFunctional.curveL_completion`, `curveL_eq_lSeries`, `completion_zero_re_eq_one`, with `completion_factor` for `(√N/2π)^s = N^(s/2)(2π)^(−s)`. `exists_absolute_real_zero_gap`, `dirichletRealZeroBound_proof` (their `SiegelZeros`): `c ≤ (1 − β) log q` with `c = ½ log 3`, since GRH (`RH.AlpogePortTargets.dirichletCriticalLine`) puts every real zero in `(0, 1)` at `½`. `LFunction_ne_zero_of_seven_eighths_lt_re` (their `DirichletSevenEighths`). **Triviality.** Each is a short corollary of what the tree had; the content is that OpenAI's statements are now theorems here in their words. The `ζ` case of 7/8 was already in (`Vendor/Nov05/Wire.lean`).
 
+
+## 917. The equal-mass sunrise is the curve of `X₁(6)`, singular at its Landau points, three lines on the electron's shell; Laporta's four-loop curve is its 2-isogenous quotient, 2027-01-01
+
+Tom: "build the sunrise X₁(6) join" (fresh_start 57:74, 58:156–168; ledger `2027-01-01_fresh_start_second_reading.md` item 9;
+joins to-do item 11), after "wasn't there a bunch of monster and feynemann diagrams in this and larportas C". The `C₄` curve is the
+October reading's (`intake/raw/thesis_other/QED_G2_THREAD.md`, "Where `f` lives"; the side session
+`intake/raw/research/side_sessions/local_17cd28db-…/m24_k3_2026-10-18.md`). `Vendor/Whole/Jan01/Sunrise/`, built through the queue,
+18 theorems on the standard axioms (six of them pure identities on `propext`, `Quot.sound` only).
+
+- **`sunrise_to_curve`**: the equal-mass sunrise's graph cubic `(a + b + c)(ab + bc + ca) = t·abc` (second Symanzik polynomial over
+  `m²`, `t = p²/m²`) maps to `E_t : y² = x³ + (t² − 6t − 3)x² + 16tx` by `x = −4U/c²`, `y = 4(a − b)U(a + c)(b + c)/(abc³)`.
+- **`curve_Δ`**, **`singular_iff`**: `Δ = 2¹² t²(t − 1)³(t − 9)`: singular exactly at `p² = 0`, at the three pseudo-thresholds, which
+  coincide at `p² = m²`, and at the threshold `p² = 9m²`. **`shell_three_lines`**: at `t = 1` the cubic is `(a + b)(b + c)(c + a)`.
+  **`threshold_node`**: at `t = 9` a node at `(1, 1, 1)`, quadratic part `(x − y)² + (y − z)² + (z − x)²`.
+- **`two_nsmul`**, **`three_nsmul`**, **`addOrderOf_six`**: `P = (4t, 4t(t − 1))`, `2P = (4, 4t − 4)`, `3P = (0, 0)`, order 6, over any
+  field with `2 ≠ 0`, `t ≠ 0, 1, 9`.
+- **`sunrisePair`**, **`sunrise_j`**: `(E_t, P)` as the FLT tree's `ModularCurve.Gamma0Pair 6`, a point of its level-6 moduli, with
+  `j = (t − 3)³(t³ − 9t² + 3t − 3)³/(t²(t − 1)³(t − 9))`. Units mod 6 are `±1`, so this is the point of `Y₁(6)`.
+- **`two_isogeny`**, `quotient_Δ`, `quotient_c₄`: the quotient `E'_t` by `3P`, `Δ = 2¹² t(t − 1)⁶(t − 9)²` (fibres `I₁, I₆, I₂, I₃` at
+  `0, 1, 9, ∞`). **`c4_to_quotient`**, **`quotient_to_c4`**: Laporta's four-loop curve `w² = b(b − 4)(b² − 2(s + 1)b + (s − 1)²)` is
+  birational to `E'_s` at the same `s`, over the base field. **`quotient_same_j`**: `E'_s` has the `j` of `E_{(s − 9)/(s − 1)}`.
+- **`sunrise_is_X1_6`**: the statement.
+
+**What it teaches.** The sunrise's elliptic curve is fixed by the diagram: its bad fibres are the thresholds, its 6-torsion makes it
+`X₁(6)`, it is three lines on the electron's shell, where three-loop QED has no elliptic function, and Laporta's four-loop elliptic
+constants live on the same curve one 2-isogeny away, with the shell and the threshold exchanged. The October session's two readings of
+the `C₄` curve, "2-isogenous at equal `s`" and "`j_C4(s) = j_BV((s − 9)/(s − 1))`", are both right, and both are now proved.
+
+**Not here.** That the maps are group homomorphisms; the sunrise integral as an elliptic dilogarithm on `E_t`; Laporta's constants
+as periods and L-values of `f = (η₁η₂η₃η₆)²` (the October numerics). The extremal-Kerr ISCO product `(r² − 6Mr − 3M²)² − 64M³r =
+(r − M)³(r − 9M)` factors like `Δ`; nothing joins them.
