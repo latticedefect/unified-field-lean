@@ -19729,6 +19729,18 @@ So gln's `h0`, `h1` and Harder–Narasimhan step are defined on the tree's latti
 
 **Not here.** gln proves nothing about `h0` and `h1`, beyond Riemann–Roch by definition.
 
+## 803. Einstein's equation from symmetry: a law that is a form and turns with the frame, 2027-01-01
+
+`Vendor/Whole/Jan01/FromSymmetry/` (`Turns`, `TwoNumbers`, `Groups`, `Covariant`, `Natural`, `FluxEmpty`, `Bend`, `Axioms`, `NOTES.md`), `RH.FromSymmetry`, standard axioms, no `sorry`. The question, and restriction to fewer directions in place of a formula, are from emad-ii/physics `Physics/Cartan/`; the linear case is classical (Weyl, Cartan). The tree's `only_four_all` starts from coefficients that use no direction twice; here that start is replaced.
+
+**1. Four dimensions, no formula and no linearity assumed.** A law gives a number for each direction of the frame and each three directions of space-time. If it is a form (what it says of three directions depends only on the frame and the curvature along them) and turns with the Lorentz frame, it is `α (Ric − ½ R g) + λ g` (`natural_einstein`). It is linear in the curvature because it is a form (`form_affine`), and the `−½` comes out. If it reads the curvature at all, it is zero on a Lorentzian space-time exactly if `Ric = c g` (`natural_empty`). `bend` is such a law (`bend_empty`). Where it is zero every plane bends as much as the plane across from it (`flux_across`, with `RH.LeadJoins.across_iff`).
+
+**2. Every dimension from 3, linear in the curvature.** A linear law that turns with the frame is `α Ric + β R g` (`two_numbers`), for any signs of the metric; determinant-one turns are enough (`enough_special`), and from dimension 4 the Lorentz turns that keep the sign of time (`enough_lorentz`). Independent of coordinates: `α Ric + β R g + λ g` with the same three numbers for all metrics (`covariant_three_numbers`, converse `three_numbers_covariant`), zero exactly if `Ric = c g` (`empty_is_einstein`, for laws that see more than `g` and whose trace varies). Its divergence is `(α/2 + β) ∂R` (`what_keeping_adds`).
+
+**What it teaches.** In four dimensions three directions have room for only one curvature, so a law that is a form must be linear in it; turning with the frame then leaves Einstein's tensor and `Λ`. Conservation is a result.
+
+**Not here.** Torsion (zero throughout). That a form in `n` dimensions is a sum of `Resp` of orders up to `(n − 1)/2`, which would put `only_four_all` on symmetry alone.
+
 ## 804. Δ at every prime is a universe that never turns; the Eisenstein series recollapses at the mass of its poles, 2027-01-01
 
 Tom, 2027-01-01: "delta delisnhe", "Prove it". Searched first: Deligne's bound `|τ(p)| ≤ 2p^{11/2}` (`RH.Rank16Holonomy.DeligneBound`) is in the tree from Weil II
@@ -19750,6 +19762,20 @@ in `Axioms.lean`, standard):
 What it teaches: `Δ` and `E₁₂` are the matter and the light of one step of degree `p¹¹ + 1` at every prime. The cusp form is a universe that never turns, strictly,
 because `p¹¹` is not a square; the Eisenstein series is the one that recollapses, at the rapidity that is the mass of the cusp form's poles; and the Satake angle is
 the shape of the cusp form's time torus. With `RH.GLnGalois.satoTate_of_gln` these curvatures follow the semicircle law over the primes. LIVE_PROOF §§1–4 unchanged.
+
+## 806. Physics on one page: one definition of a world, its laws, and what is open, 2027-01-01
+
+[`Physics.lean`](../../Physics.lean) at the root, with `Vendor/Whole/Jan01/FrontPage/` (`World`, `Two`), `RH.FrontPage`, standard axioms, no `sorry`. Tom: "how do we setup out lean elegants to prove all of physics", "Yes, build it". The shape, one final statement, is that of emad-ii/physics `Solution.lean`.
+
+- **`World`**: levels, an energy for each, a clock that turns each level at its energy. States, observables, heat balance and changes of description (`Same`) are defined once for all.
+- **`every_world`**: in each, the clock fixes the warm state (`kms_iff`), everything comes back (`mean_returns`), what settles never moved (`settles_iff`), a mean that never falls is constant (`no_second_law`), and **the warm state is the same in every description** (`Same.warm`, new: a unitary that commutes with the clock carries `e^(−βE)/Z` to `e^(−βE)/Z`, and one is finite iff the other is).
+- **`primes`, `gravity`**: the gas of primes and the quantum lattice of gravity are two such worlds (`primes_warm`, `gravity_warm`).
+- **`physics : Physics`**: the page. Worlds, closed spaces and information; the law of gravity from symmetry, why four, the hole and its temperature; Root I, Root II in three forms; the gap, the area law, colour; the zeros of `ζ` and the tones of the modular surface. Each line is proved by a named theorem, with no hypothesis.
+- **`Open`**: `Gap` (every coupling), `FixedPlanck` (`RootIIRen`), `MomentumAlong` (the momentum constraint along a wall), as statements that nothing uses. In words only: the gap in the continuum, metrics with no symmetry, fields and matter on a quantum metric.
+
+**What it teaches.** Gravity's lattice and the primes obey one list of laws for one reason: each is a list of energies with a clock. Where they differ is the list: one sum is finite at every temperature, the other is `ζ`.
+
+**Not here.** Files stay where they are. The page is its own library, `Physics`, built only when targeted.
 
 ## 807. Eichler's trace formula at prime level, proved: `Tr B(m) = Σ_{s² ≤ 4m} H_p(4m − s²)` on FLT's class set, with Eichler's embedding theorem and the mass formula, 2027-01-01
 
@@ -19794,3 +19820,70 @@ Tom, 2027-01-01: "keep chasing arakelov".
 So the tree's shtuka is a modification between two semistable lattices of the same slope. Its Harder–Narasimhan filtration (gln's, joined in 797) is trivial at both ends, and every leg stays in the semistable locus.
 
 **Not here.** Semistability of the intermediate lattice `L ∩ L'`, which has index `∏ p` and is not unimodular.
+
+## 808. One free constant, read from the curvature; the entropy of a universe's horizon; two signs; a record, 2027-01-01
+
+`Vendor/Whole/Jan01/OneConstant/` (`Split`, `Universes`, `UniverseHorizon`, `TwoSigns`, `Record`, `NOTES.md`), `RH.OneConstant`, standard axioms, no `sorry`. The seeds are emad-ii/physics `FixedLambda`, `Backreaction` and the open questions of its `docs/`. The tree had the case with no matter (`schur`), that a constant `Λ` gives a conserved source (`source_conserved`), and the converse in four dimensions (`einstein_from_light`).
+
+**1. `Λ` and matter trade with each other.** If `G + l(x) g = κ T` then `κ ∇·T = ∂l` (`exchange`), so `l` is constant iff the source is conserved (`constant_iff`), and the other conserved sources of the same metric differ by one number (`one_constant`). If the source has no trace the number is read: `Λ = (n − 2) R / 2n`, `R/4` in four dimensions (`number_read`, `light_reads`). A metric has a source with no trace, for some `Λ`, iff its scalar curvature is one number (`traceless_iff`).
+- **In our universes** (`universe_curvature`, `gauge_curvature`, `filled_iff`, `field_iff`): with radiation, or held up by an SU(2) field, `R = 4Λ`, and the amount of radiation is read from the shape (`radiation_read`).
+
+**2. The horizon of a universe.** For a hole at rest in a universe with `Λ`, at either horizon `dM = (F′/4π) d(A/4) − V dρ` (`first_law`). At the universe's own horizon the temperature is `−F′/4π` (`edge_temperature`), and `T dS = −dM − V dρ` holds iff `S = A/4 + C` (`entropy_forced`; with the scaling of an area `C = 0`, `entropy_quarter`). Empty space is inside the family, with `T = H/2π`, `S = π/H²` (`empty_is_inside`, `deSitter_forced`). `S₁ + S₂ + π r₁ r₂ = π/H²` (`two_entropies`): empty space has the most, and the sum falls as the hole grows (`empty_is_most`, `hole_costs`). The temperature and the form of the energy are put in.
+
+**3. Two signs** (`linear_iff`, `anti_iff`). Weyl's equation in flat space with some axes reversed is carried to itself by a linear change of letters iff `s₀ = s₁ s₂ s₃`, by an antilinear one iff `s₀ = −s₁ s₂ s₃`. So its sign fixes the product of the direction of time and the hand of space, and neither alone.
+
+**4. A record** (`told_alone`, `record_iff`, `record_is_readout`, `many_copies`). When a second body is told the outcome, each coherence is multiplied by the overlap of the two records; all are gone iff the records are orthogonal, and then it is the tree's Frobenius readout. Known as decoherence. Why one outcome is seen is not answered.
+
+**What it teaches.** Light has no trace, so a space filled with light hides nothing: its `Λ` and its light are both read from its curvature. And every hole in an expanding space costs entropy, `π r₁ r₂`.
+
+**Not here.** A turning hole with `Λ`; a count of states for `π/H²`; the two signs as a global choice on a curved space; a hole followed as it evaporates; a body of mass `M` made from a field of frequency `ω`.
+
+## 809. Friction from exchange: Ramanujan's bound is a bound on a viscosity, 2027-01-01
+
+`Vendor/Whole/Jan01/FrictionJoin/` (`Streams`, `Networks`, `EveryLevel`, `Arrow`, `NOTES.md`), `RH.Friction`, standard axioms, no `sorry`. The two-stream gas and the question what can settle are from emad-ii/physics `Transport.lean`; the walks, the networks and the clock are the tree's.
+
+**1. A gas that hops.** Quanta run along a line at a speed `c vᵢ` that depends on the room `i` they are in, and change rooms by a reversible walk `P` at the rate `r`. When the hops are fast the gas is a viscous fluid: a solution that starts as `cos ky` in every room tends to `e^(−νk²t) cos ky`, with the rate `C|ε|(1 + t)`, and `ν = (c²/r) ⟨v, (1 − P)⁻¹ v⟩ / total` (`kinetic_limit`, `shear_flow`). It is never below `(c²/2r)⟨v²⟩` (`viscosity_least`), and two streams have exactly that (`two_streams`).
+
+**2. The networks of supersingular curves.** Ramanujan's bound puts `ν` between `(q + 1)/(√q + 1)²` and `(q + 1)/(√q − 1)²`, times `(c²/r)⟨v²⟩` (`family_bounds`), at every prime level and every other prime, with no hypothesis (`viscosity_every_level_free`). If the speeds are an eigenvector whose eigenvalue is the trace of a curve `W`, then `ν = (c²/r)⟨v²⟩ (q + 1)/#W(𝔽_q)` (`family_points`): more points, a thinner fluid. At level 11, `3/5` at the prime 2 and `4/5` at 3 (`level11`).
+
+**3. Where time gets a direction.** In a world with a clock a reading that never falls is constant (`reading_one_way`), and so is the Shannon entropy of any folding of the answers to finitely many questions (`fold_no_arrow`; for the quantum lattice of gravity at a fixed coupling, `gravity_no_arrow`). On a network with Ramanujan's bound everything settles to its mean (`hops_settle`).
+
+**What it teaches.** Friction is the memory of a walk added up. Looking at less does not give time a direction; forgetting at every step does.
+
+**Not here.** The line, `c` and `r` are put in by hand; the network gives the hops. The gas is linear: no pressure, no Navier–Stokes term. Uniqueness for the kinetic equation. That one curve has the eigenvalue of one vector at all primes (modularity joined to the supersingular matrix), after which the product of the viscosities over the primes is the product of Birch and Swinnerton-Dyer. The expanding lattice.
+
+## 810. E₈'s four colours are family, colour, left and right; why a quark has a third of a charge; what the family symmetry alone fixes, 2027-01-01
+
+`Vendor/Whole/Jan01/FourColours/` (`Frame`, `Legs`, `FamilyShape`, `Seven`, `Axioms`, `NOTES.md`), `RH.FourColours`, 47 theorems on standard axioms, no `sorry`. It joins `RH.ColourGlue.e8_glue` to `RH.ThesisCh8.gen16`: the same eight coordinates in two orders, which no file had put together. That a charge is fractional exactly with colour was seen in emad-ii/physics.
+
+**1. The glue is the table of matter.** One reordering of the coordinates (`mat`, `mat_lat`, `mat_ip`) takes the four hexagonal planes of `E₈` to family, colour, left and right (`placeRoot_eq`, `left_weak`, `right_weak`, `matter_glue`). On every vector left = family + colour and right = family − colour, in digits mod 3 (`digits_word`). So a matter quark is on one hand only, matter without colour is on both, and nothing carries colour alone (`where_states_are`, `colour_never_alone`).
+
+**2. The charge.** It reads only left and right, and `3Q ≡ left − right ≡ −colour` (`charge_hands`, `charge_colour`): it is a fraction exactly for what has colour (`fractional_iff`). Any additive charge that is whole on the roots without colour is, up to whole numbers, `k/3` times the colour digit, one `k` for all of `E₈` (`charge_forced`).
+
+**3. The star's eight.** Triality is not the turn of the three colours alone (`not_colour_alone`). It is the turn of the families and the colours together (`hand_tri`): the eight are an up quark of each colour, each in another family, their antiquarks, and a neutral weak root for each hand; the sign is the hand (`sign_is_hand`, `hand_colours`, `hand_time`). The map is a choice.
+
+**4. What the families alone fix.** Any coupling the family SU(3) keeps is `±g ε_abc`, so it joins three different families (`family_shape`, `three_families`), and a pair of fields that stands alone has the squared masses `0, m², m²` with any number of Higgs fields (`any_higgs`, `one_pair_levels`).
+- With `SO(10)` in the place of `E₆` there are exactly seven couplings (`seven_couplings`), three if the coupling is the same when its places go round (`symmetric_three`).
+- The up quark stands alone (`up_alone`). The down quark has a partner with its charges (`down_two`), and there the levels can be three different numbers, none zero, with the family symmetry kept by the coupling (`down_escapes`).
+
+**Corrections.** The scout's table (join 795, `CascadeScout/NOTES.md` row 6) had sixteen couplings, the count for the finite group of signed reflections; nine of those do not keep the charges. Its "three masses need the family symmetry broken" holds for the up quarks only.
+
+**What it teaches.** The electric charge never touches colour. It counts left and right, and the glue of `E₈` makes left minus right equal to colour: that is the third.
+
+**Not here.** The charged leptons, which have partners too; which Higgs values a potential would choose; `SU(5)` or the group of the Standard Model in the place of `SO(10)`. The measured masses.
+
+## 811. Waves on the three-sphere: the gauge field from the lowest waves, one count for every spin, fourteen ways, a prime as a charge, 2027-01-01
+
+`Vendor/Whole/Jan01/SphereWaves/` (`GaugeWaves`, `Fourteen`, `SpinCount`, `LightGraviton`, `EulerLight`, `Axioms`, `NOTES.md`), `RH.SphereWaves`, 40 theorems on standard axioms, no `sorry`. From emad-ii/physics: that equal shares give the static field, the number fourteen, the light cone on the sphere, the hint that the counts are one formula. The field, the waves and the three counts are the tree's (`GaugeUniverse`, `RadiationEntropy`, `quad_inj`).
+
+**1. The number of waves is the square of the frequency less the square of the spin.** The massless waves of spin `s = n/2` and degree `l` on the three-sphere number `(l + 1)(l + n + 1) = ν² − s²`, `ν = l + 1 + s` (`spin_count`, `spin_count_freq`), for every spin. Spin 0 is the harmonics, ½ Weyl's waves (`spin_zero`, `spin_half`), 1 is light of one hand, pair by pair (`light_onto`). Spin 2 holds the curvature of every weak solution of Einstein's vacuum equations (`graviton_mem`), one of them written out at each frequency (`ripple_graviton`): `ν² − 4` (`graviton_count`, `four_spins`). The lowest graviton has frequency 3, five for each hand.
+
+**2. The gauge field that holds up a closed universe is the connection of the lowest level of Dirac's operator.** That level is two constant spinors and two antiparticles (`low_pos`, `low_neg`). With the share `a` of antiparticles the connection is the tree's `breathing (2a − 1)` (`waves_make_field`, `field_is_waves`), flat exactly at `a = 0, 1`, and a static solution of Yang and Mills exactly at `0, ½, 1`, whatever the size (`share_static`). How the share moves comes from `yangMills_iff`, not from the waves.
+
+**3. Fourteen ways.** The 24 ways are three frames of four axes. A set that holds one whole frame fixes every function up to the quadrupole iff it misses at most one axis of each other frame (`sees_iff`), so fourteen are enough (`fourteen_see`); thirteen points of space never are (`thirteen_never`, `least_fourteen`). `14 = 1 + 4 + 9` (`fourteen_is`).
+
+**4. A prime as a charge.** At real `s` the Euler factor of a curve at `q` is `1/|r x − 1|²`, the field in four dimensions of a charge at the point `1`, felt at the class `x` of Frobenius moved out by `r = q^(½ − s)` (`euler_charge`, `charge_harmonic`). The line `s = ½` is the sphere, and `s ↦ 1 − s` the inversion in it (`critical_sphere`, `kelvin`). A pole at `½ + it` is light from `1` reaching `x` after the time `t log q` (`pole_is_arrival`); this last is the algebra `pole_line` in other words.
+
+**What it teaches.** Gravity is light taken twice, once for each pair of indices of the curvature. And the two vacua of the gauge field are the two signs of frequency taken alone; the field between them is both in equal parts.
+
+**Not here.** That every spin-two wave is the curvature of a metric; the count is of the curvature's self-dual half. Sets of ways with no whole frame. Anything on the primes together.

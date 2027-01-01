@@ -34,6 +34,9 @@ minus the declarations frozen in Definitions/; a Solution may import it and poin
 lean_lib «Vendor» where
   globs := #[.andSubmodules `Vendor]
 
+/-- The front page: physics as one theorem, `RH.FrontPage.physics` (Tom 2027-01-01: "Yes, build it"). Built only when targeted. -/
+lean_lib «Physics»
+
 lean_lib «Definitions» where
   globs := #[.andSubmodules `Definitions]
 

@@ -706,6 +706,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`RH.TwinLink.screw_norm`, `screw_det`, `screw_icosian`); the ways between the network's cells carry the matter's stress tensor and a metric that light
      feels (`RH.ThesisDirac.load_is_stress`, `light_loads`);
    - triality on `E₈` turns two hexagonal planes by 120° and holds two still, and carried to the planes of colour it keeps all four colour charges of every vector (`RH.RootTriangle.triality_on_planes`, `triC_keeps_charge`);
+   - `E₈`'s four colours are family, colour, left and right, and the electric charge reads only the last two: left minus right is colour, so a quark has thirds (`RH.FourColours.matter_glue`, `charge_colour`, `charge_forced`, join 810);
    - the three families of matter in `E₈` have one coupling: whatever `SU(3) × E₆` keeps is one number times `E₈`'s bracket (`RH.FamilyCoupling.one_coupling`), and with any Higgs values in the three families, for one Higgs charge at a time,
      it gives the squared masses `0, m², m²` (`masses`). Three levels of a turn are also a spinning hole: every Kerr hole that turns, short of the fastest, is exactly one such turn, and its mass and spin are read off the two parts (`every_hole`, `hand_is_spin`). That coupling is the rotation part of a turn; three different masses need the other part too (`massMatrix_vol`, `three_masses_iff`). The measured masses are not of the form `0, m², m²`;
    - on the lattice with 24 neighbours Regge's curvature of a link is one sum over its neighbours (`RH.WaysJoins.regge_is_wayCurv`), and Einstein's weak equation holds way by way on the Hurwitz quaternions of any one norm exactly when it holds as a tensor equation
@@ -967,6 +968,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 
 | Path | What it holds |
 |---|---|
+| [Physics.lean](Physics.lean) | physics on one page: what a world is, the headline theorems as one statement, and what is open |
 | [docs/record/](docs/record/README.md) | the record: every result by subject, the dictionary, the claims, the theorems with their Lean names, the open list. New results are written there |
 | [docs/notes/](docs/notes/README.md) | seven notes, each one place in the picture, written out |
 | [dag/viewer/](dag/viewer/) | the site, live at [latticedefect.github.io/unified-field-lean](https://latticedefect.github.io/unified-field-lean/overview.html); the overview lists every page |

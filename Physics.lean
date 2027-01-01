@@ -1,0 +1,134 @@
+import Vendor.Whole.Jan01.FrontPage.Two
+import Vendor.Whole.Jan01.ClosedSums.Axioms
+import Vendor.Whole.Jan01.CompressionJoin.Fold
+import Vendor.Whole.Jan01.FromSymmetry.Axioms
+import Vendor.Whole.Jan01.UnfoldedMomentum.JointVac
+import Vendor.Whole.Jan01.OnTheWall.AllWalls
+import Vendor.Whole.Dec24.GravityLaw.Root.Path
+import Vendor.Whole.Dec24.GravityLaw.Bogoliubov
+import Vendor.Whole.Dec31.CurvatureGap.Gap
+import Vendor.Whole.Dec31.CurvatureGap.Loop
+import Vendor.Whole.Dec31.CascadeBoxes.OnlyFourAll
+import Theorems.Thm_RH_riemann_hypothesis
+
+/-!
+# Physics, on one page
+
+Every line of `Physics` is proved, with no hypothesis, by a theorem of this repository; the theorem is named in the last section. What is not proved is in `Open`, each as a statement with a name, and nothing above uses it.
+
+**What comes from experiment, and not from here.** That nature has the Lorentz signs; that the law of gravity reads the curvature; the gauge groups, the number of families, the masses and the couplings; the values of `G`, `c`, `ħ` and `Λ`.
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace RH.FrontPage
+
+open Filter Matrix RH.GravityLaw RH.GravityLaw.Covariance RH.GravityLaw.Identities RH.GravityLaw.ManyPoints RH.CascadeBoxes RH.FromSymmetry
+open RH.KerrComplexTime (rp)
+open scoped Topology ContDiff
+
+/-- **What is proved.** -/
+structure Physics : Prop where
+  -- Every world
+  /-- In every quantum world with a list of energies: the clock fixes the warm state, everything comes back, what settles never moved, and the description does not matter. -/
+  every_world : ∀ W : World.{0, 0}, Laws W
+  /-- The primes are such a world. It can be warm only below the temperature `1`, and its sum is `ζ`. -/
+  primes : ∀ β : ℝ, (primes.Bounded β ↔ 1 < β) ∧ (1 < β → ((ThermalFlow.part primes.energy β : ℝ) : ℂ) = riemannZeta β)
+  /-- The quantum lattice of gravity is such a world. It can be warm at every temperature. -/
+  lattice : ∀ (T : WaveSystem ℕ) (n : ℕ) {ε : ℝ} (hε : 0 ≤ ε) {β : ℝ}, 0 < β → (gravity T n hε).Bounded β
+  /-- On a space with no edge a source has a field exactly if it sums to zero on each piece. -/
+  closed_space : ∀ {V E : Type} [Fintype V] [Fintype E] (src tgt : E → V) (c : E → ℝ), (∀ e, 0 ≤ c e) → ∀ s : V → ℝ,
+    (∃ f, ClosedSums.fieldOp src tgt c f = s) ↔ ClosedSums.Balanced src tgt {e | 0 < c e} s
+  /-- What is known of a state is what a map keeps and what it loses. -/
+  information : ∀ {ι α : Type} [Fintype ι] (f : ι → α) {p : ι → ℝ}, (∀ i, 0 ≤ p i) → ShannonGravity.shannon p = CompressionJoin.kept f p + CompressionJoin.lost f p
+  -- Gravity
+  /-- In four dimensions a law that is a form, turns with the frame and reads the curvature is Einstein's: it is zero exactly if `Ric = c g`. -/
+  law_of_gravity : ∀ (i₀ : Fin 4) {Φ : Flux}, IsForm Φ → (∀ M ∈ Lorentz i₀, TurnsForm Φ M) →
+    (∃ a r, ∃ R : Alg 4, Φ a (fun i => ax (r i)) (cu (lz i₀) R.1 r) ≠ Φ a (fun i => ax (r i)) 0) →
+    ∃ c : ℝ, ∀ (g : MetricField 4) (V : Set (Coord 4)) (hV : IsOpen V) (hg : IsMetricOn g V), (∀ p ∈ V, IsLorentzianAt g p) →
+      ((∀ p, ∀ hp : p ∈ V, ∀ P : Matrix (Fin 4) (Fin 4) ℝ, IsUnit P.det → Pᵀ * g p * P = diagonal (lz i₀) →
+        ∀ a (r : Fin 3 → Fin 4), Φ a (fun i => ax (r i)) (cu (lz i₀) (pull P (curv hV hg hp)).1 r) = 0) ↔ IsEinstein g c V)
+  /-- Only in four dimensions can empty space carry a wave while every law made of such responses, of any order, has one empty space among those of constant curvature. -/
+  four : ∀ {n : ℕ}, 3 ≤ n → ∀ {ε : Fin n → ℝ}, (∀ a, ε a * ε a = 1) →
+    ((Waves ε ∧ ∀ N : ℕ, 1 ≤ N → ∀ r : ∀ k, Resp n k, (∃ a b, (r 1).val (con 1) a b ≠ 0) → ∀ K : ℝ, (∀ a b, ∑ k ∈ Finset.Icc 1 N, (r k).val (con K) a b = 0) → K = 0) ↔ n = 4)
+  /-- The turning hole of Kerr is empty space. -/
+  hole : ∀ M a : ℝ, IsVacuum (KerrVacuum.kerrCos M a) (KerrVacuum.ansatzDomain a (KerrVacuum.kerrH M))
+  /-- It radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
+  hole_is_warm : ∀ {M a : ℝ}, 0 ≤ a → a < M → ∀ {Ω κ : ℝ} {p : Coord 4}, p 1 = rp M a → Real.sin (p 2) ≠ 0 → Horizon.IsHorizonData M a Ω κ p →
+    ∀ {om m : ℝ}, 0 < om - m * Ω → ∀ {φ : ℝ → ℂ}, ContDiff ℝ ∞ φ → HasCompactSupport φ → φ ≠ 0 →
+    Tendsto (fun δ => Bogoliubov.occupation (Bogoliubov.toU κ (Bogoliubov.packet φ (om - m * Ω) δ))) (𝓝[>] 0) (𝓝 ((1 / (Real.exp ((om - m * Ω) / (κ / (2 * Real.pi))) - 1) : ℝ) : ℂ))
+  -- Quantum gravity
+  /-- At one point of space: from Einstein's equations to the Hecke waves, 45 clauses. -/
+  one_point : type_of% Root.RootI
+  /-- On a circle of points, as `ħ → 0`: the quantum lattice follows every vacuum universe of Gowdy in the table, and only these: all of Einstein's equations. -/
+  limit : EinsteinLimit.RootIIVacuum
+  /-- The same through the walls of the table. -/
+  limit_across : UnfoldedOnly.RootIIVacuumUnfolded
+  /-- And for universes that lie along a wall, the field equations of the two waves. -/
+  limit_along : OnTheWall.RootIIAllWalls
+  -- The forces
+  /-- The gauge fields of `SU(N)` on the four-dimensional lattice have a mass gap, the same in every large volume, at strong coupling. -/
+  gap : (∀ β : ℝ, 0 ≤ β → β ≤ 11 / 25 → TransferOperator.UniformGap 2 β) ∧ (∀ β : ℝ, 0 ≤ β → β < 9 / 40 → TransferOperator.UniformGap 3 β) ∧
+    ∀ N : ℕ, 4 ≤ N → ∀ β : ℝ, 0 ≤ β → β < (N : ℝ) ^ 2 / 40 → TransferOperator.UniformGap N β
+  /-- And they confine, at strong coupling: a loop costs its area. -/
+  confinement : type_of% @CurvatureGap.wilson_loop_area
+  /-- A closed slice holds quarks only by multiples of `N`. -/
+  colour : type_of% @ClosedSums.su_colour
+  -- The primes
+  /-- The zeros of `ζ` are on their line. -/
+  zeros : RiemannHypothesis
+  /-- They are the tones of the modular surface, halved. -/
+  tones : ∀ μ : ℂ, WaveSystem.TrackG2.surface.IsEigen μ ↔ ∃ ρ : ℂ, riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ μ = ρ / 2 - 1 / 2
+
+/-! ## What is open -/
+
+namespace Open
+
+/-- **The mass gap at every coupling.** Proved for strong coupling only (`Physics.gap`). -/
+def Gap : Prop := ∀ N : ℕ, 2 ≤ N → ∀ β : ℝ, 0 ≤ β → TransferOperator.UniformGap N β
+
+/-- **Quantum gravity at a fixed `ħ`**: the points taken to infinity first. Proved for `ħ → 0` with the points (`Physics.limit`). -/
+def FixedPlanck : Prop := RootIILimit.RootIIRen
+
+/-- **The momentum constraint along a wall**: what is followed is a vacuum metric, whatever it does at the walls. Proved if it meets them in a null set (`Physics.limit_across`). -/
+def MomentumAlong : Prop := ∀ L : ℝ, 0 < L → ∃ (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → UnfoldedLattice.HU n ≃ₗᵢ[ℂ] UnfoldedLattice.HU n) (N : ℝ → ℕ),
+  Root.Separating f ∧ (∀ ħ, 0 < ħ → ∀ n, UnfoldedLattice.IsUnfoldedFlow L (Root.gRen (fun _ _ => 1) ħ) (Root.cCl ħ) n (V ħ n)) ∧
+  (∃ α : ℝ, 0 < α ∧ ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ħ ^ (-α) ≤ N ħ) ∧ UnfoldedOnly.EveryVacuumU L f V N ∧
+  ∀ (P P' : Coord 2 → ℝ) (τ₀ τ₁ : ℝ) (x : ∀ ħ, UnfoldedLattice.HU (N ħ)), (∀ r : Coord 2, r 0 ∈ Set.Ioo τ₀ τ₁ → ContDiffAt ℝ 2 P r) → (∀ r : Coord 2, r 0 ∈ Set.Ioo τ₀ τ₁ → ContDiffAt ℝ 2 P' r) →
+    (∀ t x, P (Gowdy.pt t (x + L)) = P (Gowdy.pt t x)) → (∀ t x, P' (Gowdy.pt t (x + L)) = P' (Gowdy.pt t x)) →
+    UnfoldedOnly.FollowsVacuumU L f V N x P P' τ₀ τ₁ → EinsteinLimit.VacuumPair L P P' {r | r 0 ∈ Set.Ioo τ₀ τ₁}
+
+/-! Open, and with no statement in Lean yet: the gap in the continuum, in the units of nature; quantum gravity for metrics with no symmetry; the gauge fields and matter on a quantum metric. -/
+
+end Open
+
+/-! ## The proofs -/
+
+/-- **Every line of the page is a theorem.** -/
+theorem physics : Physics where
+  every_world := FrontPage.every_world
+  primes := primes_warm
+  lattice T n _ hε _ hβ := gravity_warm T n hε hβ
+  closed_space _ _ _ hc s := ClosedSums.field_iff hc s
+  information f _ hp := CompressionJoin.shannon_eq_kept_add_lost f hp
+  law_of_gravity := natural_empty
+  four := only_four_all
+  hole := KerrVacuum.kerr_isVacuum
+  hole_is_warm := Bogoliubov.hawking_metric
+  one_point := Root.RootI
+  limit := EinsteinLimit.rootIIVacuum
+  limit_across := UnfoldedOnly.rootIIVacuumUnfolded
+  limit_along := OnTheWall.rootIIAllWalls
+  gap := ⟨fun β h h' => (CurvatureGap.gap_ranges.1 β h h').2, fun β h h' => (CurvatureGap.gap_ranges.2.1 β h h').2, fun N hN β h h' => (CurvatureGap.gap_ranges.2.2 N hN β h h').2⟩
+  confinement := @CurvatureGap.wilson_loop_area
+  colour := @ClosedSums.su_colour
+  zeros := RH.riemann_hypothesis
+  tones := WaveSystem.surface_isEigen_iff_zeta
+
+end RH.FrontPage
+
+/-- info: 'RH.FrontPage.physics' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms RH.FrontPage.physics
