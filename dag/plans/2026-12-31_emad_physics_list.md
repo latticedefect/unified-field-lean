@@ -102,3 +102,11 @@ His repository is at `09ff338`, guides only since the copy read; no new Lean. Ab
 46. **[have] A plane wave with any profile; only four dimensions; the closed universe with radiation.** `WaveSymbol`, `OneVacuum`, `ScaleRigidity`, `Cylinder`, `SourceEvolution`. Ours: `wave_vacuum`, `only_four_lorentz`, `RH.GaugeUniverse`, `Friedmann`.
 47. **[leave] His eight modes and one doublet**: `GaugeFeedback`, `BeforeProjection`, `AmbientOrbit`, `Doublet*`, `Hidden*`, `Signed*`, `ChargedFlow`, `RotatedPair`, `SlotOrbit`, `Coherence`, `ClockProjection`, `InverseSource`, `StepSix*`, `ThermalGeometry`, `FibreDynamics`, `ModeReading`, `ConnectionIdentity`, `Joint`, `CrossChecks`, `BeforeReading`, `HiddenAlgebra`, `Bridge/Carriers`.
 48. **[leave, small] The motion of the whole fluid cannot be read from relative velocities**: `FluidProjection`, a vortex with a drift.
+
+## C6. The fifth round: his subjects against our front page (Tom, 2027-01-01: "keep mining the cascade repo", "so wire them up")
+
+His repository is still at `09ff338`. His table of subjects was set beside `Physics.lean`. On it and not on our page: Maxwell's equations, charge conservation, the Lorentz force, the third law; Newton, Kepler and Friedmann; the charges of one family. We had all of them, in different folders.
+
+49. **[done 2027-01-01, `RH.OneLagrangian`, join 879] Light, charge and force.** His start from a spin equation on the three-sphere (`Cascade/Maxwell`) and from Hamilton's equations (`Limits.trajectory_iff`), in two places. Ours from one action on the 24 ways, and on the front page.
+50. **[done 2027-01-01] The third law on the front page**: `RH.CascadeBoxes.third_law`.
+51. **[done 2027-01-01, on the front page] Newton, Kepler, Friedmann and the charges**: `RH.ShrinkingPair.einstein_gives_the_pull`, `kepler_third` (join 846), `RH.GravityLaw.Friedmann.einstein_iff_turning`, `RH.FourColours.charge_forced`, `RH.ThesisCh8.charges_cancel`.

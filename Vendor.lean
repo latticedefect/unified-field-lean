@@ -16952,6 +16952,12 @@ import Vendor.Whole.Jan01.Pauli.Twin
 import Vendor.Whole.Jan01.Pauli.Bell
 import Vendor.Whole.Jan01.Pauli.Moving
 import Vendor.Whole.Jan01.Pauli.Axioms
+import Vendor.Whole.Jan01.OneLagrangian.Light
+import Vendor.Whole.Jan01.OneLagrangian.Action
+import Vendor.Whole.Jan01.OneLagrangian.Taylor
+import Vendor.Whole.Jan01.OneLagrangian.Limit
+import Vendor.Whole.Jan01.OneLagrangian.Charge
+import Vendor.Whole.Jan01.OneLagrangian.Axioms
 import Vendor.Whole.Jan01.OneConstant.Split
 import Vendor.Whole.Jan01.OneConstant.Universes
 import Vendor.Whole.Jan01.OneConstant.UniverseHorizon

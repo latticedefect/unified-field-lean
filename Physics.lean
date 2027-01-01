@@ -17,6 +17,12 @@ import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Jan01.TorsionForms.Axioms
 import Vendor.Whole.Jan01.Pauli.Axioms
+import Vendor.Whole.Jan01.OneLagrangian.Axioms
+import Vendor.Whole.Dec31.CascadeBoxes.ThirdLaw
+import Vendor.Whole.Jan01.ShrinkingPair.Einstein
+import Vendor.Whole.Dec24.GravityLaw.Friedmann
+import Vendor.Whole.Jan01.FourColours.Frame
+import Vendor.Whole.Dec30.ThesisCh8.Generations
 import Theorems.Thm_RH_riemann_hypothesis
 
 /-!
@@ -79,6 +85,25 @@ structure Physics : Prop where
     (∃ f, ClosedSums.fieldOp src tgt c f = s) ↔ ClosedSums.Balanced src tgt {e | 0 < c e} s
   /-- What is known of a state is what a map keeps and what it loses. -/
   information : ∀ {ι α : Type} [Fintype ι] (f : ι → α) {p : ι → ℝ}, (∀ i, 0 ≤ p i) → ShannonGravity.shannon p = CompressionJoin.kept f p + CompressionJoin.lost f p
+  /-- Absolute zero is not reached: after any finite number of contacts with warm bodies no level is empty, and its weight is at least a fixed part of what it was. -/
+  third_law : type_of% @CascadeBoxes.third_law.{0}
+  -- Light and charge
+  /-- The electron and light have one action, on the lattice whose sites have 24 ways out. It rests against every change of the electron's field exactly if Dirac's equation holds. -/
+  one_action : type_of% @OneLagrangian.dirac_of_action.{0}
+  /-- It rests against every change of light's angles exactly if Maxwell's equation holds on every way, with what the electron sends over it as the source. The strength of the charge is put in. -/
+  light_on_ways : type_of% @OneLagrangian.maxwell_of_action.{0}
+  /-- As the spacing goes to zero that is `∂_ν F_μν = j_μ` up to the strength, with Dirac's current `j`, for every potential with two continuous derivatives. Time is here one of four alike directions. -/
+  maxwell : type_of% @OneLagrangian.maxwell
+  /-- So charge is kept: where light obeys its equation, as much goes out of a site as comes in. -/
+  charge_kept : type_of% @OneLagrangian.charge_kept.{0}
+  /-- A charge with the same potential in its action moves by the Lorentz force. -/
+  lorentz_force : type_of% @OneLagrangian.lorentz
+  /-- And light pays for it: its stress loses what the charge gains. -/
+  light_pays : type_of% @OneLagrangian.light_pays
+  /-- On the lattice `E₈` a charge that is whole for all that has no colour comes in thirds, by the colour. -/
+  charge_in_thirds : type_of% @FourColours.charge_forced
+  /-- And the charges of one family of sixteen on its roots cancel, in the sums that a gauge theory needs, with `3/8` for the weak mixing where the couplings are one. That nature has these sixteen is from experiment. -/
+  charges_cancel : type_of% @ThesisCh8.charges_cancel
   -- Gravity
   /-- In four dimensions a law that is a form, turns with the frame and reads the curvature is Einstein's: it is zero exactly if `Ric = c g`. -/
   law_of_gravity : ∀ (i₀ : Fin 4) {Φ : Flux}, IsForm Φ → (∀ M ∈ Lorentz i₀, TurnsForm Φ M) →
@@ -86,6 +111,12 @@ structure Physics : Prop where
     ∃ c : ℝ, ∀ (g : MetricField 4) (V : Set (Coord 4)) (hV : IsOpen V) (hg : IsMetricOn g V), (∀ p ∈ V, IsLorentzianAt g p) →
       ((∀ p, ∀ hp : p ∈ V, ∀ P : Matrix (Fin 4) (Fin 4) ℝ, IsUnit P.det → Pᵀ * g p * P = diagonal (lz i₀) →
         ∀ a (r : Fin 3 → Fin 4), Φ a (fun i => ax (r i)) (cu (lz i₀) (pull P (curv hV hg hp)).1 r) = 0) ↔ IsEinstein g c V)
+  /-- For slow bodies in weak fields it is Newton's: each body falls, to first order, as the inverse squares of the others pull it. -/
+  newton : type_of% @ShrinkingPair.einstein_gives_the_pull
+  /-- And so two bodies go round each other for ever at the distance `r` exactly if `Ω² r³ = m₀ + m₁`: Kepler's third law. -/
+  kepler : type_of% @ShrinkingPair.kepler_third
+  /-- A universe that is the same everywhere, with radiation in it and a size that never stands still for a while, solves Einstein's equations exactly if its size obeys one equation of the first order: Friedmann's. -/
+  universe_grows : type_of% @Friedmann.einstein_iff_turning
   /-- Only in four dimensions can empty space carry a wave while every law that is a form, turns with the frame and reads the curvature has one empty space among those of constant curvature. -/
   four : type_of% @TorsionForms.only_four_lorentz
   /-- Space-time has no torsion where there is no spin: two such laws, one for the directions and one for the planes of the frame, both vanish exactly for Christoffel's connection with `Ric = c g`. -/
@@ -192,7 +223,19 @@ theorem physics : Physics where
   tied T n hn _ hε _ hβ := TwoWorlds.gravity_apart_iff T n hn hε hβ
   closed_space _ _ _ hc s := ClosedSums.field_iff hc s
   information f _ hp := CompressionJoin.shannon_eq_kept_add_lost f hp
+  third_law := @CascadeBoxes.third_law
+  one_action := @OneLagrangian.dirac_of_action
+  light_on_ways := @OneLagrangian.maxwell_of_action
+  maxwell := @OneLagrangian.maxwell
+  charge_kept := @OneLagrangian.charge_kept
+  lorentz_force := @OneLagrangian.lorentz
+  light_pays := @OneLagrangian.light_pays
+  charge_in_thirds := @FourColours.charge_forced
+  charges_cancel := @ThesisCh8.charges_cancel
   law_of_gravity := natural_empty
+  newton := @ShrinkingPair.einstein_gives_the_pull
+  kepler := @ShrinkingPair.kepler_third
+  universe_grows := @Friedmann.einstein_iff_turning
   four := @TorsionForms.only_four_lorentz
   no_torsion := @TorsionForms.cartan_empty
   spin_turns := @TorsionForms.spin_turns

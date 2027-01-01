@@ -21197,3 +21197,23 @@ Tom: "did we solve the gas and the charge recently I feel like we didn't use it 
 **Triviality.** Each convergence is classical given RH, GRH, or Ramanujan with GRH for the wave; `counterterm_closed` is Frullani's integral. New are the joins: the Dec14/Dec23 gas taken over all the primes, the wave's gas, the corners read as gases between the walls, and the charge as an observable of the warm gas.
 
 **Not here.** The line `Re = ½` itself. Hartnoll and Yang's average over the spectrum (`RH.PrimonAverage`). A state of heat balance below the temperature `1` (Bost and Connes need a larger algebra; here there is none, `primes_kms`). The page `hartnoll.html` still lists the join as missing: changing it is for Tom.
+
+## 879. One Lagrangian: Maxwell's equation, the charge that is kept and the Lorentz force, from the action on the 24 ways, 2027-01-01
+
+`Vendor/Whole/Jan01/OneLagrangian/` (`RH.OneLagrangian`), standard axioms, no `sorry`. Tom: "we should be able to derive them we've done it before we have the langrinaigna", "so wire them up". The front page had no light on it, no charge and no third law; the pieces were in five folders, and `WayPhases.lean` said of its own action that Maxwell's equation was not there.
+
+**Used by name.** `RH.ThesisDirac.ways`, `corners`, `openWilson`, `sent`, `current_kept`, `slash_neg` (the action on the ways); `RH.ThesisCh12.Maxwell.maxwell_div`; `RH.CascadeBoxes.mass_kept`, `third_law`; `RH.GravityLaw.coordPartial`. Beside it: `RH.CascadeBoxes.hamilton_iff_lorentz` (the force with `E` and `B`), `RH.DiracTwistor.maxwell_iff` (light as spin one, without a source).
+
+**Proved.**
+- **The sites** (`dirac_of_action`): on any closed lattice with these ways the action, the electron's hop and a cost `κ` of the angles round the triangles, rests against every change of the one field exactly if the other obeys Dirac's equation with Wilson's term, the tree's operator (`hop_is_open`).
+- **The angles** (**`maxwell_of_action`**): it rests against every change of them exactly if on every way `6κ · feel + i · flow = 0`: what the eight triangles of the way say, and what the electron sends over it and not back.
+- **The charge** (`charge_kept`): then nothing flows out of a site, whatever the electron does, because round a site the triangles cancel (`feel_closed`). The electron's own equation says the same (`charge_kept_electron`, from `current_kept`).
+- **The spacing to zero** (**`feel_limit`**, `flow_limit`, **`maxwell`**): with the potential summed along each way, `feel / a³ → ⅔ v_μ ∂_ν F_μν` and `flow → ⅙ v_μ (η γ_μ χ)`, for every potential with two continuous derivatives. So the equation holds to leading order on all 24 ways exactly if `4κ ∂_ν F_μν = −(i/6) η γ_μ χ`.
+- **The path** (`angle_is_action`, **`lorentz`**, `mass_stays`): the angle of a way is `∫ u · A dt`, the light term of a charge's Lagrangian, and the Euler–Lagrange equations of that are `m u'_μ = q F_μν u^ν` with the same `F`.
+- **The books** (`light_pays`): on both equations the stress of light loses what the charge gains, in real time.
+
+**What it teaches.** Light, charge and force are one term read three ways: the angle on a way. Vary the angle and it is Maxwell's equation, vary the wave at the sites and it is Dirac's, vary the path and it is the force. That charge is kept is not a further law: a source that is not kept has no light. The 24 ways see no direction: the limit is the same vector on all of them. The kernel was computed before, `4(p² − p pᵀ)` and the vertex `(i/6) Γ·d` in Tom's notes of October; here it is a theorem for any potential. The potential has to be summed along the way: taken at the middle it leaves an error of the same order as Maxwell's term.
+
+**Put in.** `κ`, the strength of the charge. The signs of time: on the lattice time is one of four alike directions, and the turn to real time is not made; `lorentz` holds for any signs and `light_pays` is in real time. Not here: the answer of light's equation on the lattice for a given source; the two with gravity in one action.
+
+**On the front page with it** (`Physics.lean`), from his table of subjects, all of them proved here before: the third law, Newton's force from Einstein's equations, Kepler's third law, Friedmann's equation, charge in thirds by the colour, and the charges of a family that cancel.

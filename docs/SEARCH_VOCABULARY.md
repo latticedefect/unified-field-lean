@@ -786,6 +786,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ## Matter and light
 
+### @maxwell: Maxwell's equations; Lagrangian and action; Euler–Lagrange equations; Lorentz force; charge conservation; continuity equation; Noether current; minimal coupling
+- plain: light, charge and force as one angle on the ways of the lattice
+- names: `OneLagrangian` `maxwell_of_action` `dirac_of_action` `charge_kept` `feel_limit` `flow_limit` `lorentz` `light_pays` `angle_is_action` `maxwell_div` `maxwell_iff` `triangles_are_maxwell` `current_kept` `phase_load` `hamilton_iff_lorentz` `mass_kept` `lattice_lagrangian` `minimal_coupling` `Maxwell` `Lorentz force` `electromagnet`
+- formulas: `∂_ν F_μν = j_μ` `m u' = q F u` `4(p² − p pᵀ)`
+- where: Jan01/OneLagrangian, Dec30/ThesisDirac (WayPhases, FccField), Dec26/DiracTwistor (Maxwell), Jan01/ThesisCh12 (Maxwell), Dec31/CascadeBoxes (LorentzForce), Dec31/ThesisCh10 (Action, Spacetime)
+
 ### @dirac: Dirac operator; Wilson and staggered fermions; Weyl spinors; chirality
 - plain: the electron as a hop between twelve neighbours, with a hand
 - names: `rest_spin` `slow_spin` `spinG_fits` `field_energy` `spin of the electron` `spin ½` `hop_is_dirac` `dirac_iff` `minimal_coupling` `QuarkPair` `twistor` `WilsonGap` `GoldenDirac` `goldenDirac` `spinor` `chirality` `Dirac` `Wilson term` `zitterbewegung` `Weyl spinor`
