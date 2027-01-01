@@ -29,7 +29,7 @@ Left: Kohnen's `g₆` (71) and the kernel of `B₃ → PSL₂(ℤ)` (57, needs `
 Fourth pass (12-31, Tom: "do the open items"): built 57 (`BraidKernel`: `B₃/Z ≅ PSL₂(ℤ)` by normal form and ping-pong) and 95
 (`GoldenDet`: `det(I − B − B²) = (−1)ᴴ(s² − rs − r²)`, the chapter's `−319, 142351, 7684864`). Left: Kohnen's `g₆` (71).
 
-Fifth pass (2027-01-01, Tom: "Build it"): 71 (`Kohnen.lean`) on Tom's own g₆ (receipt 110f) and `RH.GrossLattice`: the table in ℤ[φ] to n = 1000, T(p²) for p = 3…13, the plus space and Kohnen's sign condition by kernel; a correction: c(67) = −φ², not φ². Gross's formula c(n) = Σᵢ vᵢrᵢ(n)/wᵢ needs the 13 left orders not yet in Lean.
+Fifth pass (2027-01-01, Tom: "Build it"): 71 (`Kohnen.lean`) on Tom's own g₆ (receipt 110f) and `RH.GrossLattice`: the table in ℤ[φ] to n = 1000, T(p²) for p = 3…13, the plus space and Kohnen's sign condition by kernel; a correction: c(67) = −φ², not φ². g₆ is not Gross's ternary sum Σᵢ vᵢθᵢ/wᵢ, which vanishes on root-number −1 forms (Sage check 2027-01-01); it is the Gross–Kohnen–Zagier form.
 
 ## §7.0 The question
 

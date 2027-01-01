@@ -27,8 +27,10 @@ The `a_p` are the tree's golden Hecke values (`RH.ThesisCh7.golden_values`: `B�
 
 The lattice side (`lam1_theta_below_p`): Gross's theta series are counts on the lattices `{2x − Tr x : x ∈ O_i}` of the
 15 left orders; for the `j = 1728` order `Lam1 41` (`RH.GrossLattice`, maximal by `isMaximalOrder_Lam1`) every value
-below `167` is `4b²`, with `(−4b² | 167) = −1`, so that class contributes nothing to `g₆` below `p`. The other 13 left
-orders at 167 are not yet written as orders in Lean; Gross's formula `c(n) = Σᵢ vᵢ rᵢ(n)/wᵢ` waits on them.
+below `167` is `4b²`, with `(−4b² | 167) = −1`, so that class contributes nothing to `g₆` below `p`. `g₆` is **not**
+Gross's ternary sum `Σᵢ vᵢ θᵢ/wᵢ`: the golden form has root number `−1`, and on such forms that sum is identically `0`
+(Sage, 2027-01-01: zero for both golden vectors, against the Hurwitz class numbers for the Eisenstein vector and nonzero
+values for the degree-12 `W = +1` orbit). `g₆` is the Gross–Kohnen–Zagier form, read off the Heegner points, as receipt 110 builds it.
 -/
 
 namespace RH.ThesisCh7.Kohnen

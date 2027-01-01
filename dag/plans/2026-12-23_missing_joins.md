@@ -19037,7 +19037,7 @@ Kernel-checked on the table (c(n) ∈ ℤ[φ], n ≤ 1000): the T(p²) eigen-rel
 
 **Correction.** c(67) = −φ² (`c67_correction`); the chapter prints φ².
 
-**Not here.** Gross's formula c(n) = Σᵢ vᵢ rᵢ(n)/wᵢ over the 15 left orders (13 are not written as orders in Lean); `GoldenSurface.kohnen` is typed `ℤ → ℤ` and cannot hold these values (another session's file, left as is).
+**Not Gross's ternary sum.** Σᵢ vᵢ θᵢ/wᵢ over the 15 Gross lattices is identically 0 on the golden vectors (root number −1; Sage 2027-01-01, with the Eisenstein vector giving the Hurwitz class numbers and the W = +1 orbit nonzero as controls): g₆ is the Gross–Kohnen–Zagier form, not a theta sum. **Not here.** `GoldenSurface.kohnen` is typed `ℤ → ℤ` and cannot hold these values (another session's file, left as is).
 
 ## 761. The networks' propagator: its one-loop determinant is Ihara's, every photon-free mode has the mass ½ log 2; and the line propagator's Osterwalder–Schrader mass, 2027-01-01
 
