@@ -28,29 +28,29 @@
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean 19945ad9999398c3
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiNine/Walls.lean 33d318ac7e0e4166
--- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo.lean 7a248a85a1f17e0d
+-- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo.lean ce2b6fb5c998481d
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo/Bounce.lean f67e00a2014de6fd
 -- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean eb8ea55f1933cca4
 -- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit/OrbitClasses.lean 1360e9b1b4d5e959
 -- module Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean 2f1a3325ae27d60f
 -- module Vendor/Whole/Dec24/GravityLaw/CoverSum.lean 02e1c7bbb07b8c9d
--- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic.lean 65e9700eb6385cda
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic.lean cab6c083b1095814
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Eras.lean 2cad8abff8e4a1f7
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Levy.lean 3241865143a80ca5
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Mixing.lean a5145414001d3d1c
--- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Return.lean e4f3ad62a6b34605
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Return.lean f9a03f0f8cf519d8
 -- module Vendor/Whole/Dec24/GravityLaw/Gowdy.lean 0db75c0bad564341
 -- module Vendor/Whole/Dec24/GravityLaw/Kasner/Epochs.lean 24635c8ce025600f
--- module Vendor/Whole/Dec24/GravityLaw/ManyPoints/HeckeZero.lean 57767f9077346e3c
+-- module Vendor/Whole/Dec24/GravityLaw/ManyPoints/HeckeZero.lean 1c8741a4384b0280
 -- module Vendor/Whole/Dec24/GravityLaw/ManyPoints/StateSymmetry.lean 90f7ade64c23363c
--- module Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean e53b2b695a16e160
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean 226aa8e828feac98
 -- module Vendor/Whole/Dec24/GravityLaw/Root/LatticeFlow.lean 3323a8a28265cf13
--- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean 1871d3d17fcf32a1
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean b768b7577445cf47
 -- module Vendor/Whole/Dec24/GravityLaw/TwoDim/Area.lean 3b17ddd89122014f
 -- module Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/ZeroFree.lean 3eed36817b1e48b2
 -- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean a676e122ff9f133b
 -- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean 571974da96a576fb
--- module Vendor/Whole/Dec25/AbcStacking/CornerWave.lean 46895741440d97f3
+-- module Vendor/Whole/Dec25/AbcStacking/CornerWave.lean 09c12da3612cf81d
 -- module Vendor/Whole/Dec25/EichlerLink/Check.lean 30f36f875dcc31ba
 -- module Vendor/Whole/Dec25/EichlerLink/Eigenform.lean 13423f706006f8da
 -- module Vendor/Whole/Dec25/EichlerLink/Link.lean 886ba13cf7663d16
@@ -59,12 +59,12 @@
 -- module Vendor/Whole/Dec25/HurwitzWalk/LocalRH.lean 893914b016fb8a3a
 -- module Vendor/Whole/Dec25/HurwitzWalk/Photon.lean 9841a3fe8f56ade1
 -- module Vendor/Whole/Dec25/NoEscape/Join.lean d70cd4d11677cdf6
--- module Vendor/Whole/Dec25/RootIILimit/CausalWave.lean 916e068ae5d3e7ab
+-- module Vendor/Whole/Dec25/RootIILimit/CausalWave.lean 79f9130305be73a5
 -- module Vendor/Whole/Dec25/WaveEdge/Edge.lean bb01f77839744362
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 806465d433865104
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 7dccd3cdcfbe1f47
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 77790aaaf17ae9e1
--- module Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean 2d8d972599a03896
+-- module Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean 0b1842a94ef963dc
 -- module Vendor/Whole/Dec29/DedekindSum/Formula.lean 0bc77dacc93d43da
 -- module Vendor/Whole/Dec29/DedekindSum/Reciprocity.lean 5fbd9ec5317acaaa
 -- module Vendor/Whole/Dec29/EraKnot/EraKnot.lean 799acbe4d439ffda
@@ -80,9 +80,18 @@
 -- module Vendor/Whole/Dec29/HeckeUnfolded/Operator.lean 9f0ce3dfdbacd0b2
 -- module Vendor/Whole/Dec30/TwinLink/TwinSquare.lean 3cf4a441c36a4c00
 -- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
+-- module Vendor/Whole/Jan01/GasCharge/Wave.lean 591fb1f0df33e786
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
+'RH.GasCharge.wave_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GasCharge.every_wave_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GasCharge.wave_gas_HY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GasCharge.wave_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GasCharge.glued_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.wave_twin_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WindowAverage.window_wick' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnWaves.isEigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnWaves.completed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnWaves.ramanujan_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -233,6 +242,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TwinLink.wave_twin_link' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TwinLink.twin_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.WindowAverage.window_wick' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20236 MB, largest Lean process 11076 MB, 16 s compiling, done
