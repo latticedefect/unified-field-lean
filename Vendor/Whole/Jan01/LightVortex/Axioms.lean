@@ -10,6 +10,7 @@ import Vendor.Whole.Jan01.LightVortex.Kronecker
 import Vendor.Whole.Jan01.LightVortex.OneClock
 import Vendor.Whole.Jan01.LightVortex.FourSpace
 import Vendor.Whole.Jan01.LightVortex.Leaf
+import Vendor.Whole.Jan01.LightVortex.FourJoins
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -96,3 +97,18 @@ import Vendor.Whole.Jan01.LightVortex.Leaf
 #print axioms RH.LightVortex.leaf_torus
 #print axioms RH.LightVortex.leaf_dimension
 #print axioms RH.LightVortex.colours_close
+#print axioms RH.LightVortex.kerr_shape
+#print axioms RH.LightVortex.return_is_kerr
+#print axioms RH.LightVortex.curve_kerr
+#print axioms RH.LightVortex.no_shared_hole
+#print axioms RH.LightVortex.delta_holes_differ
+#print axioms RH.LightVortex.leaf_kerr
+#print axioms RH.LightVortex.return_splits
+#print axioms RH.LightVortex.neighbour_scale
+#print axioms RH.LightVortex.scale_is_energy
+#print axioms RH.LightVortex.exists_free
+#print axioms RH.LightVortex.golden_dim
+#print axioms RH.LightVortex.golden_irrational
+#print axioms RH.LightVortex.golden_ray
+#print axioms RH.LightVortex.golden_ray_hole
+#print axioms RH.LightVortex.lehmer_zoom

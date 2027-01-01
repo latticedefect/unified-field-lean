@@ -8,6 +8,7 @@ import Vendor.Whole.Jan01.ClosedSums.Axioms
 import Vendor.Whole.Jan01.CompressionJoin.Fold
 import Vendor.Whole.Jan01.FromSymmetry.Axioms
 import Vendor.Whole.Jan01.TurningLambda.Hole
+import Vendor.Whole.Jan01.LightVortex.FourJoins
 import Vendor.Whole.Jan01.UnfoldedMomentum.JointVac
 import Vendor.Whole.Jan01.OnTheWall.AllWalls
 import Vendor.Whole.Dec24.GravityLaw.Root.Path
@@ -80,7 +81,9 @@ structure Physics : Prop where
     ((Waves ε ∧ ∀ N : ℕ, 1 ≤ N → ∀ r : ∀ k, Resp n k, (∃ a b, (r 1).val (con 1) a b ≠ 0) → ∀ K : ℝ, (∀ a b, ∑ k ∈ Finset.Icc 1 N, (r k).val (con K) a b = 0) → K = 0) ↔ n = 4)
   /-- The turning hole of Kerr is empty space. -/
   hole : ∀ M a : ℝ, IsVacuum (KerrVacuum.kerrCos M a) (KerrVacuum.ansatzDomain a (KerrVacuum.kerrH M))
-  /-- And with a cosmological constant `3k` of either sign it is still an exact solution. -/
+  /-- At every prime `p`, for every elliptic curve over `𝔽_p`, Frobenius is the horizon of such a hole: in the time `log p/κ` it moves the four dimensions by the spin matrix of an eigenvalue of Frobenius. -/
+  hole_of_prime : type_of% @LightVortex.curve_kerr
+  /-- And with a cosmological constant `3k` of either sign the hole of Kerr is still an exact solution. -/
   hole_with_lambda : ∀ M a k : ℝ, IsEinstein (TurningLambda.turning M a k) (3 * k) (TurningLambda.holeDomain M a k)
   /-- Without `Λ` it radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
   hole_is_warm : ∀ {M a : ℝ}, 0 ≤ a → a < M → ∀ {Ω κ : ℝ} {p : Coord 4}, p 1 = rp M a → Real.sin (p 2) ≠ 0 → Horizon.IsHorizonData M a Ω κ p →
@@ -153,6 +156,7 @@ theorem physics : Physics where
   law_of_gravity := natural_empty
   four := only_four_all
   hole := KerrVacuum.kerr_isVacuum
+  hole_of_prime := @LightVortex.curve_kerr
   hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
   space_is_warm := @SphereField.observer_warm
