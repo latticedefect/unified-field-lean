@@ -186,6 +186,74 @@ So one length on one space is computed from the notes of the translation and fro
 
 **Where it stops.** The space is built with RH, which the tree proves; Connes' adèle class space carries both sides without it. The returns enter through the overlap evaluated at the return times; the loops `ℤ[1/p]` are not given functions of their own.
 
+## constantterm/gln's shtuka, read by hand
+
+This is a reading of their `ShtukaTheory`, lines 27598–28832 of `Challenge.lean`, and of the accepted statement `shtukas_definition` (line 37755) that uses it. Nothing here is ported or built.
+
+**What the statement is.** `AbelianMotives.Shtukas` (line 37222) says that there is a *world*: a `HeightedPlaceSystem W`, sitting over a `Base` (which carries their `Flow Z` and their curve) at its sites (`W.In S`). It also says that four things hold in that world:
+
+1. `Scaling.TheoremC W`: scaling at a prime is Frobenius.
+2. `Statement.RepresentationHasShtuka W`: every Galois representation with bounded traces has a shtuka.
+3. `LangTheoremOverIntegers W`: a lattice fixed by Frobenius is spanned by finitely many vectors.
+4. `∀ m : Positive.Motive, m.IsPositive W`: positivity.
+
+So a shtuka there is not a new kind of geometry. It is a structure inside this world, and the world is asserted to exist.
+
+**The world.** `Preworld`, then `HeightedPlaceSystem`, lines 27960–28044.
+- For every finite set `Ω`, a complete lattice `L Ω` with a rank `rk`, and *flags*: functions `ℝ → L Ω`, built from partitions of `Ω` (`chart`) and weighted by Gaussian measures.
+- A **height** `ht` on `L Ω`. It is zero at `⊥` and `⊤`, submodular, lower semicontinuous, and zero on charts.
+- A measure space of **places** `ω`. Each place has a characteristic `char ω`, which is a prime or 0, and an anchor in `Gal(ℚ̄/ℚ)`. Under `(char, anchor)` the places are distributed as counting measure on the primes times Haar measure (`law`).
+- At each place, for each `Δ`, a **reduction** `red ω Δ`, a map of systems. It obeys a product formula: `liouville` bounds the integral over places of `Δ·(meet − rk)` by `ht X + ht Y`.
+- A **Harder–Narasimhan** operator `hn`. It averages a family of flags indexed by the algebraic primes. It is additive, monotone and shift-equivariant, and its height is bounded by `4(∫b)²`.
+
+This is an Arakelov-style setting. A place of characteristic 0 is the archimedean one, and heights are degrees.
+
+**The index.** `Index`, line 27732: a type with an ultrafilter `𝒰` and a size `U ≥ 1` that tends to infinity. Its filters say when quantities are equal, moderate or negligible:
+- `SizeLE m a`: `|m| ≤ e^{bU}` for every `b > a`;
+- `HasSize m a`: `log m / U → a`;
+- `Modulus n`: `n ≤ C U`.
+
+Every statement is asymptotic along `𝒰`, so it is a statement about an ultraproduct. Their shtuka is a *nonstandard* object: a sequence of finite objects, compared only up to negligible error.
+
+**Residues.** `Adic R`: a ring complete at a squarefree `L > 1`, for example `ℤ_ℓ`. `Res R M n = M / Lⁿ M`. A family of **boxes**, `Boxes R M`, gives one flag on `Res R M n` for each depth `n` and each level `t`. The basic box on `R` itself is `β`. It reads a residue by its digits: the part below `Lᵗ` weighs `−1`, the part above weighs `0`.
+
+**The shtuka of a representation.** `GalRep.shtuka`, line 28282, builds the shtuka from `ρ`. For each box it takes the Harder–Narasimhan average of the Frobenius matrices `ρ(Frob_v)` acting on `β`, over the primes in the window `[x, e^{1/2} x]` (`Galois.window`), weighted by `log p / p` (`raw`), at `x = e^{(log n)²}`. It is a prime sum with Mertens' weights.
+
+**What a shtuka must satisfy.** `ShtukaOf`, line 28665, has seven clauses:
+- `low`: it is a lattice of height at most `s/m` for every `m` of size zero.
+- `scale`: changing `s` by a factor of size zero changes nothing.
+- `value`: at every Frobenius place it is a lattice in the fibre.
+- **`frobenius`**: at a place over `p`, the shtuka at scale `pʲ s` and the shtuka at scale `s` are carried into each other by conjugation by `Fʲ`, with bound 0 both ways.
+- `short`: each Frobenius matrix is a vector of size `θ·a`, where `p` has size `a`. This is the trace bound `|tr ρ(Frob_u)| ≤ C N(u)^θ`, read as a size.
+- `unique`: any other low lattice in which the Frobenius matrices are short is the same one.
+- `algebra`: the vectors form a filtered algebra, and `x` is a vector exactly when `y ↦ tr(xy)` is bounded.
+
+`RepresentationHasShtuka`, line 28684, then says the following. Take a semisimple `ℓ`-adic representation `ρ` of a number field's Galois group with `|tr ρ(Frob_u)| ≤ C N(u)^θ`. There is a trace `tr` on the `ℤ_ℓ`-algebra spanned by the image of `ρ`, equal to the matrix trace, and a family `Z(s)`, such that `ShtukaOf W ρ θ tr Z I s` holds for every index `I` and every positive scale `s`.
+
+**`TheoremC`**, line 28577, is the same clause for the Harder–Narasimhan averages. At a place `ω` of characteristic `p`, the average at scale `p·s`, moved by `Frob_ω⁻¹`, reduces at `ω` to the average at scale `s`.
+
+**Positivity.** `Positive.Motive`, line 28596, is a `ℤ₂`-algebra `O` with:
+- a Galois representation `ρ`;
+- an involution `d` that reverses products, with `ρ(Frob_v)·d(ρ(Frob_v)) = p²`;
+- integer traces bounded by `Cp`.
+
+`IsPositive` says that the norm `tr(d(x)·x)` of a vector fixed by a Frobenius is at least 0. This is Rosati positivity. It is the positivity Weil used to prove the Riemann hypothesis for curves over finite fields.
+
+### Where it meets the map
+
+- **Their `frobenius` clause is our `legs_turn`.** Scaling is multiplicative: in the flow's time, `log(pʲ s) = log s + j·log p`. So "scale by `pʲ` at a place over `p`" is "`j` turns round the loop of length `log p`". By `closed_iff`, the loop of `ℤ[1/p]` is the only loop of that length, and by `leg_is_one_turn` the leg at `p` is exactly one turn. Their clause puts `Fʲ` in the same place. **The Frobenius at `p` is one turn of the scaling flow round the loop of `p`.** That is the one identity the two sides share.
+- **Their lengths are our lengths.** `Flow.HasLength H ℓ` (line 13647) says the times `pos u`, `u ∈ H`, are exactly `ℤ·ℓ`. On their line flow (`Flow.line`, `pos = id`), `HasLength (per H) ℓ` is our `Closed H ℓ`. Their curve's clause `Curve.Arithmetic.primes` asks that for almost all `p` some stabiliser has length `ℓ` with `log p = kℓ`. On our flow `k = 1` and the stabiliser is unique (`closed_iff`).
+- **Their positivity and ours are the same kind of positivity.** `weilForm_definite` is the Weil form as a squared norm `‖toH f‖²`. `IsPositive` is the Rosati form as a norm. In Weil's proof for curves, the second gives the first. Here no theorem joins them yet.
+- **Their prime sum and ours.** The shtuka is built from `Σ (log p/p)·ρ(Frob_p)` over windows. Our returns carry `log p` at times `k·log p` (`primeSum_eq_returns`). These are the same primes with different normalisations: Mertens' weights there, the explicit formula's here.
+- **The word "shtuka" names two objects.** In the tree, the shtuka is the rung: two lattices `Lz`, `L'z` and the seat between them (`rungAll`). In gln it is a Harder–Narasimhan–averaged family of flags on residues. The two meet only at the `frobenius` clause above. Nothing yet carries one into the other.
+
+### The other accepted statements that touch this
+
+- `weight_monodromy_theorem`: the weight and monodromy filtrations agree at every prime. This is the local form of purity that `short` assumes through `θ`.
+- `riemannForMotives`: purity and the Riemann hypothesis for motives, with Hasse–Weil for smooth proper varieties. It is the global statement whose local engine is positivity.
+- `weights_zero_one_iff_abelian_varieties`: weights 0 and 1 are exactly the abelian varieties. These are the motives `Positive.Motive` is built to model, with `ρ d(ρ) = p²`.
+- `hasse_weil_smooth_proper`, `section_conjecture_theorem`, `p_curvature_theorem` and `eigenvalue_one_quarter_implies_artin` do not use the shtuka world.
+
 ## What it connects
 
 | | what the prime `p` is there | where `log p` appears | Lean |
