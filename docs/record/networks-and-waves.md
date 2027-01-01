@@ -613,3 +613,9 @@ Every constantterm/gln cusp of rank `≥ 2`, over every number field, is a cusp 
 `SatakeUnique.satakeMatch_unique`). So OpenAI's grand Riemann hypothesis applies to the billiard's waves at their own phases: for any
 two waves `ψ₁, ψ₂`, `L^S(s, ψ₁ × ψ₂)` has its zeros in `Re s > 0` on `Re s = ½` (`RH.CuspBridge.WaveRS.wave_pair`, on OpenAI's
 `GrandRiemannHypothesisStatement` and gln's `EigenformRepresentationVector`, `RepresentationRamanujan`). `Vendor/Whole/Jan01/CuspBridge/`.
+
+## Selberg's ¼ at every level (1 January, join 909)
+
+Every nonzero Maass cusp form of weight 0 on `Γ₀(N)`, for every level `N` and character `χ`, has Laplace eigenvalue `λ ≥ ¼`
+(`RH.GLnGalois.Congruence.selberg_quarter`, on constantterm/gln's `SelbergClassical`: their `Hyperbolic.real` and `Rational`, fields
+dropped). `Vendor/Whole/Jan01/GLnSelberg/`.

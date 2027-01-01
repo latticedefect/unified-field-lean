@@ -21962,3 +21962,10 @@ Tom: "stitch FreeString, BetterGauge and ExactRipple next". `Vendor/Whole/Jan01/
 **Triviality.** Each is a theorem of one folder at the object of another; `light_is_left` is mixing on a circle and the virial law is the product rule.
 
 **Not here.** The quantum states of the string in the Gowdy time. The twisted box of `SU(N)`, `N ≥ 3`: `twist_kills` has the root, not the steps of that box. `frame_lintegral` and the lowest wave (`Frame.lean`, `Near.lean`) with the work of January: nothing found that they meet.
+
+## 909. Selberg's ¼ for every classical Maass cusp form of every level and character, on constantterm/gln, 2027-01-01
+
+Tom, 1 January: "Do Selberg's ¼", "I thought you had the answer in GLn". `Vendor/Whole/Jan01/GLnSelberg/{Statement, Quarter}.lean`, `RH.GLnGalois.Congruence`.
+
+**Named.** `SelbergClassical`: of gln's `SelbergBoundClassicalForms` (`Challenge.lean:31131`, a conjunct of `Results.ramanujan_selberg`), the field `real` of `Hyperbolic ℚ` (a nonzero Maass form has `μ ≥ ¼` at each real place, or a discrete-series value `(l/2)(1 − l/2)`, `2 ≤ l ≤ |k|`) and the fields `zero`, `forms` of `Rational N` at every level (the classical Maass forms of level `N` and character `χ` are those Maass forms); fields dropped, so weaker than theirs. Their definitions copied word for word. **Proved.** `selberg_quarter`: every nonzero Maass cusp form of weight 0 on `Γ₀(N)`, every `N ≥ 1` and character (the tree's `RH.GLnWaves.IsMaassForm`), has `λ` real and `λ ≥ ¼`. **Not needed, not kept.** The archimedean route through OpenAI's generalized Ramanujan (`dag/plans/2027-01-01_selberg_quarter_plan.md`, stopped): gln has the result, and gln's `Kind.maass (t : ℝ)` is tempered by type.
+

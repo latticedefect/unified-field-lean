@@ -17477,3 +17477,5 @@ import Vendor.Whole.Jan01.StringStitch.RingLight
 import Vendor.Whole.Jan01.StringStitch.StringRipples
 import Vendor.Whole.Jan01.StringStitch.RippleFringes
 import Vendor.Whole.Jan01.StringStitch.Axioms
+import Vendor.Whole.Jan01.GLnSelberg.Statement
+import Vendor.Whole.Jan01.GLnSelberg.Quarter

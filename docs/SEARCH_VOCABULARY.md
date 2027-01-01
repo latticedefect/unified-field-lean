@@ -314,8 +314,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @trapped: Photon sphere; light ring; Selberg's ¼; tempered spectrum
 - plain: light that stands still on a prime's ergosphere; past a quarter it oscillates instead of dying
-- names: `frequency_is_light` `trapped_on_line` `photonOrbit` `PenroseFocusing` `rp_iff_no_trapped` `rp_iff_rays` `light ring` `Raychaudhuri` `focusing`
-- where: Dec29/TrappedLight, Dec25/PenroseFocusing, Dec30/ConfinedPeak, Dec14/TreeTrapping
+- names: `frequency_is_light` `trapped_on_line` `photonOrbit` `PenroseFocusing` `rp_iff_no_trapped` `rp_iff_rays` `light ring` `Raychaudhuri` `focusing` `selberg_quarter` `SelbergClassical` `Selberg eigenvalue conjecture` `lambda at least one quarter` `HyperbolicReal`
+- where: Dec29/TrappedLight, Dec25/PenroseFocusing, Dec30/ConfinedPeak, Dec14/TreeTrapping, Jan01/GLnSelberg
 
 ### @ricci: Ricci flow; Perelman's entropy; Poincaré conjecture; one-loop renormalisation
 - plain: a shape smoothing itself out; the same step as the coupling running with scale
