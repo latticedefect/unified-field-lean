@@ -17347,3 +17347,20 @@ Tom, 2026-12-31: "chase this this has to be hinting at somethign deep", "we hav 
 **What it teaches.** `p − 1 ∣ n` is the condition for a rank-`n` lattice to be a `ℤ[ζ_p]`-lattice. So the primes at 8 are E₈'s cyclotomic structures, and at 24 Leech's. At a silent prime, `k = 24/(p − 1)` is the node's turn count (`node_five`, `node_seven`, `mass_check`), Leech's rank over `ℤ[ζ_p]`, the exponent of the eta quotient `(η(z)/η(pz))^k` that is the coordinate of the genus-0 `X₀(p)`, and the `k` in the centraliser `p^(1+k)` of the Monster's class `pB`: `2^(1+24)·Co₁`, `3^(1+12)·2Suz`, `5^(1+6)·2J₂`, `7^(1+4)·2A₇`, `13^(1+2)` (Conway–Norton; literature, not in Lean).
 
 **Not here.** Leech's fixed-point-free automorphisms of orders `7` and `13` (no Leech automorphism group in the tree), the eta quotients as Hauptmoduln, the Monster centralisers. That `p − 1 ∣ n` is necessary. Connes' spectral triple of the Standard Model: the tree's Connes files are his Weil-positivity form, not the triple.
+
+## 663. The points on no loop: one line over all the loops, and the zeros are what its returns leave, 2026-12-31
+
+Tom, 2026-12-31: "keep going on the points on no loop".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/{Free, Winding}.lean`, standard axioms, no hypothesis except in `all_loops`, which names OpenAI's `OAIPiPrimeLogs`.
+
+**Used by name.** `closed_iff`, `OrbitSystem.map`, `common_seat` (§659); `explicit_primeMeasure` (§640); `RH.PhaseIndependence.log_primes_linearIndependent` (Dec13).
+
+**The statement.** `subringEquiv`: a subring of `ℚ` is the set of primes it inverts. `free_iff`, `loop_iff`, `dense_iff`: none, the orbit is a line; one, a loop; more, the periods are dense. `line_to_loop`: the orbit of `ℤ`, with division by `p` allowed, is the loop of `p`, time for time. `leg_on_line`: on it a leg is a step that waiting does not undo.
+`line_equidistributed`: Weyl's theorem for a line in a torus. `two_loops`; `all_loops`: the line is equidistributed over the loops of any finite set of primes. `primeMeasure_eq_returns`: the prime part of constantterm/gln's measure is the measure of the line's returns. `zeros_from_returns`: the sum over the zeros is the poles, less the infinite place, less the returns.
+
+**What it teaches.** What joins the loops is `ℤ`. That three or more loops never fall into step is not about the logarithms of the primes being linearly independent: the speeds are `1/log p`, and the relation to exclude has degree one less than the number of primes. It is a case of Schanuel, so the independence of the loops has that depth.
+
+**Triviality.** `zeros_from_returns` is the explicit formula with `primeMeasure_eq_returns` put in, which is von Mangoldt's function read as returns. Weyl's theorem is classical; I did not find it for flows in Mathlib or the tree.
+
+**Not here.** A space on which the zeros are the eigenvalues of this flow; the counterpart of `ℤ[1/6]` in constantterm/gln's curve. The gap does not move.

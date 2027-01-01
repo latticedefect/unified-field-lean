@@ -21,7 +21,7 @@ Every result of the project, by subject, with its Lean names. [The front page](.
 | [Gauge theory and the mass gap](gauge-theory.md) | where a gap is proved, what weak coupling needs, confinement, light against gluons |
 | [Networks of curves, and Hecke waves](networks-and-waves.md) | the supersingular networks, Serre's law, one statement for both open targets, the Hurwitz quaternions |
 | [Meet the integers](integers.md) | the integers as a flow, the length where two pieces meet, `SU(3)` from one number at the prime 2, several waves as a sheet of plaquettes, Langlands at every rank |
-| [The map between two geometries](the-map.md) | a flow whose closed loops are the primes, the map to it, the place of a lattice on each loop, a leg of the shtuka as one turn, and what this connects |
+| [The map between two geometries](the-map.md) | a flow whose closed loops are the primes, the map to it, the place of a lattice on each loop, a leg of the shtuka as one turn, the line of `ℤ` over all the loops and its returns, and what this connects |
 | [Primes and the zeta function](primes-and-zeta.md) | what the proved Riemann hypotheses give, and the forms the statement takes here |
 | [Elliptic curves, abc and the arithmetic theorems](arithmetic.md) | rank, congruent numbers, abc, Beal, isogenies, point counts |
 | [Hodge classes, Frobenius and purity](hodge-and-frobenius.md) | divisors, complex multiplication, Tate's theorem in a model, purity from the Weil conjectures |

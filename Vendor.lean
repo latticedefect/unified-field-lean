@@ -16658,6 +16658,7 @@ import Vendor.Whole.Dec31.MeetIntegers.Orbits
 import Vendor.Whole.Dec31.MeetIntegers.Crossing
 import Vendor.Whole.Dec31.MeetIntegers.Legs
 import Vendor.Whole.Dec31.MeetIntegers.Map
+import Vendor.Whole.Dec31.MeetIntegers.Winding
 import Vendor.Whole.Dec31.SU3Form.Full
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Dec31.FamilyCoupling.Axioms

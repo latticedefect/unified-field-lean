@@ -22,7 +22,7 @@ A lattice `L ⊂ ℝⁿ` has a place on each circle, at every rank: `seat`, the 
 
 **Triviality check.** Two circles of the same length have a map that keeps time; what is proved is that the scaling flow has these circles and no others (`closed_iff`), that the map is forced, and that the leg of a lattice is the turn. The circles of their flow are the hypothesis `OrbitSystem`.
 
-**What this is not.** Their curve `A(t)` in a continuous geometry has more in it than its closed orbits, and none of that is carried over: the map starts from the circles. The scaling flow has points that lie on no circle (`x ℤ`, `x ℤ[1/6]`), and it is not said what of theirs they are.
+**What this is not.** Their curve `A(t)` in a continuous geometry has more in it than its closed orbits, and none of that is carried over: the map starts from the circles. The points that lie on no circle (`x ℤ`, `x ℤ[1/6]`) are in `Free.lean`; it is not said what of theirs they are.
 -/
 
 set_option autoImplicit false

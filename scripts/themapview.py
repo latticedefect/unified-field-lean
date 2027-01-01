@@ -13,6 +13,8 @@ import notepage as N
 M = 'Dec31/MeetIntegers/'
 CITED = [(M + 'Scaling', ['mem_per', 'closed_away', 'closed_iff']),
          (M + 'Map', ['map_flow', 'map_injective', 'mem_range_map', 'map_unique', 'finite_missed', 'scaling_product', 'map_seat', 'common_seat', 'seat_closed', 'leg_is_one_turn', 'legs_turn', 'balanced_seat']),
+         (M + 'Free', ['ringOf_inverted', 'free_iff', 'loop_iff', 'dense_iff', 'line_injective', 'line_to_loop', 'line_seat_to_loop', 'leg_on_line']),
+         (M + 'Winding', ['line_equidistributed', 'two_loops', 'all_loops', 'returns_are', 'primeMeasure_eq_returns', 'zeros_from_returns']),
          (M + 'Orbits', ['orbits_and_tones']), (M + 'Legs', ['degree_eq_length', 'primeMeasure_at_prime']), (M + 'Crossing', ['turn_weight', 'meetLen_eq_polar_unconditional']),
          ('Dec31/DistinctWaves/Waves', ['distinct_waves_independent'])]
 
@@ -25,6 +27,7 @@ BODY = N.STORY + r'''
   </div>
   <p class="note"><b>Proved, no hypothesis:</b> the scaling flow’s closed loops are exactly the primes, with lengths log p; their product is ζ(s); a leg at p is one full turn of the lattice’s place on the loop of p, at every rank 8(k + 1).
   <b>Proved, with constantterm/gln’s loops as the hypothesis:</b> the map from their loops, one to one, keeping time, and forced. That hypothesis is a theorem of their repository, not one of the 29 checked statements.
+  <b>Also with no hypothesis:</b> the orbit of ℤ is a line over every loop at once, and the sum over the zeros of ζ is the poles, less the infinite place, less the returns of that line.
   <b>Not here:</b> the rest of their curve beyond its loops; anything about the mass gap.</p>
 </section>
 
@@ -64,6 +67,33 @@ BODY = N.STORY + r'''
   <div class="fig"><div class="controls" id="hs"></div><div class="chart"><div id="dials"></div></div><p class="cap2">Each dial is the loop of one prime. Grey: where the seat of L was. Orange: where the seat of L ∩ L' is. A ring round the dial is a full turn of its own.</p></div>
 </section>
 
+<section id="line-s">
+  <h2>The line over all the loops</h2>
+  <div class="story">
+  <p>So far each prime had a loop of its own, and nothing joined them. What joins them is the plainest point of all: the whole numbers. A ring of fractions is decided by which primes you may divide by ({{ringOf_inverted}}). One prime gives a loop ({{loop_iff}}). Two or more give an orbit that keeps coming back close and never closes ({{dense_iff}}). <b>No prime at all gives</b> <span class="mono">ℤ</span>, and its orbit never returns: it is a straight line ({{free_iff}}).</p>
+  <p>Stand on the line at time <span class="mono">t</span> and allow yourself to divide by 2. You are now at time <span class="mono">t</span> on the loop of 2. Divide by 3 instead, and you are on the loop of 3. So <b>one line lies over every loop at once</b>, going round each at its own rate ({{line_to_loop}}). Let it run.</p>
+  </div>
+  <div class="fig"><div class="controls"><label>time on the line <input type="range" id="lt" min="0" max="60" step="0.01" value="4"></label><button class="btn sm" id="lgo">run</button></div>
+  <div class="chart"><div id="over"></div></div><p class="cap2">Above: the line, with a mark each time it is back at its start on one of the loops. Below: where it is on the loops of 2, 3, 5 and 7. Right: the loops of 2 and 3 together, one across and one up, with the path so far.</p></div>
+  <div class="story">
+  <p>A lattice has a place on the line as well, its volume, and its seats on the loops are the shadows ({{line_seat_to_loop}}). On the line a leg at <span class="mono">p</span> is a step of <span class="mono">log p</span> that waiting does not undo ({{leg_on_line}}). <b>It is a turn on the loop because it is a step on the line.</b></p>
+  <p>In the square the path fills up evenly. For two loops that follows from unique factorisation ({{two_loops}}). For any number of loops it is also true ({{all_loops}}), but it is much deeper. Three loops could only fall into step if <span class="mono">a/log p + b/log q + c/log r</span> were zero for whole numbers, and clearing the fractions gives products of logarithms. To exclude that you need the logarithms of the primes to be free of every algebraic relation: a case of Schanuel’s conjecture, and a theorem of OpenAI’s, used here by name.</p>
+  </div>
+</section>
+
+<section id="zero-s">
+  <h2>Where the zeros are</h2>
+  <div class="story">
+  <p>On the loop of <span class="mono">p</span> the line is back at the times <span class="mono">log p, 2 log p, 3 log p, …</span> ({{returns_are}}). Each return, on every loop, counts for the length of its loop. Those are the orange spikes, drawn smaller the later they come, by the factor <span class="mono">e^{−ξ/2}</span>, so that all of them can be seen.</p>
+  <p>Now forget the primes, and take the zeros of <span class="mono">ζ</span>. Each has a height <span class="mono">γ</span>; draw the wave <span class="mono">−cos(γ ξ)</span>, and add them up. That is the blue curve. Add zeros and watch where it peaks.</p>
+  </div>
+  <div class="fig"><div class="controls"><label>zeros <input type="range" id="zn" min="1" max="30" value="30"></label></div><div class="chart"><div id="zer"></div></div><p class="cap2">Blue: −2 Σ cos(γξ) over the first zeros, smoothed at the end. Orange: the returns of the line, at k log p, as tall as log p / p^{k/2}. The curve is computed from the zeros alone.</p></div>
+  <div class="story">
+  <p>It peaks at the returns. Exactly: <b>the sum over the zeros is the two poles, less the infinite place, less the returns of the line</b> ({{zeros_from_returns}}). The returns are also, to the letter, the prime part of the measure that said how two pieces of the integers meet ({{primeMeasure_eq_returns}}).</p>
+  <p>So the zeros are not on any one loop. They are what is heard when the line’s returns to <i>all</i> the loops are taken together. The equality is the explicit formula of number theory; what is added is that its prime side counts returns in a flow.</p>
+  </div>
+</section>
+
 <section id="con-s">
   <h2>What it connects</h2>
   <div class="story"><p>The number <span class="mono">log p</span> had turned up in one place after another. Pick a prime and read it off in each.</p></div>
@@ -72,7 +102,7 @@ BODY = N.STORY + r'''
   <p><b>The zeta function.</b> One loop, one factor. The primes multiply because the loops are separate ({{scaling_product}}).</p>
   <p><b>Where two pieces of the integers meet.</b> Slide one piece towards another. At the distance <span class="mono">log p</span>, once round the loop, they touch through <span class="mono">p</span>, and the touch weighs <span class="mono">log p</span> ({{turn_weight}}, {{primeMeasure_at_prime}}). Added up, that is an Euler characteristic of the tree’s surface ({{meetLen_eq_polar_unconditional}}). See <a href="integers.html#meet-s">Meet the integers</a>.</p>
   <p><b>The shtuka.</b> Its degree at a leg was known to be the length of the loop ({{degree_eq_length}}). Two numbers were equal. Now there is a motion behind them: the leg goes round. See <a href="shtuka.html">The shtuka over ℚ</a>.</p>
-  <p><b>The notes.</b> The same flow of constantterm/gln has notes, and they are the zeros of <span class="mono">ζ</span>, which are the tones of the modular surface ({{orbits_and_tones}}). The map does not reach them yet: it sees the loops one at a time, and the zeros belong to all the loops together.</p>
+  <p><b>The notes.</b> The same flow of constantterm/gln has notes, and they are the zeros of <span class="mono">ζ</span>, which are the tones of the modular surface ({{orbits_and_tones}}). Here they are what the returns of the line leave ({{zeros_from_returns}}). That is an equality of sums: no space is given on which the zeros are the notes of the stretching flow itself.</p>
   <p><b>The waves.</b> A wave of the billiard gives each loop an element of SU(2), and different waves give independent ones ({{distinct_waves_independent}}). So a loop carries a turn of the lattice and a plaquette of the gauge field. That the two are parts of one thing is a <i>reading</i>, not a theorem: no proof here uses the map for the waves. See <a href="integers.html#sheet-s">Several waves are a sheet</a>.</p>
   </div>
 </section>
@@ -81,7 +111,8 @@ BODY = N.STORY + r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>The rest of their curve.</b> It lives in a continuous geometry and has more in it than its loops. The map starts from the loops.</li>
-    <li><b>The points on no loop.</b> <span class="mono">ℤ</span> and <span class="mono">ℤ[1/6]</span> are points of the scaling flow too. What joins the loops of different primes is there, and the zeros would have to be seen there.</li>
+    <li><b>The zeros as notes of this flow.</b> What is proved is an equality of sums. A space on which the stretching flow has the zeros as its notes is not given here.</li>
+    <li><b>What <span class="mono">ℤ[1/6]</span> is on the other side.</b> The orbits that come back without closing have no counterpart named in constantterm/gln’s curve.</li>
     <li><b>A wave carried by the map.</b></li>
     <li><b>Their loops, compiled here.</b> The hypothesis is their theorem; its proof needs their whole geometry.</li>
   </ul>
@@ -128,17 +159,33 @@ function drawHub(){ const p = +$('cp').value, l = num(Math.log(p), 5), W = 760, 
   B.forEach(b => { g += `<rect x="${b[2] - 112}" y="${b[3] - 27}" width="224" height="54" rx="8" fill="var(--panel)" stroke="var(--line)"/>` + txt(b[2], b[3] - 5, b[0], 'text-anchor="middle" style="font-weight:600"') + txt(b[2], b[3] + 15, b[1], 'text-anchor="middle"'); });
   svg('hub', W, H, 'one prime read in six places', g + txt(cx, H - 6, 'solid: theorems here · dashed: a reading', 'text-anchor="middle"')); }
 
+const LP = [2, 3, 5, 7];
+function drawOver(){ const t = +$('lt').value, W = 760, H = 330, X = x => 30 + 700 * x / 60; let g = `<line x1="30" x2="730" y1="42" y2="42" stroke="var(--line)" stroke-width="4"/><line x1="30" x2="${f1(X(t))}" y1="42" y2="42" stroke="var(--s2)" stroke-width="3"/>`;
+  LP.forEach((p, i) => { const L = Math.log(p); for (let k = 1; k * L <= t; k++) g += `<line x1="${f1(X(k * L))}" x2="${f1(X(k * L))}" y1="${50 + 5 * i}" y2="${54 + 5 * i}" stroke="var(--s1)" stroke-width="1.5"/>`; const u = t / L, fr = u - Math.floor(u), cx = 75 + 120 * i; g += dial(cx, 190, 46, fr, fr, String(p)) + txt(cx, 264, Math.floor(u) + ' turns', 'text-anchor="middle"'); });
+  g += `<circle cx="${f1(X(t))}" cy="42" r="6" fill="var(--s2)"/>` + txt(30, 24, 'ℤ') + txt(730, 24, 'time ' + num(t, 2), 'text-anchor="end"');
+  const x0 = 540, y0 = 100, a = 190, l2 = Math.log(2), l3 = Math.log(3); g += `<rect x="${x0}" y="${y0}" width="${a}" height="${a}" fill="none" stroke="var(--line)"/>`; let d = '', s = 0; const ev = [0, t]; for (let k = 1; k * l2 < t; k++) ev.push(k * l2); for (let k = 1; k * l3 < t; k++) ev.push(k * l3); ev.sort((a, b) => a - b);
+  for (let i = 0; i + 1 < ev.length; i++){ const m = (ev[i] + ev[i + 1]) / 2, c2 = Math.floor(m / l2), c3 = Math.floor(m / l3), P = s => f1(x0 + a * (s / l2 - c2)) + ',' + f1(y0 + a * (1 - s / l3 + c3)); d += `M${P(ev[i])}L${P(ev[i + 1])}`; }
+  g += `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="1.1" stroke-opacity=".75"/><circle cx="${f1(x0 + a * (t / l2 - Math.floor(t / l2)))}" cy="${f1(y0 + a * (1 - t / l3 + Math.floor(t / l3)))}" r="5" fill="var(--s2)"/>` + txt(x0 + a / 2, y0 + a + 20, 'loop of 2', 'text-anchor="middle"') + txt(x0 - 8, y0 + a / 2, '3', 'text-anchor="end"');
+  svg('over', W, H, 'one line over the loops of 2, 3, 5 and 7', g); }
+
+const ZZ = [14.134725142,21.022039639,25.010857580,30.424876126,32.935061588,37.586178159,40.918719012,43.327073281,48.005150881,49.773832478,52.970321478,56.446247697,59.347044003,60.831778525,65.112544048,67.079810529,69.546401711,72.067157674,75.704690699,77.144840069,79.337375020,82.910380854,84.735492981,87.425274613,88.809111208,92.491899271,94.651344041,95.870634228,98.831194218,101.317851006];
+function drawZer(){ const n = +$('zn').value, G = ZZ[n - 1] * 1.15, W = 760, H = 330, a = .45, b = 3.5, X = x => 30 + 700 * (x - a) / (b - a), P = []; let top = .1; for (let i = 0; i <= 1400; i++){ const x = a + (b - a) * i / 1400; let s = 0; for (let j = 0; j < n; j++){ const w = ZZ[j] / G; s -= 2 * Math.cos(ZZ[j] * x) * (1 - w * w); } P.push([x, s]); top = Math.max(top, s); }
+  const Y = v => 190 - 150 * v / top; let g = `<line x1="30" x2="730" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><clipPath id="zc"><rect x="30" y="10" width="700" height="290"/></clipPath><path clip-path="url(#zc)" d="${line(P, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="1.5"/>`, sp = [];
+  for (let p = 2; p < 34; p++){ let pr = true; for (let q = 2; q * q <= p; q++) if (p % q === 0) pr = false; if (!pr) continue; for (let k = 1; p ** k < 33.2; k++) sp.push([k * Math.log(p), Math.log(p) / p ** (k / 2), p ** k]); } const m = Math.max(...sp.map(s => s[1]));
+  sp.forEach(s => { g += `<line x1="${f1(X(s[0]))}" x2="${f1(X(s[0]))}" y1="${Y(0)}" y2="${f1(Y(0) - 130 * s[1] / m)}" stroke="var(--s2)" stroke-width="2.5" stroke-opacity=".8" data-tip="return at log ${s[2]}"/>` + (s[2] < 20 || s[2] === 23 ? txt(X(s[0]), 318, s[2], 'text-anchor="middle"') : ''); }); svg('zer', W, H, 'the sum over the zeros against the returns of the line', g + txt(30, 318, 'log of')); }
+
 const run = (id, to, f) => { const e = $(id); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 2600); e.value = u * to; f(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+$('lt').addEventListener('input', drawOver); $('zn').addEventListener('input', drawZer); $('lgo').addEventListener('click', () => { const e = $('lt'); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 20000); e.value = 60 * u; drawOver(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); });
 ['fp', 'ft'].forEach(i => $(i).addEventListener('input', drawComb)); ['gp', 'gt'].forEach(i => $(i).addEventListener('input', drawLeg)); $('hs').addEventListener('change', drawDials); $('cp').addEventListener('input', drawHub);
 $('fgo').addEventListener('click', () => run('ft', 1, drawComb)); $('ggo').addEventListener('click', () => run('gt', 2, drawLeg));
-drawComb(); drawLeg(); drawDials(); drawHub();
+drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer();
 '''
 
 
 def main():
     B = lambda f, h: N.block(N.path_of(M + f), h)
     code = {'__FLOW__': B('Scaling', 'def flow'), '__GEN__': B('Scaling', 'def gen'), '__CL__': B('Scaling', 'def Closed'), '__CI__': N.statement(N.path_of(M + 'Scaling'), 'theorem closed_iff'), '__MAP__': B('Map', 'def map')}
-    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('con-s', 'What it connects'),
+    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('con-s', 'What it connects'),
             ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 

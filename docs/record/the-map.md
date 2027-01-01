@@ -13,6 +13,8 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [The map](#the-map)
 - [Where a lattice sits](#where-a-lattice-sits)
 - [A leg is one turn](#a-leg-is-one-turn)
+- [The points on no loop](#the-points-on-no-loop)
+- [Where the zeros are](#where-the-zeros-are)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -58,6 +60,37 @@ The picture is Connes and Consani's: these are the points of their scaling site.
 
 The degree of a leg was known here to be `log p`, the length of the loop (`degree_eq_length`). An equality of two numbers is now a motion: the leg goes round.
 
+## The points on no loop
+
+**Proved, no hypothesis** (`Free.lean`). A subring of `ℚ` is the set of primes it lets you divide by (`subringEquiv`). So there is one kind of point for each set of primes, and its set decides what its orbit does:
+
+| primes inverted | example | the orbit | Lean |
+|---|---|---|---|
+| none | `ℤ` | a line: it never returns | `free_iff` |
+| one | `ℤ[1/p]` | a loop of length `log p` | `loop_iff` |
+| two or more | `ℤ[1/6]` | returns at a dense set of times, and never closes | `dense_iff` |
+
+**The line joins the loops** (`line_to_loop`). Take the point of the line at time `t`, allow division by `p`, and you are at time `t` on the loop of `p`. So the one line of `ℤ` lies over the loops of all the primes at once, going round each at its own rate: `t / log p` turns.
+
+A lattice sits on the line too, at `covol(L) ℤ`, and its seat on each loop is the shadow of that (`line_seat_to_loop`). On the line a leg at `p` is a step of `log p` and is not undone by waiting (`leg_on_line`). It is a turn on the loop because it is a step on the line.
+
+**Where is it on several loops at once?** (`Winding.lean`.) Anywhere, and evenly so.
+
+- `two_loops`, no hypothesis: on the loops of two primes the line spends equal time in equal areas.
+- **`all_loops`**: the same on the loops of any finite set of primes, on OpenAI's theorem that the logarithms of the primes are algebraically independent (`OAIPiPrimeLogs`).
+
+The second needs more than the first. To lie unevenly the line would need a relation `Σ nᵢ / log pᵢ = 0` with whole numbers `nᵢ`. For two primes that says `log p / log q` is rational, which unique factorisation forbids. For three it says `n₁ log q log r + n₂ log p log r + n₃ log p log q = 0`: quadratic in the logarithms, out of reach of linear
+independence and of Baker's theorem. It is a case of Schanuel's conjecture. So the loops of the primes being free of each other, all together, is a statement of that depth.
+
+## Where the zeros are
+
+On the loop of `p` the line is back where it was at the times `log p, 2 log p, 3 log p, …` (`returns_are`). Give each return the length of its loop, and take all the loops together.
+
+- **`primeMeasure_eq_returns`**, no hypothesis: that is the prime part of constantterm/gln's measure, the one that said how two pieces of the integers meet.
+- **`zeros_from_returns`**, no hypothesis: for a test function `A` on `ξ > 0`, the sum over the zeros `Σ_ρ m_ρ ∫ A e^{ρξ}` is the two poles, `∫ A + ∫ e^ξ A`, less the infinite place, `∫ A/(1 − e^{−2ξ})`, less `A` summed over the returns.
+
+So the zeros are not on any one loop, and not on the line by itself. They are what is heard when the line's returns to all the loops are taken together. This is the explicit formula; what is new is that its prime side is a count of returns in a flow.
+
 ## What it connects
 
 | | what the prime `p` is there | where `log p` appears | Lean |
@@ -77,6 +110,7 @@ The last two rows are readings, not consequences of the map. The theorems named 
 - **Assumed:** that the closed loops of constantterm/gln's flow are the primes (`OrbitSystem`). It is a theorem of their repository (`fieldOfIntegers`) and not one of the 29 statements that were checked. Everything about the scaling flow, the seats and the turns holds without it, with the primes themselves as the loops.
 - **Easy, given the lengths:** two loops of the same length always have a map that keeps time. What had to be proved is that the scaling flow has these loops and no others, that the map is forced, and that a leg is a turn.
 - **Missing: the rest of their curve.** Their `A(t)` lives in a continuous geometry and has more in it than its loops. The map starts from the loops, and says nothing of the rest.
-- **Missing: the points on no loop.** `x ℤ` and `x ℤ[1/6]` are points of the scaling flow. What they are on the other side is not known here. Between the loops of different primes there is nothing yet, and that is where the zeros would have to be seen.
+- **Missing: the zeros as notes of this flow.** `zeros_from_returns` is an equality of sums. No space is given here on which the zeros are the eigenvalues of the scaling flow. constantterm/gln have one for theirs (`PointsFlow`), and the tree has an operator (`surface_isEigen_iff_operator`); neither is tied to the line.
+- **Missing: what `x ℤ[1/6]` is on the other side.** The orbits that come back without closing have no counterpart named in constantterm/gln's curve.
 - **Missing: the waves.** The map does not carry a wave from the surface to the loops.
 - It says nothing about the mass gap.
