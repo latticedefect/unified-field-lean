@@ -29,6 +29,8 @@ Left: Kohnen's `g₆` (71) and the kernel of `B₃ → PSL₂(ℤ)` (57, needs `
 Fourth pass (12-31, Tom: "do the open items"): built 57 (`BraidKernel`: `B₃/Z ≅ PSL₂(ℤ)` by normal form and ping-pong) and 95
 (`GoldenDet`: `det(I − B − B²) = (−1)ᴴ(s² − rs − r²)`, the chapter's `−319, 142351, 7684864`). Left: Kohnen's `g₆` (71).
 
+Fifth pass (2027-01-01, Tom: "Build it"): 71 (`Kohnen.lean`) on Tom's own g₆ (receipt 110f) and `RH.GrossLattice`: the table in ℤ[φ] to n = 1000, T(p²) for p = 3…13, the plus space and Kohnen's sign condition by kernel; a correction: c(67) = −φ², not φ². Gross's formula c(n) = Σᵢ vᵢrᵢ(n)/wᵢ needs the 13 left orders not yet in Lean.
+
 ## §7.0 The question
 
 1. [out] The master equation m/m_anchor = backbone + Σ_{k=1}^8 c_k/base^k, base 240 for particles, 12 for the Higgs, anchor m_e (hadrons) or m_p (bosons); m_e the one measured input. Speculative mass reading.
@@ -136,7 +138,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 68. [out] The strange masses; g and Im g(i) of Λ, Σ, Ξ, Ω, K, J/ψ (no digit arrays given, so not checkable); the ratios m_Λ/m_p = 19/16 etc. Speculative.
 69. [done] [L] g_K(−1) = 334 = 2·167. The J/ψ rule g(−1) = 2g(1) ⇔ even sum / odd sum = −3 (with g(1) = E + O, g(−1) = E − O).
 70. [done] [L] The Heegner discriminants: (−d/167) = −1 for d ∈ {1, 2, 3, 7, 11, 19} and +1 for d ∈ {43, 67, 163}. [Deuring: inert ⇔ the CM point reduces to a supersingular cell, external.]
-71. [done] [L] Kohnen's weight-3/2 form g₆ at 167: c(3) = c(4) = c(7) = c(8) = c(11) = c(19) = 0, c(43) = −1/φ, c(67) = φ², c(163) = 2.
+71. [done] [L] Kohnen's weight-3/2 form g₆ at 167: c(3) = c(4) = c(7) = c(8) = c(11) = c(19) = 0, c(43) = −1/φ, c(67) = φ², c(163) = 2. `RH.ThesisCh7.Kohnen`: `chapter_values`, `inert_zero`, `hecke_3`…`hecke_13`; [fix] `c67_correction`: c(67) = −φ² in Tom's table.
 72. [done] [L] Q_b^(p)(±1): 167: −47, +1 (difference 48); 197: −4, −4; 263: 41, −163; 349: −56, 344 = 8·43 (difference 400). The level-197 "reflection balance".
 73. [out] "67 is an unoccupied resonance slot or absent"; the 7.3σ estimate (retired by the chapter itself). 
 74. [done] [L] The phonon polynomial Q_b(3 − W): Q_b(3) = 8217 = 9·11·83, Q_b(2) = 13, Q_b(1) = −47, Q_b(0) = 9, Q_b(−1) = 1.
@@ -538,7 +540,7 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 255 | — | `CoxeterFrobenius.trace_59_vendored` (`a₅₉ = 0`) | joined |
 | 67, 69, 77 | `HadronSpectrum.*` (sage) | `RH.Thesis.Framework.Brandt.HadronSpectrum.*` | port |
 | 70, 114 | — | `ThesisCh7.Spectral.heegner_symbols` on `CMCorners.legendre167_eq` | built |
-| 71 | — | — | missing (needs the maximal orders of `B(167, ∞)`, their Gross lattices and the Shimura–Kohnen correspondence; none is in the tree or Mathlib) |
+| 71 | Tom's receipt 110f (g₆ itself); `RH.GrossLattice` (`Lam1 m`, `grossQ`); `MaximalLam0`; `Gross23` | `RH.ThesisCh7.Kohnen` | built on the table; Gross's lattice sum waits on the other 13 left orders |
 | 72 | — | `ThesisCh7.Levels.{factorisations, reflection_table}` on `Signatures.charpoly_197/263/349` | built |
 | 75, 271 | — | `ThesisCh5.DiracKernel.ker_dE`, `ThesisCh4.eigenvalue_bound` | joined |
 | 82 | `ElectroweakBosons.higgs_base_conversion` | `Backbones.za_from_roots` | built + port |

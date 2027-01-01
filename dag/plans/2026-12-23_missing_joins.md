@@ -19026,3 +19026,15 @@ Tom, 2026-12-31: "keep going on gln".
 It rests on the functional equation and on no zero being real. The sign is what makes `J²` equal `−1` and not `+1`.
 
 **Not here.** gln's `J` is on the points' side. That the points' flow has one is their statement, and the map between the two spaces is not built.
+
+## 758. Thesis chapter 7, item 71: Kohnen's g₆ on Tom's table and the Gross lattice of `Lam1 41`, 2027-01-01
+
+`Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean`, `RH.ThesisCh7.Kohnen`, standard axioms, no `sorry`. Tom: "Build it".
+
+**Used by name.** Tom's g₆ (thesis ch. 11, receipt 110f: `intake/raw/thesis_other/11_qm_brandt_arithmetic/sage/_out/110f_gp_raw.txt`); `RH.GrossLattice.grossQ`, `p_le_grossQ` (`Nov07/GrossLattice`); `RH.ThesisCh7.GoldenPID.Zφ`; `RH.ThesisCh7.golden_values`.
+
+Kernel-checked on the table (c(n) ∈ ℤ[φ], n ≤ 1000): the T(p²) eigen-relations for p = 3, 5, 7, 11, 13 (`hecke_3`…`hecke_13`); the plus space (`plus_space`); Kohnen's sign condition, c(n) = 0 when (−n | 167) = −1 (`inert_zero`, the content `GoldenSurface.kohnen_sign` assumes); the chapter's values (`chapter_values`). The a_p are the tree's golden Hecke values at the conjugate root μ = 1 − y (`golden_values_conj`). The j = 1728 class is silent below 167 (`lam1_theta_below_p`, `lam1_values_inert`).
+
+**Correction.** c(67) = −φ² (`c67_correction`); the chapter prints φ².
+
+**Not here.** Gross's formula c(n) = Σᵢ vᵢ rᵢ(n)/wᵢ over the 15 left orders (13 are not written as orders in Lean); `GoldenSurface.kohnen` is typed `ℤ → ℤ` and cannot hold these values (another session's file, left as is).
