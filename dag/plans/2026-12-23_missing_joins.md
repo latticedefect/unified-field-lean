@@ -18068,3 +18068,18 @@ forms do not carry. The tones are simple because `Q_b ≡ −64X + 16 mod X² + 
 
 **Not here.** The `q ≤ 43` clause of item 67; the other `T_ℓ` at 167 (the same proof with `ℓ` odd needs `Φ_ℓ` over `𝔽₁₆₇²`, which the tree has
 only for `ℓ = 2`); item 236 (the Eichler order of level 2).
+
+## 704. At `2` and `3` Deuring's curve is `j = 0`, 2026-12-31
+
+Tom, 2026-12-31: "Prove it" (the curves at `2` and `3`).
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/DeuringLow.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `ModularCurve.eq_zero_of_mem_ssJSet_two`, `eq_zero_of_mem_ssJSet_three`, `pow_q_sq_eq_self_of_mem_ssJSet` (FLT tree); `RH.OggShtuka.noTorsion_of_j_eq`; `deuring_two`, `deuring_three` (join 702).
+
+- `ss_j_zero_two`, `ss_j_zero_three`: every supersingular curve in characteristic `2` or `3` has `j = 0`.
+- `deuring_two_j`, `deuring_three_j`: the curve `j = 0` has endomorphism ring the Hurwitz order at `2`, `Lam1 0` at `3` (twelve norm-one endomorphisms).
+
+**What it teaches.** The one supersingular curve at each silent level: `j = 0` at `2, 3, 5`, `j = 1728` at `7`, `j = 5` at `13`, with rings of `24, 12, 6, 4, 2` norm-one elements.
+
+**Not here.** The place-level node at `2, 3` (`exists_ssPlace` needs `p ≥ 5`). Norm `1` as degree `1` (not in the tree in characteristic `p`).

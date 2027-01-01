@@ -103,24 +103,3 @@ pages): five shapes of `a₂` in ℚ(√5), not four; Fricke sums `42 = Σ tr(T�
 
 Tom, 12-31: "maybe we write it up in the viewer as well each chapter". One page each for chapters 4, 5, 6 (and 7 when its session reports), with the
 headline theorems, the corrections, and what stays open, each linked to its Lean; chapter 4 first (its list is checked item by item).
-
-## 7. Jacquet–Langlands at 167: the chain found in the tree (12-31, searched before building)
-
-- **JL for the Brandt step at every prime level, no hypothesis**: `Dec29/RHPhysics/HeckeLattice.brandt_hecke_exact_every_level` (every eigenvalue of
-  the abstract supersingular Hecke matrix `ssHeckeMatrixC p K 1 ℓ` on a sum-zero vector is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))`) and
-  `brandt_kill_every_level` (every integer polynomial killing `T_ℓ` on `S₂(Γ₀(p))` kills the Brandt step on sum-zero vectors).
-- **The abstract entry is a root multiplicity**: `Dec27/PastExtremal/EntryMult.entry_eq_rootMult` (Tom 12-28 "Prove EntryMult").
-- **The explicit matrix is the Φ₂ factorisation**: `Dec30/ThesisCh5/Network.phi_two_correspondence` over `FLT167.F167 = 𝔽₁₆₇²`, with
-  `Brandt167Isogeny.ssJ_injective`.
-- **Supersingular j's under field maps, Hasse**: `Dec29/SupersingularQ/{Hasse, SsJ}` (`hasse_eq_zero_iff_mem_ssJSet`, `mem_ssJ_map_iff`).
-- **The one bridge to build**: an embedding `𝔽₁₆₇² → K` carrying the 15 explicit j's onto the supersingular places of `K`, so that
-  `ssHeckeMatrixC 167 K 1 2` is `B167` (transposed, relabelled). Then: minpoly of `B167` on the cusp space (14 simple roots) divides the minpoly of
-  `T₂` on `S₂(Γ₀(167))` (dim 14, `ThesisCh5.VacuumPrime.cusp_dims`), so **charpoly(T₂ | S₂(Γ₀(167))) = charpoly(B₂(167))/(T − 3)** — item 67.
-- **Built 12-31, `Vendor/Whole/Dec31/JL167/`, no hypothesis, axioms standard (`JL167/Axioms.lean`)**:
-  `Bridge.sj_mem` (the 15 `j`'s are supersingular in every algebraically closed `K` of characteristic 167: from `1728`
-  along a spanning tree of `B167`'s graph by FLT's `mem_ssJSet_of_mem_roots_fibrePoly`, no Hasse invariant computed),
-  `placeEquiv : Fin 15 ≃ ssPlaces 167 1 K` (with FLT's `card_eq_of_ssJSet`), `hecke_entry`
-  (`ssHeckeMatrixC 167 K 1 2 (σ k) (σ i) = B167 i k`: FLT's matrix is `B167ᵀ`); `JL.jl167_eigenvalue` (every eigenvalue
-  `≠ 3` of `B167` is a `T₂`-eigenvalue on `S₂(Γ₀(167))`), **`jl167_charpoly`**: `charpoly(T₂)·(X − 3) = charpoly(B₂(167))`,
-  `jl167_charpoly_explicit`: `charpoly(T₂) = (X² + X − 1)Q_b`. The 14 cusp roots are simple since
-  `Q_b ≡ −64X + 16 mod X² + X − 1`. Item 67 done at 167; the `q ≤ 43` clause is not.
