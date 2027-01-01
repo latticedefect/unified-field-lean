@@ -19061,3 +19061,20 @@ What it teaches: the mass of a mode is the modulus of its propagator's pole, and
 supersingular network is a theory with one mass: the photon massless, every other mode at `½ log 2`, a circle of complex times. On the line
 the same propagator passes Osterwalder–Schrader, and its energy is the rapidity of the transfer matrix, so the one-loop mass of the twisted box
 (`RH.OneLoop.one_loop_mass`) is a mass in this sense. LIVE_PROOF §§1–4 unchanged.
+## 763. The partner stops the flip, nonlinearly: the energy–Casimir function, 2027-01-01
+
+Tom, 2027-01-01: "we have the casimmir function".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/CasimirStability.lean`, 4 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `Gyrostat`, `gyrostat_energy`, `gyrostat_casimir`, `partner_on_axis`, `partner_stops_flip` (§752).
+
+**The argument.** The first racket in the field of its partner is the gyrostat with rotor `h = k s`, spinning about the coupled axis at `(0, 0, s)`.
+- **The energy–Casimir function.** `V = ½(r + k − p) L₁² + ½(r + k − q) L₂² + ½ k (L₃ − s)² = −E + ((r + k)/2) C − ½ k s²`, with `E` the gyrostat's energy and `C` its Casimir, so `V` is conserved (`lyapunov_conserved`).
+- **Definite past the threshold.** For `k > p − r` and `q ≤ p` all three coefficients are positive, so for all time `L₁² ≤ 2V(0)/(r + k − p)`, `L₂² ≤ 2V(0)/(r + k − q)`, `(L₃ − s)² ≤ 2V(0)/k` (`casimir_stops_flip`).
+- **Stability.** For every `ε` there is a `δ` such that a start within `δ` of `(0, 0, s)` stays within `ε` for all time (`casimir_stable`).
+- **The rackets.** With the partner held in its steady spin `s'`, `s > 0`, `λ s' > (p − r) s`, `q < r < p`: the first racket's steady spin about its middle axis is stable for the full nonlinear motion (`racket_in_field_stable`). The threshold is that of the linear `partner_stops_flip`.
+
+**What it teaches.** The flip is stopped for good, not only to first order. The partner's field makes the energy minus a multiple of the Casimir positive definite around the steady spin, and since both are conserved the racket never leaves a neighbourhood of its middle axis. Alone (`k = 0`) the coefficient `r − p` of `L₁²` is negative and no such function exists: the flip.
+
+**Not here.** Both rackets moving: the six-variable energy–Casimir function has the cross term `λ u₃ v₃`, and its definiteness is not proved. The tree's `RH.Thesis.GraphCasimir.casimir s = s(1 − s)` (of `sl₂`) is not joined to the rigid body's `|L|²` (of `so(3)`).

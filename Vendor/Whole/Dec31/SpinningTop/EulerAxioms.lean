@@ -18,6 +18,7 @@ import Vendor.Whole.Dec31.SpinningTop.QubitPrice
 import Vendor.Whole.Dec31.SpinningTop.CoupledTops
 import Vendor.Whole.Dec31.SpinningTop.UnequalTops
 import Vendor.Whole.Dec31.SpinningTop.CoupledRackets
+import Vendor.Whole.Dec31.SpinningTop.CasimirStability
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -238,3 +239,7 @@ import Vendor.Whole.Dec31.SpinningTop.CoupledRackets
 #print axioms RH.SpinningTop.Qubit.free_flip_unstable
 #print axioms RH.SpinningTop.Qubit.partner_stops_flip
 #print axioms RH.SpinningTop.Qubit.mutual_stop
+#print axioms RH.SpinningTop.Qubit.lyapunov_conserved
+#print axioms RH.SpinningTop.Qubit.casimir_stops_flip
+#print axioms RH.SpinningTop.Qubit.casimir_stable
+#print axioms RH.SpinningTop.Qubit.racket_in_field_stable

@@ -16633,6 +16633,7 @@ import Vendor.Whole.Dec31.SpinningTop.QubitPrice
 import Vendor.Whole.Dec31.SpinningTop.CoupledTops
 import Vendor.Whole.Dec31.SpinningTop.UnequalTops
 import Vendor.Whole.Dec31.SpinningTop.CoupledRackets
+import Vendor.Whole.Dec31.SpinningTop.CasimirStability
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Dec31.CurvatureGap.Poincare
