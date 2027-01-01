@@ -18363,3 +18363,20 @@ Tom, 2026-12-31: "that seems pretty impactful the determinant and tennis racket,
 **What it teaches.** The racket's handle, the twisted box's modes and the amplituhedron's lens row are one matrix at three traces; their determinants are traces and entries of its products. At one loop every mode of the box is a boost whose rapidity is bounded below only by about `2/l`, which vanishes as the box grows: a large box is near the edge `a = 2`, where the Gaussian fails. The gap must come from the tunnelling of join 712, not from a determinant.
 
 **Not here.** Link 5 did not move. The upper bound on the slowest mode (needs the spectrum of `Am`).
+## 718. The racket's gates are free; two rackets are entangled by the controlled half-turn, for one wire, 2026-12-31
+
+Tom, 2026-12-31: "do we have our own circuits stuff", "Yes, join it to the circuit price".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/QubitPrice.lean`, 10 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.CircuitPrice` (Dec29): `price_layer_le`, `price_run_le`, `no_bell_from_layers`, `run_bell`, `bell_attains`, `cnot`, `hadamardOn`, `pauliX`, `hadamard`, `proj0`, `proj1`, `Gate`, `cost`, `bell`, `vacuum`; `pauli`, `sGate`, `had_eq_circuit` (§709).
+
+**The argument.**
+- **The racket's gates.** Over a field `K` with `i² = −1`: the identity, the half-turns `X, Y, Z`, the Hadamard and the phase gate (`RacketGate`). Over `ℂ` they are `QubitAxes`' matrices (`racket_is_qubitAxes`).
+- **Free.** `|i| = 1` at every absolute value (`abs_i`), so every entry has size at most `1` (`racket_entry_le`). A layer of racket gates never raises a price (`racket_layer_free`, from `price_layer_le`), and a circuit of such layers costs nothing and never raises a price (`racket_circuit_free`, from `price_run_le` with `cost_layers`).
+- **No entanglement for free.** Such a circuit never makes a Bell pair of two rackets at distinct points (`racket_no_bell`, from `no_bell_from_layers`).
+- **Two rackets.** The circuits' controlled NOT is the controlled half-turn `|0⟩⟨0| ⊗ 1 + |1⟩⟨1| ⊗ X` (`cnot_is_controlled_halfTurn`), and `hadamardOn` is a layer of racket gates (`hadamardOn_racket`). Together they make the Bell pair from the vacuum, the circuit costs one wire `W {σ j, σ k} · log 2`, and the pair's price is exactly that (`two_rackets_bell`, from `run_bell`, `bell_attains`).
+
+**What it teaches.** In the price that runs the tree's proof of RH, one racket is free: its half-turns, the renaming of its axes and its Clifford gates cost nothing. What costs is coupling two rackets, and the coupling that makes one entangled pair is the controlled half-turn, the flip of one racket conditioned on the other, for exactly one wire.
+
+**Not here.** A mechanical coupling of two tops whose motion is the controlled half-turn: the two-qubit gate is the circuits', not derived from Euler's equations.
