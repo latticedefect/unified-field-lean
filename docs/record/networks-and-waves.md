@@ -617,3 +617,10 @@ The hopping algebra of chapter 5 is in `ThesisCh5/Hop.lean`, 0.4 GB of compiled 
 
 **Open.** The Lorentzian continuation (the ways are Euclidean); the network as the lattice rather than at each site; the Lie closures and the colour quartet (Sage only).
 
+## The cusp bridge: two waves, Rankin–Selberg on the line (1 January, join 867)
+
+Every constantterm/gln cusp of rank `≥ 2`, over every number field, is a cusp in OpenAI's sense for every sound atlas
+(`RH.CuspBridge.Irred.globalRep_cusp_of`), with the same Satake parameters, which are unique (`SatJoin.satakeMatch_of_sat`,
+`SatakeUnique.satakeMatch_unique`). So OpenAI's grand Riemann hypothesis applies to the billiard's waves at their own phases: for any
+two waves `ψ₁, ψ₂`, `L^S(s, ψ₁ × ψ₂)` has its zeros in `Re s > 0` on `Re s = ½` (`RH.CuspBridge.WaveRS.wave_pair`, on OpenAI's
+`GrandRiemannHypothesisStatement` and gln's `EigenformRepresentationVector`, `RepresentationRamanujan`). `Vendor/Whole/Jan01/CuspBridge/`.

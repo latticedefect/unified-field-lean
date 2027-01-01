@@ -29,3 +29,8 @@ B1, B2, B3 in parallel (independent), then B4, B5, then B6. Folder `Vendor/Whole
 - **B3 done** (`CuspBridge/HeckeCells.lean`): `cells_bijOn` (the cells are the cosets `K₀ t_r K₀ / K₀`), `cells_eq_gln_hecke` (OpenAI's cell sum is gln's `hecke`), `eigenvalue_normalisation`; `Sound.lattice` follows from a uniformizer (`sound_lattice_of_uniformizer`).
 - **B4 started** (`CuspBridge/Cusp.lean`): the central character has norm 1 and is common to a representation (`norm_char_eq_one`, `char_common`), translates stay in it (`translate_mem`), OpenAI's split centre maps into gln's centre (`glEquiv_center`). **Blocked on M1**: `Atlas.Sound` does not tie `A.space` to `A.haar`; irreducibility needs it (to smooth an `L²` vector into a continuous cusp form). M1 is true: uniqueness up to a scalar of the invariant finite measure on `G/(Γ·Z)`; Mathlib has the fundamental-domain form for discrete subgroups (`MeasureTheory/Measure/Haar/Quotient.lean`), not for this quotient. Also to write: the twist `t` (characters of ℝ_{>0}), orbit continuity, the transfer of cuspidality (both unipotent measures are Haar on the compact `N(F)\N(𝔸)`), and the push-forward of `A.space` to gln's quotient.
 - **B5 started**: the Cartan decomposition and Gelfand's trick (uniqueness of the spherical vector), in progress. Still to design: gln's roots (local L-factors) against the Hecke eigenvalues of the representation's own spherical vectors.
+
+### Done (2027-01-01, join 867)
+B1–B5 and B6 for the waves: `Irred.globalRep_cusp_of` (every gln cusp of rank `≥ 2` is an OpenAI cusp), `SatJoin.wave_satakeMatch`,
+`SatakeUnique.satakeMatch_unique`, `WaveRS.wave_pair`. Open: `n = 1`; Selberg's ¼ at ∞ from `GeneralizedRamanujanStatement`
+(the component at the infinite place); `Sym^m × Sym^n`.

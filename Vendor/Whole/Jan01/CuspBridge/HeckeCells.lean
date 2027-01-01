@@ -51,11 +51,11 @@ section general
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-theorem mem_integers_iff (x : K) : x ∈ integers K ↔ ‖x‖ ≤ 1 := by
+theorem mem_integers_iff_norm (x : K) : x ∈ integers K ↔ ‖x‖ ≤ 1 := by
   change NormedField.valuation x ≤ 1 ↔ _
   rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
 
-theorem norm_coe_le_one (x : integers K) : ‖(x : K)‖ ≤ 1 := (mem_integers_iff _).1 x.2
+theorem norm_coe_le_one (x : integers K) : ‖(x : K)‖ ≤ 1 := (mem_integers_iff_norm _).1 x.2
 
 theorem residue_eq_zero_iff_norm (x : integers K) :
     residue (integers K) x = 0 ↔ ‖(x : K)‖ < 1 := by
@@ -69,7 +69,7 @@ theorem residue_eq_zero_iff_norm (x : integers K) :
       have hx0 : (x : K) ≠ 0 := by
         intro h0; rw [h0, norm_zero] at h1; exact zero_ne_one h1
       have hmem : (x : K)⁻¹ ∈ integers K := by
-        rw [mem_integers_iff, norm_inv, h1, inv_one]
+        rw [mem_integers_iff_norm, norm_inv, h1, inv_one]
       refine IsUnit.of_mul_eq_one (⟨_, hmem⟩ : integers K) ?_
       apply Subtype.ext
       show (x : K) * (x : K)⁻¹ = 1
@@ -94,14 +94,14 @@ theorem colLattice_eq_image (g : MGL n K) :
   · rintro ⟨v, rfl⟩
     exact ⟨_, fun i => norm_coe_le_one (v i), rfl⟩
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨fun i => ⟨y i, (mem_integers_iff _).2 (hy i)⟩, rfl⟩
+    exact ⟨fun i => ⟨y i, (mem_integers_iff_norm _).2 (hy i)⟩, rfl⟩
 
 theorem mulVec_mem_intVec {M : Matrix (Fin n) (Fin n) K} (hM : ∀ i j, ‖M i j‖ ≤ 1)
     {x : Fin n → K} (hx : x ∈ intVec K n) : M *ᵥ x ∈ intVec K n := by
   intro i
-  rw [← mem_integers_iff]
+  rw [← mem_integers_iff_norm]
   simp only [Matrix.mulVec, dotProduct]
-  exact sum_mem fun j _ => mul_mem ((mem_integers_iff _).2 (hM i j)) ((mem_integers_iff _).2 (hx j))
+  exact sum_mem fun j _ => mul_mem ((mem_integers_iff_norm _).2 (hM i j)) ((mem_integers_iff_norm _).2 (hx j))
 
 theorem single_mem_intVec (j : Fin n) : (Pi.single j (1 : K) : Fin n → K) ∈ intVec K n := by
   intro i
@@ -194,7 +194,7 @@ def K0 : Subgroup (MGL n K) := (Matrix.GeneralLinearGroup.map (integers K).subty
 
 theorem mem_K0_iff (g : MGL n K) : g ∈ K0 K n ↔ Integral g := by
   rw [K0, mem_range_map_iff]
-  simp only [mem_integers_iff]
+  simp only [mem_integers_iff_norm]
   exact Iff.rfl
 
 /-! ## 3. Residue subspaces and their lattices -/
@@ -224,7 +224,7 @@ theorem cell_eq_of_sub_eq {r : ℕ} {W W' : Cell n K r} (h : W.sub = W'.sub) : W
   cases W; cases W'; dsimp only at h; subst h; rfl
 
 /-- A matrix in `GL_n(F)` acting on `F^n`. -/
-def glEquiv {F : Type} [Field F] (g : GL (Fin n) F) : (Fin n → F) ≃ₗ[F] (Fin n → F) where
+def matEquiv {F : Type} [Field F] (g : GL (Fin n) F) : (Fin n → F) ≃ₗ[F] (Fin n → F) where
   toFun x := g.val *ᵥ x
   map_add' x y := Matrix.mulVec_add _ _ _
   map_smul' c x := Matrix.mulVec_smul _ _ _
@@ -232,8 +232,8 @@ def glEquiv {F : Type} [Field F] (g : GL (Fin n) F) : (Fin n → F) ≃ₗ[F] (F
   left_inv x := by simp only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec]
   right_inv x := by simp only [Matrix.mulVec_mulVec, Units.mul_inv, Matrix.one_mulVec]
 
-theorem glEquiv_apply {F : Type} [Field F] (g : GL (Fin n) F) (x : Fin n → F) :
-    (glEquiv g : (Fin n → F) →ₗ[F] (Fin n → F)) x = g.val *ᵥ x := rfl
+theorem matEquiv_apply {F : Type} [Field F] (g : GL (Fin n) F) (x : Fin n → F) :
+    (matEquiv g : (Fin n → F) →ₗ[F] (Fin n → F)) x = g.val *ᵥ x := rfl
 
 theorem coe_mulVec (kO : GL (Fin n) (integers K)) (v : Fin n → integers K) :
     (Matrix.GeneralLinearGroup.map (integers K).subtype kO).val *ᵥ (fun i => (v i : K)) =
@@ -251,7 +251,7 @@ theorem residue_mulVec (kO : GL (Fin n) (integers K)) (v : Fin n → integers K)
 /-- `k ∈ GL_n(O)` sends the lattice of `S` to the lattice of `k̄ S`. -/
 theorem image_latticeOf (kO : GL (Fin n) (integers K)) (S : Submodule (resField K) (Fin n → resField K)) :
     (fun x => (Matrix.GeneralLinearGroup.map (integers K).subtype kO).val *ᵥ x) '' latticeOf S =
-      latticeOf (S.map (glEquiv (Matrix.GeneralLinearGroup.map (residue (integers K)) kO) :
+      latticeOf (S.map (matEquiv (Matrix.GeneralLinearGroup.map (residue (integers K)) kO) :
         (Fin n → resField K) →ₗ[resField K] (Fin n → resField K))) := by
   ext y
   constructor
@@ -262,7 +262,7 @@ theorem image_latticeOf (kO : GL (Fin n) (integers K)) (S : Submodule (resField 
   · rintro ⟨w, ⟨s, hs, hsw⟩, rfl⟩
     refine ⟨_, ⟨(kO⁻¹).val *ᵥ w, ?_, rfl⟩, ?_⟩
     · show (fun i => residue (integers K) (((kO⁻¹).val *ᵥ w) i)) ∈ S
-      rw [residue_mulVec, ← hsw, glEquiv_apply, Matrix.mulVec_mulVec,
+      rw [residue_mulVec, ← hsw, matEquiv_apply, Matrix.mulVec_mulVec,
         map_inv (Matrix.GeneralLinearGroup.map (residue (integers K))) kO, Units.inv_mul, Matrix.one_mulVec]
       exact hs
     · show (Matrix.GeneralLinearGroup.map (integers K).subtype kO).val *ᵥ
@@ -300,7 +300,7 @@ theorem finrank_S0 {F : Type} [Field F] {r : ℕ} (hr : r ≤ n) : finrank F (S0
 /-- `GL_n(F)` is transitive on the subspaces of dimension `n − r`. -/
 theorem exists_gl_map_S0 {F : Type} [Field F] {r : ℕ} (hr : r ≤ n) (S : Submodule F (Fin n → F))
     (hS : finrank F S + r = n) :
-    ∃ g : GL (Fin n) F, (S0 n F r hr).map (glEquiv g : (Fin n → F) →ₗ[F] (Fin n → F)) = S := by
+    ∃ g : GL (Fin n) F, (S0 n F r hr).map (matEquiv g : (Fin n → F) →ₗ[F] (Fin n → F)) = S := by
   obtain ⟨C0, h0⟩ := Submodule.exists_isCompl (S0 n F r hr)
   obtain ⟨C, h⟩ := Submodule.exists_isCompl S
   have f0 := finrank_S0 (F := F) hr
@@ -334,7 +334,7 @@ theorem exists_gl_map_S0 {F : Type} [Field F] {r : ℕ} (hr : r ≤ n) (S : Subm
   have h2 : M' * M = 1 := by
     simp only [M, M']; rw [← LinearMap.toMatrix'_comp, c2, LinearMap.toMatrix'_id]
   refine ⟨⟨M, M', h1, h2⟩, ?_⟩
-  have hg : (glEquiv (⟨M, M', h1, h2⟩ : GL (Fin n) F) : (Fin n → F) →ₗ[F] (Fin n → F)) =
+  have hg : (matEquiv (⟨M, M', h1, h2⟩ : GL (Fin n) F) : (Fin n → F) →ₗ[F] (Fin n → F)) =
       (e : (Fin n → F) →ₗ[F] (Fin n → F)) :=
     LinearMap.ext fun x => LinearMap.toMatrix'_mulVec _ x
   rw [hg, he]
@@ -374,7 +374,7 @@ theorem colLattice_t {r : ℕ} (hr : r ≤ n) (ϖ : Kˣ) (hϖ : IsUnif ϖ) :
   constructor
   · rintro ⟨y, hy, rfl⟩
     have hmem : ∀ a : Fin n, (if (a : ℕ) < r then (ϖ : K) else 1) * y a ∈ integers K := fun a => by
-      rw [mem_integers_iff, norm_mul]
+      rw [mem_integers_iff_norm, norm_mul]
       split_ifs
       · have := mul_le_mul_of_nonneg_left (hy a) (norm_nonneg (ϖ : K))
         linarith [hϖ.lt_one]
@@ -450,7 +450,7 @@ theorem cells_bijOn {r : ℕ} (hr : r ≤ n) (ϖ : Kˣ) (hϖ : IsUnif ϖ) :
   · obtain ⟨⟨k, hk⟩, rfl⟩ := hy
     obtain ⟨kO, rfl⟩ : k ∈ K0 K n := (mem_K0_iff k).2 ((hK k).1 hk)
     have hS : finrank (resField K) ((S0 n (resField K) r hr).map
-        (glEquiv (Matrix.GeneralLinearGroup.map (residue (integers K)) kO) :
+        (matEquiv (Matrix.GeneralLinearGroup.map (residue (integers K)) kO) :
           (Fin n → resField K) →ₗ[resField K] (Fin n → resField K))) + r = n := by
       rw [LinearEquiv.finrank_map_eq]; exact finrank_S0 hr
     refine ⟨⟨_, hS⟩, trivial, ?_⟩
