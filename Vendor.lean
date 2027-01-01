@@ -16698,6 +16698,8 @@ import Vendor.Whole.Dec31.ThesisCh4.GoldenCore
 import Vendor.Whole.Dec31.ThesisCh4.CharPoly
 import Vendor.Whole.Dec31.JL167.Bridge
 import Vendor.Whole.Dec31.JL167.JL
+import Vendor.Whole.Dec31.JL167.Pair
+import Vendor.Whole.Dec31.JL167.AllPrimes
 import Vendor.Whole.Dec31.JL167.Axioms
 import Vendor.Whole.Dec31.ThesisCh4.Substrate
 import Vendor.Whole.Dec31.ThesisCh4.Spectrum167

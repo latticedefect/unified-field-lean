@@ -123,4 +123,7 @@ headline theorems, the corrections, and what stays open, each linked to its Lean
   (`ssHeckeMatrixC 167 K 1 2 (σ k) (σ i) = B167 i k`: FLT's matrix is `B167ᵀ`); `JL.jl167_eigenvalue` (every eigenvalue
   `≠ 3` of `B167` is a `T₂`-eigenvalue on `S₂(Γ₀(167))`), **`jl167_charpoly`**: `charpoly(T₂)·(X − 3) = charpoly(B₂(167))`,
   `jl167_charpoly_explicit`: `charpoly(T₂) = (X² + X − 1)Q_b`. The 14 cusp roots are simple since
-  `Q_b ≡ −64X + 16 mod X² + X − 1`. Item 67 done at 167; the `q ≤ 43` clause is not.
+  `Q_b ≡ −64X + 16 mod X² + X − 1`. Item 67 done at 167.
+- **Every `T_q` at 167 (12-31, `JL167/{Pair, AllPrimes}`, join 715)**: `brandt_kill_pair` (relations of `T_q + k T_ℓ` pass to
+  `B(q) + k B(ℓ)` at every prime level, through FLT's Hecke-algebra transfer), `jl167_joint`, **`jl167_every_prime`**:
+  `charpoly(T_q | S₂(Γ₀(167)))·(X − (q + 1)) = charpoly(B_q(167))` for every prime `q ≠ 167`; item 67 done in full.

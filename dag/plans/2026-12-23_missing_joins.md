@@ -18281,3 +18281,30 @@ Tom: "work on those please" (the open items of join 700). Files `Dec31/ThesisCh7
 **Triviality.** The factorisations and counts are finite computations on the tree's matrices and curve; the content is that they are the chapter's objects, exactly, with the certificates making each curvature an optimum and not a numerical estimate.
 
 **Not here.** Kohnen's `g₆` (needs the ternary Gross lattices of the maximal orders of `B(167, ∞)`, which the tree lacks); the kernel of `B₃ → PSL₂(ℤ)` being the centre (needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`); the flip-orbit regrouping and the Hartnoll–Yang expansion.
+
+## 715. Jacquet–Langlands at 167 for every Hecke operator: `charpoly(T_q | S₂(Γ₀(167)))·(X − (q + 1)) = charpoly(B_q(167))`, 2026-12-31
+
+Thesis chapter 5, item 67, second clause ("the same holds at every frequency tested, `q ≤ 43`"): proved for every prime `q ≠ 167`.
+
+**Lean.** `Vendor/Whole/Dec31/JL167/{Pair, AllPrimes}.lean`, `RH.JL167`, standard axioms (`JL167/Axioms.lean`), no hypothesis named.
+
+**Used by name.** The proof of `RH.Physics.brandt_kill_flt` and of `hecke_lattice_charpoly`, run for `T_q + k T_ℓ`; FLT's
+`freeAlgebra_lift_heckeOperatorBar_eq_zero_of_lift_cuspForm_eq_zero` (relations of the whole Hecke algebra pass from the forms to
+`J₀(p)` mod `p`), `periodLatticeHeckeStable`, `CuspForm.heckeTLin_comm`; `RHIntake.BrandtRamanujan.aeval_eq_zero_on_lattice_vendored`;
+`RH.BrandtCommute.ss_hecke_comm_every_level`, `residue_isAlgebraic`; `RH.SorryFill.sum_ssHeckeMatrixC_one_col`; join 705.
+
+- `brandt_kill_pair` (every prime level): every `R ∈ ℤ[X]` killing `T_q + k T_ℓ` on `S₂(Γ₀(p))` kills `B(q) + k B(ℓ)` on vectors of sum
+  zero; `brandt_pair_eigen`: on a common eigenvector of sum zero, `c + k a` is an eigenvalue of `T_q + k T_ℓ` or its conjugate.
+- `cq_eq_dq`, `jl167_joint`: at 167, the eigenform `f_r` of `T₂` (for each of the fourteen cusp tones `r`) has `T_q f_r = c_q(r) f_r`
+  for every prime `q ≠ 167`, `c_q(r)` the eigenvalue of `B(q)` on the one Brandt eigenvector `u_r`. The `k`-trick: `c_q(r) + k r` is a
+  `T_q + k T₂`-eigenvalue `d_q(s) + k s` for every integer `k`, and only finitely many `k` allow `s ≠ r`.
+- `jl167_every_prime`: `charpoly(T_q)·(X − (q + 1)) = charpoly(B_q(167))` for every prime `q ≠ 167`, with `B_q(167)` FLT's matrix on
+  the fifteen `j`'s in `B167`'s order (`Bmat_two : Bmat two = B167`); `jl167_q_le_43` the thesis's range.
+
+**What it teaches.** Jacquet–Langlands at 167 is one bijection of eigenvectors for all primes at once: the fourteen Brandt vectors
+`u_r`, fixed by `B(2)`'s simple spectrum, are eigenvectors of every `B(q)`, and the fourteen eigenforms carry the same eigenvalues
+at every `q`. One prime at a time gives only that each Brandt eigenvalue is some Hecke eigenvalue; the joint relation of `T_q + k T₂`
+is what pairs them.
+
+**Not here.** Explicit entries of `B_q(167)` for `q ≥ 3` (they are FLT's place-theoretic matrix, not computed); the same statement at
+levels where `B(2)` has a repeated cusp eigenvalue.
