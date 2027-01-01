@@ -273,6 +273,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | two-point Chowla for quadratics over `𝔽_q[t]` | `RH.TwinPrime.chowla_quadratic` |
 | two-point Chowla over `𝔽_q[t]` in every degree: `Σ μ(f) μ(f + h) = O_n(q^{n−1/2})`, so `→ 0` against `qⁿ` as `q → ∞` (Carmon–Rudnick; join 817) | `RH.ChowlaAll.chowla_two_point`, `chowla_two_point_limit` |
 | bounded gaps: past every `n₀` primes `p < q ≤ p + 246` (600: Maynard), from AxiomMath's accepted Lean and Bombieri–Vinogradov, which the tree's GRH gives (join 834) | `RH.BoundedGaps.prime_gap_le_246`, `bombieriVinogradov` |
+| the twin parity input `TwinParityZ`: `Σ_{m < x} μ(m² − 1) = o(x)`, from OpenAI's two-point Chowla along affine forms (join 838) | `RH.TwinParity.twinParityZ`, `frey_ranks_average`, `epoch_ranks_average` |
 | the Weil form has a gap in every box, `bottom x > 0` at every level, and the gap closes as the box grows, `bottom x → 0` | `RH.WeilGap.weil_gap` |
 | the gap closes exponentially fast: `bottom x ≤ C x² e^{−πx/(2e⁶)}` for `x ≥ e¹²` | `RH.WeilGap.bottom_le_exp` |
 | deep RH for `ζ` right of the line: the Euler products, renormalised by `e^{∫ t^{−s}(1−1/t)/log t}`, converge on `Re s > ½`; the primon gases have a thermodynamic limit there | `RH.PrimonGas.deepRHZeta`, `boson_gas`, `fermion_gas` |
@@ -288,7 +289,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 - *the ledger of `RH ⟺ X`, closed: every pre-port door stated with the root supplied.* Dec13: `TieOut` · Dec23: `RootFill` · Dec24: `TieOutFill` · Dec25: `PictureJoins` (`TieOutRest`) · Dec29: `RHPhysics` · Dec30: `TreeStitch` · Dec31: `LedgerClose`
 - *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP` · Jan01: `BoundaryPoisson` (the boundary term of Poisson summation, the height zeta of `P¹(ℚ)`), `Lerch` (`ζ(0, a) = ½ − a`, Lerch's even half, `L′(χ₅, 0) = log φ`)
 - *other forms of the statement.* Dec14: `ZetaLadder` · Dec19: `SelbergCounterexample` · Dec24: `DeBruijnStrip`, `FieldWeilLevels`, `JensenHyperbolic` · Dec25: `ZetaDirac` · Dec29: `ThesisCh14` · Dec30: `HeatPull`
-- *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage` · Jan01: `ChowlaAll` (two-point Chowla over `𝔽_q[t]` in every degree, from Pellet and Stepanov; join 817), `BoundedGaps` (Bombieri–Vinogradov from the tree's GRH; gaps ≤ 246; join 834)
+- *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage` · Jan01: `ChowlaAll` (two-point Chowla over `𝔽_q[t]` in every degree, from Pellet and Stepanov; join 817), `BoundedGaps` (Bombieri–Vinogradov from the tree's GRH; gaps ≤ 246; join 834), `TwinParity` (`TwinParityZ` from two-point Chowla; join 838)
 - *the Weil form in a box: its gap and its massless limit.* Dec31: `WeilGap`
 - *the primon gas: deep RH right of the line, the thermodynamic limit.* Dec31: `PrimonGas`
 - *deep RH on the line: Conrad's condition, almost everywhere and smoothed; the truncated explicit formula.* Dec31: `DeepLine`

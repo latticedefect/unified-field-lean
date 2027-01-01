@@ -20222,3 +20222,30 @@ Maynard–Tao's sieve turns level ½ into two primes among 50 admissible shifts,
 **What it teaches.** The fringes are what is left of "every path at once" while nothing keeps a record. Two things take them away, a record and time, and both leave the same weights. For a slit, for the lattice and for a universe it is one sum and one overlap.
 
 **Not here.** The choice of one outcome. A screen with two slits as walls in the lattice. Levels of one energy keep their links, as gravity's twins do.
+
+## 838. `TwinParityZ` is proved: the twin parity averages to zero, from OpenAI's two-point Chowla, 2027-01-01
+
+Tom, 2027-01-01: "now close TwinParityZ".
+
+**Lean.** `Vendor/Whole/Jan01/TwinParity/` (`RH.TwinParity`, six files), standard axioms, no `sorry`.
+
+**Used by name.** OpenAI's `OAI.OrdinaryTwoPointCorrelations.liouville_log_saving` (`openai/math` at `a2bbc6fd79ca`, result 007 of their catalogue, "Proves the
+ordinary two-point Chowla conjecture"; comparator `OrdinaryTwoPointCorrelations.json`, permitted axioms standard), its statement `LiouvilleLogSaving` and the
+definitions `liouville`, `affineSum` copied word for word into `Defs.lean`: for nonproportional affine forms, `‖Σ_{n ≤ X} λ(a₁n + b₁) λ(a₂n + b₂)‖ ≤ C X/(log X)^c`.
+The tree's `RH.TwinPrime.TwinParityZ` (join 527), `twin_parity_level`, `RH.FreyChain.twinParityZ_iff_ranks` (join 542),
+`RH.SpinningTop.twinParityZ_iff_rank_parity` (joins 623ff.).
+
+**The argument.**
+- `sum_twin_level`: `Σ_{m < x} μ(m² − 1) = Σ_{k ≤ (x−1)/2} μ(2k − 1) μ(2k + 1)`: odd `m` give `8 ∣ m² − 1`.
+- `truncation`: `μ(n) = λ(n) Σ_{d² ∣ n} μ(d)`; keeping `d, e ≤ D` costs at most `4K/D + 2(D + 1)√(2K + 1)` (`Σ_{d² ∣ n} μ(d) = [n squarefree]`, `sqSum_full`).
+- `S_div_tendsto_zero`: for each `d, e` the `k` with `d² ∣ 2k − 1`, `e² ∣ 2k + 1` are one class `k = d²e² n + r`, and along it `λ(2k − 1) λ(2k + 1)` is OpenAI's
+  `affineSum` with forms `(2e², (2r − 1)/d²)`, `(2d², (2r + 1)/e²)`, nonproportional since `2(2r + 1) ≠ 2(2r − 1)`; so each piece is `o(K)`.
+- **`twinParityZ`**: `(1/x) Σ_{m < x} μ(m² − 1) → 0`. With the tree's readings: **`frey_ranks_average`** (the twin Frey curves' signed rank parities average to `0`,
+  given `TwinFreySign`) and **`epoch_ranks_average`** (the epochs of the closed universe at `u = n/2` have even rank as often as odd, given `EpochRootSign`).
+
+**What it teaches.** The parity input of the twin prime problem was a Liouville correlation in disguise: squarefreeness is a finite sum over squares, and each square
+condition cuts one arithmetic progression, along which the twin pair `2k ∓ 1` is a pair of nonproportional affine forms. Two-point Chowla along affine forms is then
+exactly what the twin level needs; the tree's readings of the twin parity as Frey ranks and as epoch ranks become theorems on their local inputs.
+
+**Not here.** `TwinPrimeStatement`: the vanishing of the mean twin parity is a cancellation statement and carries no lower bound for `Σ Λ(n) Λ(n + 2)`; the
+sieve at level ½ (join 834) stops at gap 246. `TwinFreySign` and `EpochRootSign` stay named.

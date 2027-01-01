@@ -470,7 +470,7 @@ Jacobsthal's sum is `−1` at every nonzero shift (`jacobsthal_shift`), so for e
 (`chowla_quadratic`): two-point Chowla in degree 2, the parity correlation `−1/q`. Over `ℤ`, for squarefree `N` and `d ∣ N`, `μ(N/d) = μ(N) μ(d)`
 (`moebius_fricke`): the Möbius vector of a level's holes is an eigenvector of Fricke's swap with eigenvalue `μ(N)` (`level_fricke_moebius`), its weighted
 trace is `(1 + μ(N)) Σ μ(d) d` (`holes_moebius_trace`), and for odd `n` the twin sign `μ(n) μ(n + 2)` is `μ((n + 1)² − 1)`, the sign at the twin level
-(`twin_parity_level`). `TwinParityZ`, `(1/x) Σ_{m<x} μ(m² − 1) → 0`, is stated, not assumed: it is the parity input itself. Computed, not Lean:
+(`twin_parity_level`). `TwinParityZ`, `(1/x) Σ_{m<x} μ(m² − 1) → 0`, is the parity input itself; it is proved (join 838, below). Computed, not Lean:
 `Σ_{m ≤ x} μ(m² − 1)` is `−31, −17, 95, −383, 109, −992` at `x = 10³, …, 10⁸`, below `√x` throughout.
 
 **Where the Fricke sign is a character** (`RH.TwinPrime`, `FrickeCharacter.lean`). In a family of quadratic twists it is one: in OpenAI's BSD port the
@@ -501,6 +501,12 @@ over `t` unless the curve `y² = D₀(t) D_h(t)` degenerates; it degenerates onl
 (`prime_gap_le_246`; Maynard's 600, `prime_gap_le_600`). Bombieri–Vinogradov at every level `θ < ½` with every log-power saving is proved from the tree's
 primes in progressions (`bombieriVinogradov`, from `pi_AP_bound` and `RH.PrimesInAP.psiAP_bound_uniform`), in AxiomMath's words; their accepted
 PrimeGapsLib turns it into the gap (named statements `AxiomGap246`, `AxiomGap600`).
+
+**`TwinParityZ` is proved** (join 838, `RH.TwinParity`, `Vendor/Whole/Jan01/TwinParity/`). `(1/x) Σ_{m < x} μ(m² − 1) → 0` (`twinParityZ`), from OpenAI's
+two-point Chowla along affine forms (`LiouvilleLogSaving`, their accepted Lean): the twin level is `μ(2k − 1) μ(2k + 1)` (`sum_twin_level`); squarefree is a sum over
+squares, truncated at `D` with a loss `4K/D + 2(D + 1)√(2K + 1)` (`truncation`); each square condition is one progression `k = d²e²n + r`, along which the pair is
+OpenAI's `affineSum` with forms `(2e², (2r − 1)/d²)`, `(2d², (2r + 1)/e²)` (`S_div_tendsto_zero`). So the twin Frey curves' signed rank parities and the epochs'
+rank parities average to `0` (`frey_ranks_average`, `epoch_ranks_average`, on `TwinFreySign`, `EpochRootSign`).
 
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).

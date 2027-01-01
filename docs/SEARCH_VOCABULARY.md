@@ -568,8 +568,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @twins: Twin prime conjecture; Chowla's conjecture; parity problem; Selberg integral
 - plain: pairs of primes, and the sign that hides them
-- names: `chowla_quadratic` `chowla_two_point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
-- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/BoundedGaps
+- names: `chowla_quadratic` `chowla_two_point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twinParityZ` `LiouvilleLogSaving` `liouville_log_saving` `affineSum` `two-point Chowla` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
+- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/BoundedGaps, Jan01/TwinParity
 
 ### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
 - plain: the whole-number shadows of zeta: 691, 3617, 1/240
