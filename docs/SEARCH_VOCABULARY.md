@@ -331,7 +331,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @electronmass: Rest mass of the electron; hierarchy problem; gravitational coupling of the electron; Planck mass
 - plain: how heavy the electron is, and why gravity is so weak on it: 107 golden steps below Planck
-- names: `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
+- names: `two_sheets` `two_sheets_plain` `local_answer` `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
 - where: Jan01/Pauli (Rung, Electron), Jan01/ThesisCh12 (Numbers, Stiffness, TreeJoins), Dec31/ThesisCh5 (HeckeTable), Dec30/ThesisDirac (ElectronLine, ElectronFlow, RestClock), docs/DERIVATION_CHAIN_CLEAN.md §9.1, docs/thesis_ch7 §7.3.2, docs/thesis_ch12 §12.1.2, intake/raw/thesis_lean_framework/Framework/Brandt/LeptonPhiDepth.lean
 
 ### @torsion: Einstein–Cartan theory; torsion bounce

@@ -12,7 +12,7 @@ Now shift that kernel by a number `s`. To first order the vacuum answers with th
 * **`vacMass_slope`**: a shift `s` changes the mass by the share `6 s`.
 
 **A prediction, not a theorem** (2027-01-01). With `s = α²` the mass is `1 + 6α²` times the thesis's, and Newton's constant comes out as `6.67449 · 10⁻¹¹` in SI units, from the electron's mass and `α` alone. The measured one is `6.67430(15)` (CODATA 2022): `1.2` of its errors away, where without the shift it is `27`. Of the two most precise single measurements (Li and others, Nature 2018) it agrees with `6.674484(78)` and is `3.9` errors from `6.674184(78)`.
-**What is not derived.** That the shift is `α²`: it has the sign of a mass squared, and the thesis reads gravity as the square of electromagnetism, and that is a reading. About twenty corrections were tried before and beside this one, so that one of them fits as well as this by chance is not rare, perhaps one time in five. A better `G` decides it.
+**What is not derived.** That the shift is `α²`: it has the sign of a mass squared, and the thesis reads gravity as the square of electromagnetism, and that is a reading; what chapter 10's action has to say is in `Sheets.lean`, and it does not force it. About twenty corrections were tried before and beside this one, so that one of them fits as well as this by chance is not rare, perhaps one time in five. A better `G` decides it.
 -/
 
 set_option autoImplicit false

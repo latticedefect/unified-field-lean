@@ -6,6 +6,7 @@ import Vendor.Whole.Jan01.Pauli.Hole
 import Vendor.Whole.Jan01.Pauli.Electron
 import Vendor.Whole.Jan01.Pauli.Rung
 import Vendor.Whole.Jan01.Pauli.Vacuum
+import Vendor.Whole.Jan01.Pauli.Sheets
 
 #print axioms RH.Pauli.two_kinds
 #print axioms RH.Pauli.no_two_in_state
@@ -43,3 +44,6 @@ import Vendor.Whole.Jan01.Pauli.Vacuum
 #print axioms RH.Pauli.electron_bare
 #print axioms RH.Pauli.vacMass_zero
 #print axioms RH.Pauli.vacMass_slope
+#print axioms RH.Pauli.two_sheets
+#print axioms RH.Pauli.two_sheets_plain
+#print axioms RH.Pauli.local_answer

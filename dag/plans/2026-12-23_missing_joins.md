@@ -20698,7 +20698,7 @@ horizon, is never reached by a curve, because `4p` is not a square: the same rea
 **Tried for what is left, as they stand, nothing adjusted:** the digits of `α` (chapter 6.4), the electron's magnetic digits at 197 (chapter 7.5), the resolvents at 197 and 167, the first step of the flow at 197. None fits. Set aside: after the chain's form what is left in the bracket is `(−2.00 ± 0.23) α`, which some whole multiple of `α` fits by chance in about 46 of 100 cases.
 
 **3. The vacuum.** The `25/27` has owners: `5` is the electron's own mass on the network at 197 (`electron_bare`, from `RH.ThesisDirac.electron_bare_mass`) and `27 = |det B₂(167)|`, so `1/√27` is the one-loop factor of a real field with the vacuum's network as its kernel (`vacMass_zero`). Shift that kernel by `s`: the vacuum answers with `tr B₂(167)⁻¹ = −12`, exactly (`vacuum_trace`, `vacuum_det`), and the mass changes by the share `6 s` (`vacMass_slope`).
-A prediction, not a theorem: with `s = α²`, `G = 6.67449 · 10⁻¹¹` from the electron's mass, `α` and the two networks; measured `6.67430(15)`, so `1.2` errors off where without the shift it is `27`. Of the two most precise single measurements (Nature 2018) it agrees with `6.674484(78)` and is `3.9` errors from `6.674184(78)`. That the shift is `α²` is a reading. About twenty corrections were tried in all, so a fit this good by chance is perhaps one in five. A better `G` decides it.
+A prediction, not a theorem: with `s = α²`, `G = 6.67449 · 10⁻¹¹` from the electron's mass, `α` and the two networks; measured `6.67430(15)`, so `1.2` errors off where without the shift it is `27`. Of the two most precise single measurements (Nature 2018) it agrees with `6.674484(78)` and is `3.9` errors from `6.674184(78)`. That the shift is `α²` is a reading (tried on chapter 10's action since: not forced, join 862). About twenty corrections were tried in all, so a fit this good by chance is perhaps one in five. A better `G` decides it.
 
 **Not here.** The packet is not built from the exact waves; what gets away to infinity; the charge's own pull on the metric; a reason for the depth or the factor.
 
@@ -20768,3 +20768,19 @@ Tom, 2027-01-01: "keep going, wire and connect more". Continues joins 853 and 85
 hypothesis, waves and `Δ` on accepted Lean. What is left of the Yang–Mills target is the one instance that is not arithmetic, the lattice at weak
 coupling, and `open_gap_iff` says it is the same statement. The missing join of the picture (a Hecke object in the lattice at weak coupling) is what
 would make that instance arithmetic too.
+
+## 862. Does chapter 10's action force the vacuum's shift `α²`? No: what each way gives, and what it costs, 2027-01-01
+
+`Vendor/Whole/Jan01/Pauli/Sheets.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "Yes, derive it". Join 854 has the electron's mass with the vacuum's network at 167 shifted by `s`, and `s = α²` fits. Chapter 10 (§§10.1.1b, 10.1.3b) has light as one Grassmann field with the kernel `1 − uB`, `u = α`, whose loop has a fixed sign, and a complex boson with the kernel `r − B`, `r` free; gravity's factor `1/|det B|` is that boson at `r = 0`, so the shift asks `r = −α²`.
+
+| way | shift | `G` (10⁻¹¹; measured 6.67430(15)) |
+|---|---|---|
+| none | 0 | 6.67022, −27 errors |
+| gravity's field is a change of the network's loops; light's loop | order `α²`, right sign, each place over its weight: the vacuum answers `−53/3` (`local_answer`) | 6.67651, +15 |
+| one light wave exchanged, kernel `z − B` | order `α` | off by a tenth |
+| a step to the light sheet and back, with a turn | `α²(1 − αB)⁻¹` exactly (`two_sheets`) | 6.67445, +1.0 |
+| the same without the turn | the other sign (`two_sheets_plain`) | 6.66600, −55 |
+
+**The cost.** Only the two sheets fit. But then gravity's determinant depends on `α`, and in the same action it enters the equation for `α`: `1/α` goes from `137.035999` to `137.034737`, which is excluded. Chapter 10 asks of its boson that it not depend on `z`, for this very reason. So the picture holds only if that determinant is kept out of `α`'s equation, and nothing says why.
+
+**Verdict.** `α²` is not derived. What has a reason: the order (one hop out, one back) and the sign (a turn done twice is `−1`). What has none: that there are two sheets, and that `α` does not feel them.
