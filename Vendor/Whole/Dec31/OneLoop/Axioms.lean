@@ -2,6 +2,7 @@ import Vendor.Whole.Dec31.OneLoop.Purity
 import Vendor.Whole.Dec31.OneLoop.Transfer
 import Vendor.Whole.Dec31.OneLoop.Swaps
 import Vendor.Whole.Dec31.OneLoop.ClogBox
+import Vendor.Whole.Dec31.OneLoop.Propagator
 
 #print axioms RH.OneLoop.circ_purity
 #print axioms RH.OneLoop.lap_purity_exact
@@ -34,3 +35,13 @@ import Vendor.Whole.Dec31.OneLoop.ClogBox
 #print axioms RH.ClogBox.box_action_floor
 #print axioms RH.ClogBox.Z1_explicit
 #print axioms RH.ClogBox.cube_floor
+#print axioms RH.Propagator.line_green
+#print axioms RH.Propagator.tree_one_dist
+#print axioms RH.Propagator.lineCoord_bijective
+#print axioms RH.Propagator.tree_one_kernel
+#print axioms RH.Propagator.tree_one_green
+#print axioms RH.Propagator.circ_green
+#print axioms RH.Propagator.jacobi
+#print axioms RH.Propagator.feynman_real_time
+#print axioms RH.Propagator.feynman_value
+#print axioms RH.Propagator.massless_edge

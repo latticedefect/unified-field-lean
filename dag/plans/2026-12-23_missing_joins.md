@@ -18832,3 +18832,31 @@ Tom: "Keep mining". From OpenAI's release of 31 December 2026 (mining list, item
 **What it teaches.** The step sees no prime, nor do its first `log 2 / a` counts; all of `ζ` is in how short steps add up.
 
 **Not here.** Where the zeros are: the counts give the values `Â(ρ)`, and reading `ρ` back needs `Â` one to one on the whole line (theirs is). Other `L`-functions. That a count is an intersection number.
+
+## 748. The propagator: the trees' Green's function, the transfer matrix and the one-loop determinant are one resolvent, 2026-12-31
+
+Tom, 2026-12-31: "feynman and propigator quantum mechnanics", "qed qft stuff", "Prove it". Searched first: the lattice propagator was in the
+tree three times under other names: the Green's function `C u^{d(x,y)}` of `(u⁻¹ + q u) − A` on the `(q+1)`-regular tree
+(`YangMills.GoldenTree.greens_function`, `PrimeTrees.photon_greens_function`, photon point `q + 1`), the transfer matrix `T_a = [[a, −1], [1, 0]]`
+of the twisted box's modes (`RH.OneLoop.trace_boost`, `trace_rotation`, `edge`, `circ_det_trace`), and Feynman's closed paths as the transfer's
+closed rounds (join 486, `OpenEnd.rounds_are_rungs`). `Dec24/GravityLaw/Root/Propagator` is the other object of the name: Root II's unitary
+evolution `V(τ, σ)` of a time-dependent Hamiltonian, the continuum Schrödinger propagator. Nothing said the first three are one.
+New, `Vendor/Whole/Dec31/OneLoop/Propagator.lean` (`RH.Propagator`, 10 theorems with `#print axioms`, standard):
+
+- **`line_green`**: over any field, with `a = u + u⁻¹`, `G(n) = u^{|n|}/(u⁻¹ − u)` solves `a G(n) − G(n + 1) − G(n − 1) = δ_{n0}`:
+  the propagator of a particle hopping on a line with mass `θ = −log u` per step.
+- **`tree_one_kernel`**, `tree_one_green`: the tree of degree two is the line (`lineCoord`, a bijection; `tree_one_dist`: `d(x, y) = |x − y|`),
+  and the tree's Green's function at `q = 1`, amplitude `u/(1 − u²)`, is `G`.
+- **`circ_green`**: on the circle of `t` sites `G_t(n) = (uⁿ + u^{t−n})/((u⁻¹ − u)(1 − uᵗ))`, the sum of `G` over its images, solves the same
+  equation.
+- **`jacobi`**: `d/du log(tr T_aᵗ − 2) = t · G_t(0) · da/du`. The one-loop log-determinant, through the transfer matrix, has the coincident
+  propagator summed over the sites as its derivative in the mass: the tadpole is the mass derivative of the free energy.
+- **`feynman_real_time`**, `feynman_value`: at `a = 2 cos θ`, `u = e^{iθ}`, `G(n) = e^{i|n|θ}/(−2i sin θ)` solves `2 cos θ − S − S⁻¹`: the
+  real-time propagator, `trace_boost` turned into `trace_rotation`, `θ ↦ iθ`.
+- **`massless_edge`**: at `a = 2`, the trees' photon point `q + 1` at `q = 1`, `tr T₂ᵗ − 2 = 0`: the one-loop determinant of the circle
+  vanishes, the constant is a zero mode, and the circle has no propagator (`u⁻¹ − u = 0`).
+
+What it teaches: the Euclidean propagator, the real-time propagator, the trees' photon Green's function and the one-loop determinant are one
+resolvent `(a − A)⁻¹` of one transfer matrix; the mass is the rapidity of `T_a`, the Wick rotation is boost to rotation, and the photon is the
+edge `a = 2` where boost and rotation meet. On the tree at `q ≥ 2` the photon point `q + 1` has gap `log q`: branching is what gives the
+tree's light a gap the line does not have. LIVE_PROOF §§1–4 unchanged.

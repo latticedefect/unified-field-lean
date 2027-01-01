@@ -397,6 +397,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `nbSet` `nbrIso` `LegModification` `coverOp` `heckeOp` `heckeU` `waveStep` `spStep` `kneserCount` `ssHeckeMatrix` `classSetHeckeMatrix` `Step\.Root` `Kneser` `neighbour` `Hecke correspondence` `isogen` `modification` `two legs` `clebschGordan`
 - where: Dec24/GravityLaw, Dec24/PlaneJoins, Dec24/D16Rung, Dec24/RungCount, Dec29/HeckeUnfolded, Dec25/TorusJoins, Dec24/HeckeMatchLevelOne
 
+### @propagator: Feynman propagator; Green's function; resolvent; lattice propagator; tadpole
+- plain: the wave a kick at one site sends to another, a factor `u` for every step
+- names: `lineG` `circG` `line_green` `circ_green` `jacobi` `feynman_real_time` `massless_edge` `greens_function` `photon_greens_function` `spectral_greens_function` `kernel` `resolvent` `rounds_are_rungs` `exists_flow`
+- formulas: `u \^ n.natAbs / \(u⁻¹ - u\)` `\(u⁻¹ \+ q \* u\)`
+- where: Dec31/OneLoop (Propagator), Nov17/YmGapNewer (GoldenTree, PrimeTrees), Dec30/OpenEnd, Dec24/GravityLaw (Root/Propagator: the continuum unitary evolution)
+
 ### @boost: Lorentz boost; rapidity; Wick rotation
 - plain: half the logarithm of the prime, read as a speed
 - names: `rapidity` `touch_heat` `photon_temps` `couplingStar` `sech` `boost_` `map_nbrIso` `swap_cosh` `flip_dilation` `complex_surface_gravity` `Lorentz` `Wick` `touch` `ergosphere` `wedge`
