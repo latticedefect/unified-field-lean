@@ -12,7 +12,7 @@ After each item: **tree:** the built Lean that proves it (joined), **Tom:** his 
 
 ## Status (12-31)
 
-Of 293 items: **190 done** (built in `Vendor/Whole/Dec31/ThesisCh7/`, ported under Tom's names, or joined by name; 231
+Of 293 items: **191 done** (built in `Vendor/Whole/Dec31/ThesisCh7/`, ported under Tom's names, or joined by name; 266
 `#print axioms`, all standard, build of `Vendor.Whole.Dec31.ThesisCh7.Axioms` passed; joins §700, §714), **17 corrections to the chapter**
 (most built as theorems), about **25 [L]/[D] still missing** (the found-table's "missing" and "in part" rows), the rest [out].
 
@@ -25,6 +25,9 @@ Hartnoll–Yang expansion (130, 141), the era-cylinder limit (142), the `log`/`1
 Third pass (12-31, Tom: "okay let keep going on 7"): built 55, 130 (the counts), 141, 142, 175, 212, 245 (`Remaining.lean`).
 Left: Kohnen's `g₆` (71) and the kernel of `B₃ → PSL₂(ℤ)` (57, needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`); in part: 95 (the norms are built,
 `det(I − B − B²)` itself is not), 139 (per mode only).
+
+Fourth pass (12-31, Tom: "do the open items"): built 57 (`BraidKernel`: `B₃/Z ≅ PSL₂(ℤ)` by normal form and ping-pong) and 95
+(`GoldenDet`: `det(I − B − B²) = (−1)ᴴ(s² − rs − r²)`, the chapter's `−319, 142351, 7684864`). Left: Kohnen's `g₆` (71).
 
 ## §7.0 The question
 
@@ -172,7 +175,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 93. [done] [L] charpoly B₂(p) mod (T² + T − 1): 0 at 167; −93T + 59 at 197; −392T − 419 at 263; −59456T + 36688 at 349.
 94. [done] [L] det(I − uB) = u^H charpoly(1/u); with remainder rT + s, det(I − φB) = φ^H(r(φ − 1) + s), det(I + B/φ) = (−1)^H φ^{−H}(s − rφ), Galois conjugates; their product det(I − B − B²) = (−1)^H ∏(λ² + λ − 1).
-95. [L] det(I − B − B²) = 0 at 167, −319 = −11·29 at 197, 142351 = 11·12941 at 263, 7684864 = 2⁸·11·2729 at 349; 11 = 3² + 3 − 1 divides it at every level (the photon λ = q + 1 = 3 is an eigenvalue at every level). The census 74/74 is [out].
+95. [done] [L] det(I − B − B²) = 0 at 167, −319 = −11·29 at 197, 142351 = 11·12941 at 263, 7684864 = 2⁸·11·2729 at 349; 11 = 3² + 3 − 1 divides it at every level (the photon λ = q + 1 = 3 is an eigenvalue at every level). The census 74/74 is [out].
 96. [done] [L] T² + T − 1 is the minimal polynomial of the fundamental unit of ℤ[φ]; its roots 1/φ, −φ are units of norm −1, swapped by √5 ↦ −√5.
 97. [out] ℤ[φ]-module E₈ (the icosian ring) as "one ring for leptons, quarks and CPT"; "mass is the remainder". Identification.
 98. [done] [L] n_e = Z_A n_c² − 1 = 12·9 − 1 = 107; saturation Z_A + Z_B − 1 = 17; depths n_μ = 144/13, n_τ = 305/18 (the gaps ≈ 11 and 6 are [out]).
@@ -530,16 +533,16 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 48, 89, 159 | — | `Backbones.lucas_fib`, `subtracted_primes` | built |
 | 49 (σ₂(197)) | — | `Particles.sigma2_197` on `HeckeTable.tower_walks` | joined |
 | 55 | — | `ThesisCh7.Remaining.orbitb_sigma2` on `ThesisCh6.Sectors.spec_sum`, `sum_pow_spec167` | built |
-| 57 | — | `ThesisCh7.Braid.{braid_square, braid_central, toSL2, toSL2_surjective, centre_image}` (Mathlib `SL2Z_generators`) | in part (surjection `B₃ → SL₂(ℤ)` with `(σ₁σ₂)³ ↦ −1` built; kernel = centre needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`, not in Mathlib) |
+| 57 | — | `ThesisCh7.Braid.{braid_square, braid_central, toSL2, toSL2_surjective}`; `ThesisCh7.BraidKernel.{nf_exists, nontrivial, kernel_iff_centre, centre_iff}` (normal form and ping-pong) | built |
 | 65, 146 | — | `ThesisCh7.Points.{points_263, points_349, traces}` on `CoxeterFrobenius.numPoints` (kernel count, 825 s) | built |
 | 255 | — | `CoxeterFrobenius.trace_59_vendored` (`a₅₉ = 0`) | joined |
 | 67, 69, 77 | `HadronSpectrum.*` (sage) | `RH.Thesis.Framework.Brandt.HadronSpectrum.*` | port |
 | 70, 114 | — | `ThesisCh7.Spectral.heegner_symbols` on `CMCorners.legendre167_eq` | built |
-| 71 | — | — | missing (needs the ternary Gross lattices of the maximal orders of `B(167, ∞)`, not in the tree) |
+| 71 | — | — | missing (needs the maximal orders of `B(167, ∞)`, their Gross lattices and the Shimura–Kohnen correspondence; none is in the tree or Mathlib) |
 | 72 | — | `ThesisCh7.Levels.{factorisations, reflection_table}` on `Signatures.charpoly_197/263/349` | built |
 | 75, 271 | — | `ThesisCh5.DiracKernel.ker_dE`, `ThesisCh4.eigenvalue_bound` | joined |
 | 82 | `ElectroweakBosons.higgs_base_conversion` | `Backbones.za_from_roots` | built + port |
-| 93–95 | — | `Spectral.golden_remainders`, `rem_of_aeval`, `remainder_norms` | built |
+| 93–95 | — | `Spectral.golden_remainders`, `rem_of_aeval`, `remainder_norms`; `GoldenDet.{golden_det, lepton_dets}` | built |
 | 96, 102 | — | `Golden.golden_units` (Mathlib) | joined |
 | 98, 145, 148, 151, 154 | `LeptonPhiDepth.*` (ch5 ports) | `Backbones.lepton_integers` | joined + built |
 | 101, 109, 110 | — | `Golden.gram_shape`, `trace_form_gram` | built |

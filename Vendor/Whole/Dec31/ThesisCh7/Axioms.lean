@@ -10,6 +10,8 @@ import Vendor.Whole.Dec31.ThesisCh7.Braid
 import Vendor.Whole.Dec31.ThesisCh7.GoldenPID
 import Vendor.Whole.Dec31.ThesisCh7.Ollivier
 import Vendor.Whole.Dec31.ThesisCh7.Remaining
+import Vendor.Whole.Dec31.ThesisCh7.GoldenDet
+import Vendor.Whole.Dec31.ThesisCh7.BraidKernel
 
 /-! # Axiom check for `Vendor/Whole/Dec31/ThesisCh7` (thesis chapter 7, September text; the mass readings are speculative)
 
@@ -273,3 +275,42 @@ Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sou
 #print axioms RH.ThesisCh7.Remaining.stationarity
 #print axioms RH.ThesisCh7.Remaining.reversal
 #print axioms RH.ThesisCh7.Remaining.atkin_lehner
+
+-- GoldenDet.lean
+#print axioms RH.ThesisCh7.GoldenDet.golden_det
+#print axioms RH.ThesisCh7.GoldenDet.lepton_dets
+
+-- BraidKernel.lean
+#print axioms RH.ThesisCh7.BraidKernel.braid_ab
+#print axioms RH.ThesisCh7.BraidKernel.x_sq
+#print axioms RH.ThesisCh7.BraidKernel.c_central
+#print axioms RH.ThesisCh7.BraidKernel.pull
+#print axioms RH.ThesisCh7.BraidKernel.y_cube
+#print axioms RH.ThesisCh7.BraidKernel.hy3
+#print axioms RH.ThesisCh7.BraidKernel.hx2
+#print axioms RH.ThesisCh7.BraidKernel.x_inv
+#print axioms RH.ThesisCh7.BraidKernel.y_inv
+#print axioms RH.ThesisCh7.BraidKernel.nf_c_inv
+#print axioms RH.ThesisCh7.BraidKernel.nf_y
+#print axioms RH.ThesisCh7.BraidKernel.nf_x
+#print axioms RH.ThesisCh7.BraidKernel.closure_xy
+#print axioms RH.ThesisCh7.BraidKernel.nf_exists
+#print axioms RH.ThesisCh7.BraidKernel.Φ_mul
+#print axioms RH.ThesisCh7.BraidKernel.Φ_one
+#print axioms RH.ThesisCh7.BraidKernel.Φ_a
+#print axioms RH.ThesisCh7.BraidKernel.Φ_b
+#print axioms RH.ThesisCh7.BraidKernel.Φ_x
+#print axioms RH.ThesisCh7.BraidKernel.Φ_y
+#print axioms RH.ThesisCh7.BraidKernel.Φ_c
+#print axioms RH.ThesisCh7.BraidKernel.Φ_ypow
+#print axioms RH.ThesisCh7.BraidKernel.Φ_c_zpow
+#print axioms RH.ThesisCh7.BraidKernel.hD
+#print axioms RH.ThesisCh7.BraidKernel.hDD
+#print axioms RH.ThesisCh7.BraidKernel.Φ_blocks
+#print axioms RH.ThesisCh7.BraidKernel.good_prod
+#print axioms RH.ThesisCh7.BraidKernel.bad_not_good
+#print axioms RH.ThesisCh7.BraidKernel.solve
+#print axioms RH.ThesisCh7.BraidKernel.Φ_det
+#print axioms RH.ThesisCh7.BraidKernel.nontrivial
+#print axioms RH.ThesisCh7.BraidKernel.kernel_iff_centre
+#print axioms RH.ThesisCh7.BraidKernel.centre_iff

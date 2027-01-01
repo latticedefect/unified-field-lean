@@ -18787,3 +18787,19 @@ every prime `5 ≤ p < 120`: no mismatch. It is what `split_every_level` gives w
 FLT defines `IsAtkinLehnerLevelAut` and `autOnPlaces` but proves no existence; the automorphism of the roof `κ(j, j_ℓ)` swapping `j`
 and `j_ℓ` (from `Φ_ℓ` symmetric, `EntryMult.phi_symm`) is the next piece. Then the count of `f` by class numbers (Deuring), and the
 new edge modes as newforms (the forms-to-Brandt direction).
+
+## 747. Thesis chapter 7, fourth pass: `B₃/Z(B₃) ≅ PSL₂(ℤ)` proved, and `det(I − B − B²)` at the lepton levels, 2026-12-31
+
+Tom: "do the open items". Files `Dec31/ThesisCh7/{BraidKernel, GoldenDet}.lean`; `Axioms.lean` prints 266 theorems, all standard. Work list items 57, 95.
+
+**Used by name.** `RH.ThesisCh7.Braid.{B3, toSL2, tA, tB, B3_braid, braid_square, braid_central}`; `RH.ThesisCh7.Spectral.golden_remainders`; `RH.ThesisCh6.Sectors.{gp_add_gm, gp_mul_gm, gp_sq, gm_sq}`; Mathlib's `PresentedGroup.closure_range_of`, `Subgroup.closure_induction_left`, `Matrix.eval_charpoly`, `Matrix.charpoly_map`, `modByMonic_add_div`, `Matrix.adjugate_mul`.
+
+**Joined.**
+- **The kernel of `B₃ → PSL₂(ℤ)` is the centre** (`BraidKernel.kernel_iff_centre`: `toSL2 g = ±1 ↔ g ∈ Z(B₃)`), and the centre is `{cᵏ}`, `c = (σ₁σ₂)³` (`centre_iff`). With `Braid.toSL2_surjective` this is `B₃/Z(B₃) ≅ PSL₂(ℤ)`, the chapter's cited theorem. The proof: every braid has the normal form `cᵏ y^{e₀}(x y^{e₁})⋯(x y^{e_m}) x^{ε}` (`nf_exists`, `x = σ₁σ₂σ₁`, `y = σ₁σ₂`); each block maps to `−D T_e D` with `T_e` a positive unipotent (`Φ_blocks`); a nonempty product of those is nonnegative with entry sum at least 3 (`good_prod`), which no `±D·adj(A)·adj(B)·D` is (`bad_not_good`); so only `cᵏ` maps to `±1` (`nontrivial`). A central braid maps to a matrix commuting with both generators, hence `±1`.
+- **`det(1 − B − B²) = (−1)ⁿ(s² − rs − r²)`** whenever `charpoly B ≡ rX + s (mod X² + X − 1)` (`GoldenDet.golden_det`, from `B² + B − 1 = (B − φ⁻¹)(B + φ)`); at 197, 263, 349 it is `−319, 142351, 7684864` (`lepton_dets`), the chapter's numbers.
+
+**What it teaches.** The helon picture's group statement (colour as the order-3 generator, the twist as the central `ℤ`) is now the tree's theorem, proved by the same positivity that makes the golden ladder grow: the blocks are the two unipotent steps `T`, `L` of the Stern–Brocot tree.
+
+**Triviality.** The ping-pong and the normal form are standard; the content is that they are done on the tree's `B₃` and its map, with the relations used by name.
+
+**Not here.** Kohnen's `g₆`: it needs the maximal orders of `B(167, ∞)`, their Gross lattices and the Shimura–Kohnen correspondence; none is in the tree or Mathlib.
