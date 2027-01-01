@@ -18374,7 +18374,10 @@ Tom: "what about nima's stuff", "Wire them here". `Vendor/Whole/Dec31/ThesisCh4/
   So the three numbers sit on the same Sato–Tate law as the Brandt spectra, at its `q = 1` end.
 * **Finite spin (§4.1.9, seam (xix); AHH, AHO).** `finite_spin_log`: `|2S log(1 + x/2S) − (x − x²/4S)| ≤ |x|³/(2S²)` for `|x| ≤ S`;
   `finite_spin_three` (6 and 12); `corner_rotation_order` = FLT's `orderOf_ST` (6); `corner_rotation_sq_order` (3).
-  Not proved: `|SL₂(ℤ)^ab| = 12`.
+  **`|SL₂(ℤ)^ab| = 12`** (`SL2Abelian.abelianization_card`, `abelianization_equiv : SL₂(ℤ)^ab ≃* ℤ/4 × ℤ/3`, not in Mathlib or the tree
+  before): the upper bound from `SL2Z_generators`, `(ST)³ = S²` and FLT's `orderOf_S` (`s = t⁻³`, `t¹² = 1`); the lower bound from the
+  character `χ(A) = (χ₄(A mod 4), χ₃(A mod 3))`, `χ(T) = (1, 1)`, whose tables on `SL₂(ℤ/4)` (48) and `SL₂(𝔽₃)` (24) the kernel checks on
+  all pairs. `four_spin`: `S = 3 = |(ST)²|`, `2S = 6 = |ST|`, `4S = 12 = |SL₂(ℤ)^ab|`, the three integers of seam (xix) as group orders.
 
 ## 718. The racket's gates are free; two rackets are entangled by the controlled half-turn, for one wire, 2026-12-31
 

@@ -16,6 +16,7 @@ import Vendor.Whole.Dec31.ThesisCh4.Leftovers
 import Vendor.Whole.Dec31.ThesisCh4.SmallItems
 import Vendor.Whole.Dec31.ThesisCh4.H4Items
 import Vendor.Whole.Dec31.ThesisCh4.ArkaniHamed
+import Vendor.Whole.Dec31.ThesisCh4.SL2Abelian
 
 #print axioms RH.ThesisCh4.orbitB_roots
 #print axioms RH.ThesisCh4.eigen_root
@@ -241,3 +242,10 @@ import Vendor.Whole.Dec31.ThesisCh4.ArkaniHamed
 #print axioms RH.ThesisCh4.ArkaniHamed.finite_spin_three
 #print axioms RH.ThesisCh4.ArkaniHamed.corner_rotation_order
 #print axioms RH.ThesisCh4.ArkaniHamed.corner_rotation_sq_order
+#print axioms RH.ThesisCh4.SL2Abelian.chi4_mul_els
+#print axioms RH.ThesisCh4.SL2Abelian.chi3_mul_els
+#print axioms RH.ThesisCh4.SL2Abelian.of_T_pow_twelve
+#print axioms RH.ThesisCh4.SL2Abelian.mem_zpowers
+#print axioms RH.ThesisCh4.SL2Abelian.abelianization_equiv
+#print axioms RH.ThesisCh4.SL2Abelian.abelianization_card
+#print axioms RH.ThesisCh4.SL2Abelian.four_spin
