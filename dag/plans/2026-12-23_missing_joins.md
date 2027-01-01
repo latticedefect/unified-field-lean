@@ -17951,6 +17951,22 @@ Tom, 2026-12-31: "Prove it" (the node's turns as quaternion units).
 
 **Not here.** That these orders are the nodes' endomorphism rings (Deuring; `DeuringEvery` is a named input). The levels `5` and `13`.
 
+## 696. Superpositions of universes are mixtures: on Root II's lattices a pure state follows every finite probability on solutions of Einstein's equations, 2026-12-31
+
+Tom: "Superpositions", item 3 of `2026-12-31_openai_dec31_list.md`. File `Dec31/UniverseMix/UniverseMix.lean`, `RH.UniverseMix`, no hypothesis.
+
+**From outside.** The idea: OpenAI's semiclassical paper on Newtonian bodies (family 391, paper V, Theorem 1.1 and after) starts from any probability of classical states and reaches it by pure states superposed with the square roots of the weights.
+
+**Used by name.** `Follows`, `EnergyLe`, `latGowdy`, `rootIIJoint_rate`, `eq_zero_of_tests`, `energyN_smul` (`EinsteinLimit`); `enN_nonneg`, `enN_eq` (`RootIILimit`).
+
+**Joined.** **`orthogonal`**: states that follow metrics which some field tells apart become orthogonal as `ħ → 0`; `apart_of_ne`: a field does, as soon as at one place and time they are different points of the table. **`superposition`**: `Σ a_i x_i`, made of length one, has bounded energy and in the limit the fields of the mixture with weights `|a_i|²`; the phases are not seen. **`not_one_universe`**: with two `a_i ≠ 0` it follows no single metric. **`rootII_mix`**: so on the lattices and the number of points of `rootIIJoint` every finite probability on Gowdy vacuum metrics in the table is followed by one pure state for each `ħ`.
+
+**What it teaches.** The classical limit of the quantum circle is not a set of universes but the probabilities on them. What makes universes exclusive is that a field can tell them apart; no environment and no collapse is put in.
+
+**Triviality.** A unit state in which a unitary has mean near `c`, `|c| = 1`, is nearly an eigenvector; such vectors with different `c` are nearly orthogonal. Nothing of gravity is used beyond `rootIIJoint`.
+
+**Not here.** Infinite mixtures. Whether every limit of states of bounded energy is a mixture of solutions (the other half, `OnlySolutions` for mixtures). Which universe is found.
+
 ## 691. Chapters 5 and 6 (September text): the wires — the chapters' items stated on the tree's theorems, 2026-12-31
 
 **Lean.** `Vendor/Whole/Dec31/ThesisCh5/Wires.lean` (9), `ThesisCh6/Wires.lean` (7), standard axioms. No new proofs: each theorem states a chapter item and is proved by the tree theorem that already had it (`dag/plans/2026-12-31_thesis_ch5_ch6_priorities.md` §2).
@@ -17959,6 +17975,24 @@ Tom, 2026-12-31: "Prove it" (the node's turns as quaternion units).
 - **Chapter 6:** the fixed point, unique above the photon pole and in its `10⁻²¹` window (`AlphaDigits.fixed_unique`, `alpha_theorem`); the resolvent's shape and walk series; the log-derivative and the free-energy minimum (`LightCoupling`); the digit system; the cavity `144 = Z_A²`, `144 − 7 = 137`.
 - **Second batch** (`ThesisCh5/Wires2.lean`, `ThesisCh6/Wires2.lean`, standard axioms): the network as the 2-isogeny graph with Φ₂'s factorisation and its shape (chiral pairs, detailed balance, Aut weights, Frobenius); Fricke and the Atkin–Lehner table; the Hecke algebra at 167; the Bass–Hashimoto pencil and Serre's averaged law; ch. 6's golden pair and `b = 7`, route two to the digits, the Weyl–Ricci values with `a₁₁ = 0`, the golden norms, the lepton levels.
 - **Third batch** (`ThesisCh5/Wires3.lean`, `ThesisCh6/Wires3.lean`): Ogg, E₁₉₇'s traces and points, the golden primes mod 30, the framework counts, the E₈ shells and fourth moment, the golden side, the Landau factor, α's fixed point and the backbones; ch. 6's shares, temperature coordinate, `tr T₆₄ = 144`, the golden identities, Newton's `det = −27`, `G² + G − 1 = 0` on E₈. All found-table wires of chapters 5 and 6 are built (ch. 5: 95, ch. 6: 86 `#print axioms`, standard).
+## 692. A prime is a plaquette of `SU(2)`: its weight, the weight that glues exactly, and the network as its even half, 2026-12-31
+
+Tom: "Prime as plaquette", item 1 of `2026-12-31_openai_dec31_list.md`. File `Dec31/PrimePlaquette/PrimePlaquette.lean`, `RH.PrimePlaquette`, no hypothesis.
+
+**From outside.** One reading: OpenAI's tensor curve, paper III, has `SU(2)` at every finite prime and averages a return against `1/det(1 − r u)`, `r = q^(−j/2)`.
+
+**Used by name.** `RH.WilsonLoops.ClassLaw`, `ratio_conv`, `ratio_pow`, `tension_one_couplingStar`; `su2Char`, `rapidity` (`BoostRotation`); `RH.HeckeAngleLaw.plancherel`; `RH.DensityFabric.pairZ`.
+
+**Joined.** `1/det(1 − r u)` is the tree's prime density on the group (`det_eq`, `weight_eq_pairZ`), the sum of `r^k χ_k` (`hasSum_return`). As a plaquette its ratio is `r^k/(k + 1)` (`returnLaw_ratio`), tension `k·½log q + log(k + 1)` (`return_tension`). The weight `(1 − r²)/det²` has ratio `r^k` (`exactLaw_ratio`) and glues exactly, `r` and `s` to `rs` (`exact_glue`): `n + 1` plaquettes are the `(n + 1)`-st return (**`returns_are_area`**), and the tension is `k·½log q` (**`exact_tension`**). The prime's own weight is the mean of the exact ones (`return_is_mean_of_exact`). **`network_is_even_half`**: the network's angle law (Kesten–McKay) is the prime's, averaged with its flip by the centre.
+
+**What it teaches.** `log q` is a string tension, with no coupling matched: `½log q` for each plaquette and each half unit of spin. The network is the prime with the sign of `SU(2)` forgotten, which is why its fundamental loops vanish.
+
+**Corrected.** The list said that the prime's own weight glues exactly with tension `½log q`. It does not: `⟨χ_k⟩/(k + 1)` is what multiplies, so it pays `log(k + 1)` more per plaquette.
+
+**Triviality.** A generating function and Weyl's orthogonality; the area law is `ratio_pow`. Equality is in every character, not of measures.
+
+**Not here.** Four dimensions, and the gap. An action of this kind on a lattice. A prime gives one class in `SU(2)`, not a gauge field.
+
 ## 697. The epoch of a Collatz cycle: its Euler factor at every prime, and its one hole at `2`, 2026-12-31
 
 Tom, 2026-12-31: "do the collatz".
@@ -17995,6 +18029,22 @@ Tom, 2026-12-31: "make the flow the line's translation".
 **Triviality.** Translation multiplies Fourier values by a phase; the content is the square-summability over the zeros and the density.
 
 **Not here.** That `‖toF f‖²` is the Weil form of an explicit geometric side for non-even `f` (it is, by the explicit formula for non-even functions, not restated here). The gap does not move.
+
+## 699. Root II with light: what the quantum circle follows is exactly Einstein's equations with streams of light as the source, 2026-12-31
+
+Tom: "Ripples are light", item 2 of `2026-12-31_openai_dec31_list.md`. Files `Dec31/RipplesLight/{Classical, RootIILight}.lean`, `RH.RipplesLight`, no hypothesis.
+
+**From outside.** The idea: OpenAI's third paper on vacuum collapse (Theorem A, §1.2), where fast vacuum waves act on the average as light. Nothing of its proof is used.
+
+**Used by name.** `ricci_gowdy`, `coordPartial_density`, `coordPartial_flux`, `inverseMetric_gowdy` (`Gowdy`); `exists_primitive`, `flux_eq_density`, `isWave_of_field`, `states_of_metric`, `ptsN_choice_energy`, `onlySolutions_rate`, `exists_obs_flows` (`EinsteinLimit`).
+
+**Joined.** **`gowdy_light_iff`**: the Gowdy metric solves `G = T`, `T = e^τ/8 (u k₊k₊ + v k₋k₋)`, `k± = ± e^(−τ) dτ + dθ` null, exactly when `P`, `P'` solve the vacuum's two field equations, `λ_τ = density + e^(−τ)(u + v)/2`, `λ_θ = flux + (u − v)/2`, and `u`, `v` are carried along the null rays. **`light_of_field`**: every periodic solution of the field equations has such a `λ` with one uniform stream (`u v = 0`). **`light_momentum`**: the light carries minus the momentum of the metric's waves. **`light_least`**: no light does it with less. **`rootII_light`**: on the lattices of `rootIIJoint`, states of bounded energy follow every such metric in the table, and what they follow is such a metric.
+
+**What it teaches.** The momentum constraint was the one of Einstein's equations that the lattice did not know. What it follows when the constraint fails is not outside Einstein's theory: it is a space-time with light in it, and the light has the momentum that the waves lack. The vacuum is the case with none.
+
+**Triviality.** `P`, `P'` do not feel the light; it enters only `λ`. So once the source is right, `rootII_light` is `rootIIJoint` with its second half completed by `λ`. The content is that the gap in `λ` is always of the form of light with `u, v ≥ 0`.
+
+**Not here.** That the energy of this light is the energy of the ripples of the states, which was the guess of the list. The light is fixed by the momentum only up to equal amounts added to both streams, and the lattice's fields do not show it. On paper the guess as it was written looks false: ripples as short as the spacing of the lattice do not move at the speed of light, so their energy need not fall as `e^(−τ)`. It can hold for ripples long against the spacing and short against the circle.
 
 ## 701. The node's turns at all five silent levels: `24, 12, 6, 4, 2`, 2026-12-31
 

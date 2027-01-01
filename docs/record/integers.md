@@ -107,6 +107,9 @@ One clause taken from constantterm/gln, `SpectralClauses.named`, is adapted and 
 **Proved** (`Vendor/Whole/Dec31/GLnLanglands/`), on the same theorems: `waves_independent`, `waves_wilson`; and **`waves_area_law`**: the spin-`k/2` Wilson loop round `n + 1` plaquettes, `W_k(β)^{n+1}`, is the average over the primes of `∏ χ_k(θ_i(p))/(k + 1)` over `n + 1` waves. The area is the number of waves. On the way,
 with no hypothesis: a bounded function with a natural mean over the primes has the same mean weighted by `p^{−σ}`, `σ → 1⁺` (`dirichlet_of_mean`).
 
+**A prime is a plaquette too, and needs no coupling** (`RH.PrimePlaquette`, no hypothesis, join 692). Weigh `u ∈ SU(2)` by `(1 − r²)/det(1 − r u)²`, `r = q^(−1/2)`. Glue `n` such plaquettes and you have the one of the `n`-th return to the prime, `r = q^(−n/2)` (`returns_are_area`): going round the prime `n` times is a loop round `n` plaquettes,
+and the string tension is `½log q` for each half unit of spin (`exact_tension`). OpenAI's weight for a return, `1/det(1 − r u)`, is the mean of these (`return_is_mean_of_exact`) and pays `log(k + 1)` more. Averaged with its flip by the centre it is the angle law of the network of degree `q + 1` (`network_is_even_half`). All in two dimensions.
+
 **Different waves are independent** (`Vendor/Whole/Dec31/DistinctWaves/`). constantterm/gln's law asks that `|a_p|` differ at infinitely many primes for any two of the waves. That is now a theorem for any two waves that are not multiples of each other (`apart_of_not_proportional`):
 
 1. If `|a_p| = |b_p|` at almost every prime, the traces of the two representations have the same square everywhere, not only at the primes (`sq_lift`, `chi_congr`).
