@@ -288,8 +288,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @lightreach: Conformal time; particle horizons; the periods of a universe's elliptic curve
 - plain: how far light goes from the bang, or toward it; for Boyle and Turok's round universe it is a period of its curve
-- names: `conformal time` `particle horizon` `horizon radius` `Taub` `tortoise` `clock_inv` `aeon_length` `end_of_time` `life_of_lt` `conformalLength` `lightRate` `taub_no_horizon` `cone_lt` `tortoise_is_time`
-- where: Dec25/AeonCurve, Dec28/TwistedTime, Dec24/GravityLaw, Dec25/HalphenFlow, Dec30/LightTravel
+- names: `conformal time` `particle horizon` `horizon radius` `Taub` `tortoise` `clock_inv` `aeon_length` `end_of_time` `life_of_lt` `conformalLength` `lightRate` `taub_no_horizon` `cone_lt` `tortoise_is_time` `EchoRay` `echo` `discretely self-similar` `finite_length` `curvature_is_periodic` `both_signs` `Kretschmann exponent`
+- where: Dec25/AeonCurve, Dec28/TwistedTime, Dec24/GravityLaw, Dec25/HalphenFlow, Dec30/LightTravel, Jan01/EchoRay
 
 ### @twistor: Twistors; conformal cyclic cosmology; aperiodic tilings; gravitational collapse of the wave function
 - plain: Penrose's ideas, each as a theorem on the tree's objects

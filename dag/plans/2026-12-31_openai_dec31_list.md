@@ -43,7 +43,8 @@ Marks: **[done]** in Lean here · **[have]** ours says it, or more · **[join]**
    - For `ζ` on the line: the counts of one short step give every `Â(ρ)` with its multiplicity (`short_counts`). Not where the zeros are: that needs `Â` one to one on the line.
 11. **[done 2026-12-31: `Vendor/Whole/Dec31/DatedLeg/`, `RH.DatedLeg`, join 743] A leg with a date.** Theirs (curve VII.A, §1.1): in rank two, a step made at time `s` and undone at time `t` has degree `e^t − e^s`; round a full turn, `p − 1`. Ours: a leg is one turn of length `log p` (`RH.MeetIntegers.leg_is_one_turn`), and the network's mass is `(p − 1)/12` (`RH.RootTriangle.mass_is_zeta`). **[guess]** that the two `p − 1` are one. Aim: shtukas.
    - The guess holds, with its reason: Frobenius multiplies a degree by `p`, and the Hasse invariant is that step.
-12. **[join] The profile that turns as it shrinks.** Theirs (Navier–Stokes V): `W(s + D) = R·W(s)`. Ours: `TurnedPeriod` in `RH.HiggsTorus`, read from Alpöge and Buckmaster. The collapse papers have the same with no turn (an "echo", `E*g = e^(−2L) g`). Three uses of one definition: the fluid, collapse, and the scaling flow's loops (`RH.MeetIntegers.closed_iff`), where the period is `log p`.
+12. **[done 2027-01-01: `Vendor/Whole/Jan01/EchoRay/`, `RH.EchoRay`, join 768] The profile that turns as it shrinks.** Theirs (Navier–Stokes V): `W(s + D) = R·W(s)`. Ours: `TurnedPeriod` in `RH.HiggsTorus`, read from Alpöge and Buckmaster. The collapse papers have the same with no turn (an "echo", `E*g = e^(−2L) g`). Three uses of one definition: the fluid, collapse, and the scaling flow's loops (`RH.MeetIntegers.closed_iff`), where the period is `log p`.
+   - The echo's consequences proved: finite length, curvature `d^(−b)` times a periodic function with `b = 4/(2 − κ)`, both signs unbounded. Not the existence of the metric.
 
 ## B2. Global Langlands (missed in the first pass; Tom: "didn't they release global langlands as well")
 

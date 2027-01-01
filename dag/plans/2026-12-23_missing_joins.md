@@ -19165,3 +19165,13 @@ horizon ratio is `sech² y`). New, `Vendor/Whole/Dec31/OneLoop/PhotonUniverse.le
 What it teaches: the vacuum is the one universe that recollapses, and it recollapses at the rapidity that is the mass of every matter mode;
 each matter mode is a universe that never turns, with its Satake angle as the modulus of its time torus, and its sheet swap a 2-isogeny.
 Landen's transform reads the Kerr hole's horizons and the mode's turning points with the one function `sech²(z/2)`. LIVE_PROOF §§1–4 unchanged.
+
+## 768. An echo: a ray that ends in finite length, with curvature `d^(−b) P(log d)`, 2027-01-01
+
+Tom: "aren't you supposed to be mining". From OpenAI's release of 31 December 2026 (mining list, item 12; collapse III, Theorem B and §1.4). `Jan01/EchoRay/EchoRay.lean`, `RH.EchoRay`, no hypothesis.
+
+**Proved.** A quantity that one period of the echo multiplies by `e^(−kL)`: the affine time from `τ` to `τ + NL` tends to a finite `remaining`, which shrinks by the same factor each period (`finite_length`, `remaining_echo`). A curvature that grows by `e^(cL)` each period is `d^(−c/k)` times a function that repeats while `log d` falls by `kL` (`curvature_is_periodic`); for Kretschmann `c = 4`, `k = 2 − κ`, `b = 4/(2 − κ) > 2` (`kretschmann_exponent`). If it takes both signs it is unbounded above and below on the rest of the ray (`both_signs`).
+
+**What it teaches.** The three periodic objects on the list (Alpöge and Buckmaster's turned profile `RH.HiggsTorus.TurnedPeriod`, the echo of collapse, the loops of length `log p`) are one definition: after one period a thing comes back multiplied by a fixed factor. The exponent of the singularity is the ratio of the two factors.
+
+**Not here.** That the vacuum metric with an echo exists (their Theorem 3.7); beams and the threshold for waves.

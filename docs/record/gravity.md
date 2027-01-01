@@ -195,6 +195,8 @@ the momentum of the states is that of the metric (`Fw.form_limit`).
 
 **The last light of a hole** (`RH.LateHorizon`, no hypothesis, join 741; the question is OpenAI's). Light from a body that falls into a Kerr hole arrives later and later, by `(1/κ) log(1/ε)` when it left at the distance `ε` outside, and it goes round with the horizon. Brightness and bearing together fall as `e^(−(κ + iΩ)u)`, the tree's complex surface gravity (`last_light`), and those two numbers give back the mass and the spin (`hole_from_light`). Exact Kerr only.
 
+**An echo** (`RH.EchoRay`, no hypothesis, join 768; the question is OpenAI's). If one period of a change of scale shrinks the time along a ray by a fixed factor, the ray ends after a finite time, and a curvature that grows by a fixed factor each period is `d^(−b)` times something periodic, `d` the time left; for Kretschmann's scalar `b = 4/(2 − κ)`. If it takes both signs once it is unbounded in both.
+
 **Superpositions of universes are mixtures** (`RH.UniverseMix`, no hypothesis, join 696). Take states that follow different Gowdy metrics. As `ħ → 0` they become orthogonal (`orthogonal`), because some field has a sharp and different value in each. So a superposition `Σ a_i x_i` shows in every field the mean over the metrics with the weights `|a_i|²`, whatever the phases (`superposition`), and it follows no one of them
 (`not_one_universe`). Every finite probability on solutions of Einstein's equations in the table is followed by one pure state for each `ħ` (`rootII_mix`). Nothing outside the lattice is put in to make the universes exclusive. Which one is found is not said.
 
