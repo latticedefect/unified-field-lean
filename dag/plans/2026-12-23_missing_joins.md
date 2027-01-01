@@ -18044,7 +18044,7 @@ Tom: "Ripples are light", item 2 of `2026-12-31_openai_dec31_list.md`. Files `De
 
 **Triviality.** `P`, `P'` do not feel the light; it enters only `λ`. So once the source is right, `rootII_light` is `rootIIJoint` with its second half completed by `λ`. The content is that the gap in `λ` is always of the form of light with `u, v ≥ 0`.
 
-**Not here.** That the energy of this light is the energy of the ripples of the states, which was the guess of the list. The light is fixed by the momentum only up to equal amounts added to both streams, and the lattice's fields do not show it. On paper the guess as it was written looks false: ripples as short as the spacing of the lattice do not move at the speed of light, so their energy need not fall as `e^(−τ)`. It can hold for ripples long against the spacing and short against the circle.
+**Not here.** That the energy of this light is the energy of the ripples of the states, which was the guess of the list. The light is fixed by the momentum only up to equal amounts added to both streams, and the lattice's fields do not show it. **Corrected the same night** (Tom: "the geometry might force it"): this entry said that the guess looks false on paper for ripples as short as the spacing of the lattice, whose energy "need not fall as `e^(−τ)`". For the energy round the whole circle that was wrong: it is forced to fall so, for ripples of every length (join 728, `forced_le`, for free classical ripples). Only the speed at which short ripples carry it round the circle differs from that of light.
 
 ## 701. The node's turns at all five silent levels: `24, 12, 6, 4, 2`, 2026-12-31
 
@@ -18484,3 +18484,33 @@ Tom, 2026-12-31: "keep chasing arakelov".
 **Used by name.** `RH.CdBalance.InfModification`, `scaleLattice`, `covolume_scaleLattice`, `degChangeInf`, `BalancedInf`, `balancedInf_iff` (Dec14/CdBalance); `RH.AbsoluteShtuka.LegModification.up`, `degChange`; `seat`, `seat_eq`, `common`, `log_covolume_common` (Map).
 
 **The argument.** `seat_scale`: scaling a lattice by `s` moves its seat by the time `n log |s|`, so the leg at `∞` is the flow. `seat_inf`: the seat of `√c·L'` is the seat of `L` moved by `−degChangeInf`, on every loop. `balancedInf_seat`: balanced with `∞` (the product formula), the seat stays in place. The finite legs' turns are undone at `∞`. This widens `balanced_seat` (scale 1) to every scale.
+
+## 728. Ripples that become light: an exact example, and the energy of small ripples is forced to fall as that of light, 2026-12-31
+
+Tom: "okay keep mining please", item 7 of `2026-12-31_openai_dec31_list.md`, and "the geometry might force it". Files `Dec31/ExactRipple/{ExactRipple, Forced}.lean`, `RH.ExactRipple`, no hypothesis.
+
+**From outside.** The example is OpenAI's, "Vacuum gravitational collapse III", (1.4) and after. The proof is our own, in the tree's calculus.
+
+**Used by name.** `HasPD`, `ricci_of_eventuallyEq`, `inverseMetric_of_mul_eq_one` (`GravityLaw`); `exists_linear_flow` (`EinsteinLimit/Riccati.lean`).
+
+**Joined.** `ricci_rosen`: the plane wave `−2 du dv + A² dx² + B² dy²` has only `R_uu = −(A''/A + B''/B)`. **`ripple_isVacuum_iff`**: with `A = a e^w`, `B = a e^(−w)`, `w = sin(N u)/N` it is a vacuum metric exactly when `a'' + cos²(N u) a = 0`. **`ripples_become_light`**: for every `T < π/√2` there are such vacuum waves on `0 < u < T` for all large `N`, and they converge uniformly to the metric with both sides `cos(u/√2)`, which solves Einstein's equations with the stream of light `du ⊗ du`; on every interval the mean square of the ripples tends to the energy of the stream. **`forced_le`**: for `p'' = −e^(−2t) K p`, `K` any bounded symmetric operator, `e^t` times the energy is constant up to three times the height of the ripple times its speed.
+
+**What it teaches.** Join 699 has light in the limit and could not say whose energy it is. In this example both sides are computed and it is the ripples'. And the geometry forces the rate: kinetic and potential energy are equal in the mean and every frequency falls as `e^(−t)`, so the energy round the circle falls as that of light, for ripples of every length, those of the lattice spacing included.
+
+**Triviality.** `forced` is one integration by parts. The example is exact, but it is one family.
+
+**Not here.** The quantum states. The energy at each place. The bend of the table, which for two fields adds terms. That ripples always become light (Burnett's conjecture).
+
+## 729. Every symmetric power of a wave of the billiard is one cusp form on `GL_{m+1}`, 2026-12-31
+
+Tom: "join functoriality to the waves", items 20 and 21 of the same list. Files `Dec31/WavePowers/{SymUnitary, WavePowers}.lean`, `RH.WavePowers`.
+
+**What was there**, used by name: `waves_lift` (the lift of any representation of the waves' links, which may be a sum of smaller forms), `wave_spread`, `link` (`GLnLanglands`); `wave_rep`, `generic_wave`, `LanglandsLine` (`DistinctWaves`); `symPow`, `charpoly_symPow` (`Dec29/SymPower`); `trace_frobenius`.
+
+**Joined.** No hypothesis: **`usym`**, `usym_eigenvalues`: the symmetric power of `U(2)` is unitary in the basis `√C(m,i) xⁱ y^(m−i)`; **`sym_simple`**: it stays irreducible on a group of matrices of determinant one that is irreducible, has one element with different weights, and has enough elements of nonzero trace. On constantterm/gln's `LanglandsLine`, `Functoriality`, `EigenformRepresentation`, `RepresentationRamanujan` (named, accepted, not compiled here): **`wave_powers`**: for every wave and every `m` there is a cuspidal representation of `GL_{m+1}` over `ℚ`, unramified at every prime, with the roots `e^{iθ_p(2k − m)}`, `k = 0, …, m`.
+
+**What it teaches.** The spin-`m/2` of a wave's links is not only an observable: it is a wave of its own, on a larger group, and it does not split.
+
+**Triviality.** That a lift exists is `waves_lift`. The content is that it is one form.
+
+**Not here.** OpenAI's `langlandsFunctoriality` is a second source for functoriality, in another language of cusp forms, and is not linked in Lean. Products of different waves. The waves on `GL_{m+1}` as functions.

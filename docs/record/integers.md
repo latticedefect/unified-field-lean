@@ -112,6 +112,8 @@ and the string tension is `½log q` for each half unit of spin (`exact_tension`)
 
 **Different waves are independent** (`Vendor/Whole/Dec31/DistinctWaves/`). constantterm/gln's law asks that `|a_p|` differ at infinitely many primes for any two of the waves. That is now a theorem for any two waves that are not multiples of each other (`apart_of_not_proportional`):
 
+**Every symmetric power of a wave is one wave** (`RH.WavePowers.wave_powers`, join 729), on constantterm/gln's named theorems. For every wave of the billiard and every `m` there is one cusp form on `GL_{m+1}` over `ℚ`, unramified at every prime, with the roots `e^{iθ_p(2k − m)}`. That it is one form and not a sum of smaller ones is `sym_simple`, which has no hypothesis.
+
 1. If `|a_p| = |b_p|` at almost every prime, the traces of the two representations have the same square everywhere, not only at the primes (`sq_lift`, `chi_congr`).
 2. So they differ by a sign, and the sign is a character (`exists_sign`, no hypothesis).
 3. The waves are ramified nowhere, so neither is the sign; and `ℚ` has no such character but the trivial one (`rat_trivial`, no hypothesis).

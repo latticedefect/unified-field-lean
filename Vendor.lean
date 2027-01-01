@@ -16764,3 +16764,6 @@ import Vendor.Whole.Dec31.PrimePlaquette.PrimePlaquette
 import Vendor.Whole.Dec31.UniverseMix.UniverseMix
 import Vendor.Whole.Dec31.RipplesLight.RootIILight
 import Vendor.Whole.Dec31.MixConverse.Converse
+import Vendor.Whole.Dec31.ExactRipple.ExactRipple
+import Vendor.Whole.Dec31.ExactRipple.Forced
+import Vendor.Whole.Dec31.WavePowers.WavePowers
