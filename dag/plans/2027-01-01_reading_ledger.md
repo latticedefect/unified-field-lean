@@ -6,6 +6,20 @@ A file is **read** only when it was read whole, proofs included. **Not read** me
 
 **Count: all 332 files read whole, 1 January 2027.** Eleven reading agents, one report per subject.
 
+## 1 January 2027
+
+Every Lean file committed today up to `832e46287` is read whole. The ones after the 31 December table:
+
+| file | written up in |
+|---|---|
+| `ExactRipple/StandingWave.lean`, `ExactRipple/Exist.lean` | README (Root II), overview, universelight page "The ripple no field can see" |
+| `OneLoop/UniverseTransfer.lean` | README, overview, jl167 page "Each tone is a universe" |
+| `MeetIntegers/DirichletZeros.lean` | README, overview, ARCHITECTURE |
+| `ThesisCh7/H167.lean` | README |
+| `SpinningTop/CasimirStability.lean` | README, racket page |
+
+`Vendor/Whole/Jan01/` (DeepCentre, LeadJoins, OnTheWall, UnfoldedMomentum, UnfoldedSharp) is uncommitted work of other sessions: to be read when it lands. The older folders of Part 2 are set aside (Tom: "just odays please").
+
 ## Part 1. The files of 31 December and after
 
 | file | lines | theorems named / all | state | written up in, or why not |
