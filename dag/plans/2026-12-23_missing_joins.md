@@ -21570,3 +21570,28 @@ Tom: "degrees above 4, and the twin prime statement over ℤ is what we need to 
 **What it teaches.** Over `𝔽_q[t]` the singular series needs no analysis: it is the value at `1` of a power series whose coefficients are counted by unique factorisation, and the cancellation `A_h = (1 − z) H_h` is the statement that there are exactly `q^i` monic polynomials of degree `i`.
 
 **Not here.** `ShortDivisors` from (I) and `LongDivisors` from (II) and Pellet (elementary, next), the assembly of Section 1, and (I), (II) themselves: for these the AxiomWeil port has Weil II (`LAdicSheaf.weightBound`) and the trace formula in every dimension; missing are the bridge from concrete affine varieties to the port's schemes, Lichtman's Betti bound (Lemma 2) and its Lemma 1, and the geometry of the ordered-root cover. The twin prime statement over `ℤ`.
+
+## 892. Gluons are folded light: an `SU(3)` field with flux is one field of light on a box three times as wide, whose waves meet with a third of a turn, 2027-01-01
+
+Tom: "its folded light", "gluons gluons", "Yes, in Lean". `Vendor/Whole/Jan01/FoldedLight/{Waves, Fold, Boxes, Star, Action, Lights}.lean`, `RH.FoldedLight`, 156 theorems, standard axioms, no `sorry`, no hypothesis. On `RH.CrystalStep` (join 864) by name: `gl`, `wave`, `link_gl`, `wave_primitive`, `fast_slow`.
+
+**Proved**, for any lattice and any two of its steps `u`, `v` as the walls:
+- **`fold`, `spread_fold`, `fold_spread`**: matrix fields with one unit of flux through the plane of `u`, `v` are, one for one, fields of numbers with the periods `3u`, `3v`.
+- **`folded_light`**: the levels of the gluons (no trace) are those of the light that adds to nothing over the nine places folded on one; for any moves. `fold_size`: the sizes agree, up to a third.
+- **`fold_mul`, `plain_mul`, `gl_mul`**: the product of two gluon fields is the light's product with a third of a turn `ph c d` for each two waves. `meet_iff`, `meet_count`: two waves act on each other exactly if `c ∧ d ≠ 0`, 48 of the 64 pairs of gluons.
+- `crystal_light`: the fast and slow gluons of the crystal, `1` and `−2`, are light on nine points. `gluon_wave`: the gluon waves of a box of any side `l`, with momenta in steps of `2π/3l`.
+- **`lowest_closes`**: the least level on the side `l` is at most `(2π/3l)²`.
+
+**What it teaches.** With flux, gluons without their action on each other are light, and light has no mass: `lowest_closes`. All that makes them different is the third of a turn when two waves meet. So a mass has to come from that.
+
+**What it is not.** Not a gap, and not about the full theory: the fold is exact for the fields and their products, and the action by itself gives no gap.
+
+**Wilson's action and the four lights, in Lean (same day; "Yes, in Lean").** Paper first: `Vendor/Whole/Jan01/FoldedLight/FOLDED_ACTION.md`.
+- **`wilson_folded`**: Wilson's action of unitary links with flux at `β` is the light's at `β/9` on the wide box, with the product `mst` over nine places for the plain one; and a sum of squares at `β/18`. `wilson_tree`: where there is no flux to put in, the same formula is the tree's `StatementsV3.wilsonAction`. `box_cell`: the box `t × a × l × l`.
+- **`lay_mul`, `mst_sum`, `unitary_iff`**: `mst` is the product of the matrices; over the nine places it adds up as the plain one; the links are unitary exactly if `mst w w̄ = 1`.
+- **`four_lights`, `line_wilson`**: a gluon field is four lights, one for each line of `F₉`, and each alone has the action of compact light, at any size. **`centre_wilson`**: so have links in the centre.
+- **`bracket_size`, `bracket_lands`, `mean_two`**: two lights on different lines have a bracket whose size over the nine places is a third of the product of their sizes, so never zero unless one is; it lies on the other two lines.
+
+So light (`light_no_run`) and the bare centre (`heat_fails_centre`) are one test: on both the two products agree. A proof of the doubling step has to use two different lines. Not in Lean: the determinant as a condition on the light, the expansion in small fields, the step for `SU(3)`.
+
+**Triviality.** That a gauge field with 't Hooft's flux has momenta in steps of `2π/Nl`, and is a field on a torus where coordinates do not commute, is known in physics (from memory, not looked up). It was not in the tree under any name tried.

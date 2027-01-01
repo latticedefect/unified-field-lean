@@ -17013,6 +17013,13 @@ import Vendor.Whole.Jan01.CrystalStep.ChainForm
 import Vendor.Whole.Jan01.CrystalStep.WeakLimit
 import Vendor.Whole.Jan01.CrystalStep.Numbers
 import Vendor.Whole.Jan01.CrystalStep.PhaseGap
+import Vendor.Whole.Jan01.FoldedLight.Waves
+import Vendor.Whole.Jan01.FoldedLight.Fold
+import Vendor.Whole.Jan01.FoldedLight.Boxes
+import Vendor.Whole.Jan01.FoldedLight.Star
+import Vendor.Whole.Jan01.FoldedLight.Action
+import Vendor.Whole.Jan01.FoldedLight.Lights
+import Vendor.Whole.Jan01.FoldedLight.Axioms
 import Vendor.Whole.Jan01.FourColours.Frame
 import Vendor.Whole.Jan01.FourColours.Legs
 import Vendor.Whole.Jan01.FourColours.FamilyShape

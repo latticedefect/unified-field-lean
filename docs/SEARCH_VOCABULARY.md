@@ -416,6 +416,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `PrimePlaquette` `returnLaw` `exactLaw` `returns_are_area` `exact_tension` `network_is_even_half` `wilson_area` `pairStiff` `stiffness` `tension_` `vortexArea` `blocked_flux_area` `cusp_below_wilson` `area law` `string tension` `Wilson loop` `Polyakov` `confine` `Tomboulis` `static charge` `string_two_sides` `wilson_loop_area` `Durhuus` `Cao, Nissim`
 - where: Dec31/PrimePlaquette, Dec31/CurvatureGap, Dec25/ToricCode, Dec24/PenroseProcess, Dec27/ColourClimb, Dec27/ClosedLine, Dec25/WeakCoupling, Dec18/SethWilsonNotes
 
+### @foldedlight: Twisted boundary conditions; 't Hooft flux; momenta in steps of 2π/Nl; field theory on a noncommutative torus
+- plain: gluons are folded light: eight gluon fields on a small box are one field of light on a box three times as wide
+- names: `FoldedLight` `fold` `spread` `folded_light` `fold_mul` `gluon_wave` `lowest_closes` `folded light` `coloured light` `wilson_folded` `mst` `star product` `four lights` `four_lights` `bracket_size` `line_wilson` `centre_wilson`
+- formulas: `X(x+u) = C X C⁻¹` `gl c · gl d = ω^(…) gl (c+d)` `(2π/3l)²`
+- where: Jan01/FoldedLight, Jan01/CrystalStep (Flux), Dec29/TwistedTorus (Waves, SU(2))
+
 ### @glueball: Glueball mass; strong-coupling expansion
 - plain: the lightest lump of pure force: four links round one square
 - names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3` `crystal step` `time along the diagonal` `wave_decay` `action_gap` `phase_gap` `levels_meet` `Laplace on SU(3)` `Haar measure near 1`
