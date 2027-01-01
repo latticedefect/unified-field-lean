@@ -180,6 +180,8 @@ the states: their total momentum tends to zero, and their energy above the lowes
 periodic `λ`, a solution of all of Einstein's vacuum equations (`onlyVacuum_rate`). The step is one square: the energy of states that follow a wave is in the limit the energy of the wave plus the mean square of the lattice's steps minus the slope of the wave (`Fw.excess`). When the energy is that of the wave the square is gone, and
 the momentum of the states is that of the metric (`Fw.form_limit`).
 
+**Each universe of a mixture is a solution by itself** (`RH.GravityLaw.MixConverse`, no hypothesis, join 710). Let states of bounded energy follow a finite mixture of metrics in the table, with the fields of each time known together. Then every metric of positive weight solves Einstein's field equations (`only_mix`), also where the metrics meet. So the finite mixtures that the quantum circle follows are those of solutions, with streams of light as the source (`rootII_mixtures`). The state is cut round one metric at one time, and the cut costs nothing because there is no state between the metrics (`cut_move`). That every limit is a mixture of metrics is not proved.
+
 **What it leaves open.** A fixed `ħ` with the points taken to infinity, the earlier forms `RootII` and `RootIIRen`. Metrics whose points touch the walls of the table, and
 metrics with no symmetry. Newton's constant. The Hamiltonian is the same for every wave system (`ham_indep`), so nothing of the arithmetic of the Hecke waves is in the theorem.
 

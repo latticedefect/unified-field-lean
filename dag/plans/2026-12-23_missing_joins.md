@@ -18159,3 +18159,19 @@ Tom, 2026-12-31: "do the circuits", "or the qubit stuff codes as well", "look at
 **Reading, not Lean.** The ladder `(2, 3, n)`: `(2, 3, 3)` is the 24 here. `(2, 3, 4)`, the binary octahedral 48, is the one-qubit Clifford group, and needs `√2`. `(2, 3, 5)`, the 120 icosians of `RH.TwinLink`, has `E₈` as its lattice over `ℤ[φ]` (`RH.RootTriangle.e8_cyclotomic`). That `sympForm` carried by `toPt` is the Weil pairing `e₂`.
 
 **Not here.** That the 24 here are the tree's icosian list element by element (only the count is joined). The octahedral and icosahedral steps. OpenAI's `RankCircuits` circuits (`Spectral.Exterior.circuit`, integer vectors with a prescribed diagonal Gram) and their place in the rank proof.
+
+## 710. The converse for mixtures: what follows a finite mixture of metrics follows solutions, each by itself, 2026-12-31
+
+Tom: "Converse for mixtures", what join 696 left open. Files `Dec31/MixConverse/{Cut, Avg, Move, Joint, Piece, Law, Converse}.lean`, `RH.GravityLaw.MixConverse`, no hypothesis.
+
+**Used by name.** `weakLaw_of_follow`, `fieldEquations_of_weakLaw`, `exists_slow`, `errQ_bounds`, `far_detect`, `exists_core_near`, `lowest_le`, `Fac.isForm`, `Fac.re_cross_ge` (`EinsteinLimit`); `form_mem`, `gowdy_path`, `gowdy_energy_antitone` (`RootIILimit`); `superposition`, `eigen_limit`, `apart_of_ne` (`UniverseMix`); `everyLight`, `light_of_field` (`RipplesLight`).
+
+**Joined.** **`only_mix`**: let unit states of bounded energy follow a finite mixture of periodic metrics of class `C²` in the table, in all products of fields at each time (`FollowsJoint`). Then every metric of positive weight solves Einstein's field equations. The metrics may meet or be the same for a while. **`superposition_joint`**: superpositions of states that follow different metrics do follow their mixture in this sense. **`rootII_mixtures`**: both directions on the lattices of `rootIIJoint`, with streams of light as the source.
+
+**How.** The law for the whole state says only that the mean of the laws is zero. So the state is cut at one time by a smooth function of the share of the points that are near one path (`exists_cut`); the share is a mean over the points, so its gradient is small. Cutting and then moving is moving and then cutting, up to the part of the state between the paths (`cut_move`), and that part vanishes (`on_union`). The piece keeps a fixed part of the norm (`mass_apart`), has bounded energy (`cut_energy`) and follows one path, so `weakLaw_of_follow` applies to it (`piece_law`).
+
+**What it teaches.** Universes in a superposition do not act on each other in the classical limit: each obeys Einstein's equations by itself, as if the others were not there.
+
+**Triviality.** Not formal: the mean of non-solutions could have had the mean law. What excludes it is that a quantum state can be cut at no cost where it is not.
+
+**Not here.** Infinite mixtures. That every limit of states of bounded energy is a mixture of metrics: here the limit is given as a finite mixture of `C²` metrics that stay in the table. Fields tested one at a time (`FollowsMix`) as the hypothesis: a state could agree with one metric in one field and with another in another field; whether that can happen was not decided.
