@@ -16888,3 +16888,12 @@ import Vendor.Whole.Dec31.ExactRipple.Escape
 import Vendor.Whole.Dec31.ExactRipple.Moving
 import Vendor.Whole.Dec31.ExactRipple.Short
 import Vendor.Whole.Dec31.ExactRipple.ShortExist
+import Vendor.Whole.Jan01.ThesisCh12.TimeMirror
+import Vendor.Whole.Jan01.ThesisCh12.KreinGas
+import Vendor.Whole.Jan01.ThesisCh12.Bounce
+import Vendor.Whole.Jan01.ThesisCh12.FreeFloor
+import Vendor.Whole.Jan01.ThesisCh12.FieldEq
+import Vendor.Whole.Jan01.ThesisCh12.Numbers
+import Vendor.Whole.Jan01.ThesisCh12.Joins
+import Vendor.Whole.Jan01.ThesisCh12.Stiffness
+import Vendor.Whole.Jan01.ThesisCh12.Axioms

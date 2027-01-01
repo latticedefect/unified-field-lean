@@ -19378,3 +19378,53 @@ of closed flip-paths, whose zeta is the pencil, which factors over the fourteen 
 
 **Still open.** Item 4 (the quaternion-order Brandt entry), 35 at `j = 0`, 88/90 (the Elser–Sloane matrix), 153 (the R/G/B partition is not
 stated), the rest of 169, 194, 259 (the Hochschild cycle), 260 (seminorm = operator norm), `Stab = SU(3)`, the braid kernel = centre (named).
+
+## 785. Thesis chapter 12 (September text): the time mirror on the four levels, the Krein gas, and the bounce on Turok's free boundary, 2027-01-01
+
+Chapter 12 of the September thesis (`new-physics@df9e46f0c`, `12_cosmology_gravity/chapter.md`, read whole), joined to the tree:
+`Vendor/Whole/Jan01/ThesisCh12/{TimeMirror, KreinGas, Bounce, FreeFloor, FieldEq, Numbers, Joins, Axioms}.lean`, 120 theorems, standard
+axioms only (`Axioms.lean`). Work list `dag/plans/2027-01-01_thesis_ch12_lean_todo.md` (242 items: 147 done, 17 joined by name).
+
+- **The time mirror at 167, 197, 263, 349.** Level-free: for any involution `σ` of `Fin n` the `W = −1` functions have dimension
+  `#{i | σ i < i}` and the `W = +1` ones `#{i | i ≤ σ i}` (`TimeMirror.odd_finrank`, `even_finrank`). On the tree's certificates
+  `RH.FillM8.c167, c197, c263`, `RH.ThesisCh4.c349` (Frobenius `fr`) this gives the chapter's table `N₋ = 2, 6, 5, 11`,
+  `N₊ = 13, 11, 18, 18` (`sector_dims`), so `ΣN₋ = 24`, `ΣN₊ = 60`, asymmetries `11, 5, 13, 7`, sum `36`. With
+  `RH.ThesisCh4.fricke_traces`: `Tr(T₂|W=±1) = (5,−1), (3,−2), (4,−2), (8,−5)` and `Σ tr(WT₂) = 30` (`sector_traces`, `chord_30`); at 167
+  the `W = −1` trace is `1/φ − φ = −1` and the orbit-b trace `2` (`trace_split_167`); the split `(6, −2)` is unreachable
+  (`reachable_splits`). The photon is `W`-even at every level (`photon_even`). Krein × W at 167: `(7, 6 | 1, 1)` (`cross_table`, from
+  `RH.ThesisCh4.krein_signature` and `RH.Connect.BrandtGolden.frob_minus_space_vendored`).
+- **The Krein gas.** `Σ 1/(1 − qλ) − H = Σ qλ/(1 − qλ) = q·d/dq log Π(1 − qλ)⁻¹` (`KreinGas.res_minus_dim`, `logderiv_product`); the
+  negative modes never condense (`never_condense`); at 167 the first pole is the photon's `q = 1/3` and the occupation has the sign of
+  its eigenvalue on the whole lepton domain (`first_pole`, `occupation_sign_167`, from `RH.ThesisCh4.eigenvalue_bound`). The chiral
+  plane: `[diag(1/φ, −φ), J_g] = −√5 σ_x ≠ 0` (`golden_commutator`); colour areas along `[111]` (`colour_cross`); the shear square's
+  kernel is the equal-spin line (`shear_kernel`, `equivariant_line`).
+- **The bounce.** The effective dust bounce `V = S/M + (9/4)CMt²` (`Bounce.dust_solution`, `dust_hdot`: `Ḣ(0) = 3CM²/(2S)`), the unique
+  turning point with radiation and vacuum and `Ḣ_min = 3CM/(2a³) + CR/a⁴ + Λ` (`turning_unique`, `hdot_min`), the Bianchi I threshold
+  `CS > Σ²/3` and `‖a³(σ − 2Hδ)‖² = a⁶(‖σ‖² + 12H²)` (`bianchi_threshold`, `momentum_norm`). **Join to `Dec28/FreeBoundary`:** the flat
+  metric `diag(−1, V^{2/3}, V^{2/3}, V^{2/3})` has `K^i_i μ_t = (3/2)CMt` and satisfies the tree's
+  `RH.FreeBoundary.SatisfiesFreeBoundary` (`FreeFloor.bounce_free`), where every billiard epoch violates it (`epoch_not_free`).
+- **Joined by name** (`Joins.lean`): `a₄₇ = 7`, `a₁₁ = 0` (`golden_hecke_table`); the self-loops `1 + 2 + 1` on cells 0, 12, 14 and none
+  on 11; masses `2, 3, 6¹³`, sum 83; `det/3 = −9, 52, 19, 16` (`Signatures.dets`); Moore `11 + 10 + 13 + 14 = 48` (`Cascade.class_numbers`);
+  `(3 − 1/φ)² + (3 + φ)² = 27` (`norm_sum_27`); the spectral cap `3 − λ ≤ 3 + 2√2` (`brandt167_ramanujan`); E₈ stencil from
+  `ThesisCh8.Sept.design_moments`; 32/24 cross-shell (`H4.shell_incidence`); 40 sterile roots; `F₁₂ = 144` alone (`Fractal.modulus`);
+  `42 = 1 + 28 + 13` (`EdgeModes.net167_split`).
+- **Numbers.** Lucas–Binet on Tom's `lucas` (`lucas_binet`), `L_{2n}` as the odd-sector trace, `L₉₄ = 44140595050111976643`,
+  `N(φ^{−47}) = −1`; `m_Pl = m_e φ^{107}√(27/25)` from `α_G` (algebra only; the value is speculative); the invariant dimensions
+  `{0,1,2,3,12,13,14,15}`; `ν → 1/(d−1)`; `log 5 < 2.496 < log 13`.
+
+Corrections: the 13 new modes of `BrandtModule(167, 2)` split `7 + 6` under the tree's flip (`net167_split`) but `6 (+1) + 7 (−1)` under
+the chapter's `T₂` (Sage `(x − 1)⁶(x + 1)⁷`): two operators, one total; the chapter's orbit-b `4 + 8` is by value, the tree's
+(`OrbitThreshold`) by `|λ| ≷ 2`; the §12.1.6 table is `100(x⁻³ − x⁻⁶)`; the §12.1.5 summary numbers two items "7.". The chapter's own
+corrections (sector traces vs `tr(WT₂)`, the withdrawn `(6, −2)`, the self-loop cells, the sign of `κ*`) are confirmed in Lean.
+Open: the Brandt-derived stiff source; irreducibility of `Q_b` over `ℚ(√5)`; the projected fourth moments and five radius classes;
+the covariance trace `27/121`; the tensor identities of receipts 191–194. What it teaches: the time-antisymmetric content of the
+four levels is a count of Frobenius 2-cycles, `(H − fixed)/2`, so `ΣN₋ = 24` is `Σ(H(p) − h-type fixed counts)/2`, a class-number
+statement; and the chapter's regular floor is exactly where Turok's condition holds and the billiard's epochs fail it.
+LIVE_PROOF §§1–4 unchanged.
+
+**Added (Tom 2027-01-01, "we just defined lattice stiffness look please").** `ThesisCh12/Stiffness.lean`: the chapter's elastic dual
+(§12.2.1, shear and compression as two moduli with a golden-power ratio) is the tree's `RH.LatticeStiffness` (Dec30/ShannonGravity).
+`rung_stiffness`: at every golden rung shear/squeeze `= φ^{−2n} = (φ^{−n})²` (`golden_stiffness`); `electron_rung`: at `n_e = 107` it
+is `φ^{−214}`, the chapter's gravitational backbone, with `25/27` of it the chapter's `α_G` (the value speculative); `proper_equal`:
+in proper length both moduli are `2`. The factor 2 of `214 = 2·107` is the square of the metric `(dx² + dy²)/y²`: one answer, on this
+route, to the chapter's "one or two factors of two".
