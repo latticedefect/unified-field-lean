@@ -1,0 +1,65 @@
+import Vendor.Whole.Dec31.MeetIntegers.Map
+import Vendor.Whole.Nov08.ThetaOrbits
+
+/-!
+# The Arakelov degree is the time of the scaling flow
+
+Tom, 2026-12-31: "chase arekelov theory".
+
+An Arakelov divisor on `Spec ℤ̄` of degree `d` is the lattice `ℤ` with the metric `e^{−d}|·|`, that is, the lattice `cℤ ⊂ ℝ` with
+`c = e^{−d}`, and its `h⁰` is `log θ(c²) = h0Ar (−log c)` (`RH.JacobianSpecZ.h0_scale`; Riemann–Roch `h⁰(d) − h⁰(−d) = d` is
+`RH.RiemannRochAttack.arakelov_rr`). The point `cℤ[1/p]` of the scaling flow is the union of the chain `J_k = (c/pᵏ)ℤ`, of degrees
+`−log c + k log p`, and its renormalised degree `lim (h⁰(J_k) − k log p)` is `−log c` (`RH.JacobianSpecZ.renormalized_moves`). The same
+file shows that this is not a function of the point: `c` and `pc` give the same subgroup and limits `log p` apart.
+
+Here the two are put together with the period of the point (`closed_iff`, `flow_eq_iff`):
+
+* **`degree_mod_period`**: two representatives `c, c' > 0` of one point `cℤ[1/p]` have `log c' − log c` a whole multiple of `log p`.
+  So the renormalised Arakelov degree *is* a function of the point, with values in `ℝ / (log p) ℤ`: the circle of the closed orbit.
+* **`degree_is_time`**: on the loop of `p`, the point at time `t` of the flow, `flow t ℤ[1/p] = e^t ℤ[1/p]`, has renormalised Arakelov
+  degree `−t`, and every representative of it gives `−t` up to a whole multiple of `log p`. **The time of the scaling flow is minus the
+  Arakelov degree**, and one turn round the loop of `p` is a change of degree by `log p`, the degree of the prime `p` as an Arakelov divisor.
+
+This is what constantterm/gln's shtuka world asks of its heights at a place of characteristic `p` (`Scaling.TheoremC`, `ShtukaOf.frobenius`:
+scale `s ↦ p s` is the Frobenius there), read on the generic fibre of `Spec ℤ̄`: scaling by `p` moves the degree by `log p`, one turn.
+
+**Triviality check.** `renormalized_moves` says the degree is *not* a function on the point; `degree_mod_period` says it is one modulo
+`log p` and no finer, which needs `closed_iff`'s period, not only the chain.
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace RH.MeetIntegers.ArakelovTime
+
+open Filter Topology RH.MeetIntegers RH.MeetIntegers.OrbitSystem RH.JacobianSpecZ RH.RiemannRochAttack
+
+/-- **The renormalised degree is a function of the point modulo `log p`.** Two positive representatives of one point `cℤ[1/p]` of the
+scaling flow differ in `log` by a whole multiple of `log p`. -/
+theorem degree_mod_period {p : ℕ} (hp : p.Prime) {c c' : ℝ} (hc : 0 < c) (hc' : 0 < c')
+    (h : gen c' (away p hp) = gen c (away p hp)) : ∃ n : ℤ, Real.log c' = Real.log c + n * Real.log p := by
+  rw [gen_eq_flow hc'.ne' , gen_eq_flow hc.ne', abs_of_pos hc, abs_of_pos hc'] at h
+  have hm := flow_eq_iff.1 h
+  rw [(closed_away hp one_ne_zero).2] at hm
+  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 hm
+  exact ⟨n, by rw [zsmul_eq_mul] at hn; linarith⟩
+
+/-- **The Arakelov degree is minus the time.** On the loop of `p`, the point at time `t`, `flow t ℤ[1/p]`, is `e^t ℤ[1/p]`; along its chain
+`J_k = (e^t/pᵏ)ℤ` the renormalised `h⁰` tends to `−t`; and every positive representative `c'` of the same point has renormalised
+degree `−log c' = −t` up to a whole multiple of `log p`. -/
+theorem degree_is_time {p : ℕ} (hp : p.Prime) (t : ℝ) :
+    flow t (gen 1 (away p hp)) = gen (Real.exp t) (away p hp) ∧
+      Tendsto (fun k : ℕ => Real.log (thetaR ((Real.exp t / (p : ℝ) ^ k) ^ 2)) - k * Real.log p) atTop (𝓝 (-t)) ∧
+      ∀ c' : ℝ, 0 < c' → gen c' (away p hp) = flow t (gen 1 (away p hp)) →
+        ∃ n : ℤ, -Real.log c' = -t + n * Real.log p := by
+  have hf : flow t (gen 1 (away p hp)) = gen (Real.exp t) (away p hp) := by rw [flow_gen, mul_one]
+  refine ⟨hf, ?_, fun c' hc' h => ?_⟩
+  · have := (renormalized_moves (Real.exp_pos t) hp).2.1
+    rwa [Real.log_exp] at this
+  · rw [hf] at h
+    obtain ⟨n, hn⟩ := degree_mod_period hp (Real.exp_pos t) hc' h
+    refine ⟨-n, ?_⟩
+    rw [hn, Real.log_exp]; push_cast; ring
+
+end RH.MeetIntegers.ArakelovTime

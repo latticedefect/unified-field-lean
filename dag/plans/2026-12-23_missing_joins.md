@@ -18380,3 +18380,27 @@ Tom, 2026-12-31: "do we have our own circuits stuff", "Yes, join it to the circu
 **What it teaches.** In the price that runs the tree's proof of RH, one racket is free: its half-turns, the renaming of its axes and its Clifford gates cost nothing. What costs is coupling two rackets, and the coupling that makes one entangled pair is the controlled half-turn, the flip of one racket conditioned on the other, for exactly one wire.
 
 **Not here.** A mechanical coupling of two tops whose motion is the controlled half-turn: the two-qubit gate is the circuits', not derived from Euler's equations.
+
+## 719. constantterm/gln's length of a loop is our period; their Frobenius at `p` is one turn, 2026-12-31
+
+Tom, 2026-12-31: "mine gln more", "by hand", "with context", "keep going on it".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Lengths.lean` (`RH.MeetIntegers.GLnFlow`), standard axioms. Their `Flow`, `Flow.line`, `Flow.HasLength` (`Challenge.lean` lines 10684, 12222, 13647) copied word for word; none of their statements assumed.
+
+**Used by name.** `per`, `Closed`, `gen`, `away`, `closed_iff` (Scaling).
+
+**The argument.** `hasLength_iff`: on their line flow the periods of `H` have length `ℓ` in their sense exactly when our orbit of `H` is `Closed` with period `ℓ`. `hasLength_point_iff`: with `closed_iff`, exactly when `R = ℤ[1/p]`, length `log p`, so their `Curve.Arithmetic.primes` clause `log p = kℓ` holds with `k = 1`. The reading (`docs/record/the-map.md`, "constantterm/gln's shtuka, read by hand"): their `ShtukaOf.frobenius` and `Scaling.TheoremC` make scaling by `p` the Frobenius at a place over `p`, and their `Base` says it outright (`ModelOverPrimes.Tied.frob`: the stabiliser's element at time `log p` goes to a Frobenius). That is `legs_turn`.
+
+**Not here.** A map from the tree's shtuka (the rung) to their shtuka (flags on residues); they meet only at the Frobenius clause.
+
+## 720. The Arakelov degree is minus the time of the scaling flow, 2026-12-31
+
+Tom, 2026-12-31: "chase arekelov theory".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Arakelov.lean` (`RH.MeetIntegers.ArakelovTime`), standard axioms, no hypothesis.
+
+**Used by name.** `RH.JacobianSpecZ.renormalized_moves`, `h0_scale` (Nov08/ThetaOrbits, Connes–Consani's `C_p`); `RH.RiemannRochAttack.arakelov_rr`; `gen_eq_flow`, `flow_gen`, `closed_away`, `flow_eq_iff` (Scaling, Map).
+
+**The argument.** ThetaOrbits found the renormalised Arakelov degree `−log c` of `cℤ[1/p]` is not a function of the point (`c`, `pc`). `degree_mod_period`: it is one modulo `log p`, by the period of the closed orbit. `degree_is_time`: at time `t` on the loop of `p` it is `−t`. One turn is a change of degree by `log p`, the degree of `p` as an Arakelov divisor. Alpöge's project 05 proves, with no hypothesis, the existence of an arithmetic Gaussian geometry with places at every prime, residues over `𝔽̄_P` and a product-formula inequality (`AlpogeP05.w357961.w811547`, `w148654`), the same kind of world gln's `Shtukas` asserts.
+
+**Not here.** Alpöge's geometry as gln's `Preworld`: his places carry no Galois anchor, and he has no height `ht` or Harder–Narasimhan `hn`.
