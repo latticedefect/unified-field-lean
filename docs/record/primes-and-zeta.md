@@ -426,6 +426,16 @@ join 886); with the primes of `N` put back they tend to `∏_χ L(χ, s)`, which
 places over `N` (`cyclotomic_dedekind_gases`, with `RH.CyclotomicStitch.eqOn_continuation`). Only the neutral gas needs its counterterm; the
 mass of the holes (`N = 4`) and the colour of the crystal (`N = 3`) are the two cases with one charged gas.
 
+Every number field is a gas of the primes. At `p` the field `K` has its places `v | p`, of norms `p^{f_v}`, and its charge is `d₁(p) − 1`,
+the number of places of degree one less one; the places of higher degree enter only through `p^{−2s}`. The degree-one primes are counted as the
+primes are: `|Σ_{p ≤ x}(d₁(p) − 1) log p| ≤ C √x log² x` (`RH.GasCharge.degree_one_primes`), from `ψ_K` with von Koch's bound
+(`RH.NFExplicit.psiBoundK_all`), `Λ_K(p) = d₁(p) log p` (`vonMangoldtK_prime`) and `Λ_K ≤ [K:ℚ] Λ` (`vonMangoldtK_le`). So the charged quotient
+`∏_{p ≤ x} L_p(s)(1 − p^{−s})` converges with nothing taken off at every `Re s > ½`, to an analytic `H`, nowhere zero, equal to `ζ_K/ζ` right of
+`1` (`field_charge`, with OpenAI's Euler product regrouped by the prime below, `localK_hasProd`), and the renormalised gas of `K` tends to
+`bare(s)/s · H(s)` (`field_gas`): to `(s − 1)ζ_K(s)/s` right of `1` (`field_gas_right`) and at the photon's pole `s = 1` to Mathlib's residue
+`2^{r₁}(2π)^{r₂} R h/(w √|D|)`, the class number formula (`field_gas_at_one`); for `ℚ(√5)`, `2 log φ/√5` (`golden_field_gas`;
+`Vendor/Whole/Jan01/GasCharge/NumberField.lean`, 2027-01-01, join 906).
+
 The gas and the Weil gap of the section above are one cutoff seen from two sides. The gas's mean energy with cutoff `log x` is
 `U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}`; the Weil form at level `x` is its real part on the critical line averaged against the window's
 spectrum, `W_x(g) = (1/π) ∫ ĝ² (k − 2 Re U_x(½ + iτ))` (`RH.PrimonGas.weilForm_eq_energy`), and a window of the box `[−L, L]` sees the

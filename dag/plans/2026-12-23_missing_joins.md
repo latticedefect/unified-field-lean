@@ -21888,3 +21888,37 @@ Tom: "Chase the unit". `Vendor/Whole/Jan01/CuspDressing/Returns.lean`, `RH.CuspD
 **What it teaches.** One law for both, what comes in goes out; the two units are the two kinds of quanta.
 
 **Not here.** Why matter goes by the roots; why hop and sea are one walk; why a hop comes with one step of the whole sea. Record: `dag/plans/2027-01-01_unified_audit.md` §M.
+
+## 906. Every number field is a gas of the primes: its charge is `d₁(p) − 1`, and its value at the photon's pole is the class number formula, 2027-01-01
+
+Tom: "Build number fields".
+
+**What was there.** The neutral gas named (`RH.GasCharge.neutral_gas`, join 878): `∏_{p < N}(1 − p^{−s})^{−1} e^{−E_N(s)} → bare(s)/s` at every
+`Re s > ½`; the prime series of any charge whose `θ` has square-root error converges there (`seriesA_tendsto`, join 878); every cyclotomic field as one
+neutral and `φ(N) − 1` charged gases (join 886). Von Koch for every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`, from
+OpenAI's ERH through the Riesz explicit formula); OpenAI's Euler product over the finite places (`Artin.Dedekind.euler`); `Σ_{v | p} e_v f_v = [K:ℚ]`
+(`RH.OpenAIERH.Join.sum_deg_pPlaces`); Mathlib's class number formula (`NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`); the golden residue
+`2 log φ/√5` (`RH.GoldenResidue.residue`).
+
+**Proved** (`Vendor/Whole/Jan01/GasCharge/NumberField.lean`, `RH.GasCharge`, standard axioms, no `sorry`, built through the queue).
+- `vonMangoldtK_places`: `Λ_K(q^m)` as a sum over the places over `q`. **`vonMangoldtK_prime`**: `Λ_K(p) = d₁(p) log p`, `d₁(p)` the number of places of
+  degree one over `p`. **`vonMangoldtK_le`**: `Λ_K ≤ [K:ℚ] Λ`.
+- **`degree_one_primes`**: `|Σ_{p ≤ u}(d₁(p) − 1) log p| ≤ C √u log² u` for `u ≥ 16`: `ψ_K` with von Koch, less the prime powers (`≤ [K:ℚ](ψ − θ)`),
+  against `θ` with `RH.PrimeErrors.theta_sharp`.
+- `local_factor`: `L_p(s)(1 − p^{−s}) = exp((d₁(p) − 1) p^{−s} + corrK(p, s))` at `Re s > ½`, the correction bounded by `(3[K:ℚ] + 2) p^{−2 Re s}`
+  (`norm_corrK_le`), so summable and analytic there. **`localK_hasProd`**: `ζ_K(s) = ∏_p L_p(s)` for `Re s > 1`.
+- **`field_charge`**: `∏_{p ≤ x} L_p(s)(1 − p^{−s}) → H(s)` at every `Re s > ½`, `H` analytic and nowhere zero, `H = ζ_K/ζ` for `Re s > 1`,
+  `H(1) = dedekindZeta_residue K`.
+- **`field_gas`**: `∏_{p ≤ x} L_p(s) e^{−E_{x+1}(s)} → bare(s)/s · H(s)` at every `Re s > ½`, not zero (`field_gas_ne_zero`); **`field_gas_right`**: to
+  `(s − 1)ζ_K(s)/s` for `Re s > 1`; **`field_gas_at_one`**: at `s = 1` to `2^{r₁}(2π)^{r₂} R h/(w √|D|)`; **`golden_field_gas`**: to `2 log φ/√5` for `ℚ(√5)`.
+
+**What it teaches.** A number field is the primon gas with a charge at each prime, the number of its degree-one places there less one; the places of
+higher degree are bound pairs and cost only `p^{−2s}`. Only the neutral part needs the counterterm, and the counterterm is the photon's pole
+(join 896), so the field's gas read at the photon's point is the residue of `ζ_K`: the class number, the regulator, the discriminant and the roots of
+unity are what the charged quotient gives at `s = 1`. The cyclotomic case (join 886) splits the charge by characters; this is the same gas without
+the splitting.
+
+**Triviality.** `Σ e_v f_v = [K:ℚ]` bounds the charges and the higher places; the content is the square-root error of the degree-one primes, which is
+the Riemann hypothesis for `ζ_K` through von Koch.
+
+**Not here.** The charged quotient's continuation left of `½`, and `H` as a product of Artin `L`-functions for non-abelian `K`.

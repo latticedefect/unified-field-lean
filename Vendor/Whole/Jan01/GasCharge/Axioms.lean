@@ -6,6 +6,7 @@ import Vendor.Whole.Jan01.GasCharge.Curve
 import Vendor.Whole.Jan01.GasCharge.Density
 import Vendor.Whole.Jan01.GasCharge.Cyclotomic
 import Vendor.Whole.Jan01.GasCharge.Photon
+import Vendor.Whole.Jan01.GasCharge.NumberField
 
 #print axioms RH.GasCharge.counterterm_closed
 #print axioms RH.GasCharge.neutral_gas
@@ -70,3 +71,14 @@ import Vendor.Whole.Jan01.GasCharge.Photon
 #print axioms RH.GasCharge.abs_cE_le_all
 #print axioms RH.GasCharge.centre_is_photon_over_bsd
 #print axioms RH.GasCharge.rank_and_photon
+#print axioms RH.GasCharge.vonMangoldtK_prime
+#print axioms RH.GasCharge.vonMangoldtK_le
+#print axioms RH.GasCharge.degree_one_primes
+#print axioms RH.GasCharge.local_factor
+#print axioms RH.GasCharge.localK_hasProd
+#print axioms RH.GasCharge.field_charge
+#print axioms RH.GasCharge.field_gas
+#print axioms RH.GasCharge.field_gas_ne_zero
+#print axioms RH.GasCharge.field_gas_right
+#print axioms RH.GasCharge.field_gas_at_one
+#print axioms RH.GasCharge.golden_field_gas
