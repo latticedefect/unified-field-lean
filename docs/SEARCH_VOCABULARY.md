@@ -344,6 +344,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `shy_filled` `fermi` `stefan_boltzmann` `light_count` `scalar_exact` `RadiationEntropy` `Casimir` `gas_first_law` `weyl_complete`
 - where: Jan01/Pauli (Warm), Dec28/RadiationEntropy
 
+### @pairwaves: Gravitational waves of a binary; quadrupole formula; retarded (outgoing) wave; Green's function of the wave equation; Kirchhoff's potential; Hertz potential; Lorenz (de Donder) gauge; dipole radiation; tensor virial theorem; conserved stress-energy of N bodies
+- plain: the waves of two bodies that circle each other, what cancels and what adds
+- names: `PairWaves` `source_vacuum` `outgoing_wave` `hertz_vacuum` `lorenz_vacuum` `first_cancels` `light_dark_iff` `second_adds` `moment_double` `pair_wave_vacuum` `face_on` `edge_on` `half_turn_iff` `strain` `binary` `two bodies` `ret_wave` `einstein_with_source` `far_field` `stress_is_moment` `quadrupole_formula` `bodies_stress` `pair_quadrupole` `above_the_orbit` `wide_pair` `lorentz_on_star` `star_is_wave` `quaternions_give_the_pair` `tone_on_the_rung` `tone_is_frobenius` `cross_curv` `plus_curv` `pair_on_lattice` `both_alike` `gap_cube` `hand_length` `birefringence` `wave plate` `helicity flip` `solved` `solvedC` `every_kept_load` `cubic_is_shells` `KeptC` `green` `green_eq` `compact_load` `one_pair_alone` `pair_work` `same_source` `cellStar` `siteStar` `lattice Green's function` `Regge propagator`
+- formulas: `256 cayley = 192 − 12 S₁ + S₃` `4 m₀m₁/(r R)` `g(t − R)/R` `−4π f` `∫ f(t − |z|, x − z)/|z|`
+- where: Jan01/PairWaves, Jan01/ShrinkingPair (Einstein: Kepler), Dec24/GravityLaw (Linearised)
+
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
 - names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min` `density_is_fringes` `wave_is_two_ways` `readout_is_time`

@@ -21206,6 +21206,26 @@ Tom: "what ever happeend to my density functional theorm clock and codes I feel 
 
 **Verdict.** The order, the sign and the size of the shift follow from one picture of gravity with nothing left to fit. The picture is a postulate, and that `α²` fits was known before it was found, so the fit is not new evidence. A `G` good to one part in a million would decide it.
 
+## 870. The waves of two bodies that circle each other: at the orbit's rate they cancel, at twice the rate they add, 2027-01-01
+
+Tom: "weren't we figuring out the waves from the two bodies and the interferecnes lets chase that way more strongly". `Vendor/Whole/Jan01/PairWaves/{Source, Interference, Fringes}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** Kepler's pair, with the force from Einstein's equations (`RH.ShrinkingPair.kepler_third`, `einstein_gives_the_pull`, join 846); the third term of two ways (`RH.SchrodingerJoin.two_ways`, join 835); plane gravitational waves and the static field of a mass (`RH.GravityLaw.Linearised`). No wave that leaves a source was found in our folders.
+
+**Proved, no hypothesis.**
+- `lorenz_vacuum`: the wave equation and `∂^a H_ab = 0` for the trace-reversed field give the vacuum equations to first order. `outgoing_wave`: `g(t − R)/R` solves the wave equation for every smooth `g`. `hertz_vacuum`, **`source_vacuum`**: for every smooth symmetric `Q(t)`, the wave with `H_ij = 2 Q_ij''(t − R)/R` solves Einstein's vacuum equations to first order away from the centre.
+- **`first_cancels`**: `Σ m_i x_i = 0`, so at the orbit's rate the two waves cancel, whatever the masses. **`light_dark_iff`**: with charges `e_i` they cancel exactly when `e₀/m₀ = e₁/m₁`.
+- `second_adds`, `moment_double`: the second moments have one sign and add to `m₀m₁/(m₀ + m₁) · r²`, turning at `2Ω`. **`pair_wave_vacuum`**: the pair's wave is a solution.
+- `kepler_size`, **`face_on`**, `edge_on`: with `Ω² r³ = m₀ + m₁` the strain is `4 m₀m₁/(r R)`, circular above the orbit; in its plane one polarisation with half of it.
+- **`half_turn_iff`**: for everything sent in proportion to the mass and by the place, the sum repeats after half an orbit exactly when `m₀ = m₁`.
+- `dark`, `bright`: the third term of `two_ways` for the two bodies is minus the other two at the first order, and as large as it can be at the second.
+
+**What it teaches.** Gravity's wave comes at twice the orbit's rate because the two bodies' waves at the orbit's rate interfere to nothing, and that is the equality of the mass that sends and the mass that resists. Light from two charges has no such rule.
+
+**Triviality.** The sums over the two bodies are a few lines; `dark` and `bright` are `two_ways` with the sizes put in. The work is `source_vacuum`. The physics is known (Einstein 1918; Peters and Mathews 1963).
+
+**Since done (join 895):** the equations with the bodies as source give this wave, factor `2` and all; here the quadrupole formula is put in. **Not here.** The energy the wave takes, so nothing on the orbit's shrinking or the time to the merger. The delay across the orbit.
+
 ## 871. The one statement holds at each volume at every coupling; what is open is one `q` for all volumes, 2027-01-01
 
 Tom: "lets go through and audit links and try and find forcing unconditional to prove everything". `Vendor/Whole/Jan01/VolumeRoot/VolumeRoot.lean`, `RH.VolumeRoot`, standard axioms, no `sorry`. The audit itself: `dag/plans/2027-01-01_unified_audit.md` §E.
@@ -21747,6 +21767,35 @@ cavity prime 431 fails the golden test that 167 passes.
 **Not here.** The mod-12 asymmetry table for every `p ≥ 13` (needs the widths and `Φ₂`'s roots at `j = 0, 1728` on the
 network at every level); the FCC defect threshold (Watson's integral); the sunrise as `X₁(6)`.
 
+## 895. The quadrupole formula derived: Newton's bodies as the source in Einstein's first-order equations, the law on the Hurwitz quaternions that says the same, and the pair's tone on the rung of a prime, 2027-01-01
+
+Tom: "Derive it", then "chase it expand it and conectit". `Vendor/Whole/Jan01/PairWaves/{Retarded, Quadrupole, Bodies, Pair, Quaternions, Rung}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. It fills the gap of join 870, where the formula was put in.
+
+**Searched first.** A Green's function of the wave equation or of the Laplacian in space, a retarded or a Newton potential as an integral: none found in our folders or in OpenAI's port (the ones found are on trees and networks).
+
+**Used by name.** `RH.GravityLaw.Linearised.linRicci_eta`, `hasDerivAt_einsteinTensor`; `RH.ColeyProblems.accel`, `RH.ShrinkingPair.accel_circle`, `kepler_third`'s circle; `RH.WaysJoins.einstein_on_star`, `waves_part`, `rung_waves`, `rungSplit_prime`, `rung_circle`, `rung_first`; `RH.SchrodingerJoin.two_ways`.
+
+**The derivation, no hypothesis.**
+- **`ret_wave`**: `u(t, x) = ∫ f(t − |z|, x − z)/|z| dz` has `−∂_t² u + Δu = −4π f` at every event, for every smooth `f` that is zero outside a bounded region. By the cone `√(|z|² + s²)`, a divergence (`flow_div`), and `∫ 3(1 + |w|²)^(−5/2) = 4π` (`four_pi`).
+- **`einstein_with_source`**: for a smooth symmetric stress `T` with `∂^a T_ab = 0`, bounded in space, the field it sends out has to first order the Einstein tensor `8π T`, inside the source and outside.
+- `far_field`, **`stress_is_moment`** (`2∫T_ij = d²/dt² ∫T_00 y_i y_j`), **`quadrupole_formula`**: the distance times the field tends to `2 d²/dt² ∫T_00 y_i y_j` up to `96 A⁴ C` (`A` the size, `C` the rate of the stress).
+- **`bodies_stress`**: lumps that move by the force of the N-body problem, with each pull carried along the line between the two, have `∂^a T_ab = 0`. So `bodies_einstein`.
+- **`pair_quadrupole`**, `formula_derived`, **`above_the_orbit`**, `wide_pair`: for Kepler's pair one constant `C` does for every circle. What arrives is `−4m₀m₁/r` times `cos 2Ωt` and `sin 2Ωt`, up to `CΩ`, and that is the wave of join 870.
+
+**The number theory, no hypothesis.**
+- **`lorentz_on_star`**, **`star_is_wave`**: one number on each Hurwitz quaternion of any one norm, with the sign of time turned, is Einstein's weak equation in space and time; on a field with `∂^a H_ab = 0` it is `□H_ab = −16π T_ab`. **`bodies_on_star`**, **`quaternions_give_the_pair`**: a field that obeys the law on the 24 units at every event, with the two bodies as the source, and far away is the pair's wave.
+- **`tone_on_the_lattice`**, `axis_parts`: by Kepler's law a wide pair has a small tone, so the lattice has gravitational waves with the wave number `2Ω` and the frequencies `2Ω(1 ± 4 split3 n · Ω²)`; on the axis of the orbit they differ by the share `⅔(m₀ + m₁)/r³`. **`tone_on_the_rung`**, `tone_on_three`: the law of the rung of an odd prime `p` with `N(p) ≠ 0` has the same with the factor `|N(p)/4|/(p(p + 1))`.
+
+**On constantterm/gln's theorems, named.** **`tone_is_frobenius`**: that factor is `|α + ᾱ|/(p(p + 1))`, `α` the turn of Frobenius on `|α|² = p⁵`. `split_is_two_ways`: `|α + ᾱ|²` is `two_ways`, third term `2 Re α²`.
+
+**What it teaches.** The wave does not depend on what holds the bodies: the stress is fixed by the motion. The same law of two ways stands at both ends, for the two bodies and for the two turns of Frobenius; it is one law and not one object.
+
+**Since done (join 900):** straight above the orbit the bodies are on the lattice, with the strength of each wave. **Where the join breaks.** The bodies are not on the lattice. Above the lattice the law on the quaternions carries them; on it there is no equation with a source solved, so the theorems say which waves the lattice has at the pair's tone and not how strong each is. The law on the quaternions is equivalent to Einstein's and is not proved from arithmetic alone.
+
+**Triviality.** `tone_on_the_rung` is `rung_waves` at `q = 2Ω`; `lorentz_on_star` is `einstein_on_star` for the real and the imaginary part. The work is `ret_wave`, `bodies_stress` and the scaling in `pair_quadrupole`. The physics of the derivation is known (Einstein 1918).
+
+**Not here.** The strings stand for the stress of the gravitational field, which is of second order. Uniqueness: the outgoing field is chosen. The energy that the wave takes, the orbit's shrinking, the next orders in the speed. A body as small as one likes at a fixed `C`: `C` depends on the shape.
+
 ## 896. The photon's `+1` is the primon gas's counterterm: the condensate at the photon's point is the density of species at `s = 1`, 2027-01-01
 
 Tom: "now do the photon's +1".
@@ -21841,6 +21890,29 @@ the rule for the last term of the `α` equation and to the one Wilson operator.
 **What it teaches.** The determinant, its square, light left out and one hand are one thing, the filled sea. Quanta that share a state would give `1/det` and `137.0360664`, 3,201 errors off.
 
 **Not here.** That a hop comes with one step of the whole sea; that the step weighs `1/240`; the hop on `E₈` beside a sea on `D₄`; the factor `−1/t` of each wave. The rule was found by a search before this. Record: `dag/plans/2027-01-01_unified_audit.md` §K.
+
+## 900. Kepler's pair as a source on the lattice, seen from straight above: both shapes of the wave get the same, and the circular wave changes hand after `3π/(4Ω³)` layers, 2027-01-01
+
+Tom: "Put them on it". `Vendor/Whole/Jan01/PairWaves/{Sheet, OnLattice}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. It closes the gap of join 895 for the wave along the axis of the orbit.
+
+**Used by name.** `RH.WaysJoins.curvC` (the rule of 29 lengths, Regge's), `disp`, `axis_two`'s two factors; `RH.ThesisDirac.ways`, `corners`, `spoke`, `rim`; `stress_is_moment`, `pair_moment`, `kepler_size` (joins 870, 895). The load `T(v, v)` is `load_by_length` for a stress without trace.
+
+**Proved, no hypothesis.**
+- **`cross_curv`**, **`plus_curv`**: for a field that is the same all over each layer the two shapes do not mix. The slanted one has the curvature `2g − ½(g(t±1) + g(z±1))`, the plain wave equation of the square grid, for every `g`; the straight one is two numbers that pull each other. Tables over the 24 ways.
+- **`whole_stress`**, `amps_are_the_pair`: the pair's stress added up over space is `−p cos 2Ωt` in `+` and `−p sin 2Ωt` in `×`, `p = m₀m₁/r`, and nothing along the axis.
+- **`pair_on_lattice`**: with one pair over each unit of a layer, in step, a field in closed form has that load as its curvature on every link, at every tone with `cosh ω < 3`, and runs away from the layer.
+- **`above_cross`**, **`above_plus`**, `both_free`: above the layer it is two pure waves, `cosh ω = 2 − cos q` with the strength `16πiX/sin q`, and `cosh ω (1 + 2cos q) = 4 − cos q` with `strengthP`.
+- **`cross_strength`**, **`plus_strength`**, **`both_alike`**: at a low tone both shapes get the same strain, a quarter turn apart, as in Einstein's equations.
+- **`gap_cube`**: at one tone the wave numbers differ by `ω³/6` to leading order. **`turn_of_hand`**, `other_hand`, **`hand_length`**: `×` turns against `+` by that at each layer, so the circular wave is straight and then circular the other way round after `3π/(4Ω³)` layers in the limit of a wide pair; `Ω² = (m₀ + m₁)/r³`.
+
+**What it teaches.** The pair does not choose a shape. It sends both alike and the lattice parts them, as a plate of quartz does with light.
+
+**Since done (join 913):** the equation is solved for every kept load by a better rule, without the pole at `λ = 0`, and one pair alone is on the lattice in every direction. **Computed, not proved (random complex `K`, double precision).** On waves with the numbers `K` the twelve lengths of a site split under the curvature `C` into the four moves (0), six fields of the cells (`4T`, `T` the matrix of the mean phases, twice), and two more on which `C` is `+λ` and `−λ`, with `λ² = 8(σ₀ + σ₁ + σ₂) + 16(v² + s² + c²) − 48`, `σ` the three `along` and `v, s, c` the mean phases. The determinant of the moves against themselves is `4096 · cayley · λ²`, and `σ₀σ₁ + σ₁σ₂ + σ₂σ₀ = 16 cayley` (that one is `cubic_is_crosses`). For a kept load `ℓ`: let `s` be its strain on the cells, class by cross, each link counted once and the mean over the crosses taken off (`strain` counts each link from both ends, so it is `2s`), `X = 4T`, `Xu = s`, `H` the field that numbers on the cells make, and `A' = tr A − A` with `A` the three `along` on the crosses with the sum 0. Then `C²ℓ = λ²ℓ + 3 H(s − A'u)`, and `ψ = (Cℓ − 3 H X⁻¹(s − A'u))/λ²` has `Cψ = ℓ`, to 12 digits at 40 random `K`: an explicit field for every kept load where `cayley` and `λ` are not 0. That would put one pair alone on the lattice, in every direction.
+A load on one cell of the class `8_v` with the numbers `c` on its crosses has the moment `T_00 y_i y_j = (8/3) diag(c₀, c₁, c₂)`; the slanted half of the circling pair is on no single cell.
+
+**Not here.** One pair alone, and other directions than straight up. Uniqueness of the field that runs away. The rungs above the first with a source. Times are turned as in `WaysJoins`.
+
+**Triviality.** After the two tables it is a recurrence in `z` with a source at one layer.
 
 ## 901. The one unit: what goes into a cell comes out, and `α` is the chance of one way out for a photon with the most room, 2027-01-01
 
@@ -22056,3 +22128,27 @@ Weil side stay off: the AxiomWeil port declares seventeen names that OpenAI's ra
 
 **What it teaches.** The page holds the primes' statements over `ℤ` and over `𝔽_q[t]` side by side, and the gases of the primes over `ℤ` as
 bridges. Its one open instance is unchanged: the lattice at one `q` for all volumes (`open_gap_is_root`, `volume_not_uniform`).
+
+## 913. The lattice's equation solved for every kept load, and one pair alone on the lattice in every direction, 2027-01-01
+
+Tom: "Prove it". `Vendor/Whole/Jan01/PairWaves/{SolveTable, SolveOne, Solve, Stamps, Alone}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. It closes the gap of join 900: there the pairs fill a layer and only the wave straight up is seen.
+
+**Used by name.** `RH.WaysJoins.curvC` (the rule of 29 lengths, Regge's), `phase`, `meanPhase`, `cayley`, `cubic_is_crosses`, `cosh_real`, `inStep`, `cross`; `RH.ThesisDirac.ways`; `ampP`, `ampX`, `amps_are_the_pair` (join 900).
+
+**Proved, no hypothesis on the load but the balance.** A load `t` on the links is kept when it is the same from both ends and `Σ v t(x, v) = 0` over the 24 ways at every site.
+- **`one_link`**: an identity of whole numbers on the links within reach of one, checked by the kernel; the signed permutations of the axes carry it to all 24 ways (`turn_table`).
+- **`solved`**, **`solvedC`**: a rule of 205 links with whole numbers over 256 (`pc`) turns every kept load into a field whose curvature is `(192 t − 12 Σ over the 24 + Σ over the 96)/256`.
+- **`cubic_is_shells`**: on waves that is Cayley's cubic, `256 · cayley = 192 − 12 S₁ + S₃`, `S₁` and `S₃` the phases added up over the 24 ways and the 96 vectors of the next odd shell: Hurwitz quaternions of norm 1 and of norm 3, turned by `1 + i`.
+- **`every_kept_load`**: off the cubic every kept wave is the curvature of a field. So the balance at each site is all that the lattice asks of a source.
+- **`no_wave`**, **`green_eq`**, **`compact_load`**: where `cosh ω` is not real the cubic has no zero at any real wave number, `green` (the integral of `e^{ik·n}/cayley` over all of them) has the two shells of 1 at a point, and every kept load on finitely many places, going as `e^{−ωt}`, has a field on the whole lattice, bounded over space at each time.
+- **`cell_stamp`**, **`site_stamp`**, **`work_cell`**, **`work_site`**: two kept loads of whole numbers, on the eight sites round a hole and on a site with its 24 neighbours. On every free wave, in every direction and for every polarisation, they do the work of the quadrupoles `xx − yy` and `xy + yx`.
+- **`pair_work`**, **`same_source`**: `pairAlone` does the work `128π/ω²` times the pair's whole stress against the tide of the wave, and that is the work of the `8π T(v, v)` that join 900 puts on the links of the layer.
+- **`one_pair_alone`**: for Kepler's two bodies this load is the curvature of a field of lengths on every link.
+
+**What it teaches.** The free gravitational waves of the lattice are where the sum over the 24 units balances the sum over the 96 quaternions of norm 3: the step of Hecke's operator at 3 against the units. And a quadrupole fits on one site and its neighbours, both halves of it.
+
+**What went wrong on the way.** The plain load for `xx − yy` on one site is kept and does no work at all on a free wave (computed, not proved); the cell's does. The rule of join 900 with `λ²` is not needed.
+
+**Not here.** The field at a real tone, as the limit of a source switched on slowly, and so which way its waves run. How it falls off far away. That it is the only bounded one. The energy that the wave takes. Of the pair its quadrupole is on the lattice and not its size. Times are turned as in `WaysJoins`.
+
+**Triviality.** `compact_load` is a Fourier integral once `solvedC` is there; the work is `one_link`, and that the cubic has no zero. The rule was found by computer, and the proof does not use how.
