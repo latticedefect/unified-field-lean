@@ -24,9 +24,9 @@ norm 2 of `ℤ[(1 + √−7)/2]`, the roots of the golden Frobenius `X² + X + 2
   reduction `ℤ[λ] → 𝔽₇`, `λ² + λ + 2 = 0`; `loop_is_turn`: `λ` moves the colours as a sixth of a turn does, and `−λ` goes round a corner.
 * `cell_twelve_curve`: over an algebraically closed field of characteristic 167, `cm7` has the cell's invariant, and its endomorphism `ω` goes round a corner.
 
-**Next.** `Maximal.lean`: the order of cell 12 is maximal, and is the full endomorphism ring of a supersingular curve in characteristic 167.
+**Next.** `Maximal.lean`: the order of cell 12 is maximal, and is the full endomorphism ring of a supersingular curve in characteristic 167. `CellCurve.lean`: that curve is `cm7`.
 
-**Not here.** That this curve is `cm7`: both have a loop with the same equation. A map from the golden plane:
+**Not here.** A map from the golden plane:
 the golden vectors vanish at cell 12 (`RH.ThesisCh4.golden_vector_entries`), so the plane and the loops share the polynomial and not a vector. That `137` is the strength of
 light is chapter 6's reading.
 -/

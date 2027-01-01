@@ -17352,6 +17352,8 @@ import Vendor.Whole.Jan01.PlaneSeven.Joins
 import Vendor.Whole.Jan01.PlaneSeven.Frustration
 import Vendor.Whole.Jan01.PlaneSeven.Loop
 import Vendor.Whole.Jan01.PlaneSeven.Maximal
+import Vendor.Whole.Jan01.PlaneSeven.TwoLoops
+import Vendor.Whole.Jan01.PlaneSeven.CellCurve
 import Vendor.Whole.Jan01.PlaneSeven.Axioms
 import Vendor.Whole.Jan01.GasCharge.Neutral
 import Vendor.Whole.Jan01.GasCharge.Pair

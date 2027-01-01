@@ -20,8 +20,7 @@ endomorphism ring of a supersingular curve), `RH.CdData.isDefiniteRamifiedExactl
 * **`cell_twelve_ring`**, no hypothesis: in characteristic 167 there is a supersingular curve whose endomorphism ring is exactly the lattice of cell 12. It has an
   endomorphism of degree 2, and **each endomorphism of degree 2, up to its sign, solves `f² + f + 2 = 0`**, the golden Frobenius polynomial of `B₂(167)`.
 
-**Not here.** That this curve is `cm7` (`j = −3375`). Both have an endomorphism with the same equation, and the network puts cell 12 at `j = −3375`
-(`RH.SupersingularJ`); the last step needs that a loop of degree 2 puts `j` on the diagonal of `Φ₂` (`phi2_diag`).
+**Next.** `CellCurve.lean`: this curve is `cm7`, with `j = −3375` (`cell_twelve_is_cm7`).
 -/
 
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import Vendor.Whole.Jan01.PlaneSeven.Maximal
+import Vendor.Whole.Jan01.PlaneSeven.CellCurve
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -56,3 +56,12 @@ import Vendor.Whole.Jan01.PlaneSeven.Maximal
 #print axioms RH.PlaneSeven.coords_twelve
 #print axioms RH.PlaneSeven.cell_twelve_maximal
 #print axioms RH.PlaneSeven.cell_twelve_ring
+#print axioms RH.PlaneSeven.loops_elim
+#print axioms RH.PlaneSeven.edge_factor
+#print axioms RH.PlaneSeven.j_of_factor
+#print axioms RH.PlaneSeven.loop_edge
+#print axioms RH.PlaneSeven.j_of_two_loops
+#print axioms RH.PlaneSeven.card_kernels
+#print axioms RH.PlaneSeven.loop_cards
+#print axioms RH.PlaneSeven.cell_twelve_j
+#print axioms RH.PlaneSeven.cell_twelve_is_cm7
