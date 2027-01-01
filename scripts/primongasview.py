@@ -93,7 +93,7 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
 <section id="sum-s">
   <h2>In one page</h2>
   <div class="sumbox">
-  <p class="lede" style="margin-top:0">A gas with one kind of particle for each prime has partition function <span class="mono">ζ(s)</span>. Below its Hagedorn temperature it blows up. The tree now proves,
+  <p class="lede" style="margin-top:0">A gas with one kind of particle for each prime has partition function <span class="mono">ζ(s)</span>. Above its Hagedorn temperature, at <span class="mono">s = 1</span>, it blows up. The tree now proves,
   from its Riemann hypothesis, exactly how much of that blow-up is real:</p>
   <ol>
     <li><b>One term.</b> Right of the critical line the whole divergence is the density of particle species. Subtract it and the gas has a thermodynamic limit, nonzero, at every
@@ -184,6 +184,17 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
 </section>
 
 
+<section id="strip-s">
+  <h2>Inside the strip, live</h2>
+  <p class="lede">Euler’s product is supposed to stop working at <span class="mono">Re s = 1</span>. Drag the point to the left of that and watch the product grow, prime by prime, on the right: the grey path swings wider and wider and never rests, and near the bottom it runs off the picture. The blue one is the same product, times one smooth
+  integral that knows no prime, <span class="mono">e^{−E_N(s)}</span>. It comes to rest ({{boson_gas}}). Where it rests is <span class="mono">(s − 1)ζ(s)/s</span>, the ring. Now drag the point toward one of the zeros on the line: the ring goes to <span class="mono">0</span>.</p>
+  <p class="lede">Then give the primes a charge, <span class="mono">+1</span> or <span class="mono">−1</span> as they leave 1 or 3 when divided by 4. Nothing has to be taken away any more. The bare product goes to <span class="mono">L(s, χ)</span> by itself ({{charged_gas}}).</p>
+  <div class="controls"><button id="nq" aria-pressed="true">No charge</button> <button id="cq" aria-pressed="false">Charged</button> <button id="wk">Add the primes again</button></div>
+  <div class="stage"><div class="chart"><canvas id="ss" width="620" height="620" style="width:100%;touch-action:none;cursor:grab" role="img" aria-label="the half plane right of the line, with a point to drag"></canvas></div><div class="chart"><canvas id="sw" width="620" height="620" style="width:100%" role="img" aria-label="the partial products walking in the plane"></canvas></div></div>
+  <div class="card" id="swf"></div>
+</section>
+
+
 <section id="pic2-s">
   <h2>The charged gas, live</h2>
   <p class="lede">Computed in the page at real <span class="mono">σ</span>: the bare Euler products <span class="mono">∏_{p&lt;N}(1 − χ(p) p^{−σ})^{−1}</span> for the characters <span class="mono">χ₋₄</span> (the primes
@@ -197,7 +208,7 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
 
 <section id="uvir-s">
   <h2>UV and IR: the gas and the Weil gap are one cutoff</h2>
-  <p class="lede">The gas’s states up to energy <span class="mono">log x</span> are the prime powers <span class="mono">n ≤ x</span>, and its mean energy with that cutoff is
+  <p class="lede">The gas’s states up to energy <span class="mono">log x</span> are the whole numbers <span class="mono">n ≤ x</span>, and its mean energy with that cutoff is
   <span class="mono">U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}</span>. On the critical line its real part is the prime kernel of Weil’s form ({{primeSym_eq_re_energy}}), so the Weil form at level
   <span class="mono">x</span> is the pole’s square plus the archimedean energy minus twice the gas’s energy, averaged against a window’s spectrum ({{weilForm_eq_energy}}). A window of the box
   <span class="mono">[−L, L]</span> sees the gas only up to energy <span class="mono">log x = 2L</span>: raising the cutoff changes nothing ({{box_sets_cutoff}}). The box’s infrared size is the
@@ -219,15 +230,15 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
   <p>The mechanism is the zeros. By the explicit formula <span class="mono">ψ₀(χ, x) ≈ −Σ_{|γ| ≤ T} x^ρ/ρ</span>, each zero on the line a wave <span class="mono">√x · x^{iγ}/ρ</span>;
   the sum of their sizes is <span class="mono">√x log² T</span>, and the logarithm that deep RH saves is the one their phases must cancel. Averaged over a window
   <span class="mono">[x, 2x]</span> the waves cancel and the smoothed energy is <span class="mono">O(√x)</span>, at the centre and at every height
-  ({{avgPsi_littleO_primitive}}, {{avgPsiT_littleO_primitive}}). Squared and integrated against <span class="mono">dx/x</span>, the waves are nearly orthogonal (their frequencies
-  <span class="mono">γ</span> are distinct, with <span class="mono">Σ 1/|ρ|²</span> bounded), so the set of <span class="mono">x</span> with
-  <span class="mono">|ψ₀(χ, x)| &gt; ε √x log x</span> has finite logarithmic measure ({{deepRH_almost_every_primitive}}). What is not proved is that it is bounded.</p>
+  ({{avgPsi_littleO_primitive}}, {{avgPsiT_littleO_primitive}}). Squared and integrated against <span class="mono">dx/x</span>, the waves are nearly orthogonal (at most about <span class="mono">log γ</span> of them to each unit of height,
+  with <span class="mono">Σ 1/|ρ|²</span> bounded), so the set of <span class="mono">x</span> with
+  <span class="mono">|ψ₀(χ, x)| &gt; ε √x log x</span> has finite logarithmic measure ({{deepRH_almost_every_primitive}}).</p>
   <p>The explicit formula is proved here, not cited: the sharp truncated Perron formula ({{perron_sharp}}), then the contour <span class="mono">[¼, 1 + 1/log x] × [−T′, T′]</span> at a
   height where <span class="mono">L′/L</span> is small, the residues at the zeros (all on the line, by GRH), and the tree’s bounds on the edges and zero counts
   ({{zeroCount_holds}}, {{recip_bound}}) give <span class="mono">‖ψ₀ + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))</span> ({{explicitFormulaQuarter}}). Stopping the contour at
   <span class="mono">¼</span> costs an <span class="mono">x^{1/4}</span> term, below every zero’s <span class="mono">√x</span>, and nothing in any conclusion.</p>
-  <p>At every <span class="mono">x</span>: one exception keeps <span class="mono">|ψ₀|/√u</span> large on an interval of log-length <span class="mono">ε/√x</span>, because <span class="mono">ψ₀</span> moves slowly ({{slow_variation}}). The mean square allows <span class="mono">1/log² x</span> of exceptions; moments of order <span class="mono">2k</span>, <span class="mono">k = ⌊log X⌋</span>, over <span class="mono">[X, X²]</span> allow none if they are sub-Gaussian, <span class="mono">log X (Ck)^k</span>: then Conrad’s condition holds at every <span class="mono">x</span> ({{psiLittleO_of_subGaussian}}) and the Euler products converge on the whole line ({{deepRH_of_subGaussian}}). At <span class="mono">k = 1</span> the bound is Cramér’s ({{moment_one_le}}). That pairs of zeros fix all their moments, as for free fermions, is open.</p>
-  <p>The comparator’s deep RH for characters, the products over the primes converging at every point of the line, is exactly this condition ({{deepRHChar_iff}}), and so follows from the moments ({{deepRHChar_of_subGaussian}}). The two ways of cutting the product differ by the prime squares past <span class="mono">√x</span>, which add up to <span class="mono">½ log 2</span> for a real character at the centre ({{tail_tendsto}}): Conrad’s <span class="mono">√2</span>. At a zero on the line the products fall to <span class="mono">0</span>, at least as fast as <span class="mono">(log x)^{−m}</span>.</p>
+  <p>At every <span class="mono">x</span>: one exception keeps <span class="mono">|ψ₀|/√u</span> large on an interval of log-length <span class="mono">ε/√x</span>, because <span class="mono">ψ₀</span> moves slowly ({{slow_variation}}). The mean square allows <span class="mono">1/log² x</span> of exceptions; moments of order <span class="mono">2k</span>, <span class="mono">k = ⌊log X⌋</span>, over <span class="mono">[X, X²]</span> allow none if they are sub-Gaussian, <span class="mono">log X (Ck)^k</span>: then Conrad’s condition holds at every <span class="mono">x</span> ({{psiLittleO_of_subGaussian}}, {{deepRH_of_subGaussian}}) and the Euler products converge on the whole line ({{deepRHChar_of_subGaussian}}). At <span class="mono">k = 1</span> the bound is Cramér’s ({{moment_one_le}}). That pairs of zeros fix all their moments, as for free fermions, is open.</p>
+  <p><b>So deep RH for characters is a proof with one cited input, Conrad’s condition</b> ({{deepRHChar_iff}}): given it, the products over the primes converge at every point of the line. The condition does not mention the height, so one point of the line decides all the others. The two ways of cutting the product differ by the prime squares past <span class="mono">√x</span>, which add up to <span class="mono">½ log 2</span> for a real character at the centre ({{tail_tendsto}}): Conrad’s <span class="mono">√2</span>. At a zero on the line the products fall to <span class="mono">0</span>, at least as fast as <span class="mono">(log x)^{−m}</span>.</p>
 </section>
 
 <section id="read-s">
@@ -240,8 +251,7 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>Deep RH on the line itself</b> (<span class="mono">DeepRHChar</span>), the convergence at <span class="mono">Re s = ½</span>, which is beyond RH: now exactly Conrad’s
-      <span class="mono">ψ₀(χ, x) = o(√x log x)</span> for every <span class="mono">x</span>, proved off a set of finite logarithmic measure, and at every <span class="mono">x</span> from sub-Gaussian moments of the zeros’ sum (<span class="mono">SubGaussianMoments</span>, open).</li>
+    <li><b>Conrad’s condition</b>, <span class="mono">ψ₀(χ, x) = o(√x log x)</span>, at every <span class="mono">x</span>: the one input of deep RH. It holds off a set of finite logarithmic measure.</li>
     <li><b>The phase boundary as a theorem</b>: that no renormalisation of the products converges to a nonvanishing limit on any open set meeting the line.</li>
   </ul>
 </section>
@@ -322,6 +332,20 @@ function drawCg(){ const sig = +$('cs').value; $('csv').textContent = sig.toFixe
     `<span>χ₋₃: product at N = 2·10⁵, L(σ, χ₋₃)</span><b>${last(series[1]).toFixed(4)}, ${series[1].L.toFixed(4)}</b></div>`; }
 $('cs').addEventListener('input', drawCg);
 drawCg();
+// Inside the strip: the partial products at complex s, one point of the walk for each prime drawn; E_N(s) on a grid in u = log t (Simpson on pairs); the targets by Borwein's alternating sums.
+const ccss = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cd = (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, npow = (n, s) => { const l = Math.log(n), r = Math.exp(-s[0] * l); return [r * Math.cos(s[1] * l), -r * Math.sin(s[1] * l)]; };
+const BN = 60, BD = (() => { const d = []; let t = 1 / BN, a = 0; for (let i = 0; i <= BN; i++){ a += t; d.push(BN * a); t *= 4 * (BN + i) * (BN - i) / ((2 * i + 1) * (2 * i + 2)); } return d; })(), alt = (s, f) => { let x = 0, y = 0; for (let k = 0; k < BN; k++){ const w = (k % 2 ? -1 : 1) * (BD[BN] - BD[k]) / BD[BN], q = npow(f(k), s); x += w * q[0]; y += w * q[1]; } return [x, y]; };
+const zetaC = s => { const q = npow(2, [s[0] - 1, s[1]]); return cd(alt(s, k => k + 1), [1 - q[0], -q[1]]); }, target = s => charged ? alt(s, k => 2 * k + 1) : cd(cm([s[0] - 1, s[1]], zetaC(s)), s);
+let charged = false, S0 = [.75, 2], walk = [], shown = 1e9, goal = [0, 0]; const LT = Math.log(NMAX);
+function build(){ const m = 6000, h = LT / m, E = [[0, 0]], f = u => { const a = Math.exp((1 - S0[0]) * u) * (u < 1e-9 ? 1 : (1 - Math.exp(-u)) / u); return [a * Math.cos(S0[1] * u), -a * Math.sin(S0[1] * u)]; }; let p = f(0); for (let i = 0; i < m; i++){ const c = f((i + .5) * h), q = f((i + 1) * h), e = E[i]; E.push([e[0] + h / 6 * (p[0] + 4 * c[0] + q[0]), e[1] + h / 6 * (p[1] + 4 * c[1] + q[1])]); p = q; }
+  walk = []; let lx = 0, ly = 0, next = 0; PR.forEach((q, i) => { const c = charged ? (q === 2 ? 0 : q % 4 === 1 ? 1 : -1) : 1, w = npow(q, S0), a = 1 - c * w[0], b = -c * w[1]; lx -= .5 * Math.log(a * a + b * b); ly -= Math.atan2(b, a); const u = Math.log(q + 1); if (i < 60 || u > next || i === PR.length - 1){ next = u + .012; const e = charged ? [0, 0] : E[Math.min(m, Math.round(u / h))], z = (x, y) => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)]; walk.push({n: q, bare: z(lx, ly), ren: z(lx - e[0], ly - e[1])}); } }); goal = target(S0); }
+const ZS = [14.1347, 21.0220, 25.0109, 30.4249], sxx = x => 60 + 520 * (x - .4) / .9, syy = t => 580 - 540 * t / 32;
+function strip(){ const g = $('ss').getContext('2d'); g.clearRect(0, 0, 620, 620); g.fillStyle = ccss('--s1'); g.globalAlpha = .13; g.fillRect(sxx(.5), 40, sxx(1) - sxx(.5), 540); g.globalAlpha = .05; g.fillRect(sxx(1), 40, sxx(1.3) - sxx(1), 540); g.globalAlpha = 1; g.strokeStyle = ccss('--s2'); g.lineWidth = 3; g.beginPath(); g.moveTo(sxx(.5), 40); g.lineTo(sxx(.5), 580); g.stroke(); g.fillStyle = ccss('--s2'); (charged ? [6.0209, 10.2438, 12.9881, 16.3426, 18.2920, 21.4506, 23.2784, 25.7288, 28.3596, 29.6564] : ZS).forEach(z => { g.beginPath(); g.arc(sxx(.5), syy(z), 7, 0, 7); g.fill(); }); g.fillStyle = ccss('--s1'); g.beginPath(); g.arc(sxx(S0[0]), syy(S0[1]), 13, 0, 7); g.fill(); g.fillStyle = ccss('--muted'); g.font = '18px ' + ccss('--sans'); g.textAlign = 'center'; [[.5, '½'], [1, '1']].forEach(q => g.fillText(q[1], sxx(q[0]), 606)); g.fillText('Euler’s own side', sxx(1.15), 30); g.fillText('the strip', sxx(.75), 30); }
+function walkPic(){ const g = $('sw').getContext('2d'), R = Math.max(1.6, 1.5 * Math.hypot(...goal)), X = z => [310 + 270 * z[0] / R, 310 - 270 * z[1] / R], k = Math.min(walk.length, Math.floor(shown)); g.clearRect(0, 0, 620, 620); g.strokeStyle = ccss('--line'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(20, 310); g.lineTo(600, 310); g.moveTo(310, 20); g.lineTo(310, 600); g.stroke(); const path = (f, c, w) => { g.strokeStyle = ccss(c); g.lineWidth = w; g.beginPath(); for (let i = 0; i < k; i++){ const q = X(walk[i][f]).map(v => Math.max(-4000, Math.min(4000, v))); i ? g.lineTo(...q) : g.moveTo(...q); } g.stroke(); }; if (!charged) path('bare', '--muted', 2); path('ren', '--s1', 2); g.strokeStyle = ccss('--s2'); g.lineWidth = 4; g.beginPath(); g.arc(...X(goal), 13, 0, 7); g.stroke(); const w = walk[Math.max(0, k - 1)]; g.fillStyle = ccss('--s1'); g.beginPath(); g.arc(...X(w.ren), 7, 0, 7); g.fill();
+  const off = Math.hypot(w.ren[0] - goal[0], w.ren[1] - goal[1]); $('sw').dataset.off = off; const F = v => v > 1e5 ? v.toExponential(1) : v.toFixed(3), nm = z => `${z[0].toFixed(3)} ${z[1] < 0 ? '−' : '+'} ${Math.abs(z[1]).toFixed(3)}i`; $('swf').innerHTML = `<div class="kv"><span>s</span><b>${S0[0].toFixed(2)} + ${S0[1].toFixed(2)}i</b><span>primes up to</span><b>${w.n.toLocaleString('en')}</b><span>size of the bare product</span><b>${F(Math.hypot(...w.bare))}</b><span>${charged ? 'the bare product' : 'with the one term removed'}</span><b>${nm(w.ren)}</b><span>${charged ? 'L(s, χ)' : '(s − 1)ζ(s)/s'}</span><b>${nm(goal)}</b></div>`; }
+const sall = () => { build(); strip(); walkPic(); }, sto = e => { const r = $('ss').getBoundingClientRect(), x = (e.clientX - r.left) * 620 / r.width, y = (e.clientY - r.top) * 620 / r.height; S0 = [Math.max(.52, Math.min(1.3, .4 + .9 * (x - 60) / 520)), Math.max(0, Math.min(32, 32 * (580 - y) / 540))]; if (S0[1] < .15 && Math.abs(S0[0] - 1) < .02) S0[0] = 1.02; shown = 1e9; sall(); }; let sdown = false;
+$('ss').onpointerdown = e => { sdown = true; $('ss').setPointerCapture(e.pointerId); sto(e); }; $('ss').onpointermove = e => sdown && sto(e); $('ss').onpointerup = () => { sdown = false; }; [['nq', false], ['cq', true]].forEach(([i, v]) => $(i).onclick = () => { charged = v; $('nq').setAttribute('aria-pressed', !v); $('cq').setAttribute('aria-pressed', v); shown = 1e9; sall(); });
+$('wk').onclick = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; shown = 1; const go = () => { shown += shown < 60 ? .5 : 5; walkPic(); if (shown < walk.length) requestAnimationFrame(go); }; go(); }; sall();
 '''
 
 if __name__ == '__main__':

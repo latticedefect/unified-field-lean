@@ -1,4 +1,5 @@
 -- module Vendor/Whole/Dec31/SpinningTop/CircleHandle.lean 91dd08e59599bc02
+-- module Vendor/Whole/Dec31/SpinningTop/CoupledRackets.lean 531dbaf1e85056d5
 -- module Vendor/Whole/Dec31/SpinningTop/CoupledTops.lean a18594e86292f9f7
 -- module Vendor/Whole/Dec31/SpinningTop/Flip.lean 3cf57c86493e5246
 -- module Vendor/Whole/Dec31/SpinningTop/HalfPeriod.lean bc8dfc2b290e187a
@@ -53,7 +54,13 @@
 'RH.SpinningTop.Qubit.flip_reverses_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.axisym_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.axisym_controlled_halfTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.steady_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.partner_on_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.gyrostat_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.free_flip_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.partner_stops_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.mutual_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.racket_circuit_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.racket_no_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.two_rackets_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7637 MB, largest Lean process 12332 MB, 349 s compiling, done
+memguard: lowest available 7734 MB, largest Lean process 7829 MB, 288 s compiling, done

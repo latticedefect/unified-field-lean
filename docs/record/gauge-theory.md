@@ -932,7 +932,7 @@ Write `κ = β/N`. A link lies on six plaquettes, so `k = 6κ`, and one plaquett
 | the space links | 6 | `12κ < N/2`, `β < N²/24` | the area law (`wilson_loop_area`): each layer of time links forgets across the loop, and the centre makes what is left small |
 
 The condition is Shen, Zhu and Zhu's (arXiv:2204.12737), who have the gap, Poincaré's and the logarithmic Sobolev inequality and the infinite volume below `N²/48`; the `40` comes from the rotated time links, and their criterion gives the same there. The area law with its range is the theorem of
-Cao, Nissim and Sheffield (arXiv:2509.04688), after Durhuus and Fröhlich. Here the proof is a walk in discrete steps, checked by Lean, with explicit constants: the string tension is at least `log(N²/(4β) − 5)` in every box.
+Cao, Nissim and Sheffield (arXiv:2509.04688), after Durhuus and Fröhlich. Here the proof is a walk in discrete steps, checked by Lean, with explicit constants: the string tension is at least `log(N²/(4β) − 5)` for wide loops; at width `R` the bound is lower by `(3/2) log N / R`.
 
 **Where it ends.** The curvature `N/2` does not grow with `β` and the pull does. `40β < N²` is `g²N > 80`: strong coupling. At a fixed `N` and weak coupling this argument says nothing, and the one-box inequality is open.
 

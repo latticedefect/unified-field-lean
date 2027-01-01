@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forget the axes</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Forget the axes</h1>
+  <nav class="sec"><a href="#tor-s">One torus, many names</a><a href="#why-s">Why the weights must be equal</a><a href="#gr-s">Why gravity asks for it</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="universelight.html">The light a universe needs</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="plaquette.html">A prime is a plaquette</a><a href="flux.html">The flux and the golden ladder</a><a href="flip.html">The flip and the two hands of light</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="limits.html">Where the equations give out</a><a href="lastlight.html">The last light of a black hole</a><a href="onepast.html">Two universes, one past</a><a href="carter.html">Carter’s constant</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="integers.html">Meet the integers</a><a href="themap.html">The map between two geometries</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="icosian.html">The icosians and ABC stacking</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis5.html">The Brandt Hamiltonian (thesis chapter 5)</a><a href="thesis7.html">The mass spectrum and the quarks (thesis chapter 7)</a><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a><a href="quarks.html">The quarks (thesis chapter 7)</a><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span><b>Proved, no hypothesis:</b> a torus has p + 1 covers of degree p, and a weighted rule on them whose answer does not depend on how the torus is labelled is a multiple of Hecke’s operator; gravity labels all its tori together, so its rule is Hecke’s, and it goes along with the quantum evolution. Live: weigh the covers, change the axes, and watch the sum jump until the weights are equal.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .eq{font-family:var(--mono);font-size:16px;text-align:center;margin:16px 0} #lat{touch-action:none;cursor:grab} #ws label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0} #ws i{width:13px;height:13px;border-radius:50%;display:inline-block} #ws input{width:92px}</style>
+<section id="tor-s">
+  <h2>One torus, many names</h2>
+  <p class="big">A torus is a sheet of dots, folded up. To say which torus it is you pick two arrows from dot to dot. But you could have picked others. The arrows are your doing, and the dots do not care.</p>
+  <p class="big">Every torus has a few larger ones that wrap round it: throw away all but one in <span class="mono">p</span> of the dots, evenly, and there are exactly <span class="mono">p + 1</span> ways. Each way has a colour below. Give each a weight, as you like, and add up what you find. Then change the arrows.</p>
+  <div class="ctl"><label>prime <select id="pr"><option>2</option><option selected>3</option><option>5</option></select></label><button id="bT">Slide an arrow (T)</button><button id="bS">Turn the arrows (S)</button><button id="bR">Change them at random</button></div>
+  <div class="stage"><div class="chart"><h4>The dots, and your two arrows</h4><div class="cap">Drag the second arrow’s tip to change the torus itself. The ringed dots are the cover you point at below</div><canvas id="lat" width="820" height="620" role="img" aria-label="a lattice of dots with two arrows"></canvas></div>
+    <div class="chart"><h4>The covers, by shape</h4><div class="cap">Each torus has one place on this table, whatever its arrows. Colours say which name each cover goes by</div><canvas id="tab" width="820" height="620" role="img" aria-label="the covers as points of the modular table"></canvas></div></div>
+  <div id="ws"></div>
+  <div class="ctl"><button id="eq">Make the weights equal</button><button id="odd">Make them unequal</button></div>
+  <div class="chart"><h4>What you add up, each time the arrows change</h4><div class="cap">The height of each cover on the table, times its weight, summed. The torus stays the same all along the line</div><div id="tr"></div></div>
+  <p class="say" id="say"></p>
+</section>
+<section id="why-s">
+  <h2>Why the weights must be equal</h2>
+  <p class="big">Watch the coloured points when you press a button. The places stay where they are. The colours trade. What you called the first cover is now the third. So a rule that gives the first one more weight is a rule about your arrows, and its answer jumps when you change them.</p>
+  <p class="big">By changing arrows any cover can be brought to any other’s place. So if the answer is to depend on the torus alone, every weight must be the same (<a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean">weights_equal</a>). Then the sum is a number times</p>
+  <p class="eq">T<sub>p</sub> f(z) = f(pz) + f(z/p) + f((z+1)/p) + … + f((z+p−1)/p),</p>
+  <p class="big">and that is Hecke’s operator at the prime <span class="mono">p</span> (<a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean">hecke_forced</a>), the one number theory is built on. Nobody chose it. It is what is left when the arrows are forgotten.</p>
+</section>
+<section id="gr-s">
+  <h2>Why gravity asks for it</h2>
+  <p class="big">In the universes of this project space is a circle with a torus at each point, and the torus changes shape as gravity’s waves go by. Let the time <span class="mono">log p</span> pass. The light cones narrow by exactly <span class="mono">p</span>, and each of the <span class="mono">p + 1</span> covers, carried along, is again a solution of Einstein’s equations. The arrows are as arbitrary there as here. But gravity does tie them together: choose them at one point and they are chosen all along the circle (<a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/Labels.lean">axes_fixed</a>).</p>
+  <p class="big">So the rule has to hold for all the points at once, and the answer is the same. A rule that ignores the arrows is Hecke’s, and it goes along with the quantum evolution: do it before or after, and the state is the same (<a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean">gravity_forces_hecke</a>).</p>
+  <p class="big">The clock is the primes’ own. In the time <span class="mono">log n</span> the cones narrow by <span class="mono">n</span>, and <span class="mono">log n</span> is the energy of the <span class="mono">n</span>th state of the gas of the primes. Add up the narrowings, each to the power <span class="mono">β</span>, and the sum is <span class="mono">ζ(β)</span> (<a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/Clock.lean">gas_is_cone</a>, <a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/Clock.lean">one_clock</a>).</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/Labels.lean">axes_fixed</a></td><td>The axes of the torus are the same over the whole of space. If a direction on the torus, mixed in parts that may depend on the time and the place, is a symmetry of a Gowdy metric on a connected open set, its parts are constant there.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean">weights_equal</a></td><td>A rule that forgets the labels weighs the p + 1 covers alike.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean">hecke_forced</a></td><td>Hecke&#x27;s sum is forced: the only rules on the p + 1 covers that forget the labels are the multiples of T_p.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean">gravity_forces_hecke</a></td><td>Gravity forces Hecke&#x27;s sum.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/Clock.lean">gas_is_cone</a></td><td>The partition function of the primon gas adds up the narrowings of the cone: the sum converges exactly for β &gt; 1, and is ζ(β) there.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/LatticeWork/Clock.lean">one_clock</a></td><td>One clock.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="onepast.html">Two universes, one past</a></span><span><small>Next</small><a href="carter.html">Carter’s constant</a></span></nav>
+<footer>Generated by <span class="mono">scripts/relabelview.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/relabel.axioms.out</span>. The pictures are computed in this page from the definitions in the Lean.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// Forget the axes (scripts/relabelview.py). Covers of ⟨e1, e2⟩, z = e2/e1: ⟨p e1, e2 + k e1⟩ of shape (z + k)/p for k < p, and ⟨e1, p e2⟩ of shape pz (`rgen`). T: e2 → e2 + e1. S: (e1, e2) → (e2, −e1)
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), COL = ['#d1495b', '#2a7fba', '#e0a021', '#3c9d6c', '#8a5bb5', '#7a6a58'];
+const div = (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1]], mul = (a, k) => [a[0] * k, a[1] * k];
+const reduce = z => { let [x, y] = z; for (let i = 0; i < 400; i++){ x -= Math.round(x); const n = x * x + y * y; if (n >= 1 - 1e-12) break; x = -x / n; y /= n; } return [x, y]; };
+let p = 3, W = [1, .35, .1, .6, .8, .2], e1 = [62, 0], e2 = [21, 74], B1 = e1, B2 = e2, hot = -1, hist = [], word = 0;   // B1, B2: the lattice itself; e1, e2: the axes chosen for it
+const covers = (a, b) => [...Array(p + 1)].map((_, k) => k < p ? [mul(a, p), add(b, a, k)] : [a, mul(b, p)]), shape = c => reduce(div(c[1], c[0])), sum = (a, b) => covers(a, b).reduce((s, c, k) => s + W[k] * shape(c)[1], 0);
+function inLat(c, v){ const D = c[0][0] * c[1][1] - c[0][1] * c[1][0], m = (v[0] * c[1][1] - v[1] * c[1][0]) / D, n = (c[0][0] * v[1] - c[0][1] * v[0]) / D; return Math.abs(m - Math.round(m)) < 1e-6 && Math.abs(n - Math.round(n)) < 1e-6; }
+function arrow(g, v, col){ const X = 410 + v[0], Y = 310 - v[1], t = Math.atan2(-v[1], v[0]); g.strokeStyle = g.fillStyle = col; g.lineWidth = 4; g.beginPath(); g.moveTo(410, 310); g.lineTo(X, Y); g.stroke(); g.beginPath(); g.moveTo(X, Y); g.lineTo(X - 17 * Math.cos(t - .4), Y - 17 * Math.sin(t - .4)); g.lineTo(X - 17 * Math.cos(t + .4), Y - 17 * Math.sin(t + .4)); g.fill(); }
+function lat(){ const g = $('lat').getContext('2d'), C = covers(e1, e2); g.clearRect(0, 0, 820, 620); g.fillStyle = css('--s1'); g.globalAlpha = .14; g.beginPath(); g.moveTo(410, 310); g.lineTo(410 + e1[0], 310 - e1[1]); g.lineTo(410 + e1[0] + e2[0], 310 - e1[1] - e2[1]); g.lineTo(410 + e2[0], 310 - e2[1]); g.fill(); g.globalAlpha = 1; for (let m = -22; m <= 22; m++) for (let n = -22; n <= 22; n++){ const v = add(mul(B1, m), B2, n), X = 410 + v[0], Y = 310 - v[1]; if (X < 0 || X > 820 || Y < 0 || Y > 620) continue; g.fillStyle = css('--muted'); g.beginPath(); g.arc(X, Y, 4.5, 0, 7); g.fill(); if (hot >= 0 && hot <= p && inLat(C[hot], v)){ g.strokeStyle = COL[hot]; g.lineWidth = 3; g.beginPath(); g.arc(X, Y, 11, 0, 7); g.stroke(); } } arrow(g, e1, css('--ink')); arrow(g, e2, css('--s1')); }
+function tab(){ const g = $('tab').getContext('2d'), sc = 190 / Math.max(1, .5 * Math.sqrt(p)), X = x => 410 + 420 * x, top = Math.max(2.6, ...covers(e1, e2).map(c => shape(c)[1] + .3)), Y = y => 590 - 560 * (y - .7) / (top - .7); g.clearRect(0, 0, 820, 620); g.fillStyle = css('--s1'); g.globalAlpha = .1; g.strokeStyle = css('--line'); g.lineWidth = 2; g.beginPath(); g.moveTo(X(-.5), 0); for (let i = 0; i <= 60; i++){ const t = 2 * Math.PI / 3 - i * Math.PI / 180; g.lineTo(X(Math.cos(t)), Y(Math.sin(t))); } g.lineTo(X(.5), 0); g.fill(); g.globalAlpha = 1; g.stroke(); const z = reduce(div(e2, e1)); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.arc(X(z[0]), Y(z[1]), 9, 0, 7); g.stroke(); g.font = '18px ' + css('--sans'); g.fillStyle = css('--muted'); g.fillText('the torus', X(z[0]) + 15, Y(z[1]) + 6);
+  const seen = {}; covers(e1, e2).forEach((c, k) => { const s = shape(c), key = s.map(v => v.toFixed(5)).join(), o = seen[key] = (seen[key] || 0) + 1; g.fillStyle = COL[k]; g.beginPath(); g.arc(X(s[0]) + 20 * (o - 1), Y(s[1]), 7 + 9 * W[k], 0, 7); g.fill(); if (k === hot){ g.strokeStyle = css('--ink'); g.lineWidth = 3; g.stroke(); } }); }
+function trace(){ const n = hist.length, H = 190, hi = Math.max(...hist) , lo = Math.min(...hist), mid = (hi + lo) / 2, r = Math.max(.25, hi - lo), x = i => 40 + 1040 * i / 23, y = v => 95 - 130 * (v - mid) / r, d = hist.map((v, i) => `${x(i)},${y(v).toFixed(1)}`).join(' '); $('tr').innerHTML = `<svg viewBox="0 0 1120 ${H}" role="img" aria-label="the weighted sum after each change of arrows"><polyline points="${d}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>${hist.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="var(--s1)"/>`).join('')}<text x="1090" y="${H - 8}" text-anchor="end" font-size="15" fill="var(--muted)">now ${hist[n - 1].toFixed(4)}</text></svg>`; $('tr').dataset.spread = hi - lo;
+  const eq = W.slice(0, p + 1).every(w => Math.abs(w - W[0]) < 1e-9); $('say').textContent = eq ? (n > 1 ? 'The sum does not move, however you change the arrows. It now depends on the torus alone. These are Hecke’s weights.' : 'The weights are equal. Change the arrows and see.') : n > 1 && hi - lo > 1e-6 ? 'The sum jumps, and the torus has not changed at all. You are measuring your own arrows.' : 'Change the arrows, and watch the colours trade places.'; }
+function ws(){ $('ws').innerHTML = [...Array(p + 1)].map((_, k) => `<label data-k="${k}"><i style="background:${COL[k]}"></i><span class="mono">${k === p ? 'pz' : k ? `(z+${k})/p` : 'z/p'}</span><input type="range" min="0" max="1" step="0.01" value="${W[k]}" aria-label="weight of cover ${k + 1}"></label>`).join(''); document.querySelectorAll('#ws label').forEach(l => { const k = +l.dataset.k; l.onpointerenter = () => { hot = k; lat(); tab(); }; l.onpointerleave = () => { hot = -1; lat(); tab(); }; l.querySelector('input').oninput = e => { W[k] = +e.target.value; fresh(); }; }); }
+const draw = () => { lat(); tab(); trace(); }, fresh = () => { hist = [sum(e1, e2)]; draw(); }, step = () => { hist.push(sum(e1, e2)); if (hist.length > 24) hist.shift(); draw(); };
+const T = s => { e2 = add(e2, e1, s); }, S = () => { [e1, e2] = [e2, mul(e1, -1)]; }; $('bT').onclick = () => { const s = Math.hypot(...add(e2, e1)) < 290 ? 1 : -3; T(s); step(); }; $('bS').onclick = () => { S(); step(); };
+$('bR').onclick = () => { for (let i = 0; i < 4; i++){ const s = Math.random() < .5 ? 1 : -1; if (Math.hypot(...add(e2, e1, s)) < 290) T(s); S(); } if (Math.random() < .5) S(); step(); };
+$('eq').onclick = () => { W = W.map(() => .5); ws(); fresh(); }; $('odd').onclick = () => { W = [1, .35, .1, .6, .8, .2]; ws(); fresh(); }; $('pr').onchange = () => { p = +$('pr').value; ws(); fresh(); };
+let down = false; const to = e => { const r = $('lat').getBoundingClientRect(), v = [(e.clientX - r.left) * 820 / r.width - 410, 310 - (e.clientY - r.top) * 620 / r.height], D = e1[0] * v[1] - e1[1] * v[0]; if (D < 1400 || Math.hypot(...v) > 300) return; e2 = v; B1 = e1; B2 = e2; fresh(); }; $('lat').onpointerdown = e => { const r = $('lat').getBoundingClientRect(), v = [(e.clientX - r.left) * 820 / r.width - 410, 310 - (e.clientY - r.top) * 620 / r.height]; if (Math.hypot(v[0] - e2[0], v[1] - e2[1]) > 60) return; down = true; $('lat').setPointerCapture(e.pointerId); }; $('lat').onpointermove = e => down && to(e); $('lat').onpointerup = () => { down = false; };
+window.selftest = () => { const keep = W; let bad = 0; for (const q of [2, 3, 5]){ p = q; W = Array(6).fill(.5); let a = [1, 0], b = [.31, 1.17]; const s0 = sum(a, b); for (let i = 0; i < 300; i++){ if (i % 2) [a, b] = [b, mul(a, -1)]; else { const s = Math.random() < .5 ? 1 : -1, c = add(b, a, s); if (Math.hypot(...c) < 60) b = c; } bad = Math.max(bad, Math.abs(sum(a, b) - s0)); } } p = +$('pr').value; W = keep; return bad; };
+ws(); fresh(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

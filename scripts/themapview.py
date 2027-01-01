@@ -201,7 +201,7 @@ BODY = N.STORY + r'''
   <p><b>The zeta function.</b> One loop, one factor. The primes multiply because the loops are separate ({{scaling_product}}).</p>
   <p><b>Where two pieces of the integers meet.</b> Slide one piece towards another. At the distance <span class="mono">log p</span>, once round the loop, they touch through <span class="mono">p</span>, and the touch weighs <span class="mono">log p</span> ({{turn_weight}}, {{primeMeasure_at_prime}}). Added up, that is an Euler characteristic of the tree’s surface ({{meetLen_eq_polar_unconditional}}). See <a href="integers.html#meet-s">Meet the integers</a>.</p>
   <p><b>The shtuka.</b> Its degree at a leg was known to be the length of the loop ({{degree_eq_length}}). Two numbers were equal. Now there is a motion behind them: the leg goes round. See <a href="shtuka.html">The shtuka over ℚ</a>.</p>
-  <p><b>The notes.</b> The same flow of constantterm/gln has notes, and they are the zeros of <span class="mono">ζ</span>, which are the tones of the modular surface ({{orbits_and_tones}}). Here they are what the returns of the line leave ({{zeros_from_returns}}). That is an equality of sums: no space is given on which the zeros are the notes of the stretching flow itself.</p>
+  <p><b>The notes.</b> The same flow of constantterm/gln has notes, and they are the zeros of <span class="mono">ζ</span>, which are the tones of the modular surface ({{orbits_and_tones}}). Here they are what the returns of the line leave ({{zeros_from_returns}}). On the space built with the Riemann hypothesis they are the notes of this flow itself.</p>
   <p><b>The waves.</b> A wave of the billiard gives each loop an element of SU(2), and different waves give independent ones ({{distinct_waves_independent}}). So a loop carries a turn of the lattice and a plaquette of the gauge field. That the two are parts of one thing is a <i>reading</i>, not a theorem: no proof here uses the map for the waves. See <a href="integers.html#sheet-s">Several waves are a sheet</a>.</p>
   </div>
 </section>
@@ -210,7 +210,7 @@ BODY = N.STORY + r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>The rest of their curve.</b> It lives in a continuous geometry and has more in it than its loops. The map starts from the loops.</li>
-    <li><b>The zeros as notes of this flow.</b> What is proved is an equality of sums. A space on which the stretching flow has the zeros as its notes is not given here.</li>
+    <li><b>The same space without the Riemann hypothesis.</b> The one on this page, where the zeros are the notes of the flow, is built with it.</li>
     <li><b>What <span class="mono">ℤ[1/6]</span> is on the other side.</b> The orbits that come back without closing have no counterpart named in constantterm/gln’s curve.</li>
     <li><b>A wave carried by the map.</b></li>
     <li><b>Their loops, compiled here.</b> The hypothesis is their theorem; its proof needs their whole geometry.</li>

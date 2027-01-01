@@ -1,5 +1,6 @@
 -- module Vendor/Whole/Dec31/EdgeModes/EveryLevel.lean 0783be336eca36fd
 -- module Vendor/Whole/Dec31/EdgeModes/Flip.lean 7f446887d9f39e4a
+-- module Vendor/Whole/Dec31/EdgeModes/Fricke.lean cc192b14520496ac
 -- module Vendor/Whole/Dec31/EdgeModes/Network167.lean d9d8428306c49d1a
 -- module Vendor/Whole/Dec31/JL167/AllPrimes.lean 73124797dc4e1b66
 -- module Vendor/Whole/Dec31/JL167/Bridge.lean b224592a894441a5
@@ -23,6 +24,9 @@
 'RH.EdgeModes.ss_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.ss_nonBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.split_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EdgeModes.fricke_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EdgeModes.ssNet_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EdgeModes.fricke_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OnePrimeDecides.every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JLEveryLevel.split_334' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8136 MB, largest Lean process 9511 MB, 56 s compiling, done
+memguard: lowest available 7550 MB, largest Lean process 6701 MB, 118 s compiling, done

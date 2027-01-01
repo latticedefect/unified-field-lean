@@ -17,7 +17,7 @@ import racketview as RV, receiptlib as RL, viewer_nav
 
 OUT, AXF = P('dag', 'viewer', 'jl167.html'), P('dag', 'viewer', 'jl167.axioms.out')
 CITED = [('JL167/Bridge', ['sj_mem', 'hecke_entry']), ('JL167/JL', ['jl167_charpoly', 'jl167_charpoly_explicit']), ('JL167/Pair', ['brandt_kill_pair', 'brandt_pair_eigen']), ('JL167/AllPrimes', ['cq_eq_dq', 'jl167_joint', 'jl167_every_prime']),
-         ('EdgeModes/Network167', ['edges_are_B167', 'flp_fixed', 'net167_split']), ('EdgeModes/Flip', ['flip_split']), ('EdgeModes/EveryLevel', ['ss_connected', 'ss_nonBipartite', 'split_every_level']), ('OnePrimeDecides/OnePrimeDecides', ['every_level']), ('JLEveryLevel/Level334', ['split_334'])]
+         ('EdgeModes/Network167', ['edges_are_B167', 'flp_fixed', 'net167_split']), ('EdgeModes/Flip', ['flip_split']), ('EdgeModes/EveryLevel', ['ss_connected', 'ss_nonBipartite', 'split_every_level']), ('EdgeModes/Fricke', ['fricke_sq', 'ssNet_edge', 'fricke_split']), ('OnePrimeDecides/OnePrimeDecides', ['every_level']), ('JLEveryLevel/Level334', ['split_334'])]
 Y = 'Vendor/Whole/Nov17/YmGapNewer/'
 
 
@@ -170,6 +170,7 @@ BODY = r'''
   <p class="big">Six and seven, and not the same, because of two links that are their own reverse: the loop at <span class="mono">j = 58</span>, which is 1728, and the loop at <span class="mono">j = 151</span>, which is 8000 ({{flp_fixed}}). They come from the two curves on which 2 is a square times a unit. Nothing can run round them, since running backwards is the same as running forwards.</p>
   <p class="big">Now look at the modular forms of level <span class="mono">334 = 2 · 167</span>. There are 41 dimensions of them: two copies of the fourteen from level 167, and thirteen new ({{split_334}}). Those thirteen also come in two kinds, by a sign called Atkin and Lehner’s, and a computer says seven and six. The new music of level 334 has exactly the shape of the links of level 167.</p>
   <p class="big">None of this is special to 167. Take the curves at any prime <span class="mono">p</span> and the steps at any other prime. Every such network hangs together in one piece ({{ss_connected}}), and its curves cannot be sorted into two camps with every link going across ({{ss_nonBipartite}}). Both are Ramanujan’s bound at work: a pattern that broke either rule would be too loud. So the links of every one of them ring in the same two ways, in numbers you can read off by counting ({{split_every_level}}).</p>
+  <p class="big">And the links are not just a drawing. Each is a point of a modular curve, one of its supersingular points, and every step of the network is carried by one ({{ssNet_edge}}). To walk a link the other way is a symmetry of that curve, Fricke’s, which undoes itself ({{fricke_sq}}). At every pair of primes, the tensions outnumber the currents by one less than the links which are their own reverse ({{fricke_split}}). At 167 there are two of those: seven and six.</p>
 </section>
 
 <section id="open-s">

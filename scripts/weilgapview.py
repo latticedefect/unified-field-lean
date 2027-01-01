@@ -138,7 +138,7 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
   <ul class="open">
     <li><b>A lower bound on the size of the gap.</b> <span class="mono">bottom_pos</span> comes from compactness. A rate from below needs a quantitative uniqueness: how small a packet of the box can be at
       every ordinate at once, with the density of distinct zeros entering explicitly.</li>
-    <li><b>The sharp constant</b> of the exponential law, which the cut-kernel trial states cannot reach (they stop near <span class="mono">e^{−πx}</span>).</li>
+    <li><b>The sharp constant</b> of the exponential law, which the cut-kernel trial states cannot reach.</li>
     <li><b>Seen from the gas.</b> The Weil form at level <span class="mono">x</span> is the window-averaged energy of the primon gas with ultraviolet cutoff <span class="mono">log x</span>; the box
       sets that cutoff (<a href="primongas.html#uvir-s">the primon gas, UV and IR</a>).</li>
     <li><b>A join to the Yang–Mills gap</b>, where the same picture, a gap in every finite volume, is the open question.</li>

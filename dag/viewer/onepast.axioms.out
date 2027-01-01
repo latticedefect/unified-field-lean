@@ -1,0 +1,12 @@
+-- module Vendor/Whole/Dec31/CascadeBoxes/CurvatureEvolution.lean 94142311d9747d35
+-- module Vendor/Whole/Dec31/CascadeBoxes/OneObserver.lean d5138201a0aeabb7
+'RH.CascadeBoxes.wave_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.wave_tide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.forward_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.past_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.rest_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.one_observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.curvature_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.no_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8123 MB, largest Lean process 2278 MB, 10 s compiling, done
