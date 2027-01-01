@@ -6,6 +6,7 @@ import Vendor.Whole.Jan01.ThesisCh12.Numbers
 import Vendor.Whole.Jan01.ThesisCh12.Joins
 import Vendor.Whole.Jan01.ThesisCh12.FreeFloor
 import Vendor.Whole.Jan01.ThesisCh12.Stiffness
+import Vendor.Whole.Jan01.ThesisCh12.Stencil
 import Vendor.Whole.Jan01.ThesisCh12.Maxwell
 import Vendor.Whole.Jan01.ThesisCh12.Moments
 import Vendor.Whole.Jan01.ThesisCh12.Closing
@@ -162,3 +163,28 @@ import Vendor.Whole.Jan01.ThesisCh12.Closing
 #print axioms RH.ThesisCh12.Maxwell.maxwell_div
 #print axioms RH.ThesisCh12.Maxwell.scalar_div
 #print axioms RH.ThesisCh12.Maxwell.fields_div
+#print axioms RH.ThesisCh12.Stencil.dbl_neg_mem
+#print axioms RH.ThesisCh12.Stencil.neg_mem
+#print axioms RH.ThesisCh12.Stencil.sum_odd
+#print axioms RH.ThesisCh12.Stencil.dt_add
+#print axioms RH.ThesisCh12.Stencil.dt_sub
+#print axioms RH.ThesisCh12.Stencil.q4
+#print axioms RH.ThesisCh12.Stencil.nn_add_add
+#print axioms RH.ThesisCh12.Stencil.nn_sub_sub
+#print axioms RH.ThesisCh12.Stencil.mixed_sq
+#print axioms RH.ThesisCh12.Stencil.mixed_bil
+#print axioms RH.ThesisCh12.Stencil.mixed_moment
+#print axioms RH.ThesisCh12.Stencil.remainder_eq
+#print axioms RH.ThesisCh12.Stencil.dt_neg
+#print axioms RH.ThesisCh12.Stencil.quad_neg
+#print axioms RH.ThesisCh12.Stencil.S3_zero
+#print axioms RH.ThesisCh12.Stencil.O5a_zero
+#print axioms RH.ThesisCh12.Stencil.O5b_zero
+#print axioms RH.ThesisCh12.Stencil.O7_zero
+#print axioms RH.ThesisCh12.Stencil.expand
+#print axioms RH.ThesisCh12.Stencil.Kc_pos
+#print axioms RH.ThesisCh12.Stencil.Kc_le
+#print axioms RH.ThesisCh12.Stencil.Δ_le
+#print axioms RH.ThesisCh12.Stencil.RS_le
+#print axioms RH.ThesisCh12.Stencil.hessian_remainder
+#print axioms RH.ThesisCh12.Maxwell.ps_div

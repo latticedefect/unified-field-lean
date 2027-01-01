@@ -82,4 +82,24 @@ theorem fields_div {n : ℕ} (K w : Fin n → ℝ) (p : Fin n → Fin 4 → ℝ)
   rw [Finset.sum_congr rfl (fun μ _ => Finset.mul_sum _ _ _), Finset.sum_comm]
   exact Finset.sum_congr rfl fun a _ => scalar_div (K a) (w a) (p a) (h a) ν
 
+/-! ## The perfect square (receipt 194) -/
+
+/-- The first jet `∂_λT_{μν}` of the auxiliary-field stress of `L = −∂f·∂σ + λf(∂σ)² + ½f² − W(σ)`,
+`T_{μν} = ∂_μf∂_νσ + ∂_νf∂_μσ − 2λf∂_μσ∂_νσ + η_{μν}L`, with gradients `s`, `q`, Hessians `S`, `Q`, `W'(σ) = w`. -/
+noncomputable def dTps (lam f w : ℝ) (s q : Fin 4 → ℝ) (S Q : Fin 4 → Fin 4 → ℝ) (l μ ν : Fin 4) : ℝ :=
+  Q l μ * s ν + q μ * S l ν + Q l ν * s μ + q ν * S l μ -
+    2 * lam * (q l * s μ * s ν + f * S l μ * s ν + f * s μ * S l ν) +
+    (if μ = ν then e μ else 0) *
+      (-(∑ α, e α * (Q l α * s α + q α * S l α)) + lam * q l * (∑ α, e α * s α * s α) +
+        2 * lam * f * (∑ α, e α * s α * S l α) + f * q l - w * s l)
+
+/-- **The perfect-square stress identity**: `∂^μT_{μν} = E_σ∂_νσ + E_f∂_νf` off shell, with
+`E_σ = □f − 2λ∇_μ(f∇^μσ) − W'` and `E_f = f + X`, `X = □σ + λ(∂σ)²`. So the square changes the scalar dynamics and keeps
+the stress exchange: on both equations the stress is conserved. -/
+theorem ps_div (lam f w : ℝ) (s q : Fin 4 → ℝ) (hS hQ : Fin 10 → ℝ) (ν : Fin 4) :
+    ∑ μ, e μ * dTps lam f w s q (sym hS) (sym hQ) μ μ ν =
+      (∑ μ, e μ * sym hQ μ μ - 2 * lam * (∑ μ, e μ * (q μ * s μ + f * sym hS μ μ)) - w) * s ν +
+        (f + (∑ μ, e μ * sym hS μ μ) + lam * (∑ μ, e μ * s μ * s μ)) * q ν := by
+  fin_cases ν <;> simp [dTps, sym, e, Fin.sum_univ_four] <;> ring
+
 end RH.ThesisCh12.Maxwell

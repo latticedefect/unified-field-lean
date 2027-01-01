@@ -19502,6 +19502,12 @@ of characteristic 0 (`MvPolynomial.funext`), every projection `Σ(y·u)⁴ = 36(
 at the jet level. Still open: the Brandt-derived stiff source, the spin-sector square, the windowed operator, the perfect-square
 divergence (receipt 194), the Hessian terms of the general stencil remainder.
 
+**Second pass (Tom 01-01, "close open").** `Stencil.lean`: the E₈ exponential stencil's remainder with the Hessian terms, for every
+quadratic field, `R_a/a² → −[(λ²/10)(|g|² tr H + 2gᵀHg) + (λ³/20)|g|⁴]` (the mixed moment `Σ(g·r)²rᵀHr = 12(|g|² tr H + 2gᵀHg)` by
+polarising the quartic; odd sums vanish by `r ↦ −r`). `Maxwell.lean`: the perfect-square stress identity `∂^μT = E_σ∂_νσ + E_f∂_νf`.
+Left: 68, 123, 157, 177, each needing a definition the chapter does not give (action of the spin sector; map from the seven negative
+modes to a spin density; coarse-graining of the Brandt graph; window and neighbour rule).
+
 ## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
 
 Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".

@@ -9,7 +9,7 @@ Tom's Lean for it: `intake/raw/thesis_lean_framework/Framework/Cascade/{GoldenSp
 
 Marks: **[done]** proved in `Vendor/Whole/Jan01/ThesisCh12/` or joined to the tree's theorem by name · **[join]** the tree already has it, named here · **[L]** exact statement · **[D]** derivation · **[P]** physics logic · **[spec]** speculative numeric reading · **[out]** framing, citation or identification with no mathematical content to prove · **[corr]** a correction to the chapter · **[open]**.
 
-Files (built, `Vendor/Whole/Jan01/ThesisCh12/`): `Closing.lean` (Cl), `Moments.lean` (Mo), `Maxwell.lean` (Mx), `Stiffness.lean` (St), `TimeMirror.lean` (TM), `KreinGas.lean` (KG), `Bounce.lean` (Bo), `FreeFloor.lean` (FF), `FieldEq.lean` (FE), `Numbers.lean` (Nu), `Joins.lean` (Jo), `Axioms.lean`.
+Files (built, `Vendor/Whole/Jan01/ThesisCh12/`): `Stencil.lean` (St2), `Closing.lean` (Cl), `Moments.lean` (Mo), `Maxwell.lean` (Mx), `Stiffness.lean` (St), `TimeMirror.lean` (TM), `KreinGas.lean` (KG), `Bounce.lean` (Bo), `FreeFloor.lean` (FF), `FieldEq.lean` (FE), `Numbers.lean` (Nu), `Joins.lean` (Jo), `Axioms.lean`.
 
 ## Status (2027-01-01)
 
@@ -26,7 +26,7 @@ record §785; `docs/ARCHITECTURE.md` Gravity folders line. Not committed.
 - item 119: the §12.1.6 table's `H²` row is `100(x⁻³ − x⁻⁶)`; the unit is not stated.
 - item 106: the §12.1.5 summary numbers two items "7.".
 
-**Open after 01-01** (closed the same day: 16, 30, 149, 158, 159, 170 affine, 171, 173, 235; 150 theorems in `Axioms.lean`): the Brandt-derived stiff source (123), the spin-sector square (68), irreducibility of `Q_b` over `ℚ(√5)` (149), the
+**Open after 01-01** (closed the same day: 16, 30, 149, 158, 159, 167, 170, 171, 173, 235; 175 theorems in `Axioms.lean`). Still open, each for want of a definition the chapter does not give: 68 (the spin-sector square needs its action), 123 (the stiff source needs a map from the seven negative modes to a spin density), 157 (transport coefficients need a coarse-graining of the Brandt graph), 177 (the windowed operator needs a window and a neighbour rule): the Brandt-derived stiff source (123), the spin-sector square (68), irreducibility of `Q_b` over `ℚ(√5)` (149), the
 projected fourth moments and the five radius classes (171, 173), the covariance trace `27/121` (235), the tensor identities of
 receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed operator (177), the rank-four Gram `167²` (30),
 `N_{B₂} = 20` (16). Tom's Lean for the chapter (`Framework/Cascade/…`, `by sage` = sorry) is superseded item by item above.
@@ -232,10 +232,10 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 164. [done] Perfect square `X = □σ + λ(∇σ)²`, `L = −X²/2`: `A = −1/2`, `B = −λ`, `C = −λ²/2`, `B² = 4AC`. FE `perfect_square`. **Built:** FE `perfect_square`.
 165. [done] `Z₃r = 1`, `Z₄r² = 1` ⇒ `Z₃² = Z₄`. FE `ward_locus`. **Built:** FE `ward_locus`.
 166. [done] Auxiliary field: `fX + f²/2` is stationary in `f` at `f = −X`, with value `−X²/2`. FE `aux_field`. **Built:** FE `aux_field`.
-167. [out] Off-shell PS divergence identity (receipt 194). Not formalised.
+167. [done] Off-shell PS divergence identity (receipt 194). Not formalised. **Closed 01-01 (second pass):** Mx `ps_div`: `∂^μT^{PS}_{μν} = E_σ∂_νσ + E_f∂_νf`, `E_σ = □f − 2λ∇(f∇σ) − W'`, `E_f = f + X`, at the jet level.
 168. [done] E₈ second and fourth moments: `Σ r_ir_j = 60δ`, `Σ(r·u)⁴ = 36|u|⁴` (equivalent by polarisation to `12(δδ + δδ + δδ)`). join `RH.ThesisCh8.E8Moments.frame`, `design_moments`, `second_bilinear`. **Built:** Jo `stencil_norm`.
 169. [done] Normalisation `1/(30a²)` and `1/(60a²)`: from the moment 60 (`Σ(r·∇f)²/2 = 30|∇f|²`). Nu `stencil_norm`. **Built:** Jo `stencil_norm`.
-170. [done] Remainder coefficients `−1/10`, `−1/20`: from the fourth moment 12 with the normalisation (`12/(5!·…)`). [out] (series remainder, not formalised). **Closed 01-01:** Mo `affine_remainder`: `(E_a + λ|g|²)/a² → −λ³|g|⁴/20` for affine fields (the receipt's control); the Hessian terms for general fields not built.
+170. [done] Remainder coefficients `−1/10`, `−1/20`: from the fourth moment 12 with the normalisation (`12/(5!·…)`). [out] (series remainder, not formalised). **Closed 01-01:** Mo `affine_remainder`: `(E_a + λ|g|²)/a² → −λ³|g|⁴/20` for affine fields (the receipt's control); the Hessian terms for general fields not built. **Closed 01-01 (second pass):** St `hessian_remainder` (with `mixed_moment`, `sum_odd`, `remainder_eq`, `expand`): for every quadratic field `R_a/a² → −[(λ²/10)(|g|²trH + 2gᵀHg) + (λ³/20)|g|⁴]`, the chapter's coefficients; cubic Taylor terms enter only odd sums, which vanish.
 171. [done] Projected moments for `R_∥` and `S_∥ = [I | φI]`: `60`, `12`. join `RH.ThesisCh4.FoldShells` (`rows_orthogonal`, `chapter_normalisation`); the projected fourth moment not in the tree. [join in part] **Closed 01-01:** Mo `lift_moment`, `moments_field`, `proj_moments`, `frame_moments`, `spar_gram`, `rpar_gram`, `spar_moments`: both maps give `60` and `36 = 3·12`.
 172. [done] `S_∥` conformal factor `(5 + √5)/2`; `S_∥S_∥ᵀ = (1 + φ²)I`, `1 + φ² = (5 + √5)/2`. Nu `s_par_conformal`. **Built:** Nu `s_par_conformal`.
 173. [done] Five radius classes `24, 24, 144, 24, 24` (sum 240). Nu `radius_classes_sum`; the classes themselves [open] (not in tree). **Built:** Nu `folds` (the sum; the classes themselves open). **Closed 01-01:** Mo `radius_classes`, `radius_norm`, `central_equal`: `k ∈ {−4,0,4,8,12}` on `24,24,144,24,24`, central equality.
