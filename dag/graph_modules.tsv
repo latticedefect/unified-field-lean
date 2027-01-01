@@ -10636,7 +10636,13 @@ Vendor.Whole.Dec31.DeepLine.TwistedPsi	f1c8a6fd8bd1c112e19a4826b3269a84a284452f	
 Vendor.Whole.Dec31.DeepLine.ZeroDist	4cce44bd88a715e7c692b98ea65da5e107a48c64	6
 Vendor.Whole.Dec31.DeepLine.ZeroSq	64670f8f9c6c8e97e114e3f674db4a0c29866ad4	4
 Vendor.Whole.Dec31.DeepLine.Zeros	1c8d269c13910ec295ac1bb85852015b47ee73e5	22
+Vendor.Whole.Dec31.JL167.AllPrimes	26ce7c55ac75eec74c347ccd8c6fe2b63b9376a1	52
+Vendor.Whole.Dec31.JL167.Bridge	97baa9ae2adcc9def57dbca54e3158cf97ae99bb	16
+Vendor.Whole.Dec31.JL167.JL	f898baa5d0162be0e9739b549b0c6032c97cc3bd	24
+Vendor.Whole.Dec31.JL167.Pair	4645c34d5c2ba427ea471e8c2bf8efa142218b9e	7
 Vendor.Whole.Dec31.LedgerClose.EvenSector	4ee6f02e51efd081550acc168944e5f9cd0bc0ac	1
+Vendor.Whole.Dec31.OneLoop.Purity	491f2cf4ccdecebcd282c989bc41c159ba73b4ed	8
+Vendor.Whole.Dec31.OneLoop.Transfer	bb471d604a8255df014a07bb1478af76863c5612	13
 Vendor.Whole.Dec31.PrimePlaquette.PrimePlaquette	bc8775d327e17fd06025ec1556b288525b61abf2	30
 Vendor.Whole.Dec31.PrimonGas.Charged	d51d6334106b0c9b60ad249c541212e0cec61914	1
 Vendor.Whole.Dec31.PrimonGas.ChiSum	2ee1f06816acc9daf955e0c3cbfea75fb659e0e3	12
@@ -10646,6 +10652,8 @@ Vendor.Whole.Dec31.PrimonGas.PrimeSum	330cc7603e1af0aff84d098b88829233844a5802	2
 Vendor.Whole.Dec31.PrimonGas.UVIR	0f14d497f123ddb2541e803e5ce4e3c39532b9b7	4
 Vendor.Whole.Dec31.RipplesLight.Classical	c8ef76b4b2d2b52d550b9c7e619fea50658799ec	12
 Vendor.Whole.Dec31.RipplesLight.RootIILight	1d6f70f4415be352ec125a4b4cabf42edce0fba6	3
+Vendor.Whole.Dec31.SpinningTop.QubitCircuit	f39530e8cfdfd7713d51a034d61f6c80ada30eff	10
+Vendor.Whole.Dec31.SpinningTop.QubitPrice	5e033e9458a9e8eb7c712e3c5590387ee9eb9001	11
 Vendor.Whole.Dec31.UniverseMix.UniverseMix	554433aa4b751c7797834f3006a142c8cd346a8e	21
 Vendor.Whole.Dec31.WeilGap.CutRate	1728b144df7702a56a72636bf794d73ac8f808ec	2
 Vendor.Whole.Dec31.WeilGap.Distinct	447c78f7164dba3efe9345acacee01d07018e1ff	8

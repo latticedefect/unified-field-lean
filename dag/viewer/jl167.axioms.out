@@ -1,0 +1,14 @@
+-- module Vendor/Whole/Dec31/JL167/AllPrimes.lean 73124797dc4e1b66
+-- module Vendor/Whole/Dec31/JL167/Bridge.lean b224592a894441a5
+-- module Vendor/Whole/Dec31/JL167/JL.lean 07d495cc4df032d0
+-- module Vendor/Whole/Dec31/JL167/Pair.lean 70629bebc10a4dcb
+'RH.JL167.sj_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.hecke_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.jl167_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.jl167_charpoly_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.brandt_kill_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.brandt_pair_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.cq_eq_dq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.jl167_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.jl167_every_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 30486 MB, largest Lean process 10418 MB, 24 s compiling, done

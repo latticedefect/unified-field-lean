@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fifteen curves, fourteen waves</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fifteen curves, fourteen waves</h1>
+  <nav class="sec"><a href="#net-s">The network</a><a href="#score-s">Every prime</a><a href="#why-s">Who is whose</a><a href="#exact-s">Digit for digit</a><a href="#open-s">What is not here</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="universelight.html">The light a universe needs</a><a href="plaquette.html">A prime is a plaquette</a><a href="flux.html">The flux and the golden ladder</a><a href="flip.html">The flip and the two hands of light</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="limits.html">Where the equations give out</a><a href="carter.html">Carter’s constant</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="integers.html">Meet the integers</a><a href="themap.html">The map between two geometries</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="icosian.html">The icosians and ABC stacking</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis5.html">The Brandt Hamiltonian (thesis chapter 5)</a><a href="thesis7.html">The mass spectrum and the quarks (thesis chapter 7)</a><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a><a href="quarks.html">The quarks (thesis chapter 7)</a><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span>Jacquet–Langlands at 167. <b>Proved, no hypothesis:</b> the fifteen supersingular curves at 167, joined by the steps at every prime, have fourteen patterns that keep their shape at all of them, and each is one modular form of level 167, with the same number at every prime q ≠ 167; so the characteristic polynomial of the step is that of Hecke’s operator times X − (q + 1). Live: paint the curves and take steps, the numbers of the forms against the network’s at 25 primes, and why one prime is not enough to know who is whose. <b>Not here:</b> the same with multiplicities at other levels.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .eq{font-family:var(--mono);font-size:15.5px;text-align:center;margin:16px 0;overflow-x:auto}
+#tones{display:flex;flex-wrap:wrap;gap:5px} #tones button,#chips button{font:12.5px var(--mono);padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer} #tones button[aria-pressed="true"],#chips button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+#tones button.g{color:#b8860b} @media (prefers-color-scheme: dark){#tones button.g{color:#e6b94a}} #chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0} #chips button .ok{color:var(--s3)} table.poly{border-collapse:collapse;font:12.5px var(--mono);width:100%} table.poly td,table.poly th{text-align:right;padding:3px 10px;border-top:1px solid var(--line)} table.poly th{font-family:var(--sans);font-weight:500;color:var(--muted);border:0}
+.stage.net{grid-template-columns:7fr 4fr} @media (max-width:820px){.stage.net{grid-template-columns:1fr}}</style>
+<section id="net-s">
+  <h2>A network that keeps fourteen secrets</h2>
+  <p class="big">Here are fifteen curves. They are all the supersingular elliptic curves in characteristic 167, and each prime <span class="mono">q</span> joins every one of them to <span class="mono">q + 1</span> neighbours. Paint the curves any way you like, blue for too much and orange for too little. A step replaces each curve’s paint by the average over its neighbours.</p>
+  <p class="big">Most paintings are scrambled by a step. Fourteen are not: they come back in the same shape, only fainter, some with the colours exchanged. These are the network’s tones. Choose one and take a step. Then take a step at another prime.</p>
+  <div id="tones" role="group" aria-label="which pattern"></div>
+  <div class="ctl"><label>step at the prime <select id="q"></select></label><button id="step">Take a step</button><button id="fresh">Paint it again</button><button id="mix">Scramble the paint</button></div>
+  <div class="stage net">
+    <div class="chart"><h4>The fifteen curves</h4><div class="cap" id="netcap"></div><canvas id="net" width="980" height="600" role="img" aria-label="the network of fifteen curves with a pattern painted on it"></canvas></div>
+    <div class="chart"><h4>Before the step, and after</h4><div class="cap">One bar for each curve. The faint bars are the paint before</div><div id="bars"></div><p class="say" id="say"></p></div>
+  </div>
+  <p class="note">The even coat is a fifteenth: it never changes at all. Everything else fades, and how fast is the network’s gap. The two tones in gold paint only four curves, the ones whose <span class="mono">j</span> is not a plain number mod 167. Those come in two mirror pairs, and the two gold patterns are the only ones that count a curve against its mirror image.</p>
+</section>
+
+<section id="score-s">
+  <h2>The same pattern, at every prime, is a modular form</h2>
+  <p class="big">The pattern was found with the step at 2. Nothing you can see obliges it to survive the step at 3, where the curves have other neighbours, or at 97, where nearly everyone is joined to everyone. It survives them all. So each tone has a number at each prime: how much is left, and with which sign.</p>
+  <p class="big">Now forget the curves. A modular form is a function on the upper half-plane with a great deal of symmetry, and the forms of level 167 can be worked out without ever meeting a supersingular curve. There are fourteen basic ones. Each comes with one number for every prime.</p>
+  <div class="chart"><h4 id="scoreh"></h4><div class="cap"><span class="ax1">Dots</span>: what the step leaves of this pattern, worked out in this page from the network. <span class="ax2">Rings</span>: the numbers of one modular form, worked out elsewhere. Click a prime to step there</div><div id="score"></div></div>
+  <p class="say" id="sayscore"></p>
+  <p class="big" style="margin-top:14px">Every dot sits in its ring. That is a theorem, for every prime but 167 itself and not only for the 25 drawn: one form for each pattern, and the same one for all primes at once (<a class="mono" href="../../Vendor/Whole/Dec31/JL167/AllPrimes.lean">jl167_joint</a>, <a class="mono" href="../../Vendor/Whole/Dec31/JL167/AllPrimes.lean">cq_eq_dq</a>). Each number is also smaller than <span class="mono">2√q</span>, the edge of the chart, which is Ramanujan’s bound.</p>
+</section>
+
+<section id="why-s">
+  <h2>How do you know who is whose?</h2>
+  <p class="big">Suppose you have only the two lists at one prime, fourteen numbers from the curves and fourteen from the forms, and they agree. That is less than it seems. It does not say that the pattern which has the third number at 2 is the one which has the third number at 5. Perhaps each prime shuffles the partners.</p>
+  <p class="big">The proof asks a better question. Do a step at <span class="mono">q</span> and add <span class="mono">k</span> steps at 2. For a pattern that gives the number <span class="mono">a<sub>q</sub> + k·a<sub>2</sub></span>, which is a straight line in <span class="mono">k</span>, with the slope given by the step at 2. On the other side stand the forms’ own numbers for the same mixture. Any relation they satisfy, the network satisfies too (<a class="mono" href="../../Vendor/Whole/Dec31/JL167/Pair.lean">brandt_kill_pair</a>), so at every whole number <span class="mono">k</span> the line has to pass through one of them (<a class="mono" href="../../Vendor/Whole/Dec31/JL167/Pair.lean">brandt_pair_eigen</a>).</p>
+  <div class="ctl"><label>the prime q <select id="wq"></select></label><button id="wrong" aria-pressed="false">Shuffle the partners</button></div>
+  <div class="chart"><h4>Fourteen lines through fourteen numbers, again and again</h4><div class="cap"><span class="ax1">Lines</span>: the network. <span class="ax2">Rings</span>: the forms, at each whole k. A red cross is a place where a line misses them all</div><div id="lines"></div></div>
+  <p class="say" id="saylines"></p>
+  <p class="big" style="margin-top:14px">Two lines with different slopes meet once. So a wrong partner can pass the test at a few values of <span class="mono">k</span>, and there are infinitely many. Only the right one passes them all.</p>
+</section>
+
+<section id="exact-s">
+  <h2>Digit for digit</h2>
+  <p class="big">Fourteen numbers that agree to twelve decimals could still be a near miss. Whole numbers cannot. Multiply out the fifteen tones of the step at <span class="mono">q</span>, and the result is a polynomial with whole coefficients. Do the same with the forms, and put in one factor for the even coat:</p>
+  <p class="eq">charpoly(T<sub>q</sub> on the forms) · (X − (q + 1)) = charpoly(the step at q)</p>
+  <p class="big">This is the theorem, for every prime <span class="mono">q ≠ 167</span> (<a class="mono" href="../../Vendor/Whole/Dec31/JL167/AllPrimes.lean">jl167_every_prime</a>). Below, the right side is multiplied out in this page from the network, in exact arithmetic. The left side comes from the forms.</p>
+  <div id="chips" role="group" aria-label="which prime"></div>
+  <div class="chart scroll"><table class="poly"><thead><tr><th>power of X</th><th>from the curves</th><th>from the forms</th><th></th></tr></thead><tbody id="poly"></tbody></table></div>
+  <p class="say" id="sayexact"></p>
+  <p class="note">At 2 the polynomial of the forms is <span class="mono">X² + X − 1</span> times one of degree 12 (<a class="mono" href="../../Vendor/Whole/Dec31/JL167/JL.lean">jl167_charpoly_explicit</a>). The first factor is the golden ratio’s: those two tones, marked in gold above, are <span class="mono">1/φ</span> and <span class="mono">−φ</span>, and at every prime their numbers stay in <span class="mono">ℤ[φ]</span>.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is not here</h2>
+  <ul class="open">
+    <li><b>Other levels, with this precision.</b> At every prime level the network’s tones are known to be tones of the forms (<span class="mono">RH.Physics.brandt_hecke_exact_every_level</span>), and so is every real tone of the networks at a level <span class="mono">L</span> more (<span class="mono">RH.JLEveryLevel.jl_every_level_real</span>). That the two lists are the same, each as often as the other, is proved here at 167, where the step at 2 has no tone twice.</li>
+    <li><b>The prime 167 itself</b>, where the step is Frobenius and not a walk.</li>
+    <li>The correspondence is Jacquet and Langlands’s, and for these networks Eichler’s. The proof here stands on Anthropic’s Fermat library, which carries relations from the forms to the curves. That the fifteen curves are all of them, and that the library’s step at 2 is this network’s, is checked on the way (<a class="mono" href="../../Vendor/Whole/Dec31/JL167/Bridge.lean">sj_mem</a>, <a class="mono" href="../../Vendor/Whole/Dec31/JL167/Bridge.lean">hecke_entry</a>).</li>
+    <li>The matrices for <span class="mono">q > 2</span> drawn here are the tree’s explicit tables. The theorem is about the steps themselves.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean file.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/Bridge.lean">sj_mem</a></td><td>The fifteen j&#x27;s are supersingular.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/Bridge.lean">hecke_entry</a></td><td>FLT&#x27;s supersingular Hecke matrix at level 167 and ℓ = 2 is the explicit B₂(167), transposed and relabelled: ssHeckeMatrixC 167 K 1 2 (σ k) (σ i) = B167 i k, K the residue field of a place of ℚ̄ over 167.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/JL.lean">jl167_charpoly</a></td><td>Jacquet–Langlands at 167: charpoly(T₂ | S₂(Γ₀(167))) · (X − 3) = charpoly(B₂(167)), i.e. the characteristic polynomial of T₂ on weight-two cusp forms of level 167 is charpoly(B₂(167))/(T − 3).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/JL.lean">jl167_charpoly_explicit</a></td><td>charpoly(T₂ | S₂(Γ₀(167))) = (X² + X − 1) Q_b(X), the fourteen cusp tones of B₂(167).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/Pair.lean">brandt_kill_pair</a></td><td>Every integer relation of T_q + k T_ℓ on the forms holds for B(q) + k B(ℓ), at every prime level p, with no hypothesis.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/Pair.lean">brandt_pair_eigen</a></td><td>On a common eigenvector of sum zero, c + k a is an eigenvalue of T_q + k T_ℓ (or the conjugate of one), where B(q) v = c v, B(ℓ) v = a v.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/AllPrimes.lean">cq_eq_dq</a></td><td>The Brandt eigenvalue is the Hecke eigenvalue: c_q(r) = d_q(r) for every cusp tone r and every prime q ≠ 167.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/AllPrimes.lean">jl167_joint</a></td><td>One eigenform for every prime: each eigenform f_r of T₂ on S₂(Γ₀(167)) has, for every prime q ≠ 167, T_q-eigenvalue the eigenvalue of B(q) on the one Brandt eigenvector u_r.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/JL167/AllPrimes.lean">jl167_every_prime</a></td><td>Jacquet–Langlands at 167 for every Hecke operator: for every prime q ≠ 167, charpoly(T_q | S₂(Γ₀(167)))·(X − (q + 1)) = charpoly(B_q(167)).</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="universelight.html">The light a universe needs</a></span><span><small>Next</small><a href="plaquette.html">A prime is a plaquette</a></span></nav>
+<footer>Generated by <span class="mono">scripts/jl167view.py</span>; the theorems and the 25 step matrices are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/jl167.axioms.out</span>. The forms are PARI’s, in <span class="mono">scripts/data/jl167_forms.json</span>. The comparisons made in the page illustrate the theorem at 25 primes; the theorem is for all of them.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"P":[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97],"B":["120000000000000101100000000000010000000101000010010100000000000101001000000000010100010000000101010000000000000101000010000010010000010001000000010100000001000100001003000000000000000000000100200000000011000001000000000010011","000002000020000000010100100001001000011000001000200000000110010000110000100100000011000100010010001000100001011000100000001001100100000010000011010000100000000100020000000000001030000111100000000000100000021000011000000000002","200000022000000020010100000020000202011000000002200000000002010000100111001002002000020000010010000111001101000001100110101000010100110000010111020000000012100200000000030300000000000000011000022020000011000200000210100000200","000000000000422000000011210201002010100110200000001011220010001001201010011000112100001002001021010010011010100103000011010110030000011021200000300000011210100020000000003000002300222000000001100100110111000020110012111000000","002020222002000012202011100020120010100030022020120211200100101211111010200020012111001210101211111010200110111100210111110111100210111010200022220001003010111200021300003000000006000122211000210022001011020102002000011112022","200420200000004040012111020020002212122000020202002022220000111000310211111022202000000222111030001211111012210002111201012200120111201000220211200022020210111020202000030333002000000012122020022022012100200220200012111220200","200020222440000022204011000222022030311020220020220200002224103200212120112040002022420020103220021120112111012203211111111022130211111200014122002202202022211020220000600033600000022210111220022022212111020220020420211200202","000420200240204021014111210222014020222020221200013122221220112130104120211040301022200222112110340120211012202402201112012242020201112120212122002203212220200010242000300033602030122222211220010022212111041120221012122320002","044024222000040200420233222002202230311040042042222222200202123222210120330200222222402202123222201120330131212021231311131202112231311020214122400042024020233040202060006033000006000232333020222204030311400204022202011222242","284424200000022422430322232001222422222312220244023233220012132233031221142202330322221224132203313221142022332150131232022312305131232023222211320442031222233220404066033333000300002012122441524102142433400204110224222240440","020224200440444103222233240404032022233502224120232322241440122334142300322222240422220332122314324300322033242251131212033222415131212225232311210242240402033142223006300033062360242433322221200202423211422052244022222230025","208444422404000084232322242220444404011420424224622244220222230222724311243224224244000462230272242311243121424407160114121444270160114224230311820442042210166242422660030300062606024224211442802022246411420064004232344222244","200044422880404024416122240644042242433422640042240422222448214402380331245262022244440262214432008331245123284061342132123204816342132424234333222422442234344220422006630366600600266422211442024044446433220222240852522220422","44044042244040824441612224046204422223344426224206464442040221260478033142106244442224044221267400833142112348204332235212340283432235222443233324242424423432242022800<030366602006242444433420620066024255220226422212122482066","004420266640644041044433432664216424233260445204437344221624142392233451432044725244640222142322933451432333434370321444333434307321444342246433024425236254522232244060330333<60036364642444420230264232344241344245422244542044","684840444400044484444444042242244646444422242446246444242224244424624642244046644422660244244464242642244244422428242644244442282242644204266622222666042446444262606066660666660000022222266660666244244444600664222444444660642","0888484440440404464828446220244626464664204064466242444622822842244644424464264404662426462842442464424462464664226404462464466226404460644424662806442226444448026:26606666000606<00042464446624682208444444:4622046266666420822","20046662246084<042436355580665025454566442483244244466860534335454435542654364446433222766335444553542654156633545553533156653354553533254852555830064384642455360426006066699005636464567655042044268356533621444653446433462444","488448466440080462672766444226428664655260266266:46444222646276464724551663424646466:4242427647464255166336542644756273436544627456273424225:5556224862462545662:26440<0636366662066022664677460666426462633842666066634344642668","484068644880444426:363554626462644727446646820:448284442264:33782653845157546226466686246433785628345157525443682:5734632544863:257346344644845564266446625657746062606<636399600606266654544662646248476766620428262:54533462686",":8446<6224800444:486465546222624:674777422462286<42444442468367424:365425766442484666426663674:426354257615743662=6735331574663=2673533244456566<404844624444774<084406666669900866002445655548286:226676733842684262866633440:4:","4440444::444<8424865456684088628266865586282606686264488248825664858457344924828:8442:44462566584485734495654844857405965654448587405962888525778<042224687:744<4226260669<900062<66688444455424688482844499262864266896966222844","0088888668444480864767664:268446282:27784248:44866668866084447268652:93386546:664666240::44726568:2933865367826:275:27363678:62725:27364486929556604:62:46343::6446486660909660<066<26488:87746244428846:633:4246844:454566684486","28446>6448>048442688687776262;267494999642667284:646444649;838967632<651877764462699:627663896367<2651877279429<398736452794<929387364547646:6884526867646565775828:4066<363996636?0266987866682268426;767448:56642;787675564084:",":864808::4468844;<:3:3887206863<:2:4:446;26682:2;:4:55:8458443::49=694817370:449@95568565643::=949648173758456593?9417985845956?3941798276:46499>:262722;888844:<24:5906<3?33366866<466576777642@964868353992:29>626847678875466>"],"j":["58","89","59","131","88+22i","30","88+145i","79+140i","79+27i","112","15","0","132","27","151"],"xy":[[0.201,1.0],[0.3193,0.7694],[0.22,0.4968],[0.5489,0.8463],[0.7801,0.8105],[0.6552,0.4433],[0.6746,0.649],[0.9033,0.5298],[1.0,0.6995],[0.3426,0.241],[0.5796,0.2185],[0.0,0.481],[0.2401,0.0],[0.984,0.348],[0.8075,0.1384]],"poly":[[1,-1,-20,18,153,-119,-569,359,1087,-517,-1001,348,334,-111,-9],[1,-2,-26,52,238,-478,-940,1886,1698,-3436,-1231,2720,124,-690,91],[1,-2,-48,66,911,-688,-8440,1800,37936,7168,-72192,-28928,45824,15360,-9216],[1,-6,-46,300,730,-5458,-4736,45114,11222,-174352,-6687,306716,2188,-196230,-7785],[1,0,-77,-12,2080,500,-24675,-6388,127975,29620,-237953,-23960,86192,0,0],[1,-4,-87,362,2579,-11090,-31180,136304,161232,-663040,-427584,1152768,664832,-384000,-189440],[1,2,-125,-300,5115,15882,-71568,-304928,42768,1269504,1130240,-1092864,-2129408,-1103360,-189440],[1,0,-125,-44,6148,3352,-152855,-95436,2015811,1198412,-13145037,-5477076,31789456,-1855280,-1062320],[1,-2,-165,436,8975,-30894,-174832,814152,511264,-6077312,5678080,6089728,-6523136,-2764800,846848],[1,-2,-173,322,10195,-20622,-255472,573284,2802513,-7053090,-10802666,33446834,-2124079,-33214310,16146977],[1,-8,-141,1064,7976,-52704,-236299,1192820,3896091,-11834004,-32373129,37019568,85307284,-19622736,-38117872],[1,-22,-100,5114,-13993,-405940,2318916,11695688,-104377056,-32612960,1561692992,-1754583680,-6956115968,11818358784,-2614975488],[1,12,-260,-3526,23255,396010,-700508,-21285800,-10573312,550625920,952192448,-5619375616,-13403377664,4661700096,5142477824],[1,0,-368,-50,47707,20698,-2648868,-2702368,63808400,99771360,-583862592,-1052089216,1654282240,3079098880,-159730688],[1,-16,-151,3784,-5009,-240324,1107984,4155036,-30123159,-20007464,296621438,12234912,-1024376167,-382844112,246426831],[1,0,-300,-536,31776,106560,-1414784,-6812928,23008256,160408576,-68202496,-1544390656,-1247039488,5111193600,7260323840],[1,30,12,-8168,-76224,422272,9121792,25362944,-239226624,-1512920576,-78711808,17772933120,35756597248,-14449844224,-65096433664],[1,-2,-301,314,32647,-4710,-1566336,-716152,33250181,22060810,-273665294,-97974014,765675749,29862570,-261455895],[1,-24,-68,5494,-22473,-396950,2786836,9188320,-99699168,-13529024,1214920576,-1113118080,-3111388928,3927197184,-742796288],[1,20,-187,-4862,7927,362514,-103460,-10521144,-2467840,131304928,72108032,-614257024,-421116928,380903424,-30477312],[1,-42,307,9064,-140897,-253046,13231012,-24308384,-527649472,1504688992,10112451584,-27838340992,-91429059584,154576539136,358595707904],[1,-2,-540,-138,107235,197268,-9557376,-23924928,422792448,1097670080,-9459989760,-21694465152,97136384512,154334217216,-310280961024],[1,18,-392,-7554,57435,1258960,-3575724,-105841176,42576736,4665357504,5148129216,-98916963456,-207487677440,719300464128,1890769021952],[1,14,-471,-7298,71004,1365068,-2676501,-109183054,-204174389,3222897582,14114464845,-4755682512,-96245670100,-94696436272,43060393264],[1,-52,412,22328,-455156,-1002838,94655388,-556364050,-5994655224,69734125084,31030931741,-2715573830288,6573580836274,30901673470440,-112166106364719]],"forms":[[-1.61803398875,0.61803398875,-1.0,-3.61803398875,0.0,-1.38196601125,-3.61803398875,-4.472135955,1.61803398875,6.2360679775,5.2360679775,-8.2360679775,9.944271909999,5.944271909999,7.0,-7.2360679775,1.2360679775,-2.2360679775,-4.2360679775,-11.090169943749,-12.85410196625,5.472135955,-9.944271909999,-12.180339887499,-13.85410196625],[0.61803398875,-1.61803398875,-1.0,-1.38196601125,0.0,-3.61803398875,-1.38196601125,4.472135955,-0.61803398875,1.7639320225,0.7639320225,-3.7639320225,-7.944271909999,-11.944271909999,7.0,-2.7639320225,-3.2360679775,2.2360679775,0.2360679775,0.090169943749,-6.14589803375,-3.472135955,7.944271909999,10.180339887499,-7.14589803375],[-2.548915521292,1.779622530778,4.183243290086,-0.039753404653,-4.06969898176,4.565146630081,-5.230862138043,0.221857654947,-0.794218222926,0.688073805822,-4.959780940905,8.420456976632,-8.144610792841,-6.253373687592,9.721382078996,2.740739446005,5.415743917284,-0.623709339842,8.038450697138,-14.03666005835,3.808420908377,-5.136297947941,8.334504720365,-5.588189183925,-16.42228140562],[-2.43034756525,0.147197468718,-2.638449320814,3.428043630237,2.939183221805,0.627910516126,6.607030203978,7.053950172902,8.497350528867,-2.931677775755,-6.87014412298,-2.960101811956,-0.515101196267,-2.274511103283,6.015364991405,-4.216948396543,-7.476265649162,2.277263905086,10.807581684134,3.121554202101,6.085586144573,-8.674287548618,-16.483895409282,2.680490364864,13.038171304665],[-1.326316314479,3.364587092883,-1.381849395472,1.92317821376,-2.695948302164,-0.820744342586,1.635199426619,4.211645504287,-7.117686026625,-7.52978116898,7.66899287914,0.264572568284,-3.687203431456,-11.461683186681,-1.878846743947,-4.031891154096,13.007326871193,-5.916663723208,1.052973976589,-13.45752208704,4.439213971276,4.675018517347,-5.52724734495,14.156637216627,12.226994319276],[-1.189287464491,-3.094924767951,-2.930221283265,1.839814089457,-3.84357264298,4.149089222791,-1.468183071496,-4.130447597902,6.44264274132,4.121310824119,7.388741509151,10.556153167495,0.711073983821,-3.629458846576,-3.544250829002,8.98923670867,-11.92966663026,7.165081810623,9.47151562028,4.775141796158,12.134354623433,-12.298503191541,10.973515853966,0.338452354063,-8.158559100996],[-0.977398417842,-1.541810767847,2.682160916128,-1.271219355579,3.32483284143,5.896615523706,5.881004631308,4.481599150511,-8.837660094416,-8.370145930987,-3.400599973034,6.372592431004,6.831568477472,8.692651488484,3.675586330518,3.525635470772,-9.488298598389,5.508453771038,-10.33746484736,-3.960888452627,-1.898727265075,1.360808000759,7.72861603652,-12.478373962269,12.193578483099],[-0.068249583355,1.036440450469,0.779119049863,4.673695938325,4.459561413175,1.981552672046,-7.773865789474,-4.546760927675,2.522599536886,1.123036043913,-0.712580673335,6.036753156954,-5.707141057428,-2.093823963678,-11.939734433815,-10.316973865793,4.115867171463,11.003030791195,-5.566546933304,-3.321040687253,8.672270354745,15.018870094585,3.754831668014,-5.745393987138,13.924656391849],[0.466291076803,2.354994996625,3.595485988221,-3.049787210877,0.641825947182,-6.218961377021,7.088995875187,-5.74237568159,2.100493411823,-4.432021831305,-1.58978463752,1.559294482324,8.584784938502,-4.744995418863,-0.814856190094,-4.693112872919,-2.826788027198,-6.171828508245,9.403749755568,11.617860503931,13.567505315607,7.880109979202,-4.3388773582,11.94508744179,5.637791538399],[1.559352676827,1.367727196398,0.367288602362,1.255433499629,-5.712820524424,4.338751403638,1.790250020476,4.355570329571,-3.178986038942,3.362078353784,5.085778590035,-9.3945727026,6.762117887647,9.965505530358,-3.509528753003,3.964727077059,-8.159012824199,10.850172331403,-1.936261326379,6.70183720236,15.267994225729,-6.342887185041,-7.958459375267,8.523218031828,-4.514446003592],[1.604237606979,-3.105953936971,4.206930278881,3.689427618031,-0.72686462804,-0.421219887217,-0.869183692606,-4.466314827707,0.219554784892,-1.152772533169,-3.386607179076,-8.107544583743,-7.09778466296,2.226641347606,5.231947543662,8.757273032498,-9.029813019102,-3.906764531709,1.977664616709,-3.66975466411,-5.742268446134,15.688259957456,-11.609241524963,-13.246367465011,18.694207376142],[1.859707492827,2.558414407882,-3.628233562219,-1.794766824313,6.023305395172,-2.223092570338,-3.663784687827,1.796740353183,4.224604374851,-4.116716077788,6.60787427707,3.610390233662,-9.408623054124,12.342281898174,6.960819135198,-4.724786995817,-8.922887749071,0.633359514891,5.120323779482,-1.464603693618,-5.416826931049,-10.733689202459,9.875737320884,-2.293095317187,10.123459410938],[2.411599333781,-0.698370293754,1.679476498081,-4.46026951076,1.547775428716,2.462938597892,-0.464190609857,-3.080608610941,3.170998269446,9.541238572408,-5.779591414645,6.735070564005,-7.529259255327,0.050548371017,-8.259967303334,12.484837625013,10.646329728615,-10.8448728896,8.972958041498,0.464937681681,12.766724586502,-6.848665894951,-3.403052044017,-2.987471848887,9.22717183867],[2.639326679491,-1.167924377232,-2.914951061854,4.806203316742,-1.88757916811,-5.337986389118,-0.532410168266,-0.154855519588,-6.249693265177,3.697377717939,1.9477016861,10.906935517939,5.200178162961,3.180217571035,0.342084173416,-2.47873607485,-3.352535191175,-7.973523131632,-9.004945064354,4.229138256767,-2.684247487985,5.411264421203,-7.34643254307,-7.304993644755,7.029255847172]],"gold":[true,true,false,false,false,false,false,false,false,false,false,false,false,false]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// Jacquet–Langlands at 167 (scripts/jl167view.py). Network: D.B[t] is B_q(167) at q = D.P[t], row i the neighbours of curve i. Forms: D.forms[r][t] is a_q of the r-th eigenform, D.poly[t] charpoly(T_q).
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches, n = 15, P = D.P, M = D.B.map(s => [...Array(n)].map((_, i) => [...Array(n)].map((_, k) => s.charCodeAt(i * n + k) - 48)));
+const apply = (B, v) => B.map(r => r.reduce((s, b, k) => s + b * v[k], 0)), R = [...Array(n).keys()];
+// weights that make every step symmetric: w_i B_ik = w_k B_ki (a curve with more symmetry weighs less)
+const w = Array(n).fill(0); w[0] = 1; for (let go = true; go;){ go = false; for (const i of R) for (const k of R) if (w[i] && !w[k] && M[0][i][k]){ w[k] = w[i] * M[0][i][k] / M[0][k][i]; go = true; } } const ws = w.reduce((a, b) => a + b); for (const i of R) w[i] /= ws;
+const dot = (a, b) => a.reduce((s, x, i) => s + w[i] * x * b[i], 0), norm = v => Math.sqrt(dot(v, v));
+// the patterns: Jacobi's rotations on the symmetric form of the step at 2, and nothing else
+const U = (() => { const A = R.map(i => R.map(k => Math.sqrt(w[i] / w[k]) * M[0][i][k])), V = R.map(i => R.map(k => +(i === k))); for (let s = 0; s < 60; s++) for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ if (Math.abs(A[p][q]) < 1e-16) continue; const t = (A[q][q] - A[p][p]) / (2 * A[p][q]), h = (t < 0 ? -1 : 1) / (Math.abs(t) + Math.sqrt(t * t + 1)), c = 1 / Math.sqrt(h * h + 1), z = h * c; for (const k of R){ const a = A[k][p], b = A[k][q]; A[k][p] = c * a - z * b; A[k][q] = z * a + c * b; } for (const k of R){ const a = A[p][k], b = A[q][k]; A[p][k] = c * a - z * b; A[q][k] = z * a + c * b; } for (const k of R){ const a = V[k][p], b = V[k][q]; V[k][p] = c * a - z * b; V[k][q] = z * a + c * b; } } return R.map(r => ({ l: A[r][r], v: R.map(i => V[i][r] / Math.sqrt(w[i])) })).sort((a, b) => b.l - a.l); })();
+const tone = (v, t) => dot(v, apply(M[t], v)) / dot(v, v);          // what the step at P[t] multiplies the pattern by
+const E = U.map(u => P.map((_, t) => tone(u.v, t))), blur = Math.max(...U.flatMap((u, r) => P.map((_, t) => Math.max(...apply(M[t], u.v).map((x, i) => Math.abs(x - E[r][t] * u.v[i]))))));
+const form = E.map((e, r) => r === 0 ? null : D.forms.findIndex(f => Math.abs(f[0] - e[0]) < 1e-9)), gap = Math.max(...E.slice(1).flatMap((e, r) => e.map((x, t) => Math.abs(x - D.forms[form[r + 1]][t]))));
+let r = 2, t = 0, cur, prev, strength, anim = null, mixed = false, wq = 2, shuffle = false, eq = 1;
+const sgn = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(3), col = x => x >= 0 ? css('--s1') : css('--s2'), peak = v => Math.max(...v.map(Math.abs));
+function start(){ cur = U[r].v.slice(); const m = peak(cur); cur = cur.map(x => x / m); prev = cur.slice(); strength = 1; mixed = false; anim = null; draw(); }
+
+// ---------- the network ----------
+const XY = D.xy.map(([x, y]) => [80 + 820 * x, 62 + 470 * y]);
+function net(s = 1){ const g = $('net').getContext('2d'), B = M[t], q = P[t]; g.clearRect(0, 0, 980, 600); g.lineCap = 'round'; for (const i of R) for (const k of R) if (k > i && (B[i][k] || B[k][i])){ const f = (B[i][k] + B[k][i]) / 2 / (q + 1); g.strokeStyle = css('--muted'); g.globalAlpha = Math.min(.75, .1 + 1.3 * f); g.lineWidth = Math.max(.8, 14 * f); g.beginPath(); g.moveTo(...XY[i]); g.lineTo(...XY[k]); g.stroke(); } g.globalAlpha = 1;
+  for (const i of R) if (B[i][i]){ g.strokeStyle = css('--muted'); g.globalAlpha = .6; g.lineWidth = 2; g.beginPath(); g.arc(XY[i][0], XY[i][1] - 30, 17, 0, 7); g.stroke(); g.globalAlpha = 1; }
+  // while a step runs, each neighbour's share travels to its curve
+  if (anim !== null && s < 1){ for (const i of R) for (const k of R) if (B[i][k] && i !== k){ const e = Math.min(1, s * 1.6), x = XY[k][0] + (XY[i][0] - XY[k][0]) * e, y = XY[k][1] + (XY[i][1] - XY[k][1]) * e; g.fillStyle = col(prev[k]); g.globalAlpha = .9 * (1 - Math.max(0, s - .62) / .38); g.beginPath(); g.arc(x, y, 1.5 + 17 * Math.sqrt(Math.abs(prev[k]) * B[i][k] / (q + 1)), 0, 7); g.fill(); } g.globalAlpha = 1; }
+  const e = anim === null ? 1 : Math.max(0, (s - .55) / .45); for (const i of R){ const x = prev[i] + (cur[i] - prev[i]) * e, [X, Y] = XY[i]; g.fillStyle = css('--panel'); g.strokeStyle = css('--muted'); g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 30, 0, 7); g.fill(); g.stroke(); g.fillStyle = col(x); g.beginPath(); g.arc(X, Y, 29 * Math.sqrt(Math.min(1, Math.abs(x))), 0, 7); g.fill(); g.fillStyle = css('--muted'); g.font = '15px ui-monospace,Menlo,monospace'; g.textAlign = 'center'; g.fillText('j = ' + D.j[i], X, Y + 49); }
+  $('netcap').innerHTML = `Joined by the step at ${q}: each has ${q + 1} neighbours, some counted more than once. Size is how much paint, <span class="ax1">blue</span> too much, <span class="ax2">orange</span> too little`; }
+function bars(){ const W = 400, H = 470, b = W / n, y = v => H / 2 - v * (H / 2 - 14); $('bars').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the paint on each curve before and after the step"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line)"/>` + R.map(i => { const bar = (v, o, d) => `<rect x="${(i * b + d).toFixed(1)}" width="${(b - 2 * d).toFixed(1)}" y="${Math.min(y(v), y(0)).toFixed(1)}" height="${Math.abs(y(v) - y(0)).toFixed(1)}" fill="var(${v >= 0 ? '--s1' : '--s2'})" opacity="${o}"/>`; return bar(prev[i], .25, 2) + bar(cur[i], 1, 7); }).join('') + '</svg>'; }
+function draw(){ net(); bars(); const same = norm(cur) ? Math.abs(dot(cur, prev)) / norm(cur) / norm(prev) : 0, q = P[t]; $('say').innerHTML = prev.every((x, i) => x === cur[i]) ? (mixed ? 'Scrambled paint. Take a step and watch the shape.' : r === 0 ? 'The even coat. Take a step: nothing will happen.' : 'Take a step.') : mixed ? `The shape has changed: after the step at ${q} it is ${(100 * same).toFixed(0)}% like the one before.` : r === 0 ? 'Nothing changed. It never does.' : `Same shape, times <span class="mono">${sgn(E[r][t] / (q + 1))}</span>. ${E[r][t] < 0 ? 'The colours have changed places. ' : ''}Of the first coat, ${(100 * strength).toPrecision(2)}% is left.`; }
+function step(){ if (anim !== null) return; prev = cur.slice(); cur = apply(M[t], cur).map(x => x / (P[t] + 1)); if (!mixed) strength *= Math.abs(E[r][t]) / (P[t] + 1); if (still){ draw(); return; } anim = 0; $('say').textContent = ''; }
+
+// ---------- the score ----------
+function score(){ const W = 1120, H = 380, x = i => 62 + (W - 90) * i / (P.length - 1), y = v => H / 2 - 8 - v * (H / 2 - 44), e = E[r], f = r ? D.forms[form[r]] : null; let s = `<rect x="40" width="${W - 50}" y="${y(1)}" height="${y(-1) - y(1)}" fill="var(--s3)" opacity=".07"/>` + [1, 0, -1].map(v => `<line x1="40" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="34" y="${y(v) + 5}" text-anchor="end" font-size="13" fill="var(--muted)">${['−2√q', '0', '2√q'][v + 1]}</text>`).join('');
+  P.forEach((q, i) => { const v = e[i] / (2 * Math.sqrt(q)), Y = y(Math.min(1.09, v)); s += `<g class="hit" data-t="${i}" tabindex="0" role="button" aria-label="step at ${q}" style="cursor:pointer"><rect x="${x(i) - 20}" y="0" width="40" height="${H}" fill="var(--accent)" opacity="${i === t ? .12 : 0}"/><line x1="${x(i)}" x2="${x(i)}" y1="${y(0)}" y2="${Y}" stroke="var(--s1)" stroke-width="2" opacity=".45"/>` + (f ? `<circle cx="${x(i)}" cy="${y(f[i] / (2 * Math.sqrt(q)))}" r="10.5" fill="none" stroke="var(--s2)" stroke-width="3"/>` : '') + (v > 1.09 ? `<path d="M${x(i) - 7} ${Y + 6} L${x(i)} ${Y - 6} L${x(i) + 7} ${Y + 6} Z" fill="var(--s1)"/>` : `<circle cx="${x(i)}" cy="${Y}" r="5.5" fill="var(--s1)"/>`) + `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="14" font-weight="${i === t ? 700 : 400}" fill="var(--ink)">${q}</text></g>`; });
+  $('score').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the tone's number at each prime, from the network and from a modular form">${s}</svg>`; $('scoreh').textContent = r ? `The tone that is ${sgn(E[r][0])} at 2, at every prime below 100` : 'The even coat, at every prime below 100';
+  $('sayscore').innerHTML = r ? `At ${P[t]}: the network gives <span class="mono">${sgn(e[t])}</span>, the form <span class="mono">${sgn(f[t])}</span>. Over all fourteen tones and 25 primes the largest difference is ${gap.toExponential(0).replace('e-', ' × 10⁻').replace(/⁻(\d+)/, (_, d) => '⁻' + [...d].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))}, the rounding of the arithmetic.` : 'The even coat is off the chart at every prime: its number is q + 1. It is no cusp form, and it is the one factor X − (q + 1) further down.';
+  $('score').querySelectorAll('.hit').forEach(h => { const go = () => { setq(+h.dataset.t); }; h.onclick = go; h.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }; }); }
+
+// ---------- who is whose ----------
+function lines(){ const W = 1120, H = 470, q = P[wq], K = [-3, -2, -1, 0, 1, 2, 3], a2 = E.slice(1).map(e => e[0]), aq = E.slice(1).map(e => e[wq]), m = aq.length, pick = i => shuffle ? aq[(i + 5) % m] : aq[i], hi = 2 * Math.sqrt(q) + 3 * 2.83, x = k => 60 + (W - 100) * (k + 3) / 6, y = v => H / 2 - 10 - v / hi * (H / 2 - 24); let s = '', miss = 0, hit0 = 0;
+  for (const k of K){ s += `<line x1="${x(k)}" x2="${x(k)}" y1="8" y2="${H - 32}" stroke="var(--line)"/><text x="${x(k)}" y="${H - 8}" text-anchor="middle" font-size="14" fill="var(--muted)">${k === 0 ? 'k = 0' : k < 0 ? '−' + -k : k}</text>`; for (const f of D.forms) s += `<circle cx="${x(k)}" cy="${y(f[wq] + k * f[0])}" r="6.5" fill="none" stroke="var(--s2)" stroke-width="2.4"/>`; }
+  for (let i = 0; i < m; i++){ const g = D.gold[form[i + 1]]; s += `<line x1="${x(-3)}" y1="${y(pick(i) - 3 * a2[i])}" x2="${x(3)}" y2="${y(pick(i) + 3 * a2[i])}" stroke="var(--s1)" stroke-width="${g ? 3 : 1.7}" opacity="${g ? 1 : .65}"/>`; for (const k of K){ const v = pick(i) + k * a2[i]; if (!D.forms.some(f => Math.abs(f[wq] + k * f[0] - v) < 1e-7)){ miss++; s += `<path d="M${x(k) - 5} ${y(v) - 5} l10 10 m0 -10 l-10 10" stroke="#d33" stroke-width="2.6"/>`; } else if (k === 0) hit0++; } }
+  $('lines').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="lines from the network through the numbers of the forms at whole k">${s}</svg>`; $('lines').dataset.miss = miss; $('wrong').setAttribute('aria-pressed', shuffle); $('wrong').textContent = shuffle ? 'Put the partners back' : 'Shuffle the partners';
+  $('saylines').innerHTML = shuffle ? `Shuffled. At k = 0 nothing looks wrong: all ${hit0} lines still go through the list at ${q}. Elsewhere they miss ${miss} times out of ${m * 6}.` : `Every line goes through a number of the forms at every k: ${m * 7} places, no miss.`; }
+
+// ---------- digit for digit ----------
+const curvePoly = {}, mulB = (A, B) => A.map(a => R.map(k => a.reduce((s, x, i) => x ? s + x * B[i][k] : s, 0n)));
+function charpoly(i){ if (curvePoly[i]) return curvePoly[i]; const A = M[i].map(a => a.map(BigInt)), c = [1n]; let X = R.map(a => R.map(b => a === b ? 1n : 0n)); for (let k = 1; k <= n; k++){ const Y = mulB(A, X), tr = R.reduce((s, a) => s + Y[a][a], 0n); c.push(-tr / BigInt(k)); X = Y.map((a, p) => a.map((v, b) => p === b ? v + c[k] : v)); } return curvePoly[i] = c; }
+const formPoly = i => { const f = D.poly[i].map(BigInt), e = BigInt(P[i] + 1); return [...f, 0n].map((v, k) => v - (k ? e * f[k - 1] : 0n)); }, agree = i => { const a = charpoly(i), b = formPoly(i); return a.length === b.length && a.every((v, k) => v === b[k]); };
+const show = v => (v < 0n ? '−' : '') + (v < 0n ? -v : v).toString().replace(/\B(?=(\d{3})+$)/g, ' ');
+function exact(){ const a = charpoly(eq), b = formPoly(eq); $('poly').innerHTML = a.map((v, k) => `<tr><td>${n - k}</td><td>${show(v)}</td><td>${show(b[k])}</td><td style="color:${v === b[k] ? 'var(--s3)' : '#d33'}">${v === b[k] ? '✓' : '✗'}</td></tr>`).join(''); [...$('chips').children].forEach((c, i) => c.setAttribute('aria-pressed', i === eq)); }
+
+// ---------- controls ----------
+$('tones').innerHTML = U.map((u, i) => `<button data-r="${i}" class="${i && D.gold[form[i]] ? 'g' : ''}">${i ? sgn(u.l) : 'even'}</button>`).join(''); const press = () => [...$('tones').children].forEach((b, i) => b.setAttribute('aria-pressed', i === r)); $('tones').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; r = +b.dataset.r; press(); start(); score(); };
+$('q').innerHTML = P.map((q, i) => `<option value="${i}">${q}</option>`).join(''); $('wq').innerHTML = P.slice(1, 12).map((q, i) => `<option value="${i + 1}">${q}</option>`).join('');
+function setq(i){ t = i; $('q').value = i; anim = null; prev = cur.slice(); draw(); score(); } $('q').onchange = () => setq(+$('q').value); $('step').onclick = step; $('fresh').onclick = start; $('mix').onclick = () => { cur = R.map(() => 2 * Math.random() - 1); const m = cur.reduce((s, x, i) => s + w[i] * x, 0); cur = cur.map(x => x - m); const h = peak(cur); cur = cur.map(x => x / h); prev = cur.slice(); mixed = true; anim = null; draw(); };
+$('wq').value = wq; $('wq').onchange = () => { wq = +$('wq').value; lines(); }; $('wrong').onclick = () => { shuffle = !shuffle; lines(); };
+$('chips').innerHTML = P.map((q, i) => `<button data-i="${i}">${q}<span class="ok"></span></button>`).join(''); $('chips').onclick = ev => { const b = ev.target.closest('button'); if (b){ eq = +b.dataset.i; exact(); } };
+press(); start(); score(); lines(); exact(); let done = 0, good = 0; (function next(){ if (done < P.length){ const ok = agree(done); good += ok; $('chips').children[done].querySelector('.ok').textContent = ok ? ' ✓' : ' ✗'; done++; $('sayexact').textContent = `${good} of ${done} primes agree in all sixteen coefficients.`; $('sayexact').dataset.ok = good === P.length; setTimeout(next, 30); } })();
+document.body.dataset.check = JSON.stringify({ blur, gap, pairs: new Set(form.slice(1)).size });
+let last = 0; function frame(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; if (anim !== null){ anim += dt / 1.25; if (anim >= 1){ anim = null; draw(); } else net(anim); } requestAnimationFrame(frame); } requestAnimationFrame(frame); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { net(); });
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

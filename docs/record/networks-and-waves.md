@@ -23,6 +23,7 @@ Drawn on the site: [Light and matter on the networks](https://latticedefect.gith
 - [The walk of a genus in the transfer operator's shape](#the-walk-of-a-genus-in-the-transfer-operators-shape)
 - [Hecke operators on hyperbolic five-space](#hecke-operators-on-hyperbolic-five-space)
 - [One eigenform for all primes, at every prime level](#one-eigenform-for-all-primes-at-every-prime-level)
+- [The network at 167 and the forms of level 167: one list of tones, at every prime](#the-network-at-167-and-the-forms-of-level-167-one-list-of-tones-at-every-prime)
 - [Frobenius as a measurement, and the golden qubit at 167](#frobenius-as-a-measurement-and-the-golden-qubit-at-167)
 - [The Eisenstein series of the modular surface, and Maass and Selberg's relation](#the-eisenstein-series-of-the-modular-surface-and-maass-and-selbergs-relation)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
@@ -302,6 +303,15 @@ on the line, and one self-adjoint operator has the ordinates of all of them, ove
 operator is built on the zeros once they are on the line.
 
 Open: that the number field is the classical Hecke field of a newform; an operator defined from the lattices alone whose spectrum is then the zeros.
+
+## The network at 167 and the forms of level 167: one list of tones, at every prime
+
+At every prime level each tone of the network is a tone of the forms (`RH.Physics.brandt_hecke_exact_every_level`). At 167 the two lists are equal, and matched once for all primes (`Vendor/Whole/Dec31/JL167/`, joins 705 and 715, no
+hypothesis). The step at 2 has fourteen different tones on the patterns other than the even one, and so has `T₂` on `S₂(Γ₀(167))` (`jl167_charpoly`). A relation of `T_q + k T₂` on the forms holds for the same mixture of steps
+(`brandt_kill_pair`), so `c_q(r) + k r` is a number of the forms for every whole `k` (`brandt_pair_eigen`). Two lines with different slopes meet once, so for all but finitely many `k` only the right partner fits: `c_q(r) = d_q(r)`
+(`cq_eq_dq`). Each eigenform has one pattern, with the same number at every `q ≠ 167` (`jl167_joint`), and `charpoly(T_q) · (X − (q + 1)) = charpoly(B_q(167))` (`jl167_every_prime`).
+
+Not here: the same with multiplicities at other levels, where the step at 2 may have a tone twice. [The page](https://latticedefect.github.io/unified-field-lean/jl167.html) sets the network's numbers against PARI's forms at the 25 primes below 100.
 
 ## Frobenius as a measurement, and the golden qubit at 167
 
