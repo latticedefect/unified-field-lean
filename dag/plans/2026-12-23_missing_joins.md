@@ -17814,3 +17814,22 @@ Tom, 2026-12-31: "anything else you see search", then "Prove it".
 **What it teaches.** The silent levels are the rank-24 lattices built from blocks `A_{p−1}` (the ring `ℤ[ζ_p]`), `24/(p − 1)` of them: the node's turns, Leech's rank over `ℤ[ζ_p]`. At `3` it is twelve hexagonal planes glued by the ternary Golay code, E₈'s four planes and the tetracode one size up (joins 664, 685).
 
 **Not here.** `A_{p−1} ≅ ℤ[ζ_p]` with its trace form; Leech's turns of orders `7` and `13`. Why the two lists agree is stated as their agreement, not derived.
+## 689. The twin prime parity input on the epochs, with no table at `2`, 2026-12-31
+
+Tom, 2026-12-31: "okay waht else the cycles, twin prime colltacz, cirtcuils", then "Twin primes".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/TwinRule.lean`, 7 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `epochRankSign`, `moebius_eq_epochRankSign`, `twinParityZ_iff_epochs`, `twin_twist_parity` (§624); `w₂E_tab`, `twoClass_of`, `mod32` (§672); `tabC1`, `chi4`, `chi4_eq` (§679); Mathlib's `ZMod.χ₄_nat_one_mod_four`, `χ₄_nat_three_mod_four`.
+
+**The argument.** At `u = n/2`, `Q = 2`, so `v₂(Q) = 1`: the epoch is additive at `2` and the rule gives `w₂(n, 2) = χ(n · 1) = χ₄(n)` (**`w₂E_at_two`**, from the table at `Q mod 32 = 2`, class `4`). The rank sign of §624 carried `−χ₄(n) w₂E(n, 2)`, which is therefore `−χ₄(n)² = −1`.
+- **`epochRankSign_eq`**: `epochRankSign m = −(−1)^rank E_{(m−1)/2}` for `m` even, positive, `m² − 1` squarefree, and `0` otherwise.
+- **`moebius_eq_rank`**: with `EpochRootSign`, `μ(m² − 1) = −(−1)^rank` of the epoch `y² = x(x − 1)(x + (m − 1)/2)`.
+- **`twinParityZ_iff_rank_parity`**: `TwinParityZ` holds exactly when `(1/x) Σ_{m < x} [m even, m² − 1 squarefree] (−1)^rank E_{(m−1)/2} → 0`.
+- **`twin_twist_chi`**: with both named statements, the rank parities of the twin Frey curve `y² = x(x − n)(x + 2)` and of the epoch at `n/2` multiply to `χ₈′(n)`, the character of the twist by `−2`.
+
+**Checked in Sage.** `μ(n(n + 2)) = −w(E_{n/2})` on all 386 odd `n < 1200` with `n(n + 2)` squarefree.
+
+**What it teaches.** The sign read off `n mod 32` in §624 was the factor at `2`, and the factor at `2` is `χ₄(n)`: it cancels against the `χ₄(n)` already there. The twin prime parity input is, with nothing left over, that near the bang of the closed universe the epochs `u = n/2` have even and odd rank equally often.
+
+**Not here.** `TwinParityZ` itself (two-point Chowla, open; Tao's 2016 theorem is the logarithmic average). `EpochRootSign` stays named (Deligne's factorisation; Rohrlich's and Rizzo's local values at the additive primes).
