@@ -48,7 +48,7 @@ the `Γ₀(N)` law, the fifteen ideal lattices of `B(167, ∞)`, the binary form
    diagonals of the tree's `B₂(167)`, `B₃(167)` (`brandt_two_diag`, `brandt_three_diag`). Still to do: that they are orders
    (closure under the product of `B(−1, −167)`), the identification with `Lam0 55`, `Lam1 41`, and the eleven reduced binary
    forms of discriminant `−167`.
-7. **[law done 01-01: `theta_multiplierP`, `binary_weight_three`, `weight_three_167`, join 841; left: independence and nonvanishing of the eleven, the 27]** **Weight 3, character `χ₋₁₆₇`**: the eleven CM forms as weight-3 harmonic theta series of the binary forms (step 5 at
+7. **[law done 01-01: `theta_multiplierP`, `binary_weight_three`, `weight_three_167`, join 841; independence `independent_167`, join 845; left: the 27]** **Weight 3, character `χ₋₁₆₇`**: the eleven CM forms as weight-3 harmonic theta series of the binary forms (step 5 at
    `n = 2`, `ν = 2`), independent (`q`-expansions), so `dim ≥ 11` for the CM part; the full `27` needs a dimension formula
    (Cohen–Oesterlé) or a trace formula with character: a further step.
 8. **[traces done 01-01: `weight_four_traces`]** **Weight 4**: `∑ᵢ (1/|Oᵢ^×|) ∑_{N(x)=p} (trd(x)² − p) = −2, −2, 8, −2` at

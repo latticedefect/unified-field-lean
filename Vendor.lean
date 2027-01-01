@@ -16788,6 +16788,7 @@ import Vendor.Whole.Jan01.LevelTheta.LocalPrime
 import Vendor.Whole.Jan01.LevelTheta.Multiplier
 import Vendor.Whole.Jan01.LevelTheta.Harmonic
 import Vendor.Whole.Jan01.LevelTheta.Binary
+import Vendor.Whole.Jan01.LevelTheta.Independence
 import Vendor.Whole.Jan01.LevelTheta.Axioms
 import Vendor.Whole.Dec31.ThesisCh8.Axioms
 import Vendor.Whole.Dec31.ThesisCh9.Gap

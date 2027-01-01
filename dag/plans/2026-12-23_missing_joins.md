@@ -20525,3 +20525,16 @@ Tom, 2027-01-01: "please start going through the project and auditing and wiring
 **What it teaches.** Exclusion is what gives Dirac's world a floor. Matter that excludes pushes as `1/a⁴`, its torsion pulls the other way as `1/a⁶`, and torsion wins.
 
 **Not here.** The spin-statistics theorem for every spin (Fierz, Pauli), which needs fields and the light cone; part 2 is Dirac's argument from the sea, for electrons that do not act on each other. That the universe of part 3 exists; the value of `s` for fast electrons.
+
+## 845. The eleven weight-3 theta series of discriminant `−167` are linearly independent, 2027-01-01
+
+Tom: "Prove independence". `Vendor/Whole/Jan01/LevelTheta/Independence.lean`, `RH.LevelTheta`, standard axioms.
+
+**Proved.** `independent_167`: the eleven functions `τ ↦ Θ_{f,(v₁+iv₂)²}(τ)` on `ℍ`, `f` the reduced forms of discriminant `−167` (`F167`), are linearly independent over `ℂ`. With `weight_three_167` (join 841), they span an eleven-dimensional space of weight-3 theta series on `Γ₀(167)` with the character `(−167/·)`: the thesis' CM part of `S₃(Γ₀(167), χ₋₁₆₇)` has dimension at least `11` (ch. 8, item 68).
+On the way: `coeffs_zero` (uniqueness of `q`-expansions: a power series with `∑|bₘ|rᵐ < ∞`, `b₀ = 0`, vanishing on `0 < |q| < r` is zero; Mathlib's `HasFPowerSeriesAt.eq_zero`); `shell_sum_binL` (the `qᵐ` coefficient is `(R(m) + i√D S(m))/(2A)`, `R = ∑(2Ax + By)² − Dy²`, `S = ∑ 2(2Ax + By)y` over the representations, in the box `|x| ≤ 4Cm/D`, `|y| ≤ 4Am/D`); `vals_m` (the 242 values at `m = 1, 2, 3, 4, 6, 7, 8, 9, 11, 14, 21`, by `decide +kernel` on boxes of at most a few hundred points); `solve11` (the `11 × 11` system over `ℚ(i√167)`, solved with `(i√167)² = −167`).
+
+**The argument.** `(A, ±B, C)` have conjugate coefficients (`R` equal, `S` opposite), so a relation splits into the real parts of the six classes up to inversion and the imaginary parts of the five pairs; at those eleven `m` the integer system is triangular up to one `2 × 2` block (`m = 8, 9` for `(6, ±5, 8)`: `−284·(−28) − 20·(−236) ≠ 0`).
+
+**Used by name.** `hasSum_wSeries`, `shell`, `shell_zero`, `mem_shell` (`Dec24/ThetaEveryRank/Weighted`); `binL`, `binL_gram`, `binL_even`, `mem_binL`, `e_li`, `Psq`, `Psq_le` (join 841); Mathlib's `FormalMultilinearSeries.ofScalars`, `hasFPowerSeriesOnBall`, `Function.Periodic.invQParam`, `qParam_right_inv`, `im_invQParam`.
+
+**What it is not.** The sixteen non-CM forms and `dim S₃(Γ₀(167), χ₋₁₆₇)^new = 27` (a dimension or trace formula with character). Packaging as Mathlib `ModularForm`s (holomorphy at all cusps) is not done.

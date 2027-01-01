@@ -12,6 +12,7 @@ import Vendor.Whole.Jan01.LevelTheta.LocalPrime
 import Vendor.Whole.Jan01.LevelTheta.Multiplier
 import Vendor.Whole.Jan01.LevelTheta.Harmonic
 import Vendor.Whole.Jan01.LevelTheta.Binary
+import Vendor.Whole.Jan01.LevelTheta.Independence
 
 #print axioms RH.LevelTheta.fourier_kernel
 #print axioms RH.LevelTheta.thetaChar_S
@@ -71,3 +72,8 @@ import Vendor.Whole.Jan01.LevelTheta.Binary
 #print axioms RH.LevelTheta.binary_weight_three
 #print axioms RH.LevelTheta.forms167_spec
 #print axioms RH.LevelTheta.weight_three_167
+#print axioms RH.LevelTheta.coeffs_zero
+#print axioms RH.LevelTheta.shell_sum_binL
+#print axioms RH.LevelTheta.solve11
+#print axioms RH.LevelTheta.vals_21
+#print axioms RH.LevelTheta.independent_167
