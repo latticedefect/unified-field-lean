@@ -19,6 +19,7 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [One space for both sides](#one-space-for-both-sides)
 - [The zeros as eigenvalues](#the-zeros-as-eigenvalues)
 - [The windows are dense](#the-windows-are-dense)
+- [The flow is the translation](#the-flow-is-the-translation)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -132,7 +133,7 @@ So both sides are on one space. The returns are the closed orbits of the flow, a
 
 **Where RH enters.** Every zero is `½ + iγ` with `γ` real. That makes each term of the Weil form a square, so the form positive, so `toH` an isometry. Weil's criterion runs the other way, from positivity to RH; here RH is proved, and the Hilbert space is its consequence.
 
-**Where it stops.** The flow is defined on the side of the zeros. On windows it would be the translation of the line, but windows are even and their translates are not, so that is not shown. The windows are dense in its mirror-symmetric part, and with the flow in all of it: see the next section. The space is built from the zeros. That the Weil form, which is defined from the primes, is its norm is the content.
+**Where it stops.** The flow is defined here on the side of the zeros; that it is the translation of the line is the section after next. The windows are dense in its mirror-symmetric part, and with the flow in all of it: see the next section. The space is built from the zeros. That the Weil form, which is defined from the primes, is its norm is the content.
 
 ## The windows are dense
 
@@ -143,6 +144,19 @@ So both sides are on one space. The returns are the closed orbits of the flow, a
 - **With the flow, in everything** (**`cyclic`**). The flow takes `e_ρ + e_ρ̄` to `e^{iγt} e_ρ + e^{−iγt} e_ρ̄`, and at `t = π/(2γ)` the two separate the zero from its mirror. So the windows and their images under the flow are dense in the whole space.
 
 So the Hilbert space of `Eigen.lean` is the flow-invariant completion of the Weil form on windows: nothing in it is put there by hand.
+
+## The flow is the translation
+
+**Proved** (`Translate.lean`), from the same proved RH.
+
+The flow was defined on the side of the zeros, because windows are even and their translates are not. Drop the evenness. A *test function* is any smooth function of compact support on the line. It goes to the family of its Fourier values at the zeros, `√m_ρ ∫ f(w) e^{iγ_ρ w} dw` (`toF`). These are square-summable, by the decay of a Schwartz function's transform and `Σ m_ρ/|ρ|² < ∞`.
+
+- **`toF_translate`**: translating a test function by `t` along the line is the flow for the time `t`: `toF(f(· − t)) = flow t (toF f)`.
+- **`toF_window`**: on windows `toF` is `toH`, so its squared norm there is the Weil form (`norm_sq_toF_window`).
+- **`norm_toF_translate`**: the extended form does not see where on the line a function sits.
+- **`translates_dense`**: the translates of the windows are dense in the Hilbert space of the zeros.
+
+So the flow whose eigenvalues are the zeros (`eigen_iff`) is the translation of the line of `ℤ` (`line_flow`), acting on functions on it. The Hilbert space is the completion of the windows under those translations.
 
 ## What it connects
 
@@ -163,7 +177,6 @@ The last two rows are readings, not consequences of the map. The theorems named 
 - **Assumed:** that the closed loops of constantterm/gln's flow are the primes (`OrbitSystem`). It is a theorem of their repository (`fieldOfIntegers`) and not one of the 29 statements that were checked. Everything about the scaling flow, the seats and the turns holds without it, with the primes themselves as the loops.
 - **Easy, given the lengths:** two loops of the same length always have a map that keeps time. What had to be proved is that the scaling flow has these loops and no others, that the map is forced, and that a leg is a turn.
 - **Missing: the rest of their curve.** Their `A(t)` lives in a continuous geometry and has more in it than its loops. The map starts from the loops, and says nothing of the rest.
-- **Missing: the flow as a translation.** The windows generate the space under the flow (`cyclic`), but the flow is defined on the side of the zeros; that on windows it is the line's translation is not shown, since windows are even and their translates are not.
 - **Missing: what `x ℤ[1/6]` is on the other side.** The orbits that come back without closing have no counterpart named in constantterm/gln's curve.
 - **Missing: the waves.** The map does not carry a wave from the surface to the loops.
 - It says nothing about the mass gap.

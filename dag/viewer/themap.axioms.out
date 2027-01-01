@@ -9,6 +9,7 @@
 -- module Vendor/Whole/Dec31/MeetIntegers/OneSpace.lean 5b9d926a120f2080
 -- module Vendor/Whole/Dec31/MeetIntegers/Orbits.lean ce423411e5114cc7
 -- module Vendor/Whole/Dec31/MeetIntegers/Scaling.lean 187b9c2c90d5956a
+-- module Vendor/Whole/Dec31/MeetIntegers/Translate.lean ce084b1c61e85c37
 -- module Vendor/Whole/Dec31/MeetIntegers/Winding.lean 015a006ea455f9ba
 'RH.MeetIntegers.mem_per' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.closed_away' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -64,10 +65,18 @@
 'RH.MeetIntegers.dense_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.not_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.fr_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.fr_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.toF_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.fr_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.toF_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.norm_sq_toF_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.norm_toF_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.translates_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.orbits_and_tones' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.degree_eq_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.primeMeasure_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.turn_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.meetLen_eq_polar_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DistinctWaves.distinct_waves_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 33528 MB, largest Lean process 6187 MB, 27 s compiling, done
+memguard: lowest available 14977 MB, largest Lean process 6119 MB, 5 s compiling, done

@@ -17980,6 +17980,22 @@ Tom, 2026-12-31: "do the collatz".
 
 **Not here.** That no nontrivial cycle exists; nothing here rules one out. The rank of these epochs.
 
+## 698. The flow is the translation of the line, 2026-12-31
+
+Tom, 2026-12-31: "make the flow the line's translation".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Translate.lean`, standard axioms; the proved RH as in §678.
+
+**Used by name.** `toH`, `flow`, `norm_flow` (§678); `prof`, `prof_summable`, `cyclic`, `flowL` (§687); Mathlib's `SchwartzMap.decay`, `Real.fourier_real_eq_integral_exp_smul`, `integral_sub_right_eq_self`.
+
+**The statement.** `IsTest`: smooth with compact support. `fr f γ = ∫ f(w) e^{iγw} dw`; `fr_decay`; `toF`: `(√m_ρ fr f(γ_ρ))_ρ ∈ ℓ²`. `toF_translate`: `toF (f(· − t)) = flow t (toF f)`. `fr_even`, `toF_window`: on windows `toF = toH`; `norm_sq_toF_window`. `norm_toF_translate`. `translates_dense`: the span of the translates of the windows is dense.
+
+**What it teaches.** The flow with the zeros as eigenvalues is the translation of the line of `ℤ` (§663) on functions on it. The evenness of windows was the only obstacle; the Weil form extends to all test functions as `‖toF f‖²` and is translation invariant.
+
+**Triviality.** Translation multiplies Fourier values by a phase; the content is the square-summability over the zeros and the density.
+
+**Not here.** That `‖toF f‖²` is the Weil form of an explicit geometric side for non-even `f` (it is, by the explicit formula for non-even functions, not restated here). The gap does not move.
+
 ## 701. The node's turns at all five silent levels: `24, 12, 6, 4, 2`, 2026-12-31
 
 Tom, 2026-12-31: "Prove it" (the unit counts at `5` and `13`).

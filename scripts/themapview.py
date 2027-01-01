@@ -19,6 +19,7 @@ CITED = [(M + 'Scaling', ['mem_per', 'closed_away', 'closed_iff']),
          (M + 'OneSpace', ['mem_line_pos', 'note_flow', 'note_lineSum', 'lineSum_poisson', 'lineSum_small', 'note_lineSum_all', 'notes_kill_iff', 'one_space']),
          (M + 'Eigen', ['norm_sq_toH', 'weilForm_definite', 'norm_flow', 'flow_add', 'eigen_single', 'eigen_iff']),
          (M + 'Dense', ['toH_reflect', 'cos_wide', 'pair_mem', 'dense_even', 'not_dense', 'cyclic']),
+         (M + 'Translate', ['fr_translate', 'fr_decay', 'toF_translate', 'fr_even', 'toF_window', 'norm_sq_toF_window', 'norm_toF_translate', 'translates_dense']),
          (M + 'Orbits', ['orbits_and_tones']), (M + 'Legs', ['degree_eq_length', 'primeMeasure_at_prime']), (M + 'Crossing', ['turn_weight', 'meetLen_eq_polar_unconditional']),
          ('Dec31/DistinctWaves/Waves', ['distinct_waves_independent'])]
 
@@ -36,6 +37,7 @@ BODY = N.STORY + r'''
   <b>One space, no hypothesis:</b> on functions on the points of the flow, the loops are the Euler factors of the line’s function, and the notes it loses are exactly the zeros.
   <b>From the proved RH:</b> the Weil form is the squared norm of a Hilbert space, positive definite on windows, and a unitary flow there has exactly the zeros as eigenvalues.
   <b>The windows:</b> dense in the mirror-symmetric part of that space, not in all of it, and with the flow dense in all of it.
+  <b>The flow:</b> it is the translation of the line, acting on all test functions.
   <b>Not here:</b> the rest of their curve beyond its loops; anything about the mass gap.</p>
 </section>
 
@@ -140,7 +142,7 @@ BODY = N.STORY + r'''
   <div class="story">
   <p>Now let time act by turning the coordinate of each zero <span class="mono">½ + iγ</span> by <span class="mono">e^{iγt}</span>. Lengths are kept ({{norm_flow}}), and doing it twice is doing it once for the sum of the times ({{flow_add}}). The coordinate of a zero is turned and nothing else happens to it ({{eigen_single}}). There are no other eigenvectors: <b>the eigenvalues of the flow are exactly the zeros</b> ({{eigen_iff}}).</p>
   </div>
-  <p class="note"><b>Where RH enters:</b> every zero is ½ + iγ with γ real, so each term of the Weil form is a square, so the form is a length. Weil’s criterion goes the other way, from the length to RH. <b>How much of the space the windows fill</b> is the next section. <b>Not shown:</b> that the flow is the line’s translation on windows. Windows are even and their translates are not, so the flow is defined on the side of the zeros.</p>
+  <p class="note"><b>Where RH enters:</b> every zero is ½ + iγ with γ real, so each term of the Weil form is a square, so the form is a length. Weil’s criterion goes the other way, from the length to RH. <b>How much of the space the windows fill</b> is the next section, and <b>that the flow is the line’s translation</b> the one after.</p>
 </section>
 
 <section id="den-s">
@@ -152,6 +154,17 @@ BODY = N.STORY + r'''
   <div class="fig"><div class="controls"><label>zero <select id="dz"></select></label><label>L <input type="range" id="dl" min="0" max="3" step="0.01" value="0.5"></label></div><div class="chart"><div id="den"></div></div>
   <p class="cap2">The transform of the wide window, (ψ̂(L(τ−γ)) + ψ̂(L(τ+γ)))/2, against τ, with its value at each of the first thirty zeros as a bar (only τ > 0 is drawn; the mirror side is the same). L runs from 1 to 1000.</p><div class="card"><div class="kv" id="denf"></div></div></div>
   <div class="story"><p>And the flow reaches the rest. It turns a zero and its mirror in opposite directions, so after a quarter turn it has separated them. <b>The windows and their images under the flow fill the whole space</b> ({{cyclic}}). The Hilbert space of the zeros is the completion of the Weil form, made invariant under the flow. Nothing in it was put there by hand.</p></div>
+</section>
+
+<section id="tr-s">
+  <h2>The flow is the translation</h2>
+  <div class="story">
+  <p>The flow above turns the coordinate of each zero. It was defined there, on the side of the zeros, because windows are even and a window moved along the line is no longer even. So drop the evenness. Take any smooth bump <span class="mono">f</span> on the line and record, at each zero, <span class="mono">∫ f(w) e^{iγw} dw</span>. That is again a vector of the same space ({{fr_decay}}), and on even bumps it is the one we had ({{fr_even}}, {{toF_window}}).</p>
+  <p>Now slide <span class="mono">f</span> along the line by <span class="mono">t</span>. Each coordinate is multiplied by <span class="mono">e^{iγt}</span> ({{fr_translate}}). <b>Sliding along the line is the flow</b> ({{toF_translate}}). Its length does not change ({{norm_toF_translate}}), and the slid windows fill the space ({{translates_dense}}).</p>
+  </div>
+  <div class="fig"><div class="controls"><label>slide t <input type="range" id="tt" min="-1.5" max="1.5" step="0.005" value="0"></label></div><div class="chart"><div id="tr"></div></div>
+  <p class="cap2">Left: a bump that is not even, slid by t along the line. Right: its coordinates at the first ten zeros, as arrows, computed from the slid bump by numerical integration. Each arrow is drawn at a fixed length, since its length does not change as the bump slides; what the slider moves is its direction, turning at the rate γ of its zero.</p></div>
+  <div class="story"><p>So the flow whose eigenvalues are the zeros is the translation of the line of <span class="mono">ℤ</span>, the same line that lies over every loop, acting on functions on it. The circle closes: the loops are the primes, the line is <span class="mono">ℤ</span>, and its translations have the zeros as their notes.</p></div>
 </section>
 
 <section id="con-s">
@@ -263,19 +276,25 @@ function drawDen(){ const k = +$('dz').value, g0 = ZZ[k], L = 10 ** +$('dl').val
   svg('den', W, H, 'the transform of a wide window concentrating on one zero', g + txt(X(g0), Y(0) + 24, 'γ', 'text-anchor="middle"'));
   kv('denf', [['L', num(L, 4)], ['coordinate at the chosen zero', num(Kf(g0), 4)], ['sum of squares at the other 29', num(rest, 6)]]); }
 
+function drawTr(){ const t = +$('tt').value, W = 760, H = 330, f = u => { const a = (u - .1) / .12; return Math.abs(a) < 1 ? Math.exp(-1 / (1 - a * a)) * (1 + .8 * a) : 0; }, M = 1200, X1 = u => 30 + 250 * (u + 2) / 4, Y1 = v => 250 - 150 * v; let g = `<line x1="30" x2="280" y1="250" y2="250" stroke="var(--line)"/>`, P = [];
+  for (let i = 0; i <= 300; i++){ const u = -2 + 4 * i / 300; P.push([u, f(u - t)]); } g += `<path d="${line(P, X1, Y1)}" fill="none" stroke="var(--s1)" stroke-width="2"/>` + txt(155, 285, 'f slid by t', 'text-anchor="middle"');
+  ZZ.slice(0, 10).forEach((y, i) => { let re = 0, im = 0; for (let j = 0; j < M; j++){ const w = -2 + (j + .5) * 4 / M, v = f(w - t); re += v * Math.cos(y * w); im += v * Math.sin(y * w); } re *= 4 / M; im *= 4 / M; const mod = Math.hypot(re, im) || 1;
+    const cx = 330 + 44 * (i % 5) * 2, cy = i < 5 ? 95 : 230, s = 36 / mod; g += `<circle cx="${cx}" cy="${cy}" r="40" fill="none" stroke="var(--line)"/><line x1="${cx}" y1="${cy}" x2="${f1(cx + s * re)}" y2="${f1(cy - s * im)}" stroke="var(--s2)" stroke-width="2.5"/><circle cx="${f1(cx + s * re)}" cy="${f1(cy - s * im)}" r="3" fill="var(--s2)"/>` + txt(cx, cy + 56, 'γ = ' + num(y, 1), 'text-anchor="middle"'); });
+  svg('tr', W, H, 'a bump slid along the line and its coordinates at the zeros turning', g); }
+
 const run = (id, to, f) => { const e = $(id); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 2600); e.value = u * to; f(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
-$('ox').addEventListener('input', drawOne); ['dz', 'dl'].forEach(i => $(i).addEventListener('input', drawDen)); ['ew', 'et'].forEach(i => $(i).addEventListener('input', drawEig)); $('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
+$('ox').addEventListener('input', drawOne); $('tt').addEventListener('input', drawTr); ['dz', 'dl'].forEach(i => $(i).addEventListener('input', drawDen)); ['ew', 'et'].forEach(i => $(i).addEventListener('input', drawEig)); $('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
 $('lt').addEventListener('input', drawOver); $('zn').addEventListener('input', drawZer); $('lgo').addEventListener('click', () => { const e = $('lt'); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 20000); e.value = 60 * u; drawOver(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); });
 ['fp', 'ft'].forEach(i => $(i).addEventListener('input', drawComb)); ['gp', 'gt'].forEach(i => $(i).addEventListener('input', drawLeg)); $('hs').addEventListener('change', drawDials); $('cp').addEventListener('input', drawHub);
 $('fgo').addEventListener('click', () => run('ft', 1, drawComb)); $('ggo').addEventListener('click', () => run('gt', 2, drawLeg));
-drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes(); drawOne(); drawEig(); drawDen();
+drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes(); drawOne(); drawEig(); drawDen(); drawTr();
 '''
 
 
 def main():
     B = lambda f, h: N.block(N.path_of(M + f), h)
     code = {'__FLOW__': B('Scaling', 'def flow'), '__GEN__': B('Scaling', 'def gen'), '__CL__': B('Scaling', 'def Closed'), '__CI__': N.statement(N.path_of(M + 'Scaling'), 'theorem closed_iff'), '__MAP__': B('Map', 'def map')}
-    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('eig-s', 'Eigenvalues'), ('den-s', 'Dense'), ('con-s', 'What it connects'),
+    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('eig-s', 'Eigenvalues'), ('den-s', 'Dense'), ('tr-s', 'Translation'), ('con-s', 'What it connects'),
             ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
