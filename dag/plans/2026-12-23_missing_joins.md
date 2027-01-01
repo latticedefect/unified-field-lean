@@ -21243,6 +21243,22 @@ another Frobenius endomorphism, and the `q² + 1` points of the line are shared 
 **Not here.** Fields of odd degree over the prime field (the P2M bound is for `q²`; AxiomWeil's twisted zeta covers every `q`, in scheme form);
 the passage from `{W : ψ^*W = τW}` to the points `t = c` with Frobenius class `τ`; the genus of the family's cover; the lines of step 3.
 
+## 873. Interference joined to the older work: a prime's density, a Hecke value and the Frobenius readout are fringes, 2027-01-01
+
+Tom: "now stitch the rest of the older work to the newer stuff / wave cancelingation", "interferences". `Vendor/Whole/Jan01/InterferenceStitch/{Returns, Satake, Readout, Frobenius}.lean`, `RH.InterferenceStitch`, standard axioms, no `sorry`, built.
+
+**What was there.** One law of interference (`RH.SchrodingerJoin.two_ways`, `link_mean`, join 835) and the two bodies' waves in it (join 870). Not in it: the primes' densities (Dec24, Dec28), the Satake pair (`RH.ThesisCh7.pair_min`, Dec30), the readout (`RH.MeasurementFrobenius.readout`, Dec30), which join 835 names and has no theorem on.
+
+**Proved.**
+- `kernel_is_fringes`, **`density_is_fringes`**: a prime's density is `1 − p^(−2σ)` times the strength of the sum over every number of returns `(p^(−σ) e^(iθ))^n`. `bright`, `dark`, `between`, `never_dark`: in step `(1 + r)/(1 − r)`, out of step `(1 − r)/(1 + r)`, never zero. `returns_wash`: over the circle the sum of the strengths is left. `family_does_not_interfere`: the Kohn–Sham density adds strengths.
+- **`wave_is_two_ways`**, `wave_dark_iff`: inside the cone `λ_p² = p + p + 2p cos 2θ_p`, zero exactly when the two phases are opposite. `depth_is_darkness`: the least value of the pair's factor is the share of `4q` that is taken away.
+- **`readout_is_time`**, `kept_iff`: for every `W` the readout is the mean over time of the state under the clock that turns the two outcomes against each other. `monitor_is_visibility`: `monitor W r` multiplies the cross block by `r`. `odd_is_dark`: a mode odd under a swap is zero at a fixed cell and keeps its energy when that cell is opened.
+- **`frobenius_keeps_iff_monster`**: with Frobenius on the supersingular curves for the clock, every state is its own mean over time exactly when `p` divides the Monster's order (Ogg).
+
+**Triviality.** The geometric series, `(2√q cos θ)²`, and a product written out; the content of the last is Ogg's theorem. New is that one law reads them.
+
+**Not here.** That `five_interference` (Collatz at the prime 5) is of this kind: its phases are in `𝔽₅`, where there is no strength. The cancellation in the sums of `RH.TowerCancellation`. Older folders still without a user: `dag/plans/2027-01-01_unused_older_folders.md`.
+
 ## 875. The seven colours of the plane are the seven points of the Fano plane, 2027-01-01
 
 Tom: "we now know the Hadwiger–Nelson problem requires 7 colours we use 7 how can we solve this". `Vendor/Whole/Jan01/PlaneSeven/{Seven, Wheel, Curvature, Closing, Joins, Frustration, Loop, Maximal, TwoLoops, CellCurve, WilsonValues, CubeShadow, Stairs, Winding, Holonomy, TwoFrobenius, FrobeniusShtuka}.lean`, `RH.PlaneSeven`, standard axioms, no `sorry`, built.
@@ -21922,3 +21938,19 @@ the splitting.
 the Riemann hypothesis for `ζ_K` through von Koch.
 
 **Not here.** The charged quotient's continuation left of `½`, and `H` as a product of Artin `L`-functions for non-abelian `K`.
+
+## 908. FreeString, BetterGauge and ExactRipple joined: what is left on the circle of tables is light, its waves fade as light, and the light in ripples is their washed fringes, 2027-01-01
+
+Tom: "stitch FreeString, BetterGauge and ExactRipple next". `Vendor/Whole/Jan01/StringStitch/{RingLight, StringRipples, RippleFringes}.lean`, `RH.StringStitch`, standard axioms, no `sorry`, built.
+
+**What was there.** Three folders that no later folder imported: the circle of tables as a free string and its light (`light_on_tables`), the lazy step that smooths (`RH.BetterGauge.dif_lz`, `lz_small`), ripples of any symmetric coupling (`RH.ExactRipple.forced_le`, `ripples_become_light`). From 1 January: `RH.SchrodingerJoin.fringes_wash`, `RH.ShrinkingPair.virial`.
+
+**Proved.**
+- **`ring_is_lazy`**: the step of the circle of tables is BetterGauge's lazy step. So `light_is_left`: after `n` steps every table is within `2N‖c‖/√(n + 1)` of the mean, which is light. `twist_kills`: if going round once multiplies by any `ω ≠ 1`, nothing is left; `lz_small` is `ω = −1`.
+- **`string_fades_as_light`**: the waves of the string of `N` tables in the time of the Gowdy universe have the energy of light up to `3 e^t δ v`; `N` and the strength are not in the bound. `shortest_is_top`: the shortest ripple is a wave of the string with `3 ≤ ν² ≤ 4`, and no wave has more than `4`.
+- **`one_virial`**: the second derivative of the size is `4K − 2nV`, `n = 2` for the string's bonds and `n = −1` for stars.
+- **`ripple_is_two_ways`**, `light_is_washed`: the energy of the plane ripple is two waves of strength `½` that turn against each other, and its mean over a long stretch is the energy of the stream of light.
+
+**Triviality.** Each is a theorem of one folder at the object of another; `light_is_left` is mixing on a circle and the virial law is the product rule.
+
+**Not here.** The quantum states of the string in the Gowdy time. The twisted box of `SU(N)`, `N ≥ 3`: `twist_kills` has the root, not the steps of that box. `frame_lintegral` and the lowest wave (`Frame.lean`, `Near.lean`) with the work of January: nothing found that they meet.
