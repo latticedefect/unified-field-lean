@@ -329,7 +329,11 @@ them, so what such states follow need not be a vacuum metric (<code>followed_not
 <p class="note"><b>All of Einstein’s vacuum equations.</b> The momentum constraint is a condition on the states. Ask that at every time their energy above the lowest tends to the energy of the metric’s waves, so that they carry no
 ripples the fields do not see, and that their total momentum round the circle tends to zero. Such states follow every Gowdy vacuum metric in the table (<code>everyVacuum_rate</code>), and what they follow is, with some periodic
 <span class="mono">λ</span>, a solution of all of Einstein’s vacuum equations (<code>onlyVacuum_rate</code>). Together, with no hypothesis: <code>rootIIVacuum</code>.</p>
-<p class="note"><b>Open:</b> a fixed <span class="mono">ħ</span>; points that touch the walls; metrics with no symmetry.</p></div>
+<p class="note"><b>Across the walls.</b> The walls of the table are marks of the labels on the torus, and gravity has one set of labels for all of space (<code>RH.LatticeWork.axes_fixed</code>). Take the lattice whose points are relabelled
+together, and not each by itself. On as many points as before it follows every periodic Gowdy vacuum metric, whatever walls it crosses, as long as at no time a relabelling leaves the whole universe as it is
+(<code>RH.GravityLaw.UnfoldedLimit.everySolutionU</code>, <code>unfolded_follows</code>, no hypothesis). One that crosses the wall <span class="mono">|z| = 1</span> is worked out (<code>wavy_followed</code>). Not proved on this lattice: a bound on the
+energy of the states, and the converse, that what is followed solves the equations.</p>
+<p class="note"><b>Open:</b> the converse across the walls; universes that lie wholly on one wall at some time; a fixed <span class="mono">ħ</span>; metrics with no symmetry.</p></div>
 </section>
 
 <section id="continuum"><h2>The continuum of points, proved</h2>
