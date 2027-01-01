@@ -336,13 +336,14 @@ this light as the source (<code>RH.RipplesLight.rootII_light</code>, no hypothes
 (<code>RH.UniverseMix.orthogonal</code>, <code>superposition</code>, <code>rootII_mix</code>). Which universe is found is not said.</p>
 <p class="note"><b>Across the walls.</b> The walls of the table are marks of the labels on the torus, and gravity has one set of labels for all of space (<code>RH.LatticeWork.axes_fixed</code>). Take the lattice whose points are relabelled
 together, and not each by itself. On as many points as before it follows every periodic Gowdy vacuum metric, whatever walls it crosses, as long as at no time a relabelling leaves the whole universe as it is
-(<code>RH.GravityLaw.UnfoldedLimit.everySolutionU</code>, <code>unfolded_follows</code>, no hypothesis). One that crosses the wall <span class="mono">|z| = 1</span> is worked out (<code>wavy_followed</code>). Not proved on this lattice: a bound on the
-energy of the states, and the converse, that what is followed solves the equations.</p>
+(<code>RH.GravityLaw.UnfoldedLimit.everySolutionU</code>, <code>unfolded_follows</code>, no hypothesis). One that crosses the wall <span class="mono">|z| = 1</span> is worked out (<code>wavy_followed</code>).</p>
+<p class="note"><b>And back.</b> The states that do this have bounded energy. Turn the question round, and ask what such states can follow: every periodic metric they follow solves Einstein’s equations for its two waves, whatever walls it crosses, if no open piece of space and time lies on them. Both halves together are one theorem
+(<code>RH.GravityLaw.UnfoldedOnly.rootIIUnfolded</code>, no hypothesis), and the universe drawn below is in both (<code>wavy_both</code>). So the walls were never in the way of gravity. They were in the way of the first proof, which gave every point of space its own labels.</p>
 <div class="wavy"><div><svg id="wavy1" viewBox="0 0 430 430" role="img" aria-label="the shapes of a universe crossing the copies of the table"></svg><p class="note"><b>On the labels.</b> The shapes of one vacuum universe, round its circle, at one time: the line
 <span class="mono">x = ¼</span>, <span class="mono">log y = τ − m(τ) cos θ</span> (<code>wavyPt_im</code>). The thin lines are walls; each colour change is a wall crossed.</p></div>
 <div><svg id="wavy2" viewBox="0 0 430 430" role="img" aria-label="the same universe folded into one copy of the table"></svg><p class="note"><b>Without the labels.</b> The same shapes folded into one copy of the table: at each wall the line turns back. Nothing happens to the universe there; only its name changes.</p></div></div>
 <div class="ctl"><label>time τ <input id="wavyt" type="range" min="0" max="1" step="0.01" value="0.3"></label><span class="mono" id="wavyo"></span></div>
-<p class="note"><b>Open:</b> the converse across the walls; universes that lie wholly on one wall at some time; a fixed <span class="mono">ħ</span>; metrics with no symmetry.</p></div>
+<p class="note"><b>Open:</b> universes that lie along a wall; the momentum constraint for those that cross one; a fixed <span class="mono">ħ</span>; metrics with no symmetry.</p></div>
 </section>
 
 <section id="continuum"><h2>The continuum of points, proved</h2>

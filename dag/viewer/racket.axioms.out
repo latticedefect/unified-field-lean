@@ -10,6 +10,7 @@
 -- module Vendor/Whole/Dec31/SpinningTop/Root.lean 0dce4489455ba237
 -- module Vendor/Whole/Dec31/SpinningTop/Row.lean 7d0a7968665480b0
 -- module Vendor/Whole/Dec31/SpinningTop/Top.lean 249219442a816514
+-- module Vendor/Whole/Dec31/SpinningTop/UnequalTops.lean 521f720424adff41
 -- module Vendor/Whole/Dec31/SpinningTop/Universe.lean 43732dd3122397b8
 'RH.SpinningTop.legs_add' depends on axioms: [propext, Quot.sound]
 'RH.SpinningTop.on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -45,7 +46,14 @@
 'RH.SpinningTop.Qubit.ising_two_spins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.coupled_leeYang' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.boltzmann_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.free_is_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.energy_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.casimir_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.halfTurn_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.flip_reverses_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.axisym_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.axisym_controlled_halfTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.racket_circuit_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.racket_no_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.Qubit.two_rackets_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 25314 MB, largest Lean process 15823 MB, 59 s compiling, done
+memguard: lowest available 7637 MB, largest Lean process 12332 MB, 349 s compiling, done
