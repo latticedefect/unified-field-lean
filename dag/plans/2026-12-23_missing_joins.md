@@ -19246,3 +19246,20 @@ What it teaches: the chain's "quantisation is topology" is a theorem about one c
 idempotent, committing to one sector, exactly when the windings are integers; with a single-valued phase it keeps the Born weights and erases
 every coherence between windings, and with a fractional winding it only blurs. The same condition, `e^{iΦ} = 1`, is Dirac's for the flux, and a
 flux that fails it is the vortex of the ways. The Frobenius readout is its `ℤ/2` case. LIVE_PROOF §§1–4 unchanged.
+
+## 780. From level `M` to level `N`: the zeros in the strip do not change, and the level spaces embed with their flows, toward `Ẑ^× = lim (ℤ/N)ˣ`, 2027-01-01
+
+Tom, 2027-01-01: "keep going on gln".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LevelMaps.lean` (`RH.MeetIntegers.LevelMaps`), standard axioms, no hypothesis.
+
+**Used by name.** `HN`, `Pt`, `act`, `phase` (LevelSpace); `Zc`, `ordc` (DirichletZeros); Mathlib's `LFunction_changeLevel`, `changeLevel_injective`, `changeLevel_eq_cast_of_dvd`, `ZMod.unitsMap`, `norm_natCast_cpow_of_pos`.
+
+**The argument.** gln's compact part `Flow.ker` is `Ẑ^×` for the idèle class group of `ℚ`, a limit of the `(ℤ/N)ˣ`:
+- `factor_ne_zero`: for `Re s > 0`, `1 − χ(p) p^{−s} ≠ 0`, because `|χ(p) p^{−s}| ≤ p^{−Re s} < 1`;
+- `zero_changeLevel_iff`: so in the strip the lift of `χ` to level `N` has the same zeros;
+- `emb`: the level-`M` space is isometric to part of the level-`N` space (`norm_emb`), and the flow of `ℝ × (ℤ/N)ˣ` there is the flow of `ℝ × (ℤ/M)ˣ` through `(ℤ/N)ˣ → (ℤ/M)ˣ` (`act_emb`).
+
+So the level spaces form a directed system of unitary flows.
+
+**Not here.** The limit space itself over `Ẑ^×`, and multiplicities.
