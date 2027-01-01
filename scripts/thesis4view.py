@@ -159,7 +159,7 @@ BODY = r'''
   <h2>Where this stands</h2>
   <p class="big">What you moved on this page is proved. The edges meet at <span class="mono">1/√5</span> only in eight dimensions. The 240 sit in fifteen frames with four neighbours in every other. The nearest neighbours change over at <span class="mono">1/φ</span>. The fold has two lengths at <span class="mono">φ</span>. The golden tones are in the table and survive the stripping.</p>
   <p class="big">That these are one thing, and that the thing is space, is the chapter’s idea. What it still owes is one law of motion that makes the cell, the squeeze and the table work together.</p>
-  <p class="big">Next: <a href="thesis5.html">chapter 5</a>, where the table of fifteen takes over, and <a href="runaway.html">chapter 6</a>, where it gives a number you can look up.</p>
+  <p class="big">Next: <a href="thesis5.html">chapter 5</a>, where the table of fifteen takes over, and <a href="thesis6.html">chapter 6</a>, where it gives a number you can look up.</p>
 </section>
 <section id="thm-s">
   <h2>The theorems on this page</h2>

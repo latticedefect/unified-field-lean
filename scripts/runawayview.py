@@ -44,7 +44,7 @@ BODY = r'''
 </section>
 <section id="num-s">
   <h2>The runaway’s number</h2>
-  <p class="big">Set the pull to 122. The network chooses it. The trace of its step at 64 is <span class="mono">144</span>. Take off <span class="mono">7</span>, another of its invariants, and that is 137. Take off one more for each of the fifteen tones. The runaway comes to rest at</p>
+  <p class="big">Set the pull to 122. The network chooses it, as <a href="thesis6.html">chapter 6</a> tells. The trace of its step at 64 is <span class="mono">144</span>. Take off <span class="mono">7</span>, another of its invariants, and that is 137. Take off one more for each of the fifteen tones. The runaway comes to rest at</p>
   <p class="eq">137.0318670267255…</p>
   <p class="big">({{geometry_fixed_point}}). It is no fraction, and no root of a fraction either. It solves one equation with whole-number coefficients, of degree sixteen, and none of any smaller degree ({{geometry_degree}}). Its fifteen fellow roots are the prisoners.</p>
   <p class="big">The number that sets the strength of light on matter, turned upside down, is measured to be 137.035999084. From fifteen curves and the steps between them, the runaway is there to three parts in a hundred thousand.</p>
