@@ -16860,6 +16860,7 @@ import Vendor.Whole.Dec31.ThesisCh10.Clifford
 import Vendor.Whole.Dec31.ThesisCh10.Ihara
 import Vendor.Whole.Dec31.ThesisCh10.Action
 import Vendor.Whole.Dec31.ThesisCh10.Continuum
+import Vendor.Whole.Dec31.ThesisCh10.Spacetime
 import Vendor.Whole.Dec31.ThesisCh10.Axioms
 import Vendor.Whole.Dec31.PrimePlaquette.PrimePlaquette
 import Vendor.Whole.Dec31.UniverseMix.UniverseMix

@@ -3,6 +3,7 @@ import Vendor.Whole.Dec31.ThesisCh10.Clifford
 import Vendor.Whole.Dec31.ThesisCh10.Ihara
 import Vendor.Whole.Dec31.ThesisCh10.Action
 import Vendor.Whole.Dec31.ThesisCh10.Continuum
+import Vendor.Whole.Dec31.ThesisCh10.Spacetime
 
 /-! # Thesis chapter 10 (September text): the axioms of the main theorems. Work list
 `dag/plans/2027-01-01_thesis_ch10_lean_todo.md`. -/
@@ -79,3 +80,12 @@ import Vendor.Whole.Dec31.ThesisCh10.Continuum
 #print axioms RH.ThesisCh10.Continuum.cubicA_lipschitz
 #print axioms RH.ThesisCh10.Continuum.cubic_rate
 #print axioms RH.ThesisCh10.Continuum.cubic_limit
+#print axioms RH.ThesisCh10.Spacetime.fcc_is_space
+#print axioms RH.ThesisCh10.Spacetime.ways_two
+#print axioms RH.ThesisCh10.Spacetime.ways_four
+#print axioms RH.ThesisCh10.Spacetime.fcc_not_design
+#print axioms RH.ThesisCh10.Spacetime.symbol4_rate
+#print axioms RH.ThesisCh10.Spacetime.symbol4_limit
+#print axioms RH.ThesisCh10.Spacetime.cubic4_rate
+#print axioms RH.ThesisCh10.Spacetime.cubic4_limit
+#print axioms RH.ThesisCh10.Spacetime.lattice_lagrangian

@@ -11,11 +11,11 @@ The tree's earlier chapter-10 work: `Vendor/Whole/Dec30/ThesisDirac/` (12-30, fr
 **Speculative.** Every α, mass, coupling, cosmological fraction, Z-pole and `g_A` reading of this chapter is speculative (Tom 2026-12-29) and [out]; so is every identification of a walk count with a Lagrangian term. What is built is the exact algebra the chapter stands on.
 
 Marks: **[done]** built in `Vendor/Whole/Dec31/ThesisCh10/` with standard axioms, or joined to the tree's theorem by name · **[L]** an exact statement · **[D]** a derivation · **[out]** identification, numerics, speculative or cross-reference · **[fix]** the chapter is wrong here; the corrected statement is given.
-Files: `Action.lean` (Ac), `Ihara.lean` (Ih), `Colour.lean` (Co), `Clifford.lean` (Cl), `Continuum.lean`, `Axioms.lean`.
+Files: `Action.lean` (Ac), `Ihara.lean` (Ih), `Colour.lean` (Co), `Clifford.lean` (Cl), `Continuum.lean`, `Spacetime.lean`, `Axioms.lean`.
 
 ## Status (2027-01-01)
 
-Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the rest joined to the tree by name; 72 `#print axioms` in `Axioms.lean`, all standard; builds of `Colour`, `Clifford`, `Ihara`, `Action`, `Continuum`, `Axioms` passed), **14 corrections** to the chapter (items 19, 22, 49, 59, 64, 72, 75, 96, 100, 114, 119, 133 and the chapter's own 36, 160), the rest [out] (speculative readings, identifications, numerics, Sage-only Lie closures). Joins record §781.
+Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the rest joined to the tree by name; 81 `#print axioms` in `Axioms.lean`, all standard; builds of `Colour`, `Clifford`, `Ihara`, `Action`, `Continuum`, `Spacetime`, `Axioms` passed), **14 corrections** to the chapter (items 19, 22, 49, 59, 64, 72, 75, 96, 100, 114, 119, 133 and the chapter's own 36, 160), the rest [out] (speculative readings, identifications, numerics, Sage-only Lie closures). Joins record §781.
 **New, beyond the chapter:** the saddle of `Γ_eff` is unique on `(3, ∞)` (`saddle_exists_unique`), so "the unique fixed point" is a theorem and not a reading; the Gamma-function integral is exact (`gamma_integral`); the colouring behind §10.1.6 and §10.4.2 is identified.
 **Open in the chapter and here:** the Lie closures `gl(15)`, `gl(13)`, `sl(2)` (items 86, 89; Sage only); the colour quartet and the level 107 (item 149; needs `B₂(347)`, `B₂(359)`, `B₂(107)`); the Eisenstein projection to `C_n` (134); every identification of walk counts with Lagrangian terms (22, 24, 46, 153).
 
@@ -63,7 +63,7 @@ Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the res
 31. [out] Imaginary contour Gaussian integral, convergence. Standard; not built.
 32. [done] [L] The spectral cubic identity `⟨ψ_a, Γ_H(ψ_b, ψ_c)⟩ = ½(μ_b + μ_c − μ_a)C_abc` for `H`-self-adjoint eigenvectors. Ac `cubic_vertex` (from item 27 and self-adjointness).
 33. [done] [L] `A(x, y, z) = 2[p²q² − (p·q)²]` at `(p², q², (p + q)²)`. Ac `gram_numerator` (Euclidean `ℝⁿ`).
-34. [done] [L] **The FCC continuum limit** (the chapter's "the normalized symbol tends to `p²` and the cubic factor tends to this Gram numerator with `O(a²)` artifacts"): `σ_a(k) = (1/4a²)Σ_v(1 − cos(a k·v))` has `0 ≤ |k|² − σ_a(k) ≤ a²|k|⁴/8`; `|A(σ_a p, σ_a q, σ_a(p+q)) − 2(p²q² − (p·q)²)| ≤ 9Rε`, `ε = a²(|p|⁴ + |q|⁴ + |p+q|⁴)/8`; both limits. Continuum `symbol_rate`, `symbol_limit`, `cubic_rate`, `cubic_limit` (with `tight` = tree `RH.ThesisDirac.tight`). [out] the numeric triple `A ≃ −3.8451` on the Brandt graph.
+34. [done] [L] **The FCC continuum limit** (the chapter's "the normalized symbol tends to `p²` and the cubic factor tends to this Gram numerator with `O(a²)` artifacts"): `σ_a(k) = (1/4a²)Σ_v(1 − cos(a k·v))` has `0 ≤ |k|² − σ_a(k) ≤ a²|k|⁴/8`; `|A(σ_a p, σ_a q, σ_a(p+q)) − 2(p²q² − (p·q)²)| ≤ 9Rε`, `ε = a²(|p|⁴ + |q|⁴ + |p+q|⁴)/8`; both limits. Continuum `symbol_rate`, `symbol_limit`, `cubic_rate`, `cubic_limit` (with `tight` = tree `RH.ThesisDirac.tight`). **In four dimensions** on ThesisDirac's 24 ways `±e_μ ± e_ν` (time first), whose time slice is exactly these 12 neighbours (Spacetime `fcc_is_space`): `Σ_v(k·v)⁴ = 12|k|⁴` exactly (`ways_four`, a 4-design; the FCC is not, `fcc_not_design`), `0 ≤ |k|² − σ_a(k) ≤ a²|k|⁴/12` (`symbol4_rate`), the cubic vertex → Gram numerator (`cubic4_rate`, `cubic4_limit`); with Maxwell's energy `12ΣF²` from the 192 corners (tree `RH.ThesisDirac.triangles_are_maxwell`) in one statement, `lattice_lagrangian`. [out] the numeric triple `A ≃ −3.8451` on the Brandt graph.
 35. [out] Nilpotent BRST completion; `J_E` not `I − uB`; open parent theory. The chapter's own caveats.
 
 ## §10.1.4 The Ihara zeta connection
@@ -151,7 +151,7 @@ Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the res
 101. [out] `F'''' > 0`; vacuum stability "a theorem of Deligne". The log terms never go singular for β > 3 (Ac item 3's domain) is what is proved.
 
 ## §10.3.1 The Dirac operator is inter-cell hopping
-102. [done (join)] The hop on the FCC lattice is Dirac's operator; `Σ_v v_i v_j = 8δ_ij`; `E(0) = 12`, `E ≈ 12 − 4|k|²`. tree `RH.ThesisDirac.hop_is_dirac`, `tight`, `light_cone`.
+102. [done (join)] The hop on the FCC lattice is Dirac's operator; `Σ_v v_i v_j = 8δ_ij`; `E(0) = 12`, `E ≈ 12 − 4|k|²`. tree `RH.ThesisDirac.hop_is_dirac`, `tight`, `light_cone`; in four dimensions with the network at every site `RH.ThesisDirac.oneWilson`, `only_light` (one massless wave), `rest_is_zeta` (the Ihara pencil at rest, the same pencil as Ih `bass_change`).
 
 ## §10.3.2 The light cone at a → 0
 103. [done (join)] Light cone; doublers lifted by Wilson's term: tree `RH.ThesisDirac.light_cone`, `zeros_of_hop`, `one_massless_wave`.
@@ -184,7 +184,7 @@ Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the res
 128. [out] "144 − 7 is this rung's cavity minus the next rung's spins". Speculative.
 
 ## §10.4 The field strength from bivectors
-129. [done] [L] `F₁₂ = γ¹γ²` squares to −1, `F₀₃ = γ⁰γ³` to +1, they commute. Cl `field_strengths` (Tom's `F12_sq`, `F03_sq`, `F03_F12_comm`).
+129. [done] [L] `F₁₂ = γ¹γ²` squares to −1, `F₀₃ = γ⁰γ³` to +1, they commute. Cl `field_strengths` (Tom's `F12_sq`, `F03_sq`, `F03_F12_comm`). The field strength's dynamics are in the tree: Maxwell's equations as the massless spin-one field (`RH.DiracTwistor.maxwell_iff`), Maxwell's energy on the spacetime lattice (`RH.ThesisDirac.triangles_are_maxwell`, joined in Spacetime `lattice_lagrangian`).
 130. [out] `F₁₂` is the g−2 coupling; the gauge potential is the colour-cycling connection. Identification.
 
 ## §10.4.1 The magnetic-current correlator
