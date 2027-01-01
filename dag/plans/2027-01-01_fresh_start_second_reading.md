@@ -47,7 +47,7 @@ and NB₆ = 144 = M₄(E₈).
    not the count.
 4. **A point defect in the FCC crystal binds above `V_c = 12/W = 8.924`**, with W = 1.3446607 Watson's FCC integral (note 05:64–77;
    reader A). The note's 10 comes from its finite box. It is the crystal form of `RH.TreeTrapping.bound_state_iff_green`.
-5. **Springs on the jitterbug** (note 05:54–62; reader A). `Σ_{v ∈ P(t)} vᵢvⱼvₖvₗ` has `C₁₁ = 4(1 + t⁴)` and `C₁₂ = C₄₄ = 4t²`, and it
+5. **[built: `RH.JitterbugSprings`, join 894]** **Springs on the jitterbug** (note 05:54–62; reader A). `Σ_{v ∈ P(t)} vᵢvⱼvₖvₗ` has `C₁₁ = 4(1 + t⁴)` and `C₁₂ = C₄₄ = 4t²`, and it
    is isotropic iff `t = φ^{±1}`. Poisson's ratio along an axis is `t²/(1 + t² + t⁴)`: 1/3 at the cuboctahedron, 1/4 at the
    icosahedron. Central springs on a 4-design in `d` dimensions give `1/(d + 1)`, never `1/(d − 1)`. This bears on the derivation
    chain §9.2.5: the FCC crystal with central contacts is not incompressible. Work list line 679 already marks the ν = ½ step
@@ -56,11 +56,11 @@ and NB₆ = 144 = M₄(E₈).
    is `2[p ≡ 2 mod 3] + 2[p ≡ 3 mod 4]` (4 at 167, checked). It comes from `Φ₂(X, 0) = (X − 54000)³`, `Φ₂(X, 1728) = (X − 1728)(X −
    287496)²`, whose differences involve only the primes 2, 3, 5, 7, 11. The tree's `chiralCount` is a lookup table written as a
    definition. Rests on `EntryMult.entry_eq_rootMult`, `phi_eq_phiTwo`, `ssHeckeMatrixC_balance`.
-7. **Strong CP, corrected** (51:1002; reader E). Reflection does not give `θ = 0`. For any bounded `Q` odd under `reflectConfig`:
+7. **[built: `RH.StrongCP`, join 894]** **Strong CP, corrected** (51:1002; reader E). Reflection does not give `θ = 0`. For any bounded `Q` odd under `reflectConfig`:
    `∫Q dμ = 0`, `Z(θ)` is real and even, `Z(θ) ≤ Z(0)`, and the θ-weighted law is reflection-invariant iff `sin(θQ) = 0` a.e., so
    `θ ∈ {0, π}` for integer `Q`. On ym_gap's `wilsonEnergy_reflectConfig` and `measurePreserving_reflectionSplit`. It still needs
    that `R` preserves product Haar. This is item 12 of the derivation-chain work list, sharpened.
-8. **Damour's horizon fluid** (35:450, 984; reader C). From Raychaudhuri `θ′ = κθ − θ²/2 − σ² − 8πT`, with `Σ = −θ/8π` and
+8. **[built: `RH.HorizonFluid`, join 894]** **Damour's horizon fluid** (35:450, 984; reader C). From Raychaudhuri `θ′ = κθ − θ²/2 − σ² − 8πT`, with `Σ = −θ/8π` and
    `P = κ/8π`, the relation `Σ′ + θΣ = −Pθ + ζθ² + 2ησ² + T` holds exactly for `η = 1/16π`, `ζ = −1/16π` and no other constants.
    With `S = A/4` (`entropy_quarter`) this gives `η/s = 1/4π`. Raychaudhuri stays a hypothesis, as in `penrose_focusing`. The tree
    has no viscosity or membrane statement.
@@ -135,6 +135,8 @@ Kept unchanged: 01 night plan, 04, 07, 09 (the letter, not to be sent as written
 
 ## Next
 
-Items 1–3 are built (2027-01-01). Left: 6, 4 and 5 (the mod-12 asymmetry table, the FCC defect threshold, the springs on the
-jitterbug), then 7–10. For item 1, not built: `W` and the weight-4 Brandt matrices as operators (the connecting ideals), and
-the theta span based at the corner orders. For item 2: `Tr B(64)` as `Tr p₆(B(2))` at every level (`ℓ² → ℓ⁶`).
+Built 2027-01-01: items 1–3 (joins 887–889), their joins (891), items 5, 7, 8, the golden test at 431 and, of item 10, genus 14,
+the two 168s and the rank-24 theta series (894). Left: item 6 (the mod-12 table at every `p ≥ 13`), item 4 (the FCC defect
+threshold), item 9 (the sunrise), the rest of item 10, and inside items 1–3 the operator `W` at weight 4, `Tr B(64)` as
+`Tr p₆(B(2))` at every level, and Eichler's mass on the supersingular places at every level
+(`2027-01-01_fresh_start_joins_todo.md`).

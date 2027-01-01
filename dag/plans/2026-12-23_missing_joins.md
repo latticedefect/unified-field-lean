@@ -21588,6 +21588,34 @@ Tom: "degrees above 4, and the twin prime statement over ℤ is what we need to 
 
 **Not here.** `ShortDivisors` from (I) and `LongDivisors` from (II) and Pellet (elementary, next), the assembly of Section 1, and (I), (II) themselves: for these the AxiomWeil port has Weil II (`LAdicSheaf.weightBound`) and the trace formula in every dimension; missing are the bridge from concrete affine varieties to the port's schemes, Lichtman's Betti bound (Lemma 2) and its Lemma 1, and the geometry of the ordered-root cover. The twin prime statement over `ℤ`.
 
+## 891. The joins of 887–889: the trees are the mass (and at every prime level), Mazur's index at 167, the α backbone's 144, and the eleven, 2027-01-01
+
+Tom: "what else and to join" (list `dag/plans/2027-01-01_fresh_start_joins_todo.md`, part A).
+
+**Proved** (standard axioms, no `sorry`, each built through the queue).
+- `Vendor/Whole/Jan01/NetworkTrees/MassTrees.lean`: **`sum_treeCount_eq_cuspDet`**: `Σ_j treeCount B j` is the cusp determinant of
+  `RH.ShtukaMassLaw`; **`trees_eq_const_mul`** (the Markov chain tree theorem): in detailed balance with `m`, the trees toward `j`
+  are `c · m_j`; **`mass_dvd_trees`**, **`massNum_dvd_trees`**: the mass, and the numerator of `Σ 1/|Aut|`, divide the trees
+  (with `cuspDet_eq_const_mul`, `mass_dvd_cuspDet_of_reciprocal`, `massNum_dvd_cuspDet`).
+- `NetworkTrees/EveryLevel.lean`: **`trees_every_level`**: on the tree's network at every prime `p` and every prime `ℓ ≠ p`
+  (`RH.FltInputs.ramanujan_every_level`, no FLT hypothesis), the numerator of `Σ 1/width` divides the number of spanning trees of
+  the `ℓ`-isogeny network.
+- `NetworkTrees/Mazur167.lean`: **`trees_mazur_index`**: the trees at 167 are `1089 · numerator((167 − 1)/12)`, the degree of the
+  photon and the index of the photon lattice (`RH.FillM8.BrandtCert.Eisenstein.mazur167`, `index_photonLattice`);
+  `trees_are_the_mass`.
+- `CavityPrimes/Alpha.lean`: **`alpha_backbone_eichler`**: `RH.AlphaDigits.NB6`, the 144 of `137 = N_{B₆} − b`, is Eichler's sum
+  `eichlerSumP 167 64 = 83/6 + 781/6`, scalar traces plus class numbers; the same 144 at 431.
+- `LevelTheta/Eleven.lean`: **`eleven`**: `h(−167) = 11` as the Fricke-fixed cells, the orders with `√−167`, the eleven
+  independent weight-3 theta series, and `|tr W|` at weights 2 and 4; the `W = −1` part is the golden plane (dimension
+  `(15 − 11)/2 = 2`) at weight 2 and the 26 at weight 4.
+
+**What it teaches.** The cusp determinant the tree uses for its mass laws is a number of trees, so every mass-divides statement
+is a statement about trees: Eichler's and Siegel's masses count spanning trees, and Mazur's Eisenstein index at 167 is the
+trees per `33²`. The α backbone's 144 is not a count of walks but `Tr B(64)`, which is a sum of class numbers.
+
+**Not here.** `Σ 1/width = (p − 1)/12` on the supersingular places at every level (the quaternion side has it,
+`RH.EichlerTrace.mass_formula`), which would put Mazur's numerator into `trees_every_level` at every `p`.
+
 ## 892. Gluons are folded light: an `SU(3)` field with flux is one field of light on a box three times as wide, whose waves meet with a third of a turn, 2027-01-01
 
 Tom: "its folded light", "gluons gluons", "Yes, in Lean". `Vendor/Whole/Jan01/FoldedLight/{Waves, Fold, Boxes, Star, Action, Lights}.lean`, `RH.FoldedLight`, 156 theorems, standard axioms, no `sorry`, no hypothesis. On `RH.CrystalStep` (join 864) by name: `gl`, `wave`, `link_gl`, `wave_primitive`, `fast_slow`.
@@ -21655,6 +21683,44 @@ method, Selberg, Brun, Chen, Green–Tao, Gowers norms, Szemerédi, Matomäki–
 **Not here.** Characteristic 2 (every critical point is a double root of `f'`, the discriminant is a square, transposition inertia is wild). Over the
 integers the conjecture and twin primes (`RH.TwinPrime.TwinPrimeStatement`) stay open; what they need is in `2027-01-01_twin_primes_next.md`.
 
+## 894. fresh_start, part B: a horizon is a viscous fluid, springs are never incompressible, 431 has no golden sector, the two 168s are one, genus 14 over every prime, strong CP from reflection, no rank-24 theta eigenform, 2027-01-01
+
+Tom: "keep going please" (list `dag/plans/2027-01-01_fresh_start_joins_todo.md`, part B, and the ledger items of
+`2027-01-01_fresh_start_second_reading.md`). Each built through the queue, standard axioms, no `sorry`.
+
+- **`HorizonFluid`** (`Vendor/Whole/Jan01/HorizonFluid/`; item 8): **`horizon_fluid`**: Raychaudhuri's equation with surface
+  gravity is the energy balance of a viscous fluid with `η = 1/16π`, `ζ = −1/16π` (Damour); `viscosities_unique`;
+  `focusing_is_fluid` (the tree's `RH.PenroseFocusing.penrose_focusing` is the pressureless case); **`eta_over_s`**: with
+  `RH.LeadJoins.entropy_quarter`, `η/s = 1/4π`.
+- **`JitterbugSprings`** (item 5): `stiff_P`: central springs on `RH.Jitterbug.P t` give `C₁₁ = 4 + 4t⁴`, `C₁₂ = C₄₄ = 4t²`;
+  **`isotropic_iff_design`**: isotropic exactly at the 4-designs (`isDesign_four_iff`, the icosahedron); **`poisson_values`**:
+  `ν = 1/3` at the cuboctahedron, `1/4` at the icosahedron, `0` at the octahedron; **`central_poisson`**,
+  **`central_not_incompressible`**, `ways_poisson`: on any 4-design in `d` dimensions `ν = 1/(d + 1)`, `1/5` on the 24 ways
+  (`RH.ThesisDirac.ways_four`), never the `1/(d − 1)` of `RH.ThesisCh12.Numbers.poisson_incompressible`. The derivation chain's
+  `ν = 1/2` (§9.2.5) needs forces that are not central.
+- **`CavityPrimes/Level431`** (list C.14): `c431`, a good certificate (`RH.FillM8.BrandtCert.Good`) of the network at 431,
+  37 classes, from the supersingular `j` and `Φ₂`; `trace_431`; **`no_golden_431`** (`N·(B² + B − 1) = 387651·1`);
+  `fricke_431` (21 fixed cells, `H(4·431)/2`); **`golden_decides`**: of the two primes with `Tr B(64) = 144`, the golden sector
+  is at 167 (`goldenSector_167`) and not at 431.
+- **`FanoFrames`** (item 10): **`assoc_iff_line`**: three distinct imaginary octonion units associate iff they lie on a Fano
+  line; **`frames`**: `σ ↦ (σ 0, σ 1, σ 3)` is a bijection from the 168 automorphisms (`aut168`) onto the 168 non-associating
+  triples (`assoc_counts`): the two 168s are one.
+- **`GenusFourteen`** (item 10): `roots_quad_le_two`; **`genus_fourteen`**: for every prime `p ≥ 5`, `g(X₀(p)) = 14` iff
+  `p ∈ {167, 173, 181}`, completing `genus_167`, `genus_shortlist`.
+- **`StrongCP`** (item 7; derivation-chain list item 12): **`measurePreserving_reflectConfig`**: time reflection preserves the
+  product Haar measure on ym_gap's lattice (vendored, `Nov17/YmGapNewer`); **`wilson_odd_zero`**: a reflection-odd charge has
+  Wilson mean zero at every coupling; **`wilson_theta_reflects`**: reflection carries the `θ`-weighted law to the `(−θ)`-weighted
+  one; `wilson_partition_real`; **`theta_cp_points`**: the reflection-symmetric `θ` are `πℤ`, so `0` and `π`, not `0` alone.
+- **`ThetaNotEigen`** (item 10): **`not_eigen_rank24`**: no even unimodular lattice of `ℚ²⁴` has `r(2) = (1 + 2¹¹) r(1)`, so no
+  rank-24 theta series is a `T₂` eigenform (with `RH.NiemeierClasses.rL_shell_two24`).
+
+**What it teaches.** Each of these notes had the right object and the wrong conclusion or none: the horizon's fluid has the
+KSS ratio because of the area law's quarter; a lattice of springs is compressible; inversion symmetry allows `θ = π`; and the
+cavity prime 431 fails the golden test that 167 passes.
+
+**Not here.** The mod-12 asymmetry table for every `p ≥ 13` (needs the widths and `Φ₂`'s roots at `j = 0, 1728` on the
+network at every level); the FCC defect threshold (Watson's integral); the sunrise as `X₁(6)`.
+
 ## 896. The photon's `+1` is the primon gas's counterterm: the condensate at the photon's point is the density of species at `s = 1`, 2027-01-01
 
 Tom: "now do the photon's +1".
@@ -21702,3 +21768,37 @@ the curve's own product, whose power of `log x` is the rank.
 **What it is not.** 137 separate waves: in a cell light has 24. They are the patterns that it can carry. That such a count comes out at seven is no rare chance, about one in five, as the small kinds have the dimensions 5, 3, 2 and 2; other targets in the place of light leave out 36, 12, 5 or none (computed).
 
 **Still put in.** One unit for a cell, the same share for each pattern, fifteen that go over by `B₂(167)`, and `δ`.
+
+## 898. The holes of the shtuka are never flat sheets; one spin in six or more dimensions always makes one; four dimensions stop it; a charge takes a pair off Frobenius, 2027-01-01
+
+Tom: "the spiig is the stuchka the blackholes don't like to be a in a flat sheet in higher dimensions only when we go down to a
+newman blackhole does spacetime stop e..g no em, just flat". The spring is the shtuka in his reading of 30 December, proved as
+`RH.FrobeniusAxes.frobenius_axes`: Frobenius at every prime on the photon of rank `D = 2c + 2` is one open hole per spin axis
+and one closed, glued into one Myers–Perry hole with the spins `r/p^{c−k}` (`glued_axes`). `Vendor/Whole/Jan01/HoleSheet/`,
+built through the queue, standard axioms.
+
+- **`form_squares`**: at fixed mass the second derivative of the free energy of a Myers–Perry hole in `D = 2n + 2` with any spins
+  (`RH.HoleDirections.form`) is `∑ᵢ (r² − aᵢ²)/(r² + aᵢ²)² (xᵢ − aᵢ y/r)² + (2n − 1) y²/(2r²)`, `y` the change of the horizon.
+  A plane enters with the sign of `r² − aᵢ²`. **`round_one`**: spins at most the horizon radius, equal or not, give one unstable
+  direction, the size: `count_slow` for all spins.
+- **`frobenius_round`**: the hole Frobenius glues, at every prime and in every even `D ≥ 4`, has every spin at most `r/p`
+  (`axisSpin_sq_le`) and one unstable direction. It is never a flat sheet.
+- **`one_warm`, `one_exists`, `one_flattens`, `one_sheet`**: one spin in `D ≥ 6` is warm at every spin (no extremal spin), exists
+  at every spin at any mass, thins at fixed mass below any fraction of its spin, and past a spin has a second unstable direction
+  (`RH.HoleDirections.one_fast`): the sheet.
+- **`kerr_round`**: in `D = 4` every warm hole has `b² < r²` and one unstable direction; the opening is its extremal end
+  (`kerr_opens_cold`). **`kn_round`**: Kerr–Newman has `a² ≤ r₊²`, equal only at `Q = 0`, `a² = M²`.
+- **`axis_opening`**: the hole of the axis `j` in four dimensions is at or below the opening and on it exactly when Frobenius
+  meets Ramanujan's bound (`axis_ramanujan`, `j = 0`, the closed hole).
+- **`pair_uncharged`**, **`pair_law`**: a charge on the hole of an axis moves its outer horizon off `p^{c+j}/2` unless `Q = 0`,
+  and breaks `κ₊ r₊ = κ₋ r₋` unless `Q = 0` (`kerrNewman_kappa_law_iff`): the holes of Frobenius are vacuum holes.
+- **`shtuka_holes_never_flat`**: all of it in one statement.
+
+**What it teaches.** A plane goes flat where its spin passes the horizon radius, and the second derivative says so plane by plane.
+Above four dimensions one spin can always be pushed there; in four the same threshold is the extremal spin, so the hole stops before
+it, and a charge stops it sooner. The hole of the shtuka stays round at every prime, and its four-dimensional axes touch the
+threshold only where Ramanujan's bound holds.
+
+**Not here.** That an unstable direction grows (Gregory–Laflamme, the ultraspinning flow; cited in `HoleDirections`); odd `D`;
+charged holes above four dimensions; what a charge would be on the Frobenius side. Thesis ch. 4's collective sheet (compressed FCC
+springs buckle a flat sheet, `D(q_K) n = 9(1 − √3) n`) is a different object and is not joined here.

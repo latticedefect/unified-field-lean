@@ -14,6 +14,7 @@ import Vendor.Whole.Jan01.LevelTheta.Harmonic
 import Vendor.Whole.Jan01.LevelTheta.Binary
 import Vendor.Whole.Jan01.LevelTheta.Independence
 import Vendor.Whole.Jan01.LevelTheta.FrickeSplit
+import Vendor.Whole.Jan01.LevelTheta.Eleven
 
 #print axioms RH.LevelTheta.fourier_kernel
 #print axioms RH.LevelTheta.thetaChar_S
@@ -88,3 +89,4 @@ import Vendor.Whole.Jan01.LevelTheta.FrickeSplit
 #print axioms RH.LevelTheta.Fricke.norm167_iff_fixed
 #print axioms RH.LevelTheta.Fricke.fricke_trace_eq
 #print axioms RH.LevelTheta.Fricke.fricke_split
+#print axioms RH.LevelTheta.Fricke.eleven
