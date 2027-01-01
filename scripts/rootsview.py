@@ -269,7 +269,7 @@ Hecke waves, zero on the three walls, each evolving at its own frequency (<code>
 <b>Root II</b><span class="tag thm">a theorem</span> is all the points of a circle at once, the Gowdy space-times: a copy of the table
 at every point of the circle, with neighbouring points coupled by <span class="mono">e^{−2τ}</span>, which tends to 0 toward the singularity, where the points
 decouple into independent billiards. As <span class="mono">ħ → 0</span>, with ever more points, the quantum lattices follow every solution of Einstein’s equations in the table, and what they follow solves
-the equations for its two waves (<code>RH.GravityLaw.EinsteinLimit.rootIIJoint</code>). Its earlier form <span class="tag open">open</span> asks for a field at a fixed <span class="mono">ħ</span>, the points taken to infinity
+the equations for its two waves (<code>RH.GravityLaw.EinsteinLimit.rootIIJoint</code>); with total momentum zero and no ripples in the states, all of Einstein’s vacuum equations (<code>rootIIVacuum</code>). Its earlier form <span class="tag open">open</span> asks for a field at a fixed <span class="mono">ħ</span>, the points taken to infinity
 (<code>RH.GravityLaw.Root.RootII</code>); <b>the split</b> is how that form has to be written: the average of the field round the circle apart from the waves round it (<code>RootIISplit</code>).</p>
 <p class="note" style="margin-bottom:0">These are pictures of the objects the statements are about, computed from the definitions, not theorems. The waves are
 the real first two odd Hecke waves of the table, computed by the tree's own collocation and checked against the Laplacian, two Hecke operators and the walls.
@@ -324,8 +324,12 @@ circle, has the value it has on the solution, for as long as the points stay in 
 follow there solves Einstein’s equations for <span class="mono">P</span> and <span class="mono">Q</span> (<code>onlySolutions_rate</code>). Together, with no hypothesis: <code>rootIIJoint</code>, confirmed by an independent checker.</p>
 <p class="note">The second half is a symmetry. The motions <span class="mono">z ↦ z + s</span> and <span class="mono">z ↦ e^s z</span> of the half plane move all the points together and leave the lattice unchanged. Their two
 currents are conserved, they are linear in the velocities, and in the limit the two conservation laws are Einstein’s two equations (<code>fieldEquations_of_weakLaw</code>). The walls of the table break the symmetry; the part of
-a state that is fast enough to matter there is split off at the start (<code>exists_slow</code>). <b>Not in it:</b> the equations for <span class="mono">λ</span>, with the momentum constraint, so what is followed need not be a vacuum
-metric (<code>followed_not_vacuum</code>); a fixed <span class="mono">ħ</span>; points that touch the walls; metrics with no symmetry.</p></div>
+a state that is fast enough to matter there is split off at the start (<code>exists_slow</code>). The equations for <span class="mono">λ</span>, with the momentum constraint, are not among
+them, so what such states follow need not be a vacuum metric (<code>followed_not_vacuum</code>).</p>
+<p class="note"><b>All of Einstein’s vacuum equations.</b> The momentum constraint is a condition on the states. Ask that at every time their energy above the lowest tends to the energy of the metric’s waves, so that they carry no
+ripples the fields do not see, and that their total momentum round the circle tends to zero. Such states follow every Gowdy vacuum metric in the table (<code>everyVacuum_rate</code>), and what they follow is, with some periodic
+<span class="mono">λ</span>, a solution of all of Einstein’s vacuum equations (<code>onlyVacuum_rate</code>). Together, with no hypothesis: <code>rootIIVacuum</code>.</p>
+<p class="note"><b>Open:</b> a fixed <span class="mono">ħ</span>; points that touch the walls; metrics with no symmetry.</p></div>
 </section>
 
 <section id="continuum"><h2>The continuum of points, proved</h2>

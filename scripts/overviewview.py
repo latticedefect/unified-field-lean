@@ -283,6 +283,7 @@ def milestones():
     """README.md's section "Milestones": the major ones, a numbered list, and the minor ones, a list by subject; their items' sub-points; and the paragraph after them."""
     body = readme_section('Milestones').strip()
     out = []
+    body = re.sub(r'\n\s*\n(?=   [^\s-])', '\n\x01', body)   # a paragraph set in under an item belongs to the item
     for b in re.split(r'\n\s*\n', body):
         if b.startswith('### '):
             out.append(f'<h3>{md(b[4:].strip())}</h3>')
@@ -290,10 +291,14 @@ def milestones():
         if not re.match(r'^(\d+\. |- )', b):
             out.append('<p class="pr">' + md(' '.join(b.split())) + '</p>')
             continue
-        items = []                                     # [text lines, [sub-points, each a list of lines]]
+        items = []                                     # [text lines, [sub-points, each a list of lines], [paragraphs, each a list of lines]]
         for line in b.split('\n'):
             if re.match(r'^(\d+\. |- )', line):
-                items.append([[line.split(' ', 1)[1]], []])
+                items.append([[line.split(' ', 1)[1]], [], []])
+            elif line.startswith('\x01') and items:
+                items[-1][2].append([line[1:].strip()])
+            elif line.startswith('  ') and items and items[-1][2]:
+                items[-1][2][-1].append(line.strip())
             elif re.match(r'^   - ', line):
                 items[-1][1].append([line[5:]])
             elif line.startswith('     ') and items and items[-1][1]:
@@ -304,11 +309,11 @@ def milestones():
                 sys.exit(f'overview: README.md "Milestones": a line the list cannot hold: {line!r}')
         tag = 'ol' if b[0].isdigit() else 'ul'
         out.append(f'<{tag} class="ms">')
-        for text, subs in items:
+        for text, subs, paras in items:
             out.append('<li>' + md(' '.join(text)))
             if subs:
                 out.append('<ul>' + ''.join('<li>' + md(' '.join(s)) + '</li>' for s in subs) + '</ul>')
-            out.append('</li>')
+            out.append(''.join('<p>' + md(' '.join(p)) + '</p>' for p in paras) + '</li>')
         out.append(f'</{tag}>')
     return ''.join(out)
 
@@ -449,6 +454,7 @@ __MILESTONES__
 <li><b>Selberg's theorem for the modular surface: even Hecke–Maaß cusp forms exist</b>, infinitely many, at least <code>c T² − C T log T</code> dimensions below <code>T</code>.</li>
 <li><b>A mass gap for Yang–Mills on the four-dimensional lattice</b> in every large volume, and <b>the existence of Yang–Mills theory on ℝ⁴</b>.</li>
 <li><b>Quantum gravity at one point of space</b>, from Einstein's equations to a complete set of Hecke waves, and <b>the continuum of its points</b>: the circle of tables becomes a free closed string with a Hilbert space and a unitary evolution.</li>
+<li><b>Einstein's equations from a quantum lattice</b>: as <code>ħ → 0</code> a circle of quantum tables follows every Gowdy solution of Einstein's vacuum equations in the table; with the energy of the metric's waves and total momentum zero, its states follow the vacuum metrics and nothing else.</li>
 <li><b>The parity of twin primes is the parity of a rank</b>, on the twin Frey curve <code>y² = x(x − n)(x + 2)</code>.</li>
 <li><b>abc, Beal and Fermat; Deligne's bound; Jacquet–Langlands and Ramanujan at every prime level; Ogg's theorem; the congruent numbers; the Weil conjectures</b>; and, wired in from Lean proofs by others, <b><code>GL_n</code>'s Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes</b>.</li>
 </ul>
@@ -456,10 +462,11 @@ __MILESTONES__
 __STANDS__
 </section>
 
-<section id="new"><h2>Newest: 30 December</h2>
+<section id="new"><h2>Newest: 30 and 31 December</h2>
 <div class="card">
-  <p style="margin-top:0"><b>Closed that day.</b> The whole day, with pictures, is on <a href="dec30.html">the page for 30 December</a>; the day before is on <a href="dec29.html">the page for 29 December</a>.</p>
+  <p style="margin-top:0"><b>Closed in those two days.</b> The first, with pictures, is on <a href="dec30.html">the page for 30 December</a>; the day before is on <a href="dec29.html">the page for 29 December</a>.</p>
   <ul>
+    <li><b>Root II, with all of Einstein's vacuum equations.</b> As <code>ħ → 0</code> the quantum lattices of tables follow every Gowdy solution in the table, and what they follow solves the equations for its two waves (<code>rootIIJoint</code>). The momentum constraint is a condition on the states: with the energy of the metric's waves and total momentum zero they follow every vacuum metric in the table, and only vacuum metrics (<code>RH.GravityLaw.EinsteinLimit.rootIIVacuum</code>). No hypothesis. <a href="roots.html#root2proved">The page.</a></li>
     <li><b>Codes below the MRRW bound, with its own page.</b> OpenAI's proof, compiled whole in the tree since 24 December and named nowhere until now: for every <code>0 &lt; δ &lt; ½</code> the rate of binary codes of relative distance <code>δ</code> is strictly below the McEliece–Rodemich–Rumsey–Welch bound of 1977, and for all large <code>n</code> the kissing number is at most <code>2^(0.39661 n)</code>, below Kabatiansky and Levenshtein's exponent (<code>MetricCodes.Johnson.main_binary_theorem</code>, <code>eventually_kissingNumber_lt_published</code>; 5,283 theorems, no <code>sorry</code>). <a href="codebound.html">The page.</a></li>
     <li><b>Carter's constant, with its own page.</b> The fourth constant of a body round a spinning hole is in Lean on the full Kerr metric: from the hole's twistor (Walker and Penrose), a product over its two light directions, and the square of the electron's constant, Dirac's equation separated round the hole. Joined now: it enters the radial motion multiplied by Hecke's quadratic, through the distances to the two horizons at half the Frobenius roots, and the electron's values without spin are the exponents at infinity of the forms of odd weight (<code>RH.CarterHecke.carter_frobenius</code>, <code>electron_values_eq_exponents</code>). <a href="carter.html">The page.</a></li>
     <li><b>The shtuka of the rank-16 lattices stands on accepted and published theorems, with Lehmer the one input left.</b> The walk between E₈ ⊕ E₈ and D₁₆⁺ is Chenevier and Lannes's published Théorème V.2.2, the Ikeda lift of <code>Δ</code> read on lattices: the tree's eigenvalue <code>μ₁₆(p)</code> is theirs term for term. <code>Δ</code>'s Galois representation and Deligne's bound come from constantterm/gln. So all sixteen fields of the picture follow, and Lehmer enters one of them, the phases of <code>Δ</code>, on three residue classes past <code>3.96·10¹⁴</code>; the other fifteen are one theorem with no Lehmer hypothesis (<code>RH.TreeStitch.PictureButPhases.picture_but_phases_of_published</code>) (<code>RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published</code>, <code>mu16_eq_chenevierLannes</code>). <a href="shtuka.html#rank16-s">The page.</a></li>
