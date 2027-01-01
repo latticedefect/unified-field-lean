@@ -18456,3 +18456,21 @@ normalisation at `2 ∣ N`, not `U₂` (on the old part `U₂` has the roots of 
 
 **Not here.** Realness of the Brandt eigenvalues at level `L > 1`; the converse direction and multiplicities at level `L` (the
 eigenvalue counts `1 + 28 + 13` of the level-2 matrices).
+## 727. Two tops coupled spin to spin: the controlled half-turn, and the same coupling in Lee–Yang's Ising model, 2026-12-31
+
+Tom, 2026-12-31: "do the coupling of two tops", "why as a reading?", "okay well read it then".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/CoupledTops.lean`, 13 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Ruelle.NSpinFull.isingZ` (`Definitions/Def_RH_Ruelle_NSpinFull.lean`), `RH.HeckeLeeYang.leeYang_circle`, `flux`; `RH.CircuitPrice.cost`, `Gate.cost`, `proj0`, `proj1`, `cnot_is_controlled_halfTurn`, `two_rackets_bell` (§718); `pauli`, `had`, `sGate'`, `rZ` (§709, §718).
+
+**The argument.**
+- **The coupling.** Two spherical tops (free motion trivial) with energy `λ z z'`; in the body frame, `dL/dt = L × ∇H` as in `Motion`: `ẋ = λ z' y`, `ẏ = −λ z' x`, `ż = 0`, and the same for the second top (`Coupled`).
+- **The motion.** Each top turns about its third axis by the angle `λ z'(0) t`, resp. `λ z(0) t` (`coupled_rot`), and that is the only motion (`coupled_unique`, by the conserved `(x − X)² + (y − Y)²`, `rot_unique`).
+- **The controlled half-turn.** Start the second top alike twice, the first top's third spin `s` and `−s`. At `λ s t = π/2` the second top of the one motion is that of the other after the half-turn about the third axis (`coupled_controlled_halfTurn`).
+- **The gate.** On two racket qubits the coupling is `Z ⊗ Z`. At a quarter turn, `(S† ⊗ S†)(1 − i Z ⊗ Z) = (1 − i) CZ` (`ising_quarter`), and `(1 ⊗ H) CZ (1 ⊗ H) = 2 (|0⟩⟨0| ⊗ 1 + |1⟩⟨1| ⊗ X)` (`cz_to_cnot`), the circuits' `cnot`. `1 − i Z ⊗ Z` has two Schmidt terms (`ising_schmidt`), one wire (`ising_cost`).
+- **Lee–Yang.** `Z ⊗ Z` is diagonal with `σσ'` (`zz_diag`). The tree's Lee–Yang two-spin partition function `isingZ 2 J β z` is `e^{−βJ}` times the trace of `e^{βJ Z ⊗ Z}` with fugacity `z_k` on each raised spin (`isingZ_two`, `ising_two_spins`). For `J ≥ 0`, `β > 0` its zeros in one fugacity lie on `|z| = 1` (`coupled_leeYang`, from `leeYang_circle` with unit masses). At `βJ = −iπ/4` the Boltzmann weights are the quarter-turn gate's, `e^{−iπ/4 σσ'} = (1 − i σσ')/√2` (`boltzmann_imaginary`).
+
+**What it teaches.** The controlled half-turn comes out of mechanics: coupling two tops spin to spin along one axis makes each turn at a rate set by the other, and after a quarter period the second top is half-turned exactly when the first top's spin is reversed. The operator of that coupling, `e^{βJ Z ⊗ Z}`, is at real `β` Lee–Yang's two-spin Ising model, with its zeros on the circle, and at imaginary `β` the entangling gate that costs one wire. Heat and the gate are one operator at real and complex time.
+
+**Not here.** Tops with unequal moments, where the free flip (`half_period`) runs with the coupling. The quantisation of the classical coupling (the quantum gate is stated alongside, not derived from it). Lee–Yang for more than two coupled tops (the tree's `leeYang_circle` holds for every `n`; here only `n = 2` is written as the coupling's operator).

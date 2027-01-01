@@ -15,6 +15,7 @@ import Vendor.Whole.Dec31.SpinningTop.CollatzEpoch
 import Vendor.Whole.Dec31.SpinningTop.QubitHurwitz
 import Vendor.Whole.Dec31.SpinningTop.QubitCircuit
 import Vendor.Whole.Dec31.SpinningTop.QubitPrice
+import Vendor.Whole.Dec31.SpinningTop.CoupledTops
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -204,3 +205,16 @@ import Vendor.Whole.Dec31.SpinningTop.QubitPrice
 #print axioms RH.SpinningTop.Qubit.cnot_is_controlled_halfTurn
 #print axioms RH.SpinningTop.Qubit.hadamardOn_racket
 #print axioms RH.SpinningTop.Qubit.two_rackets_bell
+#print axioms RH.SpinningTop.Qubit.coupled_rot
+#print axioms RH.SpinningTop.Qubit.rot_unique
+#print axioms RH.SpinningTop.Qubit.coupled_unique
+#print axioms RH.SpinningTop.Qubit.coupled_controlled_halfTurn
+#print axioms RH.SpinningTop.Qubit.ising_quarter
+#print axioms RH.SpinningTop.Qubit.cz_to_cnot
+#print axioms RH.SpinningTop.Qubit.ising_schmidt
+#print axioms RH.SpinningTop.Qubit.ising_cost
+#print axioms RH.SpinningTop.Qubit.zz_diag
+#print axioms RH.SpinningTop.Qubit.isingZ_two
+#print axioms RH.SpinningTop.Qubit.ising_two_spins
+#print axioms RH.SpinningTop.Qubit.coupled_leeYang
+#print axioms RH.SpinningTop.Qubit.boltzmann_imaginary
