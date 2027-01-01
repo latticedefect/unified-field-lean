@@ -2,6 +2,7 @@ import Vendor.Whole.Dec31.ThesisCh10.Colour
 import Vendor.Whole.Dec31.ThesisCh10.Clifford
 import Vendor.Whole.Dec31.ThesisCh10.Ihara
 import Vendor.Whole.Dec31.ThesisCh10.Action
+import Vendor.Whole.Dec31.ThesisCh10.Continuum
 
 /-! # Thesis chapter 10 (September text): the axioms of the main theorems. Work list
 `dag/plans/2027-01-01_thesis_ch10_lean_todo.md`. -/
@@ -70,3 +71,11 @@ import Vendor.Whole.Dec31.ThesisCh10.Action
 #print axioms RH.ThesisCh10.Action.complete_square
 #print axioms RH.ThesisCh10.Action.cubic_vertex
 #print axioms RH.ThesisCh10.Action.gram_numerator
+#print axioms RH.ThesisCh10.Continuum.tight
+#print axioms RH.ThesisCh10.Continuum.quartic
+#print axioms RH.ThesisCh10.Continuum.one_sub_cos_bounds
+#print axioms RH.ThesisCh10.Continuum.symbol_rate
+#print axioms RH.ThesisCh10.Continuum.symbol_limit
+#print axioms RH.ThesisCh10.Continuum.cubicA_lipschitz
+#print axioms RH.ThesisCh10.Continuum.cubic_rate
+#print axioms RH.ThesisCh10.Continuum.cubic_limit

@@ -11,11 +11,11 @@ The tree's earlier chapter-10 work: `Vendor/Whole/Dec30/ThesisDirac/` (12-30, fr
 **Speculative.** Every α, mass, coupling, cosmological fraction, Z-pole and `g_A` reading of this chapter is speculative (Tom 2026-12-29) and [out]; so is every identification of a walk count with a Lagrangian term. What is built is the exact algebra the chapter stands on.
 
 Marks: **[done]** built in `Vendor/Whole/Dec31/ThesisCh10/` with standard axioms, or joined to the tree's theorem by name · **[L]** an exact statement · **[D]** a derivation · **[out]** identification, numerics, speculative or cross-reference · **[fix]** the chapter is wrong here; the corrected statement is given.
-Files: `Action.lean` (Ac), `Ihara.lean` (Ih), `Colour.lean` (Co), `Clifford.lean` (Cl), `Axioms.lean`.
+Files: `Action.lean` (Ac), `Ihara.lean` (Ih), `Colour.lean` (Co), `Clifford.lean` (Cl), `Continuum.lean`, `Axioms.lean`.
 
 ## Status (2027-01-01)
 
-Of 161 items: **94 done** (61 built in `Vendor/Whole/Dec31/ThesisCh10/`, the rest joined to the tree by name; 64 `#print axioms` in `Axioms.lean`, all standard; builds of `Colour`, `Clifford`, `Ihara`, `Action`, `Axioms` passed), **14 corrections** to the chapter (items 19, 22, 49, 59, 64, 72, 75, 96, 100, 114, 119, 133 and the chapter's own 36, 160), the rest [out] (speculative readings, identifications, numerics, Sage-only Lie closures). Joins record §781.
+Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the rest joined to the tree by name; 72 `#print axioms` in `Axioms.lean`, all standard; builds of `Colour`, `Clifford`, `Ihara`, `Action`, `Continuum`, `Axioms` passed), **14 corrections** to the chapter (items 19, 22, 49, 59, 64, 72, 75, 96, 100, 114, 119, 133 and the chapter's own 36, 160), the rest [out] (speculative readings, identifications, numerics, Sage-only Lie closures). Joins record §781.
 **New, beyond the chapter:** the saddle of `Γ_eff` is unique on `(3, ∞)` (`saddle_exists_unique`), so "the unique fixed point" is a theorem and not a reading; the Gamma-function integral is exact (`gamma_integral`); the colouring behind §10.1.6 and §10.4.2 is identified.
 **Open in the chapter and here:** the Lie closures `gl(15)`, `gl(13)`, `sl(2)` (items 86, 89; Sage only); the colour quartet and the level 107 (item 149; needs `B₂(347)`, `B₂(359)`, `B₂(107)`); the Eisenstein projection to `C_n` (134); every identification of walk counts with Lagrangian terms (22, 24, 46, 153).
 
@@ -63,7 +63,7 @@ Of 161 items: **94 done** (61 built in `Vendor/Whole/Dec31/ThesisCh10/`, the res
 31. [out] Imaginary contour Gaussian integral, convergence. Standard; not built.
 32. [done] [L] The spectral cubic identity `⟨ψ_a, Γ_H(ψ_b, ψ_c)⟩ = ½(μ_b + μ_c − μ_a)C_abc` for `H`-self-adjoint eigenvectors. Ac `cubic_vertex` (from item 27 and self-adjointness).
 33. [done] [L] `A(x, y, z) = 2[p²q² − (p·q)²]` at `(p², q², (p + q)²)`. Ac `gram_numerator` (Euclidean `ℝⁿ`).
-34. [out] One coupled triple has `A ≃ −3.8451` (numeric); no momentum composition law on the Brandt graph. Reading.
+34. [done] [L] **The FCC continuum limit** (the chapter's "the normalized symbol tends to `p²` and the cubic factor tends to this Gram numerator with `O(a²)` artifacts"): `σ_a(k) = (1/4a²)Σ_v(1 − cos(a k·v))` has `0 ≤ |k|² − σ_a(k) ≤ a²|k|⁴/8`; `|A(σ_a p, σ_a q, σ_a(p+q)) − 2(p²q² − (p·q)²)| ≤ 9Rε`, `ε = a²(|p|⁴ + |q|⁴ + |p+q|⁴)/8`; both limits. Continuum `symbol_rate`, `symbol_limit`, `cubic_rate`, `cubic_limit` (with `tight` = tree `RH.ThesisDirac.tight`). [out] the numeric triple `A ≃ −3.8451` on the Brandt graph.
 35. [out] Nilpotent BRST completion; `J_E` not `I − uB`; open parent theory. The chapter's own caveats.
 
 ## §10.1.4 The Ihara zeta connection
