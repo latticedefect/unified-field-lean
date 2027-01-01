@@ -53,17 +53,17 @@ theorem lagr_place (g : Fin 4 → ℝ) (m q : ℝ) {x : Coord 4} (hA : Different
   simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, smul_eq_mul, coordPartial]
 
 /-- **Vary the path: the Lorentz force.** A path obeys the Euler–Lagrange equations of the charge's Lagrangian exactly if `m g_i u_i' = q Σ_j F_ij u_j`, with the field `F` of Maxwell's equation. -/
-theorem lorentz {g : Fin 4 → ℝ} (hg : ∀ i, g i ≠ 0) {m : ℝ} (hm : m ≠ 0) (q : ℝ) (hA : Differentiable ℝ A) {x u : ℝ → Coord 4} (hx : ∀ t, HasDerivAt x (u t) t) :
+theorem lorentz {g : Fin 4 → ℝ} (hg : ∀ i, g i ≠ 0) {m : ℝ} (hm : m ≠ 0) (q : ℝ) {x u : ℝ → Coord 4} (hA : ∀ t, DifferentiableAt ℝ A (x t)) (hx : ∀ t, HasDerivAt x (u t) t) :
     (∀ t i, HasDerivAt (fun s => coordPartial i (fun w => lagr g m q A (x s) w) (u s)) (coordPartial i (fun z => lagr g m q A z (u t)) (x t)) t) ↔
       ∀ t i, HasDerivAt (fun s => u s i) (q / (m * g i) * ∑ j, field A i j (x t) * u t j) t := by
   have along : ∀ t i, HasDerivAt (fun s => A (x s) i) (∑ j, u t j * coordPartial j (fun z => A z i) (x t)) t := fun t i => by
-    have h := ((differentiableAt_pi.1 (hA (x t))) i).hasFDerivAt.comp_hasDerivAt t (hx t)
+    have h := ((differentiableAt_pi.1 (hA t)) i).hasFDerivAt.comp_hasDerivAt t (hx t)
     refine h.congr_deriv ?_
     conv_lhs => rw [vec_sum (u t)]
     simp only [map_sum, map_smul, smul_eq_mul, coordPartial]
   refine forall_congr' fun t => forall_congr' fun i => ?_
   simp only [lagr_speed]
-  rw [lagr_place g m q (hA (x t))]
+  rw [lagr_place g m q (hA t)]
   have gi := hg i
   have mg : m * g i ≠ 0 := mul_ne_zero hm (hg i)
   have F : ∑ j, field A i j (x t) * u t j = ∑ j, u t j * coordPartial i (fun z => A z j) (x t) - ∑ j, u t j * coordPartial j (fun z => A z i) (x t) := by

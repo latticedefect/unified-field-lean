@@ -100,6 +100,16 @@ structure Physics : Prop where
   lorentz_force : type_of% @OneLagrangian.lorentz
   /-- And light pays for it: its stress loses what the charge gains. -/
   light_pays : type_of% @OneLagrangian.light_pays
+  /-- On a closed lattice light is a sum of standing waves, each turned by the triangles into a multiple of itself. -/
+  standing_waves : type_of% @OneLagrangian.standing_waves.{0}
+  /-- What light and a current cost together at the least is one term for each of them; so the force between two currents is in the waves that both touch. -/
+  force_in_waves : type_of% @OneLagrangian.source_least.{0}
+  /-- A charge at rest pushes another by `α q q'/r²`: Coulomb's law, from the action of the charge. -/
+  coulomb : type_of% @OneLagrangian.coulomb
+  /-- `1/α` is the cost of light: every standing wave costs that times what it has in it, whatever its length, so each holds `α` of it on the mean (`OneLagrangian.holds_eq`). -/
+  wave_costs : type_of% @OneLagrangian.wave_costs.{0}
+  /-- If the 137 open waves of a cell hold one unit together, fifteen of them going over by the network at 167, there is one strength, `1/α = 137.035999083999997850…`, and with it the action gives Maxwell's equation with `4πα`. That a cell of nature holds one unit is a reading, and not proved. -/
+  alpha_of_waves : type_of% @OneLagrangian.alpha_of_waves
   /-- On the lattice `E₈` a charge that is whole for all that has no colour comes in thirds, by the colour. -/
   charge_in_thirds : type_of% @FourColours.charge_forced
   /-- And the charges of one family of sixteen on its roots cancel, in the sums that a gauge theory needs, with `3/8` for the weak mixing where the couplings are one. That nature has these sixteen is from experiment. -/
@@ -230,6 +240,11 @@ theorem physics : Physics where
   charge_kept := @OneLagrangian.charge_kept
   lorentz_force := @OneLagrangian.lorentz
   light_pays := @OneLagrangian.light_pays
+  standing_waves := @OneLagrangian.standing_waves
+  force_in_waves := @OneLagrangian.source_least
+  coulomb := @OneLagrangian.coulomb
+  wave_costs := @OneLagrangian.wave_costs
+  alpha_of_waves := @OneLagrangian.alpha_of_waves
   charge_in_thirds := @FourColours.charge_forced
   charges_cancel := @ThesisCh8.charges_cancel
   law_of_gravity := natural_empty

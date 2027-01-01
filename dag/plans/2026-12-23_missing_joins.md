@@ -21215,6 +21215,26 @@ Tom: "did we solve the gas and the charge recently I feel like we didn't use it 
 
 **What it teaches.** Light, charge and force are one term read three ways: the angle on a way. Vary the angle and it is Maxwell's equation, vary the wave at the sites and it is Dirac's, vary the path and it is the force. That charge is kept is not a further law: a source that is not kept has no light. The 24 ways see no direction: the limit is the same vector on all of them. The kernel was computed before, `4(p² − p pᵀ)` and the vertex `(i/6) Γ·d` in Tom's notes of October; here it is a theorem for any potential. The potential has to be summed along the way: taken at the middle it leaves an error of the same order as Maxwell's term.
 
-**Put in.** `κ`, the strength of the charge. The signs of time: on the lattice time is one of four alike directions, and the turn to real time is not made; `lorentz` holds for any signs and `light_pays` is in real time. Not here: the answer of light's equation on the lattice for a given source; the two with gravity in one action.
+**Put in.** `κ`, the strength of the charge (since: it is `1/α` over `96π`, and the wave mechanism gives `α`, join 880). The signs of time: on the lattice time is one of four alike directions, and the turn to real time is not made; `lorentz` holds for any signs and `light_pays` is in real time. Not here: the answer of light's equation on the lattice for a given source; the two with gravity in one action.
 
 **On the front page with it** (`Physics.lean`), from his table of subjects, all of them proved here before: the third law, Newton's force from Einstein's equations, Kepler's third law, Friedmann's equation, charge in thirds by the colour, and the charges of a family that cancel.
+
+## 880. `α` in the Lagrangian: the cost of light is `1/α`, each standing wave holds `α`, and the force between two charges is `α` times a sum over those waves, 2027-01-01
+
+`Vendor/Whole/Jan01/OneLagrangian/Waves.lean`, `Alpha.lean` (`RH.OneLagrangian`), standard axioms, no `sorry`. Tom: "so the maxwell lorenzt and then connect to alpha wave mechanism please".
+
+**The two ends.** Join 879 had one number put in, the cost `κ` of light's angles. Tom's wave mechanism has one number come out: a cell is a cavity, its light is standing waves, the walls pin seven of the 144, and `α` is what one open wave holds of a unit that they share (derivation chain §3.1.4 and appendix I, "Forces from geometry (standing wave mechanism)"; `RH.OneUnit.one_unit`, `RH.TwelveRound.ringing_137`, `RH.DrumWalls.standing_blocked`). Nothing said that the share was of this light.
+
+**Used by name.** `RH.OneLagrangian.maxwell`, `lorentz`, `light_varied`, `charge_kept`; `RH.OneUnit.one_unit`, `hop_pos`; `RH.TwelveRound.contacts`, `ringing_137`; `RH.DressedLight.Dressed`, `steps_eq_trace`; `RH.AlphaNetwork.alpha_from_network`; `RH.GravityLaw.Linearised.pointMass`, `coordPartial_pointMass`.
+
+**Proved.**
+- **Standing waves** (`standing_waves`, `cost_of_waves`): on any closed lattice with these ways light is a sum of waves, each turned by the triangles into `μ` times itself, and its cost is `3/2 Σ μ c²`.
+- **The force is in the waves** (`source_least`, `source_maxwell`, `between`): light and a current cost together at least `−Σ j²/(6κμ)`, reached where Maxwell's equation holds; what two currents cost beyond each alone is `−Σ j j'/(3κμ)`. A current whose charge is kept does no work on a turning of the sites (`kept_no_work`).
+- **The cost is `1/α`** (`gauss_units`, **`coulomb`**, `atRest_flux`): with `κ = 1/(96πα)` Maxwell's equation is `∂_ν F_μν = −4πα i j_μ`, and the Euler–Lagrange equations of a charge near another at rest give `α q q'/r²`.
+- **Each wave holds `α`** (**`wave_costs`**, `two_quarters`, `holds_eq`): measured without the strength, as `1/16π` of the field squared, every standing wave costs `1/α` times what it has in it, whatever its length; so a wave with its two quarters holds `α` on the mean.
+- **The force as `α` times the waves** (`force_is_waves`).
+- **The cell** (`contacts_are_ways`, `cell_is_alpha`, **`alpha_of_waves`**): the twelve contacts are the twelve ways of space in the action; if the 137 open waves hold one unit together, fifteen of them going over by the network at 167, the strength is the network's number, `1/α = 137.035999083999997850…`, and the action with it is Maxwell's with `4πα`.
+
+**What it teaches.** Why a share of a unit is the strength of a charge: both are the cost of light turned over. A stiff light answers a charge little and holds little. And the sentence of appendix I is exact on the lattice: particles are conditions on the waves, and the force is what the energy of the waves does. That the sum over the waves of a large lattice is `1/r²` is not proved: `coulomb` takes the field of a charge at rest as it is in the continuum, `−α q/r` with the flux `4πα q`.
+
+**Put in.** That a cell's open waves hold one unit; that fifteen go over by `B₂(167)`, and `δ`; why the pinned seven are left out and not the 29 other pinned patterns. And that the 137 are waves of this light: the action has twelve standing waves for each site, the 137 are patterns on pairs of ways, and no theorem carries the one into the other.

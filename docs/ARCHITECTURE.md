@@ -510,6 +510,7 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B
 | Dirac's operator is a hop between twelve neighbours | `RH.ThesisDirac.hop_is_dirac` |
 | his equation in a field, as the lattice gets fine | `RH.ThesisDirac.minimal_coupling` |
 | Maxwell's equation with the electron's current, the charge kept and the Lorentz force, from one action on the 24 ways | `RH.OneLagrangian.maxwell_of_action`, `maxwell`, `charge_kept`, `lorentz` |
+| `α` is what each standing wave of that light holds and the strength of the force between two charges; a cell whose open waves hold one unit has the network's `α` | `RH.OneLagrangian.wave_costs`, `holds_eq`, `coulomb`, `alpha_of_waves` |
 | the value of `α` at rest does not follow from the sea and light | `RH.SpinSlip.no_value_follows` |
 | Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 

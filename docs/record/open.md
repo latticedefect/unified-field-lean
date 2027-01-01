@@ -215,7 +215,7 @@ large `η`.
 - Schanuel's theorem is proved in OpenAI's Lean (`OAI.NumberTheory.Transcendence.schanuel`). That proof is not compiled here, so in this tree it is a
   named statement (`RH.PhaseIndependence.OAISchanuel`), and three consequences follow from it (`RH.FourRows.schanuel_root`): logarithms of
   algebraic numbers that are independent over ℚ are algebraically independent, and so are `e` and `π`, and `π` with the logarithms of the primes.
-- **A mass from the network.** `α⁻¹ = 137.0359990839999978500…` is derived from the table of the network at 167 (`RH.AlphaNetwork.alpha_from_network`). Open: why each invariant stands at its corner of that table, and the mass of any particle.
+- **A mass from the network.** `α⁻¹ = 137.0359990839999978500…` is derived from the table of the network at 167 (`RH.AlphaNetwork.alpha_from_network`), and it is the strength of Maxwell's equation in the action on the 24 ways if the open waves of a cell hold one unit (`RH.OneLagrangian.alpha_of_waves`, join 880). Open: that they do, and that the cell's 137 patterns are waves of that light; why each invariant stands at its corner of that table, and the mass of any particle.
   While `E₈`'s family symmetry keeps the coupling the up quarks have squared masses `0, m², m²` (`RH.FourColours.up_quarks`), so it has to be broken in the coupling itself.
 - The coupling of light, without the corner table. The equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` at level 167 says the inverse coupling is a
   bare value plus the mean number of steps of walkers who pay the coupling at every step; it has one solution,
