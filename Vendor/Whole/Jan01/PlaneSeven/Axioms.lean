@@ -1,4 +1,9 @@
 import Vendor.Whole.Jan01.PlaneSeven.CellCurve
+import Vendor.Whole.Jan01.PlaneSeven.WilsonValues
+import Vendor.Whole.Jan01.PlaneSeven.CubeShadow
+import Vendor.Whole.Jan01.PlaneSeven.Stairs
+import Vendor.Whole.Jan01.PlaneSeven.Winding
+import Vendor.Whole.Jan01.PlaneSeven.Holonomy
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -65,3 +70,40 @@ import Vendor.Whole.Jan01.PlaneSeven.CellCurve
 #print axioms RH.PlaneSeven.loop_cards
 #print axioms RH.PlaneSeven.cell_twelve_j
 #print axioms RH.PlaneSeven.cell_twelve_is_cm7
+#print axioms RH.PlaneSeven.qmat_mul
+#print axioms RH.PlaneSeven.W_turn
+#print axioms RH.PlaneSeven.turn_word
+#print axioms RH.PlaneSeven.emb0_mul
+#print axioms RH.PlaneSeven.emb14_mul
+#print axioms RH.PlaneSeven.wilson_values
+#print axioms RH.PlaneSeven.adjoint_value
+#print axioms RH.PlaneSeven.adjoint_sum
+#print axioms RH.PlaneSeven.loop_count
+#print axioms RH.PlaneSeven.vacuum_at_loops
+#print axioms RH.PlaneSeven.plane_shadow
+#print axioms RH.PlaneSeven.colour_shadow
+#print axioms RH.PlaneSeven.letters_are_corner
+#print axioms RH.PlaneSeven.space_shadow
+#print axioms RH.PlaneSeven.each_colour_once
+#print axioms RH.PlaneSeven.doubling_impossible
+#print axioms RH.PlaneSeven.doubling_closes_iff
+#print axioms RH.PlaneSeven.three_steps_iff
+#print axioms RH.PlaneSeven.four_steps
+#print axioms RH.PlaneSeven.corner_stairs
+#print axioms RH.PlaneSeven.loop_goes_down
+#print axioms RH.PlaneSeven.norm_Vu
+#print axioms RH.PlaneSeven.odd_u
+#print axioms RH.PlaneSeven.trace_pow_step
+#print axioms RH.PlaneSeven.wind_value
+#print axioms RH.PlaneSeven.wind_defect
+#print axioms RH.PlaneSeven.never_round
+#print axioms RH.PlaneSeven.colours_round
+#print axioms RH.PlaneSeven.commutes_iff
+#print axioms RH.PlaneSeven.short_walks_commute
+#print axioms RH.PlaneSeven.mu_walk
+#print axioms RH.PlaneSeven.mu_third
+#print axioms RH.PlaneSeven.mu_turn
+#print axioms RH.PlaneSeven.turns_dont_commute
+#print axioms RH.PlaneSeven.commutator_wilson
+#print axioms RH.PlaneSeven.path_to_eleven
+#print axioms RH.PlaneSeven.eleven_units

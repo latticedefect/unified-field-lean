@@ -17389,6 +17389,11 @@ import Vendor.Whole.Jan01.PlaneSeven.Loop
 import Vendor.Whole.Jan01.PlaneSeven.Maximal
 import Vendor.Whole.Jan01.PlaneSeven.TwoLoops
 import Vendor.Whole.Jan01.PlaneSeven.CellCurve
+import Vendor.Whole.Jan01.PlaneSeven.WilsonValues
+import Vendor.Whole.Jan01.PlaneSeven.CubeShadow
+import Vendor.Whole.Jan01.PlaneSeven.Stairs
+import Vendor.Whole.Jan01.PlaneSeven.Winding
+import Vendor.Whole.Jan01.PlaneSeven.Holonomy
 import Vendor.Whole.Jan01.PlaneSeven.Axioms
 import Vendor.Whole.Jan01.GasCharge.Neutral
 import Vendor.Whole.Jan01.GasCharge.Pair
