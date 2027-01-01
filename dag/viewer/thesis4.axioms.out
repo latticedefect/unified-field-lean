@@ -1,0 +1,30 @@
+-- module Vendor/Whole/Dec31/ThesisCh4/Cascade.lean 09846afefd42377b
+-- module Vendor/Whole/Dec31/ThesisCh4/CharPoly.lean e5016a415f93d76b
+-- module Vendor/Whole/Dec31/ThesisCh4/FoldShells.lean 1579996d58c559d5
+-- module Vendor/Whole/Dec31/ThesisCh4/FrameworkJoins2.lean 741535d9bdc0d275
+-- module Vendor/Whole/Dec31/ThesisCh4/GoldenCore.lean 3170beffe6e9e55c
+-- module Vendor/Whole/Dec31/ThesisCh4/H4Items.lean 9e855b7d7587a0b5
+-- module Vendor/Whole/Dec31/ThesisCh4/RootGraph.lean 52a1402e530cd1a1
+-- module Vendor/Whole/Dec31/ThesisCh4/Signatures.lean df48e3b32ed9e800
+-- module Vendor/Whole/Dec31/ThesisCh4/Spectrum167.lean 019f1904af3b93f0
+-- module Vendor/Whole/Dec31/ThesisCh4/Substrate.lean c0a310eef95652f4
+'RH.ThesisCh4.extremal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.extremal_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.golden_extremality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.contact_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.clock_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.RootGraph.neighbours_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.RootGraph.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.RootGraph.block_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.RootGraph.other_block_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Substrate.cubocta_grounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.H4.two_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.H4.rung_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.FoldShells.frames_split_by_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.charpoly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.Cascade.cascade_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.Cascade.lepton_no_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.Signatures.krein_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.core_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh4.core_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 19525 MB, largest Lean process 10464 MB, 17 s compiling, done

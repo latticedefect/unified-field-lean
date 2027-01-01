@@ -1,0 +1,13 @@
+-- module Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean c6155a4c9f720cd2
+-- module Vendor/Whole/Dec31/ThesisCh6/Degree16.lean 397e99286273d292
+-- module Vendor/Whole/Dec31/ThesisCh6/InterlaceAlpha.lean b909de8243700ad3
+-- module Vendor/Whole/Dec31/ThesisCh6/Open.lean fe126885eb907380
+'RH.ThesisCh6.InterlaceAlpha.F_root_off_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.InterlaceAlpha.alpha_interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.InterlaceAlpha.alpha_root_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.InterlaceAlpha.no_root_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.Open.geometry_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.Degree16.geometry_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlphaNetwork.digits_from_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlphaNetwork.alpha_from_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 30653 MB, largest Lean process 10591 MB, 10 s compiling, done
