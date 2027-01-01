@@ -18648,6 +18648,22 @@ Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRi
 **Triviality.** The upper bound is `Fw.later` with the ripples left in. The lower bound and the earlier times are new.
 
 **Not here: the rate of light for the quantum states.** `forced_le` does not carry over as it stands. By an argument on paper, not in Lean, bounded energy is not enough: a part of the state of vanishing weight can hold a finite energy far from the solution, as motion, where the fields do not see it. A condition that keeps the energy near is needed, such as a bounded norm of `H` on the states. Then: the operator of the vertical field `iχ`, the virial law of `z − w(t, θ_j)`, slow curves with the whole energy, and the limit. `XF_kinetic`, `energy_far` and `steps_near` are there for it.
+## 736. Root II on the lattice relabelled together, both halves: what it follows through the walls solves Einstein's equations, 2026-12-31
+
+`Vendor/Whole/Dec31/UnfoldedOnly/`, 26 files, `RH.GravityLaw.UnfoldedOnly`, standard axioms, no `sorry`, no hypothesis. Tom: "Go after it". Work list and the argument on paper: `dag/plans/2026-12-31_root_ii_unfolded_second_half_lean_todo.md`. The first half is join 693.
+
+**Used by name.** `FSys`, `Uniq.hasDerivAt_form`, `Join.V` (`FormFlow/`); `unfoldedSys`, `isUnfoldedFlow_V` (`Dec29/HeckeUnfolded`); `noCopy_iff_swap`; from `Dec30/EinsteinLimit` what does not use the table's eigenvectors: `cur`, `waveAt_of_laws`, `waveAt_smul`, `field_of_waveAt`, `obsO`, `ptsN`, `comp_pkF_le`.
+
+**Joined.** **`rootIIUnfolded`**: for every length of the circle, on `⌈ħ^(−1/49)⌉` points, every Gowdy vacuum metric that no relabelling fixes as a whole is followed by unit states of bounded energy (`everyFollowedU`), and every periodic metric of class `C²` that such states follow solves Einstein's field equations for `P` and `P'` (**`onlySolutionsU`**, for every evolution). The metric may cross any walls; asked is that no open piece of space and time lies on them (`OffWalls`).
+
+**How, without eigenvectors.** The table's proof split off the fast part of a state with eigenvectors, and this lattice has none. Here the state is smoothed by `(1 + S/μ)⁻¹`; one identity bounds what is far from the path (`far_bound`); the conservation law comes from moving one point by a motion of the half-plane and comparing energies for both signs (`Law.law`). The argument is local, on arcs off the walls, because a smeared field sees each point only up to its own relabelling; it reaches the walls by continuity (`waveAt_closure`). The energy falls along the evolution (`form_falls`, `exists_falling_flow`), which bounds the energy of the states of the first half (`start_energy`).
+
+**What it teaches.** On the table Root II spoke of universes that stay in one room. The rooms were marks of the labels. With one set of labels for all of space, Einstein's equations are what the lattice follows, through the walls.
+
+**Triviality.** Neither half is empty, and the new case is in both: the vacuum metric `P = −τ + f(τ) cos θ`, `P' = ¼` is across the wall `|z| = 1`, is followed by states of bounded energy, and has no open piece on the walls (`wavy_both`, `line_wall`). Metrics in one copy of the table are contained (`moves_of_inTable`, `offWalls_of_inTable`).
+
+**Not here.** Metrics on a wall over an open piece of space and time, the polarised ones (`P' = 0`) among them. The equations for `λ` and the momentum constraint: the analogue of `rootIIVacuum`. A fixed `ħ`. In the first half the bound on the energy is for the evolution that the tree constructs: that `IsUnfoldedFlow` has one solution is not proved.
+
 ## 738. Two tops with unequal moments, coupled spin to spin: the racket's flip reverses the coupling, 2026-12-31
 
 Tom, 2026-12-31: "do the tops with unequal moments".

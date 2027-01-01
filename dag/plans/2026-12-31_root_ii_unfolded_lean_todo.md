@@ -34,6 +34,5 @@ The energy bound of the states (`EnergyLe`), and the second half, that what is f
 All five files, built, standard axioms; `Track.lean` is called `Follow.lean`. Sixth file `Examples.lean`: the case of one copy of the table is contained (`moves_of_inTable`), and a vacuum metric that lies across a wall is followed (`wavy_followed`).
 
 ## Left
-1. The energy bound of the states.
-2. The second half, `OnlySolutions` on this lattice, without eigenvectors.
-3. Metrics that lie wholly on one wall at some time.
+1. Done: the energy bound of the states, and the second half (`Vendor/Whole/Dec31/UnfoldedOnly/`, `rootIIUnfolded`, join 736).
+2. Metrics that lie wholly on one wall at some time.

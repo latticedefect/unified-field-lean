@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec31.UnfoldedLimit.NoReturn
 import Vendor.Whole.Dec30.EinsteinLimit.RateLimit
+import Vendor.Whole.Dec31.UnfoldedOnly.StartEnergy
 import Vendor.Whole.Dec24.GravityLaw.UnfoldedFlow
 
 /-!
@@ -13,11 +14,12 @@ half-plane. On it the condition is not needed: the universe may cross any walls.
 * `dataU_of`: the bounds of the data along a lattice wave map in a compact part of the half-plane.
 * `FolU`: at every time some state within `η` of the exact one lives within `η` of the universe's samples, up to relabelling. **`fol_U`**: as soon as `ħ (n + 1)⁴⁸` is small, for every evolution of the lattice.
 * `expect_U`: the fields in such a state, which no relabelling changes.
+* `FollowsU`, `exists_follow`: where the energy falls along the evolutions (`Falls`, true of the evolution the tree constructs, `exists_falling_flow`), the states have bounded energy.
 * `EverySolutionU`, **`everySolutionU`**: with `⌈ħ^(−1/49)⌉` points, for every family of evolutions: every periodic Gowdy metric that solves Einstein's vacuum equations after `T0` and that no relabelling fixes at any time of `[τ₀, τ₁]` is followed by unit states, in every smeared field at every time. **`unfolded_follows`**: such evolutions exist.
 
 **What it teaches.** The walls of the table are marks of the labels, not of the universe. A lattice that forgets the labels of the whole of space, and not those of each point, passes through them.
 
-**What it is not.** Metrics that at some time lie on one wall as a whole, the polarised ones (`P' = 0`) among them: there the packet cancels against its mirror image, by the sign rule of the states. The bound of the energy of the states. The second half of Root II, that what is followed solves the equations. Any statement at a fixed `ħ`.
+**What it is not.** Metrics that at some time lie on one wall as a whole, the polarised ones (`P' = 0`) among them: there the packet cancels against its mirror image, by the sign rule of the states. Any statement at a fixed `ħ`. The second half of Root II, that what is followed solves the equations, is `UnfoldedOnly/Only.lean`, and both halves are `rootIIUnfolded` (`UnfoldedOnly/Joint.lean`).
 
 Used by name: `follow_U`, `no_return` (this folder); `exists_lattice_stable`, `exists_riccati_bound`, `exists_rayPath_of_width`, `width_coeffs`, `rem3_le`, `exists_cutoff_poly`, `relE_small`, `small_conditions`, `modulus`, `tendsto_riemann`, `diagonal_nat`, `ptsN`, `tendsto_ptsN_small`, `isWave_of_vacuum` (`Dec30/EinsteinLimit`);
 `exists_unfoldedGowdyFlow`, `latFieldU` (`UnfoldedFlow.lean`, `UnfoldedLattice.lean`).
@@ -32,6 +34,7 @@ namespace RH.GravityLaw.UnfoldedLimit
 open Set Filter MeasureTheory UpperHalfPlane RH.BilliardBound RH.GravityLaw.ManyPoints RH.GravityLaw.Root RH.GravityLaw.UnfoldedLattice
 open RH.GravityLaw.EinsteinLimit hiding packet_ge err_rel ratio_le
 open RH.GravityLaw.Gowdy (late)
+open RH.GravityLaw.UnfoldedOnly (Falls kap en epl start_energy energy_later)
 
 open scoped Topology InnerProductSpace ENNReal
 
@@ -96,15 +99,16 @@ theorem dataU_of {n : ℕ} {L C A₀ A₁ C₃ r r₁ m w₀ R h₀ : ℝ} (hL :
 /-- The state lives within `η` of the configuration `q`, up to a common relabelling. -/
 def LivesNear {n : ℕ} (η : ℝ) (q : Fin (n + 1) → ℂ) (ψ : HU n) : Prop := ∀ᵐ z ∂muU n, ψ z ≠ 0 → ∃ g : W, ∀ j, ‖((g • z j : ℍ) : ℂ) - q j‖ < η
 
-/-- **Some state of the lattice follows the universe `w` on the times `[a, b]`, to the accuracy `η`**, for every evolution. -/
-def FolU (L : ℝ) (n : ℕ) (ħ a b : ℝ) (w : ℝ × ℝ → ℍ) (η : ℝ) : Prop :=
+/-- **Some state of the lattice follows the universe `w` on the times `[a, b]`, to the accuracy `η`**, for every evolution; and where the energy falls along the evolution, the energy of the state is at most `E` all the time. -/
+def FolU (L : ℝ) (n : ℕ) (ħ a b : ℝ) (w : ℝ × ℝ → ℍ) (E η : ℝ) : Prop :=
   ∀ V : ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n, IsUnfoldedFlow L (gRen (fun _ _ => 1) ħ) (cCl ħ) n V →
-    ∃ x : HU n, ‖x‖ = 1 ∧ ∀ t ∈ Icc a b, ∃ ψ : HU n, ‖V t 0 x - ψ‖ ≤ η ∧ LivesNear η (smp L n (fun r => (w r : ℂ)) t) ψ
+    ∃ x : HU n, ‖x‖ = 1 ∧ (∀ t ∈ Icc a b, ∃ ψ : HU n, ‖V t 0 x - ψ‖ ≤ η ∧ LivesNear η (smp L n (fun r => (w r : ℂ)) t) ψ) ∧
+      (Falls ħ n V → ∀ t ∈ Icc a b, ∃ q : QU n 1, embU n 1 q = V t 0 x ∧ kap L ħ n * en (epl ħ t) q ≤ E)
 
 set_option maxHeartbeats 1000000 in
-/-- **A universe that no relabelling fixes is followed as soon as `ħ (n + 1)⁴⁸` is small.** -/
-theorem fol_U {L T0 a b : ℝ} (hL : 0 < L) {w : ℝ × ℝ → ℍ} (hZ : IsWave L T0 fun r => (w r : ℂ)) (ha : T0 < a) (hab : a ≤ b) (hm : Moves w a b) {η : ℝ} (hη : 0 < η) :
-    ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ ħ : ℝ, 0 < ħ → ħ * ((n : ℝ) + 1) ^ 48 ≤ c → FolU L n ħ a b w η := by
+/-- **A universe that no relabelling fixes is followed as soon as `ħ (n + 1)⁴⁸` is small**, by states whose energy is bounded by a number that depends neither on the accuracy nor on the number of points. -/
+theorem fol_U {L T0 a b : ℝ} (hL : 0 < L) {w : ℝ × ℝ → ℍ} (hZ : IsWave L T0 fun r => (w r : ℂ)) (ha : T0 < a) (hab : a ≤ b) (hm : Moves w a b) :
+    ∃ E : ℝ, ∀ η : ℝ, 0 < η → ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ ħ : ℝ, 0 < ħ → ħ * ((n : ℝ) + 1) ^ 48 ≤ c → FolU L n ħ a b w E η := by
   set Z : ℝ × ℝ → ℂ := fun r => (w r : ℂ) with hZdef
   obtain ⟨ρN, hρN, nN, hnr⟩ := no_return hL hZ ha hm
   obtain ⟨δ, hδ, hδ0⟩ : ∃ δ : ℝ, 0 < δ ∧ T0 < a - δ := ⟨(a - T0) / 2, by linarith, by linarith⟩
@@ -138,6 +142,7 @@ theorem fol_U {L T0 a b : ℝ} (hL : 0 < L) {w : ℝ × ℝ → ℍ} (hZ : IsWav
     exact ⟨max A 0, le_max_right _ _, fun y hy => (hA y hy).trans (le_max_left _ _)⟩
   obtain ⟨b₀, hb₀, hcut⟩ := exists_cutoff_poly
   obtain ⟨C, hC1, hst⟩ := exists_lattice_stable hL hδ0 (show a - δ < b + δ by linarith) hZ
+  refine ⟨4 * Real.exp 1 * C ^ 2 * L + 2 * Real.exp (-2 * a) * (C + 2) ^ 2 / (L * h₀ ^ 2) + 1, fun η hη => ?_⟩
   obtain ⟨R, hR0, hRN, hRh⟩ : ∃ R : ℝ, 0 < R ∧ R ≤ ρN ∧ R < h₀ := ⟨min ρN (h₀ / 2), by positivity, min_le_left _ _, (min_le_right _ _).trans_lt (by linarith)⟩
   obtain ⟨ρ₁, hρ₁0, hρ₁1, hρ₁r, hρ₁ρ, hρ₁η, hρ₁R, hρ₁h⟩ : ∃ ρ₁ : ℝ, 0 < ρ₁ ∧ ρ₁ ≤ 1 / 8 ∧ ρ₁ ≤ r₁ ∧ ρ₁ ≤ ρ / 2 ∧ ρ₁ ≤ η / 2 ∧ ρ₁ < R ∧ 8 * ρ₁ ≤ h₀ := by
     refine ⟨min (1 / 8) (min r₁ (min (ρ / 2) (min (η / 2) (min (R / 2) (h₀ / 8))))), by positivity, min_le_left _ _, (min_le_right _ _).trans (min_le_left _ _), ?_, ?_, ?_, ?_⟩
@@ -165,7 +170,15 @@ theorem fol_U {L T0 a b : ℝ} (hL : 0 < L) {w : ℝ × ℝ → ℍ} (hZ : IsWav
   have hba : 0 ≤ b - a := by linarith
   obtain ⟨δe, hδe⟩ : ∃ δe : ℝ, δe = η ^ 2 / (6 * (b - a + 1)) := ⟨_, rfl⟩
   have hδe0 : 0 < δe := by rw [hδe]; positivity
-  refine ⟨min 1 (min (δe ^ 2 / (CE + 1)) (ρ₁ ^ 2 / (64 * Real.exp 1 * C))), by positivity, max n₁ nN, fun n hn ħ hħ hsmall => ?_⟩
+  obtain ⟨CV, hCV⟩ : ∃ CV : ℝ, CV = 32 * Real.exp 1 ^ 2 * C / L * (A₁ + 4 * A₁ ^ 2 + 2 * A₁ * b₁) ^ 2 := ⟨_, rfl⟩
+  have hCV0 : 0 ≤ CV := by rw [hCV]; positivity
+  refine ⟨min (min 1 (min (δe ^ 2 / (CE + 1)) (ρ₁ ^ 2 / (64 * Real.exp 1 * C)))) (1 / (CV + 1)), by positivity, max n₁ nN, fun n hn ħ hħ hsmall' => ?_⟩
+  have hsmall := hsmall'.trans (min_le_left _ _)
+  have hsV : CV * (ħ * ((n : ℝ) + 1) ^ 48) ≤ 1 := by
+    have h1 := hsmall'.trans (min_le_right _ _)
+    rw [le_div_iff₀ (by linarith)] at h1
+    have h2 : 0 ≤ ħ * ((n : ℝ) + 1) ^ 48 := by positivity
+    linarith
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = (n : ℝ) + 1 := ⟨_, rfl⟩
   rw [← hm] at hsmall
   have hm1 : 1 ≤ m := by rw [hm]; linarith [Nat.cast_nonneg (α := ℝ) n]
@@ -173,7 +186,7 @@ theorem fol_U {L T0 a b : ℝ} (hL : 0 < L) {w : ℝ × ℝ → ℍ} (hZ : IsWav
   have e0 : ((n + 1 : ℕ) : ℝ) = m := by rw [hm]; push_cast; ring
   obtain ⟨hħ1, hsE, -, hħr⟩ := small_conditions hC0 hρ₁0 hρ₁1 hCE0 hm1 hħ hsmall
   -- the classical lattice, its variations, the width
-  obtain ⟨z, p, q, hw, hnear, hvel, -, hvar⟩ := hst n ((le_max_left _ _).trans hn)
+  obtain ⟨z, p, q, hw, hnear, hvel, hslope, hvar⟩ := hst n ((le_max_left _ _).trans hn)
   obtain ⟨c1, c2, c3, c4, c5⟩ := width_coeffs hL hw
   have hR1 : 1 ≤ C * ((n : ℝ) + 1) ^ 2 := by
     rw [← hm]; exact one_le_mul_of_one_le_of_one_le hC1 (one_le_pow₀ hm1)
@@ -216,8 +229,17 @@ theorem fol_U {L T0 a b : ℝ} (hL : 0 < L) {w : ℝ × ℝ → ℍ} (hZ : IsWav
   have hCm : 0 ≤ C₃ * m := by positivity
   have hcm : 0 < (4 * C * m ^ 3)⁻¹ := by positivity
   intro V hV
-  obtain ⟨x, hx1, hx2⟩ := follow_U hL hab hħ hħ1 hχ' hr0 hr1 (hrρ.trans_lt hρ₁R) hRh hV hAm hW₀0 hCm hcm hdb (by rw [e0]; exact hħr) (by rw [e0]; exact hrN) hδe0.le hδE
-  refine ⟨x, hx1, fun t ht => ?_⟩
+  obtain ⟨x, hx1, ⟨hx3, hx4⟩, hx2⟩ := follow_U hL hab hħ hħ1 hχ' hr0 hr1 (hrρ.trans_lt hρ₁R) hRh hV hAm hW₀0 hCm hcm hdb (by rw [e0]; exact hħr) (by rw [e0]; exact hrN) hδe0.le hδE
+  refine ⟨x, hx1, fun t ht => ?_, fun hF t ht => ?_⟩
+  swap
+  · -- the energy
+    have haI : a ∈ Icc a b := left_mem_Icc.2 hab
+    obtain ⟨u', -, hr', hb, -⟩ := hdb a haI
+    obtain ⟨-, d2, -, d4⟩ := hdat a
+    refine energy_later hL hħ hV hF hx3 hx4 ?_ ht.1
+    refine start_energy hL hC1 hA₁1 hb₁0 hm hm1 hħ hħ1 hχ' hr0 hr1 (div_le_div_of_nonneg_right (by linarith) hm0.le) (hrρ.trans hρ₁R.le) hRh (by rw [e0]; exact hħr) (by rw [e0]; exact hrN) hb hr'.sym (fun j => ?_) (fun i => ?_) (by rw [← hCV, hm]; exact hsV)
+    · rw [d2, d4]; exact momW_height hL hm (hvel a (hI a haI)) j
+    · rw [d4, hm]; exact hslope a (hI a haI) i
   obtain ⟨α, hα⟩ := hx2 t ht
   refine ⟨_, le_of_sq_le_sq (hα.trans ?_) hη.le, ?_⟩
   · have h3 : 6 * δe * (b - a + 1) = η ^ 2 := by rw [hδe]; field_simp
@@ -298,27 +320,43 @@ def EverySolutionU (L : ℝ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ →
     Tendsto (fun ħ => ⟪x ħ, latFieldU (N ħ) (fun _ _ => f) (V ħ (N ħ)) (τ, v, h) (x ħ)⟫_ℂ) (𝓝[>] 0)
       (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ)) : ℝ) : ℂ) * Complex.I)))
 
-/-- **The first half of Root II on the lattice relabelled together**, on `⌈ħ^(−1/49)⌉` points, for all observables and all evolutions. -/
-theorem everySolutionU {L : ℝ} (hL : 0 < L) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n)
-    (hV : ∀ ħ, 0 < ħ → ∀ n, IsUnfoldedFlow L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : EverySolutionU L f V ptsN := by
+/-- **States of the lattice relabelled together follow a metric**: unit states of bounded energy in which, as `ħ → 0`, every smeared field at every time of `[τ₀, τ₁]` has the value it has on the points `(P', e^{−P})`. -/
+structure FollowsU (L : ℝ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n) (N : ℝ → ℕ) (x : ∀ ħ, HU (N ħ)) (P P' : Coord 2 → ℝ) (τ₀ τ₁ : ℝ) : Prop where
+  unit : ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ‖x ħ‖ = 1
+  energy : ∃ E : ℝ, ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ∀ τ ∈ Icc τ₀ τ₁, ∃ q : QU (N ħ) 1, embU (N ħ) 1 q = V ħ (N ħ) τ 0 (x ħ) ∧ kap L ħ (N ħ) * en (epl ħ τ) q ≤ E
+  fields : ∀ τ ∈ Icc τ₀ τ₁, ∀ (v : ℕ) (h : Test L), Tendsto (fun ħ => ⟪x ħ, latFieldU (N ħ) (fun _ _ => f) (V ħ (N ħ)) (τ, v, h) (x ħ)⟫_ℂ) (𝓝[>] 0)
+    (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ)) : ℝ) : ℂ) * Complex.I)))
+
+/-- **The states that follow a universe**, with their energy where the energy falls along the evolutions. -/
+theorem exists_follow {L : ℝ} (hL : 0 < L) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n)
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsUnfoldedFlow L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) {P P' lam : Coord 2 → ℝ} {T0 τ₀ τ₁ : ℝ}
+    (hP : ∀ r ∈ late T0, ContDiffAt ℝ 3 P r) (hP' : ∀ r ∈ late T0, ContDiffAt ℝ 3 P' r) (hl : ∀ r ∈ late T0, ContDiffAt ℝ 2 lam r)
+    (pP : ∀ t x, T0 < t → P (Gowdy.pt t (x + L)) = P (Gowdy.pt t x)) (pP' : ∀ t x, T0 < t → P' (Gowdy.pt t (x + L)) = P' (Gowdy.pt t x))
+    (hvac : IsVacuum (Gowdy.gowdy P P' lam) (Gowdy.base ⁻¹' late T0)) (h0 : T0 < τ₀) (h01 : τ₀ ≤ τ₁) (hmov : Moves (fun r => gowdyPt P P' (Gowdy.pt r.1 r.2)) τ₀ τ₁) :
+    ∃ x : ∀ ħ, HU (ptsN ħ), (∀ᶠ ħ in 𝓝[>] (0 : ℝ), ‖x ħ‖ = 1) ∧
+      ((∀ ħ, 0 < ħ → ∀ n, Falls ħ n (V ħ n)) → ∃ E : ℝ, ∀ᶠ ħ in 𝓝[>] (0 : ℝ), ∀ τ ∈ Icc τ₀ τ₁, ∃ q : QU (ptsN ħ) 1, embU (ptsN ħ) 1 q = V ħ (ptsN ħ) τ 0 (x ħ) ∧ kap L ħ (ptsN ħ) * en (epl ħ τ) q ≤ E) ∧
+      ∀ τ ∈ Icc τ₀ τ₁, ∀ (v : ℕ) (h : Test L),
+        Tendsto (fun ħ => ⟪x ħ, latFieldU (ptsN ħ) (fun _ _ => f) (V ħ (ptsN ħ)) (τ, v, h) (x ħ)⟫_ℂ) (𝓝[>] 0)
+          (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (Gowdy.pt τ θ)) : ℝ) : ℂ) * Complex.I))) := by
   classical
-  intro P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' hvac h0 h01 hmov
   set w : ℝ × ℝ → ℍ := fun r => gowdyPt P P' (Gowdy.pt r.1 r.2) with hwdef
   have hW : IsWave L T0 fun r => (w r : ℂ) := isWave_of_vacuum hP hP' hl pP pP' hvac
-  have hall : ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), FolU L (ptsN ħ) ħ τ₀ τ₁ w η := fun η hη => by
-    obtain ⟨c, hc, n₀, h⟩ := fol_U hL hW h0 h01 hmov hη
+  obtain ⟨E, hE⟩ := fol_U hL hW h0 h01 hmov
+  have hall : ∀ η : ℝ, 0 < η → ∀ᶠ ħ in 𝓝[>] (0 : ℝ), FolU L (ptsN ħ) ħ τ₀ τ₁ w E η := fun η hη => by
+    obtain ⟨c, hc, n₀, h⟩ := hE η hη
     filter_upwards [self_mem_nhdsWithin, tendsto_ptsN.eventually_ge_atTop n₀, tendsto_ptsN_small.eventually (gt_mem_nhds hc)] with ħ hħ h1 h2 using h _ h1 ħ hħ (le_of_lt h2)
-  obtain ⟨m, hm, hmF⟩ := diagonal_nat (P := fun _ k ħ => 0 < ħ ∧ FolU L (ptsN ħ) ħ τ₀ τ₁ w (1 / ((k : ℝ) + 1))) fun _ => ⟨0, fun k _ => by
+  obtain ⟨m, hm, hmF⟩ := diagonal_nat (P := fun _ k ħ => 0 < ħ ∧ FolU L (ptsN ħ) ħ τ₀ τ₁ w E (1 / ((k : ℝ) + 1))) fun _ => ⟨0, fun k _ => by
     filter_upwards [self_mem_nhdsWithin, hall (1 / ((k : ℝ) + 1)) (by positivity)] with ħ hħ hF using ⟨hħ, hF⟩⟩
   have hmF := hmF 0
-  have pick : ∀ ħ : ℝ, ∃ x : HU (ptsN ħ), (0 < ħ ∧ FolU L (ptsN ħ) ħ τ₀ τ₁ w (1 / ((m ħ : ℝ) + 1))) → ‖x‖ = 1 ∧
-      ∀ t ∈ Icc τ₀ τ₁, ∃ ψ : HU (ptsN ħ), ‖V ħ (ptsN ħ) t 0 x - ψ‖ ≤ 1 / ((m ħ : ℝ) + 1) ∧ LivesNear (1 / ((m ħ : ℝ) + 1)) (smp L (ptsN ħ) (fun r => (w r : ℂ)) t) ψ := fun ħ => by
-    by_cases hh : 0 < ħ ∧ FolU L (ptsN ħ) ħ τ₀ τ₁ w (1 / ((m ħ : ℝ) + 1))
+  have pick : ∀ ħ : ℝ, ∃ x : HU (ptsN ħ), (0 < ħ ∧ FolU L (ptsN ħ) ħ τ₀ τ₁ w E (1 / ((m ħ : ℝ) + 1))) → ‖x‖ = 1 ∧
+      (∀ t ∈ Icc τ₀ τ₁, ∃ ψ : HU (ptsN ħ), ‖V ħ (ptsN ħ) t 0 x - ψ‖ ≤ 1 / ((m ħ : ℝ) + 1) ∧ LivesNear (1 / ((m ħ : ℝ) + 1)) (smp L (ptsN ħ) (fun r => (w r : ℂ)) t) ψ) ∧
+      (Falls ħ (ptsN ħ) (V ħ (ptsN ħ)) → ∀ t ∈ Icc τ₀ τ₁, ∃ q : QU (ptsN ħ) 1, embU (ptsN ħ) 1 q = V ħ (ptsN ħ) t 0 x ∧ kap L ħ (ptsN ħ) * en (epl ħ t) q ≤ E) := fun ħ => by
+    by_cases hh : 0 < ħ ∧ FolU L (ptsN ħ) ħ τ₀ τ₁ w E (1 / ((m ħ : ℝ) + 1))
     · obtain ⟨x, hx⟩ := hh.2 (V ħ (ptsN ħ)) (hV ħ hh.1 _)
       exact ⟨x, fun _ => hx⟩
     · exact ⟨0, fun h => absurd h hh⟩
   choose x hx using pick
-  refine ⟨x, hmF.mono fun ħ hh => (hx ħ hh).1, fun τ hτ v h => ?_⟩
+  refine ⟨x, hmF.mono fun ħ hh => (hx ħ hh).1, fun hF => ⟨E, hmF.mono fun ħ hh => (hx ħ hh).2.2 (hF ħ hh.1 _)⟩, fun τ hτ v h => ?_⟩
   have hτ0 : T0 < τ := h0.trans_le hτ.1
   have hwc : Continuous fun θ => w (τ, θ) := continuous_iff_continuousAt.2 fun θ => (continuousAt_shape hW (r := (τ, θ)) hτ0).comp (f := fun θ : ℝ => (τ, θ)) (by fun_prop)
   have hhc : Continuous h.1 := h.2.1.continuous
@@ -336,7 +374,7 @@ theorem everySolutionU {L : ℝ} (hL : 0 < L) (f : ℕ → Obs) (V : ℝ → ∀
     have hmη : ∀ᶠ ħ in 𝓝[>] (0 : ℝ), 1 / ((m ħ : ℝ) + 1) < min η₀ (min 1 (ε / 8)) :=
       (tendsto_one_div_add_atTop_nhds_zero_nat.comp hm).eventually (gt_mem_nhds (show 0 < min η₀ (min 1 (ε / 8)) by positivity))
     filter_upwards [hmF, hmη] with ħ hF hsmall
-    obtain ⟨nx, hfol⟩ := hx ħ hF
+    obtain ⟨nx, hfol, -⟩ := hx ħ hF
     obtain ⟨ψ, hψ1, hψ2⟩ := hfol τ hτ
     have hflow := hV ħ hF.1 (ptsN ħ)
     have e1 : ⟪x ħ, latFieldU (ptsN ħ) (fun _ _ => f) (V ħ (ptsN ħ)) (τ, v, h) (x ħ)⟫_ℂ =
@@ -375,6 +413,13 @@ theorem everySolutionU {L : ℝ} (hL : 0 < L) (f : ℕ → Obs) (V : ℝ → ∀
   have h6 := hdiff.add hexp
   rw [zero_add] at h6
   exact h6.congr fun ħ => sub_add_cancel _ _
+
+/-- **The first half of Root II on the lattice relabelled together**, on `⌈ħ^(−1/49)⌉` points, for all observables and all evolutions. -/
+theorem everySolutionU {L : ℝ} (hL : 0 < L) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n)
+    (hV : ∀ ħ, 0 < ħ → ∀ n, IsUnfoldedFlow L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : EverySolutionU L f V ptsN := by
+  intro P P' lam T0 τ₀ τ₁ hP hP' hl pP pP' hvac h0 h01 hmov
+  obtain ⟨x, h1, -, h3⟩ := exists_follow hL f V hV hP hP' hl pP pP' hvac h0 h01 hmov
+  exact ⟨x, h1, h3⟩
 
 /-- **Such lattices exist**: observables that separate the points of the table, evolutions of all the lattices, and at least `ħ^(−1/49)` points. -/
 theorem unfolded_follows {L : ℝ} (hL : 0 < L) : ∃ (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n), Separating f ∧

@@ -185,7 +185,7 @@ theorem step_U {L t A W₀ C₃ c R h₀ : ℝ} (hL : 0 < L) (hħ : 0 < ħ) (hħ
     refine ((ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h1).trans (le_of_eq ?_)
     rw [relE]
 
-/-- **Along a `RayPath` with bounded data the lattice relabelled together follows the packet**, with the relative error `δ`. -/
+/-- **Along a `RayPath` with bounded data the lattice relabelled together follows the packet**, with the relative error `δ`; at the start the state is the packet, of norm one. -/
 theorem follow_U {L t₀ t₁ A W₀ C₃ c R h₀ δ : ℝ} (hL : 0 < L) (h01 : t₀ ≤ t₁) (hħ : 0 < ħ) (hħ1 : ħ ≤ 1) (hχ : Cut r B χ) (hr : 0 < r) (hr1 : r ≤ 1) (hrR : r < R) (hRh : R < h₀)
     {V : ℝ → ℝ → HU n ≃ₗᵢ[ℂ] HU n} (hV : IsUnfoldedFlow L (gRen (fun _ _ => 1) ħ) (cCl ħ) n V) {u : ℝ → EinsteinLimit.Data (n + 1)}
     (hA : 1 ≤ A) (hW : 0 ≤ W₀) (hC : 0 ≤ C₃) (hc : 0 < c)
@@ -193,7 +193,7 @@ theorem follow_U {L t₀ t₁ A W₀ C₃ c R h₀ δ : ℝ} (hL : 0 < L) (h01 :
       Ray (((n : ℝ) + 1) / (2 * L)) (Real.exp (-2 * t)) (u t).2.2.2.2 u'.2.2.2.2 (u t).2.2.1 u'.2.2.1 (u t).2.2.2.1 u'.2.2.2.1 u'.1 u'.2.1 ∧ DataU A c r R h₀ C₃ (u t) u' ∧ Real.exp (-2 * t) ≤ W₀)
     (hħr : 8 * Real.exp 1 * (((n + 1 : ℕ) : ℝ) + 1) * ħ ≤ c * r ^ 2) (hrN : 8 * ((n + 1 : ℕ) : ℝ) * r ≤ h₀)
     (hδ : 0 ≤ δ) (hδE : relE (n + 1) (resK ((Fintype.card (Fin (n + 1) × Bool) : ℕ) : ℝ) (((n : ℝ) + 1) / (2 * L)) A W₀ C₃ B) c ħ ≤ δ ^ 2) :
-    ∃ x : HU n, ‖x‖ = 1 ∧ ∀ t ∈ Icc t₀ t₁, ∃ α : ℂ, ‖V t 0 x - α • pS ħ χ r (u t)‖ ^ 2 ≤ 6 * δ * (t₁ - t₀) := by
+    ∃ x : HU n, ‖x‖ = 1 ∧ (0 < ‖pS ħ χ r (u t₀)‖ ∧ V t₀ 0 x = ((‖pS ħ χ r (u t₀)‖⁻¹ : ℝ) : ℂ) • pS ħ χ r (u t₀)) ∧ ∀ t ∈ Icc t₀ t₁, ∃ α : ℂ, ‖V t 0 x - α • pS ħ χ r (u t)‖ ^ 2 ≤ 6 * δ * (t₁ - t₀) := by
   have hh : 0 < h₀ := by linarith
   set φ : ℝ → HU n := fun t => pS ħ χ r (u t) with hφ
   have hne : ∀ t ∈ Icc t₀ t₁, φ t ≠ 0 := fun t ht h0 => by
@@ -213,7 +213,7 @@ theorem follow_U {L t₀ t₁ A W₀ C₃ c R h₀ δ : ℝ} (hL : 0 < L) (h01 :
     have e := congrArg (fun S : HU n ≃ₗᵢ[ℂ] HU n => S y₀) (hV.comp t₀ 0 t₀)
     rw [hV.refl] at e
     exact e
-  refine ⟨V 0 t₀ y₀, by rw [LinearIsometryEquiv.norm_map, ny₀], fun t ht => ?_⟩
+  refine ⟨V 0 t₀ y₀, by rw [LinearIsometryEquiv.norm_map, ny₀], ⟨hφ0, hinit⟩, fun t ht => ?_⟩
   have step : ∀ s : ℝ, ∃ φ' h E : HU n, s ∈ Icc t₀ t₁ → HasDerivAt φ φ' s ∧ φ' = -(Complex.I * ((rate L (gRen (fun _ _ => 1) ħ) (cCl ħ) n s : ℝ) : ℂ)) • h + E ∧
       (⟪φ s, h⟫_ℂ).im = 0 ∧
       HasDerivAt (fun r => ⟪φ r, V r 0 (V 0 t₀ y₀)⟫_ℂ) (⟪φ', V s 0 (V 0 t₀ y₀)⟫_ℂ + -Complex.I * ((rate L (gRen (fun _ _ => 1) ħ) (cCl ħ) n s : ℂ) *
