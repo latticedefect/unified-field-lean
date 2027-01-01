@@ -592,10 +592,10 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @tau: Ramanujan's τ function; Eichler–Selberg trace formula; Hurwitz class numbers; Kuga–Sato varieties; Lehmer's conjecture
 - plain: the error term of every count on E₈
-- names: `ramanujan_tau` `lehmer` `towerLefschetz` `deligneBound` `Sym10` `tau_level` `eichlerSelberg` `hurwitzH` `no_design` `Eichler.Selberg` `Kronecker.Hurwitz` `class number` `Kuga.Sato` `shell_tau`
+- names: `ramanujan_tau` `delta_twisted` `delta_mass` `delta_torus` `delta_universes_gln` `K_sq_lt_four` `lehmer` `towerLefschetz` `deligneBound` `Sym10` `tau_level` `eichlerSelberg` `hurwitzH` `no_design` `Eichler.Selberg` `Kronecker.Hurwitz` `class number` `Kuga.Sato` `shell_tau`
 - formulas: `p ?\^ ?11` `h₁₀`
 - numbers: `4147200` `396156469247999`
-- where: Dec24/LehmerClasses, Dec29/EichlerSelberg, Dec29/EichlerSelbergLevel, Dec29/HurwitzP2, Dec29/TowerShape, Dec29/WeilES, Dec29/RamanujanTau, Dec29/Sym10Weil, Dec29/SymPower, Dec29/TauWeilII, Dec28/TauSheaf, Dec29/DimensionVelocity
+- where: Jan01/DeltaUniverse (Δ as a universe), Dec24/LehmerClasses, Dec29/EichlerSelberg, Dec29/EichlerSelbergLevel, Dec29/HurwitzP2, Dec29/TowerShape, Dec29/WeilES, Dec29/RamanujanTau, Dec29/Sym10Weil, Dec29/SymPower, Dec29/TauWeilII, Dec28/TauSheaf, Dec29/DimensionVelocity
 
 ### @mahler: Mahler measure; Lehmer's number; Salem numbers; Coxeter element of E₁₀
 - plain: the smallest stretch a whole-number matrix can have

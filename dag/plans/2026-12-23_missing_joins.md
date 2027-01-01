@@ -19695,3 +19695,25 @@ Tom, 2027-01-01: "akelov".
 So gln's `h0`, `h1` and Harder–Narasimhan step are defined on the tree's lattices in every rank.
 
 **Not here.** gln proves nothing about `h0` and `h1`, beyond Riemann–Roch by definition.
+
+## 804. Δ at every prime is a universe that never turns; the Eisenstein series recollapses at the mass of its poles, 2027-01-01
+
+Tom, 2027-01-01: "delta delisnhe", "Prove it". Searched first: Deligne's bound `|τ(p)| ≤ 2p^{11/2}` (`RH.Rank16Holonomy.DeligneBound`) is in the tree from Weil II
+on the surface `4A³ + 27B² ≠ 0` with `Sym¹⁰` coefficients (`RH.RamanujanTau.deligneBound_of_towerLefschetz`; the tower identity is proved on the other
+side, one statement waiting on the two cones' rebuild) and from constantterm/gln's accepted statements (`RH.GLnGalois.deligneBound_of_gln`, built). Joined
+to today's chain (joins 748, 761, 765, 767). New, `Vendor/Whole/Jan01/DeltaUniverse/DeltaUniverse.lean` (`RH.DeltaUniverse`, 11 theorems with `#print axioms`
+in `Axioms.lean`, standard):
+
+- **`sq_ne_four_pow`**: no integer square is `4p¹¹` (the `p`-adic valuation is even on one side, odd on the other). **`K_sq_lt_four`**: so `K_p = τ(p)/p^{11/2}`
+  has `K_p² < 4` strictly at every prime; `tau_sq_lt`: `τ(p)² < 4p¹¹`.
+- **`delta_twisted`**: every aeon of curvature `K_p` with a swap has a twisted time torus: `Δ` at every prime is a universe that never turns.
+  `delta_rotation`: its transfer matrix is a rotation by the Satake angle, `tr T_{K_p}ⁿ = 2 cos nθ_p`.
+- **`delta_mass`**: the poles of `Δ`'s propagator at `p`, `p¹¹u² − τ(p)u + 1 = 0`, have `−log|u| = (11/2) log p`.
+- **`eisenstein_recollapses`**, **`delta_rapidity_is_mass`**: `E₁₂`'s `σ₁₁(p) = 1 + p¹¹` is the photon of the same step, `K = √q + 1/√q`, `q = p¹¹`: it recollapses
+  at the rapidity `(11/2) log p`, the mass of `Δ`'s poles.
+- **`delta_torus`**: the Satake angle is the modulus `sec²(θ_p/2)` of `Δ`'s time torus, with Legendre `j` equal to `jSn(turokX(e^{2iθ_p}))`, 2-isogenous to `jLegendre(e^{2iθ_p})`.
+- **`delta_universes_gln`**: all of it on constantterm/gln's accepted statements `EigenformRepresentation`, `RepresentationRamanujan`, with no other input.
+
+What it teaches: `Δ` and `E₁₂` are the matter and the light of one step of degree `p¹¹ + 1` at every prime. The cusp form is a universe that never turns, strictly,
+because `p¹¹` is not a square; the Eisenstein series is the one that recollapses, at the rapidity that is the mass of the cusp form's poles; and the Satake angle is
+the shape of the cusp form's time torus. With `RH.GLnGalois.satoTate_of_gln` these curvatures follow the semicircle law over the primes. LIVE_PROOF §§1–4 unchanged.
