@@ -115,6 +115,7 @@ flowchart TB
 |---|---|---|---|
 | The Fermat tree | networks of curves | `RH.FltInputs.ramanujan_every_level` |  |
 | `GL_n` | the billiard's waves | `RH.GLnWaves.ramanujan_of_gln` | proved in accepted Lean, not built here; the zeros, `waveZerosOnLine_of_gln` |
+| constantterm/gln's cusps | OpenAI's cusps, and so the Rankin–Selberg zeros of any two waves | `RH.CuspBridge.Irred.globalRep_cusp_of`, `RH.CuspBridge.SatakeUnique.satakeMatch_unique`, `RH.CuspBridge.WaveRS.wave_pair` | the first two proved, no hypothesis, for every rank `n ≥ 2` and number field: each of the first is one of the second, and its Satake parameters are unique. The zeros are on `Re s = ½` on OpenAI's grand Riemann hypothesis and constantterm/gln's statements, proved in accepted Lean and not built here |
 | `GL_n`, reciprocity | the lattice theory in two dimensions | `RH.DistinctWaves.distinct_waves_area_law`, `area_law_from_the_billiard` | the same, for any odd waves no two of which are multiples of each other: they are independent plaquettes |
 | the returns to a prime | the lattice theory in two dimensions | `RH.PrimePlaquette.returns_are_area`, `exact_tension`, `network_is_even_half` | with the normalised square of the prime's weight on each plaquette, going round the prime `n` times is a loop round `n` plaquettes, with string tension `½log q` and no coupling matched; the network of degree `q + 1` is the same law with the centre averaged out |
 | `GL_3` | the `SU(3)` plaquette | `RH.SU3Form.loeffler_wilson` | the same, and Loeffler's published form |
@@ -127,6 +128,7 @@ flowchart TB
 | sphere packing | E₈ and Leech | `RH.PackingJoins.spherePackingConstant_eight` |  |
 | Yang–Mills on `ℝ⁴` | the lattice gap | `RH.OpenaiLawBridge.wilsonAction_eq` | the two lattices are one |
 | Einstein's equations | Root I | `RH.GravityLaw.Root.RootI` | 45 clauses, no hypothesis |
+| the covers of a Gowdy solution of Einstein's equations | the Hecke operators | `RH.GravityLaw.HoleLattice.cover_isGowdySolution`, `coverOp_eq_heckeOp` | proved, no hypothesis: every cover is again a Gowdy solution, earlier in time and on a longer circle, and the sum of a wave over the covers of degree `p` is `T_p`, at every prime |
 | the waves | Root I | `RH.GravityLaw.FreeString.rootIInputs_iff_area` | what is left of Root I's inputs: Lindenstrauss's published theorem |
 | networks | one statement | `RH.PastExtremal.every_level_root` | proved |
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
@@ -170,6 +172,7 @@ flowchart TB
 | Einstein's equations in eleven dimensions, near a singularity | the lattice of the shadow | `RH.LightVortex.walls_are_charges`, `volume_is_time` | proved, no hypothesis, on the walls of `RH.WallLattice`: they are the charges of `E₈ ⊕ U`, and the one time is the volume |
 | RH | the shadow's heat | `RH.LightVortex.shadow_zeros` | its zeros in the strip are on `Re s = 1` and `Re s = 7` |
 | Kerr's hole | the shadow, and every prime | `RH.LightVortex.leaf_kerr`, `curve_kerr` | proved, no hypothesis: the lattice's step on the leaf, and Frobenius at a prime, are horizons of Kerr holes, in a time that is put in |
+| the primes, and the light of `E₈ ⊕ U` | vacuum black holes in higher dimensions | `RH.LightVortex.height_spacetime`, `ray_hole` | proved, no hypothesis: for any `n` primes there is a Myers–Perry hole in `2n + 2` dimensions whose horizon turns at the rates `κ log pᵢ`; there is one in 22 dimensions whose ten rates are those of a ray of light of the shadow. Both solve Einstein's vacuum equations, and both horizon flows fill their torus |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
 | the network at 167 | `α⁻¹`, and the questions of the thesis | `RH.AlphaNetwork.alpha_from_network` | the number is derived from the table of the network; why each invariant stands at its corner is open, and no particle's mass is derived yet. That nature is built on this network is the thesis's reading. One page to a chapter: [nine questions](https://latticedefect.github.io/unified-field-lean/story.html#mat-s) |
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
@@ -196,9 +199,14 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | proved | Lean |
 |---|---|
 | Root I: quantum gravity at one point of space, 45 clauses | `RH.GravityLaw.Root.RootI` |
+| Weyl's law for Root I's waves: for `T ≥ 1` their number up to height `T` is `T²/24`, within `23 T^{5/3}` | `RH.GravityLaw.WeylLaw.table_weyl_law` |
+| Einstein's tensor from symmetry: in four dimensions, a law that is a form in the frame and the curvature and turns with the Lorentz frame is `α(Ric − ½Rg) + λg`; that it is linear in the curvature is proved | `RH.FromSymmetry.natural_einstein` |
 | the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
+| so does the Myers–Perry metric, in `2n + 2` dimensions, for every mass parameter and all spins | `RH.GravityLaw.MyersPerryVacuum.mpMetric_isVacuum` |
 | Carter's constant from the hole's twistor (Walker and Penrose); it enters the radial motion multiplied by Hecke's quadratic | `RH.DiracTwistor.carter_const_of_twistor`, `RH.CarterHecke.carter_frobenius` |
 | Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
+| the same for massless quanta of spin ½: Fermi's law at the temperature `κ/2π` | `RH.Pauli.hole_spin_half` |
+| the first law of Kerr's horizon, every quantity taken from the metric: `dA = (8π/κ)(dM − Ω dJ)` | `RH.GravityLaw.Horizon.first_law_of_metric` |
 | on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
 | there the two shapes of a gravitational wave run at `1 ± c q²`, with `c` the form of the eighth degree that Hurwitz's units keep | `RH.WaysJoins.waves_part`, `eighth_kept` |
 | the units allow no other splitting at this order, for any balanced law of one strain on the cells; on the rung of norm `m` its number is a coefficient of `η(2z)¹²`, whose square is `Δ` | `RH.WaysJoins.forced`, `rung_split`, `rung_square` |
@@ -278,6 +286,8 @@ The supersingular networks, the one statement for both targets, the quaternion w
 | proved | Lean |
 |---|---|
 | Ramanujan's bound at every prime level | `RH.FltInputs.ramanujan_every_level` |
+| Jacquet–Langlands at every prime level `p`: each eigenvalue of the step at a prime `ℓ ≠ p` on a vector of sum zero is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` | `RH.Physics.brandt_hecke_exact_every_level` |
+| Eichler's trace formula at every prime level `p ≥ 5`: the weighted count of returning steps of size `m` is the sum of class numbers `Σ H_p(4m − s²)` over `s² ≤ 4m` | `RH.EichlerTrace.eichler_trace_formula` |
 | one statement for the networks, the waves (`rp_iff_root`) and the gap (`uniformGap_iff_root`) | `RH.PastExtremal.every_level_root` |
 | Serre's law for the networks | `RH.PastExtremal.EntryMult.serreMoments_supersingular` |
 | one eigenform for all primes at every level | `RH.BrandtCommute.eigenform_every_level` |
@@ -345,6 +355,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | proved | Lean |
 |---|---|
 | the order of `L(E, s)` at 1 is the rank, every curve over ℚ | `RH.DensityFunctional.weakBSD_rat` |
+| the sign of the functional equation of `L(E, s)` is `(−1)^rank`, every curve over ℚ | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` |
 | the sharp explicit formula for every elliptic curve over ℚ; if `∏_{p≤x} N_p/p ~ C (log x)^r` then `r` is the rank (Goldfeld); the asymptotic is Kuo–Murty's `Σ Λ_E(n)/√n = o(√x log x)`, with nothing else assumed | `RH.DeepCentre.explicitFormula_curve`, `deepRHCentre_exponent`, `RH.CurveSatoTate.deepRHCentre_iff_conrad` |
 | **every elliptic curve over ℚ is a charged gas of the primes right of its centre**: its two charges `e^{±iθ_p}` at a good prime and `t_p/√p, 0` at a bad one (Hasse), and `∏_{p≤x}(1 − t_p p^{−s} + d_p p^{−2s})^{−1} → L(E, s)` at every `Re s > 1`, with nothing taken off and no hypothesis; OpenAI's Euler product, stated for `Re s > 3/2`, converges down to the centre; any two charges of size at most one whose sum has square-root error do the same (join 881) | `RH.GasCharge.curve_gas`, `curve_euler_right`, `openai_euler_right`, `curve_charges`, `charged_euler` |
 | **the density functional right of the line**: the product of the primes' densities at the angle `0`, in the order of the primes, tends for every odd Hecke wave with Ramanujan's bound and its zeros on the line to `L(ψ, σ)/ζ(2σ)` at every `σ > ½` (every wave, on constantterm/gln), and for every elliptic curve over ℚ to `L(E, σ + ½)/ζ(2σ)` times the bad primes' correction, nonzero, with no hypothesis; at `σ = ½` it is the centre's product `densityCentreProduct` (join 884) | `RH.GasCharge.wave_density_right`, `every_wave_density_right`, `curve_density_right`, `curveDensity_centre`, `density_eq` |
@@ -355,6 +366,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | Ogg's theorem | `RH.OggTheorem.ogg` |
 | `τ`'s tower over every `𝔽_{pⁿ}` | `RH.TowerShape.towerLefschetz` |
 | the sign of the twin Frey curve is the parity of its rank | `RH.FreyChain.twinFrey_sign` |
+| for odd `n` with `n(n + 2)` squarefree, `μ(n) μ(n + 2)` is the product of the twin Frey curve's local signs at its odd nodes | `RH.FreyChain.twin_parity_nodes` |
 | a free spinning body is a Frey curve `A + B = C` with one term to each axis; Frobenius's sign tells the axis that flips (the tennis racket's) from the two that do not, at every prime `ℓ ≡ −1 (mod 4N)` | `RH.SpinningTop.on_curve`, `legs_add`, `frobenius_reads_stability` |
 | a moving top with whole-number moments has an `L`-function; at a clear prime on the level of an axis its Euler factor is `1 − (reading·mo/p) X`: the racket's sign where the prime sees the spin as steady, the sign of the squared angular momentum where it sees the body move; off the levels a pure turn | `RH.SpinningTop.factor_mid`, `factor_mid_steady`, `factor_mid_moving`, `factor_turn`, `racket_in_factors` |
 | the odd multiples of a rational spin's point, on the curve of its energy and angular momentum, are rational spins of the same level (Stoll's descent map); a spin whose point has infinite order has infinitely many partners, its odd multiples, and `L` of its curve vanishes at `1`; the point has infinite order when `2` divides `b y²` more often than `abc·en²·off a·off c`; the flip runs on the level `off b = 0` | `RH.SpinningTop.rational_spins`, `infinitely_many_spins`, `two_adic_racket`, `racket_level`, `top_123`, `flip_on_level`, `spins_on_motion` |
@@ -390,6 +402,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | Deligne's bound for every eigenform, from constantterm/gln | `RH.GLnGalois.deligneBound_of_gln` |
 | Langlands reciprocity for `GL_n`, every rank and number field, on constantterm/gln | `RH.GLnGalois.reciprocity` |
 | every symmetric power of an elliptic curve is automorphic, over every number field, on the same | `RH.GLnGalois.curve_symPow_automorphic` |
+| every symmetric power of every odd Hecke wave is one cusp form on `GL_{m+1}` over `ℚ`, unramified at every prime, on the same | `RH.WavePowers.wave_powers` |
 | two different odd waves have different `\|a_p\|` at infinitely many primes, so different waves are independent plaquettes, on the same | `RH.DistinctWaves.apart_of_not_proportional`, `distinct_waves_independent` |
 | a character of `ℚ` of finite order, ramified nowhere, is trivial | `RH.DistinctWaves.rat_trivial` |
 | Loeffler's form over `ℚ(√−7)` has the whole of `SU(3)`, on the same and on his published form | `RH.SU3Form.loeffler_image` |
@@ -522,6 +535,7 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B
 | Dirac's operator is a hop between twelve neighbours | `RH.ThesisDirac.hop_is_dirac` |
 | his equation in a field, as the lattice gets fine | `RH.ThesisDirac.minimal_coupling` |
 | Maxwell's equation with the electron's current, the charge kept and the Lorentz force, from one action on the 24 ways | `RH.OneLagrangian.maxwell_of_action`, `maxwell`, `charge_kept`, `lorentz` |
+| and Dirac's equation from the same action: it is at rest against every change of the one field exactly when the other solves his equation on the lattice | `RH.OneLagrangian.dirac_of_action` |
 | `α` is what each standing wave of that light holds and the strength of the force between two charges; a cell whose open waves hold one unit has the network's `α` | `RH.OneLagrangian.wave_costs`, `holds_eq`, `coulomb`, `alpha_of_waves` |
 | the value of `α` at rest does not follow from the sea and light | `RH.SpinSlip.no_value_follows` |
 | Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
