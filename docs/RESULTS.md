@@ -1,6 +1,6 @@
 # Results
 
-[The front page](../README.md) has the short version. This page has the main theorems in full, then further results, one line each. [The record](record/README.md) has the long form of everything, by subject.
+[The front page](../README.md) has the short version. This page has the main theorems in full, then further results, one line each. [The record](record/README.md) has the long form of everything, by subject. The main results are also one Lean proposition, [`Theory`](../Vendor/Whole/Jan01/OneTheory/Theory.lean).
 
 [Main theorems](#main-theorems) · [Further results](#further-results): [number theory](#more-in-number-theory), [physics](#more-in-physics), [the two together](#number-theory-and-physics-together), [a model of matter](#a-model-of-matter)
 
@@ -29,7 +29,7 @@ Each has its claim, its scope, and links to the Lean. All use only Lean's three 
 
 5. **Exact black holes, and the temperature of horizons.**
    - Kerr, Kerr with a cosmological constant of either sign, and Myers–Perry in every even dimension from four all solve Einstein's equations. [`kerr_isVacuum`](../Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean), [`isEinstein_turning`](../Vendor/Whole/Jan01/TurningLambda/Hole.lean), [`mpMetric_isVacuum`](../Vendor/Whole/Dec24/GravityLaw/MyersPerryVacuum/Vacuum.lean)
-   - Kerr's horizon radiates with Planck's spectrum at `κ/2π` and obeys the first law. [`hawking_metric`](../Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean), [`first_law_of_metric`](../Vendor/Whole/Dec24/GravityLaw/Horizon.lean)
+   - Kerr's horizon radiates at `κ/2π`, with Planck's spectrum for scalar quanta and Fermi's for massless quanta of spin ½, and it obeys the first law. [`hawking_metric`](../Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean), [`first_law_of_metric`](../Vendor/Whole/Dec24/GravityLaw/Horizon.lean), [`hole_spin_half`](../Vendor/Whole/Jan01/Pauli/Hole.lean)
    - Kerr has no scalar mode of real frequency, apart from `0` and `mΩ₊`, which are not covered. [`hole_noMode_all`](../Vendor/Whole/Dec24/GravityLaw/Greybody/ModeStability.lean)
    - An observer in de Sitter space sees the temperature `H/2π`, for every mass and dimension. [`observer_warm`](../Vendor/Whole/Jan01/SphereField/Observer.lean)
 
@@ -41,7 +41,7 @@ Each has its claim, its scope, and links to the Lean. All use only Lean's three 
    *Scope:* no hypothesis. It uses OpenAI's rank theorem; that the one implies the other is due to Stephens (1975). [`isCongruent_of_mod_eight`](../Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean)
 
 7. **The sign of the functional equation of `L(E, s)` is `(−1)^rank`, for every elliptic curve over `ℚ`.** And if `∏_{p ≤ x} N_p/p` grows like `C (log x)^r`, the original form of Birch and Swinnerton-Dyer, then `r` is the rank (Goldfeld).<br>
-   *Scope:* both use OpenAI's rank theorem. That the product grows so is open. [`sign_eq_neg_one_pow_rank`](../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean), [`deepRHCentre_exponent`](../Vendor/Whole/Jan01/DeepCentre/CentreJoin.lean)
+   *Scope:* both use OpenAI's rank theorem. The product grows so exactly when `Σ_{n ≤ x} Λ_E(n)/√n = o(√x log x)`; whether it does is open. [`sign_eq_neg_one_pow_rank`](../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean), [`deepRHCentre_exponent`](../Vendor/Whole/Jan01/DeepCentre/CentreJoin.lean), [`deepRHCentre_iff_conrad`](../Vendor/Whole/Jan01/CurveSatoTate/Law.lean)
 
 8. **The nontrivial zeros of `ζ` are the spectrum of the modular surface.** The eigenvalues of its Lax–Phillips generator are exactly `(ρ − 1)/2`.<br>
    *Scope:* a restatement of the Riemann hypothesis, not another proof of it. [`surface_isEigen_iff_zeta`](../Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean)
@@ -62,8 +62,8 @@ Each has its claim, its scope, and links to the Lean. All use only Lean's three 
 12. **abc holds over every imaginary quadratic field, uniformly in the field,** with error `A(1 + log |disc F|)^201`, one `A` for each `ε`.<br>
     *Scope:* a second proof, by OpenAI's method for `ℚ`, independent of Alpöge's for all number fields. [`relativeAbc_imagQuadratic_201`](../Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean)
 
-13. **The parity problem for twin primes is a question about ranks.** For odd `n` with `n(n + 2)` squarefree, `μ(n) μ(n + 2)` is the product of the local signs of the Frey curve `y² = x(x − n)(x + 2)` at its odd nodes. It averages to zero exactly when the signs `(−2/n)(−1)^rank` do. †<br>
-    *Scope:* a translation of the problem, not a solution. † The second sentence uses the classical formula for local root numbers. [`twin_parity_nodes`](../Vendor/Whole/Dec30/FreyChain/Chain.lean), [`twinFrey_sign`](../Vendor/Whole/Dec30/FreyChain/TwinFrey.lean), [`twinParityZ_iff_ranks`](../Vendor/Whole/Dec30/FreyChain/Chain.lean)
+13. **The parity input of the twin prime problem holds, and it is a statement about ranks.** `μ(m² − 1)` averages to zero. † For odd `n` with `n(n + 2)` squarefree, `μ(n) μ(n + 2)` is the product of the local signs of the Frey curve `y² = x(x − n)(x + 2)` at its odd nodes, so these curves have even rank as often as odd, counted with the sign `(−2/n)`. †<br>
+    *Scope:* not a proof of the twin prime conjecture. † Uses OpenAI's two-point Chowla theorem and the classical formula for local root numbers, neither compiled here. [`twinParityZ`](../Vendor/Whole/Jan01/TwinParity/Close.lean), [`twin_parity_nodes`](../Vendor/Whole/Dec30/FreyChain/Chain.lean), [`twinFrey_sign`](../Vendor/Whole/Dec30/FreyChain/TwinFrey.lean), [`frey_ranks_average`](../Vendor/Whole/Jan01/TwinParity/Joins.lean)
 
 14. **Every symmetric power of an odd Hecke–Maass form is a cusp form** on `GL_{m+1}` over `ℚ`, unramified at every prime. †<br>
     *Scope:* level one. † Uses theorems of constantterm/gln, proved in Lean. [`wave_powers`](../Vendor/Whole/Dec31/WavePowers/WavePowers.lean)
@@ -85,6 +85,8 @@ Beyond the main theorems, largest first in each list. [The milestones](record/mi
 ### More in number theory
 
 - **Congruent numbers.** `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`, and no prime `p ≡ 3 (mod 8)` is. [`isCongruent_iff_curveL_eq_zero`](../Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean), [`not_isCongruent_prime`](../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean)
+- **Theta series on `Γ₀(N)`** (Schoeneberg's theorem). The theta series of an even integral lattice of even rank `n` transforms as a modular form of weight `n/2` on `Γ₀(N)`, with the quadratic character of `(−1)^{n/2} |L*/L|`; the same with harmonic coefficients. At level 167 it gives eleven linearly independent forms of weight 3. [`theta_multiplier`](../Vendor/Whole/Jan01/LevelTheta/Multiplier.lean), [`theta_multiplierP`](../Vendor/Whole/Jan01/LevelTheta/Harmonic.lean), [`independent_167`](../Vendor/Whole/Jan01/LevelTheta/Independence.lean)
+- **The symmetric square of an elliptic curve.** The prime number theorem for `Sym² E`, for every elliptic curve over `ℚ`, from the equidistribution of Frobenius angles in OpenAI's rank proof. [`symSquarePNT`](../Vendor/Whole/Jan01/CurveSatoTate/Law.lean)
 - **`L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite,** for every `E/ℚ`. [`curveL_one_ne_zero_iff_finite`](../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean)
 - **Artin's primitive root conjecture.** Hooley's hypothesis, the one analytic input of his 1967 proof, holds for every integer `a`. Others have combined the two in Lean ([Palomar registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000073)); that proof is not built here. [`hooleyHypothesis`](../Vendor/Whole/Dec29/FormalConjectures/Hooley.lean)
 - **Primes in number fields.** `|ψ_K(x) − x| ≤ C √x log² x` for every number field `K`. [`psiBoundK_all`](../Vendor/Whole/Dec26/NFExplicit/RieszVonKoch.lean)
@@ -107,7 +109,9 @@ Beyond the main theorems, largest first in each list. [The milestones](record/mi
 - **Hecke's functional equation** for the Dedekind zeta function of every number field. [`completedDedekind_one_sub`](../Vendor/Whole/Dec25/InputJoins/DedekindFE.lean)
 - **Jensen polynomials** of `Ξ` have only real zeros, and the zeros of `H_t` are all real exactly for `t ≥ 0`. [`jensen_hyperbolic`](../Vendor/Whole/Dec24/JensenHyperbolic/Polya.lean), [`landed`](../Vendor/Whole/Dec30/HeatPull/HeatPull.lean), [`no_margin`](../Vendor/Whole/Dec30/HeatPull/HeatPull.lean)
 - **Hardy's theorem:** infinitely many zeros of `ζ` lie on the critical line. [`hardy_zeta`](../Theorems/Thm_RH_Hardy_hardy_zeta.lean)
-- **Two-point Chowla over `𝔽_q[t]`** in every degree `n ≥ 2`, for odd `q ≥ 256n²`. [`chowla_two_point`](../Vendor/Whole/Jan01/ChowlaAll/Chowla.lean)
+- **Weil's and Li's criteria** hold, in the form Formal Conjectures states them. [`weil_positivity`](../Vendor/Whole/Jan01/Supplied/Supplied.lean), [`li_positivity`](../Vendor/Whole/Jan01/Supplied/Supplied.lean)
+- **Lehmer's question below `3.96 × 10¹⁴`.** `τ(p) ≠ 0` for every prime `p < 396156469247999`, from congruences alone. [`lehmer_lt_396156469247999`](../Vendor/Whole/Dec24/LehmerClasses/ClassesKolberg.lean)
+- **Two-point Chowla over `𝔽_q[t]`** in every degree `n ≥ 2`, for odd `q ≥ 256n²`. [`chowla_two_point`](../Vendor/Whole/Jan01/ChowlaAll/Chowla.lean) The same at any number of shifts, for odd `q ≥ 64(k + 1)²n²`. [`chowla_many`](../Vendor/Whole/Jan01/ChowlaMany/Many.lean)
 - **The Collatz map** has no cycle with one or two runs of odd steps except the trivial one: theorems of Steiner and Simons. [`steiner`](../Vendor/Whole/Dec27/Collatz/OneRunSteiner.lean), [`tworun_simons`](../Vendor/Whole/Dec27/Collatz/TwoRunSimons.lean)
 - **Mills' theorem,** and Fermat–Catalan and Darmon–Granville as Formal Conjectures states them. [`mills_exists`](../Vendor/Whole/Dec29/FormalConjectures/Mills.lean), [folder](../Vendor/Whole/Dec29/FormalConjectures)
 - **Shtukas over `ℚ`.** A candidate definition, satisfied at ranks 2, 4 and 8 by `ℤ²`, `D₄` and `E₈`. [`doubling_run`](../Vendor/Whole/Dec15/HurwitzShtuka/HurwitzShtuka.lean)
@@ -126,6 +130,9 @@ Beyond the main theorems, largest first in each list. [The milestones](record/mi
 - **Ringström's theorem:** the past attractor of generic vacuum Bianchi IX solutions lies in the Mixmaster attractor. [`ringstrom`](../Vendor/Whole/Dec25/ColeyProblems/Gravity.lean)
 - **A second law** for the quantum Gowdy lattice started in a thermal state. [`gowdy_second_law`](../Vendor/Whole/Dec31/LatticeWork/Work.lean)
 - **Thermal states.** A clock with given energies has one equilibrium state at most. For the energies `log n` it exists exactly for `β > 1`, with partition function `ζ(β)`. [`kms_iff`](../Vendor/Whole/Dec31/ThermalFlow/Thermal.lean), [`primes_kms`](../Vendor/Whole/Dec31/ThermalFlow/Levels.lean)
+- **Pauli's exclusion principle.** If every exchange of identical particles multiplies the wave function by a number, that number is `+1` for every exchange or `−1` for every exchange. In the second case no two particles share a state. [`two_kinds`](../Vendor/Whole/Jan01/Pauli/Exclusion.lean), [`no_two_in_state`](../Vendor/Whole/Jan01/Pauli/Exclusion.lean)
+- **Fermi's law.** In thermal equilibrium, quanta that exclude each other fill a state of energy `ε` to `1/(e^{βε} + 1)`. [`shy_filled`](../Vendor/Whole/Jan01/Pauli/Warm.lean)
+- **No fixed network for the four-dimensional lattice.** No finite family of Hecke half-steps is the time step of four-dimensional SU(N) lattice theory on tori of unbounded side, at any coupling. A negative result: it closes one route to the gap. [`no_fixed_network_su`](../Vendor/Whole/Jan01/FixedNetwork/NoFixedNetwork.lean)
 - **Lee–Yang** for rotors with any number of components, and for every Hecke operator. [`leeYangRotors`](../Vendor/Whole/Dec23/RotorLeeYang/RotorProof.lean), [`leeYang_circle`](../Vendor/Whole/Dec14/HeckeLeeYang/HeckeLeeYang.lean)
 - **Four dimensions.** Among dimensions `n ≥ 3`, only in four do vacuum curvature waves exist while every law of Lovelock type has a unique vacuum of constant curvature. [`only_four_all`](../Vendor/Whole/Dec31/CascadeBoxes/OnlyFourAll.lean)
 - **Radiation as a gauge field.** Near each moment, the radiation of a closed Friedmann universe is a classical SU(2) field solving Yang–Mills on the moving metric. [`every_universe_has_a_field`](../Vendor/Whole/Dec31/GaugeUniverse/Coupled.lean)
@@ -147,6 +154,9 @@ These are identities between formulas. They show one algebra behind several subj
 - **Kneser neighbours as boosts.** Two `p`-neighbouring even lattices become one lattice after a hyperbolic plane is added. [`map_nbrIso`](../Vendor/Whole/Dec24/D16Rung/Rank18.lean)
 - **The torus between Kerr's horizons.** When the horizon radii are in the ratio `p`, so are the angular velocities. The path of the torus's shape in `PGL₂(ℤ)\ℍ` tends to a closed one, whose period comes from a Pell equation. [`inner_horizon_cover_rung`](../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean), [`period_eq_arcosh`](../Vendor/Whole/Dec24/GravityLaw/HoleBilliard.lean)
 - **Myers–Perry metrics and primes.** For any finite set of primes there is a vacuum black hole whose horizon angular velocities are proportional to their logarithms, with dense horizon flow. [`height_spacetime`](../Vendor/Whole/Jan01/LightVortex/OneClock.lean)
+- **Frobenius angles sample a lattice gauge law.** For every elliptic curve over `ℚ`, the Frobenius angles, weighted by Wilson's weight, converge to the one-link law of the curve's angle group, at every coupling. [`curve_wilson`](../Vendor/Whole/Jan01/CurveSatoTate/Curves.lean)
+- **Frobenius as a Kerr horizon.** For an elliptic curve over `𝔽_p` with Frobenius eigenvalue `α`, there is a Kerr black hole whose horizon acts on Minkowski space, in the time `log p/κ`, as `diag(α, α⁻¹)`. [`curve_kerr`](../Vendor/Whole/Jan01/LightVortex/FourJoins.lean)
+- **Hurwitz quaternions and modular forms of level 2.** For every `n ≥ 1`, the sum of the character of `Symⁿ` over the Hurwitz quaternions of norm `m` is 24 times the sum of the `m`-th coefficients of the normalised eigenforms of weight `n + 2` on `Γ₀(2)`. [`eichler_link`](../Vendor/Whole/Dec25/EichlerLink/Link.lean)
 - **A question of Hartnoll and Yang.** The local factors of an odd Hecke–Maass form never glue to one global character. [`no_global_character`](../Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean)
 
 ### A model of matter

@@ -1,6 +1,6 @@
 # Unified Field Lean
 
-Toward one theory of number theory and physics, in kernel-checked Lean 4.
+Number theory and physics, and the theorems that join them, as one Lean proposition.
 
 [Overview](#overview) · [In pictures](#the-write-up-in-pictures) · [Main results](#main-results) · [Organisation](#how-the-project-is-organised) · [Open problems](#open-problems-and-work-in-progress) · [Verifying](#verifying-a-result) · [Credits](#credits)
 
@@ -20,7 +20,9 @@ The project starts there and goes in three directions.
 - **Number theory.** Consequences of the Riemann hypothesis, of the rank part of the Birch and Swinnerton-Dyer conjecture and of the abc conjecture, all of which others have proved in Lean. Also classical theorems on modular forms, formalised here.
 - **Connections.** More theorems of the kind above, in which an object of one subject is an object of the other.
 
-The goal is one theory of both subjects. The [open problems](#open-problems-and-work-in-progress) list what remains.
+**One proposition.** The main results of all three are a single Lean proposition, [`Theory`](Vendor/Whole/Jan01/OneTheory/Theory.lean): the number theory, the physics, the bridges between them, and what follows from Lean proofs not compiled here. It is proved with no hypothesis, and its build fails unless the proof depends only on Lean's three standard axioms.
+
+The goal is one theory in the full sense, with each subject derived from the other. The [open problems](#open-problems-and-work-in-progress) list what remains.
 
 Every result below links to its Lean statement, so the exact claim can be read and the proof rebuilt. Proved means checked by Lean's kernel, depending only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -51,20 +53,21 @@ Each row gives a theorem, its scope and its Lean statement. A dagger † marks a
 | **Einstein's vacuum equations are the classical limit of a quantum lattice.** As `ħ → 0`, its states follow every periodic Gowdy vacuum metric, and only vacuum metrics. With only bounded energy assumed, the limit has null radiation as its source. | Metrics that depend on time and one direction of space, inside one fundamental domain. The vacuum case needs states with the energy of the metric's waves and zero total momentum | [`rootIIVacuum`](Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean)<br>[`rootII_light`](Vendor/Whole/Dec31/RipplesLight/RootIILight.lean) |
 | **Symmetry forces Einstein's tensor.** In four dimensions, a Lorentz-equivariant law that is a 3-form in the frame and the curvature is `α(Ric − ½Rg) + λg`. Linearity in the curvature is proved, not assumed. | The constants `α` and `λ` stay free | [`natural_einstein`](Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean) |
 | **SU(N) lattice Yang–Mills theory has a mass gap and confines, at strong coupling.** In four dimensions, for every `N ≥ 2`: a spectral gap uniform in the volume, and Wilson's area law. | Gap: `β ≤ 11/25` for SU(2), `β < N²/40` for `N ≥ 3`. Area law: `β < N²/24`. Weak coupling and the continuum are open | [`gap_ranges`](Vendor/Whole/Dec31/CurvatureGap/Gap.lean)<br>[`wilson_loop_area`](Vendor/Whole/Dec31/CurvatureGap/Loop.lean) |
-| **Exact black holes, and Hawking radiation.** The Kerr metric, and the Myers–Perry metrics in every even dimension, solve Einstein's vacuum equations. Kerr's horizon radiates with Planck's spectrum at temperature `κ/2π` and obeys the first law. | A free field on a fixed background; Kerr below extremality | [`kerr_isVacuum`](Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean)<br>[`mpMetric_isVacuum`](Vendor/Whole/Dec24/GravityLaw/MyersPerryVacuum/Vacuum.lean)<br>[`hawking_metric`](Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean)<br>[`first_law_of_metric`](Vendor/Whole/Dec24/GravityLaw/Horizon.lean) |
+| **Exact black holes, and Hawking radiation.** The Kerr metric, and the Myers–Perry metrics in every even dimension, solve Einstein's vacuum equations. Kerr's horizon radiates at temperature `κ/2π`, with Planck's spectrum for scalar quanta and Fermi's for massless quanta of spin ½, and it obeys the first law. | Free fields on a fixed background; Kerr below extremality | [`kerr_isVacuum`](Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean)<br>[`mpMetric_isVacuum`](Vendor/Whole/Dec24/GravityLaw/MyersPerryVacuum/Vacuum.lean)<br>[`hawking_metric`](Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean)<br>[`first_law_of_metric`](Vendor/Whole/Dec24/GravityLaw/Horizon.lean)<br>[`hole_spin_half`](Vendor/Whole/Jan01/Pauli/Hole.lean) |
 
 ### Number theory
 
 | Theorem | Scope | Lean |
 |---|---|---|
 | **Congruent numbers.** Every squarefree `n ≡ 5, 6, 7 (mod 8)` is the area of a right triangle with rational sides. | No hypothesis. Uses OpenAI's rank theorem; the implication is due to Stephens (1975) | [`isCongruent_of_mod_eight`](Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean) |
-| **Parity of the rank.** The sign of the functional equation of `L(E, s)` is `(−1)^rank`. | Every elliptic curve over `ℚ`. Uses the same theorem | [`sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean) |
+| **The rank of an elliptic curve.** The sign of the functional equation of `L(E, s)` is `(−1)^rank`. The Birch–Swinnerton-Dyer asymptotic `∏_{p ≤ x} N_p/p ~ C (log x)^rank` holds exactly when `Σ_{n ≤ x} Λ_E(n)/√n = o(√x log x)`. | Every elliptic curve over `ℚ`. Uses OpenAI's rank theorem. Whether the asymptotic holds is open | [`sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean)<br>[`deepRHCentre_iff_conrad`](Vendor/Whole/Jan01/CurveSatoTate/Law.lean) |
 | **The zeros of `ζ` as a spectrum.** The eigenvalues of the Lax–Phillips generator of the modular surface are exactly `(ρ − 1)/2`, for `ρ` the nontrivial zeros. | Holds without the Riemann hypothesis, which becomes: every eigenvalue has real part `−¼` | [`surface_isEigen_iff_zeta`](Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean) |
 | **Selberg's theorem.** Even Hecke–Maass forms exist, and there are infinitely many even cusp forms: at least `cT² − CT log T − 1` below height `T`. | Level one | [`even_waves`](Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean)<br>[`even_cusp_count`](Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean) |
 | **Supersingular curves at every prime level.** For their Hecke operators: the Jacquet–Langlands correspondence with `S₂(Γ₀(p))`, Ramanujan's bound, Serre's equidistribution law and Eichler's trace formula. | Weight 2. Classical theorems, formalised here on Anthropic's Fermat library | [`brandt_hecke_exact_every_level`](Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean)<br>[`ramanujan_every_level`](Vendor/Whole/Dec23/FltInputs/EveryLevel.lean)<br>[`serreMoments_supersingular`](Vendor/Whole/Dec27/PastExtremal/EntryMult.lean)<br>[`eichler_trace_formula`](Vendor/Whole/Jan01/EichlerTrace/Assembly.lean) |
 | **Primes in arithmetic progressions.** A square-root error term with one constant for every modulus; the Bombieri–Vinogradov theorem; and infinitely many pairs of primes at most 246 apart. † | From the Riemann hypothesis for Dirichlet `L`-functions. † The last step is Polymath's theorem, in AxiomMath's Lean proof | [`psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean)<br>[`bombieriVinogradov`](Vendor/Whole/Jan01/BoundedGaps/BV.lean)<br>[`prime_gap_le_246`](Vendor/Whole/Jan01/BoundedGaps/Gaps.lean) |
 | **abc over imaginary quadratic fields,** uniformly in the field, with error `A(1 + log \|disc F\|)^201`. | A second proof, independent of Alpöge's for all number fields | [`relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean) |
-| **Twin primes and ranks.** The parity problem for twin primes is equivalent to a statement about the ranks of a family of Frey curves. † | A reduction of the problem, not a solution. † Uses the classical formula for local root numbers | [`twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean)<br>[`twinParityZ_iff_ranks`](Vendor/Whole/Dec30/FreyChain/Chain.lean) |
+| **Twin primes and ranks.** The parity input of the twin prime problem holds: `μ(m² − 1)` averages to zero. † It says that the Frey curves `y² = x(x − n)(x + 2)` have even rank as often as odd, counted with the sign `(−2/n)`. † | Not a proof of the twin prime conjecture. † Uses OpenAI's two-point Chowla theorem and the classical formula for local root numbers | [`twinParityZ`](Vendor/Whole/Jan01/TwinParity/Close.lean)<br>[`twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean)<br>[`frey_ranks_average`](Vendor/Whole/Jan01/TwinParity/Joins.lean) |
+| **Theta series on `Γ₀(N)`** (Schoeneberg's theorem). The theta series of an even integral lattice of even rank `n` transforms as a modular form of weight `n/2` on `Γ₀(N)`, with the quadratic character of `(−1)^{n/2} \|L*/L\|`. The same holds with harmonic coefficients. | Every even rank. A classical theorem, formalised here | [`theta_multiplier`](Vendor/Whole/Jan01/LevelTheta/Multiplier.lean)<br>[`theta_multiplierP`](Vendor/Whole/Jan01/LevelTheta/Harmonic.lean) |
 | **Symmetric powers.** Every symmetric power of an odd Hecke–Maass form is a cusp form on `GL_{m+1}` over `ℚ`. † | Level one. † Uses theorems of constantterm/gln | [`wave_powers`](Vendor/Whole/Dec31/WavePowers/WavePowers.lean) |
 
 ### Connections
@@ -77,7 +80,8 @@ flowchart LR
 
   HM["<b>Number theory</b><br/>Hecke–Maass forms and the modular surface, with the zeros of ζ"]
   RAM["<b>Number theory</b><br/>Ramanujan's bound at every prime level"]
-  CN["<b>Number theory</b><br/>Congruent numbers, parity of ranks, abc over quadratic fields"]
+  CN["<b>Number theory</b><br/>Elliptic curves: ranks, congruent numbers, Frobenius angles"]
+  OL["<b>Physics</b><br/>One-link law of lattice gauge theory"]
 
   B9["<b>Physics</b><br/>Quantum states near the singularity"]
   GOW["<b>Physics</b><br/>Einstein's equations from a quantum lattice, ħ → 0"]
@@ -98,6 +102,7 @@ flowchart LR
   GOW -.-> NS
   GAP -.-> WC
   BSD --> CN
+  CN ===|F| OL
 
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef nt fill:#e6f4ea,stroke:#2e7d32,color:#111
@@ -105,11 +110,11 @@ flowchart LR
   classDef open fill:#fdecea,stroke:#c62828,color:#111,stroke-dasharray:4 3
   class BSD,RH,FLT input
   class CN,HM,RAM nt
-  class B9,GOW,YM2,GAP,SHA ph
+  class B9,GOW,YM2,GAP,SHA,OL ph
   class NS,WC open
 ```
 
-Arrows run from a result to what is built on it; dotted arrows lead to what is open. The thick lines A to E are theorems that join number theory to physics.
+Arrows run from a result to what is built on it; dotted arrows lead to what is open. The thick lines A to F are theorems that join number theory to physics.
 
 | | Theorem | Scope | Lean |
 |---|---|---|---|
@@ -118,6 +123,9 @@ Arrows run from a result to what is built on it; dotted arrows lead to what is o
 | **C** | **Hecke eigenvalues give a Yang–Mills area law.** Averaged over the primes with Wilson's weight, the eigenvalues of distinct Hecke–Maass forms give Wilson's area law for SU(2), at every coupling. † | Two dimensions. † Uses theorems of constantterm/gln | [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean) |
 | **D** | **One spectral condition.** Ramanujan's bound and the lattice mass gap are the same condition on an operator: every eigenvalue but the top one satisfies `λ² ≤ 4q`, strictly for the gap. | Each side has its own proof. Neither follows from the other | [`every_level_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean)<br>[`uniformGap_iff_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean) |
 | **E** | **Four dimensions as a shadow.** Minkowski space lies in the ten dimensions of the lattice `E₈ ⊕ U`, with its own metric, and the projection onto it forgets nothing: one light ray in it determines every continuous function on the ten-torus, and distinct lattice points have distinct shadows. Nonzero null lattice vectors have timelike shadows. Counted by energy, the null vectors that meet a fixed one once have the zeta function `240 ζ(s) ζ(s − 3)`, and `n` is prime exactly if `240(n³ + 1)` of them have energy `n`; their shadows are as many, all in one light cone. The lattice is forced: an even self-dual lattice with one time direction and a null vector has dimension `2 (mod 8)`, and in dimension ten it is `E₈ ⊕ U`. | No hypothesis. The construction is Boyle and Mygdalas's; that space-time is this shadow is their proposal, not a theorem | [`the_shadow`](Vendor/Whole/Jan01/LightVortex/Shadow.lean)<br>[`shadows_count_primes`](Vendor/Whole/Jan01/LightVortex/TimeCount.lean)<br>[`light_zeta`](Vendor/Whole/Jan01/LightVortex/TimeCount.lean)<br>[`forced_shadow`](Vendor/Whole/Jan01/LightVortex/Forced.lean) |
+| **F** | **Frobenius angles sample a lattice gauge law.** For every elliptic curve over `ℚ`, the Frobenius angles at the primes, weighted by Wilson's weight, converge to the one-link law of the curve's angle group, at every coupling. | One link. Uses the equidistribution of Frobenius angles in OpenAI's rank proof | [`curve_wilson`](Vendor/Whole/Jan01/CurveSatoTate/Curves.lean) |
+
+`Theory` has more bridges than these six. The rest are on [the results page](docs/RESULTS.md#number-theory-and-physics-together).
 
 ## How the project is organised
 
@@ -145,6 +153,7 @@ In numbers: about 1.9 million lines of Lean in 7,500 files under `Vendor/Whole`,
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the full map, and every folder by subject |
 | [docs/RESULTS.md](docs/RESULTS.md) | the main theorems in full, and further results one line each |
 | [docs/record/](docs/record/README.md) | every result by subject, in long form |
+| [Theory.lean](Vendor/Whole/Jan01/OneTheory/Theory.lean) | the main results of number theory, physics and the bridges as one proposition |
 | [Physics.lean](Physics.lean) | the main physics results as one theorem, with the open statements under it |
 | [LIVE_PROOF.md](LIVE_PROOF.md) | the gravity and Yang–Mills arguments, link by link |
 | [Vendor/Whole/](Vendor/Whole) | the working Lean, by date and subject |
@@ -184,6 +193,8 @@ lake build +FinalCheck
 ```
 
 [FinalCheck.lean](FinalCheck.lean) compiles only if both Riemann hypothesis theorems rest on the three standard axioms and nothing else. The first build compiles about 2,100 modules besides Mathlib.
+
+To check the main results together, build `Vendor.Whole.Jan01.OneTheory.Theory`. It compiles only if `Theory` is proved on the three standard axioms. One Lean process needs about 17 GB of memory.
 
 To check another result, follow its link, build that module, and run `#print axioms` on the theorem's full name. For Birch and Swinnerton-Dyer, build `Vendor.Whole.Dec24.DensityFunctional.Axioms.WeakBSDProof`: 14,697 modules, with about 15 GB of memory for one Lean process.
 
