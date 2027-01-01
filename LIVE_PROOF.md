@@ -314,7 +314,7 @@ with no symmetry. It is written in the style of `JointExistence`. For every Hilb
 | Demand | Status |
 |---|---|
 | (1) enough points: `N ħ ≥ ħ^(−α)` | **proved**, `α = 1/49` (`rootIIJoint_rate`) |
-| (2) every solution in the table is followed by unit states of bounded energy (`EverySolution`) | **proved** (`everySolution_rate`, `rootIIJoint_rate`), for every wave system, all observables and all evolutions; the energy does not depend on `ħ` or the number of points. With the evolution frozen it fails (`not_everySolution_frozen`) |
+| (2) every solution in the table is followed by unit states of bounded energy (`EverySolution`) | **proved** (`everySolution_rate`, `rootIIJoint_rate`), for every wave system, all observables and all evolutions; the energy does not depend on `ħ` or the number of points. With the evolution frozen it fails (`not_everySolution_frozen`). On the lattice whose points are relabelled together, without "in the table" and without the bound on the energy: `RH.GravityLaw.UnfoldedLimit.everySolutionU` |
 | (3) states of bounded energy follow only solutions of the field equations (`OnlySolutions`) | **proved** (`onlySolutions_rate`, 2026-12-31), for every wave system and every evolution, with observables that are chosen: the distances to the orbits of a dense set of points |
 
 What is proved of it and of the earlier forms:
@@ -550,7 +550,7 @@ not proved).
   Penrose's crossover is `(1/√p)` times Fricke's matrix (`longBench_mul_cross`, `fricke_limit`), so the FLT tree's uniformiser is
   `√p` times the long-wave step times the crossover (`uniformiser_is_longwave_cross`; unconditional at `167`). Not claimed: a Hecke
   operator of the interacting lattice (the unfolded lattice has one since 2026-12-29, `RH.HeckeUnfolded`, below), or that the generation step is this product. At every prime, where the points are relabelled together: what makes the sum over the `p + 1` covers is that
-  nothing depends on the labels of the torus; a rule on the covers that forgets them is a multiple of `T_p` (`RH.LatticeWork.gravity_forces_hecke`, join 684, 2026-12-31). On the table lattice, where each point has labels of its own, that operator commutes at no coupling (`heckeAll_never_commutes`).
+  nothing depends on the labels of the torus; a rule on the covers that forgets them is a multiple of `T_p` (`RH.LatticeWork.gravity_forces_hecke`, join 684, 2026-12-31). On the table lattice, where each point has labels of its own, that operator commutes at no coupling (`heckeAll_never_commutes`); gravity has no such freedom: the axes of the torus are symmetries of the metric only if they are the same over all of space (`axes_fixed`, `space_forces_hecke`, join 686).
 - **Where the uniformiser goes: the sign of each functional equation** (2026-12-26, `Vendor/Whole/Dec26/EichlerW2/RootNumber.lean`,
   `RH.EichlerW2`, standard axioms; Tom: "chase it to where it goes"). On the Brandt module the uniformiser `1 + i` acts on each
   eigenvector by its eigenvalue at 2 (`ρ_piH_fvec`), so `W₂` acts on each eigenform of Eichler's link by `w 2^{n/2}`
@@ -576,7 +576,10 @@ not proved).
 - The lattice on which a wall between neighbouring points can be followed: `UnfoldedLattice` (the points in the half-plane, one
   common relabelling; `hamU_isSelfAdjoint`; at coupling `0` it has no lowest state, `no_ground_state`). It has a unitary evolution at
   every number of points: `exists_unfoldedFlow`, `exists_unfoldedGowdyFlow` (`UnfoldedFlow.lean`, through `FormFlow/`, the evolution of
-  a form that depends on the time with no basis of eigenvectors). Propositions, not proved: `UnfoldedLimitClause`, `DecouplesU`.
+  a form that depends on the time with no basis of eigenvectors). **The first half of Root II holds on it, and there universes may cross the walls** (2026-12-31, join 693, `Vendor/Whole/Dec31/UnfoldedLimit/`, no hypothesis): on
+  `⌈ħ^(−1/49)⌉` points every periodic Gowdy vacuum metric that no relabelling fixes as a whole at any time is followed by unit states (`RH.GravityLaw.UnfoldedLimit.everySolutionU`, `unfolded_follows`); the case of one copy of the table
+  is contained (`moves_of_inTable`), and a metric that lies across `|z| = 1` is followed (`wavy_followed`). Not there: metrics wholly on one wall at some time (the polarised ones), a bound on the energy, and the second half, that what is
+  followed solves the equations. Propositions, not proved: `UnfoldedLimitClause`, `DecouplesU`.
 - The covers of the symmetry torus act on the family of quantised theories: a cover of degree `N` multiplies `ħ` and the circle by
   `N` (`CoverPlanck.flow_cover`, `classicalLimit_cover`); a cover of a cover of a space-time is a cover (`CoverCompose.lean`).
 - The Hecke operators act on the interacting lattice (2026-12-29, `RH.HeckeUnfolded`, `Vendor/Whole/Dec29/HeckeUnfolded/`): on the unfolded lattice the

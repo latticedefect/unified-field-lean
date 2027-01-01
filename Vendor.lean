@@ -16676,6 +16676,13 @@ import Vendor.Whole.Dec31.LatticeWork.Wires
 import Vendor.Whole.Dec31.LatticeWork.Clock
 import Vendor.Whole.Dec31.LatticeWork.Penrose
 import Vendor.Whole.Dec31.LatticeWork.HeckeForced
+import Vendor.Whole.Dec31.LatticeWork.Labels
+import Vendor.Whole.Dec31.UnfoldedLimit.Vol
+import Vendor.Whole.Dec31.UnfoldedLimit.Glue
+import Vendor.Whole.Dec31.UnfoldedLimit.Follow
+import Vendor.Whole.Dec31.UnfoldedLimit.NoReturn
+import Vendor.Whole.Dec31.UnfoldedLimit.Limit
+import Vendor.Whole.Dec31.UnfoldedLimit.Examples
 import Vendor.Whole.Dec31.ThesisCh4.OrbitThreshold
 import Vendor.Whole.Dec31.ThesisCh4.GoldenCore
 import Vendor.Whole.Dec31.ThesisCh4.CharPoly

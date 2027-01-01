@@ -17799,6 +17799,22 @@ Continues join 669 (same sources). Lean: `Vendor/Whole/Dec31/ThesisCh5/{DiracKer
 
 **Not here.** `Gal(Q_b) = S₁₂`: Mathlib has Jordan's theorem for primitive groups (`GroupAction.Jordan`), but neither it nor the tree has Dedekind's theorem (Frobenius mod p acts with the factorisation pattern), so the corrected argument of item 85 cannot be joined yet. The golden abelian surface (no Lean modular abelian variety); the pencil's product over the 14 newforms; `det Q = 9`; the Connes distance; C4 at 163.
 
+## 686. Gravity has one set of labels for the whole of space, so Hecke's sum is forced there, 2026-12-31
+
+Tom: "Commit it and keep going". File `Dec31/LatticeWork/Labels.lean`, `RH.LatticeWork`.
+
+**The question left by 684.** Its rule is relabelled at all the points together. Could gravity relabel each point separately?
+
+**What was there.** `IsKilling`, `gowdy`; `WallCrossing.lean` (`pullback_cycleChart`, a constant relabelling carries a Gowdy metric to one); `UnfoldedLattice.lean` takes one relabelling for the whole space-time as its setting, in words.
+
+**What is here.** **`axes_fixed`**: if `a ∂_σ + b ∂_δ`, with `a`, `b` differentiable functions of the time and the place on a connected open set, is a symmetry of a Gowdy metric there, then `a` and `b` are constant; no field equation is used. `labels_fixed`: a change of labels with continuous axes is one and the same everywhere. **`space_forces_hecke`**: a rule on the `p + 1` covers that keeps what no allowed change of labels can see is a multiple of `T_p`, `log p` later.
+
+**What it teaches.** The case of separate labels is not gravity's. The lattice relabelled together has gravity's own symmetry, and Hecke's operators commute with its evolution; the lattice of tables forgets more than gravity does, and they fail on it.
+
+**Triviality.** `L_{fX} g = f L_X g + df ⊗ X♭ + X♭ ⊗ df`, and a continuous whole number on a connected space is constant.
+
+**Not here.** Root II is about the lattice of tables and asks that the points stay in one copy of the table. For the lattice relabelled together, where a solution may cross the walls, the limit is a named proposition (`UnfoldedLimitClause`), not proved. That is the next question this points to.
+
 ## 688. The silent primes are the prime Coxeter numbers of the Niemeier lattices, 2026-12-31
 
 Tom, 2026-12-31: "anything else you see search", then "Prove it".
@@ -17847,6 +17863,20 @@ Tom: "push it conitnue". Folder `Dec31/VarietyZeros/` (`Statement`, `Zeros`), `R
 **Triviality.** The line is theirs; what is proved is that nothing is lost in passing to `L`.
 
 **Not here.** That the tree's `curveL` is the case of an elliptic curve in degree 1: their schemes are functors of points, and no elliptic curve is written as one. The count of points on a singular fibre, whose extra factor `∏ (1 − p^{−s})` stays as in the open list.
+## 693. The lattice with gravity's own relabelling follows universes across the walls: the first half of Root II on it, 2026-12-31
+
+`Vendor/Whole/Dec31/UnfoldedLimit/{Vol, Glue, Follow, NoReturn, Limit, Examples}.lean`, `RH.GravityLaw.UnfoldedLimit`, standard axioms, no `sorry`, no hypothesis. Tom: "Go after it". Work list: `dag/plans/2026-12-31_root_ii_unfolded_lean_todo.md`.
+
+**Used by name.** `UnfoldedLattice` (`HU`, `hamU`, `glue`, `unfold_integral`), `exists_unfoldedGowdyFlow`; from `Dec30/EinsteinLimit` everything in which the table does not enter: the classical lattice near the wave, the width, the error, the comparison with the evolution, `ptsN`; `wavy_vacuum_in_table`, `eq_one_of_mem_tile`.
+
+**Joined.** Join 686 said that gravity has one set of labels for all of space. On the lattice with that symmetry, on `⌈ħ^(−1/49)⌉` points: every periodic Gowdy metric that solves Einstein's vacuum equations, and that no relabelling `g ≠ 1` fixes as a whole at any time of `[τ₀, τ₁]` (`Moves`), is followed by unit states in every smeared field at every time, for all evolutions (**`everySolutionU`**); such evolutions exist (**`unfolded_follows`**). One shape off the walls at each time is enough (`moves_of_open`), so the case of `everySolution_rate`, all points in one copy of the table, is contained (**`moves_of_inTable`**). The new case is not empty: the vacuum metric `P = −τ + f(τ) cos θ`, `P' = ¼` has at every time of `[0, 1]` one shape inside the table and one beyond the wall `|z| = 1` (`wavy_crosses`, `wavy_not_inTable`), and is followed from there to any later time (**`wavy_followed`**).
+
+**What it teaches.** The walls are marks of the labels, not of the universe. In Root II the condition "in one copy of the table" came from giving every point labels of its own; with one set for the whole of space it goes.
+
+**Triviality.** `Moves` is not empty of content: it is what keeps the packet apart from its copies, uniformly in the number of points (`no_return`, by compactness).
+
+**Not here.** Universes that lie wholly on one wall at some time, the polarised ones (`P' = 0`) among them: a state has the sign `−1` under that reflection, so the packet cancels itself. A bound on the energy of the states. The second half, that what is followed solves the equations: on the table it splits off the fast part with eigenvectors, which this lattice does not have (`no_ground_state`). `UnfoldedLimitClause` and `ClassicalLimitWalls`, at a fixed `ħ` or on the table's own lattice. The hole's path, which is not periodic on a circle.
+
 ## 694. The holes of a cycle of the billiard lie over the primes its quadratic form represents, 2026-12-31
 
 Tom, 2026-12-31: "do the cycles".

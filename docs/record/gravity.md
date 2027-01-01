@@ -160,6 +160,8 @@ still not the gap of the continuum.
 
 `RH.GravityLaw.EinsteinLimit.rootIIJoint`, 31 December 2026, no hypothesis, standard axioms; confirmed by an independent checker. The Lean is `Vendor/Whole/Dec30/EinsteinLimit/`, the proof on paper `NOTES.md` and `ONLY.md` there.
 
+Across the walls: on the lattice with one set of labels for the whole of space, which is the symmetry gravity has (`RH.LatticeWork.axes_fixed`), the first half holds without the condition that the points stay in one copy of the table (`RH.GravityLaw.UnfoldedLimit.everySolutionU`, `wavy_followed`, the same day, [UnfoldedLimit](../../Vendor/Whole/Dec31/UnfoldedLimit/)). Left out are universes that lie wholly on one wall at some time. The second half is not proved there.
+
 **The statement.** A Gowdy universe has two functions `P`, `P'` of the time and of an angle, its two gravitational waves, and a third, `λ`. Its points `P' + i e^{−P}` lie in the half plane. The lattice has `N + 1` such points on a circle of length `L`, its Hamiltonian
 is `(ħ/2a)(∑ −y_j²Δ_j + (e^{−2t}/ħ²) ∑ d(z_j, z_{j+1})²)`, `a = L/(N + 1)`, with nothing renormalised. With `N = ⌈ħ^(−1/49)⌉` points and `ħ → 0`:
 
