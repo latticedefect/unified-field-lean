@@ -19887,3 +19887,20 @@ So the tree's shtuka is a modification between two semistable lattices of the sa
 **What it teaches.** Gravity is light taken twice, once for each pair of indices of the curvature. And the two vacua of the gauge field are the two signs of frequency taken alone; the field between them is both in equal parts.
 
 **Not here.** That every spin-two wave is the curvature of a metric; the count is of the curvature's self-dual half. Sets of ways with no whole frame. Anything on the primes together.
+
+## 812. Lehmer's conjecture is that no universe of Δ is flat, 2027-01-01
+
+Tom, 2027-01-01: "Lehmer as flatness". Searched first: Lehmer's `τ(p) ≠ 0` is the named statement `RH.PhaseIndependence.LehmerTau`, proved at every prime
+below `396156469247999` by the tree's congruence classes (`RH.LehmerClasses.lehmer_lt_396156469247999`, Kolberg's `2¹⁴` classes and a Lucas certificate);
+the flat universe's gravitational entropy is `RH.TwistedTime.entropy_flat` (with `K(½) = Γ(¼)²/(4√π)`); join 804 has `Δ` at `p` as the universe
+`K_p = τ(p)/p^{11/2}`. New, `Vendor/Whole/Jan01/DeltaUniverse/Flat.lean` (`RH.DeltaUniverse`, 6 theorems, `#print axioms` in `Axioms.lean`, standard):
+
+- `K_zero_iff`: `K_p = 0 ↔ τ(p) = 0`. **`lehmer_iff_never_flat`**: `LehmerTau` holds exactly when no prime's universe is flat (`K = 3κ/√(λr) = 0`).
+- `flat_iff_right_angle`: with Deligne, `K_p = 2 cos θ_p`, `θ_p = arccos(K_p/2)`, and the universe is flat exactly when `θ_p = π/2`.
+- **`flat_torus`**: at `θ = π/2` the cross-ratio of the turning points is `2` and `jLegendre 2 = 1728`: a flat universe's time torus is the square lattice.
+- **`never_flat_below`**, `never_flat_below_gln`: no universe of `Δ` at a prime below `396156469247999` is flat, and no Satake angle there is `π/2`; on
+  constantterm/gln's accepted statements alone.
+
+What it teaches: Lehmer's conjecture is a statement about shape. `τ(p) = 0` would put `Δ`'s universe at `p` in flat space, its Satake angle at the right
+angle, and its time torus on the square lattice `j = 1728`, the one torus with a quarter turn. The tree's congruences keep every universe below
+`396156469247999` curved. The conjecture at every prime stays open. LIVE_PROOF §§1–4 unchanged.
