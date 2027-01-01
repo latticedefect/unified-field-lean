@@ -18527,3 +18527,20 @@ Tom: "join functoriality to the waves", items 20 and 21 of the same list. Files 
 **Triviality.** That a lift exists is `waves_lift`. The content is that it is one form.
 
 **Not here.** OpenAI's `langlandsFunctoriality` is a second source for functoriality, in another language of cusp forms, and is not linked in Lean. Products of different waves. The waves on `GL_{m+1}` as functions.
+
+## 726. The twisted box's one-loop mass between `log(1 + 2/l)` and `π/l`, and the tunnelling as the swap count, 2026-12-31
+
+Tom, 2026-12-31: "Prove both".
+
+**Lean.** `Vendor/Whole/Dec31/OneLoop/Swaps.lean`, `RH.OneLoop`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.TwistedTorus.slow_wave`, `Am_wave` (Dec29 `Waves`); `RH.SwapGrowth.swaps`, `swaps_eq_artanh`, `swaps_floor` (Dec30); `Z1_small`, `Zs_eq`; `mode_rapidity`, `yOf_spec` (joins 712, 716).
+
+- `rapidity_sq_le`: a boost with `y + 1/y = 2 + α` has rapidity `θ = log y` with `θ² ≤ α`.
+- `one_loop_mass`: every mode of the twisted torus of side `l` has rapidity at least `log(1 + 2/l)`, and the half-turn wave has rapidity at most `π/l`: the one-loop mass lies between them and closes like `1/l`.
+- `splitting_is_swaps`: the flux splitting of join 712 is the tree's swap count: `Zs(1) − Zs(−1) = Z1` and `n = artanh(Z1/Z0)`.
+- `swaps_two_sided`: at least `½ t e^{−2βl²}` swaps, and a splitting of at most `e^{−βδ}`.
+
+**What it teaches.** The twisted box has two scales: a one-loop mass of order `1/l` that closes as the box grows, and a tunnelling, the swaps between the flux sectors, exponentially small in `β`. The gap on `ℝ⁴` must come from the second as the box grows; `RH.SwapGrowth.thickness_decides` (`κ(2l) > κ(l)/4`) is where it is open.
+
+**Not here.** Link 5 did not move. `κ(2l) > κ(l)/4`; the rate `δ` in terms of `l`.

@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec31.OneLoop.Purity
 import Vendor.Whole.Dec31.OneLoop.Transfer
+import Vendor.Whole.Dec31.OneLoop.Swaps
 
 #print axioms RH.OneLoop.circ_purity
 #print axioms RH.OneLoop.lap_purity_exact
@@ -18,3 +19,7 @@ import Vendor.Whole.Dec31.OneLoop.Transfer
 #print axioms RH.OneLoop.lens_chain
 #print axioms RH.OneLoop.handle_boost
 #print axioms RH.OneLoop.mode_rapidity
+#print axioms RH.OneLoop.rapidity_sq_le
+#print axioms RH.OneLoop.one_loop_mass
+#print axioms RH.OneLoop.splitting_is_swaps
+#print axioms RH.OneLoop.swaps_two_sided

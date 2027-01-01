@@ -800,6 +800,7 @@ what we think it means, each kept apart from what is proved under it.
 
 ## What is new here
 
+- **Two, three, five, and the five silent primes.** The derivation chain's triangle `2² + (√5)² = 3²` is the pair `φ²`, `φ⁻²`. The primes with `p − 1` dividing `12`, `2, 3, 5, 7, 13`, are exactly the prime levels whose network of curves has one node and no wave, the prime Coxeter numbers of the Niemeier lattices, and the primes of the five class-number-one quaternion algebras; with Deuring proved, the one node at each is a curve whose ring has `24, 12, 6, 4, 2` units (`RH.RootTriangle.one_node_tfae`, `niemeier_silent`, `all_turns`, `deuring_five`). [Two, three, five](docs/record/silent-primes.md)
 - **One root for the two targets.** Ask that no state of a step other than its vacuum have two horizons. For the networks of curves that is proved.
   For the waves it is Ramanujan's bound, and in its strict form for the lattice it is the mass gap (`rp_iff_root`, `uniformGap_iff_root`).
   [Networks and waves](docs/record/networks-and-waves.md)

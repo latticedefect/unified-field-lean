@@ -41,6 +41,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [The Poincaré inequality of the gauge group, and the gap for SU(3) and SU(N) at strong coupling beyond the tree's range](#the-poincaré-inequality-of-the-gauge-group-and-the-gap-for-su3-and-sun-at-strong-coupling-beyond-the-trees-range)
 - [Curvature against the pull of the action: the gap, the strip, the area law and Poincaré's inequality for every SU(N)](#curvature-against-the-pull-of-the-action-the-gap-the-strip-the-area-law-and-poincarés-inequality-for-every-sun)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
+- [The twisted box at one loop: an exact purity, one transfer matrix, and a tunnelling](#the-twisted-box-at-one-loop-an-exact-purity-one-transfer-matrix-and-a-tunnelling-2026-12-31)
 
 ## The picture, from strong coupling to the continuum
 
@@ -972,3 +973,23 @@ logarithmic in `β` for SU(2) and grows like `2β` times the transverse area for
 the tree's own gauge theory, CentreHeat's box on the cube is the fabric's `gaugeSum` (`RH.CentreFabric.zb_eq_gaugeSumTw`), the twisted flux costs its
 area (`twisted_flux_area`), and the heat inequality fails at weak coupling on every cube of side `L ≥ 2` (`heat_fails_fabric`). Stitched to ym_gap's `ℤ/2`
 chain, the second distance in all six twist classes comes from its Peierls bound (`RH.CentreStitch.twisted_flux_area_of_peierls`, `gaugeSum_eq_cubeSum`).
+
+## The twisted box at one loop: an exact purity, one transfer matrix, and a tunnelling (2026-12-31)
+
+Lean: `Vendor/Whole/Dec31/OneLoop/` (`RH.OneLoop`), joins 712, 716, 726. Link 5 did not move; this is what the determinant sees and what it cannot.
+
+- **The purity exactly.** `lap_purity_exact`, `det_purity_exact`: `(det lap t A)²/det lap (2t) A = ∏ᵢ ((yᵢᵗ − 1)/(yᵢᵗ + 1))² = ∏ᵢ tanh²(tθᵢ/2)`, with
+  `yᵢ + 1/yᵢ = 2 + αᵢ` over the eigenvalues of the twisted slice Laplacian. The volume term `t Σ log yᵢ` of `log det` cancels exactly (it sharpens
+  `RH.TwistedTorus.lap_purity`).
+- **One transfer matrix.** `T a = [[a, −1], [1, 0]]` is a rotation for `|a| < 2`, the edge at `a = 2`, a boost for `a > 2` (`trace_rotation`, `edge`,
+  `trace_boost`). Each mode of the twisted box is a boost, `det circ = tr T(2 + α)ᵗ − 2` (`circ_det_trace`); the racket's handle is a boost at the prime's
+  scale and a Ramanujan body a rotation (`handle_boost`); the amplituhedron's lens row is a chain of `T`'s (`lens_chain`).
+- **The one-loop mass.** `one_loop_mass`: every mode of the twisted torus of side `l` has rapidity at least `log(1 + 2/l)`, and the half-turn wave at most
+  `π/l`. The one-loop mass closes like `1/l`: a large box sits near the edge `a = 2`, where the Gaussian fails.
+- **The flux splitting is a tunnelling, and it is the swap count.** `sectors_one_loop`: the two electric flux sectors have one one-loop limit; the
+  determinant does not see the flux. `tunnelling`, `splitting_is_swaps`: their splitting is `Z1 ≤ e^{−βδ}`, and the number of swaps is `artanh(Z1/Z0)`
+  (`RH.SwapGrowth.swaps_eq_artanh`). `swaps_two_sided`: at least `½ t e^{−2βl²}` swaps.
+
+**What it teaches.** The twisted box has two scales: a one-loop mass of order `1/l` that closes as the box grows, and a tunnelling exponentially small in
+`β`. A gap on `ℝ⁴` has to come from the second. The open step is the tree's growth inequality for the swaps, `κ(2l) > κ(l)/4`
+(`RH.SwapGrowth.thickness_decides`), where light sits exactly on the line `κ(2l) = κ(l)/4`.

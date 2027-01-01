@@ -20,6 +20,7 @@ Every result of the project, by subject, with its Lean names. [The front page](.
 | [Gravity and the waves](gravity.md) | from Einstein's equations to quantum waves near a singularity, black holes, the two statements of quantum gravity |
 | [Gauge theory and the mass gap](gauge-theory.md) | where a gap is proved, what weak coupling needs, confinement, light against gluons |
 | [Networks of curves, and Hecke waves](networks-and-waves.md) | the supersingular networks, Serre's law, one statement for both open targets, the Hurwitz quaternions |
+| [Two, three, five and the silent primes](silent-primes.md) | the derivation chain's `2, 3, 5` as one Frobenius pair, the primes at ranks 8 and 24, the five levels with one node and no wave, Deuring's curve at each and its `24, 12, 6, 4, 2` turns, triality on the colour planes |
 | [Meet the integers](integers.md) | the integers as a flow, the length where two pieces meet, `SU(3)` from one number at the prime 2, several waves as a sheet of plaquettes, Langlands at every rank |
 | [The map between two geometries](the-map.md) | a flow whose closed loops are the primes, the map to it, the place of a lattice on each loop, a leg of the shtuka as one turn, the line of `ℤ` over all the loops and its returns, and what this connects |
 | [Primes and the zeta function](primes-and-zeta.md) | what the proved Riemann hypotheses give, and the forms the statement takes here |
