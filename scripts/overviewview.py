@@ -433,7 +433,7 @@ def readme():
         o = [f'<section id="{slug(title)}" class="rd"><h2>{md(title.strip(), here)}</h2>']
         fences = []
         body = re.sub(r'^```(\w*)\n(.*?)^```$', lambda m: fences.append((m.group(1), m.group(2))) or f'\x01{len(fences) - 1}', body, flags=re.S | re.M)
-        for b in re.split(r'\n\s*\n', body.strip()):
+        for b in re.split(r'\n[ \t]*\n', body.strip()):
             if b.startswith('\x01'):
                 lang, code = fences[int(b[1:])]
                 o.append(flow(code) if lang == 'mermaid' else f'<pre>{html.escape(code.rstrip(), quote=False)}</pre>')
@@ -447,8 +447,18 @@ def readme():
                 o.append(f'<div class="tblw"><table class="stands c{len(rows[0])}{"" if rows[0][0] else " lettered"}">{head}'
                          + ''.join('<tr>' + ''.join(f'<td>{md(c, here)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</table></div>')
             elif re.match(r'- |\d+\. ', b):
-                tag = 'ol' if b[0].isdigit() else 'ul'
-                o.append(f'<{tag} class="ms">' + ''.join('<li>' + md(' '.join(i.split(' ', 1)[1].split()), here) + '</li>' for i in re.split(r'\n(?=- |\d+\. )', b)) + f'</{tag}>')
+                tag, items = 'ol' if b[0].isdigit() else 'ul', []     # an item is its lines, then its sub-points, each its lines
+                for line in b.split('\n'):
+                    if re.match(r'- |\d+\. ', line):
+                        items.append([[line.split(' ', 1)[1]], []])
+                    elif re.match(r'\s+- ', line):
+                        items[-1][1].append([line.strip()[2:]])
+                    else:
+                        (items[-1][1][-1] if items[-1][1] else items[-1][0]).append(line.strip())
+                o.append(f'<{tag} class="ms">' + ''.join('<li>' + md(' '.join(t), here) + ('<ul>' + ''.join('<li>' + md(' '.join(x), here) + '</li>' for x in sub) + '</ul>' if sub else '') + '</li>'
+                                                         for t, sub in items) + f'</{tag}>')
+            elif b.startswith('  ') and o[-1].endswith(('</li></ul>', '</li></ol>')):     # a paragraph set in under an item belongs to the item
+                o[-1] = o[-1][:-10] + '<p>' + md(' '.join(b.split()), here) + '</p>' + o[-1][-10:]
             else:
                 o.append('<p>' + md(' '.join(b.split()), here) + '</p>')
         out.append(''.join(o) + '</section>')
