@@ -17265,6 +17265,8 @@ import Vendor.Whole.Jan01.TwinFq.TwoFields
 import Vendor.Whole.Jan01.TwinFq.VacuumCircle
 import Vendor.Whole.Jan01.DegreeFour.Basics
 import Vendor.Whole.Jan01.ShrinkingPair.VacuumPush
+import Vendor.Whole.Jan01.ShrinkingPair.Halting
+import Vendor.Whole.Jan01.ShrinkingPair.LightLimit
 import Vendor.Whole.Jan01.CuspBridge.Completions
 import Vendor.Whole.Jan01.CuspBridge.Adeles
 import Vendor.Whole.Jan01.CuspBridge.HeckeCells

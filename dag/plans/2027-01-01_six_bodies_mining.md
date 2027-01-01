@@ -3,7 +3,7 @@
 Tom, 2027-01-01: "mine this: Holy fucking shit. OpenAI claims its AI has mathematically demonstrated that six objects interacting solely through Newtonian gravity can travel infinitely far in less than a second", then "wire it all up and prove it".
 
 **Source.** `openai/math` at `a2bbc6fd79ca`, family 391, "Newtonian explosions, computation and the semiclassical limit", five papers of 29 December 2026, 894 pages. The theorem was already joined on 31 December (join 680, `RH.SixBodies`).
-**Read.** Paper I: §§1 to 3, 5, 13.4, 13.7, 14 to 14.6, and every statement. Papers II to V: the introductions and every statement. **Not read:** the proofs of II, III, IV, most of V, and §§4, 6 to 12 and 15 to 29 of I. Lean: the statement files, and the top of the proof.
+**Read.** Paper I: §§1 to 3, 5, 13.4, 13.7, 14 to 14.6, and every statement. Papers II to V: the introductions and every statement. **Not read:** the proofs of II, III, most of IV and V, and §§4, 6 to 12 and 15 to 29 of I. Lean: the statement files, and the top of the proof.
 
 Marks: **[done]** in Lean here · **[join]** both halves exist, the join does not · **[new]** not found here · **[guess]** a reading · **[leave]** no use seen.
 
@@ -20,6 +20,8 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 
 8b. **[done] The force is the tree's own.** `einstein_gives_the_pull`, `others_vacuum`, `pull_is_gradient` (from `Dec24/GravityLaw/Linearised/Newton.lean`), `kepler_third`, `kepler_four_nine` (thesis chapter 4's `4³ = 8²`, `9³ = 27²`).
 8c. **[done] The vacuum's push.** `kepler_exact`, `rest_iff`, `light_circles`, `balance_in_the_open` in the exact hole with `Λ`; `kepler_push`, `push_needs_the_pair` for the bodies (`VacuumPush.lean`).
+8d. **[done] The chance to last is a halting probability.** OpenAI's last module of Paper IV, compiled with no repair (`Halting.gaussian_halting_probability`). Joined to Mathlib's halting problem: the chance is not computable and not a fraction, and for two or more bodies it is computable exactly up to five (`survival_not_computable`, `survival_irrational`, `computable_iff_five`). With positive chance the time of the flight cannot be worked out even from the exact start (`end_not_computable_from_start`).
+8e. **[done] A speed limit ends the flight.** `LightLimit.lean`: special relativity's velocity from momentum, no force gets anybody to infinity in a finite time (`no_force_gets_to_infinity`), and with Newton's force the flight exists exactly when there is no limit (`flight_iff_no_limit`).
 
 ## B. Left, in the order to do it
 
@@ -29,8 +31,10 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 12. **[join] A tide is a list of power sums.** Theirs (III, Theorem 2.1): the highest harmonics of the field of far bodies are `Σ wᵢ bᵢ^m`, and finitely many of them give back the bodies. Ours: the counts of a curve over `𝔽_{q^n}` are `1 + qⁿ − αⁿ − βⁿ` (`RH.FrobeniusCount`), and `RH.ShortCounts`. The same linear algebra (Prony). Worth one lemma if something asks for it.
 13. **[new] Entropy between the points of the lattice.** Theirs: as `ħ → 0` the entropy across every division of six bodies passes every bound. Ours: Root II's states, whose points are coupled; nothing in the tree says whether their entropy across a cut stays bounded. A question about `rootIIJoint`, in our objects.
 14. **[new] The virial identity for the other systems.** `(Σ m|q|²)'' = K + U + 3E` gave item 5 in one page. Gowdy's fields and the billiard have a second moment too. To look at before the walls.
-15. **[leave]** Halting probabilities (IV); symplectic maps by three bodies (II). True, and no use seen here.
+15. **[leave]** Symplectic maps by three bodies (II), the one result file of the family that is not in the tree. True, and no use seen here.
+16. **[new] Deciding one given start.** Item 8d has the chance over all starts, and the time of the flight from one start. Whether a program can decide, from six given starts, if those six last was not looked for in Paper IV.
+17. **[new] With a speed limit, every motion lasts for ever or ends in a collision.** The third ending of `every_start` is gone (`no_flight_below_light`), and the limits exist (`has_limit`). Missing: `extends_past` for the field with the limit, by the same proof.
 
 ## C. What it teaches
 
-The flight is paid for by a pair of points that falls for ever. So it is a theorem about a law with no smallest length. Each of the two things that Newton left out, the horizon and `ħ`, puts a floor under the pair, and either floor alone stops it (`horizon_stops_it`; `quantum_floor` for one pair). Six is where there is enough room among the other bodies to carry a set of positive volume: in space it passes by `1`, and five bodies in the plane miss by exactly `0`.
+The flight is paid for by a pair of points that falls for ever. So it is a theorem about a law with no smallest length. Each of the two things that Newton left out, the horizon and `ħ`, puts a floor under the pair, and either floor alone stops it (`horizon_stops_it`; `quantum_floor` for one pair). A speed limit stops it with no floor at all (`flight_iff_no_limit`). Six is where there is enough room among the other bodies to carry a set of positive volume: in space it passes by `1`, and five bodies in the plane miss by exactly `0`.
