@@ -13,6 +13,7 @@ import Vendor.Whole.Dec31.ThesisCh7.Remaining
 import Vendor.Whole.Dec31.ThesisCh7.GoldenDet
 import Vendor.Whole.Dec31.ThesisCh7.BraidKernel
 import Vendor.Whole.Dec31.ThesisCh7.Kohnen
+import Vendor.Whole.Dec31.ThesisCh7.H167
 
 /-! # Axiom check for `Vendor/Whole/Dec31/ThesisCh7` (thesis chapter 7, September text; the mass readings are speculative)
 
@@ -329,3 +330,5 @@ Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sou
 #print axioms RH.ThesisCh7.Kohnen.golden_values_conj
 #print axioms RH.ThesisCh7.Kohnen.lam1_theta_below_p
 #print axioms RH.ThesisCh7.Kohnen.lam1_values_inert
+#print axioms RH.ThesisCh7.H167.frob_odd
+#print axioms RH.ThesisCh7.H167.h167

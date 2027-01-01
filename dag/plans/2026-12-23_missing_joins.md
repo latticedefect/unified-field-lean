@@ -19116,3 +19116,13 @@ What it teaches: the universe comes to be as the characteristic polynomial of on
 matrix; a universe that never turns is a rotation (real time, a twisted torus), one that recollapses is a boost (a mass), and Einstein's static
 universe is the massless edge between them. Ramanujan's bound at every level is the statement that every photon-free mode of the network is a
 universe that never turns, and the photon alone recollapses. LIVE_PROOF §§1–4 unchanged.
+
+## 764. (H167): Kohnen's g₆ and the golden block of B(167) are one Hecke module, 2027-01-01
+
+`Vendor/Whole/Dec31/ThesisCh7/H167.lean`, `RH.ThesisCh7.H167.h167`, standard axioms. Tom: "Build (H167)". Source: his `intake/raw/thesis_rh/L_AUTOMORPHIC_BRIDGE_2026-09-20.md` (receipt 362).
+
+**Used by name.** `RH.ThesisCh4.HeckeLadder.golden_hecke_table` (B_q = a + bB₂ on `gold1`, `gold2`, Tom's basis); `RH.Connect.BrandtGolden.frob_minus_space_vendored` (the golden plane is the −1 space of `frob167`, the level involution by `Bridge167.level_eq_frob167_vendored`); `RH.ThesisCh7.Kohnen.hecke_3`…`hecke_13` (758).
+
+**Joined.** For q = 3, 5, 7, 11, 13 the Brandt block's (a, b) = (−1, −1), (−1, 0), (−2, 1), (0, 0), (−3, −1) are the eigenvalues of T(q²) on g₆ at B₂ ↦ y − 1 (`toK`); W = −1 on the block (`frob_odd`). That W = −1 is why Gross's ternary sum vanishes there (`RH.BrandtTower.ip_fixed_odd_vendored`).
+
+**Not here.** The signed Heegner divisor map (receipts 355, 359), which fixes the intertwiner's scale inside ℚ(√5).
