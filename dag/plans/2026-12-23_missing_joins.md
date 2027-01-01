@@ -17443,3 +17443,24 @@ Tom, 2026-12-31: "anything else in derivation chain clean we should look at", th
 **What it teaches.** The chain's coordination numbers `6` and `12` enter as divisors of the mass denominator, the `12` of `ζ(−1) = −1/12`. Its "7 blocked modes" and `13 = Z_A + 1` are the last two silent levels, and its twin-prime Structure 3 reads: round `6` both twins silent, round `12` the upper silent and the lower carrying the first wave.
 
 **Not here.** That `12` is the kissing number in this role. The pair `(137, 139)`: both networks have 12 nodes and 11 waves, and so does `131` (computed), so `137` is not singled out.
+## 672. The factor at `2` of the root number: PARI's table is `−a₂` where multiplicative and `1` where good, 2026-12-31
+
+Tom, 2026-12-31: "prove the root number at 2"; of three options he chose "Tie the table to a₂".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/RootTwo.lean`, 12 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Why not the local root number itself.** No local root number is defined in Mathlib, the ports or the tree. Deligne's `ε`-factor of the Weil–Deligne representation of `E/ℚ₂` is not in Lean (searched: `rootNumber` is only the Dirichlet characters' Gauss-sum sign; `localRootNumber`, `epsilon factor`: nothing). So the factor at `2` of `EpochRootSign` is PARI's table `w₂E`, a function of `P mod 32`, `Q mod 32` and the class of `Q` in `ℚ₂ˣ/ℚ₂ˣ²`.
+
+**Checked first.** On all 6042 coprime pairs with `Q < 300`, `|P| < 300` that are semistable at `2`, the table is `−a₂` at the multiplicative ones and `1` at the good ones. No exception.
+
+**Proved.**
+- **`w₂E_split_odd`**, **`w₂E_good_odd`**: `P, Q` odd: `w₂E = −1` when `32 ∣ P + Q`, `1` when `16 ∥ P + Q`.
+- **`w₂E_good_even`**: `16 ∥ Q`, `PQ' ≡ 1 (mod 4)`: `w₂E = 1`.
+- **`w₂E_mult_even`**: `2^v ∥ Q`, `v ≥ 6` even, `PQ' ≡ 1 (mod 4)`: `w₂E = −1` when `PQ' ≡ 1 (mod 8)`, `1` otherwise.
+- Each reduces `w₂E` to its residues (`w₂E_tab`, `twoClass_of`, `res_mul`) and reads the table on the finitely many classes by `decide +kernel` (`tab_split`, `tab_goodA`, `tab_goodB`, `tab_mult`).
+- **`w₂E_mult`**, **`w₂E_good`**: with `two_odd` (§657) and `two_Q_semistable` (§666), `w₂E = −a₂` at every multiplicative epoch and `1` at every good one.
+- **`w₂L`**, **`EpochRootSignTwo`**, **`epochRootSignTwo_iff`**: `EpochRootSign` is equivalent to its form with the factor at `2` equal to `−a₂` at the multiplicative epochs, `1` at the good ones, and PARI's number only at the additive ones.
+
+**What it teaches.** At `2`, as at the odd nodes, the local sign is `−a₂` wherever the curve is multiplicative, the sign of Tate's curve. At a good prime it is `1`. What is left of PARI is exactly the additive classes, where the sign depends on more than the reduction.
+
+**Not here.** A definition of local root numbers (Deligne's `ε`-factors) and their values at the additive classes at `2` (Rizzo's tables). The factorisation of the global sign (Deligne) stays named, as before.
