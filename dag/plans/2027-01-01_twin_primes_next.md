@@ -111,7 +111,7 @@ The search above was organised by estimate and passed over what the tree had bui
 | object | what the tree has | Lean |
 |---|---|---|
 | the two twists | a quadratic twin pair is two non-squares `d`, `d − 4`; over `ℤ` the twin parity is the product of the node signs `−(2/p)` at `p ∣ n`, `−(−2/p)` at `p ∣ n + 2`; the twin Frey curve and its twist by `−2` (the epoch at `u = n/2`) differ in parity by `χ₈′(n)` | `twin_quadratic_iff`, `four_card_nonsq_pair`, `twin_parity_nodes`, `twin_twist_chi` |
-| the twin Frey family `y² = x(x − n)(x + 2)` | it carries the twin parity over `ℤ` and the degree-4 twin count over `𝔽_q`; its fibre `n = 2` has the Gaussian trace, its fibre `n = −1 − √2` the form of `ℚ(√−2)`; the octic part is there exactly when `2`, `−2` are squares | `tf_two`, `tf_theta_sq`, `degreeFour_twinFrey` (on the stated `DegreeFourCount`), `chi4_part` |
+| the twin Frey family `y² = x(x − n)(x + 2)` | it carries the twin parity over `ℤ` and the degree-4 twin count over `𝔽_q`; its fibre `n = 2` has the Gaussian trace, its fibre `n = −1 − √2` the form of `ℚ(√−2)`; the octic part is there exactly when `2`, `−2` are squares | `tf_two`, `tf_theta_sq`, `degreeFour_twinFrey` (`DegreeFourCount` is proved, join 876), `chi4_part` |
 | the cyclotomic characters | degree 2: `χ₋₄(q)`; degree 3: cubic Jacobi sums; degree 4: quartic and octic Jacobi sums | `card_twin_quadratic_chi4`, `nine_card_twin_cubic_one`, `sixteen_card_twin_quartic` |
 | the three shifts | the three-point sum of degree 2 at `0, n/4, −1/2` is `q tf(n)`; the shifts permute as the anharmonic group; `D₄`'s triality is the triple product at one prime | `tripleQuad_twinFrey`, `shifts_fix_j`, `RH.TrialityJoin.triple_decomp` |
 
@@ -134,7 +134,8 @@ twin pair shares `x₃` always, `x₂` exactly when `4 ∣ K`, `x₅` exactly wh
 Where the structure stands over `ℤ`: it places the sign `μ(n) μ(n + 2)` on the two twists. It does not yet say that `n` and `n + 2` are prime. In `𝔽_q[t]` one
 twist being non-trivial makes `X^{2^k} − β` prime; for a whole number no character of a fixed field does (`no_polynomial_character`).
 
-Open in the tree's own line: `DegreeFourCount` for `q ≡ 1 (mod 4)` (stated, checked at `q = 5, 13, 17, 29`); the count of the `ℓ`-tower in Jacobi sums of order `ℓ`;
+Closed 2027-01-01 (join 876, `Jan01/DegreeFour`, `RH.TwinPrime.QuarticNu.degreeFourCount`): `DegreeFourCount` for `q ≡ 1 (mod 4)`; degree 4 is counted exactly for every odd `q`.
+Open in the tree's own line: the count of the `ℓ`-tower in Jacobi sums of order `ℓ`;
 the trace at the fibre `n² + 2n + 4 = 0` as the cubic Jacobi sum.
 
 ## Built this pass (join 848)

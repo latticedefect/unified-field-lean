@@ -17264,6 +17264,12 @@ import Vendor.Whole.Jan01.TwinFq.Cyclotomy
 import Vendor.Whole.Jan01.TwinFq.TwoFields
 import Vendor.Whole.Jan01.TwinFq.VacuumCircle
 import Vendor.Whole.Jan01.DegreeFour.Basics
+import Vendor.Whole.Jan01.DegreeFour.Pairs
+import Vendor.Whole.Jan01.DegreeFour.Single
+import Vendor.Whole.Jan01.DegreeFour.Plane
+import Vendor.Whole.Jan01.DegreeFour.Product
+import Vendor.Whole.Jan01.DegreeFour.FamilyZero
+import Vendor.Whole.Jan01.DegreeFour.Count
 import Vendor.Whole.Jan01.ShrinkingPair.VacuumPush
 import Vendor.Whole.Jan01.ShrinkingPair.Halting
 import Vendor.Whole.Jan01.ShrinkingPair.LightLimit

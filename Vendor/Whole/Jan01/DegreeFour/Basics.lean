@@ -142,6 +142,19 @@ theorem ν_ne_zero : ν ≠ 0 := fun h => not_isSquare_ν (ν := ν) ⟨0, by rw
 
 theorem χ_ν : χ ν = -1 := quadraticChar_neg_one_iff_not_isSquare.2 (not_isSquare_ν (ν := ν))
 
+/-- With `−1` a square, `ν x²` is never `1` or `−1`. -/
+theorem ν_mul_sq_ne (hm : χ (-1) = 1) (x : F) : ν * x ^ 2 ≠ 1 ∧ ν * x ^ 2 ≠ -1 := by
+  have key : ∀ s : F, χ s = 1 → ν * x ^ 2 ≠ s := by
+    intro s hs h
+    have hx : x ≠ 0 := by
+      intro hx0
+      rw [← h, hx0] at hs
+      simp at hs
+    have h1 : χ (ν * x ^ 2) = -1 := by rw [map_mul, χ_ν, quadraticChar_sq_one' hx, mul_one]
+    rw [h, hs] at h1
+    exact absurd h1 (by norm_num)
+  exact ⟨key 1 (MulChar.map_one _), key (-1) hm⟩
+
 theorem psi_ν_sq (ψ : MulChar F ℂ) (hψ : ψ ^ 2 = qc F) : ψ (ν ^ 2) = -1 ∧ ψ⁻¹ (ν ^ 2) = -1 :=
   ⟨by rw [psi_sq_apply ψ hψ, Octic.qc_nu ν (not_isSquare_ν (ν := ν))],
     by rw [QuarticOctic.psi_inv_sq_apply ψ hψ, Octic.qc_nu ν (not_isSquare_ν (ν := ν))]⟩

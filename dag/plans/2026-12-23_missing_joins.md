@@ -21071,3 +21071,22 @@ Tom: "what ever happeend to my density functional theorm clock and codes I feel 
 **Numbers, not theorems** (`u = α`). `G = 6.67440 · 10⁻¹¹`; measured `6.67430(15)`, `+0.7` errors; without the shift `−27`. Single measurements: `6.674484(78)`, `−1.0`; `6.674184(78)`, `+2.8`. The measured `G` asks for `0.957 ± 0.035` times `α²`. A field on the fifteen places instead of the fifteen waves: `+15` errors, and it moves `α`.
 
 **Verdict.** The order, the sign and the size of the shift follow from one picture of gravity with nothing left to fit. The picture is a postulate, and that `α²` fits was known before it was found, so the fit is not new evidence. A `G` good to one part in a million would decide it.
+
+## 876. The number of twin prime pairs of degree 4 over `𝔽_q[t]`, `q ≡ 1 (mod 4)`: `DegreeFourCount` is a theorem, 2027-01-01
+
+Tom: "Close it".
+
+**What was there.** `RH.TwinPrime.QuarticOctic.DegreeFourCount` (2026-12-30): the count stated as a `Prop`, checked against direct counts at `q = 5, 13, 17, 29`; `degreeFour_exact` and `RH.TwinPrime.TwinFrey.degreeFour_twinFrey` took it as a hypothesis. The proof for `q ≡ 3 (mod 4)` (`Quartic{Char, Main, Param, Sums, M3, Count}.lean`, `sixteen_card_twin_quartic`) runs over `K = 𝔽_q(i)` and uses `χ(−1) = −1` four times. `QuarticNorm.lean` already had `K = 𝔽_q(√ν)` for a general non-square `ν` (`four_card_depTwinQ`).
+
+**Proved** (`Vendor/Whole/Jan01/DegreeFour/{Basics, Pairs, Single, Plane, Product, FamilyZero, Count}.lean`, `RH.TwinPrime.QuarticNu`, no hypothesis, standard axioms). `ν` a non-square, `K = 𝔽_q(ι)`, `ι² = ν`, `q ≡ 1 (mod 4)` through a quartic character `χ₄`.
+- `χK_e`: the norm law `χ_K(a + bι) = χ(a² − νb²)`. `χK_L`: `χ_K(1 − κ(a + bι)²) = 𝓛(κa², κνb²)`, the Källén form. `four_pow_psi`: `Σ_{c≠0} H(c⁴) = Σ_{u≠0} (1 + χ + χ₄ + χ̄₄)(u) H(u)`.
+- `four_card_normPairs_expand`: `4 #normPairs = Σ_{D₁} (1 − χ_K(A_g))(1 − χ_K(A_h)) + Σ_{D₀} (1 − χ(B_g))(1 − χ(B_h))`; the discriminant zeros cost nothing (for `q ≡ 3 (mod 4)` they cost `2q + 2`).
+- `sumM₁₂`: `M₁ + M₂ = 2q + 2 + R₁ + R₂`. `M3_plane_line`, `sumM₃_reduce`: `M₃ = (4 − 2q) + U₂ + U₄`. `sumA₁`, `sumA₂`, `sumA₃`: `A₁ = A₂ = 1 − q`, `A₃ = J(χ₄, χ₄)² + J(χ̄₄, χ̄₄)² − 1 − q`.
+- `four_card_normPairs_value`, **`degreeFourCount`**: `16 N₂(q, 4) = q[(q + 1)²(q − 3) + 2q + 2 + J(χ₄, χ₄)² + J(χ̄₄, χ̄₄)² + U₂ + U₄ − (R₁ + R₂)]`.
+- `degreeFour_exact_holds`, `degreeFour_twinFrey_holds`: for `q ≡ 1 (mod 8)`, `16 N₂/q = (q + 1)²(q − 3) + 2 − 2 Mall + (tf(−1 − √2)² − 4q) tf(2)`; for `q ≡ 5 (mod 8)`, `(q + 1)²(q − 3) + 2 − 2 Mall`.
+
+**What it teaches.** The four places where `χ(−1) = −1` made a term vanish are exactly the four new terms: the odd part of the single sums (`R₁ + R₂`), the `χ`- and `χ₄`-parts of the fourth-power count (`U₂`, `U₄`), and the branch `s = s′ = 0` (`2 − 2 Re J(χ₄, χ₄)²`); and the zero correction disappears. Degree 4 is now counted exactly for every odd `q`; for `q ≡ 1 (mod 4)` every error term is a trace of the twin Frey family.
+
+**How.** Paper proof first, checked in numbers at `q = 5, 13, 17, 29`; the seven part statements type-checked as stubs with the assembly; five parts proved by one agent each; no checker afterwards.
+
+**Not here.** Degrees above 4. `RH.TwinPrime.TwinPrimeStatement`. The docstrings of `QuarticOctic.lean` and `Jan01/TwinFq/Cyclotomy.lean` still call `DegreeFourCount` "stated": they were left as they are so that their importers are not rebuilt.
