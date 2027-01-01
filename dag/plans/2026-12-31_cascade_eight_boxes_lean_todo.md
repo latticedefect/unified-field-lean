@@ -12,3 +12,6 @@ Tom, 2026-12-31: "can we get back to mining cascase", then "do all of it". Map: 
 | 6 | Free field on the sphere is reflection positive | `Scalar/Selection.lean` | `krein_index`, `born_negative`, `two_pole`; `gegenbauer` | reflection positivity of the free field; a second pole breaks it | **done**, join 750 |
 | 7 | A field in heat balance in de Sitter space | `Determination.freeFall` | `deSitter_temperature`, `unruh`, `hawking_number` | the vacuum kernel of a free fall is in heat balance at `H/2π` and at no other temperature | **done**, join 750 |
 | 8 | Only in four dimensions one vacuum | `Derivations/FourDimensions.lean` (`uniform_only_four`) | `dimension_pull`, `schur`, `flat_of_isVacuum_three` | from five on a curvature equation with a quadratic term has a second constant-curvature vacuum; in four the quadratic term is zero on vacua | **done**, join 750 |
+
+## Four more, 2027-01-01, done (join 757)
+What one observer cannot know (`OneObserver.lean`), the evolution of curvature (`CurvatureEvolution.lean`), one pole on the sphere (`OnePole.lean`), only four for every form (`OnlyFourAll.lean`).

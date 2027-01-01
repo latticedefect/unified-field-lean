@@ -18667,6 +18667,21 @@ Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRi
 
 **Not here.** Metrics on a wall over an open piece of space and time, the polarised ones (`P' = 0`) among them. The equations for `λ` and the momentum constraint: the analogue of `rootIIVacuum`. A fixed `ħ`. In the first half the bound on the energy is for the evolution that the tree constructs: that `IsUnfoldedFlow` has one solution is not proved.
 
+## 757. The last four boxes of CASCADE: one observer, the evolution of curvature, one pole on the sphere, only four for every form, 2027-01-01
+
+`Vendor/Whole/Dec31/CascadeBoxes/{OneObserver, CurvatureEvolution, OnePole, OnlyFourAll}.lean`, `RH.CascadeBoxes`, standard axioms, no `sorry`, no hypothesis. Tom: "Go after them". After join 750; his map `2026-12-31_emad_structure_map.md`.
+
+**Used by name.** `ksMetric`, `ricci_ks_eq_zero`, `christoffel_ks` (`MyersPerryVacuum/KerrSchild`); `riemann_bianchi_second`, `riemann_bianchi_first`, `metric_mul_riemM`, `dM_metric` (`Identities`); `mirror_positive`, `sphere_mirror`, `second_vacuum`, `waves_four`.
+
+1. **What one observer cannot know** (`one_observer`): flat space and a gravitational wave that arrives at the phase `0` solve Einstein's vacuum equations on all of `ℝ⁴`, have the same metric on the events of phase at most `0`, which hold the whole past of each of them in both, and the same free observer with the same clock; the tides differ at every event after. `wave_vacuum`: the wave with any two profiles is vacuum everywhere.
+2. **How curvature evolves** (`curvature_source`, `no_source`, `rate_of_pairs`, `evolution`): in any dimension `∇_m R^m_(kij) = ∇_i R_(kj) − ∇_j R_(ki)`; in empty space the change of the curvature in one direction, time for one, is fixed by its changes in the others. These are equations of Maxwell's kind, and they follow from Einstein's.
+3. **One pole on the sphere** (`sphere_one_pole`): in every dimension from one, for `0 < s < t`, the field `1/(E + s) − 1/(E + t)` is negative on some test on one side of the equator: a ghost. `ghost`: the identity behind it holds at any mirror: the correlation of the two-pole field on the test that `n` makes is `−(t − s)²` times that of `n` at the mass `t`. `tilt`: the upper half is positively correlated with the lower, by turning one into the other.
+4. **Only four, for every form** (`resp_zero`, `only_four_all`): responses of any order in the curvature, any coefficients that never use a direction twice, with no symmetry asked. All of Lovelock's tensors are among them.
+
+**What it teaches.** A second pole is a ghost because the two fields agree on everything but the correlation across the mirror, and there the heavier one is the excess. Four dimensions are singled out by counting directions alone: the quadratic response needs five.
+
+**Not here.** For 3: poles that are not real or more than two. For 4: his response that detects torsion, and the empty space at a constant `H ≠ 0`.
+
 ## 750. The flow fixes the thermal state, for the primes and for gravity; and seven more boxes of CASCADE closed, 2026-12-31
 
 `Vendor/Whole/Dec31/ThermalFlow/{Kms, Thermal, Levels}.lean` (`RH.ThermalFlow`), `Vendor/Whole/Dec31/CascadeBoxes/` (9 files, `RH.CascadeBoxes`), standard axioms, no `sorry`, no hypothesis. Tom: "can we get back to mining cascase", "do all of it". The boxes are those of Emad Mostaque's `CASCADE.md` in which he had more than the tree (`2026-12-31_emad_structure_map.md`); work list `2026-12-31_cascade_eight_boxes_lean_todo.md`. His order, our statements and proofs.

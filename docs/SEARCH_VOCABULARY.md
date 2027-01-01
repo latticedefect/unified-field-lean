@@ -99,9 +99,11 @@ Each line is a theorem: the two are one object, or one statement.
 | minimal coupling, Hamilton's equations of a charge | Lorentz force | the field never changes the mass | `RH.CascadeBoxes.hamilton_iff_lorentz`, `magnetic_keeps_speed`, `mass_kept` |
 | `S(U(3) × U(2))`, centraliser of hypercharge in `SU(5)`, kernel `ℤ/6` | the gauge group of the Standard Model | six elements forgotten | `RH.CascadeBoxes.commutes_iff`, `smMap_surj`, `smMap_ker`, `six` |
 | algebraic curvature tensors, `n²(n²−1)/12`, Weyl tensor | twenty numbers of curvature, ten in empty space | tides and twists | `RH.CascadeBoxes.twenty`, `vacuum_ten`, `tides` |
-| Osterwalder–Schrader positivity; Dirichlet and Neumann | reflection positivity of the free field on the sphere | the mirror | `RH.CascadeBoxes.mirror_positive`, `sphere_positive`, `second_pole_breaks` |
+| Osterwalder–Schrader positivity; Dirichlet and Neumann | reflection positivity of the free field on the sphere | the mirror | `RH.CascadeBoxes.mirror_positive`, `sphere_positive`, `second_pole_breaks`, `sphere_one_pole`, `ghost` |
 | Gibbons–Hawking temperature; Bunch–Davies vacuum | de Sitter vacuum warm at `H/2π` | `cosh H(s − t)` comes back after `2πi/H` | `RH.CascadeBoxes.balanced_iff`, `temperature`, `cosh_mem` |
-| Lovelock tensors, Gauss–Bonnet | only in four dimensions | waves and one empty space | `RH.CascadeBoxes.only_four`, `lov2_zero`, `second_vacuum` |
+| Lovelock tensors, Gauss–Bonnet | only in four dimensions | waves and one empty space | `RH.CascadeBoxes.only_four`, `only_four_all`, `resp_zero`, `lov2_zero`, `second_vacuum` |
+| plane gravitational wave, pp-wave, Brinkmann metric; non-uniqueness beyond the domain of dependence | two empty universes with one past | what one observer cannot know | `RH.CascadeBoxes.one_observer`, `wave_vacuum`, `wave_tide`, `past_stays` |
+| contracted second Bianchi identity, `∇_m R^m_{kij} = ∇_i R_{kj} − ∇_j R_{ki}` | how curvature evolves | curvature has equations like Maxwell's | `RH.CascadeBoxes.curvature_source`, `no_source`, `evolution` |
 | dispersion relation of gravitational waves on the lattice | Cayley's nodal cubic `1 − v² − s² − c² + 2vsc = 0` in the characters of `8_v, 8_s, 8_c` | when a wave can run | `RH.WaysJoins.wave_iff_cubic` |
 | one-loop running of the SU(2) coupling | Ricci flow of the three-sphere | the coupling runs because the sphere is curved | `RH.FiveProved.coupling_ricciFlow_iff` |
 | Migdal–Kadanoff step keeps the box pure (`Purer`) | Perelman's W-functional is monotone | a doubling loses nothing | `RH.FiveProved.purer_iff_mono` |

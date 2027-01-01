@@ -186,7 +186,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
 - *A gauge field on a metric that moves.* Dec31: `GaugeUniverse`
-- *Physics by subject, in the order of CASCADE.* Dec31: `ThermalFlow` (the flow fixes the thermal state: primes and gravity), `CascadeBoxes` (third law, Lorentz force, gauge group, twenty numbers, sphere field, de Sitter vacuum, only four dimensions)
+- *Physics by subject, in the order of CASCADE.* Dec31: `ThermalFlow` (the flow fixes the thermal state: primes and gravity), `CascadeBoxes` (third law, Lorentz force, gauge group, twenty numbers, sphere field and its one pole, de Sitter vacuum, only four dimensions, what one observer cannot know, the evolution of curvature)
 - *Einstein's equation on a lattice.* Dec30: `ThesisDirac` (`FreeWays`, `WaysRicci`, `WaysTree`, `WaysEinstein`, `Protected`), `WaysJoins`
 - *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
 - *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`, `EinsteinLimit` · Dec31: `LatticeWork`, `UniverseMix` (superpositions are mixtures), `MixConverse` (each metric of a mixture is a solution), `RipplesLight` (Root II with light), `ExactRipple` (ripples that become light, exactly), `UnfoldedLimit`, `UnfoldedOnly` (Root II across the walls)

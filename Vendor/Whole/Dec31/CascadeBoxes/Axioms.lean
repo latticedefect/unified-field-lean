@@ -4,10 +4,13 @@ import Vendor.Whole.Dec31.CascadeBoxes.LorentzForce
 import Vendor.Whole.Dec31.CascadeBoxes.GaugeGroup
 import Vendor.Whole.Dec31.CascadeBoxes.SphereField
 import Vendor.Whole.Dec31.CascadeBoxes.DeSitterField
-import Vendor.Whole.Dec31.CascadeBoxes.OnlyFour
+import Vendor.Whole.Dec31.CascadeBoxes.OnlyFourAll
+import Vendor.Whole.Dec31.CascadeBoxes.OnePole
+import Vendor.Whole.Dec31.CascadeBoxes.OneObserver
+import Vendor.Whole.Dec31.CascadeBoxes.CurvatureEvolution
 
 /-!
-# The eight boxes of CASCADE: the axioms of the main theorems
+# The boxes of CASCADE: the axioms of the main theorems
 -/
 
 #print axioms RH.ThermalFlow.kms_iff
@@ -22,3 +25,8 @@ import Vendor.Whole.Dec31.CascadeBoxes.OnlyFour
 #print axioms RH.CascadeBoxes.second_pole_breaks
 #print axioms RH.CascadeBoxes.balanced_iff
 #print axioms RH.CascadeBoxes.only_four
+#print axioms RH.CascadeBoxes.only_four_all
+#print axioms RH.CascadeBoxes.sphere_one_pole
+#print axioms RH.CascadeBoxes.one_observer
+#print axioms RH.CascadeBoxes.evolution
+#print axioms RH.CascadeBoxes.no_source

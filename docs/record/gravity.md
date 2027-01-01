@@ -325,7 +325,10 @@ energy is the Einstein action of the solution (`tendsto_action_sub`, `entropy_of
 The quantum lattice of gravity has one at every temperature (`gravity_kms`). The gas with the energies `log n`, whose clock is that of gravity's light cone (`RH.LatticeWork.one_clock`), has one exactly for `β > 1`, and there `Z = ζ(β)` (`primes_kms`).
 
 Beside it, in [CascadeBoxes](../../Vendor/Whole/Dec31/CascadeBoxes/), in the order of Emad Mostaque's CASCADE: no finite number of contacts reaches zero temperature (`third_law`); the curvature at a point is twenty numbers, ten of them in empty space (`twenty`, `vacuum_ten`); the vacuum of an expanding universe is warm at `H/2π`, whatever the mass, and at no other temperature (`balanced_iff`);
-the free field on the sphere is reflection positive in every dimension (`sphere_positive`); and from three dimensions on, gravity has both waves in empty space and a single empty space only in four, for the equations made of Lovelock's first two tensors (`only_four`).
+the free field on the sphere is reflection positive in every dimension (`sphere_positive`); and from three dimensions on, gravity has both waves in empty space and a single empty space only in four, for the equations made of Lovelock's first two tensors (`only_four`), and for those made of any responses, of any order, that never use a direction twice (`only_four_all`).
+
+What one observer cannot know (`one_observer`, join 757): flat space and a gravitational wave are two empty universes with the same metric on every event before the wave arrives and on the whole past of each; afterwards the tides differ. How curvature evolves (`evolution`): in empty space its change in time is fixed by its changes in space, in any dimension, because it has no source (`no_source`).
+The sphere allows a free field only one pole: a second one makes a ghost, in every dimension from one (`sphere_one_pole`).
 
 ## Hysteresis: the spectral gap is the width of the loop
 
