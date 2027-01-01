@@ -18405,6 +18405,8 @@ Tom, 2026-12-31: "chase arekelov theory".
 
 **Not here.** Alpöge's geometry as gln's `Preworld`: his places carry no Galois anchor, and he has no height `ht` or Harder–Narasimhan `hn`.
 
+**Lattices** (same file). `arDeg L = −log covol L`. `seat_degree`: the seat of `L` on the loop of `p` has renormalised degree `arDeg L` mod `log p`. `rung_degree`: the rung with legs `V` has `arDeg (L ∩ L') = arDeg L − Σ_{v ∈ V} ℓ(v)`, from `log_covolume_common` (Map) and `degree_eq_length` (Legs). gln's `Degrees` (line 10603) is the same degree for hermitian bundles, `deg = vol − ht`, with slopes; the tree has no slope filtration of its own.
+
 ## 723. Thesis chapter 7, third pass: orbit-b's walk count, the core's Krein balance, the flip orbits, the Hartnoll–Yang expansion, the era cylinders, 2026-12-31
 
 Tom: "okay let keep going on 7". File `Dec31/ThesisCh7/Remaining.lean` (`RH.ThesisCh7.Remaining`); `Axioms.lean` now prints 231 theorems, all standard. Work list `dag/plans/2026-12-31_thesis_ch7_lean_todo.md`, items 55, 130, 141, 142, 175, 212, 245.

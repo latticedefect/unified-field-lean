@@ -23,6 +23,14 @@ Here the two are put together with the period of the point (`closed_iff`, `flow_
 This is what constantterm/gln's shtuka world asks of its heights at a place of characteristic `p` (`Scaling.TheoremC`, `ShtukaOf.frobenius`:
 scale `s ↦ p s` is the Frobenius there), read on the generic fibre of `Spec ℤ̄`: scaling by `p` moves the degree by `log p`, one turn.
 
+And for lattices, whose Arakelov degree is `−log covol` (the degree of `L ⊂ ℝⁿ` with the standard metric; the tree's
+`RH.CdBalance` reads `degChangeInf` as its change):
+
+* **`seat_degree`**: the seat of a lattice `L` on the loop of `p` (`seat`, `covol(L) ℤ[1/p]`) has renormalised Arakelov degree the degree
+  of `L` itself, modulo `log p`. The seat map keeps the degree.
+* **`rung_degree`**: the tree's shtuka with legs at the loops `V` (`rungAll`) lowers the Arakelov degree by `Σ_{v ∈ V} ℓ(v)`, the total
+  length of its loops: each leg lowers it by the degree `log p` of its prime, one turn.
+
 **Triviality check.** `renormalized_moves` says the degree is *not* a function on the point; `degree_mod_period` says it is one modulo
 `log p` and no finer, which needs `closed_iff`'s period, not only the chain.
 -/
@@ -33,7 +41,7 @@ noncomputable section
 
 namespace RH.MeetIntegers.ArakelovTime
 
-open Filter Topology RH.MeetIntegers RH.MeetIntegers.OrbitSystem RH.JacobianSpecZ RH.RiemannRochAttack
+open Filter Topology RH.MeetIntegers RH.MeetIntegers.OrbitSystem RH.JacobianSpecZ RH.RiemannRochAttack RH.EveryLeg
 
 /-- **The renormalised degree is a function of the point modulo `log p`.** Two positive representatives of one point `cℤ[1/p]` of the
 scaling flow differ in `log` by a whole multiple of `log p`. -/
@@ -61,5 +69,29 @@ theorem degree_is_time {p : ℕ} (hp : p.Prime) (t : ℝ) :
     obtain ⟨n, hn⟩ := degree_mod_period hp (Real.exp_pos t) hc' h
     refine ⟨-n, ?_⟩
     rw [hn, Real.log_exp]; push_cast; ring
+
+section
+variable {ι : Type*} [Fintype ι]
+
+/-- The Arakelov degree of a lattice `L ⊂ ℝⁿ` with the standard metric: `−log covol L`. -/
+def arDeg (L : Submodule ℤ (ι → ℝ)) : ℝ := -Real.log (ZLattice.covolume L)
+
+/-- **The seat keeps the degree.** On the loop of `p`, the seat of `L` has renormalised Arakelov degree `arDeg L`, and every positive
+representative of the seat gives `arDeg L` up to a whole multiple of `log p`. -/
+theorem seat_degree {p : ℕ} (hp : p.Prime) (L : Submodule ℤ (ι → ℝ)) [DiscreteTopology L] [IsZLattice ℝ L] :
+    Tendsto (fun k : ℕ => Real.log (thetaR ((ZLattice.covolume L / (p : ℝ) ^ k) ^ 2)) - k * Real.log p) atTop (𝓝 (arDeg L)) ∧
+      ∀ c' : ℝ, 0 < c' → gen c' (away p hp) = seat p hp L → ∃ n : ℤ, -Real.log c' = arDeg L + n * Real.log p := by
+  have hc : 0 < ZLattice.covolume L := ZLattice.covolume_pos L _
+  refine ⟨(renormalized_moves hc hp).2.1, fun c' hc' h => ?_⟩
+  obtain ⟨n, hn⟩ := degree_mod_period hp hc hc' h
+  exact ⟨-n, by rw [arDeg, hn]; push_cast; ring⟩
+
+end
+
+/-- **Each leg lowers the degree by one turn.** The tree's shtuka with legs at the loops `V` of an orbit system: the lattice `L ∩ L'` has
+Arakelov degree that of `L` less the total length of the loops, `Σ_{v ∈ V} ℓ(v) = Σ log p`. -/
+theorem rung_degree (O : OrbitSystem) (V : Finset O.Orbit) (k : ℕ) :
+    arDeg (common (rungAll k (O.legs V) (O.legs_prime V))) = arDeg (rungAll k (O.legs V) (O.legs_prime V)).Lz - ∑ v ∈ V, O.len v := by
+  rw [arDeg, arDeg, log_covolume_common, degree_eq_length]; ring
 
 end RH.MeetIntegers.ArakelovTime

@@ -256,6 +256,19 @@ gln's world is Arakelov geometry done with lattices, and the tree already has tw
   - `degree_mod_period`: with `closed_iff`'s period, two representatives differ by a whole multiple of `log p`. So the degree is a function of the point with values in `ℝ/(log p)ℤ`, the circle of the loop.
   - `degree_is_time`: the point at time `t` on the loop of `p` has degree `−t`, modulo `log p`.
   So one turn round the loop is a change of degree by `log p`, the Arakelov degree of the prime `p`. The rung's version of this was already here: `Legs.degree_eq_length`, where the log index of the modification is the sum of its loops' lengths.
+- **The seat keeps the degree, and each leg lowers it by one turn** (same file). The Arakelov degree of a lattice `L ⊂ ℝⁿ` with the standard metric is `arDeg L = −log covol L`.
+  - `seat_degree`: the seat of `L` on the loop of `p`, `covol(L) ℤ[1/p]`, has renormalised degree `arDeg L` modulo `log p`.
+  - `rung_degree`: the tree's shtuka with legs at the loops `V` has `arDeg (L ∩ L') = arDeg L − Σ_{v ∈ V} ℓ(v)`.
+  So the map from lattices to the loops keeps the Arakelov degree, and a leg at `p` lowers it by `log p`, the degree of `p`.
+- **gln's degrees are the Arakelov theory of hermitian bundles** (`Degrees`, line 10603):
+  - `deg D X = vol D X − ht X`;
+  - `vol_add`: twisting by `E` adds `rk · deg E`;
+  - `exact`: the degree along a short exact sequence;
+  - `SlopesLe`: the slope condition of Stuhler and Grayson;
+  - `Places.integral_order`: the orders of a divisor at the places integrate to its degree, the product formula;
+  - `PrimeDivisors`: each prime's divisor has degree `1`. Their `log p` enters through the flow (`Code.congruent`) and the prime number theorem with weight `log p/p` (`equidistributed`, line 10790).
+
+  The tree has the degree of lattices (`CdBalance`, `arDeg`) and Riemann–Roch on `Spec ℤ̄` (`arakelov_rr`). It has no slope filtration of its own: that is only in Alpöge's port (`P/Framework/ArakelovDegreeBounds`, `PrimePowerFiltrations`).
 - **Alpöge's abc runs on the same kind of world, and he proves it exists.** Project 05 (`Ports/AlpogeP05`, all 2,254 modules compiled, `RH.AlpogeP05Bridge.uniformImpl`) is built on an *arithmetic Gaussian geometry* (`P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry`, `AlpogeP05.w357961.v746865`). It has:
   - lattices of subspaces `M.Sub ι` with a rank of total mass 1, as in gln's `System.total_eq`;
   - a place `pl ℓ` for every prime;
