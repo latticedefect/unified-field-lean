@@ -20265,7 +20265,17 @@ Not here: the value of `κ` in any unit, and no particle's mass.
 - one colour more, 143 cells, changes no energy and hands each to the neighbouring mode (`one_colour`): in this picture one colour is light with a colour, not a mass;
 - with an eigenvalue of Frobenius for the turn, `M² = ¾(4p − a²) > 0` (`frobenius_mass`), the eigenvalue that is the horizon of a Kerr hole (`curve_kerr`).
 
-`RH.MassRule` has the balanced path at rest and one colour light-like. That is about where paths end, and this about which modes close; the two do not contradict each other. Put in: the phase `2π/143` of a cell, from the document. Not out: the size `m`, so no mass in a unit. Against the reading: the round of 214 cells, half a round, is lighter still (`half_round_is_lighter`).
+`RH.MassRule` has the balanced path at rest and one colour light-like. That is about where paths end, and this about which modes close; the two do not contradict each other. Put in: the phase `2π/143` of a cell, from the document. Not out: the size `m`, so no mass in a unit (part 12). Against the reading: the round of 214 cells, half a round, is lighter still (`half_round_is_lighter`).
+
+**12. The electron and the lightest glueball: two partners in the thesis, and no theorem between them** (Tom: "is that the glueball?", "well find it"; read and computed, no Lean).
+- **The mass and the count are one number in the thesis.** Ch. 4 §4.3.4: `428 = 4 · 107 = 429 − 1`, where 107 is the electron's depth below Planck's mass in golden steps. So the number that says by how much the round misses also sets the scale: `m = m_Pl φ^(−107) √(25/27)`, 0.5108 MeV against 0.5110 measured. In Lean 107 is a count of closed walks at 197 (`RH.Pauli.depth_is_197`, join 854); that this mass is the electron's is a reading there. With the measured mass put in, the size `m` of part 11 is 20.14 MeV: solved backwards, so not a check.
+- **The glueball is its partner.** `intake/raw/thesis_lean_framework/Framework/YangMills/LeptonGlueballDuality.lean` puts the electron and the lightest glueball (0⁺⁺, `N = 8`) on rung one. Its theorems are about the integers only, and it marks the pairing as an identification. The derivation chain has `Λ_QCD = m_e φ¹⁴/2` (§7.3.1) and the glueball as `8 Λ_QCD` (§7.6.2); together `4 φ¹⁴ m_e = 1723 MeV`, against the lattice value it quotes, `1710 ± 50`.
+- **No theorem joins them.** Nothing in the tree ties the turns of `RH.TurnCost` to a link of `SU(3)`. `RH.ColourOrbits.mass_four_links` is the glueball at strong coupling, in units of the lattice, with no electron in it. Tried for the size `m`: the cell's energy `ħc/a = 1534 MeV` makes the electron 76 times too heavy, and `Λ_QCD` 10 to 11 times.
+
+Three problems in the documents, found on the way and not corrected there:
+- **The ratios.** They do not depend on `Λ_QCD`. From Athenodorou and Teper (arXiv:2106.00364, SU(3), the numbers in `.lake/ym_gap/scratch_glueball/data.json`) 2⁺⁺/0⁺⁺ is `1.437 ± 0.011`, where `11/8 = 1.375` is 5.7σ off; 0⁻⁺/0⁺⁺ is `1.549 ± 0.016`, where `12/8 = 1.5` is 3.0σ off. Their quoted errors only. Against the older values that the documents quote, both agree.
+- **`Λ_QCD` has four values:** `(ħc/a)(φ/12) = 206.8 MeV` (quoted as 205), `212.6` (the thesis's running), `m_e φ¹⁴/2 = 215.4`, and `217` (that times `145/144` is 216.9). The lightest glueball is then anywhere from 1654 to 1736 MeV.
+- **"All three at `n = 17`"** (§7.6.4c). `m_e φ¹⁷` is 1825 MeV, not 1720 or 1728. The gap's 1728 MeV is at `n = 16.89`, the glueball's 1710 at 16.87, the tau at 16.94.
 
 What is left to ask nature, and is not proved: that its charges are such a lattice; that the dimension is the least allowed; that space-time is the leaf of the lattice's step, and which of the four turns.
 
