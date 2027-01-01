@@ -491,6 +491,10 @@ product of the local signs at the nodes (`twin_parity_nodes`). The sign of `L(E_
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).
 
+## The counts of one short step give every zero (join 749, 2026-12-31)
+
+Take a smooth step along the line of `ℤ` that lasts as short a time as you like. Its `n`-th count, what the line returns after exactly `n` steps, is `μⁿ + νⁿ − Σ_ρ m_ρ Â(ρ)ⁿ` (`RH.ShortCounts.count_law`): the shape of `#E(𝔽_{qⁿ}) = 1 + qⁿ − (αⁿ + βⁿ)`. For a well chosen step the counts from `n = 2` on give every value `Â(ρ)` with the multiplicity of the zero `ρ` (`short_counts`), while the first `log 2 / a` counts see no prime. The statement is OpenAI's, for their curve; here it is for `ζ`, with no hypothesis.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

@@ -18820,3 +18820,15 @@ Tom: "do the open items". Files `Dec31/ThesisCh7/{BraidKernel, GoldenDet}.lean`;
 **Triviality.** The ping-pong and the normal form are standard; the content is that they are done on the tree's `B₃` and its map, with the relations used by name.
 
 **Not here.** Kohnen's `g₆`: it needs the maximal orders of `B(167, ∞)`, their Gross lattices and the Shimura–Kohnen correspondence; none is in the tree or Mathlib.
+
+## 749. The counts of one short step give every zero of `ζ`, 2026-12-31
+
+Tom: "Keep mining". From OpenAI's release of 31 December 2026 (mining list, item 10; tensor curve IV, (1.5) and Theorem 1.3). `Dec31/ShortCounts/{Powers, ShortCounts}.lean`, `RH.ShortCounts`, no hypothesis.
+
+**What was there**, used by name: `explicit_primeMeasure`, `integral_primeMeasure`, `primeMeasure`, `IsPos` (`MeetIntegers`); `completedZeta_zeros_strip`; `order_ne_zero_iff` (`GLnRoots`).
+
+**Joined.** A step is a smooth `A ≥ 0` on `0 < ξ < a`; its `n`-th count is `∫ A⋆ⁿ` against the prime measure, the returns of the line after exactly `n` steps. **`count_law`**: the count is `μⁿ + νⁿ − Σ_ρ m_ρ Â(ρ)ⁿ`, the shape of `1 + qⁿ − (αⁿ + βⁿ)`. `before_the_first_prime`: while `n a ≤ log 2` the count is the infinite place alone. **`short_counts`**: for every `a > 0` there is a step for which `Â(ρ)` is never `0` and differs at different zeros, and the counts from `n = 2` on give each `Â(ρ)` with the multiplicity of `ρ` and nothing else (`same_values`, `value_mem`: sums of powers from the second on fix every nonzero value with its multiplicity). The step is any bump run at a good speed: two zeros share a value at countably many speeds only (`good_speed`).
+
+**What it teaches.** The step sees no prime, nor do its first `log 2 / a` counts; all of `ζ` is in how short steps add up.
+
+**Not here.** Where the zeros are: the counts give the values `Â(ρ)`, and reading `ρ` back needs `Â` one to one on the whole line (theirs is). Other `L`-functions. That a count is an intersection number.

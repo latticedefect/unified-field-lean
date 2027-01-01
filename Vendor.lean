@@ -16813,3 +16813,5 @@ import Vendor.Whole.Dec31.EnergyTime.EnergyTime
 import Vendor.Whole.Dec31.WholeCounts.WholeCounts
 import Vendor.Whole.Dec31.DatedLeg.DatedLeg
 import Vendor.Whole.Dec31.OnePrimeDecides.OnePrimeDecides
+import Vendor.Whole.Dec31.ShortCounts.Powers
+import Vendor.Whole.Dec31.ShortCounts.ShortCounts
