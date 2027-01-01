@@ -20,7 +20,14 @@ The project starts there and goes in three directions.
 - **Number theory.** Consequences of the Riemann hypothesis, of the rank part of the Birch and Swinnerton-Dyer conjecture and of the abc conjecture, all of which others have proved in Lean. Also classical theorems on modular forms, formalised here.
 - **Connections.** More theorems of the kind above, in which an object of one subject is an object of the other.
 
-**One proposition.** The main results of all three are a single Lean proposition, [`Theory`](Vendor/Whole/Jan01/OneTheory/Theory.lean): the number theory, the physics, the bridges between them, and what follows from Lean proofs not compiled here. It is proved with no hypothesis, and its build fails unless the proof depends only on Lean's three standard axioms.
+**One proposition.** Most of the main results of all three are a single Lean proposition, [`Theory`](Vendor/Whole/Jan01/OneTheory/Theory.lean), proved with no hypothesis. Its build fails unless the proof depends only on Lean's three standard axioms. It has four parts:
+
+- `Numbers`: twenty theorems of number theory, among them the Riemann hypothesis and its form for Dirichlet `L`-functions, the rank of every elliptic curve over `ℚ` and its parity, congruent numbers, abc, Ramanujan's bound at every level, and Selberg's theorem.
+- `Physics`: the results in physics, themselves one theorem, [`physics`](Physics.lean).
+- `Bridges`: twenty theorems that join the two subjects, most of the [connections](#connections) below among them.
+- `Accepted`: seven statements that follow from Lean proofs not compiled here, each as an implication from the statements it uses.
+
+Each part quotes theorems proved elsewhere in the repository. What `Theory` adds is that all of them, and the bridges between them, sit in one statement under one axiom check.
 
 The goal is one theory in the full sense, with each subject derived from the other. The [open problems](#open-problems-and-work-in-progress) list what remains.
 
@@ -57,7 +64,7 @@ An illustrated account, with interactive figures, is on the project website. It 
 
 ## Main results
 
-Each row gives a theorem, its scope and its Lean statement. A dagger † marks a step that uses a result not compiled in this repository, and the scope says which. [Results in full](docs/RESULTS.md) has the complete statements and about sixty further results.
+Each row gives a theorem, its scope and its Lean statement. A dagger † marks a step that uses a result not compiled in this repository, and the scope says which. [Results in full](docs/RESULTS.md) has the complete statements and about a hundred further results.
 
 ### Physics
 
@@ -68,6 +75,7 @@ Each row gives a theorem, its scope and its Lean statement. A dagger † marks a
 | **Symmetry forces Einstein's tensor.** In four dimensions, a Lorentz-equivariant law that is a 3-form in the frame and the curvature is `α(Ric − ½Rg) + λg`. Linearity in the curvature is proved, not assumed. | The constants `α` and `λ` stay free | [`natural_einstein`](Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean) |
 | **SU(N) lattice Yang–Mills theory has a mass gap and confines, at strong coupling.** In four dimensions, for every `N ≥ 2`: a spectral gap uniform in the volume, and Wilson's area law. | Gap: `β ≤ 11/25` for SU(2), `β < N²/40` for `N ≥ 3`. Area law: `β < N²/24`. Weak coupling and the continuum are open | [`gap_ranges`](Vendor/Whole/Dec31/CurvatureGap/Gap.lean)<br>[`wilson_loop_area`](Vendor/Whole/Dec31/CurvatureGap/Loop.lean) |
 | **Exact black holes, and Hawking radiation.** The Kerr metric solves Einstein's vacuum equations, and so do the Myers–Perry metrics, its analogues in every higher even dimension, with any spins. Kerr's horizon radiates at temperature `κ/2π`, with Planck's spectrum for scalar quanta and Fermi's for massless quanta of spin ½, and it obeys the first law. | Free fields on a fixed background; Kerr below extremality | [`kerr_isVacuum`](Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean)<br>[`mpMetric_isVacuum`](Vendor/Whole/Dec24/GravityLaw/MyersPerryVacuum/Vacuum.lean)<br>[`hawking_metric`](Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean)<br>[`first_law_of_metric`](Vendor/Whole/Dec24/GravityLaw/Horizon.lean)<br>[`hole_spin_half`](Vendor/Whole/Jan01/Pauli/Hole.lean) |
+| **Dirac's and Maxwell's equations from one action.** On a four-dimensional lattice, one action is stationary in the electron field exactly when Dirac's equation holds, and in the phases of light exactly when Maxwell's equation holds with the electron's current as its source. As the spacing tends to zero the second becomes `∂_ν F_μν = j_μ`, up to the coupling. | Classical fields, with time as one of four Euclidean directions. The coupling is put in | [`dirac_of_action`](Vendor/Whole/Jan01/OneLagrangian/Action.lean)<br>[`maxwell_of_action`](Vendor/Whole/Jan01/OneLagrangian/Action.lean)<br>[`maxwell`](Vendor/Whole/Jan01/OneLagrangian/Limit.lean) |
 
 ### Number theory
 
@@ -81,8 +89,10 @@ Each row gives a theorem, its scope and its Lean statement. A dagger † marks a
 | **Primes in arithmetic progressions.** A square-root error term with one constant for every modulus; the Bombieri–Vinogradov theorem; and infinitely many pairs of primes at most 246 apart. † | From the Riemann hypothesis for Dirichlet `L`-functions. † The last step is Polymath's theorem, in AxiomMath's Lean proof | [`psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean)<br>[`bombieriVinogradov`](Vendor/Whole/Jan01/BoundedGaps/BV.lean)<br>[`prime_gap_le_246`](Vendor/Whole/Jan01/BoundedGaps/Gaps.lean) |
 | **abc over imaginary quadratic fields,** uniformly in the field, with error `A(1 + log \|disc F\|)^201`. | A second proof, independent of Alpöge's for all number fields | [`relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean) |
 | **Twin primes and ranks.** The parity input of the twin prime problem holds: `μ(m² − 1)` averages to zero. † It says that the Frey curves `y² = x(x − n)(x + 2)` have even rank as often as odd, counted with the sign `(−2/n)`. † | Not a proof of the twin prime conjecture. † Uses OpenAI's two-point Chowla theorem and the classical formula for local root numbers | [`twinParityZ`](Vendor/Whole/Jan01/TwinParity/Close.lean)<br>[`twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean)<br>[`frey_ranks_average`](Vendor/Whole/Jan01/TwinParity/Joins.lean) |
+| **Prime tuples over `𝔽_q[t]`** (Bary-Soroker's theorem). For `m` distinct shifts of degree less than `n`, the number of monic `f` of degree `n` with every `f + hᵢ` irreducible is `qⁿ/nᵐ`, with an explicit error of order `q^{n − ½}`. This is the Hardy–Littlewood count for polynomials. | Every degree `n ≥ 2`, in characteristic greater than `n` | [`prime_tuples_every_degree`](Vendor/Whole/Jan01/PrimeTuples/Assembly.lean) |
 | **Theta series on `Γ₀(N)`** (Schoeneberg's theorem). The theta series of an even integral lattice of even rank `n` transforms as a modular form of weight `n/2` on `Γ₀(N)`, with the quadratic character of `(−1)^{n/2} \|L*/L\|`. The same holds with harmonic coefficients. | Every even rank. A classical theorem, formalised here | [`theta_multiplier`](Vendor/Whole/Jan01/LevelTheta/Multiplier.lean)<br>[`theta_multiplierP`](Vendor/Whole/Jan01/LevelTheta/Harmonic.lean) |
 | **Symmetric powers.** Every symmetric power of an odd Hecke–Maass form is a cusp form on `GL_{m+1}` over `ℚ`. † | Level one. † Uses theorems of constantterm/gln | [`wave_powers`](Vendor/Whole/Dec31/WavePowers/WavePowers.lean) |
+| **Rankin–Selberg zeros.** For any two odd Hecke–Maass forms, `L^S(s, ψ₁ × ψ₂)` has all its zeros in `Re s > 0` on the line `Re s = ½`. † The step proved here has no hypothesis: every cuspidal representation of `GL_n`, `n ≥ 2`, over a number field in constantterm/gln's Lean is one in OpenAI's, with the same Satake parameters. | Level one. † Uses OpenAI's grand Riemann hypothesis for `GL_n` and theorems of constantterm/gln, both proved in Lean and not compiled here | [`wave_pair`](Vendor/Whole/Jan01/CuspBridge/WaveRS.lean)<br>[`globalRep_cusp_of`](Vendor/Whole/Jan01/CuspBridge/Irred.lean)<br>[`satakeMatch_unique`](Vendor/Whole/Jan01/CuspBridge/SatakeUnique.lean) |
 
 ### Connections
 
