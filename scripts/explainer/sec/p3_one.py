@@ -31,7 +31,7 @@ Claims:
   points of space at once (`RootII`, Vendor/Whole/Dec24/GravityLaw/Root/Theory.lean:78, a statement for the metrics with one direction of dependence, not proved; at one
   point it is a theorem, Root/Path.lean:70 RootI); the law of the steps above rank 8, as one object at every rank (Dec15/GlobalShtuka/GlobalShtuka.lean:540, :644
   RungNodes: the steps themselves and their balance are proved at every rank 8k, `rungInf_balancedInf`; what is asked is the count of steps between all the lattices of a
-  rank and its Frobenius equation; dag/STATE.md, "above rank 8"; rank 8 itself has no hypothesis); the claimed blowup of Navier–Stokes, unreviewed -> open
+  rank and its Frobenius equation; dag/STATE.md, "above rank 8"; rank 8 itself has no hypothesis); the claimed blowup of Navier–Stokes, two proofs, neither with an outside review that was found (p1_fluids) -> open
 - "behind every face the same motion": the dial's number, over root q, is the trace of a zoom of the sky outside the edge and of a turn inside it -> Sky.lean:373, :280, above; the
   other five pictures are drawn from that number and do not themselves turn (past the edge there is no hole left to mine). "One object, with six faces" is the
   project's picture, as said in beat 5

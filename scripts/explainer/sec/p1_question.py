@@ -14,7 +14,7 @@ Claims:
 - that the places of a number must balance is the product formula -> classical, shown in `p2_balance`
 - the rows of places are a drawing of the idea, not data -> schematic drawing
 - six answers in under eight weeks (28 October to 19 December 2026); five of them written out as proofs that a computer checked -> CLAUDE.md, and the dates and sources
-  in p1_burst; the sixth, the fluid, rests on a certificate that is not public -> README of github.com/tristanbuckmaster/navier-stokes, read 26 December 2026
+  in p1_burst; the sixth, the fluid, rests on a certificate that is public since 31 December 2026 and still being checked by a second program; OpenAI has a second proof, 28 December 2026 -> p1_fluids
 Changed from the last cut: the ring of six icons with threads and a question mark asserted a link and showed nothing; now the six moving
 pictures themselves come back, and the shared shape is drawn out of them.
 Changed 27 December (script edit): six are counted, so six are named.

@@ -4,11 +4,12 @@ the ideas are at work in the project's gauge theory: that averaging, and one cou
 
 Claims:
 - On a camera that zooms at the collapse rate the flow repeats: two sets of nineteen waves turn against each other by one arm in each period of
-  logarithmic time -> claimed, unreviewed (Alpoege and Buckmaster, 20 November 2026), as read in arXiv:2612.09131, section 11; the symmetry
-  W(s + P, y) = R W(s, R^-1 y) is TurnedPeriod in Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean:350
+  logarithmic time -> claimed, unreviewed (Alpoege and Buckmaster, version of 31 December 2026, section 1.1 and Appendix C; arXiv:2612.09131, section 11); the symmetry
+  W(s + P, y) = R W(s, R^-1 y) is TurnedPeriod in Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean:350, and each set of waves is `arms` there, with arms_half_spacing for the turn by half a spacing after half a beat
+- "One short loop": seen on all scales together, a path that comes home unturned after its period is one circle -> Vendor/Whole/Jan01/LightVortex/ReturnTorus.lean limits_circle_pure; if the turn never closed it would be a torus, limits_torus
 - The arms on screen -> illustration with that symmetry (sec/p1_fluids.py, arms_rgb), not their profile
-- An exact loop lies near the computed one, by certified error bounds; the certificate is not public -> claimed; their repository's README (read again 26 December
-  2026; the label "one file not public" is this certificate)
+- An exact loop lies near the computed one, by certified error bounds -> claimed; their repository's README (read 1 January 2027: the certificate is public since 31 December 2026 (1.4 TB, huggingface.co/datasets/tristanbuckmaster/navier-stokes-certificate), with the program that verifies it). Their own run
+  ended in PASS; "still being checked" is the second program, in Julia, 514 of 866 conditions on 1 January 2027. OpenAI's proof of 28 December does not use this loop (its paper IV, section 1.1)
 - Most wobbles die, finitely many directions grow, and the start is adjusted to cancel those -> claimed (arXiv:2612.09131, section 11; .lake/ym_gap/PLAN.md,
   "finitely many bad directions"); the fan of starts is the classical shooting argument in one growing direction, computed for a linear model
 - What stretching does to a small wobble about the profile has no sign at a point; averaged over a period and round the axis it is small enough for
@@ -26,6 +27,7 @@ Claims:
   0.03 in the logarithm) -> computed
 - Neither statement says anything about solutions of Navier-Stokes; the join with the rest is by method, and the proof does not end on the balance
 Changed 2026-12-27 (script edit): room to breathe after beats 1, 4, 5 and 7.
+Brought up to date 2027-01-01: the certificate is public; beat 3 and two labels have new words.
 Refined 2026-12-26: every motion is timed on its word; "claimed" stays on screen from the first picture of the claim to the last; one thing at a time and
 half the labels; the counted directions are drawn on the ball; the threshold turns into the four balances the next section opens on.
 Changed from the last cut: it drew a curve in a tube with no reason why a proof could follow a collapse, and took the profile for a steady one. The
@@ -45,7 +47,7 @@ BEATS = [
      "one beat, every arm stands where its neighbour stood.", 0.8),
     "So the claimed collapse becomes one short loop of film. A computer can find a loop, and a proof can hold on to it.",
     "The computed loop is only almost right. So they bound every error, and claim that an exact loop lies close by, inside a thin tube. The file "
-    "behind that step is not public yet.",
+    "behind that step is public now, and still being checked.",
     ("Then a real flow has to fall in step. Most wobbles die away, a few grow. Start a little high and you drift off above, a little low and you "
      "drift off below. So somewhere in between is a start that stays.", 0.8),
     ("The danger is that stretching feeds the wobbles. Here it feeds them, there it starves them. So they average it first, over one beat and all the "
@@ -234,7 +236,7 @@ def camera(ax, ui, t, B):
 # ------------------------------------------------------------------------------------------------------------ beats 3 and 4: the tube
 
 def tube_(ax, ui, t, B):
-    c_only, c_bound, c_ex, c_thin, c_file = (cue(B, 3, w) for w in ('is only', 'they bound', 'an exact', 'inside a', 'is not public'))
+    c_only, c_bound, c_ex, c_thin, c_file = (cue(B, 3, w) for w in ('is only', 'they bound', 'an exact', 'inside a', 'is public now'))
     a = on(t, B.s(3) + 0.1, 0.8) * (1 - on(t, B.s(4) - 0.2, 0.8))
     if a > 0:
         th = np.linspace(0, 2 * math.pi, 181)[:-1]
@@ -258,7 +260,7 @@ def tube_(ax, ui, t, B):
             S3.draw(ax, a * w * 1.6, zorder=6)
         txt(ui, 8.0, 5.0, 'computed', a * on(t, B.s(3) + 0.3, 0.5), size=30, color=BLUE, ha='center', slide=0)
         txt(ui, 8.0, 4.3, 'exact, they claim', a * g, size=30, color=GOLD, ha='center', slide=0)
-        txt(ui, 8.0, 3.4, 'file not public yet', a * on(t, c_file - 0.1, 0.5), size=28, color=RED, ha='center', slide=0)
+        txt(ui, 8.0, 3.4, 'file public, still being checked', a * on(t, c_file - 0.1, 0.5), size=28, color=RED, ha='center', slide=0)
     b = on(t, B.s(4) + 0.2, 0.8) * (1 - on(t, B.s(5) - 0.1, 0.6))
     if b > 0:                                      # the tube unrolled along time: d' = m d + a wobble that dies
         c_most, c_few, c_high, c_ab, c_low, c_bel, c_some, c_stay = (cue(B, 4, w) for w in ('Most wobbles', 'a few', 'Start a', 'above', 'a little low', 'below',
@@ -583,7 +585,7 @@ def draw(fig, t, B):
     ax = cam(fig, zorder=0)
     ui = cam(fig, zorder=10)
     heading(ui, 'How do you follow something to infinity?', on(t, 0.8, 0.6) * (1 - on(t, B.s(1) - 0.2, 0.5)), size=28)
-    txt(ui, 0.6, 8.35, 'claimed, one file not public', on(t, B.s(1) + 0.2, 0.6) * (1 - on(t, B.s(6) - 0.2, 0.5)), size=24, color=YELLOW, slide=0)
+    txt(ui, 0.6, 8.35, 'claimed, still being checked', on(t, B.s(1) + 0.2, 0.6) * (1 - on(t, B.s(6) - 0.2, 0.5)), size=24, color=YELLOW, slide=0)
     if t < B.s(4):
         camera(ax, ui, t, B)
     if B.on(3):

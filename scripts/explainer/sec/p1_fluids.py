@@ -14,19 +14,25 @@ Claims:
 - Steady growth, y' = c y, already feeds itself, at a fixed rate, and doubles in equal times; when the rate climbs with y, y' = y^2 doubles in halves of the time before and is infinite at 1/y(0)
   -> classical; Vendor/Whole/Dec25/PenroseFocusing/Focusing.lean:57 focusing is the bound. That a whirl feeds itself like y' = y^2 is a model
 - Under a steady outside pull friction and stretching balance and the core keeps one width -> classical (Burgers' vortex, exact solution)
-- A smooth flow with nobody stirring can collapse in finite time (not a small calm one: small smooth flows are known never to blow up, classical) -> claimed, unreviewed (Alpoege and Buckmaster, 20 November 2026); the file that is not public is the
-  numerical certificate it rests on (README of github.com/tristanbuckmaster/navier-stokes, read again 26 December 2026: "not in this repository; the paper says that it will be released"); the tree states Fefferman's problem without proof (Vendor/Whole/Dec25/ColeyProblems/Statements.lean:72,
-  NavierStokesA) and proves nothing about solutions of Navier-Stokes
+- A smooth flow with nobody stirring can collapse in finite time (not a small calm one: small smooth flows are known never to blow up, classical) -> two sources. (1) Alpoege and Buckmaster, 20 November 2026, paper in the version of 31 December; "the file it rests on" is the
+  numerical certificate (README of github.com/tristanbuckmaster/navier-stokes, read 1 January 2027: the certificate is public since 31 December 2026 (1.4 TB, huggingface.co/datasets/tristanbuckmaster/navier-stokes-certificate), with the program that verifies it; they report a complete run that ended in PASS). "Still being checked": a second program, in Julia,
+  had 514 of 866 conditions on 1 January 2027 (github.com/tristanbuckmaster/navier-stokes-certificate-julia). That the certificate satisfies its conditions is not part of their Lean. (2) "A second proof": OpenAI, Robust blowup in unforced 3D Navier-Stokes I to V, 28 December 2026
+  (openai/math, family 388), independent of the first, with a Lean statement for every viscosity; named in the tree, their Lean not built here -> Vendor/Whole/Dec31/FluidBreakdown/FluidBreakdown.lean UnforcedBreakdown, breakdown_every_viscosity, not_navierStokesA_openai. No outside review of either was found.
+  The tree itself proves no blow-up
 - It repeats itself, smaller and turned: nineteen spiral arms, two wave patterns turning against each other by one arm spacing in each period of
-  logarithmic time, lengths like the root of the time left -> their claim as read by Newton, Gibbon, Sreenivasan, arXiv:2612.09131, section 11;
-  the symmetry is TurnedPeriod in Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean
+  logarithmic time, lengths like the root of the time left -> their paper, section 1.1 and Appendix C (and arXiv:2612.09131, section 11): the arms end in nineteen vortices,
+  the period is about 0.36, after half of it the field is turned by pi/19, half an arm spacing, and a half-turn about a level axis exchanges the two patterns;
+  the symmetry is TurnedPeriod in Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean, a wave of m arms is `arms` there, and arms turned by half their spacing have the vortex's value 4 -> arms_half_spacing
+- Light on the three-sphere has two hands too: one hand alone is a steady flow of a fluid on the three-sphere, and two hands of one frequency push each other, which no pressure holds
+  -> Vendor/Whole/Jan01/LightVortex/SteadyLight.lean light_flow, hands_push (background, not spoken). That the two patterns of the collapse are those two hands is a likeness, not a theorem
 - The picture of the arms -> illustration: a made-up field with exactly that symmetry, not their profile; that each repeat takes half the time of
-  the one before is the drawing's choice (theirs shrinks by a fixed factor, not given here)
+  the one before is the drawing's choice (in theirs a period multiplies the time left by e^(-0.36), about 0.70, and lengths by about 0.84)
 Changed from the last cut: the old picture was a flat swirl tightening, which is the one case where the spin cannot grow. Now the tube is in
 space, the flat case is shown to be the calm one, the finite time comes from the halving steps of the stairs, and the claimed collapse is drawn
 as what it is said to be, a picture that repeats inside itself; no engineered force (that is OpenAI's September result, a different construction).
 Refined 26 December: opens looking down the whirl of the section before and swings round to the tube; a magnifier on the last moment shows that
 the halving steps never run out; the claimed collapse now runs to the end of its sentence; ends as the sixth small picture of the next section.
+Brought up to date 1 January 2027: the certificate is public, OpenAI's second proof, the measured period, where the two patterns stand in the tree. The voice of beat 7 and its label are new words.
 """
 from kit import *
 from engine import cue as word_at
@@ -45,9 +51,9 @@ BEATS = [
      "fixed moment.", 0.8),
     "Friction fights back. The thinner the whirl, the faster it smears out, and under a steady pull from outside, the two call a truce.",
     ("Levent Alpöge and Tristan Buckmaster claim that a perfectly smooth flow, left alone, can win that fight. Theirs collapses in repeats: the same "
-     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. One file it rests on isn't public yet.", 0.6,
+     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. The file it rests on is public now, and still being checked. OpenAI has a second proof.", 0.6,
      "Levent Alpoga and Tristan Buckmaster claim that a perfectly smooth flow, left alone, can win that fight. Theirs collapses in repeats: the same "
-     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. One file it rests on isn't public yet."),
+     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. The file it rests on is public now, and still being checked. OpenAI has a second proof."),
     "Remember that loop. Light runs into it too. But first, look at all six, side by side.",
 ]
 
@@ -421,7 +427,7 @@ def collapse(ax, ui, t, B):
                 ax.add_patch(mp.Rectangle((x0 + (x1 - x0) * b0, y), (x1 - x0) * (min(b1, done) - b0) * 0.97, 0.22, color=heat(k / 5), alpha=ab, lw=0, zorder=6))
         ax.plot([x1, x1], [y - 0.1, y + 0.32], color=RED, lw=2.5, alpha=ab, zorder=7)
         txt(ui, x0 - 0.2, y + 0.11, 'repeats', ab, size=26, color=GREY, ha='right', slide=0)
-        txt(ui, 0.6, 8.35, 'claimed, one file not public', B.q(7, 1.2, 0.8) * (1 - away), size=30, color=YELLOW, slide=0)
+        txt(ui, 0.6, 8.35, 'claimed, still being checked', B.q(7, 1.2, 0.8) * (1 - away), size=30, color=YELLOW, slide=0)
         txt(ui, 15.4, 8.35, 'drawn from its symmetry only', B.q(7, 1.6, 1.0) * (1 - away), size=20, color=GREY, ha='right', slide=0)
     cx = lerp(8.0, 11.2, ease(ray))
     glowdot(ax, cx, 4.5, RED, ease((0.03 - tau) / 0.03), ms=9 + 1.5 * math.sin(5 * t), r=4, zorder=9)

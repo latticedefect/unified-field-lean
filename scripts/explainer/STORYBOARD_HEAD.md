@@ -93,9 +93,13 @@ stands in the middle of the ring at the end of the section, and has a branch on 
 
 **Brought up to date** (Parts I to III, 26 December, late; every scene set against that day's tree, then read by a second agent). Quantum gravity at one point of space is a theorem
 (`RootI`), and the billiard says so, with its scope; confinement at strong coupling for any number of colours; the gap in two dimensions at every coupling, and the rough coarsening that
-always reaches a gapped theory; the claim about fluids rests on a file that is not public; abc over every number field; the primes as even as they can be in every number field and
+always reaches a gapped theory; the claim about fluids rested on a file that was not public then; abc over every number field; the primes as even as they can be in every number field and
 class, and the misses on every curve; Poincaré's question one dimension up, for smooth spaces: a claim, machine-checked, of December 2026. The finale asks five open questions and hands
 over to the sky of Part IV.
+
+**The fluid, brought up to date** (1 January 2027; I.1, I.6, I.7, II.10, III.5). The certificate behind Alpöge and Buckmaster's collapse is public since 31 December 2026 and is being checked by a second
+program; OpenAI has a second proof with no force, of 28 December. The words and labels that said "not public" are changed here and in the section modules. **The videos are not rendered again: they still say the old
+words**, and the chapters of 27 December that were edited in the modules are in this file now too.
 
 **Parts IV and V: one turn.** A zoom and a turn are one motion, read in real or in imaginary time: the Wick rotation. Part IV follows it with Neil Turok (heat, the rungs, the universe with
 two sheets, the billiard table, the black mirror), Sean Hartnoll (the gas of primes), the M-theory vacuum, Alain Connes (primes as loops) and the angles of the primes; one Hecke wave, the table's

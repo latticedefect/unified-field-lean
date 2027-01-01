@@ -1,0 +1,77 @@
+import Vendor.Whole.Jan01.LightVortex.SteadyLight
+import Vendor.Whole.Jan01.LightVortex.ReturnTorus
+import Vendor.Whole.Jan01.LightVortex.ReturnFactor
+import Vendor.Whole.Jan01.LightVortex.ReturnStretch
+import Vendor.Whole.Jan01.LightVortex.TwoPatterns
+import Vendor.Whole.Jan01.LightVortex.Locking
+import Vendor.Whole.Jan01.LightVortex.LockedLimits
+import Vendor.Whole.Jan01.LightVortex.PrimeReturn
+import Vendor.Whole.Jan01.LightVortex.Kronecker
+import Vendor.Whole.Jan01.LightVortex.OneClock
+
+/-! The axioms of `RH.LightVortex`. -/
+
+#print axioms RH.LightVortex.lamb
+#print axioms RH.LightVortex.lamb_sphere
+#print axioms RH.LightVortex.hand_steady
+#print axioms RH.LightVortex.light_flow
+#print axioms RH.LightVortex.same_field
+#print axioms RH.LightVortex.lowest_light_runs_forever
+#print axioms RH.LightVortex.hopf_runs_forever
+#print axioms RH.LightVortex.leftThree_mem
+#print axioms RH.LightVortex.rightThree_mem
+#print axioms RH.LightVortex.hands_push
+#print axioms RH.LightVortex.limits_eq
+#print axioms RH.LightVortex.limits_torus
+#print axioms RH.LightVortex.limits_circle
+#print axioms RH.LightVortex.limits_circle_pure
+#print axioms RH.LightVortex.limits_torus_arms
+#print axioms RH.LightVortex.step_is_nome
+#print axioms RH.LightVortex.example_plain
+#print axioms RH.LightVortex.torus_occurs
+#print axioms RH.LightVortex.shell_step
+#print axioms RH.LightVortex.ball_is_factor
+#print axioms RH.LightVortex.ball_finite_iff
+#print axioms RH.LightVortex.prime_factor
+#print axioms RH.LightVortex.zoom_amount
+#print axioms RH.LightVortex.return_rate
+#print axioms RH.LightVortex.return_contracts_iff
+#print axioms RH.LightVortex.two_papers
+#print axioms RH.LightVortex.vorticity_mean
+#print axioms RH.LightVortex.line_return
+#print axioms RH.LightVortex.harmonic_home
+#print axioms RH.LightVortex.harmonic_mass
+#print axioms RH.LightVortex.half_turn_swaps
+#print axioms RH.LightVortex.meet_still
+#print axioms RH.LightVortex.meet_round
+#print axioms RH.LightVortex.turn_det
+#print axioms RH.LightVortex.turn_series
+#print axioms RH.LightVortex.locks
+#print axioms RH.LightVortex.finite_range_decay
+#print axioms RH.LightVortex.small_slope
+#print axioms RH.LightVortex.small_difference
+#print axioms RH.LightVortex.vortex_is_area
+#print axioms RH.LightVortex.area_shrinks
+#print axioms RH.LightVortex.locked_returns
+#print axioms RH.LightVortex.locked_path
+#print axioms RH.LightVortex.locked_limits
+#print axioms RH.LightVortex.locked_torus
+#print axioms RH.LightVortex.locked_circle
+#print axioms RH.LightVortex.angle_closes
+#print axioms RH.LightVortex.prime_torus
+#print axioms RH.LightVortex.prime_circle
+#print axioms RH.LightVortex.curve_return
+#print axioms RH.LightVortex.delta_never_closes_iff
+#print axioms RH.LightVortex.lehmer_iff_never_closes
+#print axioms RH.LightVortex.delta_torus_below
+#print axioms RH.LightVortex.frobenius_factor
+#print axioms RH.LightVortex.prime_hole
+#print axioms RH.LightVortex.time_mean
+#print axioms RH.LightVortex.visits
+#print axioms RH.LightVortex.late_sequence
+#print axioms RH.LightVortex.rates_free
+#print axioms RH.LightVortex.limits_together
+#print axioms RH.LightVortex.prime_spacetime
+#print axioms RH.LightVortex.delta_spacetime
+#print axioms RH.LightVortex.delta_spacetime_all
+#print axioms RH.LightVortex.height_spacetime

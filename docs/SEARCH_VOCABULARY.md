@@ -763,5 +763,5 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @navierstokes: Navier–Stokes equations; vortex stretching; blow-up
 - plain: how a fluid's whirls feed themselves
-- names: `NavierStokesA` `NavierStokesC` `stretch_mean_bound` `stretching` `vorticity|vortex` `Navier.Stokes` `VortexStretch` `not_navierStokesA` `UnforcedBreakdown` `breakdown_every_viscosity`
-- where: Dec31/FluidBreakdown, Dec30/FiveProved, Dec25/IndexFlow, Dec25/PatchGap, Dec25/VortexJoins, Dec25/ColeyProblems
+- names: `NavierStokesA` `NavierStokesC` `stretch_mean_bound` `stretching` `vorticity|vortex` `Navier.Stokes` `VortexStretch` `not_navierStokesA` `UnforcedBreakdown` `breakdown_every_viscosity` `Beltrami` `steady flow` `Lamb` `hand_steady` `light_flow` `SphereFlow` `limits_torus` `limits_circle` `ball_is_factor` `critical power` `locking` `locks` `finite_range_decay` `locked_torus` `vortex_is_area` `curve_return` `prime_torus` `lehmer_iff_never_closes` `Kronecker's theorem` `time_mean` `prime_spacetime` `height_spacetime` `limits_together`
+- where: Jan01/LightVortex, Dec31/FluidBreakdown, Dec30/FiveProved, Dec25/IndexFlow, Dec25/PatchGap, Dec25/VortexJoins, Dec25/ColeyProblems

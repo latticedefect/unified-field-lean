@@ -19,7 +19,7 @@ Claims:
   Vendor/Whole/Dec14/AbsoluteShtuka: `degChange_eq_sum`, `AbsShtuka.balanced_legs`
 - the gap and the count of stretched lines are controlled by one lemma about crossing a threshold -> Vendor/Whole/Dec25/IndexFlow/Crossing.lean
   not_hasNeg_of_crossing, gap_of_stretch_bound; Vendor/Whole/Dec25/VortexJoins/VortexStretch.lean:169 not_above_of_stretch
-- the Navier–Stokes blowup -> claimed, unreviewed
+- the Navier–Stokes blowup -> claimed, unreviewed; its sources in p1_fluids
 - the bars on each beam are a drawing of the balance, not measured values; the square lattice and its turn at five are computed -> schematic drawing;
   `Dec14/GaussianShtuka`
 Refined 2026-12-26: one motion in place of a grid of tiles; timed on the words; the fluid carries the word claimed; the last frame is the one Part III opens on.

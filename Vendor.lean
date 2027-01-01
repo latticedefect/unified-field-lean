@@ -17066,3 +17066,14 @@ import Vendor.Whole.Jan01.EichlerTrace.PartC
 import Vendor.Whole.Jan01.EichlerTrace.Lepton
 import Vendor.Whole.Jan01.EichlerTrace.Axioms
 import Vendor.Whole.Jan01.ChowlaAll.Chowla
+import Vendor.Whole.Jan01.LightVortex.SteadyLight
+import Vendor.Whole.Jan01.LightVortex.ReturnTorus
+import Vendor.Whole.Jan01.LightVortex.ReturnFactor
+import Vendor.Whole.Jan01.LightVortex.ReturnStretch
+import Vendor.Whole.Jan01.LightVortex.TwoPatterns
+import Vendor.Whole.Jan01.LightVortex.Locking
+import Vendor.Whole.Jan01.LightVortex.LockedLimits
+import Vendor.Whole.Jan01.LightVortex.PrimeReturn
+import Vendor.Whole.Jan01.LightVortex.Kronecker
+import Vendor.Whole.Jan01.LightVortex.OneClock
+import Vendor.Whole.Jan01.LightVortex.Axioms

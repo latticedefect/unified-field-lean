@@ -19,8 +19,8 @@ Claims:
 - Yang–Mills existence, OpenAI, 28 October 2026 -> intake/raw/yangmills_ym/submissions/openai-20261028
 - the Riemann hypothesis, Levent Alpöge, 20 November 2026, certified by the Lean FRO and the Mathlib Initiative -> CLAUDE.md;
   leanprover-community.github.io/blog/posts/riemann-hypothesis
-- Navier–Stokes blowup, Alpöge and Buckmaster, 20 November 2026 -> claimed; "a file that isn't public": the certificate whose hash the paper gives is not in
-  the repository (README of github.com/tristanbuckmaster/navier-stokes, read again 26 December 2026; Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean:47)
+- Navier–Stokes blowup, Alpöge and Buckmaster, 20 November 2026 -> claimed; "still being checked": README of github.com/tristanbuckmaster/navier-stokes, read 1 January 2027: the certificate is public since 31 December 2026 (1.4 TB, huggingface.co/datasets/tristanbuckmaster/navier-stokes-certificate), with the program that verifies it;
+  a second program had 514 of 866 conditions that day. A second proof by OpenAI, 28 December 2026 -> p1_fluids
 - five parts: what the results say, how they were proved, how they are connected, then two parts that go deeper (Turok, Hartnoll and Connes in the fourth, Penrose in
   the fifth) -> the plan of the film; the well with four floors is a drawing of "deeper"
 - abc: Alpöge and collaborators 7 December, OpenAI 12 December 2026 -> intake/raw/plans_2026-12-14/abc_port/NOTES.md; en.wikipedia.org/wiki/Abc_conjecture
@@ -31,6 +31,7 @@ Changed from the last cut: Fermat's last theorem no longer falls this year (it f
 asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks.
 Poincaré (26 December, Tom: "you missed the poinclair in the intro"): his line, 1904 to 2003, his question and Perelman's flow, and his place in the middle of the ring.
 Brought up to date 26 December: the fluid claim's missing file; the five parts and their guides.
+Brought up to date 1 January 2027: the file is public; the last sentence of beat 7 is new.
 Changed 27 December (script edit): the claim one dimension up has moved to p3_ricci; the time is the flow's, which runs to the end of beat 4.
 Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
 """
@@ -48,7 +49,7 @@ BEATS = [
      "shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in mind.", 0.9),
     ("Now look closely at the end of the line, at this autumn.", 0.4),
     ("In about eight weeks, one after another, the rest gave way.", 1.4),
-    "Nearly all came with a proof written out in full, so a computer could check every step. The claim about fluids still rests on a file that isn't public.",
+    "Nearly all came with a proof written out in full, so a computer could check every step. The claim about fluids is still being checked.",
     ("In five parts, we take them at face value. What do they say? How were they proved? Why do they seem to talk to each other? Then we go deeper, guided by "
      "the work of Neil Turok, Sean Hartnoll, Alain Connes and Roger Penrose.", 0.0,
      "In five parts, we take them at face value. What do they say? How were they proved? Why do they seem to talk to each other? Then we go deeper, guided by "

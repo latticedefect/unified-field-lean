@@ -23,7 +23,9 @@ Claims (T = theorem of the tree, C = classical, S = the same shape only):
   It is light that does this; someone hovering beside the hole sees a sky of one size. The flashes drawn are a made-up pattern of light
 - The staircase that never ends -> T Vendor/Whole/Dec25/PenroseFigures/ImpossibleStaircase.lean:120 hole_staircase, :136 kerr_impossible, :146
   every_staircase_is_a_hole
-- The claimed collapse of water repeats smaller and turned -> S, claimed and unreviewed (arXiv:2612.09131, section 11); not the same equation
+- The claimed collapse of water repeats smaller and turned -> S, claimed (p1_fluids); not the same equation. What any such path is
+  on all scales together, a circle if the turn closes and a torus if it does not -> T Vendor/Whole/Jan01/LightVortex/ReturnTorus.lean limits_circle, limits_torus; theirs is the circle. One return, smaller and turned,
+  is the nome of that torus -> T step_is_nome, beside turn_is_nome below. OpenAI's paper V (28 December 2026), Corollary 7.8, says it of the fluid itself -> claimed
 - One step with its rims glued is a torus -> C (the punctured plane modulo a scaling); unrolled by the logarithm it is a rectangle, one side the full
   turn, the other the zoom in that turn, in the ratio kappa/Omega, pull over spin;  its nome is one over the step -> T HoleComplexTime/ComplexTime.lean:326
   turn_is_nome; it is square exactly when pull and spin are equal, M^2 = 2a^2 -> T :273 equal_rates_iff (with every_point)
