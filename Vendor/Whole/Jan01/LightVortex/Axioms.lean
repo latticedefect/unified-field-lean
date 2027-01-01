@@ -18,6 +18,9 @@ import Vendor.Whole.Jan01.LightVortex.Masses
 import Vendor.Whole.Jan01.LightVortex.ChargeNorm
 import Vendor.Whole.Jan01.LightVortex.Resonance
 import Vendor.Whole.Jan01.LightVortex.Twist
+import Vendor.Whole.Jan01.LightVortex.Winding
+import Vendor.Whole.Jan01.LightVortex.Mobius
+import Vendor.Whole.Jan01.LightVortex.EnergySpin
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -186,3 +189,34 @@ import Vendor.Whole.Jan01.LightVortex.Twist
 #print axioms RH.LightVortex.eight_sixteen_twentyfour
 #print axioms RH.LightVortex.rung_is_colour
 #print axioms RH.LightVortex.level_reset
+#print axioms RH.LightVortex.eta2_moves
+#print axioms RH.LightVortex.light_moves
+#print axioms RH.LightVortex.crossing_phase
+#print axioms RH.LightVortex.light_blind_to_twist
+#print axioms RH.LightVortex.eta_eq_exp
+#print axioms RH.LightVortex.winding_is_character
+#print axioms RH.LightVortex.light_round
+#print axioms RH.LightVortex.round_closes
+#print axioms RH.LightVortex.light_round_eras
+#print axioms RH.LightVortex.winding_sign
+#print axioms RH.LightVortex.round_winding
+#print axioms RH.LightVortex.pair_closes
+#print axioms RH.LightVortex.closes_iff
+#print axioms RH.LightVortex.still_wave_iff
+#print axioms RH.LightVortex.mobius_mass
+#print axioms RH.LightVortex.mobius_least
+#print axioms RH.LightVortex.mobius_two_turns
+#print axioms RH.LightVortex.mobius_spin
+#print axioms RH.LightVortex.square_closes
+#print axioms RH.LightVortex.gives_off_light
+#print axioms RH.LightVortex.light_is_matter
+#print axioms RH.LightVortex.loop_is_large
+#print axioms RH.LightVortex.field_outside
+#print axioms RH.LightVortex.electron_ring_is_mobius
+#print axioms RH.LightVortex.rest_is_all_spin
+#print axioms RH.LightVortex.never_alone
+#print axioms RH.LightVortex.light_makes_two
+#print axioms RH.LightVortex.frobenius_shares
+#print axioms RH.LightVortex.all_turned_iff
+#print axioms RH.LightVortex.frobenius_is_half_round
+#print axioms RH.LightVortex.hole_is_the_same
