@@ -7,6 +7,7 @@ import Vendor.Whole.Dec31.RootTriangle.NodeSymmetry
 import Vendor.Whole.Dec31.RootTriangle.CyclotomicLattice
 import Vendor.Whole.Dec31.RootTriangle.TrialityPlanes
 import Vendor.Whole.Dec31.RootTriangle.ChainTwins
+import Vendor.Whole.Dec31.RootTriangle.TrialityColours
 
 #print axioms RH.RootTriangle.triangle
 #print axioms RH.RootTriangle.smallest_gap
@@ -65,3 +66,14 @@ import Vendor.Whole.Dec31.RootTriangle.ChainTwins
 #print axioms RH.RootTriangle.twins_round_six
 #print axioms RH.RootTriangle.twins_round_twelve
 #print axioms RH.RootTriangle.phase_closure
+#print axioms RH.RootTriangle.fixed_planes_are_time
+#print axioms RH.RootTriangle.turned_planes_are_charge
+#print axioms RH.RootTriangle.frame_map
+#print axioms RH.RootTriangle.triC_conj
+#print axioms RH.RootTriangle.triC_colours
+#print axioms RH.RootTriangle.mapW_inE8
+#print axioms RH.RootTriangle.triC_inE8
+#print axioms RH.RootTriangle.mapW_norm
+#print axioms RH.RootTriangle.triC_norm
+#print axioms RH.RootTriangle.triC_keeps_charge
+#print axioms RH.RootTriangle.charged_moves

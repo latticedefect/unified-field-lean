@@ -365,6 +365,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | E₈ is a lattice over `ℤ[ζ_p]` for `p = 2, 3, 5` (turns `C^(30/p)` of the Coxeter element fix no vector); at `13` the node is `j = 5`; the silent primes lie in Ogg's list | `RH.RootTriangle.e8_cyclotomic`, `e8_fixes_nothing`, `node_thirteen_j`, `silent_in_ogg` |
 | Lisi's triality is `(1, 1, ω, ω)` on four hexagonal planes `A₂⁴` of E₈: it fixes two and turns two with no fixed vector | `RH.RootTriangle.four_planes`, `triality_on_planes` |
 | the derivation chain's `Z_B + 1 = 7` and `Z_A + 1 = 13` are the silent levels above `5`; round `6` both twins silent, round `12` the upper silent and `11` the first wave; the mass `(p − 1)/12` is `(1 − p) ζ(−1)` | `RH.RootTriangle.silent_above_five`, `twins_round_twelve`, `mass_is_zeta` |
+| the tree's two colour readings of E₈ are one picture: triality's fixed planes are `ColourTime`'s time, its turned planes the colour charge; carried onto `ColourGlue`'s planes it fixes two, turns two by `ω`, and keeps every tetracode charge | `RH.RootTriangle.fixed_planes_are_time`, `frame_map`, `triC_colours`, `triC_keeps_charge` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
 
 **Folders**

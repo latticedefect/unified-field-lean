@@ -17662,3 +17662,20 @@ Tom, 2026-12-31: "prove the additive classes at 2"; of three routes he chose "Re
 **What it teaches.** The additive sign at `2` is almost always `±1` or a product of `(−1/·)` of the odd parts. The two exceptions to a single Hilbert-symbol product are `4 ∥ Q`, where it reads `PQ' (mod 8)`, and `4 ∥ P + Q`, where it is `χ(P)χ((P + Q)')`.
 
 **Not here.** A definition of local root numbers, so a proof of the additive values from one.
+
+## 685. Triality on the colours: the tree's two colour readings of E₈ are one picture, 2026-12-31
+
+Tom, 2026-12-31: "Build it" (triality's four planes carried onto the colour planes).
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/TrialityColours.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.LisiTriality.tri`; `RH.ColourTime.node`, `time`, `white` (Dec27); `RH.ColourGlue.colourRoot`, `slot`, `slot_eq`, `tetracode` (Dec23); `planeRoots` (join 664).
+
+- `fixed_planes_are_time`: triality's two fixed hexagonal planes are `ColourTime`'s time space: each is spanned by the node and `(time + white)/2` of one sign. `turned_planes_are_charge`: on the turned planes the triality average is `0`, the colour charge.
+- `frame_map`, `mapW_inE8`, `mapW_norm`: an isometry `W` of E₈ carries triality's eight plane roots onto the eight simple roots `colourRoot`, in order.
+- `triC_conj`, `triC_inE8`, `triC_norm`, `triC_colours`: triality carried across by `W` keeps E₈ and norms, fixes colour planes `0`, `1`, turns `2`, `3` by `ω`.
+- `triC_keeps_charge`: it keeps all four colour charges of every vector of E₈, so it acts inside each of the nine tetracode classes. `charged_moves`: every nonzero tetracode word is nonzero in slot `2` or `3`.
+
+**What it teaches.** `ColourTime`'s colour charge, turned by `120°`, is two of the four hexagonal planes of `ColourGlue`, turned by `ω`, and its time is the other two, fixed. `ω` acts trivially on a plane's charge (`A₂*/A₂ = ℤ/3`), so triality on the colours moves no charge: it turns the states within each colour class. Computed: it fixes the 24 uncharged roots' 12 in planes `0, 1` and no charged root.
+
+**Not here.** Which two colour planes are time is the choice of `W`. That `triC` lies in `W(E₈)` (not used). That these are physics' colours and time.
