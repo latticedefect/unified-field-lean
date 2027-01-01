@@ -19,7 +19,9 @@
   `L`-function has sign `(−1)^rank`.
 - **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
   prime level**; **Ogg's theorem**; **every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number**; **the Weil conjectures in every dimension**.
-- **`GL_n`'s Galois representations and Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes**, proved in Lean and wired in.
+- **`GL_n`'s Galois representations and Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes at every viscosity**, proved in Lean and wired in.
+- **Cosmic censorship fails, weak and strong together; and with six or more bodies Newton's gravity can throw them to infinity in a finite time**: OpenAI's theorems of 31 December,
+  stated here word for word and joined to the tree's curvature, its Kerr holes and its N-body problem.
 
 Every one prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Whose proof each one is: [Where it stands](README.md#where-it-stands)
 and [Built on](README.md#built-on). The project's own theorems and the joins between them: [Milestones](README.md#milestones).
@@ -312,6 +314,17 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`RH.StrongBSD.density_leading`, `leading_curveL`).
    - Ш is a double, `Ш ≅ M × M`, and its order a square `|e| · |m|`, the two sectors of a toric code, from the alternating perfect pairing
      (`RH.StrongBSD.sha_double`, `sha_card_eq_sq`, `sector_sizes`).
+- **On OpenAI's release of 31 December.** Four theorems proved in OpenAI's Lean (`openai/math` at `a2bbc6fd79ca`), stated here word for word; their proofs are not built here. What this tree adds is the joins.
+   - **Cosmic censorship fails in vacuum.** For an open set of smooth, asymptotically flat data, gravity alone makes singularities where the curvature is unbounded, every event can be seen from infinity, and the space-time
+     extends smoothly past the edge of what the data determine: weak and strong censorship fail together (`RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails`; `RH.VacuumCensorship.weak_fails`, `strong_fails`). Joined here with
+     no hypothesis: OpenAI's Ricci tensor and curvature scalar are this tree's (`ricci_eq`, `k_eq_kretschmann`), and Kerr's metric is vacuum in their language (`kerr_in_their_language`). The failure is not that of a hole spun too fast: there
+     a ray of light lasts for ever and the curvature on it stays bounded, here a ray ends and the curvature on it does not (`two_failures`).
+   - **Simon's N-body problem is settled.** With two to five bodies almost every start moves for ever under Newton's gravity; with six or more, whatever their masses, a set of starts of positive volume flies apart to infinity in
+     a finite time (`RH.SixBodies.bs1A_to_five`, `bs1A_fails_from_six`, `not_bs1A`, `bs1B`). Proved here with no hypothesis: Newton's equations have one solution from each start while it lasts (`unique`).
+   - **Navier–Stokes breaks down at every viscosity.** For every `ν > 0` some smooth, rapidly decaying, divergence-free flow on `ℝ³` has no smooth solution of bounded energy for all time, with no force applied
+     (`RH.FluidBreakdown.breakdown_every_viscosity`), so Fefferman's statement (A) is false (`not_navierStokesA_openai`).
+   - **The zeros of every unitary Hecke `L`-function in the strip are on the line**, over every number field, characters of infinite order included (`RH.HeckeLine.HeckeRiemannHypothesis`). At the trivial character it is the Riemann hypothesis for the
+     field's zeta function, which the tree already has (`dedekind_line`).
 - **Classical theorems in the kernel, number theory.**
    - Ramanujan's and Kolberg's congruences for `τ`, from Ramanujan's differential equations; with them Lehmer's `τ(p) ≠ 0` at every prime outside three
      residue classes modulo `151653648384000`, and at every prime below `3.96 × 10¹⁴`, with no value of `τ` computed (`RH.LehmerClasses.tauZ_kolberg_mod`,
@@ -532,7 +545,7 @@ are this project's. Its own theorems have been checked by Lean and by nobody els
 
 ## Proved, conditional, and to be compiled
 
-**Proved outright**, on the three standard axioms with no hypothesis left and nothing open underneath: everything in [Milestones](#milestones) and in
+**Proved outright**, on the three standard axioms with no hypothesis left and nothing open underneath: everything in [Milestones](#milestones), except where an item names the Lean proof elsewhere that it rests on, and in
 the two tables of [Where it stands](#where-it-stands).
 
 **Proved on a published theorem that is not yet in Lean.** Nothing open underneath: the one input is a published proof, stated here by name.
@@ -569,6 +582,10 @@ only the twenty names that the two ports it rests on share, told apart (`RH.Towe
 | The Tate–Shafarevich group is finite, for every abelian variety over ℚ and over every number field (OpenAI) | in the port's source: 8,000 of its 11,431 modules still to build, every source on disk | `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField` |
 | The Weil conjectures in every dimension (AxiomMath) | compiled, 19,587 modules; kept out of `Vendor.lean` by a clash of two names, and imported directly where they are used: the Riemann hypothesis and Lang–Weil for every variety (`RH.WeilRH`), and the Hurwitz row above (`RH.WeilWired`) | `RH.WeilDischarge.weilConjectures` |
 | Erdős problems 145, 672 and 978, part (i) of 208, 367 and 935, and Büchi's and Goormaghtigh's problems (Alpöge, project 05) | 904 modules beyond the 2,259 compiled here, whose source is not in the tree; Erdős–Ulam needs projects 03 and 08 | — |
+| Weak and strong cosmic censorship fail together on an open set of smooth vacuum data (OpenAI, 31 December) | proved in their Lean; stated word for word, not built here | `RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails` |
+| Newton's N bodies: almost every start lasts for ever with two to five, and a set of positive volume escapes to infinity in finite time with six or more (OpenAI, 31 December) | the same | `RH.SixBodies.AlmostEverywhereComplete`, `RH.SixBodies.PositiveVolumeEscape` |
+| Navier–Stokes on `ℝ³` breaks down with no force, at every viscosity (OpenAI, December) | the same | `RH.FluidBreakdown.Millennium.UnforcedBreakdown` |
+| The Riemann hypothesis for every unitary Hecke character of every number field (OpenAI, 31 December) | the same | `RH.HeckeLine.HeckeRiemannHypothesis` |
 | The existence of Yang–Mills theory on `ℝ⁴` (OpenAI) | its lattice and statement compiled here; the proof in its own package, on Lean 4.32 | `RH.OpenaiLawBridge` |
 | Lindenstrauss's theorem on the classical limit of the waves | published; here as a statement | `RH.GravityLaw.ClassicalLimit.LimitsAreArea` |
 | `GL_n` over number fields: cuspidal representations and their Galois representations, Ramanujan's bound and the zeros on the line (constantterm/gln, anonymous; accepted on 30 December by Andrew Sutherland's comparator at the commit read here, standard axioms, no `sorry`). With it here: `Δ`'s `ℓ`-adic Galois representation and Deligne's bound for every eigenform; Ramanujan's bound and the zeros on the line for the billiard's waves; Sato–Tate for them; Ramanujan at level 2 and the walk on SU(2); one self-adjoint operator whose eigenvalues are the ordinates of the zeros for every supersingular network of genus at least one, built on the zeros once they are on the line | proved; five of its statements, copied from its `Challenge.lean`; 129,496 files on Lean 4.34.1, not built here | `RH.GLnGalois.deligneDelta_of_gln`, `RH.GLnGalois.deligneBound_of_gln`, `RH.GLnWaves.ramanujan_of_gln`, `RH.GLnWaves.waveZerosOnLine_of_gln`, `RH.GLnGalois.satoTate_of_gln`, `RH.LatticeHP.lattice_hilbert_polya` |
@@ -763,7 +780,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 
 ## Built on
 
-- [openai/math](https://github.com/openai/math): the extended Riemann hypothesis, abc, Beal, and Birch and Swinnerton-Dyer
+- [openai/math](https://github.com/openai/math): the extended Riemann hypothesis, abc, Beal, and Birch and Swinnerton-Dyer; and, as statements, cosmic censorship, the N-body problem, Navier–Stokes and the Hecke characters
 - [yang-mills-group/YM](https://github.com/yang-mills-group/YM): the package of OpenAI's Yang–Mills submission
 - [grh-compact](https://github.com/lsernau/grh-lean): the generalised Riemann hypothesis
 - Levent Alpöge's proofs, in the [edition published with Andrew Sutherland's report](https://math.mit.edu/~drew/alpoge-anon-claude/)
