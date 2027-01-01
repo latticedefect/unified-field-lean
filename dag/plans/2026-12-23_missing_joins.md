@@ -19773,3 +19773,24 @@ Tom, 2027-01-01: "Prove the formula" (after "search the tree for Eichler's trace
 **What it teaches.** A Brandt trace is a count of quadratic orders with multiplicity their class number, weighted by whether `p` is inert in them: the coin of each CM order at the letter `p`. What makes the network at `p` is which imaginary quadratic fields do not split at `p`.
 
 **Not here.** The link `classSetHeckeMatrix` ↔ `ssHeckeMatrixC` at level `p` is the tree's `HeckeJoin` (one input (G) there); the formula is stated on the class set. The golden `a_q` at large `q` (ch. 9 item 181) is not a trace and is not given by it.
+
+## 805. The tree's shtuka moves between semistable lattices of one slope: even unimodular lattices are semistable, of slope `−½ log 2`, 2027-01-01
+
+Tom, 2027-01-01: "keep chasing arakelov".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Semistable.lean` (`RH.MeetIntegers.Semistable`), 382 lines, standard axioms, no hypothesis.
+
+**Used by name.**
+- `RH.GlobalShtuka.IsEvenUnimodular` (Dec15), `RH.EveryLeg.real_evenUnimodular`, `realMany`, `rungAll` (EveryLeg).
+- Alpöge's row0b `Formalism.F.covol` through the Gram determinant (`covol_eq_gram`, `covol_pos`, `covolEqCovolume`), `muMax`, `slope`.
+- `euc`, `zl_euc` (HNAllRanks).
+
+**The argument.**
+- `covol_ge_of_even`, `deg_le_of_even`: if every inner product `x·y` on `L` is even, the Gram matrix of a rank-`r` sublattice is `2M` with `M` an integer matrix of determinant at least 1. So the covolume is at least `2^{r/2}`, and the degree at most `−(r/2) log 2`.
+- `covol_eq_of_evenUnimodular`: self-duality for `½ x·y` gives `det M = 1`. The dual basis has integer coordinates `C` with `C·(2M) = 2`. So the covolume is exactly `2^{n/2}`, and the rank is full.
+- `semistable_of_evenUnimodular`: every sublattice has slope at most `−½ log 2`, which is the lattice's slope, so `μ_max = slope`: semistable.
+- `rung_semistable`, `rungAll_semistable`: by `real_evenUnimodular`, `E8^{k+1}` and the lattice with any legs on are both semistable of slope `−½ log 2`.
+
+So the tree's shtuka is a modification between two semistable lattices of the same slope. Its Harder–Narasimhan filtration (gln's, joined in 797) is trivial at both ends, and every leg stays in the semistable locus.
+
+**Not here.** Semistability of the intermediate lattice `L ∩ L'`, which has index `∏ p` and is not unimodular.
