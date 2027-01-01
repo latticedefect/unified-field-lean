@@ -17815,6 +17815,22 @@ Tom: "Commit it and keep going". File `Dec31/LatticeWork/Labels.lean`, `RH.Latti
 
 **Not here.** Root II is about the lattice of tables and asks that the points stay in one copy of the table. For the lattice relabelled together, where a solution may cross the walls, the limit is a named proposition (`UnfoldedLimitClause`), not proved. That is the next question this points to.
 
+## 687. The windows are dense in the mirror-symmetric part of the space of the zeros, not in all of it, and with the flow in all of it, 2026-12-31
+
+Tom, 2026-12-31: "prove the windows are dense".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Dense.lean`, standard axioms; the proved RH as in §678.
+
+**Used by name.** `toH`, `flow`, `eigen_single` (§678); `RH.SorryFill.TowerLimitClosed.reflect`, `im_ne_zero`, `eq_half_add`, and the layout's private `xiDivisor_one_sub`; `RH.ConnectWeil.cosTransform_decay` (Nov01); `RiemannHypothesis.Xi.xiZeros_summable_divisor_inv_sq`; `RH.GroundExists.exists_unit_window`; Mathlib's `lp.hasSum_single`, `tendsto_tsum_of_dominated_convergence`.
+
+**The statement.** `not_dense`: the closure of the span of the windows is not all of `ℓ²(zeros)`: a window's coordinates at a zero and its mirror agree (`toH_reflect`). `dense_even`: that closure is exactly the mirror-symmetric vectors. `pair_mem`: `e_ρ + e_ρ̄` is the limit of `ψ(w/L) cos(γw)/L`, whose transform is two peaks of width `1/L` (`cos_wide`). `cyclic`: the windows and their images under the flow are dense in all of `ℓ²`.
+
+**What it teaches.** The space of §678 is the flow-invariant completion of the Weil form on windows. The first claim one would make, that the windows are dense, is false, and the reason is structural: the Weil form pairs a zero with its mirror.
+
+**Triviality.** Concentrating wide windows at one frequency is standard; the content is the domination by `Σ m/|ρ|²`, and the symmetry.
+
+**Not here.** The flow as the line's translation on windows. The gap does not move.
+
 ## 688. The silent primes are the prime Coxeter numbers of the Niemeier lattices, 2026-12-31
 
 Tom, 2026-12-31: "anything else you see search", then "Prove it".

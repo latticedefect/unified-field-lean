@@ -17,6 +17,8 @@ CITED = [(M + 'Scaling', ['mem_per', 'closed_away', 'closed_iff']),
          (M + 'Winding', ['line_equidistributed', 'two_loops', 'all_loops', 'returns_are', 'primeMeasure_eq_returns', 'zeros_from_returns']),
          (M + 'Notes', ['flowLine_mul', 'note_on_line', 'count_eq', 'notes_are_zeros', 'flow_trace']),
          (M + 'OneSpace', ['mem_line_pos', 'note_flow', 'note_lineSum', 'lineSum_poisson', 'lineSum_small', 'note_lineSum_all', 'notes_kill_iff', 'one_space']),
+         (M + 'Eigen', ['norm_sq_toH', 'weilForm_definite', 'norm_flow', 'flow_add', 'eigen_single', 'eigen_iff']),
+         (M + 'Dense', ['toH_reflect', 'cos_wide', 'pair_mem', 'dense_even', 'not_dense', 'cyclic']),
          (M + 'Orbits', ['orbits_and_tones']), (M + 'Legs', ['degree_eq_length', 'primeMeasure_at_prime']), (M + 'Crossing', ['turn_weight', 'meetLen_eq_polar_unconditional']),
          ('Dec31/DistinctWaves/Waves', ['distinct_waves_independent'])]
 
@@ -32,6 +34,8 @@ BODY = N.STORY + r'''
   <b>Also with no hypothesis:</b> the orbit of ℤ is a line over every loop at once, and the sum over the zeros of ζ is the poles, less the infinite place, less the returns of that line.
   <b>On their accepted flow:</b> its time is the line’s, its notes are the zeros with their multiplicities, and notes against returns is a trace formula.
   <b>One space, no hypothesis:</b> on functions on the points of the flow, the loops are the Euler factors of the line’s function, and the notes it loses are exactly the zeros.
+  <b>From the proved RH:</b> the Weil form is the squared norm of a Hilbert space, positive definite on windows, and a unitary flow there has exactly the zeros as eigenvalues.
+  <b>The windows:</b> dense in the mirror-symmetric part of that space, not in all of it, and with the flow dense in all of it.
   <b>Not here:</b> the rest of their curve beyond its loops; anything about the mass gap.</p>
 </section>
 
@@ -123,6 +127,31 @@ BODY = N.STORY + r'''
   <p>Now ask which notes the functions on the line never carry: which <span class="mono">s</span> kill all of them. <b>Left of 1, exactly the zeros of <span class="mono">ζ</span></b> ({{notes_kill_iff}}), the trivial zeros at −2, −4, … as well. One space, the points of the flow: its closed orbits give the returns, and the notes its line loses are the zeros ({{one_space}}).</p>
   </div>
   <p class="note">This is Connes’ spectral realisation of the zeros, in its simplest form, built here on the points of the scaling flow rather than on the whole adèle class space. No hypothesis; constantterm/gln’s flow is not used. The zeros are <b>absorbed</b>: they are where a functional vanishes, not eigenvalues of an operator with a positive inner product. That stronger form is what would prove the Riemann hypothesis from the construction, and it is not here.</p>
+</section>
+
+<section id="eig-s">
+  <h2>The zeros as eigenvalues</h2>
+  <div class="story">
+  <p>On the one space the zeros are notes that go missing. Can they be notes that are <i>there</i>, in a space with lengths and angles? With the Riemann hypothesis, which the tree proves, yes.</p>
+  <p>Take a window: a smooth even bump <span class="mono">g</span> on the line. Record its value at each zero, <span class="mono">ĝ(γ) = ∫ g(w) cos(γw) dw</span>, weighted by the multiplicity. That list is a vector. Its length squared is the Weil form of <span class="mono">g</span> ({{norm_sq_toH}}), the quantity built from the primes, the poles and the infinite place. So <b>the Weil form is a length</b>, and it is zero only for the zero window ({{weilForm_definite}}).</p>
+  </div>
+  <div class="fig"><div class="controls"><label>width of the window <input type="range" id="ew" min="0.05" max="0.6" step="0.005" value="0.2"></label><label>time <input type="range" id="et" min="0" max="1" step="0.002" value="0"></label></div><div class="chart"><div id="eig"></div></div>
+  <p class="cap2">Left: the window g. Right: its coordinates ĝ(γ) at the first thirty zeros, one bar each, turned by the flow at the rate γ as the time moves: the bars keep their lengths and change their phase. The sum of the squares is the zero side of the Weil form. Drawn with multiplicity one.</p><div class="card"><div class="kv" id="eigf"></div></div></div>
+  <div class="story">
+  <p>Now let time act by turning the coordinate of each zero <span class="mono">½ + iγ</span> by <span class="mono">e^{iγt}</span>. Lengths are kept ({{norm_flow}}), and doing it twice is doing it once for the sum of the times ({{flow_add}}). The coordinate of a zero is turned and nothing else happens to it ({{eigen_single}}). There are no other eigenvectors: <b>the eigenvalues of the flow are exactly the zeros</b> ({{eigen_iff}}).</p>
+  </div>
+  <p class="note"><b>Where RH enters:</b> every zero is ½ + iγ with γ real, so each term of the Weil form is a square, so the form is a length. Weil’s criterion goes the other way, from the length to RH. <b>How much of the space the windows fill</b> is the next section. <b>Not shown:</b> that the flow is the line’s translation on windows. Windows are even and their translates are not, so the flow is defined on the side of the zeros.</p>
+</section>
+
+<section id="den-s">
+  <h2>The windows fill it</h2>
+  <div class="story">
+  <p>Is that Hilbert space made of windows, or does it have room the windows never reach? <b>Half of it they cannot reach.</b> A window is even, so it has the same value at <span class="mono">γ</span> and at <span class="mono">−γ</span>, and the zero <span class="mono">½ + iγ</span> and its mirror <span class="mono">½ − iγ</span> count the same ({{toH_reflect}}). So every window has equal coordinates on a zero and its mirror, and the difference of the two directions is never touched ({{not_dense}}).</p>
+  <p>The other half they fill ({{dense_even}}). Take a bump and stretch it by <span class="mono">L</span>, times <span class="mono">cos(γw)</span>. Its transform is two peaks at <span class="mono">±γ</span>, narrowing like <span class="mono">1/L</span> ({{cos_wide}}). Drag <span class="mono">L</span>: the coordinates at the other zeros die away, and only the chosen zero and its mirror are left ({{pair_mem}}).</p>
+  </div>
+  <div class="fig"><div class="controls"><label>zero <select id="dz"></select></label><label>L <input type="range" id="dl" min="0" max="3" step="0.01" value="0.5"></label></div><div class="chart"><div id="den"></div></div>
+  <p class="cap2">The transform of the wide window, (ψ̂(L(τ−γ)) + ψ̂(L(τ+γ)))/2, against τ, with its value at each of the first thirty zeros as a bar (only τ > 0 is drawn; the mirror side is the same). L runs from 1 to 1000.</p><div class="card"><div class="kv" id="denf"></div></div></div>
+  <div class="story"><p>And the flow reaches the rest. It turns a zero and its mirror in opposite directions, so after a quarter turn it has separated them. <b>The windows and their images under the flow fill the whole space</b> ({{cyclic}}). The Hilbert space of the zeros is the completion of the Weil form, made invariant under the flow. Nothing in it was put there by hand.</p></div>
 </section>
 
 <section id="con-s">
@@ -220,19 +249,33 @@ function drawOne(){ const x = +$('ox').value, W = 760, H = 410, bump = u => { co
   g += `<line x1="40" x2="720" y1="320" y2="320" stroke="var(--line)"/><path d="${line(R, Xs, Ys)}" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="${line(Q, Xs, Ys)}" fill="none" stroke="var(--s1)" stroke-width="2"/><circle cx="${f1(Xs(x))}" cy="${f1(Ys(sum(A, x)))}" r="5" fill="var(--s2)"/>` + txt(40, 20, 'A on (0, ∞), and the points of xℤ') + txt(40, 228, 'Σ A(nx), against x') + txt(720, 402, 'x', 'text-anchor="end"') + txt(Xs(x), 402, num(x, 3), 'text-anchor="middle"');
   svg('one', W, H, 'a function on the line: the sum of A over the point xZ', g); }
 
+function drawEig(){ const w = +$('ew').value, t = +$('et').value, W = 760, H = 330, g = u => { const a = u / w; return Math.abs(a) < 1 ? Math.exp(-1 / (1 - a * a)) : 0; }, M = 240, hat = y => { let s = 0; for (let i = 0; i < M; i++){ const u = -w + (i + .5) * 2 * w / M; s += g(u) * Math.cos(y * u); } return s * 2 * w / M; };
+  let gg = '', P = []; for (let i = 0; i <= 200; i++){ const u = -.65 + 1.3 * i / 200; P.push([u, g(u)]); } const X1 = u => 30 + 200 * (u + .65) / 1.3, Y1 = v => 250 - 190 * v / .37; gg += `<line x1="30" x2="230" y1="250" y2="250" stroke="var(--line)"/><path d="${line(P, X1, Y1)}" fill="none" stroke="var(--s1)" stroke-width="2"/>` + txt(130, 280, 'the window g', 'text-anchor="middle"');
+  const c = ZZ.map(y => hat(y)), top = Math.max(...c.map(Math.abs), 1e-9), bw = 470 / 30; let ss = 0;
+  ZZ.forEach((y, i) => { const a = c[i], ph = y * t * 6, re = a * Math.cos(ph), im = a * Math.sin(ph), x0 = 270 + i * bw + bw / 2, s = 100 / top; ss += a * a; gg += `<line x1="${f1(x0)}" x2="${f1(x0)}" y1="160" y2="${f1(160 - s * re)}" stroke="var(--s1)" stroke-width="${f1(bw * .5)}"/><circle cx="${f1(x0 + .35 * s * im * bw / 30)}" cy="${f1(160 - s * re)}" r="2.5" fill="var(--s2)"/>`; });
+  gg += `<line x1="270" x2="740" y1="160" y2="160" stroke="var(--line)"/>` + txt(505, 300, 'its coordinates at the first thirty zeros', 'text-anchor="middle"') + txt(270, 318, 'γ = 14.1') + txt(740, 318, 'γ = 101.3', 'text-anchor="end"');
+  svg('eig', W, H, 'a window and its coordinates at the zeros, turned by the flow', gg); kv('eigf', [['Σ ĝ(γ)², first thirty zeros', num(ss, 6)], ['unchanged as time moves', 'yes: the flow keeps lengths']]); }
+
+$('dz').innerHTML = ZZ.slice(0, 12).map((y, i) => `<option value="${i}" ${i === 2 ? 'selected' : ''}>γ = ${num(y, 2)}</option>`).join('');
+function drawDen(){ const k = +$('dz').value, g0 = ZZ[k], L = 10 ** +$('dl').value, W = 760, H = 300, bump = u => { const a = u; return Math.abs(a) < 1 ? Math.exp(-1 / (1 - a * a)) : 0; }, M = 200, ch = xi => { let s = 0; for (let i = 0; i < M; i++){ const u = -1 + (i + .5) * 2 / M; s += bump(u) * Math.cos(xi * u); } return s * 2 / M; }, c0 = ch(0), Kf = t => (ch(L * (t - g0)) + ch(L * (t + g0))) / (2 * c0);
+  const X = t => 40 + 680 * t / 105, Y = v => 230 - 190 * v; let g = `<line x1="40" x2="720" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`, P = []; for (let i = 0; i <= 1400; i++){ const t = 105 * i / 1400; P.push([t, Kf(t)]); } g += `<path d="${line(P, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="1.5"/>`;
+  let rest = 0; ZZ.forEach((y, i) => { const v = Kf(y); if (i !== k) rest += v * v; g += `<line x1="${f1(X(y))}" x2="${f1(X(y))}" y1="${Y(0)}" y2="${f1(Y(v))}" stroke="var(--s2)" stroke-width="3"/>`; });
+  svg('den', W, H, 'the transform of a wide window concentrating on one zero', g + txt(X(g0), Y(0) + 24, 'γ', 'text-anchor="middle"'));
+  kv('denf', [['L', num(L, 4)], ['coordinate at the chosen zero', num(Kf(g0), 4)], ['sum of squares at the other 29', num(rest, 6)]]); }
+
 const run = (id, to, f) => { const e = $(id); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 2600); e.value = u * to; f(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
-$('ox').addEventListener('input', drawOne); $('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
+$('ox').addEventListener('input', drawOne); ['dz', 'dl'].forEach(i => $(i).addEventListener('input', drawDen)); ['ew', 'et'].forEach(i => $(i).addEventListener('input', drawEig)); $('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
 $('lt').addEventListener('input', drawOver); $('zn').addEventListener('input', drawZer); $('lgo').addEventListener('click', () => { const e = $('lt'); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 20000); e.value = 60 * u; drawOver(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); });
 ['fp', 'ft'].forEach(i => $(i).addEventListener('input', drawComb)); ['gp', 'gt'].forEach(i => $(i).addEventListener('input', drawLeg)); $('hs').addEventListener('change', drawDials); $('cp').addEventListener('input', drawHub);
 $('fgo').addEventListener('click', () => run('ft', 1, drawComb)); $('ggo').addEventListener('click', () => run('gt', 2, drawLeg));
-drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes(); drawOne();
+drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes(); drawOne(); drawEig(); drawDen();
 '''
 
 
 def main():
     B = lambda f, h: N.block(N.path_of(M + f), h)
     code = {'__FLOW__': B('Scaling', 'def flow'), '__GEN__': B('Scaling', 'def gen'), '__CL__': B('Scaling', 'def Closed'), '__CI__': N.statement(N.path_of(M + 'Scaling'), 'theorem closed_iff'), '__MAP__': B('Map', 'def map')}
-    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('con-s', 'What it connects'),
+    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('eig-s', 'Eigenvalues'), ('den-s', 'Dense'), ('con-s', 'What it connects'),
             ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 

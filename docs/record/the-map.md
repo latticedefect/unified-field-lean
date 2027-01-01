@@ -17,6 +17,8 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [Where the zeros are](#where-the-zeros-are)
 - [The zeros as notes](#the-zeros-as-notes)
 - [One space for both sides](#one-space-for-both-sides)
+- [The zeros as eigenvalues](#the-zeros-as-eigenvalues)
+- [The windows are dense](#the-windows-are-dense)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -119,6 +121,29 @@ So both sides are on one space. The returns are the closed orbits of the flow, a
 
 **Where it stops.** The zeros are *absorbed*: they are where a functional vanishes on a space of functions. They are not eigenvalues of an operator with a positive inner product, which is what would give the Riemann hypothesis from the construction. The hypothesis is proved here anyway, by other means. Functions on the loops `ℤ[1/p]` themselves, and on `ℤ[1/6]`, are not used: the loops enter only through the function on the line.
 
+## The zeros as eigenvalues
+
+**Proved, from the proved Riemann hypothesis** (`Eigen.lean`). The absorbed notes become emitted ones.
+
+- **The space.** `ℓ²` over the zeros of `ξ`. A window `g` of the Weil form goes to the family of its values at the zeros, `√m_ρ ĝ(γ_ρ)` (`toH`).
+- **The inner product is the Weil form.** The squared norm of `toH g` is `W_x(g)`, the geometric side of the explicit formula: poles, less the infinite place, less the primes (**`norm_sq_toH`**). It is positive definite on windows: `W_x(g) = 0` only when `∫ g² = 0` (**`weilForm_definite`**), from the tree's count of distinct ordinates and the injectivity of the cosine transform.
+- **The flow.** It turns the coordinate of the zero `½ + iγ` by `e^{iγt}`. It is unitary and a group in `t` (`norm_flow`, `flow_add`).
+- **Its eigenvalues are exactly the zeros** (**`eigen_iff`**): `flow t v = e^{iλt} v` for every `t`, with `v ≠ 0`, if and only if `½ + iλ` is a zero of `ξ`. The eigenvector is the coordinate of the zero (`eigen_single`), and a window's weight on it is `√m_ρ` times its value there.
+
+**Where RH enters.** Every zero is `½ + iγ` with `γ` real. That makes each term of the Weil form a square, so the form positive, so `toH` an isometry. Weil's criterion runs the other way, from positivity to RH; here RH is proved, and the Hilbert space is its consequence.
+
+**Where it stops.** The flow is defined on the side of the zeros. On windows it would be the translation of the line, but windows are even and their translates are not, so that is not shown. The windows are dense in its mirror-symmetric part, and with the flow in all of it: see the next section. The space is built from the zeros. That the Weil form, which is defined from the primes, is its norm is the content.
+
+## The windows are dense
+
+**Proved** (`Dense.lean`), from the same proved RH as `Eigen.lean`.
+
+- **Not in the whole space** (**`not_dense`**). A window is even, so its value at `γ` and at `−γ` are the same, and a zero `½ + iγ` and its mirror `½ − iγ` have the same multiplicity (`toH_reflect`). So `e_ρ − e_ρ̄` is orthogonal to every window. The Weil form sees only even functions.
+- **In the mirror-symmetric part** (**`dense_even`**). The closure of the span of the windows is exactly the vectors with the same coordinate at each zero and at its mirror. The pair `e_ρ + e_ρ̄` is the limit of the wide windows `ψ(w/L) cos(γw)/L` as `L → ∞`, whose transforms are two peaks of width `1/L` at `±γ` (`cos_wide`, `pair_mem`). The limit is by dominated convergence, with the decay of a window's transform (`RH.ConnectWeil.cosTransform_decay`) and `Σ m_ρ/|ρ|² < ∞` (`xiZeros_summable_divisor_inv_sq`).
+- **With the flow, in everything** (**`cyclic`**). The flow takes `e_ρ + e_ρ̄` to `e^{iγt} e_ρ + e^{−iγt} e_ρ̄`, and at `t = π/(2γ)` the two separate the zero from its mirror. So the windows and their images under the flow are dense in the whole space.
+
+So the Hilbert space of `Eigen.lean` is the flow-invariant completion of the Weil form on windows: nothing in it is put there by hand.
+
 ## What it connects
 
 | | what the prime `p` is there | where `log p` appears | Lean |
@@ -138,7 +163,7 @@ The last two rows are readings, not consequences of the map. The theorems named 
 - **Assumed:** that the closed loops of constantterm/gln's flow are the primes (`OrbitSystem`). It is a theorem of their repository (`fieldOfIntegers`) and not one of the 29 statements that were checked. Everything about the scaling flow, the seats and the turns holds without it, with the primes themselves as the loops.
 - **Easy, given the lengths:** two loops of the same length always have a map that keeps time. What had to be proved is that the scaling flow has these loops and no others, that the map is forced, and that a leg is a turn.
 - **Missing: the rest of their curve.** Their `A(t)` lives in a continuous geometry and has more in it than its loops. The map starts from the loops, and says nothing of the rest.
-- **Missing: the zeros as eigenvalues on the one space.** On the points of the flow they are the notes its functions lose (`notes_kill_iff`), not eigenvalues of an operator with a positive inner product. constantterm/gln have eigenvalues on another space (`flow_trace`).
+- **Missing: the flow as a translation.** The windows generate the space under the flow (`cyclic`), but the flow is defined on the side of the zeros; that on windows it is the line's translation is not shown, since windows are even and their translates are not.
 - **Missing: what `x ℤ[1/6]` is on the other side.** The orbits that come back without closing have no counterpart named in constantterm/gln's curve.
 - **Missing: the waves.** The map does not carry a wave from the surface to the loops.
 - It says nothing about the mass gap.
