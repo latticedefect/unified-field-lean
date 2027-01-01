@@ -6,12 +6,12 @@ import Vendor.Whole.Dec31.ThesisCh5.Wires
 import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 
 /-!
-# Thesis chapter 6 (September text, α, speculative): the wires — the chapter's items stated on the tree's theorems
+# Thesis chapter 6 (September text, α from the 167 network): the wires — the chapter's items stated on the tree's theorems
 
 `dag/plans/2026-12-31_thesis_ch5_ch6_priorities.md` §2. Every item here is already proved in the tree (mostly
 `Dec14/AlphaDigits`, `Dec14/GapSurvival`, `Dec26/LightCoupling`); each theorem states the chapter's item and is proved by
-the named tree theorem. All α work is speculative (Tom 12-29): these are theorems about the equation, not claims that it
-is the fine-structure constant.
+the named tree theorem. **α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). These are theorems about the network's α; the identification with the measured
+fine-structure constant is the open prediction.
 
 * **The fixed point and its window** (items 6, 7, 142–144, 154): one fixed point above the photon pole
   (`AlphaDigits.fixed_unique`), in the window `(137.035999083999997850019, …020)` (`alpha_theorem`); the resolvent is

@@ -17,6 +17,10 @@ import Vendor.Whole.Dec31.ThesisCh4.SmallItems
 import Vendor.Whole.Dec31.ThesisCh4.H4Items
 import Vendor.Whole.Dec31.ThesisCh4.ArkaniHamed
 import Vendor.Whole.Dec31.ThesisCh4.SL2Abelian
+import Vendor.Whole.Dec31.ThesisCh4.RootGraph
+import Vendor.Whole.Dec31.ThesisCh4.FoldShells
+import Vendor.Whole.Dec31.ThesisCh4.QMatrix
+import Vendor.Whole.Dec31.ThesisCh4.SmallClosures
 
 #print axioms RH.ThesisCh4.orbitB_roots
 #print axioms RH.ThesisCh4.eigen_root
@@ -249,3 +253,126 @@ import Vendor.Whole.Dec31.ThesisCh4.SL2Abelian
 #print axioms RH.ThesisCh4.SL2Abelian.abelianization_equiv
 #print axioms RH.ThesisCh4.SL2Abelian.abelianization_card
 #print axioms RH.ThesisCh4.SL2Abelian.four_spin
+
+-- RootGraph
+#print axioms RH.ThesisCh4.RootGraph.dd_neg
+#print axioms RH.ThesisCh4.RootGraph.dd_self
+#print axioms RH.ThesisCh4.RootGraph.mem_R
+#print axioms RH.ThesisCh4.RootGraph.neg_mem
+#print axioms RH.ThesisCh4.RootGraph.dot_dvd
+#print axioms RH.ThesisCh4.RootGraph.dot_bound
+#print axioms RH.ThesisCh4.RootGraph.sum_sq_eq_zero
+#print axioms RH.ThesisCh4.RootGraph.dot_values
+#print axioms RH.ThesisCh4.RootGraph.sum_neg_invariant
+#print axioms RH.ThesisCh4.RootGraph.frame_vec
+#print axioms RH.ThesisCh4.RootGraph.frame_sq
+#print axioms RH.ThesisCh4.RootGraph.cnt_neg4
+#print axioms RH.ThesisCh4.RootGraph.vsum_neg4
+#print axioms RH.ThesisCh4.RootGraph.cnt_8
+#print axioms RH.ThesisCh4.RootGraph.cnt_m8
+#print axioms RH.ThesisCh4.RootGraph.vsum_8
+#print axioms RH.ThesisCh4.RootGraph.vsum_m8
+#print axioms RH.ThesisCh4.RootGraph.split_sum
+#print axioms RH.ThesisCh4.RootGraph.split_sq
+#print axioms RH.ThesisCh4.RootGraph.split_vec
+#print axioms RH.ThesisCh4.RootGraph.neighbours_card
+#print axioms RH.ThesisCh4.RootGraph.neighbours_sum
+#print axioms RH.ThesisCh4.RootGraph.roots_sum_zero
+#print axioms RH.ThesisCh4.RootGraph.A_row
+#print axioms RH.ThesisCh4.RootGraph.A_mul_X
+#print axioms RH.ThesisCh4.RootGraph.root_field
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_0
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_1
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_2
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_3
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_4
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_5
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_6
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_7
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_8
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_9
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_10
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_11
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_12
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_13
+#print axioms RH.ThesisCh4.RootGraph.blockSpec_14
+#print axioms RH.ThesisCh4.RootGraph.blockSpec
+#print axioms RH.ThesisCh4.RootGraph.blk_sub
+#print axioms RH.ThesisCh4.RootGraph.blk_of
+#print axioms RH.ThesisCh4.RootGraph.blk_neg
+#print axioms RH.ThesisCh4.RootGraph.blk_card
+#print axioms RH.ThesisCh4.RootGraph.partition
+#print axioms RH.ThesisCh4.RootGraph.mem_blk_iff
+#print axioms RH.ThesisCh4.RootGraph.blk_eq_filter
+#print axioms RH.ThesisCh4.RootGraph.block_moment
+#print axioms RH.ThesisCh4.RootGraph.block_independent
+#print axioms RH.ThesisCh4.RootGraph.other_block_neighbours
+#print axioms RH.ThesisCh4.RootGraph.blk_sum_zero
+#print axioms RH.ThesisCh4.RootGraph.sum_Z
+#print axioms RH.ThesisCh4.RootGraph.block_average_kills_field
+#print axioms RH.ThesisCh4.RootGraph.AZ_apply
+#print axioms RH.ThesisCh4.RootGraph.block_quotient
+#print axioms RH.ThesisCh4.RootGraph.frame_shell_split
+
+
+-- FoldShells
+#print axioms RH.ThesisCh4.FoldShells.gold_sq
+#print axioms RH.ThesisCh4.FoldShells.Rpar_mul
+#print axioms RH.ThesisCh4.FoldShells.fold_norm
+#print axioms RH.ThesisCh4.FoldShells.shell_values
+#print axioms RH.ThesisCh4.FoldShells.six_sub_pos
+#print axioms RH.ThesisCh4.FoldShells.rows_orthogonal
+#print axioms RH.ThesisCh4.FoldShells.P_trace
+#print axioms RH.ThesisCh4.FoldShells.quad_P
+#print axioms RH.ThesisCh4.FoldShells.shells
+#print axioms RH.ThesisCh4.FoldShells.mirror_kernel
+#print axioms RH.ThesisCh4.FoldShells.frames_split_by_fold
+#print axioms RH.ThesisCh4.FoldShells.rows_gram
+#print axioms RH.ThesisCh4.FoldShells.chapter_normalisation
+
+-- QMatrix
+#print axioms RH.ThesisCh4.QMatrix.moving_involution_sq
+#print axioms RH.ThesisCh4.QMatrix.moving_involution_winds
+#print axioms RH.ThesisCh4.QMatrix.receipt_173_Q
+#print axioms RH.ThesisCh4.QMatrix.active_block
+#print axioms RH.ThesisCh4.QMatrix.active_golden
+#print axioms RH.ThesisCh4.QMatrix.rate_lock_defect
+#print axioms RH.ThesisCh4.QMatrix.Dq_mul_Dinv
+#print axioms RH.ThesisCh4.QMatrix.lu
+#print axioms RH.ThesisCh4.QMatrix.Lo_tri
+#print axioms RH.ThesisCh4.QMatrix.Up_tri
+#print axioms RH.ThesisCh4.QMatrix.Lo_diag
+#print axioms RH.ThesisCh4.QMatrix.Up_diag
+#print axioms RH.ThesisCh4.QMatrix.det_complement
+#print axioms RH.ThesisCh4.QMatrix.self_energy
+#print axioms RH.ThesisCh4.QMatrix.LB_act
+#print axioms RH.ThesisCh4.QMatrix.Q_act
+#print axioms RH.ThesisCh4.QMatrix.Q_off
+#print axioms RH.ThesisCh4.QMatrix.H_blocks
+#print axioms RH.ThesisCh4.QMatrix.sa4
+#print axioms RH.ThesisCh4.QMatrix.resonance_det
+#print axioms RH.ThesisCh4.QMatrix.schur_blocks
+#print axioms RH.ThesisCh4.QMatrix.schur_mechanism
+#print axioms RH.ThesisCh4.QMatrix.Hω_apply
+#print axioms RH.ThesisCh4.QMatrix.step
+#print axioms RH.ThesisCh4.QMatrix.LB_rows
+#print axioms RH.ThesisCh4.QMatrix.H_one
+#print axioms RH.ThesisCh4.QMatrix.H_hv1
+#print axioms RH.ThesisCh4.QMatrix.H_hv2
+#print axioms RH.ThesisCh4.QMatrix.exit_amplitude
+
+-- SmallClosures
+#print axioms RH.ThesisCh4.SmallClosures.braid
+#print axioms RH.ThesisCh4.SmallClosures.braid_full_twist
+#print axioms RH.ThesisCh4.SmallClosures.full_twist_central
+#print axioms RH.ThesisCh4.SmallClosures.S₁_coe
+#print axioms RH.ThesisCh4.SmallClosures.S₂_coe
+#print axioms RH.ThesisCh4.SmallClosures.gens_braid
+#print axioms RH.ThesisCh4.SmallClosures.full_twist_to_SL2
+#print axioms RH.ThesisCh4.SmallClosures.full_twist_ne_one
+#print axioms RH.ThesisCh4.SmallClosures.lcm_429
+#print axioms RH.ThesisCh4.SmallClosures.binary_entropy_split
+#print axioms RH.ThesisCh4.SmallClosures.entropy_111
+#print axioms RH.ThesisCh4.SmallClosures.entropy_golden
+#print axioms RH.ThesisCh4.SmallClosures.exchange_ratio
+#print axioms RH.ThesisCh4.SmallClosures.golden_frobenius

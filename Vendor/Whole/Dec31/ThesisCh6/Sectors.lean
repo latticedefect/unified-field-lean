@@ -8,7 +8,7 @@ import Vendor.Whole.Dec31.ThesisCh4.CharPoly
 /-!
 # Thesis chapter 6 (September text), §6.2.3, §6.3.2, §6.6.5: the cavity and the resolvent, sector by sector
 
-**Speculative: α work (Tom 2026-12-29).** Items 51, 150 and 59–63 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 51, 150 and 59–63 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
 
 **The join.** The tree has the fifteen eigenvalues twice: as `RH.GapSurvival.spec167` (the spectral theorem for the
 mass-symmetrised matrix, the variable of the α map `RH.AlphaDigits.alphaFull` and of `RH.DressedLight.steps`), and as the
@@ -29,7 +29,7 @@ Mathlib's `charpoly_mul_comm`, `charpoly_diagonal`), so every sum over `spec167`
   (`at_137`), and the whole is in `(0.03187506, 0.03187507)` (`resolvent_137`). Over the two real places of `ℚ(√5)` the
   golden row is `−φ/(β + φ)` and `φ⁻¹/(β − φ⁻¹)` (`golden_places`).
 
-**Physics logic (the chapter's).** The resolvent is the lattice's linear response to one flip: the `k`-step term is the
+**Physics logic (the chapter's; speculative reading, beyond the derivation).** The resolvent is the lattice's linear response to one flip: the `k`-step term is the
 disturbance going out `k` cells and coming back. The photon term is the parabolic mode (the one the Dirichlet wall removes);
 the golden term is the root-number-odd sector, and it lowers `α⁻¹` by `135/18905`; the wild term is the even cuspidal
 remainder. The response is small because `β` is far above every pole.

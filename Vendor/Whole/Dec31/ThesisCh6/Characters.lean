@@ -5,7 +5,7 @@ import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 /-!
 # Thesis chapter 6 (September text), §6.4.6: the rows of `A` are characters of `ℤ/12`, and the rational Satake phases
 
-**Speculative: α work (Tom 2026-12-29).** Items 112, 113, 118 (in part), 120–122 of
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 112, 113, 118 (in part), 120–122 of
 `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
 
 * **The two corners (§6.4.6, receipt 98).** `SL₂(ℤ)^ab ≅ ℤ/12` with `T ↦ 1`, `S ↦ 9`, `ST ↦ 10`, `(ST)² ↦ 8`, `−1 ↦ 6`.
@@ -24,7 +24,7 @@ import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
   `(2 cos θ_p)² = a_p²/p`, and at a prime `p` the values `1` and `4` are impossible while `2` forces `(p, |a_p|) = (2, 2)`
   and `3` forces `(3, 3)` (`satake_prime`): so a rational phase is `π/2` (`a_p = 0`) or occurs at `p = 2, 3` only.
 
-**Physics logic (the chapter's).** The eight rows are the characters of the group the two corner stabilisers generate:
+**Physics logic (the chapter's; speculative reading, beyond the derivation).** The eight rows are the characters of the group the two corner stabilisers generate:
 the photon and the gauge scalar on the time corner, colour on the space corner, the Pythagorean pair on what they share.
 The primon-gas reading fixes the evaluation points `−1, −i` from `p = 2` and the texture zeros.
 -/

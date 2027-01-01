@@ -6,7 +6,7 @@ import Vendor.Whole.Dec26.LightCoupling.OneUnit
 /-!
 # Thesis chapter 6 (September text), §6.10: `α⁻¹` is an algebraic number
 
-**Speculative: α work (Tom 2026-12-29).** Items 170–171 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 170–171 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
 
 The chapter (receipt 15, block 7): clearing denominators in `(β − 122 − δ)P(β) = βP′(β)`, `P = charpoly B₂(167)`, gives an
 integer polynomial of degree 16 whose largest real root is `α⁻¹`; with `δ = 0` it is monic,
@@ -25,7 +25,7 @@ algebraic integer (`geometry_isIntegral`). The thesis `δ` has denominator `240�
 **Not here:** the irreducibility of the degree-16 polynomial and the interlacing of its other fifteen roots with the
 spectrum (the chapter's "Banach uniqueness read algebraically"); uniqueness itself is `RH.AlphaDigits.fixed_unique`.
 
-**Physics logic (the chapter's).** The fine-structure constant, in this reading, is not a transcendental fit parameter but
+**Physics logic (the chapter's; speculative reading, beyond the derivation).** The fine-structure constant, in this reading, is not a transcendental fit parameter but
 one specified algebraic number; what the base-240 digits do is choose the rational shift `δ` of the charge conjugate to the
 scale (`122 → 122 + δ`).
 -/

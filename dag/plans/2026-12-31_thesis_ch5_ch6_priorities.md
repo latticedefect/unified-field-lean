@@ -16,7 +16,7 @@ not marked done in the list: that is a **wire**. "Missing" means nothing in the 
    (`DeuringCount/ClassRelations:classRelation_two_proved`, `towerOne_iff_eichlerSelberg_proved`), `dim S₂(Γ₀(167)) = 14` (ch. 5's
    `VacuumPrime.cusp_dims` on the FLT port's genus formula), then Newton on the traces (`Nov15/NewtonBridge`). This is the bridge from the network
    to modular forms that the rest of the chapter stands on.
-2. **`Gal(Q_b) = S₁₂`** (79, 96, 164; condition C4 of Theorem 1.6.L, the one condition not proved). Irreducible from `Q_b mod 5` (item 84); then the
+2. **[done 12-31, join 774: `RH.DedekindGalois.Qb.galois_S12`, on Dedekind's theorem `RH.DedekindGalois.dedekind_frobenius`; corrected argument: 11-cycle mod 11, transposition `σ₁₃¹⁵`]** **`Gal(Q_b) = S₁₂`** (79, 96, 164; condition C4 of Theorem 1.6.L, the one condition not proved). Irreducible from `Q_b mod 5` (item 84); then the
    corrected argument: cycle types `[1,4,7]` mod 37, `[5,7]` mod 43, the odd class mod 13, Jordan's theorem (Mathlib `GroupAction.Jordan`). Missing:
    Dedekind's theorem (factorisation mod p gives a Frobenius cycle type) — neither Mathlib nor the tree has it; it is the one new foundation.
 3. **The golden abelian surface** (5, 68, 73, 74, 77): real multiplication by `ℤ[φ]` is the golden Hecke table (`HeckeLadder.golden_hecke_table`); root
@@ -29,12 +29,12 @@ not marked done in the list: that is a **wire**. "Missing" means nothing in the 
 **Chapter 6 — α (speculative throughout)**
 1. **The geometry-only fixed point and the sensitivity** (15, 110): the δ = 0 fixed point `137.031867026725…` by `AlphaDigits`' window method, and
    `∂β*/∂c_k = 240^{−k}/(1 − R′(β*))` (implicit function on `alphaFull`). These say how much of α⁻¹ is the network and how sharp the digits are.
-2. **α⁻¹ is algebraic of degree exactly 16** (170–171, 75): irreducibility of `ThesisCh6.Algebraic.F0Z` (mod-p factorisation, with the ch. 5
+2. **[done 12-31, join 774: `RH.ThesisCh6.Degree16.F0Z_irreducible`, `geometry_degree` (mod 167); interlacing `InterlaceAlpha`; item 75 open]** **α⁻¹ is algebraic of degree exactly 16** (170–171, 75): irreducibility of `ThesisCh6.Algebraic.F0Z` (mod-p factorisation, with the ch. 5
    Dedekind gap) and the interlacing of its other 15 roots with the spectrum (from `LightCoupling.OneUnit.one_unit`).
 3. **Why the rows are characters of ℤ/12** (118–122, 131, 138–140, 119): `SL₂(ℤ)^ab ≅ ℤ/12`, the η² character, the Weil representation of
    `(ℤ/12, x²/24) = disc(A₃) ⊕ disc(A₂(−1))`. Search first: `Dec25/SymSqEntire/Shimura/ThetaMultiplier` for η; the discriminant forms in the
    tree's Niemeier/lattice files.
-4. **`det A` from the resultants and the Smith form** (94, 95): `2304 = 16·4·9·4·1·1`, `diag(1, 1, 1, 1, 2, 2, 8, 24)`.
+4. **[Smith form done 12-31: `ThesisCh6.DigitStructure.smith_form`; 94 open]** **`det A` from the resultants and the Smith form** (94, 95): `2304 = 16·4·9·4·1·1`, `diag(1, 1, 1, 1, 2, 2, 8, 24)`.
 5. **The resolvent as the prime-orbit gas** (66, 67): `Σσ_k/β^k = Σ dπ_d/(β^d − 1)`; `π_d` is ch. 5's `prime_orbits_167` (same numbers) — a
    cross-chapter wire.
 
@@ -89,7 +89,7 @@ ch. 6: 8 (`ContractingWith.apriori_dist_iterate_fixedPoint_le`), 33, 37, 45, 46 
 
 ## 4. Last (finite searches and heavy enumerations)
 
-ch. 6: 90, 96, 99, 100, 106, 123, 135, 136 (digit searches, Pfaffian); ch. 5: 16, 35, 88, 90, 194, 202; 103–104 / ch. 4 42–43 structurally.
+ch. 6: 90 [done: `DigitStructure.balanced_count`, by interval lengths], 96, 99, 100, 106, 123, 135, 136 (digit searches, Pfaffian); ch. 5: 16, 35, 88, 90, 194, 202; 103–104 / ch. 4 42–43 structurally.
 
 ## 5. Corrections to carry onto the chapter pages
 

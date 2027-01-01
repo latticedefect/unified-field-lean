@@ -8,18 +8,24 @@ Marks: **[done]** built with standard axioms · **[now]** in progress · **[L]**
 
 ## Status, checked item by item (12-31, Tom: "go through the list and check them out")
 
-Of 158 items: **87 done**, **5 in the tree already** (joined by name: 10, 16, 18, 28, 131), **19 done in part**, **33 [L] open**, **15 [D] open** (derivations), plus the [out] list. Lean: `Vendor/Whole/Dec31/ThesisCh4/` (17 files, 199 `#print axioms`, all standard).
+Of 158 items: **96 done**, **5 in the tree already** (joined by name: 10, 16, 18, 28, 131), **20 done in part**, **23 [L] open**, **14 [D] open** (derivations), plus the [out] list. Lean: `Vendor/Whole/Dec31/ThesisCh4/` (23 files; the 12-31 evening files `RootGraph`, `RootGraph2`, `FoldShells`, `QMatrix`, `SmallClosures` closed 42, 43, 46, 51, 91, 96, 127, 133, 138, 148 and parts of 19, 36; every `#print axioms` standard).
 
 Open [L], by what they need:
-- **The H₄ fold** (on the tree's `Nov01/E8Fold` and `Nov18/H4Fold`; 11, 61, 74, 76, 130 done): 42, 43 (the E₈ root graph, 240 × 240 — heavy: 28 GB for one such count; needs a structural proof), 45 (the folded Coxeter element as a product of reflections), 46 (the chapter's normalisation of R against Moxness's `foldMat`), 65 (the five-shell map [I | φI]), 67, 129 (the polyhedra's projected norms; the cuboctahedron is the tree's `HalfStepClock.trace_zero_cuboctahedron`).
+- **The H₄ fold** (on the tree's `Nov01/E8Fold` and `Nov18/H4Fold`; 11, 42, 43, 46, 61, 74, 76, 130 done): 45 (the folded Coxeter element as a product of reflections), 65 (the five-shell map [I | φI]), 67, 129 (the polyhedra's projected norms: they need the chapter's cuboctahedron and icosahedron coordinates, since in Moxness's coordinates the (±1, ±1, 0) cuboctahedron splits 10 + 2, not 6 + 6; the cuboctahedron is the tree's `HalfStepClock.trace_zero_cuboctahedron`).
 - **E₈ ⊕ E₈, D₁₆⁺, Leech Coxeter data**: 12, 13.
 - **Hecke matrices at the other cascade levels** (B₅ at 23, 67, 107): 6, 121.
 - **The Krein ladder in q** (certificates removed; wants a structural proof from `B_q = f(B₂)` and the simple spectrum): 24.
-- **Receipts 173–180 (the Q matrices)**: 36, 91, 148.
+- **Receipts 173–180 (the Q matrices)**: 91, 148 done; 36 in part (E_flip's operator A not fixed by the text).
 - **The face–Brandt intertwiner and the Fricke lift**: 34, 88, 150.
 - **Modular forms / theta**: 71, 82 (unconditional), 94, 147.
 - **Graph theory at 167**: 98, 102, 105 (Ollivier curvature, Aut = 2).
-- **Small, still open** (need the chapter's definitions or a larger object): 41 (needs `R`), 75 (irreducibility over ℚ(√5)), 90, 96 (the braid group as a central extension of PSL₂(ℤ)), 111, 127, 133, 138, 139.
+- **Small, still open** (need the chapter's definitions or a larger object): 41 (needs `R`), 75 (irreducibility over ℚ(√5)), 90, 111, 139 (96, 127, 133, 138 done in `SmallClosures`).
+
+**Found-table, 12-31 evening session (before the Lean; item → tree, or missing):**
+- 42 (root field): `RH.Thesis.PackingE8.e8RootsDbl`, `Leftovers.e8_second_moment` (Σββᵀ = 240I doubled), `RH.ThesisCh8.Sept.rootMat_gram` (XᵀX = 60I, ch. 8 copy), `RH.GluedGenus.e8_inner_counts_vendored` (1, 56, 126, 56, 1 per root, a kernel enumeration); AX = 28X, L = 56I − A, XᵀL²X = 47040I, Xᵀ𝟏 = 0: missing → `ThesisCh4/RootGraph.lean`, derived from the second moment and the integrality of E₈ (no pair enumeration).
+- 43 (15 × 16 partition, CX = 0, CAZ = 4(J − I), 8 + 8): missing (ch. 5 item 54 asks the same) → `RootGraph.lean`: the 15 orthogonal frames (7 from a 1-factorisation of K₈, 8 from the cosets of the extended Hamming code), independence and 4 neighbours per other block from each block's second moment; the 8 + 8 split from trace 4 of the fold projector.
+- 24 (Krein ladder in q): `Signatures.spectrum_of_cert`, `CharPoly.charpoly_eq`, `HeckeLadder`, `brandt167q5 … q13`; B_q = f(B₂) missing.
+- 36, 91, 148 (Q matrices of receipts 173–180): Q not in the tree; read the chapter first.
 
 ## §4.1.2–4.1.3 The cell
 
@@ -51,7 +57,7 @@ Open [L], by what they need:
 16. [tree: `RicciBrandt.nb6_is_144`; `Signatures.nb6_cascade`; `FrameworkJoins.Constants.NB₆_eq`] The hyperbolic row: N_B6 = σ₆ − 10σ₄ + 24σ₂ − 8H = 144. [tree: `nb6_is_144`]
 17. [done: `GoldenCore.frob_fixed_eleven`, `Cascade.class_numbers` (h(−167) = 11), `Cascade.fricke_fixed_hurwitz` (= H(668)/2)] Fricke fixed points = tr U₁₆₇ = 11 = h(−167) = (h(−167) + h(−668))/2.
 18. [tree: `SupersingularJ.jss_cm` (the j's), `CMCorners.eichler_two_terms` (tr B₂ = H(8) + 2H(7) + 2H(4)); loops `Leftovers.loop_support` (cells 0, 12, 14: 1, 2, 1)] The four CM cells at 167: loops (1, 0, 2, 1) at cells 0, 11, 12, 14 (j = 1728, 0, −3375, 8000), Eichler weights (2, 3, 1, 1); tr B₂ = 4 = H(8) + 2H(7) + 2H(4). [tree: `SupersingularJ.jss_cm`, `CMCorners.eichler_two_terms`]
-19. [D] Receipt 87: the golden pair's Frobenius polynomial X² + X + 2 (discriminant −7); its roots are the only norm-2 elements of ℤ[(1 + √−7)/2], which are the two loops at cell 12.
+19. [done in part: `SmallClosures.golden_frobenius` (X² + X + 2, discriminant −7, roots of norm 2); that they are the only norm-2 elements of ℤ[(1 + √−7)/2] and the two loops at cell 12 open] Receipt 87: the golden pair's Frobenius polynomial X² + X + 2 (discriminant −7); its roots are the only norm-2 elements of ℤ[(1 + √−7)/2], which are the two loops at cell 12.
 20. [done] The golden vectors are zero on the four CM cells (`golden_off_cm`).
 21. [done: `SmallItems.conjugates_bounded_iff`, `golden_elements`, `five_shapes` — **correction: five shapes, not four**; x² − 3x + 1 (the shape of φ²) is missing from the chapter's list] The ℚ(√5) shapes of a₂ at weight 2 are exactly x² + x − 1, x² − x − 1, x² + 3x + 1, x² − 5, forced by |a₂| ≤ 2√2 (elements of ℤ[φ] with both conjugates in the bound: ±φ^{±1}, ±φ^{±2}, ±√5).
 22. [done: `SmallItems.cm_loops` — B_q[v, v]·|O^×| = #{norm q in O} at cells 0, 11, 12, 14 for q = 2 … 13, on the tree's B_q] The loop B_q[v, v] at a CM cell counts the norm-q elements of its ring (q ≤ 13): the cells' rings ramify at 2, 3, 7.
@@ -77,7 +83,7 @@ Open [L], by what they need:
 33. [done: `SmallItems.projectors`, `miller_frame`, `a2_metric` (over ℤ, scaled by 3); q × q̇ = (aḃ − bȧ)n open] Transverse projectors P∥ = J/3, P⊥ = I − J/3; p_i = P⊥d_i with Σp_i = 0, p_i·p_j = −1/3; the A₂ metric G⊥ = [[2, −1], [−1, 2]], UG⊥⁻¹Uᵀ = P⊥; q × q̇ = (aḃ − bȧ)n.
 34. [L] Face-to-Brandt intertwiner: any 𝓘 with 𝓘A_ant = W𝓘 has rank ≤ 4 + 2; the explicit rank-6 witness (𝟏₈ ↦ 𝟏₁₅, x − y ↦ e₄ − e₆, y − z ↦ e₇ − e₈, x + y + z, xyz ↦ 0); the space of intertwiners has dimension 60.
 35. [done] B[d₁ d₂] = [d₁ d₂]M_g with M_g² + M_g − I = 0 (tree: `brandt_on_golden_vendored`); [B_g, 𝒥_g] = −√5 [[0, 1], [1, 0]] in the golden eigenbasis [L].
-36. [L] Moving involution: J_φ = e^{iφQ}We^{−iφQ} has J_φ² = I whenever WQW = −Q; on cells {4, 6, 7, 8}, E_flip = ω₁² + ω₂²; the driven operator's second zero at ω² = 165/29 (needs receipt 173's Q).
+36. [done in part: `QMatrix.moving_involution_sq` (J_φ² = I), `moving_involution_winds` (WQW = −Q ⇒ J_φ = e^{2iφQ}W), `receipt_173_Q`, `active_block`, `active_golden`, `rate_lock_defect` (4(ω₁ − ω₂)²), second zero `QMatrix.resonance_det`; E_flip = ω₁² + ω₂² open: the chapter's A in Tr_G([A, W]†[A, W]) is not fixed by the text] Moving involution: J_φ = e^{iφQ}We^{−iφQ} has J_φ² = I whenever WQW = −Q; on cells {4, 6, 7, 8}, E_flip = ω₁² + ω₂²; the driven operator's second zero at ω² = 165/29 (needs receipt 173's Q).
 37. [done: `Leftovers.ward_kills_constants` (every weighting), `Spectrum167.H_photon` (3I − B at 167)] The Ward operator: L = D(A) − A has L𝟏 = 0 for every weighting; 3I − A does not once row sums split.
 38. [D] Spin shear: V⊥ = (κ/6)Σ(J_i − J_j)² = (κ/2)JᵀP⊥J, gradient κP⊥J, Hessian eigenvalues κ, κ, 0; an S₃-equivariant flow keeps the equal-spin line; G_anti − G_par = 6ωj.
 39. [done in part: `Leftovers.e8_second_moment`, `e8_fourth_moment` on the tree's `e8RootsDbl`; Σ(α·β)⁴ = 144 at every root is the contraction, not enumerated] E₈ moments: Σ_β β_iβ_j = 60δ_ij, the fourth moment 12(δδ + δδ + δδ), Σ_β (α·β)⁴ = 144 at every root.
@@ -86,11 +92,11 @@ Open [L], by what they need:
 
 ## §4.1.8b 240 = 15 × 16 and §4.1.9
 
-42. [L] The root field X: XᵀX = 60I₈, AX = 28X, CX = 0; L = 56I − A has LX = 28X; XᵀL²X = 47040I₈; the block quotient CAZ = 4(J − I) ≠ B₂.
-43. [L] The 15 × 16 independent-set partition of the 240 roots; each block 8 + 8 in the two shells.
+42. [done: `RootGraph.root_field` (XᵀX = 60I, A𝟏 = 56·𝟏, AX = 28X, L𝟏 = 0, Xᵀ𝟏 = 0, LX = 28X, XᵀL²X = 47040I), `neighbours_card`, `neighbours_sum`, `block_average_kills_field` (CX = 0), `block_quotient` (CAZ = 4(J − I), the complete graph, not B₂); structural: E₈ integrality (`dot_dvd`) and the second moment, no pair enumeration] The root field X: XᵀX = 60I₈, AX = 28X, CX = 0; L = 56I − A has LX = 28X; XᵀL²X = 47040I₈; the block quotient CAZ = 4(J − I) ≠ B₂.
+43. [done: `RootGraph.partition` (15 disjoint blocks covering the 240), `blk_card`, `block_moment` (each block an orthogonal frame, Σγγᵀ = 16I), `block_independent`, `other_block_neighbours` (4 in every other block); the blocks are the 15 frames: 7 from the 1-factorisation of K₈, 8 Hamming-code cosets; the 8 + 8 for every frame and any trace-4 two-shell fold: `frame_shell_split`, on Moxness's fold `FoldShells.frames_split_by_fold`] The 15 × 16 independent-set partition of the 240 roots; each block 8 + 8 in the two shells.
 44. [done in part: `Spectrum167.T4_photon`, `T4_golden`, `Cascade.norm_sum_27`, `norm_sum_ward`; T₄ = B² − 2I as `FrameworkJoins2.t2_sq_eq_t4_plus_two`] T₄ = B² − 2I, T₄𝟏 = 7𝟏, T₄ = −I − B on the golden sector; (3I − M)² + (4I + M)² = 27I and (3I − M)² + (8I + M)² = 75I + 8M for M² + M − I = 0.
 45. [L] Folded Coxeter element C_f = (s₂s₅)(s₄s₆)(s₃s₇)(s₁s₈): order 30, Φ₃₀ = q₊q₋ over ℚ(√5), restricted traces φ⁻¹ and −φ; the Weyl element w = s_{β₁}s_{β₂}s_{β₃} carries V₋ to the row plane of R.
-46. [L] R∥R∥ᵀ = (5 + √5)I, R⊥R⊥ᵀ = (5 − √5)I, R∥R⊥ᵀ = 0; t₊ + t₋ = 2, t₊t₋ = 4/5, ‖R∥r‖²‖R⊥r‖² = 16 on every root. [tree?: `H4Fold`]
+46. [done: `FoldShells.chapter_normalisation` (R∥ = rows of the tree's `foldMat ψ`, R⊥ = rows of `foldMat φ`: R∥R∥ᵀ = (5 + √5)I, R⊥R⊥ᵀ = (5 − √5)I, R∥R⊥ᵀ = 0), `shells` (γᵀPγ = 4(1 ± 1/√5), so t± sum 2, product 4/5), `mirror_kernel` (‖R∥r‖²‖R⊥r‖² = 256 doubled = 16 true, every root)] R∥R∥ᵀ = (5 + √5)I, R⊥R⊥ᵀ = (5 − √5)I, R∥R⊥ᵀ = 0; t₊ + t₋ = 2, t₊t₋ = 4/5, ‖R∥r‖²‖R⊥r‖² = 16 on every root. [tree?: `H4Fold`]
 47. [D] F(k) = Σ_α e^{k·α} = 240 + 30|k|² + (3/2)|k|⁴ + O(|k|⁶).
 48. [D] The local factor 1 − a_q u + q u² = (1 − re^{iθ})(1 − re^{−iθ}) with a_q = 2√q cos θ, r = √q u; a twist by χ_D(q) = −1 sends θ ↦ π − θ.
 49. [done: `Cascade.class_numbers` through the tree's `RH.Gross23.hurwitz12`] h(−167), h(−788), h(−263), h(−1396) = 11, 10, 13, 14.
@@ -98,7 +104,7 @@ Open [L], by what they need:
 ## §4.2 The plaquette
 
 50. [done in part: `Leftovers.plaquette_gram` (Gram I + 𝟏𝟏ᵀ, det 4, ‖r₁ + r₂ + r₃‖² = 12 on three tree roots); A₂ faces, A₃ edges open] Three roots at pairwise inner product 1: Gram I + 𝟏𝟏ᵀ (eigenvalues 4, 1, 1, det 4, volume 1/3); face differences are roots forming A₂; the twelve edge roots form A₃; ‖r₁ + r₂ + r₃‖² = 12.
-51. [done in part: `FrameworkJoins3.plaquette_from_roots` (60480 = 240·56·27/6, arithmetic); the counts 56, 27 on the roots open] Each root has 56 neighbours and each adjacent pair 27 common neighbours, so 60480 = 240·56·27/6 plaquettes.
+51. [done: `FrameworkJoins3.plaquette_from_roots` (60480 = 240·56·27/6), `RootGraph.neighbours_card` (56, from the second moment), `RootGraph.common_neighbours` (27, from the fourth moment `fourth_moment_dbl`, the tree's `ThesisCh8.Sept.design_moments`, polarised: `mixed_fourth`)] Each root has 56 neighbours and each adjacent pair 27 common neighbours, so 60480 = 240·56·27/6 plaquettes.
 52. [done in part: `Cascade.tetra_det`, `tetra_flat`; F² − R² left] The deformed tetrahedron: G_T(t) = (t² − t + 1)I + t𝟏𝟏ᵀ, det (1 + t³)², F² − R² = (t − 1)²; at t = −1 the Gram spectrum (0, 3, 3).
 
 ## §4.3 Cuboctahedron, jitterbug, sheet
@@ -148,7 +154,7 @@ Open [L], by what they need:
 88. [L] The Fricke three-pair lift: U₈ = Π(I − 2n_in_iᵀ) with U₈² = I, det U₈ = −1; the Clifford lift c(n₁)c(n₂)c(n₃) anticommutes with Γ* and squares to −I; Q₈U₈ = −Q₈; WF = FU₈ with rank F = 2.
 89. [D] The Dirac exchange: e^{−itH₀} = cos(m_pt)I + sin(m_pt)S with S² = −I; Pr(+ → −) = ((m_s² + m_p²)/E²)sin²(Et); [H₀, S] = 2m_sχ + 2hγ⁰.
 90. [L] Phase family 𝒲_θ = cos 2θ W₄ − i sin 2θ S; D_n = mW + ν_nQ with D_n² = (m² + ν_n²)I.
-91. [L] Schur at z = 3: K₊ = (33/29)[[1, −1], [−1, 1]], K₋ = [[3, 1], [1, 4]], det(3I − C) = 1044, det(3I − B − qQ) = 36q²(29q² − 165) (needs Q).
+91. [done: `QMatrix.det_complement` (det(3I − C) = 1044, exact LU), `self_energy` (Σ(3)), `resonance_det` (det(3I − B − qQ) = 36q²(29q² − 165), by `det_fromBlocks₂₂`), `schur_blocks` (K₊, K₋), `schur_mechanism`] Schur at z = 3: K₊ = (33/29)[[1, −1], [−1, 1]], K₋ = [[3, 1], [1, 4]], det(3I − C) = 1044, det(3I − B − qQ) = 36q²(29q² − 165) (needs Q).
 92. [done: `Substrate.golden_chemical_factor`] Golden chemical factor det(I − uB_g + 2u²I) = 1 + u + 3u² + 2u³ + 4u⁴.
 
 ## §4.6 The arrow, defects, Ricci flow, Hecke profile
@@ -156,7 +162,7 @@ Open [L], by what they need:
 93. [done in part: `Substrate.colour_hop`, `imbalance_energy`] Colour hop P_color = ½(J − I) = P₁₁₁ − ½Q₁₁₁: eigenvalue 1 once, −1/2 twice; (1/6)Σ(e_j − e_i)(e_j − e_i)ᵀ = Q₁₁₁; imbalance energy ½Σ(r − g)²; hexagon energies 0, 1, 1, 3, 3, 4.
 94. [L] r_{A₂}(2p) = 6(1 + χ₃(p)) at every prime.
 95. [D] Trapping threshold on the (q + 1)-regular tree: an attractive defect V binds iff V > (q − 1)/√q.
-96. [L] Braid: (σ₁σ₂)³ = (σ₁σ₂σ₁)² is central and nontrivial in B₃; lcm(3, 143) = 429.
+96. [done: `SmallClosures.braid_full_twist`, `full_twist_central`, `full_twist_ne_one` (image −I in SL₂(ℤ), `full_twist_to_SL2`), `lcm_429`] Braid: (σ₁σ₂)³ = (σ₁σ₂σ₁)² is central and nontrivial in B₃; lcm(3, 143) = 429.
 97. [done in part: `Phi.i97`, `i97_flip`] Mode gas: Z_p(1/x) − H = Tr[x(xI − B)⁻¹] − H = Σuλ/(1 − uλ) = Tr[B(βI − B)⁻¹] at β = 1/u; the photon pole at u = 1/3; x_q(s) = q^s + q^{1−s} gives u = 1/(q + 1) at s = 1 and 2√q at s = ½.
 98. [L] Ollivier curvature on 3-regular graphs lies in (1/3)ℤ with |κ| ≤ 2/3; Theorem C: the exact values on the 19 edges of B₂(167).
 99. [done: `Spectrum167.stationary`] Stationary measure of B/3: π ∝ 1/w = (3, 6, …, 6, 2, 6, 6, 6)/83; conductances symmetric.
@@ -192,18 +198,18 @@ Each item: the identity, where the chapter has it, and what it is used for there
 124. [done: `HeckeLadder.golden_hecke_table` (47: a = 7, b = 0; 19: a = 2, b = 4)] a₄₇ = 7 at 167, norm 49; a₁₉ = 2√5, norm −20. §4.5.2c and the fence-post list of §4.7.1.
 125. [done: `Phi.i125`] cot(θ/2) = φ at cos θ = 1/√5: odds p₀/p₁ = φ², p₀p₁ = 1/5, sin²θ = 4/5, bias 2 log φ. §4.5.2d: the cell's extremality direction is the golden Bloch direction and its Gibbs bias is the height rung 2 log φ.
 126. [done: `Phi.i126`] cot(θ/2) = 2 cos(π/n) gives Beraha odds 4cos²(π/n): n = 12 at the magic angle (odds 2 + √3), n = 5 at the golden direction (odds φ²). §4.5.2d.
-127. [L] The dephased entropies in closed form: S_[111] = ½ log 6 − (1/(2√3)) log(2 + √3), S_golden = ½ log 5 − (1/√5) log φ. §4.5.2d.
+127. [done: `SmallClosures.binary_entropy_split`, `entropy_111`, `entropy_golden`] The dephased entropies in closed form: S_[111] = ½ log 6 − (1/(2√3)) log(2 + √3), S_golden = ½ log 5 − (1/√5) log φ. §4.5.2d.
 128. [done: `Phi.i128`] The jitterbug contact switch at t² + t − 1 = 0, t = 1/φ [done: `contact_switch`]; the twist cos²θ(φ) = cos²θ(1/φ) = (7 + 3√5)/16 [done at φ: `twist_at_phi`]; cos²θ₀(1/φ) = 5/8. §4.3.2.
 129. [L] The icosahedron's projected norms 7 + 8φ and 11 + 16φ; the octahedron's 2 + φ. §4.3.3c: the cuboctahedron alone touches both shells.
 130. [done: with 61, `H4Items.rung_operator` (inner shell to outer: physical ×φ, internal ×ψ)] M_φ = φP∥ + ψP⊥: M_φ² = M_φ + I and charpoly(−M_φ) = (x² + x − 1)⁴; it maps the inner shell onto the outer. §4.5.2c, the icosian rung operator (needs R in Lean).
 131. [tree: `Dec30/TwinLink/CoxeterThirty`, `Nov01/E8Arithmetic.goldE8_eq_vendored`] M = C⁶ + C⁻⁶ on E₈ has eigenvalues 2cos(2π/5) = 1/φ and 2cos(4π/5) = −φ. §4.1.4c.
 132. [done: `Cascade.folded_coxeter` against Mathlib's `cyclotomic 30`] The folded Coxeter factors q₊ = x⁴ − φ⁻¹(x³ + x² + x) + 1, q₋ = x⁴ + φ(x³ + x² + x) + 1 with q₊q₋ = Φ₃₀. §4.1.9.
-133. [L] The golden block's Hashimoto quadratics: X² + X + 2 (trace −1 against q = 2), discriminant −7; the two-mode local determinant 1 + u + 3u² + 2u³ + 4u⁴ [done: `golden_chemical_factor`]. Seam receipt 87 and §4.7.3.
+133. [done: `SmallClosures.golden_frobenius` (trace −1, X² + X + 2, discriminant −7, norm 2, the quartic)] The golden block's Hashimoto quadratics: X² + X + 2 (trace −1 against q = 2), discriminant −7; the two-mode local determinant 1 + u + 3u² + 2u³ + 4u⁴ [done: `golden_chemical_factor`]. Seam receipt 87 and §4.7.3.
 134. [done: `GoldenCore.golden_energy_two`, `golden_energy_four` (7, 27)] The golden pair's energies: (3 − 1/φ) + (3 + φ) = 7 and (3 − 1/φ)² + (3 + φ)² = 27 [done: `GoldenCore`]. §4.5.6 point 5.
 135. [done: `Cascade.norm_sum_27`, `norm_sum_ward`, `goldBlock_golden`] T₄ = −1 − B on the golden plane, and (3 − M)² + (4 + M)² = 27 for M² + M − 1 = 0, against the Ward-correct (3 − M)² + (8 + M)² = 75 + 8M. §4.1.8b.
 136. [done: `Phi.i136`] F₁₂ = 144 = 12², the only nontrivial Fibonacci square n² = F_n (tree: `fib_squares_upto_vendored`); L₈ = φ⁸ + ψ⁸ = 47. §4.3.3 (shells 24 = 2·12, 144) and the thermal depth 47.
 137. [done: `Cascade.fibonacci_hopping`] The Fibonacci hopping T = [[0, 1], [1, 1]] has eigenvalues φ and −1/φ; T = −M_g. §4.5.7 (the induced hopping on the active cells).
-138. [L] The two exchange times in the Fricke Dirac model have ratio φ² (from the two channels λ = φ, −1/φ). §4.5.7.
+138. [done: `SmallClosures.exchange_ratio` (t = π/(2|λ|) on λ = φ, −1/φ)] The two exchange times in the Fricke Dirac model have ratio φ² (from the two channels λ = φ, −1/φ). §4.5.7.
 139. [L] The ergosurface split at A = φ^{−1/2}: T_S = 4π/φ and δ = 2π/φ², closing by 1/φ + 1/φ² = 1. §4.1.5 (registered candidate).
 140. [done: `Phi.i140`] SU(2)₃ quantum dimensions 1, φ, φ, 1 (φ = 2cos(π/5)); Fibonacci fusion ε × ε = 1 + ε; D² = 1 + φ² = φ√5. §4.1.4d.
 141. [done: `Phi.i141`] The Pentagon: 2cos(72°) = 1/φ, 2cos(144°) = −φ; the pentagon-hexagon mismatch 72° − 60° = 12° and 360°/12° = 30 = h(E₈). §4.3.7.
@@ -216,7 +222,7 @@ Each item: the identity, where the chapter has it, and what it is used for there
 145. [done: `Network167b.fricke_traces`, `fricke_sums`, new certificate `c349` with `c349_good`; VERY IMPORTANT (Tom)] With the tree's Frobenius convention the sums are **28 on +1 and −14 on −1, total 14**; the chapter prints 42 and −28 with the same total, and the chapter's 42 is Σ tr(T₂W) itself (`fricke_sums`: 2 + 7 + 3 + 6 + 5 + 6 + 13 = 42) and its −28 is Σ(tr T₂ − tr(T₂W)) = 14 − 42, the −1 sum without the ½; both readings give 14. §4.1.3b: the seven-prime sums of tr T₂ on the two Fricke signs: Σ_{p ∈ {23, 67, 107, 167, 197, 263, 349}} tr(T₂|W=+1) = 42 and tr(T₂|W=−1) = −28, total 14 (needs B₂ at the seven levels; the tree has certificates c23 … c293, check for 349).
 146. [done: `Network167b.golden_eigenvectors`, `golden_vector_entries`; VERY IMPORTANT] Seam (xi): the golden eigenvectors exactly, v_{1/φ} = (0, 0, 0, 0, 1, 0, −1, −1/φ, 1/φ, 0, …, 0) and v_{−φ} = (0, 0, 0, 0, 1, 0, −1, φ, −φ, 0, …, 0) over ℚ(√5), Galois conjugates; the ±φ entries sit on cells 7, 8, the ends of the triangle edge the flow kills (tree: `GoldenPlane.brandt_wave`, `wave`: join).
 147. [L] Seam (xviii): the weight-3/2 Kohnen form of the golden sector vanishes at every discriminant inert at 167 (Kohnen's sign condition with w₁₆₇ = +1) (cited theorem; check the tree's GKZ and Kohnen files).
-148. [L] §4.1.8: the exit amplitude Π_out e^{−z[(3I − B) − ω₁Q₁ − ω₂Q₂]}𝟏 = (z³/3)(ω₁²u + ω₂²v) + O(z⁴) on the cells {3, 5} and {13}, with no ω₁ω₂ term (needs Q₁, Q₂ from receipts 173–180).
+148. [done: `QMatrix.exit_amplitude` (Π_out H𝟏 = Π_out H²𝟏 = 0, Π_out H³𝟏 = −2(ω₁²u + ω₂²v), u = e₃ + e₅, v = e₁₃, no ω₁ω₂; over any commutative ring)] §4.1.8: the exit amplitude Π_out e^{−z[(3I − B) − ω₁Q₁ − ω₂Q₂]}𝟏 = (z³/3)(ω₁²u + ω₂²v) + O(z⁴) on the cells {3, 5} and {13}, with no ω₁ω₂ term (needs Q₁, Q₂ from receipts 173–180).
 149. [done: `Network167b.channel_stress`, positive and Fricke-invariant; VERY IMPORTANT] §4.5.2b: the q = 7 channel stress T_ch = CCᵀ with C = (a b)/3, a = e₂ + e₅ + e₁₀ + e₁₃ + e₁₄, b = e₁ + e₃ + e₁₃ + e₁₄: rank 2, trace 1, diagonal (1/9)(0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 2, 2), WT_chWᵀ = T_ch.
 150. [L] §4.5.2b: the B₇ ↔ D₄ intertwiner space is one-dimensional with rank-one witnesses; their only common characteristic factor is T − 8 (needs B₇).
 151. [done in part: `Phi.i151` (the norm)] §4.1.8b: the digit vector c* = (1, −2, 16, −8, −97, 113, 35, −26) has norm 24404; the derivative moments g′(1) = 243, g′(−1) = −625.

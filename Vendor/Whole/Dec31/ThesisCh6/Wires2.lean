@@ -4,7 +4,7 @@ import Vendor.Whole.Dec31.ThesisCh4.SmallItems
 import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 
 /-!
-# Thesis chapter 6 (September text, α, speculative): the wires, second batch
+# Thesis chapter 6 (September text, α from the 167 network): the wires, second batch
 
 `dag/plans/2026-12-31_thesis_ch5_ch6_priorities.md` §2, the rest of chapter 6's wires, each on its named tree theorem.
 
@@ -21,6 +21,8 @@ import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 * **The levels** (items 58, 65): `det B₂(349)/det B₂(197) = 48/156 = 4/13` (`ThesisCh4.Signatures.dets`); no golden sector at
   197, 263, 349 (`ThesisCh4.Cascade.lepton_no_golden`): `levels`.
 * **(3, 4, 5)** (item 86): the only integer right triangle with doubled area equal to perimeter (`Cascade.three_four_five`).
+
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
 -/
 
 namespace RH.ThesisCh6.Wires2

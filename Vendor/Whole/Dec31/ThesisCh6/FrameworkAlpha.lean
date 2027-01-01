@@ -6,7 +6,7 @@ import Vendor.Whole.Dec31.ThesisCh4.FrameworkJoins
 /-!
 # Tom's thesis Lean for chapter 6 (`Framework/Alpha`), joined to the tree
 
-**Speculative: α work (Tom 2026-12-29).** Tom, 2026-12-31: "why are we doing certs vs. joining in lean"; "the agent who read it
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Tom, 2026-12-31: "why are we doing certs vs. joining in lean"; "the agent who read it
 to do it". The chapter's own Lean is `thesis_final/lean/Framework/Alpha/*` (checked against `new-physics@df9e46f0c`, the
 September text: the intake copy `intake/raw/thesis_lean_framework/Framework/Alpha` is byte-identical) with
 `Brandt/WalkCountVector.lean`. There its theorems close by `native_decide` or `by sage` (a `sorry`), and its integers are

@@ -1,12 +1,28 @@
 # Thesis chapter 6 (September text, `df9e46f0c`) into Lean: every exact statement and derivation, section by section
 
-**Speculative (α work, Tom 2026-12-29).** Tom, 2026-12-31: "can you launch an agent to do the same thing with chatper 6 3 months ago please"; "why are we doing certs vs. joining in lean".
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). "Speculative" stays only on readings as physics beyond that chain (the [out] rows, the primon-gas naming). Tom, 2026-12-31: "can you launch an agent to do the same thing with chatper 6 3 months ago please"; "why are we doing certs vs. joining in lean".
 Source: `docs/thesis_ch6_alpha_september_2026-09-25.md` (`thesis_final/06_alpha/chapter.md` at `new-physics@df9e46f0c`, 1,796 lines, read whole; private, in `.git/info/exclude`).
 Tom's Lean for it: `intake/raw/thesis_lean_framework/Framework/Alpha/` (10 files, 1,434 lines) and `Framework/Brandt/{BrandtMatrix167, WalkCountVector, WalkCountsToDeterminant}`.
 The tree already holds the chapter's core, written fresh on 12-14: `Vendor/Whole/Dec14/AlphaDigits/AlphaDigits.lean` (`RH.AlphaDigits`, 72 theorems, standard axioms, built), on `Dec14/GapSurvival` (`spec167`, `alphaMap`), with `Dec26/LightCoupling` (`RH.DressedLight`, `RH.OneUnit`) and `Dec29/LightMass` (`RH.LightMass`).
 
 Marks: **[done]** built in `Vendor/Whole/Dec31/ThesisCh6/` with standard axioms (12-31, joins record §674) · **[L]** an exact statement to prove · **[D]** a derivation to prove · **[out]** identification, numerical only, or withdrawn by the chapter itself, so no Lean.
 After each item: **tree:** the built Lean that proves it (joined), or **missing**.
+
+### Found-table, evening pass 12-31 (the open items: searched by concept over `Vendor/`, `Ports/`, Mathlib, `search_tree.sh`)
+
+| item | what it needs | the tree / Mathlib has | verdict |
+|---|---|---|---|
+| 118 | `SL₂(ℤ)^ab ≅ ℤ/12`, `T ↦ 1`, `S ↦ 9` | Mathlib `SpecialLinearGroup.SL2Z_generators` (`closure {S, T} = ⊤`), `Abelianization`; tree `Characters.corner_images` (relations only). No abelianization of SL₂(ℤ) anywhere (`Vendor/Oct31/Dickson` uses `Abelianization` for another group) | fresh: generation + relations give `≤ 12`, the η² character gives `≥ 12` |
+| 119 | `η²(τ+1) = ζ₁₂η²`, `η²(−1/τ) = −iτη²` | Mathlib `ModularForm.eta_comp_eq_csqrt_I_inv` (η(−1/z) = (√i)⁻¹√z η(z)), `eta`, `eta_ne_zero`; tree `Dec29/EraKnot/LogDelta.delta_S` (Δ only); `Dec14/LeechLattice/SP/ModularForms/Eta` (no law) | join Mathlib's S-law by name; T-law fresh (one line on `eta`) |
+| 120, 138 | the six DFT rows of `A` are rows `m ∈ {0,3,4,6,8,9}` of `ρ(S)`; `ρ(S)² = 12·(m ↦ −m)`, `ρ(S)⁴ = 144` | `Characters.mod3_is_character_sum` (the colour rows); Mathlib `geom_sum_eq`, `IsPrimitiveRoot` | fresh (finite Fourier on `ZMod 12`) |
+| 139, 140 | `(ℤ/12, x²/24) = disc A₃ ⊕ disc A₂(−1)`, Gauss sum `√12·e(1/8)`; `q′ = x(x+12)/24`, signature 5 | no discriminant forms in the tree (grep `discForm`, `Weil representation`: none); A₃ Gram matrix nowhere as a discriminant form | fresh (Gram inverses, q-tables, Gauss sum via `ζ₂₄`) |
+| 131 | `ρ(S)v_η = e(−1/8)v_η`, `ρ(T)v_η = e(1/24)v_η`, `v_η = (12/n)`; split 6 + 3 + 2 + 1 | none | fresh (the η line and the four eigenspace dimensions; irreducibility stays open) |
+| 94 | `det A = −2304/3` from the remainder map, resultants `16, 4, 9, 4, 1, 1` | Mathlib `Polynomial.resultant`, `resultant_mul_left/right`, `resultant_X_sub_C_left`; tree `AlphaDigits.det_cornerA` (LU) | fresh: remainder matrix, resultants by Mathlib's lemmas, `A = T·Rem` |
+| 75 | δ ≠ q·(sector occupation) | `Degree16.geometry_degree` (degree 16 at δ = 0), `Algebraic.alpha_is_root`, `Sectors.golden_closed` | join: at the geometry point from `geometry_degree`; at β* the photon sector from the rational root theorem (Mathlib `den_dvd_of_is_root`) and the 10⁻²¹ window |
+| 64, 126, 127 | Satake cosines; `cot(7π/12)`; `ℚ(√3)`, unit `2 + √3` | `PhiIdentities.i126` (odds), `Dec29/DimensionVelocity/Rungs.doppler_four` (2 + √3 as a unit); Mathlib `Pell.IsFundamental` | join + short fresh |
+| 37 | Ollivier quantum `1/(q+1)` | `PhiIdentities.i97` (the cost); Ollivier κ in `Dec29/RicciMirror` is per-edge numerics | open (see item) |
+| 123, 135, 136 | alternative-row det 216; `Pf(A_skew) = −621/16`; mod-n family | none (Mathlib has no Pfaffian) | fresh: a Pfaffian by expansion, LU determinants |
+| 96, 99, 100, 106 | slot placements, the fold/Coxeter energies | `DigitStructure.balanced_iff`, `norm_kernel`, `Digits.corner_kernel`, the tree's `coxE8`/`goldE8` | 96 fresh; 99, 100, 106 done in `ThesisCh6/GoldenEnergies.lean` (01-01) |
 
 ## §6.0 The question
 
@@ -20,7 +36,7 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 5. [L] Every cuspidal eigenvalue of B₂(167) has |λ| ≤ 2√2 (Deligne); the photon λ = 3 is the top pole. **tree:** `RH.GapSurvival.ramanujan_two`, `RH.Thesis.Ramanujan167.brandt167_ramanujan_vendored`, `RH.LightMass.mass_modes`, `RH.GapSurvival.abs_spec167_le`.
 6. [done (wire): `ThesisCh6.Wires.fixed_point`] [L] Existence and uniqueness of the fixed point of the full map. **tree:** `RH.AlphaDigits.fixed_unique` (unique on all of β > 3, from `resolvent_strictAnti`), stronger than the chapter's [135, 138].
 7. [done (wire): `ThesisCh6.Wires.fixed_point`] [L] **The value.** The chapter: "Lean certifies *that* the fixed point exists, Sage certifies *what* the digits are". **tree:** `alpha_fixed_point`, `alpha_theorem`: 137.035999083999997850019 < α⁻¹ < 137.035999083999997850020, kernel-checked, width 10⁻²¹. The chapter's split is closed: the digits are a theorem.
-8. [D] Convergence speed: from β₀ = 137, |β_n − β*| ≤ 0.036·Kⁿ, so three steps give ~5.7 × 10⁻¹³ (15 significant figures). **missing** (Mathlib `ContractingWith.apriori_dist_iterate_fixedPoint_le` on `alphaFull`).
+8. [done: `ThesisCh6.Open.iterate_error` (with the tree's K = 5/1936)] [D] Convergence speed: from β₀ = 137, |β_n − β*| ≤ 0.036·Kⁿ, so three steps give ~5.7 × 10⁻¹³ (15 significant figures). **missing** (Mathlib `ContractingWith.apriori_dist_iterate_fixedPoint_le` on `alphaFull`).
 9. [done: `Alpha.Ch6.lipschitz_denom`, `lipschitz_denom_interval`] [D] The "attractor reading" 132² = (Z_A β₀)² = (12·11)². Content: 132 = 135 − 3, the left end of the chosen interval minus the photon pole; K = 3/(β − 3)² at β = 135. Arithmetic in Tom's `Chapter6.lipschitz_denom`, `contraction_rate`; the reading is [out].
 
 ## §6.1.3 The Banach equation is the lepton equation; s, the depth
@@ -30,7 +46,7 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 12. [L] Hartnoll–Yang occupation: with t = 2^{−s}, x = (1 + 2t²)/t, D_a = 1 − λ_a t + 2t², N_a = (λ_a t − 4t²)/D_a, per mode [N_a + 4t²/(1 + 2t²)]·(1 + 2t²)/(1 − 2t²) = λ_a/(x − λ_a); summed, Z₁₆₇ − H = (Σ N_a + 4Ht²/(1 + 2t²))/((1 − 2t²)/(1 + 2t²)). Checked by hand here: the per-mode identity holds. **missing** (field_simp lemma).
 13. [done (wire): `ThesisCh5.Wires.gap_floor`] [L] The Eisenstein pole is the non-tempered mode: cosh(½ log 2) = 3/(2√2), i.e. arccos(3/(2√2)) = i log √2, chemical potentials (log 2, 0). **tree:** `RH.GapSurvival.floor_two` (1 − 1/cosh η₂ = 1 − 2√2/3, η_q = ½ log q).
 14. [done (wire): `ThesisCh5.Wires.cusp_ihara_circle`] [L] Every cuspidal pole s_a = ½ + iθ_a/log 2 lies on the critical line ⇔ |λ_a| ≤ 2√2. **tree:** `RH.Thesis.Ramanujan167.ihara_root_on_circle_vendored`, `brandt167_ihara_rh_vendored`.
-15. [L] The geometry-only fixed point (δ = 0): 137.031867026725520. **missing** (the window by `AlphaDigits`' `walkTrunc` method with δ = 0; `RH.DressedLight.every_coupling` gives existence and uniqueness).
+15. [done: `ThesisCh6.Open.geometry_fixed_point` (137.0318670267255 < β_geo < 137.0318670267256)] [L] The geometry-only fixed point (δ = 0): 137.031867026725520. **missing** (the window by `AlphaDigits`' `walkTrunc` method with δ = 0; `RH.DressedLight.every_coupling` gives existence and uniqueness).
 16. [out] "temperature" is Hartnoll–Yang's word; s is the depth in bits, the cell has T_H = 0.
 
 ## §6.2.1 The backbone 137 = N_B6 − b
@@ -57,7 +73,7 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 30. [done (wire): `ThesisCh6.Wires2.weyl_ricci`] [L] R(q) = (q² − 3q + 1) + Norm(a_q(f)): R(2) = −2, R(3) = 0, R(5) = 12, R(7) = 34. **tree:** `RH.ThesisCh4.HeckeLadder.weyl_ricci_table`, `ricci_seven_sigma3`.
 31. [done (wire): `ThesisCh6.Wires3.golden_identities`] [L] The Weyl part is T² + T − 1 at T = q − 2. **tree:** `RH.ThesisCh4.Substrate.norm_q_sub_phi_sq`.
 32. [done (wire): `ThesisCh6.Wires2.weyl_ricci`] [L] a₁₁ = 0 for the golden form: a second Ricci-flat point. **tree:** `RH.ThesisCh4.HeckeLadder.golden_hecke_table`.
-33. [L] The Ricci parts at q = 2, 3, 5, 7 sum to σ₁ = 4 (−1 − 1 + 1 + 5). **missing** (one line on `golden_hecke_table`).
+33. [done: `ThesisCh6.Open.ricci_sum`] [L] The Ricci parts at q = 2, 3, 5, 7 sum to σ₁ = 4 (−1 − 1 + 1 + 5). **missing** (one line on `golden_hecke_table`).
 34. [L] Weyl part > 90% of R(q) for 5 ≤ q ≤ 47. **missing** (needs a_q for q ≤ 47; the tree has `brandt167q5 … q97` and the golden table).
 35. [out] EM "exact balance", YM Ricci-flat, gravity 85% conformal, R(7) = σ₃ gives the proton, R(5) = Z_A.
 
@@ -78,10 +94,10 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 42. [done (wire): `ThesisCh6.Wires2.golden_b`] [L] The orbit-a eigenvalues are (−1 ± √5)/2 = 1/φ, −φ, trace −1. **tree:** `RH.AlphaDigits.golden_poly`, `rGolden_eq`; `RH.ThesisCh4.CharPoly.charpoly_roots`.
 43. [done (wire): `ThesisCh5.Wires.cusp_ihara_circle`] [L] The Hashimoto/Ihara lift μ² − λμ + q = 0 of each adjacency eigenvalue. **tree:** `RH.Thesis.Ramanujan167.ihara_root_on_circle_vendored` (in u = 1/μ: 2u² − λu + 1 = 0).
 44. [done (wire): `ThesisCh5.Wires.cusp_gap`, `cusp_ihara_circle`] [D] Deligne ⇒ λ² − 8 ≤ 0 for every cuspidal λ, so the Hashimoto pairs are complex; the chapter's "Δ < 0 forced" for b uses the sector trace −1, i.e. the polynomial X² + X + 2 (item 47). **tree:** item 5.
-45. [L] μ± = (−1 ± i√7)/2, |μ±|² = 2 = q. **missing** (one line).
-46. [L] Δ± = λ±² − 8 on λ = 1/φ, −φ: Δ₊ + Δ₋ = −13, Δ₊Δ₋ = 41 = 16 + 25. Correction: the chapter's closed form for Δ₋, "−(3 − √5)/2 − 3", should read −(3 − √5)/2 − 5 (= −5.382…); its decimals are right. The same 41 is Σ over the 14 cusp eigenvalues of λ² (`RH.LightMass.mass_traces`) and Tr(3I − B) (ch4 item 87): three objects, one value. **missing**.
-47. [L] b = 7 = |disc(X² + X + 2)|, the golden pair's Frobenius polynomial, whose roots are the norm-2 elements of ℤ[(1 + √−7)/2], the two T₂ loops at the D = −7 cell 12 (§6.6.5, receipt 87; ch4 item 19). **tree:** the loops, `SupersingularJ.jss_cm`, `CMCorners` (ch4 item 18); the norm-2 count **missing**.
-48. [L] 41 is the smallest prime ≡ 1 mod 8 that splits in ℚ(√5) (17 is inert). **missing** (decide); its "structural" reading [out].
+45. [done: `ThesisCh6.Open.hashimoto_golden`] [L] μ± = (−1 ± i√7)/2, |μ±|² = 2 = q. **missing** (one line).
+46. [done: `ThesisCh6.Open.delta_pm` (with the Δ₋ correction)] [L] Δ± = λ±² − 8 on λ = 1/φ, −φ: Δ₊ + Δ₋ = −13, Δ₊Δ₋ = 41 = 16 + 25. Correction: the chapter's closed form for Δ₋, "−(3 − √5)/2 − 3", should read −(3 − √5)/2 − 5 (= −5.382…); its decimals are right. The same 41 is Σ over the 14 cusp eigenvalues of λ² (`RH.LightMass.mass_traces`) and Tr(3I − B) (ch4 item 87): three objects, one value. **missing**.
+47. [done: `ThesisCh6.Open.golden_frobenius`] [L] b = 7 = |disc(X² + X + 2)|, the golden pair's Frobenius polynomial, whose roots are the norm-2 elements of ℤ[(1 + √−7)/2], the two T₂ loops at the D = −7 cell 12 (§6.6.5, receipt 87; ch4 item 19). **tree:** the loops, `SupersingularJ.jss_cm`, `CMCorners` (ch4 item 18); the norm-2 count **missing**.
+48. [done: `ThesisCh6.Open.forty_one`] [L] 41 is the smallest prime ≡ 1 mod 8 that splits in ℚ(√5) (17 is inert). **missing** (decide); its "structural" reading [out].
 49. [out] −13 = −N₊, the Atkin–Lehner +1 count (N₊ = 13 is `RH.ThesisCh4.Spectrum167.fricke_plus`); the equality of the two values is numerology.
 50. [out] "graph-RH forces α⁻¹ < 144".
 51. [done: `RH.ThesisCh6.Sectors.cavity_by_sector`, `photon_is_sigma64`, `golden_p6`, `roots_eq_spec`] [D] **The sector split of the cavity (found here).** On the golden roots p₆(λ) = 1 − 2λ (from λ² = 1 − λ: λ⁴ = 2 − 3λ, λ⁶ = 5 − 8λ), so the golden pair contributes 4; the photon contributes p₆(3) = 127 = σ₁(64), the Eisenstein eigenvalue of T₆₄; the twelve orbit-b modes contribute 13. So 144 = Tr T₆₄ = 127 + 4 + 13: Eisenstein σ₁(2⁶) plus Σ a₆₄ over the two newforms. This is what "one polynomial, two evaluations" can mean exactly. **missing** (on `charpoly_roots` and the photon/golden eigenvectors).
@@ -106,12 +122,12 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 61. [done: `Sectors.wild_logDeriv`] [L] Wild term βQ_b′(β)/Q_b(β) − 12. **missing** (on `CharPoly.qb`).
 62. [done: `Sectors.resolvent_137` (0.03187506 < R(137) < 0.03187507)] [L] The three sectors sum to 0.0318751 at β = 137. **missing** (window); at the fixed point the photon/rest split is `RH.LightMass.shares` (for the δ = 1/240 variant of 12-26, not the thesis δ).
 63. [done: `Sectors.golden_places`, `gp_eq`, `gm_eq`] [L] The golden row over the two real places: −φ/(β + φ) and (1/φ)/(β − 1/φ), ratio −φ²(β − 1/φ)/(β + φ) → −φ² (checked here). **missing**.
-64. [L] cos θ₂ = a₂/(2√2) with a₂ = −φ, 1/φ (θ₂/π = 0.6938…, 0.4298… are [out]).
+64. [done: `ThesisCh6.Quick.golden_satake`, `golden_satake_sym`] [L] cos θ₂ = a₂/(2√2) with a₂ = −φ, 1/φ (θ₂/π = 0.6938…, 0.4298… are [out]).
 65. [done (wire): `ThesisCh6.Wires2.levels`] [L] The golden pair divides the charpoly at 167 and at no lepton level: remainders −93T + 59, −392T − 419, −59456T + 36688 at 197, 263, 349. **tree:** `RH.ThesisCh4.Cascade.lepton_no_golden`; the explicit remainders **missing**.
 
 ## §6.3.3 The prime flip-orbits
 
-66. [L] π_d = (1/d)Σ_{e|d} μ(d/e)σ_e = 4, 23, 10, 57, 56, 294, 348, 1633 (checked here to d = 6 from σ). **missing** (decide on `sigma_values`).
+66. [done: `ThesisCh6.Open.prime_orbits` (ch. 5's `prime_orbits_167`)] [L] π_d = (1/d)Σ_{e|d} μ(d/e)σ_e = 4, 23, 10, 57, 56, 294, 348, 1633 (checked here to d = 6 from σ). **missing** (decide on `sigma_values`).
 67. [L] Bowen–Lanford regrouping Σ_k σ_k/β^k = Σ_d dπ_d/(β^d − 1): the resolvent is the Bose occupation of the prime flip-orbit gas at fugacity 1/β. **missing** (general rearrangement lemma).
 68. [out] The shares 92.27% (loops), 7.69% (two-cycles); "α is the off-resonance flip rate".
 
@@ -126,7 +142,7 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 72. [done (wire): `ThesisCh6.Wires.action_minimum`] [L] The action A(ν) = e^ν − (137 + δ)ν − log det(I − e^{−ν}B) = −[−z + log det(zI − B) + (122 + δ) log z], z = e^ν; A′(ν) = 0 is the Banach equation. **tree:** `RH.DressedLight.steps_is_mean`, `RH.OneUnit.coupling_is_minimum` (the fixed point minimises the free energy, bare ≥ 15); this exact A(ν) **missing**.
 73. [done (wire): `ThesisCh6.Wires.digit_system`] [L] 122 = g(−1) = σ₁σ₃ + 1 − H = 137 − H. **tree:** `RH.AlphaDigits.rhs_slots`. Tom: `Chapter6.saddle_shift` (`native_decide`), `DetAForced.rhs_gm1` (`by sage`).
 74. [out] δ as a chemical-potential shift; A″(ν*) = 137.0706 (number).
-75. [L] δ is not q·(sector occupation) for any q ∈ ℚ: δ is rational, each occupation generates ℚ(β*) of degree 16. **missing** (rests on item 110).
+75. [done: `ThesisCh6.Occupation.delta_not_occupation` (at the geometry fixed point, all four sectors, from `Degree16.geometry_degree`); at α⁻¹ itself `delta_not_occupation_alpha`, `alpha_irrational` (photon and total sectors; golden and wild at α⁻¹ need deg α⁻¹ > 4, open)] [L] δ is not q·(sector occupation) for any q ∈ ℚ: δ is rational, each occupation generates ℚ(β*) of degree 16. **missing** (rests on item 110).
 76. [out] The `algdep`/`lindep` negatives.
 
 ## §6.4.2 The constraint system
@@ -144,23 +160,23 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 87. [out] The rules R1–R3: the chapter's audit says R2 sets g(1) = 2⁵ before checking it and R3 restates it. Withdrawn.
 88. [done (wire): `ThesisCh6.Wires2.route_two`] [L] Route 2: c = (σ₁^{(b)}/2, −σ₁^{(b)}, σ₁², −σ₁σ₁^{(b)}, −(σ₂ + L₈), σ₁σ₃ + 1 − 2e₁σ₁, S·b, −σ₁^{(b)}(e₁σ₁ + 1)) with σ₁^{(b)} = 2, e₁ = 3, L₈ = 47 read off the matrix. **tree:** `RH.AlphaDigits.route_two`, `sigma1b_eq`, `L8_eq`. Tom: `ConstraintMatrixStructure.ck_from_walk_polynomials` (`decide` on literals).
 89. [done: `RH.ThesisCh6.Digits.corner_kernel`, `cornerA_kerVec`, `kernel_moments`] [L] Corner kernel: the integer variations keeping the six corner values are Δg = zQ(z)(a + bz), Q = (z⁴ − 1)(z² + z + 1) = Φ₁Φ₂Φ₃Φ₄, with Δg′(1) = 12(a + b), Δg′(−1) = 4(a − b) (checked here); the derivative rows close it (receipt 101 (f)). **missing**.
-90. [L] Balanced digits −120 ≤ c_k < 120 with the six corners: 7,645 solutions, all of sum 32; six of norm² 24404; (a, b) = (12, −27) has norm² 21650. **missing** (finite).
-91. [L] 3⁵ and 5⁴ are open-walk counts per start on the 3-regular Brandt graph and the 5-regular icosahedron (B⁵𝟏 = 243𝟏). **tree:** from `RH.AlphaDigits.photon_eigen`; one line **missing**.
+90. [done: `ThesisCh6.DigitStructure.balanced_iff`, `balanced_count` (7,645 by interval lengths), `sum_kernel`, `balanced_norm_24404` (the six listed), `smaller_norm`] [L] Balanced digits −120 ≤ c_k < 120 with the six corners: 7,645 solutions, all of sum 32; six of norm² 24404; (a, b) = (12, −27) has norm² 21650. **missing** (finite).
+91. [done: `ThesisCh6.Open.photon_five`] [L] 3⁵ and 5⁴ are open-walk counts per start on the 3-regular Brandt graph and the 5-regular icosahedron (B⁵𝟏 = 243𝟏). **tree:** from `RH.AlphaDigits.photon_eigen`; one line **missing**.
 92. [done: `Digits.c8_is_depth`] [L] c₅ = −97 and c₈ = −26 = 2n_e − 240 with n_e = 2tr(B₂(197)²) + tr B₂(197) = 107. **missing** (on the tree's certificate `c197`).
 93. [done in part: `Digits.depth_closure` (the two assignments close the kernel; the det 8 and −96 left)] [L] On the corner kernel Δc₅ = a, Δc₈ = b: the two assignments close the kernel; the coefficient-row matrix has det 8, its transformation to A det −96. **missing**.
-94. [L] det A = −2304/3: remainders mod (z − 1)², (z + 1)², z² + 1, z² + z + 1 give det 2304 = 16·4·9·4·1·1, the six pairwise resultants (checked here); the mod-3 conversion gives 3, the order the sign. **missing**.
-95. [L] Smith form of A: diag(1, 1, 1, 1, 2, 2, 8, 24) (product 768). "16 = (tr B)² must not be called tr B² = 50". **missing** (unimodular certificate).
-96. [L] The 56 ordered slot placements of −97, −26: 16 inconsistent, 40 integer, 5 balanced; (5, 8) is the unique minimum of Σc_k² (24404, then 29160, 30524). **missing** (finite); as a principle [out].
+94. [done: `ThesisCh6.Resultants.det_A_from_resultants`, `det_remM` (2304), `res_values` (16, 4, 9, 4, 1, 1, by Mathlib's resultant lemmas), `det_is_resultants`, `remM_eq` (remM = T·A), `det_T` (−3), `remM_col_one/neg/i/omega`; the general CRT-determinant = Π Res theorem not proved] [L] det A = −2304/3: remainders mod (z − 1)², (z + 1)², z² + 1, z² + z + 1 give det 2304 = 16·4·9·4·1·1, the six pairwise resultants (checked here); the mod-3 conversion gives 3, the order the sign. **missing**.
+95. [done: `ThesisCh6.DigitStructure.smith_form`, `integer_solution_iff`] [L] Smith form of A: diag(1, 1, 1, 1, 2, 2, 8, 24) (product 768). "16 = (tr B)² must not be called tr B² = 50". **missing** (unimodular certificate).
+96. [done: `ThesisCh6.Quick.place_iff`, `place_counts` (56 = 16 + 40), `place_balanced` (5), `place_min` (24404 unique, then 29160, 30524)] [L] The 56 ordered slot placements of −97, −26: 16 inconsistent, 40 integer, 5 balanced; (5, 8) is the unique minimum of Σc_k² (24404, then 29160, 30524). **missing** (finite); as a principle [out].
 97. [done (wire): `ThesisCh6.Wires3.golden_e8`] [L] M_R = √5P − φI, P = RᵀR/(5 + √5), and M_C = C⁶ + C⁻⁶ are symmetric with M² + M − I = 0. **tree:** M_C, `Dec30/TwinLink/CoxeterThirty` (goldE8), `Nov01/E8Arithmetic.goldE8_eq_vendored`; M_R **missing** (needs R, ch4 items 46, 130).
 98. [done (wire): `ThesisCh6.Wires2.golden_norms`] [L] (3I − M)² = 10I − 7M, (4I + M)² = 17I + 7M, sum 27I. **tree:** `RH.ThesisCh4.Cascade.norm_sum_27`.
-99. [L] On the 40 slot solutions ‖(3I − M)c‖² has c* as unique minimum: 233722 (fold) and 394092 (Coxeter), next 313570, 450000; the fold's mixed energy selects c* for 0 < t < 919/82. **missing** (finite, needs R, C).
-100. [L] Corner-only control: 7,645 balanced vectors, and neither energy minimises at c*. **missing**.
+99. [done: `ThesisCh6.GoldenEnergies.fold_square_selects` (233722, next 313570), `cox_square_selects` (394092, next 450000), `fold_mixed_selects` (0 < t < 919/82; sharp: `fold_mixed_sharp`), `cox_mixed_selects` (every t > 0); the operators `fold_op`, `chapter_fold` (the chapter's R, M_R rational), `golden_cox` and `cox_conj_tree` (M_C·S = S·goldE8, the tree's `coxE8`); selects c* given the two depth values, without α] On the 40 slot solutions ‖(3I − M)c‖² has c* as unique minimum: 233722 (fold) and 394092 (Coxeter), next 313570, 450000; the fold's mixed energy selects c* for 0 < t < 919/82. **missing** (finite, needs R, C).
+100. [done: `ThesisCh6.GoldenEnergies.corner_only_control` (balanced witnesses via `balanced_iff`: fold (4, −23) 200420 < 233722, Coxeter (16, −24) 367676 < 394092, Coxeter conjugate (12, −30) 213588 < 264816, Euclidean `smaller_norm`); the energies are exact quadratics in (a, b): `energy_*`] Corner-only control: 7,645 balanced vectors, and neither energy minimises at c*. **missing**.
 101. [out] The Weil representation admits other invariant forms; symmetry does not choose the metric.
-102. [L] BJ = JM cannot be injective: (B² + B − I)J = 0 and ker(B² + B − I) has dimension 2. **tree:** the kernel dimensions 1, 2, 12 (ch4 item 31, `CharPoly`); the rank lemma **missing**.
-103. [L] The root matrix X (240 × 8): XᵀX = 60I₈; the mirror kernel ‖Rr‖²‖R^σr‖² = 16 pulls back to 960I₈; AX = 28X, the root graph is 56-regular, L = 56I − A has XᵀL²X = 47040I₈. **tree:** the per-root second moment 60 is `RH.ThesisCh8.moments_along_a_root`; the matrix statements **missing** (ch4 item 42).
-104. [L] The 15 × 16 partition's averaging C has CX = 0; its root-adjacency quotient is 4(J − I) ≠ B₂(167). **missing** (ch4 items 42–43).
+102. [done: `ThesisCh6.Open.golden_rank`] [L] BJ = JM cannot be injective: (B² + B − I)J = 0 and ker(B² + B − I) has dimension 2. **tree:** the kernel dimensions 1, 2, 12 (ch4 item 31, `CharPoly`); the rank lemma **missing**.
+103. [done in part: `ThesisCh4.RootGraph.root_field` (XᵀX = 60I, AX = 28X, 56-regular, XᵀL²X = 47040I, structural), `ThesisCh4.FoldShells.mirror_kernel` (‖Rr‖²‖R^σr‖² = 16 on every root, Moxness's fold); the pullback Xᵀdiag(k)X = 960I is then 16·60, not stated as one matrix theorem] [L] The root matrix X (240 × 8): XᵀX = 60I₈; the mirror kernel ‖Rr‖²‖R^σr‖² = 16 pulls back to 960I₈; AX = 28X, the root graph is 56-regular, L = 56I − A has XᵀL²X = 47040I₈. **tree:** the per-root second moment 60 is `RH.ThesisCh8.moments_along_a_root`; the matrix statements **missing** (ch4 item 42).
+104. [done: `ThesisCh4.RootGraph.block_average_kills_field` (CX = 0), `block_quotient` (CAZ = 4(J − I)), `partition`] [L] The 15 × 16 partition's averaging C has CX = 0; its root-adjacency quotient is 4(J − I) ≠ B₂(167). **missing** (ch4 items 42–43).
 105. [done (wire): `ThesisCh6.Wires2.golden_norms`] [L] T₄ = B² − 2I has row sum 7; 7I − T₄ on the golden plane is 8I + M; (3I − M)² + (8I + M)² = 75I + 8M. **tree:** `RH.ThesisCh4.Spectrum167.T4_photon`, `T4_golden`, `RH.ThesisCh4.Cascade.norm_sum_ward`.
-106. [L] The Ward pair still selects c* in both realisations. **missing** (finite).
+106. [done: `ThesisCh6.GoldenEnergies.ward_selects` (75I + 8M: 1842092, next 2132072; 1658812, next 1972216), `squares`] The Ward pair still selects c* in both realisations. **missing** (finite).
 107. [out] "What both routes establish": two conditional variational constructions sharing inputs, by the chapter's own statement.
 
 ## §6.4.3 The digit vector is an E₈ vector
@@ -170,7 +186,7 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 
 ## §6.4.4–6.4.5 Calibration and fitting
 
-110. [D] Sensitivity ∂β*/∂c_k = 240^{−k}/(1 − R′(β*)): a unit in c₄ moves β* by 0.01435 of the 2018 error bar, in c₅ by 5.979 × 10⁻⁵. **missing** (implicit-function step on `alphaFull`); purpose [out].
+110. [done: `ThesisCh6.Open.shift_bounds`, `full_minus_geometry` (exact Lipschitz form: Δβ = Δδ within 1/(1 ± 5/1936); per digit through `delta_eq_gval`)] [D] Sensitivity ∂β*/∂c_k = 240^{−k}/(1 − R′(β*)): a unit in c₄ moves β* by 0.01435 of the 2018 error bar, in c₅ by 5.979 × 10⁻⁵. **missing** (implicit-function step on `alphaFull`); purpose [out].
 111. [out] The CODATA 2018 target, the 7,645-vector family where only c* meets the α interval (selection by it would use α); "uniqueness does not rule out input selection".
 
 ## §6.4.6 The eight evaluation points
@@ -181,32 +197,32 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 115. [out] The three primon-gas channels; "(3, 4, 5) indexes its own density of states"; "resolves Weakness #3"; the Maaß ladder and De Clerck–Hartnoll–Yang analogy.
 116. [L] E₁₉₇ has rank 1, root number −1, generator (1 : 0 : 1), modular degree 10; BSD holds (ratio 1 to 9.3 × 10⁻¹⁷). **tree:** rank = order of vanishing for every curve over ℚ, `RH.DensityFunctional.weakBSD_rat`, `order_curveL_eq_finrank`; the curve's own data **missing**; the decimals [out].
 117. [L] Heegner multiples n_D on E₁₉₇ at split |D| ≤ 100 (1 at −7, −19, −23, −24, −43, −47; 2 at −39, −40, −51, −59; 3 at −83; 0 at −15, −55, −88 exactly where L(E ⊗ χ_D, 1) = 0); Gross–Zagier with κ = deg φ/2 = 5 (κ = 1 on 37a1). Cited theorem + computation; **missing**. The `algdep` negatives and the A_f polarisation caveat are [out].
-118. [done in part: `Characters.corner_images` (the images satisfy the relations; the isomorphism left)] [L] SL₂(ℤ)^ab ≅ ℤ/12 with T ↦ 1, S ↦ 9, ST ↦ 10, (ST)² ↦ 8, −1 ↦ 6; SL₂(ℤ) = ℤ/4 *_{ℤ/2} ℤ/6 (Serre, Trees I.4.2). **missing** (Mathlib has the S, T generation, not the abelianization).
-119. [L] η²(τ + 1) = ζ₁₂η²(τ), η²(−1/τ) = −iτη²(τ): the character of η² is the ℤ/12. **tree:** η itself in `Vendor/Whole/Dec14/LeechLattice/SP/ModularForms/Eta.lean` (product, non-vanishing, log-derivative); the transformation law **missing** there (check `Dec25/SymSqEntire/Shimura/ThetaMultiplier`).
-120. [done in part: `Characters.mod3_is_character_sum`, `trivial_on_S`, `trivial_on_rho`] [L] The rows of A are characters χ_m(k) = ζ₁₂^{mk}: g(±1), Re/Im g(i) ↔ m ∈ {0, 3, 6, 9} (image of ⟨S⟩, trivial on ⟨(ST)²⟩); the mod-3 rows ↔ m ∈ {0, 4, 8} (trivial on Stab(i)); g′(±1) confluent at m ∈ {0, 6}. **missing**.
+118. [done: `ThesisCh6.EtaCharacter.abelianization_SL2Z` (≃* Multiplicative (ZMod 12), T ↦ 1, S ↦ 9, ST ↦ 10, (ST)² ↦ 8, −1 ↦ 6), `card_abelianization`, `orderOf_T`, `etaAb_injective`; Serre's amalgam not proved] [done in part: `Characters.corner_images` (the images satisfy the relations; the isomorphism left)] [L] SL₂(ℤ)^ab ≅ ℤ/12 with T ↦ 1, S ↦ 9, ST ↦ 10, (ST)² ↦ 8, −1 ↦ 6; SL₂(ℤ) = ℤ/4 *_{ℤ/2} ℤ/6 (Serre, Trees I.4.2). **missing** (Mathlib has the S, T generation, not the abelianization).
+119. [done: `ThesisCh6.EtaCharacter.eta2_T`, `eta2_S` (joined: Mathlib `eta_comp_eq_csqrt_I_inv`), `slash_eq`, `etaChar`, `etaChar_T`, `etaChar_S`, `etaChar_values`] [L] η²(τ + 1) = ζ₁₂η²(τ), η²(−1/τ) = −iτη²(τ): the character of η² is the ℤ/12. **tree:** η itself in `Vendor/Whole/Dec14/LeechLattice/SP/ModularForms/Eta.lean` (product, non-vanishing, log-derivative); the transformation law **missing** there (check `Dec25/SymSqEntire/Shimura/ThetaMultiplier`).
+120. [done: `ThesisCh6.Weil.corner_rows` (the six rows as χ_m, m ∈ {0,6,3,9,4,8}), `derivative_rows`, `chi_is_W_row`] [done in part: `Characters.mod3_is_character_sum`, `trivial_on_S`, `trivial_on_rho`] [L] The rows of A are characters χ_m(k) = ζ₁₂^{mk}: g(±1), Re/Im g(i) ↔ m ∈ {0, 3, 6, 9} (image of ⟨S⟩, trivial on ⟨(ST)²⟩); the mod-3 rows ↔ m ∈ {0, 4, 8} (trivial on Stab(i)); g′(±1) confluent at m ∈ {0, 6}. **missing**.
 121. [done: `Characters.reflection_is_wick_sq`] [L] The digit reflection c_k ↦ (−1)^k c_k is m ↦ m + 6 (the centre −1 = S²); the Wick map c_k ↦ i^k c_k is m ↦ m + 3 (S); the reflection is the Wick map squared. **missing**.
 122. [done: `Characters.trivial_on_S`, `centre_in_time_corner`] [L] The characters of ℤ/12 trivial on Stab(i) form ℤ/3, not ℤ/6, because −1 ∈ Stab(i): "why mod 3, not mod 6". **missing**.
-123. [L] Alternative rows: χ₂ in place of the derivatives gives det 216. **missing**.
+123. [done: `ThesisCh6.Quick.alt_rows_det` (216), `altZ_det` (1152)] [L] Alternative rows: χ₂ in place of the derivatives gives det 216. **missing**.
 124. [out] Stab(i) as the time torus, Stab(ρ) ⊃ ℤ/3 as the isotropy S₃; Z_A = 12 = |SL₂(ℤ)^ab|, 24 = |Mp₂(ℤ)^ab|.
-125. [done (wire): `ThesisCh6.Wires3.golden_identities`] [L] The [111] odds (1 + 1/√3)/(1 − 1/√3) = 2 + √3 = cot(π/12) = cot(π/3 − π/4), with cos θ₁₁₁ = 1/√3 = cot(π/3), cot(π/4) = 1. **tree:** the odds, `RH.ThesisCh4.Phi.i126`; the cot form **missing**.
-126. [L] cot(7π/12) = −(2 − √3) = −1/(2 + √3), numerator 7 = b. **missing**.
-127. [L] disc ℚ(√3) = 12, fundamental unit 2 + √3. **missing**. The coincidence 12 = Z_A is [out].
+125. [done (cot form): `ThesisCh6.Quick.cot_pi_div_12`] [done (wire): `ThesisCh6.Wires3.golden_identities`] [L] The [111] odds (1 + 1/√3)/(1 − 1/√3) = 2 + √3 = cot(π/12) = cot(π/3 − π/4), with cos θ₁₁₁ = 1/√3 = cot(π/3), cot(π/4) = 1. **tree:** the odds, `RH.ThesisCh4.Phi.i126`; the cot form **missing**.
+126. [done: `ThesisCh6.Quick.cot_seven_pi_div_12`] [L] cot(7π/12) = −(2 − √3) = −1/(2 + √3), numerator 7 = b. **missing**.
+127. [done: `ThesisCh6.Quick.fundamental_two_sqrt3`, `pell_three`, `no_neg_pell`, `units_sqrt3`, `disc_sqrt3` (maximality of ℤ[√3] not proved)] [L] disc ℚ(√3) = 12, fundamental unit 2 + √3. **missing**. The coincidence 12 = Z_A is [out].
 128. [out] No g(ζ₁₂^m) equals ±(2 ± √3); no integer relation between log(2 + √3) and log φ below height 1.8 × 10¹⁹.
 129. [done: `Digits.table_cells`, `rows_are_margins`, `margins`] [L] The 4 × 3 table k ↦ (k mod 4, k mod 3) with holes at (0,0), (1,0), (2,1), (3,2); row sums R = (−34, −96, 111, 51), column sums C = (129, 28, −125); g(1) = ΣR = 32, g(−1) = R₀ − R₁ + R₂ − R₃ = 122, g(i) = (R₀ − R₂) + i(R₁ − R₃) = −145 − 147i, C₁ = 28, C₂ = −125 (checked here). **missing** (decide).
 130. [out] R₀ = −σ₃, C₁ = σ₁b, C₂ = −S³ "named"; R₁, R₂, R₃, C₀ unnamed (data).
-131. [L] The Weil representation on ℂ[ℤ/12] splits under the two negations into irreducibles of dimensions 6, 3, 2, 1; the line is v_η = (12/n), on which ρ(S), ρ(T) act by e(−1/8), e(1/24): Dedekind η's multiplier. **missing**.
+131. [done in part: `ThesisCh6.Weil.eta_line` (the (−,−) piece is ℂ·v_η), `T_on_eta`, `W_on_eta` (Wv_η = √12·v_η), `W_units`, `q_units`, `negations`, `orbits` (dims 6, 3, 2, 1 by orbit count); irreducibility of the 6, 3, 2 pieces open] [L] The Weil representation on ℂ[ℤ/12] splits under the two negations into irreducibles of dimensions 6, 3, 2, 1; the line is v_η = (12/n), on which ρ(S), ρ(T) act by e(−1/8), e(1/24): Dedekind η's multiplier. **missing**.
 132. [L] Euler's pentagonal identity η = θ_{6,1} − θ_{6,5}. **tree:** Mathlib `Mathlib/Combinatorics/Enumerative/Pentagonal/PowerSeries` (`PowerSeries.coeff_prod_one_sub_X_pow_eventually_eq`), used in `Dec24/LehmerClasses/TauTwentyThree`; the θ_{6,k} form **missing**.
 133. [done in part: `Digits.eta_functional` (the functional and 63 = u·rhs; the four piece norms left)] [L] c along the four pieces: norms 57629/4, 18345/4, 17673/4, 3969/4 (sum 24404); ⟨c, v_η⟩ = c₁ − c₅ − c₇ = 63 = u·rhs with u = (1/8, −7/8, −1/6, −1/4, −1/4, −1/4, 2/3, 1/3). **missing**.
 134. [out] 63 for α, −63 for the pion across the sixteen particles; the four negatives (Θ_c/η, the off-axis g(ζ₁₂^m), the corner cells' Brandt theta, the η functional is no constraint).
 
 ## §6.4.7 The Pfaffian family
 
-135. [L] A_skew = (A − Aᵀ)/2 is non-degenerate with Pf = −621/16 (det A_skew = (621/16)²). **missing**. Tom: `ConstraintMatrixStructure.pfaffian_family` is the factor arithmetic only (`decide`).
-136. [L] The mod-n family: with mod-n rows in place of mod-3, det A = −1024 and Pf numerator 417 at n = 6, det −256 and 45 at n = 7. **missing** (the chapter does not define the mod-n rows exactly; take them from receipt 05).
+135. [done: `ThesisCh6.Quick.pfaffian_A` (Pf(A − Aᵀ) = −621), `det_skew_A` (621²), `pfaff`, `pfaff_two`] [L] A_skew = (A − Aᵀ)/2 is non-degenerate with Pf = −621/16 (det A_skew = (621/16)²). **missing**. Tom: `ConstraintMatrixStructure.pfaffian_family` is the factor arithmetic only (`decide`).
+136. [done: `ThesisCh6.Quick.mod_six` (det −1024, Pf −834/16 = −417/8), `mod_seven` (det −256, Pf −45), `Amod`, `Amod_three`] [L] The mod-n family: with mod-n rows in place of mod-3, det A = −1024 and Pf numerator 417 at n = 6, det −256 and 45 at n = 7. **missing** (the chapter does not define the mod-n rows exactly; take them from receipt 05).
 137. [out] 621 = 27·23 = n_c³H(263), 417 = 3·139, 45 = 3·15; the Σ|Pf|² mod 167 table (3, 54, 43, 139, 102, 143); the Schimmrigk period reading; the symplectic reading (falsified by the chapter: A is not skew).
-138. [L] ρ(S) for b(x, y) = xy/12: the six DFT rows of A are rows m ∈ {0, 3, 4, 6, 8, 9} of ρ(S) on slots 1…8; ρ(S)² = 12·(m ↦ −m), ρ(S)⁴ = 144 (unnormalised). **missing**.
-139. [L] (ℤ/12, x²/24) = disc(A₃) ⊕ disc(A₂(−1)): ℤ/4 = ⟨3⟩ with q = 0, 3/8, 1/2, 3/8; ℤ/3 = ⟨4⟩ with q = 0, 2/3, 2/3; b(3, 4) = 1; Gauss sum |G|² = 12, argument 2π/8, signature 1 mod 8 (values checked here). **missing**.
-140. [L] The other refinement q′(x) = x(x + 12)/24 is disc(⟨−4⟩ ⊕ A₂(−1)), signature 5 mod 8: the rows do not choose; the Jacobi index does. **missing**.
+138. [done: `ThesisCh6.Weil.W_sq` (W² = 12·(m ↦ −m)), `W_four` (W⁴ = 144), `sum_e12_mul`, `chi_is_W_row`] [L] ρ(S) for b(x, y) = xy/12: the six DFT rows of A are rows m ∈ {0, 3, 4, 6, 8, 9} of ρ(S) on slots 1…8; ρ(S)² = 12·(m ↦ −m), ρ(S)⁴ = 144 (unnormalised). **missing**.
+139. [done: `ThesisCh6.Weil.q_splits`, `A3_data`, `A2m_data`, `crt_bijective`, `q_values`, `q_well_defined`, `q_bilinear`, `gauss_sum` (G = √6(1 + i), |G|² = 12)] [L] (ℤ/12, x²/24) = disc(A₃) ⊕ disc(A₂(−1)): ℤ/4 = ⟨3⟩ with q = 0, 3/8, 1/2, 3/8; ℤ/3 = ⟨4⟩ with q = 0, 2/3, 2/3; b(3, 4) = 1; Gauss sum |G|² = 12, argument 2π/8, signature 1 mod 8 (values checked here). **missing**.
+140. [done: `ThesisCh6.Weil.q'_splits`, `q'_well_defined`, `q'_bilinear`, `gauss_sum'` (−√6(1 + i) = √12·e(5/8))] [L] The other refinement q′(x) = x(x + 12)/24 is disc(⟨−4⟩ ⊕ A₂(−1)), signature 5 mod 8: the rows do not choose; the Jacobi index does. **missing**.
 141. [out] "The constraint matrix of α is the S-matrix of the substrate's discriminant form"; the per-particle right sides have no corner regularity (gcd 1).
 
 ## §6.5 The closure
@@ -251,11 +267,11 @@ After each item: **tree:** the built Lean that proves it (joined), or **missing*
 164. [out] Digits 4–8 are below CODATA precision ("forced predictions"); the Cs/Rb tension.
 165. [done in part: `Alpha.pion_gminus1` (c₈ = the pion's g(−1))] [L] c₇ = 35 = S·b; c₈ = −26 = the pion's g(−1) (pion digits (32, −51, −116, 20, 13, −69, 82, 85): checked here). **missing**. Tom: `CapstoneRHS.pionDigits`.
 166. [done in part: `Alpha.Ch6.D4_167_eq_roots_E8` (at 167; the other levels left)] [L] D₄(167) = 6σ₂ − 4H = 240 and D₄ + 8 = 248, and D₄(p) ≠ 240 at the other framework levels. **missing** (one line at 167 on `sigma_values`, `classH_eq`; the other levels on the certificates `c23 … c349`). Tom: `Chapter6.D4_167_eq_roots_E8` (`native_decide`).
-167. [L] ζ(−7)⁻¹ = 240 (ζ(−7) = −B₈/8 = 1/240). **missing**; joins to Mathlib `riemannZeta_neg_nat_eq_bernoulli`.
+167. [done: `ThesisCh6.Open.zeta_minus_seven` (`ZetaLadder`)] [L] ζ(−7)⁻¹ = 240 (ζ(−7) = −B₈/8 = 1/240). **missing**; joins to Mathlib `riemannZeta_neg_nat_eq_bernoulli`.
 168. [L] The falsified readings: δ ≠ Tr[M(240I − M)⁻¹] (e₂ = 3/2 ∉ ℤ); |c∥|²/|c⊥|² = 7.22 is no φ-power. **missing** (the second needs R); [out] as readings.
 169. [out] Seven margins and two moments stay underived: R = (−34, −96, 111, 51), C = (129, 28, −125), g′(±1) = (243, −625).
-170. [done in part: `RH.ThesisCh6.Algebraic.alpha_is_root`, `root_of_fixed`, `delta_denominator` (irreducibility, interlacing left)] [L] α⁻¹ is algebraic of degree 16: (β − 122 − δ)P(β) = βP′(β) clears to an irreducible integer polynomial with leading coefficient 240⁸/2 = 5503765708800000000; α⁻¹ is its largest real root and the other fifteen real roots interlace the spectrum of B₂(167) ("Banach uniqueness read algebraically"). **tree:** the interlacing follows from `RH.OneUnit.one_unit` ((bare − 15)/β + Σ1/(β − λ_i) = 1, one root in each gap); the polynomial and its irreducibility **missing**.
-171. [done in part: `Algebraic.F0Z_eq`, `F0Z_monic`, `F0Z_natDegree`, `F0Z_coeffs`, `geometry_isIntegral` (irreducibility left)] [L] At δ = 0 the polynomial is monic, z¹⁶ − 141z¹⁵ + 527z¹⁴ + … + 138336z² − 39825z − 3294, irreducible, so 137.031867026725520 is an algebraic integer; −3294 = −122·27 = −(137 − H)|det B₂(167)|, −141 = −(122 + σ₁ + H) (both checked here). **missing** (coefficients from `charpoly_eq`; irreducibility by a mod-p certificate).
+170. [done: irreducible, `ThesisCh6.Degree16.F0Z_irreducible` (mod 167, Rabin, `RH.DedekindGalois.irreducible_of_frob`)] [done in part: `RH.ThesisCh6.Algebraic.alpha_is_root`, `root_of_fixed`, `delta_denominator`; interlacing `ThesisCh6.InterlaceAlpha` (for every c = 122 + δ > 0) (irreducibility left)] [L] α⁻¹ is algebraic of degree 16: (β − 122 − δ)P(β) = βP′(β) clears to an irreducible integer polynomial with leading coefficient 240⁸/2 = 5503765708800000000; α⁻¹ is its largest real root and the other fifteen real roots interlace the spectrum of B₂(167) ("Banach uniqueness read algebraically"). **tree:** the interlacing follows from `RH.OneUnit.one_unit` ((bare − 15)/β + Σ1/(β − λ_i) = 1, one root in each gap); the polynomial and its irreducibility **missing**.
+171. [done: `ThesisCh6.Degree16.F0Z_irreducible`, `geometry_degree` (minpoly = F₀, degree 16)] [done in part: `Algebraic.F0Z_eq`, `F0Z_monic`, `F0Z_natDegree`, `F0Z_coeffs`, `geometry_isIntegral`; **interlacing done**: `ThesisCh6.InterlaceAlpha.alpha_interlace`, `alpha_root_above`, `no_root_below`, on the level-free `Interlace.root_between`, `root_above`, with the simple spectrum `spec_injective`, `spec_ne_zero` (irreducibility left)] [L] At δ = 0 the polynomial is monic, z¹⁶ − 141z¹⁵ + 527z¹⁴ + … + 138336z² − 39825z − 3294, irreducible, so 137.031867026725520 is an algebraic integer; −3294 = −122·27 = −(137 − H)|det B₂(167)|, −141 = −(122 + σ₁ + H) (both checked here). **missing** (coefficients from `charpoly_eq`; irreducibility by a mod-p certificate).
 
 ## §6.11 Lean formalisation
 

@@ -19281,3 +19281,99 @@ Searched first, and joined by name: the real spectrum `RH.GapSurvival.spec167` w
 Corrections: the saddle's Taylor coefficients are not the walk counts (those are the coefficients of `Tr(1 − tB + 2t²)⁻¹`); the chirality quantum is `½` (ch. 5); `|λ| ≤ 3`, not `2√2`, for all fifteen; the Banach rate is `3/β`; `K = 1/5808` is arithmetic, the map's bound is `5/1936`; eigenvalue sign ≠ Fricke sign; the signature is chosen by `γ⁰`, not the block determinants; `A²`'s vertices 1, 2 are not enhanced; `F₁₂B^kF₁₂` is not defined as written.
 
 **What it teaches.** The chapter's action is a concave function of the coupling on the whole range `z > 3` the spectrum allows, because every eigenvalue is at most 3; so its one maximum is fixed by the spectrum alone and the Banach iteration of ch. 6 is the way to find it, not an extra principle. What the 122 does is change `det(zI − B)` into `det(I − B/z)`, i.e. the Lagrangian's variable into Ihara's fugacity. LIVE_PROOF §§1–4 unchanged.
+
+## 774. Dedekind's theorem in Lean, `Gal(Q_b) = S₁₂`, and the geometry-only `α` value of degree exactly 16, 2026-12-31
+
+Tom, 2026-12-31: the open items of thesis chapters 4–6 (September text), most important first. Searched first: Mathlib has the Frobenius
+element (`AlgHom.IsArithFrobAt.exists_of_isInvariant`) and Jordan's theorem for a primitive group with a swap
+(`Equiv.Perm.subgroup_eq_top_of_isPreprimitive_of_isSwap_mem`; the prime-cycle version is only `proof_wanted`); neither Mathlib nor the
+tree had Dedekind's theorem or any computation in `𝔽_p[X]/(f)`. Tom's chapter-5 Lean had `Gal(Q_b)` only as a `sage`/`native` literal
+(`QbCoreIdentities:orbit_b_galois_order`). New, `Vendor/Whole/Dec31/DedekindGalois/`:
+- `ListPoly`: polynomials as coefficient lists, products, reduction mod a monic `f` and mod `p`, powers by squaring, each function's meaning
+  proved once for every commutative ring of characteristic `p` at every root of `f` (`ev_red`, `ev_powR`, `root_red`, `frob_ne`); the kernel
+  runs the arithmetic (`decide +kernel`, one declaration per Frobenius link: one 16-link `decide` peaked at 19 GB, split it runs at ~7.5).
+- `Rabin.irreducible_of_frob`: a monic `f ∈ ℤ[X]` of degree `n` whose roots mod `p` all have Frobenius orbit `n` is irreducible mod `p`,
+  over `ℤ` and over `ℚ` (through `AdjoinRoot`, a field with `p^d` elements).
+- `Frobenius.dedekind_frobenius` (**Dedekind's theorem**, the form used): for a monic separable `f` with no repeated root mod `p`, a
+  Frobenius `σ` in the Galois group, the residue field `k = 𝓞_L/𝔔` and an injective reduction `ρ` of the roots with `ρ(σr) = (ρr)^p`.
+- `Cycles`: `sep_of_inv`, `fixed_of_chain`, `card_le_of_roots`, `eq_top_of_cycle_of_swap`.
+- `QbGalois`: `qb_irreducible` (mod 5), `eleven_cycle` (mod 11), `transposition` (mod 13: `[1,1,2,3,5]`, `σ¹⁵` a swap), **`galois_S12`**,
+  `card_galois` (`12!`). Ch. 5 items 79, 84, 85, 96 (part), 164 (at 167): condition C4 of Theorem 1.6.L.
+- `ThesisCh6/Degree16`: `F0Z_irreducible` (mod 167), `geometry_degree` (ch. 6 items 170, 171). `ThesisCh6/DigitStructure`: the Smith form
+  `diag(1, 1, 1, 1, 2, 2, 8, 24)` (95); the balanced corner solutions exactly `−23 ≤ a ≤ 121`, `−94 ≤ b ≤ 112`, `−103 ≤ a + b ≤ 6`, 7,645 by
+  interval lengths, the six of norm 24404 listed on an ellipse (90).
+
+**What it teaches.** The chapter's Galois argument was one prime short and named the wrong obstacle: an 11-cycle fixing a point does not
+exclude `PGL(2, 11)`, `M₁₁`, `M₁₂`, and Jordan's prime-cycle theorem needs `p ≤ n − 3`. The Frobenius at 13 settles it: `[1, 1, 2, 3, 5]`
+to the 15th power is a transposition, and a primitive group with a transposition is symmetric. The matter sector of the 167 network is as
+generic as a degree-12 polynomial can be.
+
+## 775. `α⁻¹` from the 167 network alone: no outside integer left in the α map, 2026-12-31
+
+Tom: "can you find a way to make it unconditional". The Dec 14 `RH.AlphaDigits.alpha_theorem` took `S = 5`, `Z_A = 12`, `240` from outside
+`B₂(167)`. New, `Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean`: `Snet = r² − 4 det G = 5` (the golden discriminant; `S_pythagoras`),
+`Z_A` only as `Z_A² = N_{B₆}`, `baseNet = 6σ₂ − 4σ₀ = 240`; `rhsNet_eq`, `digits_from_network`, `deltaNet_eq`; **`alpha_from_network`**:
+the map built from `B₂(167)` and nothing else has exactly one fixed point above the photon pole, in
+`(137.035999083999997850019, …020)`. No hypothesis. Tom then: "Yes, relabel": the chain is labelled derived; open: the corner table (which
+invariant at which corner functional) and the identification with the measured value (a prediction, digits 4–8 below `10⁻⁹`).
+
+## 776. The corner table across all printed systems: no common rule, and naming slots carries no evidence, 2027-01-01
+
+Tom: "derive the corner table from the network too", "Yes, search all 17". The ten printed digit systems (α, pion, proton, neutron, Z,
+Higgs, muon, tau, the e and μ g−2 arrays) under `cornerA`: α `(32, 122, 243, −625, −145, −147, 28, −125)`, π `(−4, −26, 567, 79, 225, 79,
+134, 47)`, p `(40, 42, 267, −905, 103, 313, −46, 68)`, μ `(−1, 131, 164, −948, 237, 84, −18, 124)`, τ `(−148, −26, −637, −301, 161, 239,
+−165, 154)`, and the rest alike. Tested: the digits against the 167 network's natural sequences (Hecke traces `T₁ … T₁₆`, both newform
+orbits, Brandt traces and theta series): no match; α's formulas at other levels fix `g(1) = 32` for all, μ has `−1`: no common formula; the
+chapter's per-slot vocabulary (about sixty constants, one operation) covers every integer `|n| ≤ 130`, all 42 digits and a random one.
+**What it teaches:** α is the one system with closed-form corner values; a derivation of the table must be a rule fixed in advance that
+predicts a system it was not built from.
+
+## 777. Chapter 6's remaining items: the rows of `A` are `η²`'s character, `det A` from resultants, `α⁻¹` irrational, 2027-01-01
+
+Chapter-6 agent, `ThesisCh6/{EtaCharacter, Weil, Resultants, Occupation, Quick}.lean`. `eta2_T`, `eta2_S`; `abelianization_SL2Z`
+(`SL₂(ℤ)^ab ≃* ℤ/12`, `T ↦ 1, S ↦ 9`), `etaAb_injective`; `Weil.corner_rows` (the corner rows are `χ_m`, `m ∈ {0, 6, 3, 9, 4, 8}`),
+`W_sq`, `q_splits` (`disc A₃ ⊕ disc A₂(−1)`), `gauss_sum` (1 mod 8), `gauss_sum'` (5 mod 8), `eta_line`, `W_on_eta`; `det_A_from_resultants`
+(`2304 = 16·4·9·4·1·1`, `det A = −768`); `Occupation.delta_not_occupation`, `alpha_irrational`; Quick: 64, 96 (the 56 placements, `(5, 8)`
+the minimum), 123, 126, 127, 135 (`Pf = −621`), 136. **What it teaches:** `A` is fixed by `SL₂(ℤ)`: its rows are the characters of its one
+abelian quotient at the two corners of the fundamental domain. Open: 131's irreducibility, the general CRT-resultant theorem, `ℤ[√3]` the
+full ring of integers, 37, 93's dets.
+
+## 778. The `E₈` root graph without enumeration; the golden energies select the digits; `α⁻¹` of degree exactly 16, 2027-01-01
+
+Tom: "we should have those already in the thesis". Chapter-4 agent, `ThesisCh4/{RootGraph, RootGraph2, FoldShells, QMatrix,
+SmallClosures}.lean`, `ThesisCh6/GoldenEnergies.lean`; here `ThesisCh6/DegreeAlpha.lean`.
+- The root field (ch. 4 42): `XᵀX = 60I`, 56-regular, `AX = 28X`, `XᵀL²X = 47040I` from integrality and the second moment
+  (`Leftovers.e8_second_moment`), no 240 × 240 count; 27 common neighbours (51); the 15 frames, `CAZ = 4(J − I)`, `CX = 0` (43, ch. 6 104);
+  the fold normalised (46); `det(3I − C) = 1044`, `det(3I − B − qQ) = 36q²(29q² − 165)` (91), the exit amplitude (148); 96, 127, 133, 138.
+- `GoldenEnergies` (ch. 6 99, 100, 106): on the 40 slot placements of `−97, −26` the golden squares, the mixed energy for exactly
+  `0 < t < 919/82` (sharp) and the Ward pair select `c*` and slots `(5, 8)`; on the corners alone none does (`corner_only_control`).
+- **`DegreeAlpha.alpha_degree`**: `α⁻¹` itself has degree 16 (`γ = D·α⁻¹` a root of a monic `H`, `H(Dx) = D¹⁵·FZ(x)`, irreducible mod 23).
+**What it teaches:** the inputs to the digits are exactly the six corner values; the two depth numbers, network walk counts, are placed by
+the fold. Duplicate: `SL₂(ℤ)^ab ≅ ℤ/12` is in both `ThesisCh4.SL2Abelian.abelianization_equiv` and `ThesisCh6.EtaCharacter`. Open: the Krein
+ladder in `q` (24), the `1/(q + 1)` Ollivier quantum (98 / ch. 6 37), 67, 129.
+
+## 779. Chapter 5's remaining items: real multiplication on the network, prime orbits counted, `det Q = 9`, 2027-01-01
+
+Built by the chapter-5 agent, `Vendor/Whole/Dec31/ThesisCh5/{GoldenSurface, BowenLanford, DiracTriple, Quick, SmallEigenvalue}.lean`,
+axioms standard (`ThesisCh5/Axioms.lean`); found-table and marks in `dag/plans/2026-12-31_thesis_ch5_lean_todo.md`.
+- **Real multiplication** (68, 73, 74, 77; 235): `goldenRep : ℤ[φ] →ₐ M₂(ℤ)` (ω ↦ −B₂ on the golden plane), injective, det = norm;
+  **`golden_commutant`**: every integer matrix commuting with `B₂(167)` and `W` acts on the golden plane by exactly one element of `ℤ[φ]`,
+  all occurring: the maximal order, on the network, no hypothesis. `index_one` (`ℤ[a₂] = ℤ[φ]`). The abelian surface itself is a structure
+  of named statements (`Surface`: Shimura, JL, Atkin–Lehner–Li, Dokchitser, Kolyvagin–Logachev, Heegner, Kohnen); from it `root_number`
+  (`ε = −1` from the tree's `frob_on_golden`), `rank_two`, `sha_finite`, `mordell_weil_golden` (`A_f(ℚ)/tors ≅ ℤ[φ]`, the module step proved
+  on `ThesisCh7.GoldenPID`). Mathlib and the tree have no abelian varieties.
+- **Bowen–Lanford** (139, 140, 224–226): `periodic_eq_orbit_sum` (`#Fix fⁿ = Σ_{d∣n} d π_d`, any map, new), the edge shift counted by
+  `tr Bⁿ`, `prime_orbits_167_counted` (the thesis's `π_d` are prime flip-orbits), the same at 197, 263, 349; **`pencil_newforms`**:
+  `det((1 + 2u²)I − uB) = (1 − u)(1 − 2u)·Π` over the fourteen cusp tones, by `JL167.jl167_charpoly`.
+- **Dirac triple** (259–261): `det_Q = 9`, `rank_Q`, `lip_eq_zero_iff`, `connes_two_eleven` (`√(2/3)`, with the chapter's seminorm as
+  definition), the edge lift (`dirac_lift`, …, `frobenius_lift`).
+- **Quick** (5, 27, 45, 133, 169 in part, 92, 166, 245, 271 in part, 274, 16, 35 in part, 202, 203, 215): the supersingular count at every
+  prime on FLT's `card_eq_of_ssJSet`, `hss_mod_twelve`, `H(p) = 15` exactly at 167, 173, 181 below 400; `geodesic_selection`,
+  `no_golden_geodesic`; `smallest_eigenvalue` (`λ₇ ∈ (−0.069, −0.067)`, within 1.6° of a right angle).
+
+**What it teaches.** The golden sector is not just two eigenvalues: the network's own commutant is `ℤ[φ]`, the maximal order, so the real
+multiplication of the abelian surface is visible on `B₂(167)` before any geometry; and the thesis's prime-orbit numbers are literally counts
+of closed flip-paths, whose zeta is the pencil, which factors over the fourteen newforms.
+
+**Still open.** Item 4 (the quaternion-order Brandt entry), 35 at `j = 0`, 88/90 (the Elser–Sloane matrix), 153 (the R/G/B partition is not
+stated), the rest of 169, 194, 259 (the Hochschild cycle), 260 (seminorm = operator norm), `Stab = SU(3)`, the braid kernel = centre (named).

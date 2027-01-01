@@ -8,6 +8,10 @@ import Vendor.Whole.Dec31.ThesisCh5.DiracKernel
 import Vendor.Whole.Dec31.ThesisCh5.VacuumPrime
 import Vendor.Whole.Dec31.ThesisCh5.FlipOrbits
 import Vendor.Whole.Dec31.ThesisCh5.FrameworkPorts
+import Vendor.Whole.Dec31.ThesisCh5.GoldenSurface
+import Vendor.Whole.Dec31.ThesisCh5.BowenLanford
+import Vendor.Whole.Dec31.ThesisCh5.DiracTriple
+import Vendor.Whole.Dec31.ThesisCh5.SmallEigenvalue
 
 /-! Axioms of chapter 5's main theorems (expected: `propext`, `Classical.choice`, `Quot.sound` only). -/
 
@@ -106,3 +110,55 @@ import Vendor.Whole.Dec31.ThesisCh5.FrameworkPorts
 #print axioms RH.ThesisCh5.Wires3.golden_side
 #print axioms RH.ThesisCh5.Wires3.landau
 #print axioms RH.ThesisCh5.Wires3.alpha_backbones
+
+-- GoldenSurface
+#print axioms RH.ThesisCh5.GoldenSurface.goldenRep_injective
+#print axioms RH.ThesisCh5.GoldenSurface.det_goldenRep
+#print axioms RH.ThesisCh5.GoldenSurface.onGoldenZ_mul
+#print axioms RH.ThesisCh5.GoldenSurface.golden_of_commute
+#print axioms RH.ThesisCh5.GoldenSurface.golden_commutant
+#print axioms RH.ThesisCh5.GoldenSurface.index_one
+#print axioms RH.ThesisCh5.GoldenSurface.hecke_elements
+#print axioms RH.ThesisCh5.GoldenSurface.rank_one_of_finrank_two
+#print axioms RH.ThesisCh5.GoldenSurface.root_number
+#print axioms RH.ThesisCh5.GoldenSurface.analytic_rank_one
+#print axioms RH.ThesisCh5.GoldenSurface.rank_two
+#print axioms RH.ThesisCh5.GoldenSurface.sha_finite
+#print axioms RH.ThesisCh5.GoldenSurface.mordell_weil_golden
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_span
+#print axioms RH.ThesisCh5.GoldenSurface.multiplier_norms
+#print axioms RH.ThesisCh5.GoldenSurface.kohnen_inert
+#print axioms RH.ThesisCh5.GoldenSurface.moduli_dims
+
+-- BowenLanford
+#print axioms RH.ThesisCh5.BowenLanford.card_periodic_eq_sum
+#print axioms RH.ThesisCh5.BowenLanford.card_exact_eq_mul
+#print axioms RH.ThesisCh5.BowenLanford.periodic_eq_orbit_sum
+#print axioms RH.ThesisCh5.BowenLanford.card_path
+#print axioms RH.ThesisCh5.BowenLanford.card_fix
+#print axioms RH.ThesisCh5.BowenLanford.edge_trace
+#print axioms RH.ThesisCh5.BowenLanford.orbitWeight_eq_orbits
+#print axioms RH.ThesisCh5.BowenLanford.prime_orbits_167_counted
+#print axioms RH.ThesisCh5.BowenLanford.prime_orbits_197_counted
+#print axioms RH.ThesisCh5.BowenLanford.prime_orbits_263_counted
+#print axioms RH.ThesisCh5.BowenLanford.prime_orbits_349_counted
+#print axioms RH.ThesisCh5.BowenLanford.pencil_rescale
+#print axioms RH.ThesisCh5.BowenLanford.pencil_newforms
+#print axioms RH.ThesisCh5.BowenLanford.pencil_parity
+
+-- DiracTriple
+#print axioms RH.ThesisCh5.DiracTriple.det_Q
+#print axioms RH.ThesisCh5.DiracTriple.rank_Q
+#print axioms RH.ThesisCh5.DiracTriple.lip_eq_zero_iff
+#print axioms RH.ThesisCh5.DiracTriple.connes_two_eleven
+#print axioms RH.ThesisCh5.DiracTriple.dirac_lift
+#print axioms RH.ThesisCh5.DiracTriple.grading_lift
+#print axioms RH.ThesisCh5.DiracTriple.realStr_lift
+#print axioms RH.ThesisCh5.DiracTriple.repSource_lift
+#print axioms RH.ThesisCh5.DiracTriple.frobenius_lift
+
+
+-- SmallEigenvalue
+#print axioms RH.ThesisCh5.SmallEigenvalue.small_root
+#print axioms RH.ThesisCh5.SmallEigenvalue.smallest_eigenvalue
+#print axioms RH.ThesisCh5.SmallEigenvalue.near_right_angle

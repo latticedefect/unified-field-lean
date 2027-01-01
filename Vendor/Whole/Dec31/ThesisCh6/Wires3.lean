@@ -8,7 +8,7 @@ import Vendor.Whole.Dec31.ThesisCh4.FrameworkJoins3
 import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 
 /-!
-# Thesis chapter 6 (September text, α, speculative): the last wires — one line each
+# Thesis chapter 6 (September text, α from the 167 network): the last wires — one line each
 
 * **The resolvent as shares** (item 10): `Σ_k σ_k/β^k = β Σ_i 1/(β − λ_i) − 15` (`OneUnit.steps_eq_shares`).
 * **The temperature coordinate** (item 11): `q^s + q^{1−s} = 2√q cosh((2s − 1)η_q)`, and the α domain `1/(q^s + q^{1−s}) <
@@ -21,6 +21,8 @@ import Vendor.Whole.Dec31.ComputableEq.ComputableEq
   (`Framework.Brandt.det167_from_walkCounts`, on `NewtonBridge`).
 * **The golden operator on E₈** (item 97): `G² + G − 1 = 0` for `G = C⁶ + C²⁴` (`E8Fold.goldE8_golden_vendored`).
 * **214 = 2·107** (item 145, `ThesisCh4.Phi.i144`).
+
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
 -/
 
 namespace RH.ThesisCh6.Wires3
