@@ -205,6 +205,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 | no zeros near the real couplings gives the gap at every coupling | `RH.ZeroFree.gap_of_noZeros` |
 | at weak coupling, one gap on a fixed twisted torus for every long side | `RH.TwistedTorus.twisted_torus_gap` |
 | the twisted box's one-loop purity exactly: `(det lap t)²/det lap 2t = ∏ tanh²(tθᵢ/2)`, the volume cancelled; the two flux sectors have one one-loop limit, and their splitting is a tunnelling, at most `e^{−βδ}` | `RH.OneLoop.lap_purity_exact`, `det_purity_exact`, `tunnelling` |
+| one transfer matrix `[[a, −1], [1, 0]]`: the racket's handle is its boost (`a > 2`), the moving body its rotation (`|a| < 2`), each mode of the twisted box a boost (`det circ = tr Tᵗ − 2`), and the amplituhedron's lens row a chain of it | `RH.OneLoop.circ_det_trace`, `lens_chain`, `handle_boost`, `mode_rapidity` |
 | in two dimensions the gap at every coupling, for gauge fields and for rotors (`RH.RotorGap.rotorGap2D`) | `RH.TwoDTransfer.uniformGap2D` |
 
 **Folders**

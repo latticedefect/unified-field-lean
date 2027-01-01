@@ -18344,3 +18344,22 @@ is what pairs them.
 
 **Not here.** Explicit entries of `B_q(167)` for `q ≥ 3` (they are FLT's place-theoretic matrix, not computed); the same statement at
 levels where `B(2)` has a repeated cusp eigenvalue.
+
+## 716. One transfer matrix: the racket's handle, the twisted box's modes and the lens row of the amplituhedron, 2026-12-31
+
+Tom, 2026-12-31: "that seems pretty impactful the determinant and tennis racket, defects on the amplitudehdron", then "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/OneLoop/Transfer.lean`, `RH.OneLoop`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.TwistedTorus.det_circ`, `Am_eig`, `exists_root_y` (Dec29); `RH.LensDet.triMat`, `sol`, `det_triMat` (Dec25, the lens row behind `RH.ArkaniHamedJoin.amplituhedron_index`); `RH.SpinningTop.handle_gap` (Dec31, in other units); `yOf`, `yOf_spec` (join 712).
+
+- `tm_det`, `tm_sq`, `tm_trace_pow`: `T a = [[a, −1], [1, 0]]` has determinant `1`, `T² = aT − 1`, and `tr Tⁿ` obeys `V_{n+2} = a V_{n+1} − Vₙ`.
+- `trace_boost`, `trace_rotation`, `edge`: `a = y + 1/y` gives `tr Tⁿ = yⁿ + y⁻ⁿ` (a boost), `a = 2 cos θ` gives `2 cos nθ` (a rotation), and at `a = 2`, `T ≠ 1` with `(T − 1)² = 0` (the edge).
+- `circ_det_trace`: the twisted box's circle determinant is `tr T(2 + α)ᵗ − 2`: each mode is a boost.
+- `lens_chain`: the lens row's continuant is the first entry of `T(a_{k−1}) ⋯ T(a₀)(1, 0)`.
+- `handle_boost`: at the scale `√ℓ` the racket's handle, trace `(ℓ + 1)/√ℓ = 2 cosh(½ log ℓ) > 2`, is a boost; a body with `|λ| ≤ 2√ℓ` is a rotation; the traces differ by at least `(√ℓ − 1)²/√ℓ`.
+- `mode_rapidity`: every mode of the twisted torus of side `l` is a boost of rapidity at least `log(1 + 2/l)`.
+
+**What it teaches.** The racket's handle, the twisted box's modes and the amplituhedron's lens row are one matrix at three traces; their determinants are traces and entries of its products. At one loop every mode of the box is a boost whose rapidity is bounded below only by about `2/l`, which vanishes as the box grows: a large box is near the edge `a = 2`, where the Gaussian fails. The gap must come from the tunnelling of join 712, not from a determinant.
+
+**Not here.** Link 5 did not move. The upper bound on the slowest mode (needs the spectrum of `Am`).
