@@ -6,9 +6,11 @@ table, and the inversion u ↦ u⁻¹ (the path from the sheet swap to the codes
 dag/routes.jsonl (its module, its open flag), and the generator stops if one is missing; a statement built after the last
 regeneration of the graph is listed in SINCE_GRAPH with its module and is checked in that module's source instead. The counts of dependency edges between
 areas are read from dag/graph.jsonl by namespace. 
-The page follows the site's order: where it stands (the tables of README.md's section of that name, read on every run, each Lean name looked up in the
-sources), what is newest, every page of the site (viewer_nav.SECTIONS), the map, and the links in full. No library. Run from the repo root with
-/usr/bin/python3."""
+The page is README.md, section by section, in its order and its words, with its map drawn here as SVG; then every page of the site
+(viewer_nav.SECTIONS); then, folded, the record: where it stands and the milestones (docs/record/), the newest, the map of areas and its links. So the
+page changes when README.md does: run this script after an edit there. Every file that README.md links to is looked up, and every Lean name beside its
+link is looked up in that file, or the generator stops. An argument is where to write instead of dag/viewer/overview.html. No library. Run from the
+repo root with /usr/bin/python3."""
 import collections, html, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -248,18 +250,24 @@ POS = {'zeta': (500, 62), 'quad': (500, 300), 'rapidity': (335, 445), 'table': (
 SITE = 'https://latticedefect.github.io/unified-field-lean/'
 
 
-def md(t):
-    """Inline markdown of README.md to HTML: code, bold, links. A link to the site is a page beside this one; a file of the repository is ../../ of it."""
-    t = html.escape(t.replace('\\|', '|'), quote=False)
-    t = re.sub(r'`([^`]+)`', lambda m: f'<code>{m.group(1)}</code>', t)
+def md(t, local=()):
+    """Inline markdown of README.md to HTML: code, bold, italics, links, <br>. A link to the site is a page beside this one; a file of the repository is
+    ../../ of it; a README anchor is a section of this page when it is in `local`, and the README itself when it is not."""
+    t = html.escape(t.replace('\\|', '|'), quote=False).replace('&lt;br&gt;', '<br>')
+    kept = []
+    t = re.sub(r'`([^`]+)`', lambda m: kept.append(('<code class="s">' if len(m.group(1)) < 17 else '<code>') + m.group(1) + '</code>') or f'\x00{len(kept) - 1}\x00', t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', t)
+    t = re.sub(r'(?<![*\w])\*([^*\s][^*]*)\*(?![*\w])', r'<i>\1</i>', t)
 
     def link(m):
         u = m.group(2)
-        # a README anchor is a section of this page when it has one, and the README itself when it does not
-        u = {'#where-it-stands': '#stands', '#milestones': '#milestones'}.get(u, '../../README.md' + u) if u.startswith('#') else u[len(SITE):] if u.startswith(SITE) else u if u.startswith('http') else '../../' + u
+        if u.startswith('#'):
+            u = u if u[1:] in local else {'#where-it-stands': '#stands', '#milestones': '#milestones'}.get(u, '../../README.md' + u)
+        else:
+            u = u[len(SITE):] if u.startswith(SITE) else u if u.startswith('http') else '../../' + u
         return f'<a href="{u}">{m.group(1)}</a>'
-    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, t)
+    return re.sub('\x00(\\d+)\x00', lambda m: kept[int(m.group(1))], t)
 
 
 def readme_section(title):
@@ -321,22 +329,141 @@ def milestones():
     return ''.join(out)
 
 
-def have():
-    """README.md's section "What we have": the account of the whole, with its tables and lists."""
+def slug(t):
+    """GitHub's anchor of a heading."""
+    return re.sub(r'[^\w\- ]', '', t.lower()).strip().replace(' ', '-')
+
+
+def check_links(text):
+    """Every file README.md links to exists, and a Lean name that is the text of a link to a Lean file is declared in it, as last committed: the links
+    lead to GitHub, and a file may be half way through a change here."""
+    def source(f):
+        r = subprocess.run(['git', 'show', 'HEAD:' + f], capture_output=True, text=True, cwd=ROOT)
+        return r.stdout if r.returncode == 0 else open(P(*f.split('/')), encoding='utf-8').read()
+    lost = []
+    for label, u in re.findall(r'\[([^\]]+)\]\(([^)\s]+)\)', text):
+        if u.startswith(('#', 'http')):
+            continue
+        f = u.split('#')[0]
+        if not os.path.exists(P(*f.split('/'))):
+            lost.append(u)
+        elif f.endswith('.lean') and re.fullmatch(r'`[\w.\']+`', label):
+            n = label.strip('`').split('.')[-1]
+            if n != 'lean' and not re.search(r'(theorem|lemma|def|abbrev|structure|class) (\S*\.)?' + re.escape(n) + r'(?![\w\'])', source(f)):
+                lost.append(f'{n} in {u}')
+    if lost:
+        sys.exit(f'overview: README.md links to what is not there: {lost}')
+
+
+def flow(src):
+    """README.md's map, a mermaid flowchart drawn from left to right, as SVG: a column for each step away from the inputs, each box level with what it
+    leads to. A line A --> B is thin, A ===|X| B is a join with its letter, A -.-> B is dotted."""
+    label = {m[0]: m[1] for m in re.findall(r'^\s*(\w+)\["(.*)"\]\s*$', src, re.M)}
+    edge = [(a, kind, (x or '').strip('"'), b) for a, kind, x, b in re.findall(r'^\s*(\w+) (-->|===|-\.->)(?:\|([^|]*)\|)? (\w+)\s*$', src, re.M)]
+    cls = {n: c for ns, c in re.findall(r'^\s*class (\S+) (\w+)\s*$', src, re.M) for n in ns.split(',')}
+    if not label or {n for a, _, _, b in edge for n in (a, b)} - set(label) or set(label) - set(cls):
+        sys.exit('overview: README.md\'s map has a line this drawing cannot read')
+    col = {n: 0 for n in label}
+    for _ in label:
+        for a, _, _, b in edge:
+            col[b] = max(col[b], col[a] + 1)
+    kids = {n: [b for a, _, _, b in edge if a == n] for n in label}
+    roots = [n for n in label if not any(b == n for _, _, _, b in edge)]
+    W, GX, GY, LH = 236, 74, 18, 17
+
+    def lines(n):
+        head, body = re.match(r'<b>(.*?)</b><br/>(.*)', label[n]).groups()
+        out = ['']
+        for w in body.split():
+            if len(out[-1]) + len(w) + 1 > 32:
+                out.append(w)
+            else:
+                out[-1] = (out[-1] + ' ' + w).strip()
+        return head, out
+    T = {n: lines(n) for n in label}
+    H = {n: 34 + LH * len(T[n][1]) for n in label}
+    low, Y = collections.Counter(), {}
+
+    def put(n):                                          # children first, then the box at the middle of them, never above the last box of its column
+        for k in kids[n]:
+            if k not in Y:
+                put(k)
+        mid = sum(Y[k] + H[k] / 2 for k in kids[n]) / len(kids[n]) - H[n] / 2 if kids[n] else low[col[n]]
+        Y[n] = max(mid, low[col[n]])
+        low[col[n]] = Y[n] + H[n] + GY
+    for r in roots:
+        put(r)
+    for n in 2 * sorted(label, key=lambda n: -col[n]):   # a box with one source stands level with it when nothing is in the way; twice, since one moves aside for another
+        src_ = [a for a, _, _, b in edge if b == n]
+        if len(src_) == 1 and not kids[n] and sum(1 for a, _, _, _ in edge if a == src_[0]) == 1:
+            y = Y[src_[0]] + H[src_[0]] / 2 - H[n] / 2
+            if all(m == n or col[m] != col[n] or y + H[n] <= Y[m] or Y[m] + H[m] <= y for m in label):
+                Y[n] = y
+    X = {n: 2 + col[n] * (W + GX) for n in label}
+    w, h = max(X.values()) + W + 2, max(Y[n] + H[n] for n in label) + 4
+    o, tags = [], []
+    for a, kind, x, b in edge:
+        x1, y1, x2, y2 = X[a] + W, Y[a] + H[a] / 2 + 2, X[b], Y[b] + H[b] / 2 + 2
+        c = {'-->': 'e1', '===': 'e2', '-.->': 'e3'}[kind]
+        o.append(f'<path class="{c}" marker-end="url(#fa)" d="M{x1:.0f} {y1:.0f}C{x1 + GX / 2:.0f} {y1:.0f} {x2 - GX / 2:.0f} {y2:.0f} {x2 - 3:.0f} {y2:.0f}"/>')
+        if x:
+            r = 11 if len(x) == 1 else 15
+            tags.append(f'<rect class="tg" x="{x2 - 22 - r:.0f}" y="{y2 - 10:.0f}" width="{2 * r}" height="20" rx="10"/><text class="tt" x="{x2 - 22:.0f}" y="{y2 + 4.5:.0f}">{x}</text>')
+    for n in label:
+        head, body = T[n]
+        o.append(f'<g class="b-{cls[n]}"><rect x="{X[n]}" y="{Y[n] + 2:.0f}" width="{W}" height="{H[n]}" rx="8"/><text class="h" x="{X[n] + 12}" y="{Y[n] + 21:.0f}">{head}</text>'
+                 + ''.join(f'<text x="{X[n] + 12}" y="{Y[n] + 40 + LH * i:.0f}">{t}</text>' for i, t in enumerate(body)) + '</g>')
+    return (f'<div class="flow"><svg viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="How the main results are connected"><defs><marker id="fa" viewBox="0 0 8 8" refX="6" refY="4" '
+            f'markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>{"".join(o)}{"".join(tags)}</svg></div>')
+
+
+def readme():
+    """README.md as the page's sections, in its order, and the links to them: its own line of contents. Headings have GitHub's anchors."""
+    text = open(P('README.md'), encoding='utf-8').read()
+    check_links(text)
+    top, *secs = re.split(r'^## ', text, flags=re.M)
+    here = {slug(h) for h in re.findall(r'^#{2,3} (.+)$', text, re.M)}
+    top = [b for b in re.split(r'\n\s*\n', top.strip()) if not b.startswith('# ')]
+    nav = next(b for b in top if b.startswith('[') and '](#' in b)
+    lead = ''.join(f'<p class="lead">{md(b, here)}</p>' for b in top if b != nav)
+    cells = lambda r: [c.strip() for c in re.split(r'(?<!\\)\|', r.strip()[1:-1])]
     out = []
-    for b in re.split(r'\n\s*\n', readme_section('What we have').strip()):
-        if b.startswith('### '):
-            out.append(f'<h3>{md(b[4:].strip())}</h3>')
-        elif b.startswith('|'):
-            rows = [[c.strip() for c in re.split(r'(?<!\\)\|', r.strip().strip('|'))] for r in b.split('\n')]
-            out.append('<div class="tblw"><table class="stands"><tr>' + ''.join(f'<th>{md(c)}</th>' for c in rows[0]) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{md(c)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</table></div>')
-        elif re.match(r'- |\d+\. ', b):
-            tag = 'ol' if b[0].isdigit() else 'ul'
-            items = re.split(r'\n(?=- |\d+\. )', b)
-            out.append(f'<{tag} class="ms">' + ''.join('<li>' + md(' '.join(i.split(' ', 1)[1].split())) + '</li>' for i in items) + f'</{tag}>')
-        else:
-            out.append('<p class="pr">' + md(' '.join(b.split())) + '</p>')
-    return ''.join(out)
+    for sec in secs:
+        title, body = sec.split('\n', 1)
+        o = [f'<section id="{slug(title)}" class="rd"><h2>{md(title.strip(), here)}</h2>']
+        fences = []
+        body = re.sub(r'^```(\w*)\n(.*?)^```$', lambda m: fences.append((m.group(1), m.group(2))) or f'\x01{len(fences) - 1}', body, flags=re.S | re.M)
+        for b in re.split(r'\n\s*\n', body.strip()):
+            if b.startswith('\x01'):
+                lang, code = fences[int(b[1:])]
+                o.append(flow(code) if lang == 'mermaid' else f'<pre>{html.escape(code.rstrip(), quote=False)}</pre>')
+            elif b.startswith('### '):
+                o.append(f'<h3 id="{slug(b[4:])}">{md(b[4:].strip(), here)}</h3>')
+            elif b.startswith('|'):
+                rows = [cells(r) for r in b.split('\n')]
+                if len({len(r) for r in rows}) != 1:
+                    sys.exit(f'overview: README.md, "{title.strip()}": a table whose rows differ in length')
+                head = '<tr>' + ''.join(f'<th>{md(c, here)}</th>' for c in rows[0]) + '</tr>'
+                o.append(f'<div class="tblw"><table class="stands c{len(rows[0])}{"" if rows[0][0] else " lettered"}">{head}'
+                         + ''.join('<tr>' + ''.join(f'<td>{md(c, here)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</table></div>')
+            elif re.match(r'- |\d+\. ', b):
+                tag = 'ol' if b[0].isdigit() else 'ul'
+                o.append(f'<{tag} class="ms">' + ''.join('<li>' + md(' '.join(i.split(' ', 1)[1].split()), here) + '</li>' for i in re.split(r'\n(?=- |\d+\. )', b)) + f'</{tag}>')
+            else:
+                o.append('<p>' + md(' '.join(b.split()), here) + '</p>')
+        out.append(''.join(o) + '</section>')
+    return lead + '\n\n'.join(out), ''.join(f'<a href="{u}">{t}</a>' for t, u in re.findall(r'\[([^\]]+)\]\((#[^)]+)\)', nav) if u != '#overview')
+
+
+def dress(s):
+    """The site's menu, strip and foot on this page alone, as viewer_nav.main puts them on every page; the other pages are left as they are."""
+    page = 'overview.html'
+    s = viewer_nav.MENU.sub(lambda m: m.group(1) + ' class="vpages"' + m.group(2) + viewer_nav.nav_for(page) + m.group(4), s)
+    s = viewer_nav.frame(page, s)
+    i = s.index('</head>')
+    s = s[:i] + viewer_nav.CSS + s[i:]
+    j = s.rindex('</body>')
+    return s[:j] + viewer_nav.JS + s[j:]
 
 
 def standing():
@@ -413,13 +540,14 @@ def main():
     css = open(P('scripts', 'towerbenchview.py'), encoding='utf-8').read()
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    out = P('dag', 'viewer', 'overview.html')
-    page = HTML.replace('__CSS__', css).replace('__MILESTONES__', milestones()).replace('__HAVE__', have()).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
+    out = sys.argv[1] if len(sys.argv) > 1 else P('dag', 'viewer', 'overview.html')
+    body, nav = readme()
+    page = HTML.replace('__CSS__', css).replace('__README__', body).replace('__NAV__', nav).replace('__MILESTONES__', milestones()).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
     with open(out, 'w', encoding='utf-8') as f:
-        f.write(page)
+        f.write(dress(page))
     print(f'overview: {len(AREAS)} areas, {len(links)} links, {sum(len(l["L"]) for l in links)} statements '
           f'({sum(1 for l in links for x in l["L"] if x["open"])} open); {sum(count.values())} statements in the areas, '
-          f'{sum(edges.values())} dependency edges between them; wrote dag/viewer/overview.html ({os.path.getsize(out) // 1024} KB)')
+          f'{sum(edges.values())} dependency edges between them; wrote {os.path.relpath(out, ROOT)} ({os.path.getsize(out) // 1024} KB)')
 
 
 HTML = r"""<!doctype html>
@@ -427,7 +555,7 @@ HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overview: how it fits together</title>
+<title>Overview</title>
 __CSS__
 <style>
 .ln{stroke:var(--edge);stroke-width:2;fill:none;cursor:pointer} .ln:hover,.ln.on{stroke:var(--accent);stroke-width:3.5}
@@ -450,6 +578,18 @@ a.pg b{font-weight:600} a.pg .vk{display:inline-block;margin-left:8px;padding:0 
 .ms{max-width:940px;margin:0 0 12px;padding-left:24px} .ms>li{margin:0 0 12px} .ms ul{margin:6px 0 0;padding-left:18px} .ms ul li{margin:0 0 5px}
 .ms code{overflow-wrap:anywhere}
 details.more{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px} details.more>summary{cursor:pointer;font-weight:600}
+.lead{font-size:18px;max-width:900px;margin:0 0 6px;color:var(--muted)}
+.rd{margin:34px 0;max-width:1100px} .rd h2,#pages h2,#record h2{font-size:22px;font-weight:650;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)} .rd h3{font-size:17px} .rd>p{max-width:900px;margin:0 0 12px} .rd>.ms{max-width:900px}
+section,h3[id]{scroll-margin-top:56px}
+.rd code{font-size:13px} .rd code.s{white-space:nowrap}
+.rd pre{max-width:900px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13px/1.5 var(--mono)}
+.rd table.stands td{line-height:1.5} table.stands.c2 td:first-child{width:34%} table.stands.c2 td:nth-child(2){width:auto}
+table.stands.lettered td:first-child{width:34px} table.stands.lettered td:nth-child(2){width:50%} table.stands.lettered td:nth-child(3){width:24%}
+.flow{overflow-x:auto;margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)} .flow svg{min-width:900px}
+.flow path{fill:none;stroke:var(--muted);stroke-width:1.4} .flow path.e2{stroke:var(--ink);stroke-width:2.8} .flow path.e3{stroke-dasharray:4 4} .flow marker path{fill:var(--muted);stroke:none}
+.flow text{font:13px var(--sans);fill:var(--ink)} .flow text.h{font-size:11.5px;font-weight:650} .flow .tg{fill:var(--panel);stroke:var(--ink);stroke-width:1.2} .flow text.tt{font-size:12px;font-weight:650;text-anchor:middle}
+.flow g rect{stroke-width:1.3} .b-input rect{fill:rgba(74,111,165,.12);stroke:#4a6fa5} .b-nt rect{fill:rgba(46,125,50,.12);stroke:#2e7d32} .b-ph rect{fill:rgba(178,106,0,.12);stroke:#b26a00} .b-open rect{fill:rgba(198,40,40,.08);stroke:#c62828;stroke-dasharray:5 4}
+#record details.more{margin:0 0 10px} #record details.more>summary{padding:2px 0} #record section{margin:14px 0 4px} #record section>h2{display:none}
 @media (max-width:700px){.pgs{grid-template-columns:minmax(0,1fr)}main table.stands,main table.stands tbody,main table.stands tr,main table.stands td{display:block;width:auto!important}main table.stands tr:first-child{display:none}
   main table.stands tr{padding:10px 12px;border-top:1px solid var(--line)}main table.stands tr:nth-child(2){border-top:0}main table.stands td{border:0;padding:2px 0;white-space:normal!important}main table.stands td:nth-child(2){color:var(--muted)}}
 </style>
@@ -457,22 +597,21 @@ details.more{border:1px solid var(--line);border-radius:12px;background:var(--pa
 <body>
 <header>
   <h1>Overview</h1>
-  <nav class="sec"><a href="#have">What we have</a><a href="#pages">Every page</a><a href="#new">Newest</a><a href="#stands">Where it stands</a><a href="#milestones">Milestones</a><a href="#asked">What the film asked</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
+  <nav class="sec">__NAV__<a href="#pages">Every page</a><a href="#record">Record</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="notebook.html">Notebook</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="graph.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="tip"></div>
 <main>
-<section id="have"><h2>What we have</h2>
-<div class="card"><p style="margin:0"><b>New here? Read <a href="story.html">the whole story</a> first.</b> It is one page with one dial on it. Then the <a href="thesis4.html">nine questions</a>, in order. This page is the library: the same account with its theorems, and everything behind it.</p></div>
-__HAVE__
-</section>
+__README__
 
-<section id="pages"><h2>Every page</h2>
+<section id="pages"><h2>Every page of the site</h2>
 <p class="pr"><b>Current</b> pages say what the tree proves today. <b>Pictures</b> are computed from definitions. A <b>record</b> is dated, and says at its top what has changed since.</p>
 __PAGES__
 </section>
 
-<section id="new"><h2>Newest: 30 December to 1 January</h2>
+<section id="record"><h2>From the record</h2>
+<p class="pr">Longer and older accounts, kept for reference. Where they differ from the sections above, the sections above and the Lean are right.</p>
+<details class="more"><summary>News of 30 December to 1 January</summary><section id="new"><h2>Newest: 30 December to 1 January</h2>
 <div class="card">
   <p style="margin-top:0"><b>Closed in those three days.</b> The first, with pictures, is on <a href="dec30.html">the page for 30 December</a>; the day before is on <a href="dec29.html">the page for 29 December</a>.</p>
   <ul>
@@ -541,18 +680,18 @@ __PAGES__
     <li><b>The magic function's slope at the kissing shell is the kissing number</b>: <code>f′(2) = −1/16380</code> from Leech's 196560 contacts, and back (<code>RH.KissingSlope.slope_from_kissing</code>, <code>kissing_from_slope</code>), and on every lattice where the Cohn–Elkies bound is tight the minimal vectors carry all the dilation, E₈ and Leech its instances (<code>RH.KissingSlope.kissing_law</code>). <a href="spherepacking.html">The page.</a></li>
   </ul>
   <p style="margin-bottom:0"><a href="dec29.html">29 December, drawn with its theorems</a> · <a href="tau.html">τ, recomputed in your browser</a> · <a href="notebook.html">every pass, in the notebook</a> · <a href="dec28.html">27 and 28 December</a></p>
-</div></section>
+</div></section></details>
 
-<section id="stands"><h2>Where it stands</h2>
+<details class="more"><summary>Where it stands: every statement and its status</summary><section id="stands"><h2>Where it stands</h2>
 <p class="pr">Everything called proved rests on Lean's three standard axioms and nothing else.</p>
 __STANDS__
-</section>
+</section></details>
 
-<section id="milestones"><h2>Milestones</h2>
+<details class="more"><summary>Milestones</summary><section id="milestones"><h2>Milestones</h2>
 __MILESTONES__
-</section>
+</section></details>
 
-<section id="asked"><h2>What the film asked, and what has happened since</h2>
+<details class="more"><summary>What the film asked, and what has happened since</summary><section id="asked"><h2>What the film asked, and what has happened since</h2>
 <div class="card">
   <p style="margin-top:0"><a href="film.html">The film</a> tells this project as one story. So many proofs came at once: is there one mechanism under them, and why does it look like physics? Three ideas keep coming back. The places have to balance. A flip swaps two sides, and its mirror is one half. And twist saves from collapse. Its third part, made on 26 December, closes on five open questions.</p>
   <ul>
@@ -571,9 +710,9 @@ __MILESTONES__
     <li><b>From scattering particles to the Leech lattice.</b> Eight particles in the Grassmannian give <code>E₈</code>, and six more always add the same piece; at twenty the Leech lattice appears, with four planes (<code>RH.GrassmannCluster.gr38_typeE8</code>, <code>ladder_step</code>, <code>rung_chi3_leech</code>).</li>
     <li><b>Quaternions count modular forms.</b> Let the Hurwitz quaternions of one norm turn a particle of any spin above zero. The traces add up to 24 times the Hecke eigenvalues at level 2 (<code>RH.EichlerLink.eichler_link</code>).</li>
   </ul>
-</div></section>
+</div></section></details>
 
-<section id="map"><h2>How it fits together</h2>
+<details class="more"><summary>The subjects as a map, by the formulas they share</summary><section id="map"><h2>How it fits together</h2>
 <div class="card">
   <p style="margin-top:0">Every area of the record meets the others at four places. <b>The Hecke quadratic</b> <span class="mono">X² − λX + q</span>:
   a prime's Hecke operator, a black hole's horizon equation, a factor of a code's zeta function, the potential of the M-theory vacuum.
@@ -584,7 +723,7 @@ __MILESTONES__
   a + b = c, and so to abc and Beal. Hover a link for the Lean statements that make it; click an area to open its page.</p>
   <svg id="map-svg" viewBox="0 0 1000 670"></svg>
   <p class="note" id="mapnote"></p>
-</div></section>
+</div></section></details>
 
 <section id="links-sec"><h2>Every link</h2>
 <details class="more"><summary>The table of links, each with its Lean statements</summary><div style="overflow-x:auto"><table id="links"></table></div></details></section>
@@ -592,6 +731,7 @@ __MILESTONES__
 <section id="counts"><details class="more"><summary>How often one area's statements use another's</summary><div style="overflow-x:auto"><p class="note">Dependency edges between the areas' statements, read from
 <span class="mono">dag/graph.jsonl</span> (a statement's area is its namespace's). They count how much Lean already joins two areas, the
 links above included.</p><table id="mx"></table></div></details></section>
+</section>
 </main>
 <script>
 const D = __DATA__;
@@ -637,6 +777,10 @@ function tables() {
   $('mx').innerHTML = '<tr><th>areas</th><th>edges</th></tr>' + D.edges.map(e => `<tr><td>${esc(title(e.a))} — ${esc(title(e.b))}</td><td class="mono">${e.c}</td></tr>`).join('');
 }
 draw(); tables();
+// a link to a folded part opens it
+function unfold() { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!e) return;
+  let d = e.closest('details.more'), hit = !!d; while (d) { d.open = true; d = d.parentElement.closest('details.more'); } if (hit) e.scrollIntoView(); }
+addEventListener('hashchange', unfold); unfold();
 </script>
 </body>
 </html>
