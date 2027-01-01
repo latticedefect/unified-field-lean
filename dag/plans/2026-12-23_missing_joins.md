@@ -19143,3 +19143,25 @@ Tom, 2027-01-01: "keep going on gln".
 `Eigen.lean` is the case `χ = 1`, through `ξ`.
 
 **Not here.** The multiplicities. The space has one coordinate per zero, so the eigenspace is one-dimensional where gln asks for the order. An `ℓ²` over zeros with multiplicity would give `ZerosArePoints₂.eq` on this side.
+
+## 767. The photon recollapses at the mass of every other mode; a mode's Satake angle is the modulus of its universe's time torus, 2027-01-01
+
+Tom, 2027-01-01: "anything else you see search", "Prove both", "we have all this serach". Searched first, and joined by name: `RH.BoostRotation`
+(the vacuum `q + 1 = 2√q cosh η`, `η = rapidity q = ½ log q`, `vacuum_eq`, `exp_rapidity`; matter `λ = 2√q cos θ`, `angle_of_ramanujan`),
+`RH.Glue.satake` (a tempered eigenvalue is a Satake phase), `MyersPerryHecke.satake_roots_complex` (a Satake pair's horizons at `e^{±iθ}`),
+`RH.LandenJoin.crossRatio_pm`, `jLegendre_landen`, `landen_isogenous`, and `RH.TreeStitch.HoleJoins.landen_horizons` (Landen of a Kerr hole's
+horizon ratio is `sech² y`). New, `Vendor/Whole/Dec31/OneLoop/PhotonUniverse.lean` (`RH.Propagator`, 11 theorems with `#print axioms`, standard):
+
+- `photon_curvature`, **`photon_boost`**: the photon's universe has `K = 2 cosh η = √q + 1/√q`, a boost with `y = √q` at BoostRotation's rapidity;
+  `photon_recollapses_at`: at every `q > 1` it recollapses.
+- **`mode_mass`**: every mode with `λ² < 4q` has its propagator's poles at `−log|u| = η`. **`rapidity_is_mass`**: the vacuum's boost and the
+  matter modes' mass are one number. `photon_at_two`: `3/√2 = √2 + 1/√2`, `½ log 2`.
+- `satake_turning`: a mode at Satake angle `θ` has turning points `±e^{±iθ/2}`. **`satake_cross_ratio`**: their cross-ratio (Boyle–Turok's 2022
+  modulus) is `landen(e^{iθ}) = sec²(θ/2)`. **`satake_torus`**: Legendre's `j` there is `jSn(turokX(e^{2iθ}))`, 2-isogenous to `jLegendre(e^{2iθ})`.
+  **`mode_torus`**: from the eigenvalue, through `RH.Glue.satake`.
+- `landen_exp`: `landen(e^z) = sech²(z/2)` for every complex `z`: the boost `z = η` (the Kerr hole's `landen_horizons`) and the rotation `z = iθ`
+  are one formula.
+
+What it teaches: the vacuum is the one universe that recollapses, and it recollapses at the rapidity that is the mass of every matter mode;
+each matter mode is a universe that never turns, with its Satake angle as the modulus of its time torus, and its sheet swap a 2-isogeny.
+Landen's transform reads the Kerr hole's horizons and the mode's turning points with the one function `sech²(z/2)`. LIVE_PROOF §§1–4 unchanged.

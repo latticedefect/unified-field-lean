@@ -5,6 +5,7 @@ import Vendor.Whole.Dec31.OneLoop.ClogBox
 import Vendor.Whole.Dec31.OneLoop.Propagator
 import Vendor.Whole.Dec31.OneLoop.NetworkMass
 import Vendor.Whole.Dec31.OneLoop.UniverseTransfer
+import Vendor.Whole.Dec31.OneLoop.PhotonUniverse
 
 #print axioms RH.OneLoop.circ_purity
 #print axioms RH.OneLoop.lap_purity_exact
@@ -68,3 +69,14 @@ import Vendor.Whole.Dec31.OneLoop.UniverseTransfer
 #print axioms RH.Propagator.mode_universe
 #print axioms RH.Propagator.modes_are_twisted_universes
 #print axioms RH.Propagator.photon_recollapses
+#print axioms RH.Propagator.photon_curvature
+#print axioms RH.Propagator.photon_boost
+#print axioms RH.Propagator.photon_recollapses_at
+#print axioms RH.Propagator.mode_mass
+#print axioms RH.Propagator.rapidity_is_mass
+#print axioms RH.Propagator.photon_at_two
+#print axioms RH.Propagator.satake_turning
+#print axioms RH.Propagator.satake_cross_ratio
+#print axioms RH.Propagator.satake_torus
+#print axioms RH.Propagator.landen_exp
+#print axioms RH.Propagator.mode_torus

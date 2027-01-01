@@ -417,7 +417,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @boost: Lorentz boost; rapidity; Wick rotation
 - plain: half the logarithm of the prime, read as a speed
-- names: `rapidity` `touch_heat` `photon_temps` `couplingStar` `sech` `boost_` `map_nbrIso` `swap_cosh` `flip_dilation` `complex_surface_gravity` `Lorentz` `Wick` `touch` `ergosphere` `wedge`
+- names: `rapidity` `rapidity_is_mass` `photon_boost` `mode_mass` `landen_exp` `touch_heat` `photon_temps` `couplingStar` `sech` `boost_` `map_nbrIso` `swap_cosh` `flip_dilation` `complex_surface_gravity` `Lorentz` `Wick` `touch` `ergosphere` `wedge`
 - formulas: `½ log [qpℓ]` `Real.log [qpℓ] / 2` `2√q/\(q \+ 1\)`
 - where: Dec13/BoostRotation, Dec14/DoubleCopy, Dec24/RapidityFreeze, Dec25/BoostCyclotomic, Dec25/RapidityPause, Dec25/PictureJoins, Dec29/KerrPhase, Dec30/HalfBoost, Dec19/HeckeDimension
 
