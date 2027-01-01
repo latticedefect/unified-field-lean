@@ -101,6 +101,17 @@ theorem plus_space : (List.range 1001).all (fun n => (n % 4 == 1 || n % 4 == 2) 
 theorem inert_zero : (List.range 1001).all (fun n => kr 167 n == -1 → cP n == (0, 0)) = true := by
   decide +kernel
 
+/-- The norm `A² + AB − B²` of `A + Bφ`. -/
+def normP (u : ℤ × ℤ) : ℤ := u.1 * u.1 + u.1 * u.2 - u.2 * u.2
+
+/-- **Receipt 109's range.** Below `200` every coefficient has norm `0, ±1, ±4, ±5`: zero, a unit, `2·unit` or `√5·unit`. -/
+theorem norms_below_200 :
+    (List.range 200).all (fun n => ([0, 1, -1, 4, -4, 5, -5] : List ℤ).contains (normP (cP n))) = true := by
+  decide +kernel
+
+/-- **Past 200.** `c(571) = −3`, of norm `9`: not of the form `c·φᵏ` with `c ∈ {±1, ±√5, ±2}`. -/
+theorem c571 : cP 571 = (-3, 0) ∧ normP (cP 571) = 9 := by decide +kernel
+
 open GoldenPID
 
 /-- `c(n)` in `ℤ[φ]`. -/

@@ -271,8 +271,11 @@ instance fact167 : Fact (Nat.Prime 167) := ⟨by norm_num⟩
   non-zero height), i.e. `ord ≤ 1`.
 * `kolyvaginLogachev`: analytic rank one at each place gives `rank A_f(ℚ) = [K_f : ℚ] = 2` and Ш finite (Kolyvagin–Logachev
   1989).
-* `yK`, `heegner`, `heegner_multiplier`, `heegner_unit`: the Heegner points `y_D` of the Heegner discriminants (receipt 109):
-  each is `c·φᵏ·y_K` with `c ∈ {±1, ±√5, ±2}` (`√5 = 2ω − 1`), and `y_{−20} = y_K`.
+* `yK`, `heegner`, `gkz`: the Heegner points `y_D`, and Gross–Kohnen–Zagier (Math. Ann. 278, 1987) on the rank-one line:
+  `y_D = c(|D|)·y_K`, with `c` the Kohnen coefficients (`kohnen`) normalised by `c(20) = 1`, so `y_{−20} = y_K`
+  (`heegner_unit`). Receipt 109's finding that every `c` is `c₀·φᵏ` with `c₀ ∈ {±1, ±√5, ±2}` holds below `200`
+  (`heegner_norms_below_200`) and fails past it (`c(571) = −3`, `heegner_571`); the earlier field stating it for every `D`
+  (`heegner_multiplier`) contradicted Tom's table and is removed, 2027-01-01.
 * `kohnen`, `kohnen_sign`, `kohnen_table`: the weight-3/2 Kohnen coefficients of `f₆` (Gross–Kohnen–Zagier, receipt 110), in
   `ℤ[φ]`, zero where `(−d | 167) = −1` (Kohnen's sign condition), equal to Tom's table `RH.ThesisCh7.Kohnen.c` for `n ≤ 1000`
   (retyped from `ℤ → ℤ`, which cannot hold `−φ`, 2027-01-01). -/
@@ -295,12 +298,10 @@ structure Surface where
   kolyvaginLogachev : ord = 1 → Module.finrank ℤ MW = 2 ∧ Finite Sha
   yK : MW
   heegner : ℤ → MW
-  heegner_multiplier : ∀ D, ∃ c ∈ ({1, -1, 2 * QuadraticAlgebra.omega - 1, -(2 * QuadraticAlgebra.omega - 1), 2, -2} :
-    Finset Zφ), ∃ k : ℕ, heegner D = (c * QuadraticAlgebra.omega ^ k) • yK
-  heegner_unit : heegner (-20) = yK
   kohnen : ℤ → Zφ
   kohnen_sign : ∀ d : ℤ, legendreSym 167 (-d) = -1 → kohnen d = 0
   kohnen_table : ∀ n : ℕ, n ≤ 1000 → kohnen n = RH.ThesisCh7.Kohnen.c n
+  gkz : ∀ D : ℤ, heegner D = kohnen (-D) • yK
 
 attribute [instance] Surface.instGroup Surface.instModule Surface.instFinite
   Surface.instTorsionFree
@@ -340,16 +341,36 @@ theorem sha_finite : Finite A.Sha := (A.kolyvaginLogachev (analytic_rank_one A).
 /-- **`A_f(ℚ)/tors ≅ ℤ[φ]`**: the Mordell–Weil group is one `ℤ[φ]`-line, every rational point `(a + bφ)P`. -/
 theorem mordell_weil_golden : Nonempty (A.MW ≃ₗ[Zφ] Zφ) := rank_one_of_finrank_two A.MW (rank_two A)
 
+/-- `y_{−20} = y_K`: Gross–Kohnen–Zagier at `c(20) = 1`. -/
+theorem heegner_unit : A.heegner (-20) = A.yK := by
+  have h := A.kohnen_table 20 (by norm_num)
+  rw [A.gkz, show -(-20 : ℤ) = ((20 : ℕ) : ℤ) by norm_num, h, RH.ThesisCh7.Kohnen.chapter_values.2.1, one_smul]
+
 /-- **The Heegner points generate the `ℤ[φ]`-line of `y_K`.** -/
 theorem heegner_span : Submodule.span Zφ (Set.range A.heegner) = Submodule.span Zφ {A.yK} := by
   apply le_antisymm
   · rw [Submodule.span_le]
     rintro _ ⟨D, rfl⟩
-    obtain ⟨c, -, k, hk⟩ := A.heegner_multiplier D
-    rw [hk]
+    rw [A.gkz]
     exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
-  · rw [Submodule.span_le, Set.singleton_subset_iff, ← A.heegner_unit]
+  · rw [Submodule.span_le, Set.singleton_subset_iff, ← heegner_unit A]
     exact Submodule.subset_span ⟨-20, rfl⟩
+
+/-- **Receipt 109, below 200.** `y_{−n} = c(n)·y_K` with `N(c(n)) ∈ {0, ±1, ±4, ±5}` for `n < 200`. -/
+theorem heegner_norms_below_200 (n : ℕ) (hn : n < 200) :
+    A.heegner (-n) = RH.ThesisCh7.Kohnen.c n • A.yK ∧
+      ([0, 1, -1, 4, -4, 5, -5] : List ℤ).contains (RH.ThesisCh7.Kohnen.normP (RH.ThesisCh7.Kohnen.cP n)) = true := by
+  refine ⟨?_, ?_⟩
+  · rw [A.gkz, neg_neg, A.kohnen_table n (by omega)]
+  · have := RH.ThesisCh7.Kohnen.norms_below_200
+    rw [List.all_eq_true] at this
+    exact this n (List.mem_range.2 hn)
+
+/-- **Past 200.** `y_{−571} = −3·y_K`, and `N(−3) = 9`: not `c₀·φᵏ` with `c₀ ∈ {±1, ±√5, ±2}`. -/
+theorem heegner_571 : A.heegner (-571) = RH.ThesisCh7.Kohnen.c 571 • A.yK ∧
+    RH.ThesisCh7.Kohnen.cP 571 = (-3, 0) ∧ RH.ThesisCh7.Kohnen.normP (RH.ThesisCh7.Kohnen.cP 571) = 9 := by
+  refine ⟨?_, RH.ThesisCh7.Kohnen.c571⟩
+  rw [A.gkz, show -(-571 : ℤ) = ((571 : ℕ) : ℤ) by norm_num, A.kohnen_table 571 (by norm_num)]
 
 /-- The Heegner multipliers' norms: `N(φ) = −1`, `N(√5) = −5`, `N(2) = 4`; so `±φᵏ` are units and the others are not. -/
 theorem multiplier_norms : (QuadraticAlgebra.omega : Zφ).norm = -1 ∧ (2 * QuadraticAlgebra.omega - 1 : Zφ).norm = -5 ∧
@@ -398,6 +419,9 @@ end RH.ThesisCh5.GoldenSurface
 #print axioms RH.ThesisCh5.GoldenSurface.sha_finite
 #print axioms RH.ThesisCh5.GoldenSurface.mordell_weil_golden
 #print axioms RH.ThesisCh5.GoldenSurface.heegner_span
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_unit
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_norms_below_200
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_571
 #print axioms RH.ThesisCh5.GoldenSurface.multiplier_norms
 #print axioms RH.ThesisCh5.GoldenSurface.kohnen_inert
 #print axioms RH.ThesisCh5.GoldenSurface.moduli_dims

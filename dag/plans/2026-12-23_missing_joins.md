@@ -19509,3 +19509,15 @@ Corrections: Fricke is `−1` on orbit-a (`fricke_minus`), not `+1` as §11.5.2'
 **What it teaches.** The chapter's quantum apparatus sits on one two-dimensional piece of `B₂(167)`: the golden plane `ker(B² + B − I)`. Its block `A` already contains a full `M₂`: `2A + I` squares to `5`, and conjugating by `J(2A + I)` swaps the two roots of `x² + x − 1`, so the Galois involution is an operator on the plane. Two copies glued by any positive two-channel mismatch have one ground ray, the coevaluation, and its correlations reach `2√2`; the Born square is the closed path `conj(U)·U`, and the probabilities it normalises are the Ward row sums. On the path-integral side there are two traces of one operator (`s_m` for Ihara's histories, `p_m` for the spectral action), and they differ by exactly the inverse pencil's coefficients. The α and mass readings of the chapter stay speculative and are marked so. LIVE_PROOF §§1–4 unchanged.
 
 Open: the unitary `e^{−iBt}` itself, Gleason, the physical tensor composition of cells and the prism transporter, the continuum gravity and `G_{μν} = 8πGT_{μν}`, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound; the marginal Schur variance `31100/3267` and the edge-`(3,4)` control stay Sage.
+
+## 793. Gross–Kohnen–Zagier on the golden surface; receipt 109's multipliers hold only below 200, 2027-01-01
+
+`Vendor/Whole/Dec31/ThesisCh5/GoldenSurface.lean` (`Surface.gkz`, `heegner_unit`, `heegner_span`, `heegner_norms_below_200`, `heegner_571`), `Vendor/Whole/Dec31/ThesisCh7/Kohnen.lean` (`normP`, `norms_below_200`, `c571`). Standard axioms. Tom: "Fix and add it", "heeger we have".
+
+**Used by name.** The tree's Heegner points are `GoldenSurface.Surface.{yK, heegner}` (chapter 5's named statements, receipt 109); Tom's g₆ table `RH.ThesisCh7.Kohnen.c` (758), tied by `kohnen_table`.
+
+**Joined.** `gkz : y_D = c(|D|)·y_K` (Gross–Kohnen–Zagier, Math. Ann. 278 (1987), on the rank-one ℤ[φ]-line) replaces the two fields `heegner_multiplier`, `heegner_unit`; `y_{−20} = y_K` is now a theorem (c(20) = 1), and so is `heegner_span` again.
+
+**Correction.** The removed field `heegner_multiplier` said every y_D is c₀φᵏ y_K with c₀ ∈ {±1, ±√5, ±2}, for every D. Receipt 109 checked that only for −200 < D < 0; past it Tom's table has c(571) = −3, of norm 9 (`heegner_571`), and seven others. With Gross–Kohnen–Zagier the old field was contradictory, so no `Surface` could exist and every theorem about one was vacuous. Below 200 the norms are 0, ±1, 4, −5 (`heegner_norms_below_200`).
+
+**Not here.** Gross–Kohnen–Zagier and the Heegner points themselves are named inputs of `Surface`, not built.

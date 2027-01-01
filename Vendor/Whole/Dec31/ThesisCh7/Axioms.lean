@@ -341,3 +341,5 @@ Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sou
 #print axioms RH.ThesisCh7.Closing.sixteen
 #print axioms RH.ThesisCh7.Closing.heegner_rows
 #print axioms RH.ThesisCh7.Closing.heegner_values
+#print axioms RH.ThesisCh7.Kohnen.norms_below_200
+#print axioms RH.ThesisCh7.Kohnen.c571

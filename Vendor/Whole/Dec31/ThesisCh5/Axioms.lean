@@ -129,6 +129,9 @@ import Vendor.Whole.Dec31.ThesisCh5.SmallEigenvalue
 #print axioms RH.ThesisCh5.GoldenSurface.multiplier_norms
 #print axioms RH.ThesisCh5.GoldenSurface.kohnen_inert
 #print axioms RH.ThesisCh5.GoldenSurface.kohnen_values
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_unit
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_norms_below_200
+#print axioms RH.ThesisCh5.GoldenSurface.heegner_571
 #print axioms RH.ThesisCh5.GoldenSurface.moduli_dims
 
 -- BowenLanford

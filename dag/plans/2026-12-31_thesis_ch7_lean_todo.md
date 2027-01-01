@@ -31,7 +31,7 @@ Fourth pass (12-31, Tom: "do the open items"): built 57 (`BraidKernel`: `B₃/Z 
 
 Fifth pass (2027-01-01, Tom: "Build it"): 71 (`Kohnen.lean`) on Tom's own g₆ (receipt 110f) and `RH.GrossLattice`: the table in ℤ[φ] to n = 1000, T(p²) for p = 3…13, the plus space and Kohnen's sign condition by kernel; a correction: c(67) = −φ², not φ². g₆ is not Gross's ternary sum Σᵢ vᵢθᵢ/wᵢ, which vanishes on root-number −1 forms (Sage check 2027-01-01); it is the Gross–Kohnen–Zagier form. (H167) (`H167.h167`, Tom's receipt 362): the golden block of B(167) (`golden_hecke_table`), its endpoint W = −1 (`frob_minus_space_vendored`) and g₆'s T(q²) carry the same coefficients for q = 3…13 (join 764).
 
-Sixth pass (2027-01-01, Tom: "do all four"): 139 (`Closing.ihara_167`: det(I − uB₂(167)) = (1 + 2t²)^{−15}(1 − t)(1 − 2t)·t¹⁴((x² + x − 1)q_b)(x)), the fixes 203, 246, 264, receipt 359's Heegner rows (`heegner_rows`, `heegner_values`), and `GoldenSurface.kohnen` retyped to ℤ[φ] with `kohnen_table`, `kohnen_values`. Nothing of the chapter's [L]/[fix] items is left.
+Sixth pass (2027-01-01, Tom: "do all four"): 139 (`Closing.ihara_167`: det(I − uB₂(167)) = (1 + 2t²)^{−15}(1 − t)(1 − 2t)·t¹⁴((x² + x − 1)q_b)(x)), the fixes 203, 246, 264, receipt 359's Heegner rows (`heegner_rows`, `heegner_values`), and `GoldenSurface.kohnen` retyped to ℤ[φ] with `kohnen_table`, `kohnen_values`. Nothing of the chapter's [L]/[fix] items is left. Then (Tom: "Fix and add it"): Gross–Kohnen–Zagier as `Surface.gkz`, with the contradictory `heegner_multiplier` removed (join 793).
 
 ## §7.0 The question
 
