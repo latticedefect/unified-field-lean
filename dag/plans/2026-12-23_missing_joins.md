@@ -18760,3 +18760,30 @@ Tom, 2026-12-31: "keep going on gln what else".
 So the primes weighted `log p/p` on the line flow converge to Lebesgue measure, and only the plain prime number theorem is needed.
 
 **Not here.** Their `Primes` structure itself, whose measure on `Flow` rests on instances `sorry`ed in their file (`instBorelSpaceCarrier`). The class is the whole of what `ratPrimes` uses.
+
+## 740. The supersingular networks are connected and not bipartite at every prime; the edge modes split at every level, 2026-12-31
+
+Tom, 2026-12-31: "so can't this be for all n?", "Build it". Continues join 731.
+
+**Lean.** `Vendor/Whole/Dec31/EdgeModes/EveryLevel.lean`, `RH.EdgeModes`, standard axioms (`EdgeModes/Axioms.lean`), no hypothesis named.
+
+**Used by name.** `RH.FltInputs.ramanujan_every_level` (the half-step family of FLT's `ssHeckeMatrixC p κ 1 ℓ` with Ramanujan's bound),
+`YangMills.HalfStepFamily` (`ward`, `balance`, `Ramanujan`); `RH.EdgeModes.EdgeData.flip_split` (join 731).
+
+- `connected_of_ramanujan`, `nonBipartite_of_ramanujan` (any half-step family with Ramanujan's bound, `q ≥ 2`): a function constant
+  along every step is constant; one changing sign along every step is zero. Either is an eigenvector for `±(q + 1)` (the negative one
+  of weighted sum zero by the balance), and `2√q < q + 1`.
+- `ss_connected`, `ss_nonBipartite`: at every prime `p` and prime `ℓ ≠ p`, the supersingular `ℓ`-isogeny network mod `p` (the support
+  of `ssHeckeMatrixC p κ 1 ℓ`) is connected and not bipartite. (Classically: Mestre, Pizer; here from Ramanujan's bound.)
+- `split_every_level`: at every `(p, ℓ)`, every edge model of the network (oriented edges over the supersingular curves with a flip,
+  carrying every step) has old `2V − 1`, new `P − 2V + 1`, the flip `+1` on `P − |H| − V` and `−1` on `|H| − V + 1` new modes.
+
+**Checked against Sage (12-31).** `tr(W_ℓ | S₂^(ℓ,p)-new(Γ₀(ℓp))) = f − 1` with `f = ν(ℓ)·[(−ℓ/p) = −1]` (`ν(ℓ)` the fixed points of
+`W_ℓ` on `X₀(ℓ)`, `h(−4ℓ) + [ℓ ≡ 3 mod 4] h(−ℓ)`; at `ℓ = 2`, `[p ≡ 3 mod 4] + [p ≡ 5, 7 mod 8]`), for `ℓ ∈ {2, 3, 5, 7, 11, 13}` and
+every prime `5 ≤ p < 120`: no mismatch. It is what `split_every_level` gives when the edge model is the supersingular locus of
+`X₀(ℓ)` mod `p` with `W_ℓ`.
+
+**Not here.** That edge model built from FLT: the places of `X₀(ℓ)` mod `p` over the supersingular curves with the Fricke involution.
+FLT defines `IsAtkinLehnerLevelAut` and `autOnPlaces` but proves no existence; the automorphism of the roof `κ(j, j_ℓ)` swapping `j`
+and `j_ℓ` (from `Φ_ℓ` symmetric, `EntryMult.phi_symm`) is the next piece. Then the count of `f` by class numbers (Deuring), and the
+new edge modes as newforms (the forms-to-Brandt direction).

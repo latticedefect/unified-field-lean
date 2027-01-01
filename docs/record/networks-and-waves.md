@@ -344,8 +344,18 @@ split `(8, 8)`, `(10, 11)`, `(15, 15)`, as the thesis has.
 
 The modes on which reversal is `−1` are currents: they run round the loops of the network and pile up nowhere, one for each independent loop. The other seven are tensions, which cancel at every curve. [The page](https://latticedefect.github.io/unified-field-lean/jl167.html#link-s) draws both.
 
-Not here: the 42 edges identified with FLT's places of `X₀(2)` and reversal with FLT's `W₂`, which would make the edge modes the
-newforms in Lean; the rows at 197, 263, 349 in Lean (they need each network's `Φ₂`-data, as 167 has).
+**At every level** (join 740, `Vendor/Whole/Dec31/EdgeModes/EveryLevel.lean`). The two conditions the count needs hold for every
+network: at every prime `p` and prime `ℓ ≠ p` the supersingular `ℓ`-isogeny network is connected and not bipartite
+(`ss_connected`, `ss_nonBipartite`). A mode equal at the two ends of every step, or opposite at them, would be an eigenvector of the
+step for `ℓ + 1` or `−(ℓ + 1)`, and Ramanujan's bound keeps every other eigenvalue within `2√ℓ < ℓ + 1`. So every edge model of
+every network splits the same way (`split_every_level`): old `2V − 1`, new `P − 2V + 1`, reversal `+1` on `E − V` and `−1` on
+`(E − f) − (V − 1)`. With the edge model taken as the supersingular points of `X₀(ℓ)` mod `p` and reversal as `W_ℓ`, this is
+`tr(W_ℓ | new) = f − 1`, `f = ν(ℓ)` (the fixed points of `W_ℓ` on `X₀(ℓ)`, a class number) when `(−ℓ/p) = −1` and `0` otherwise:
+Sage finds no exception for `ℓ ≤ 13`, `p < 120`.
+
+Not here: that edge model built from FLT's places with `W_ℓ` (FLT defines the Atkin–Lehner automorphism of places but proves none
+exists; the one swapping `j` and `j_ℓ` on `κ(j, j_ℓ)` is the next piece), which would make the count a theorem about the forms; at
+167 the edge model is built by hand (`Network167.lean`).
 
 ## One prime decides, and the mass as one turn (joins 742, 743, 2026-12-31)
 
