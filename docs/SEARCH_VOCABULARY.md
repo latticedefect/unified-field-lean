@@ -187,10 +187,10 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @horizon: Kerr, Myers–Perry and Schwarzschild black holes; event horizon, ergosphere, extremality
 - plain: a spinning hole; its two horizons are the two roots of one quadratic
-- names: `kerr_isVacuum` `surfaceGravity` `kerrBL` `horizon_radius` `mpMetric` `kp M a` `omp M a` `rp M a` `ergo_` `Kerr` `Myers.Perry` `ergosurface` `extremal` `BTZ` `Kottler` `Schwarzschild–de Sitter` `cosmological horizon` `deSitter_temperature` `isEinstein_hole` `AdsHole`
+- names: `kerr_isVacuum` `surfaceGravity` `kerrBL` `horizon_radius` `mpMetric` `kp M a` `omp M a` `rp M a` `ergo_` `Kerr` `Myers.Perry` `ergosurface` `extremal` `BTZ` `Kottler` `Schwarzschild–de Sitter` `cosmological horizon` `deSitter_temperature` `isEinstein_hole` `AdsHole` `LateHorizon` `last_light` `hole_from_light` `even_ticks` `late horizon` `retarded time` `ringdown`
 - formulas: `M ?\^ ?2 - a ?\^ ?2` `√\(M² − a²\)`
 - formulas, the twist over the boost: `1 ?/ ?(Real\.)?sinh` `potential_over_temperature` `prime_ratio` `omega_div_kappa` `conjRap` (also the averaged light of an era, `era_average`, and the kernel `KA` of the trace formula)
-- where: Dec24/GravityLaw, Dec14/HorizonHecke, Dec23/QueensKerr, Dec22/HolePlacement, Dec25/HoleComplexTime, Dec25/TorusJoins, Dec27/HoleDirections, Dec29/KerrPhase, Dec30/HoleStretch, Dec30/HalfBoost, Dec31/DeSitterHole
+- where: Dec24/GravityLaw, Dec14/HorizonHecke, Dec23/QueensKerr, Dec22/HolePlacement, Dec25/HoleComplexTime, Dec25/TorusJoins, Dec27/HoleDirections, Dec29/KerrPhase, Dec30/HoleStretch, Dec30/HalfBoost, Dec31/DeSitterHole, Dec31/LateHorizon
 
 ### @censorship: weak and strong cosmic censorship; naked singularity; maximal globally hyperbolic development
 - plain: whether what happens at a singularity can be seen from far away, and whether the data decide the whole future
@@ -380,11 +380,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @ramanujan: Ramanujan–Petersson conjecture; Deligne's bound; Hasse–Weil bound; Ramanujan graphs; temperedness
 - plain: at each step, everything but the uniform state shrinks as fast as it possibly can
-- names: `RamanujanPetersson` `RamanujanAt` `ramanujan_iff` `rp_iff` `every_level_root` `band_iff` `WaveDoors` `SymPowBorn` `symTrivial` `paysHeat` `boundedOrbit` `dilationRamanujan` `StrictRoot` `Deligne.s bound` `Hasse.s bound` `Weil bound` `tempered` `Satake`
+- names: `RamanujanPetersson` `RamanujanAt` `ramanujan_iff` `rp_iff` `every_level_root` `band_iff` `WaveDoors` `SymPowBorn` `symTrivial` `paysHeat` `boundedOrbit` `dilationRamanujan` `StrictRoot` `Deligne.s bound` `Hasse.s bound` `Weil bound` `tempered` `Satake` `OnePrimeDecides` `one_prime_decides` `band_or_vacuum` `adjoint_test` `one place decides`
 - in gravity: `no two horizons` `past extremal` `no_bulk_time` `sky_turns` `inner_omega` `inner_horizon` `photonOrbit` `light cone` `no_trapped`
 - in gauge theory: `bound_magnon` `imaginary chemical` `cusp_below_wilson` `couplingStar`
 - formulas: `\^ ?2 ≤ 4 ?\* ?[qpℓ]` `≤ 2 ?\* ?√` `≤ 2 \* Real.sqrt` `2√[qpℓ]`
-- where: Dec23/FltInputs, Dec27/PastExtremal, Dec25/WaveDoors, Dec26/DoublingJulia, Dec26/RootInputs, Dec29/GLnWaves, Dec29/WeilShtuka
+- where: Dec23/FltInputs, Dec27/PastExtremal, Dec25/WaveDoors, Dec26/DoublingJulia, Dec26/RootInputs, Dec29/GLnWaves, Dec29/WeilShtuka, Dec31/OnePrimeDecides
 
 ### @quadratic: Hecke polynomial; characteristic polynomial of Frobenius; Ihara and Euler factors; Chebyshev and Lucas sequences
 - plain: two numbers whose product is the prime
@@ -470,8 +470,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @measurement: Projective measurement; Galois action on a qubit; uncertainty relation; Bell state
 - plain: Frobenius as the thing that looks
-- names: `MeasurementFrobenius` `Readout` `Uncertainty` `GoldenBell` `golden qubit` `uncertainty` `entangle`
-- where: Dec30/MeasurementFrobenius, Dec30/OneRule
+- names: `MeasurementFrobenius` `Readout` `Uncertainty` `GoldenBell` `golden qubit` `uncertainty` `entangle` `EnergyTime` `half_quantum` `lowest_tone` `Wirtinger` `energy-time uncertainty` `lifetime`
+- where: Dec30/MeasurementFrobenius, Dec30/OneRule, Dec31/EnergyTime
 
 ## Primes and zeta
 
@@ -607,8 +607,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @meetintegers: The field of integers; closed orbits of the scaling flow; the primes as periodic orbits
 - plain: meet the integers: one flow whose loops are the primes and whose notes are the zeros
-- names: `MeetIntegers` `closed_iff` `scaling_product` `OrbitSystem.map` `map_unique` `seat` `leg_is_one_turn` `line_to_loop` `all_loops` `line_equidistributed` `zeros_from_returns` `returns` `flow_trace` `one_space` `eigen_iff` `toF_translate` `geometric_side` `one_space_both` `primeSum_eq_returns` `zero_side` `returns_side` `overlap` `mult_eq_zeroMult` `weilDistribution` `translates_dense` `toF` `IsTest` `dense_even` `not_dense` `cyclic` `pair_mem` `norm_sq_toH` `weilForm_definite` `Hilbert space of the zeros` `Hilbert–Pólya` `notes_kill_iff` `lineSum` `note_lineSum_all` `spectral realisation` `absorption spectrum` `note_on_line` `flowLine` `trace formula of the line` `Kronecker` `Weyl equidistribution` `scaling site` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator`
-- where: Dec31/MeetIntegers, Dec31/GLnRoots, Dec27/SyntheticRR, Dec30/WaveSystem
+- names: `MeetIntegers` `closed_iff` `scaling_product` `OrbitSystem.map` `map_unique` `seat` `leg_is_one_turn` `line_to_loop` `all_loops` `line_equidistributed` `zeros_from_returns` `returns` `flow_trace` `one_space` `eigen_iff` `toF_translate` `geometric_side` `one_space_both` `primeSum_eq_returns` `zero_side` `returns_side` `overlap` `mult_eq_zeroMult` `weilDistribution` `translates_dense` `toF` `IsTest` `dense_even` `not_dense` `cyclic` `pair_mem` `norm_sq_toH` `weilForm_definite` `Hilbert space of the zeros` `Hilbert–Pólya` `notes_kill_iff` `lineSum` `note_lineSum_all` `spectral realisation` `absorption spectrum` `note_on_line` `flowLine` `trace formula of the line` `Kronecker` `Weyl equidistribution` `scaling site` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator` `DatedLeg` `full_turn` `degree_is_dates` `hasse_is_a_turn` `mass_is_a_turn` `polarization`
+- where: Dec31/MeetIntegers, Dec31/GLnRoots, Dec27/SyntheticRR, Dec30/WaveSystem, Dec31/DatedLeg
 
 ## Lattices and codes
 
@@ -662,10 +662,10 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @golden: ℚ(√5); icosians; Fibonacci and Lucas numbers; quasicrystals; H₃ and H₄
 - plain: the golden ratio, and everything that turns by a fifth
-- names: `goldenRatio` `golden_` `icosian` `count_tp` `pentagon` `fib_isSquare` `PenroseTiles` `Lucas` `Fibonacci` `icosahedr` `quasi.?crystal` `fifth.?turn` `FifthTurn` `GoldenLadder` `RootTriangle` `three_forms` `splits_and_adds` `one_node_tfae` `waves_add_one` `eisenNum` `first_wave_is_light_mod_five` `golden_congruence` `node_five` `node_thirteen` `e8_cyclotomic` `silent_in_ogg` `triality_on_planes` `silent_above_five` `twins_round_twelve` `triC_keeps_charge` `fixed_planes_are_time` `prime_coxeter` `niemeier_silent` `units_three` `turns_match` `units_five` `all_turns` `deuring_five` `deuring_thirteen` `ss_j_zero_two` `deuring_two_j` `casimir_is_zeta` `casimir_is_e8`
+- names: `goldenRatio` `golden_` `icosian` `count_tp` `pentagon` `fib_isSquare` `PenroseTiles` `Lucas` `Fibonacci` `icosahedr` `quasi.?crystal` `fifth.?turn` `FifthTurn` `GoldenLadder` `RootTriangle` `three_forms` `splits_and_adds` `one_node_tfae` `waves_add_one` `eisenNum` `first_wave_is_light_mod_five` `golden_congruence` `node_five` `node_thirteen` `e8_cyclotomic` `silent_in_ogg` `triality_on_planes` `silent_above_five` `twins_round_twelve` `triC_keeps_charge` `fixed_planes_are_time` `prime_coxeter` `niemeier_silent` `units_three` `turns_match` `units_five` `all_turns` `deuring_five` `deuring_thirteen` `ss_j_zero_two` `deuring_two_j` `casimir_is_zeta` `casimir_is_e8` `WholeCounts` `whole_iff` `spin_half_not_whole` `quantum dimension` `multiplicity`
 - formulas: `φ ?\^ ?2|φ² = φ \+ 1` `X² \+ X − 1` `ℤ\[φ\]`
 - numbers: `\b167\b` `\b144\b`
-- where: Dec30/GoldenLadder, Dec30/IcosianPrimes, Dec30/FibSquares, Dec30/OneRule, Dec29/PentagonFour, Dec24/IcosianStitch, Dec25/IcosianEveryLevel, Dec25/PenroseTiles, Dec31/RootTriangle
+- where: Dec30/GoldenLadder, Dec30/IcosianPrimes, Dec30/FibSquares, Dec30/OneRule, Dec29/PentagonFour, Dec24/IcosianStitch, Dec25/IcosianEveryLevel, Dec25/PenroseTiles, Dec31/RootTriangle, Dec31/WholeCounts
 
 ### @cuboctahedron: Face-centred cubic lattice; cuboctahedron; jitterbug; octahedral group; Epstein zeta
 - plain: twelve neighbours round one ball, and the twist that folds them

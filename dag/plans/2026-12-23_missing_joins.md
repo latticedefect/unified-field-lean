@@ -18703,3 +18703,41 @@ Tom, 2026-12-31: "do the tops with unequal moments".
 **What it teaches.** Unequal moments keep the controlled half-turn for tops symmetric about the coupled axis: their precession only adds a turn that is the same in both branches, a free gate. When the first top is a racket, its own flip reverses its third spin and so the sign of the coupling: the racket's flip is the control, which the racket applies to itself once each half period.
 
 **Not here.** A closed form for two coupled rackets with all moments different (only conservation and the symmetries are proved). The timing of the flip against the coupling's quarter period.
+
+## 741. The last light of a Kerr hole: how late, how far round, and the hole read back from it, 2026-12-31
+
+Tom: "go back to minning the dec 31 release". From OpenAI's release of 31 December 2026 (mining list, item 8; collapse VI). `Dec31/LateHorizon/`, `RH.LateHorizon`, no hypothesis, every `0 ≤ a < M`.
+
+**What was there**, used by name: `tortoise_is_time`, `principal`, `rstar`, `rsharp`, `fromIngoing` (`GravityLaw`), `kp`, `omp`, `rp_sq_add` (`KerrComplexTime`). **Joined.** Light from a body that falls through the horizon arrives at `(1/κ) log(1/ε)` plus a constant (`late`); from a fixed time it is `1/(2κ)` (`late_static`), so both constants occur. Its bearing is `Ω` times its arrival plus a constant (`turns_with_horizon`). Together `ε e^(−iφ)` falls as `e^(−(κ + iΩ)u)` (`last_light`). `κ` and `Ω` determine `M` and `a` (`seen`, `hole_from_light`). A scaling of the distance by `x` is an even tick `(1/κ) log(1/x)` (`even_ticks`); for the hole with horizons `p` and `1`, scaled by `p`, `2p log p / tanh(½ log p)` (`prime_ticks`).
+
+**What it teaches.** The tree's complex surface gravity is what is seen last of a hole, and it is the whole hole. A scaling at the horizon is a translation in time far away.
+
+**Not here.** Their collapse, which only settles to Kerr, and that `ε` is in proportion to `C − b`; rays off the principal directions.
+
+## 742. In the band, or exactly the vacuum: one prime decides, 2026-12-31
+
+From OpenAI's release of 31 December 2026 (mining list, item 4; tensor curve XXI, Theorem 1.1). `Dec31/OnePrimeDecides/`, `RH.OnePrimeDecides`. Uses `brandt_root`, `HalfStepFamily`, `ramanujan_every_level`.
+
+**Joined.** In rank two their test, `q` an eigenvalue of the adjoint parameter, says that the hole is `±(q + 1)` (`adjoint_test`). On the supersingular network of every prime level, a common state of the steps at two primes is in the band at both or the vacuum at both (`band_or_vacuum`, `one_prime_decides`, `every_level`).
+
+**What it teaches.** What decides is the weighted sum of the state, which no prime enters. **Triviality.** The test alone is weaker than the band (`between`); what excludes the space between is Ramanujan's bound, which was there. Nothing of the kind is known for the gauge lattice at weak coupling.
+
+## 743. A leg with a date, and the mass of the network as a twelfth of one turn, 2026-12-31
+
+From OpenAI's release of 31 December 2026 (mining list, item 11; tensor curve VII.A, §1.1, Proposition 9.1). `Dec31/DatedLeg/`, `RH.DatedLeg`, no hypothesis. Uses `hasseInvariant_variableChange`, `eichlerMass`, `mass_is_zeta`.
+
+**Joined.** The degree `∫ e^s [M(s)] ds` over a turn `log p` does not depend on the cut (`cut_free`) and is the sum of `e^(date)` times the class of each step (`degree_is_dates`); away at `s` and back at `t` is `e^t − e^s`, a whole turn `p − 1` (`away_and_back`, `full_turn`). The Hasse invariant has that weight (`hasse_is_a_turn`), and Eichler's mass is a twelfth of it, `−ζ(−1)` for each unit (`mass_is_a_turn`, `mass_is_zeta_turn`).
+
+**What it teaches.** The `p − 1` of a leg and the `p − 1` of the network's mass are one: Frobenius multiplies a degree by `p`, so it moves it by `p − 1`. **Not here.** The degree as an intersection number on their chains (the class is a number here), and the count of zeros as a degree. The mass is the tree's definition; that the classes add up to it is not reproved.
+
+## 744. Spread of energy times lifetime is at least half a quantum, 2026-12-31
+
+From OpenAI's release of 31 December 2026 (mining list, item 6; Newtonian V, Theorem 9.4). `Dec31/EnergyTime/`, `RH.EnergyTime`, no hypothesis.
+
+**Proved.** `(π/L)² ∫‖f‖² ≤ ∫‖f'‖²` for `f` zero at the ends, in every inner product space (`lowest_tone`); so a state of lifetime `L` has spread `≥ πħ/L` about every energy (`half_quantum`), and `sin(πt/L)` attains it (`half_quantum_sharp`). **What it teaches.** `h/2` for a length of time, `ħ/2` for a spread of time, `h/π` for Tom's flip: three questions. **Not here.** Their limit from `N`-body quantum mechanics.
+
+## 745. Why a multiplicity is a whole number, and `φ` is not one, 2026-12-31
+
+From OpenAI's release of 31 December 2026 (mining list, item 9; tensor curve I and II). `Dec31/WholeCounts/`, `RH.WholeCounts`, no hypothesis.
+
+**Proved.** `m` is a natural number exactly when `m(m − 1)⋯(m − n + 1) ≥ 0` for every `n` (`whole_iff`). Three copies of `φ` give `−φ⁻²` (`phi_three`), and so, negative, does the spin-½ of `SU(2)` at every level `k ≥ 2` (`spin_half_not_whole`). **What it teaches.** `φ` cannot count copies that are exchanged by permutations. That the exchange is then a braid is the known reading and is not proved.

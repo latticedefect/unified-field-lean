@@ -347,6 +347,10 @@ The modes on which reversal is `−1` are currents: they run round the loops of 
 Not here: the 42 edges identified with FLT's places of `X₀(2)` and reversal with FLT's `W₂`, which would make the edge modes the
 newforms in Lean; the rows at 197, 263, 349 in Lean (they need each network's `Φ₂`-data, as 167 has).
 
+## One prime decides, and the mass as one turn (joins 742, 743, 2026-12-31)
+
+On the supersingular network of every prime level, a common state of the steps at two primes is in the band at both or is the vacuum at both (`RH.OnePrimeDecides.every_level`): what decides is its weighted sum, which no prime enters. The mass of the network is a twelfth of one turn of length `log p`, `(1/12) ∫₀^(log p) e^s ds` (`RH.DatedLeg.mass_is_a_turn`); the turn's weight `p − 1` is that of the Hasse invariant, whose zeros are the network's points. Both start from statements in OpenAI's release of 31 December.
+
 ## Frobenius as a measurement, and the golden qubit at 167
 
 Frobenius is an involution `W` of the supersingular places at every level prime to `p`. Reading its outcome sends a state `ρ` to `½(ρ + WρW)`: the two outcomes'
