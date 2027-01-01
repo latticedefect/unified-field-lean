@@ -20478,6 +20478,20 @@ Tom: "Weight-3 thetas" (`dag/plans/2027-01-01_level_N_theta_plan.md` step 7). `V
 **Used by name.** `exists_isoSchwartz`, `isoSpan`, `isoForm`, `norm_isoForm_le` (`Dec25/EichlerTheta/IsoFourier`); `wSeries`, `wTerm`, `summable_wTerm` (`Dec24/ThetaEveryRank/Weighted`); `poissonSummation_lattice`; `theta_level`'s pieces (`coset_exponent`, `cosetEquiv`, `gauss_zero_off`, `gauss_square`), `gauss_reciprocity_dual`, `gauss_prime`, `covolume_sq_gram`, `card_discriminantGroup_eq_covolume_sq` (this folder and `Dec24/WittSixteen/RankEight/SPn`).
 
 **What it is not.** That the eleven are nonzero and independent (from their `q`-expansions; each form has only `±1` as automorphisms, so none vanishes, but this is not written), and the full `dim S₃(Γ₀(167), χ₋₁₆₇)^new = 27` (a dimension or trace formula with character). Holomorphy at the cusps and the packaging as Mathlib `ModularForm`s are not done.
+## 842. No fixed network carries the 4D lattice: the Hecke step equation (`ClassTimeModel`) is false for every `SU(N)`, 2027-01-01
+
+Tom: "Hecke step equation", "Yes, in Lean", "SU3 is the key". `Vendor/Whole/Jan01/FixedNetwork/{Truncate, Loops, Torus, NoFixedNetwork}.lean`, `RH.FixedNetwork`, standard axioms, no hypothesis for `SU(N)`.
+
+**Proved.** `no_fixed_network_su3`, `no_fixed_network_su`: ym_gap's reading A, the structure `ClassTimeModel` field by field, has no instance for OpenAI's Wilson law at a coupling `b > 0` on tori of unbounded side, whatever the finite family of classes, its coupling and its encodings. `no_fixed_network`: the same for any gauge group with irreducible defining representation and trace of Haar mean zero.
+
+**Why.** One half-step carries one group element. Cut at the order `K` it reads `|ι| K^(2d²)` numbers of an observable, and the rest is `β^K/K!` (`pair_small`). A slice of side `n` has `2ⁿ` products of disjoint plaquettes, and with the plaquette weights divided out of the observables their covariance with the next slice is diagonal less rank one (`corr`), at least `δ^(n⁴)` on the diagonal. At `K = n⁵` the two cannot agree. The plaquettes are on.
+
+**Used by name.** `YM.Wilson.law`, `LocalOn` (OpenAI); `holonomyStep`, `pair`, `sqNorm` (`RH.YmGapSupplied`); `kinetic_monomial`, `kinetic_loopEntry`, `loopTr_expand`, `scalarCommutant_suGauge`, `letter_zero_su` (`YmGapWick`).
+
+**What it closes.** Every door of ym_gap through `ClassTimeModel` (`ClassTimeInput`, and the forms at levels 23 and 167, on the tower and at a zero pair), for `SU(N)`: their level-`0` law at cutoff `0` is Wilson's at the one coupling `bar` (`levelLaw_top`, `reaches`), on sides that increase (`period_strict`). That reading of their history is from the source, not Lean.
+
+**What it is not.** Nothing on the gap. `ClassRicciModel` with `s < 1` is not reached. A network that grows with the volume is not excluded; there the statement is the gap (`RH.PastExtremal.uniformGap_iff_root`).
+
 ## 843. OpenAI's Frobenius law for every elliptic curve over ℚ, and the prime number theorem for its symmetric square; nine theorems given the proofs they waited on, 2027-01-01
 
 Tom, 2027-01-01: "please start going through the project and auditing and wiring this all up the unifed theory please". The audit is `dag/plans/2027-01-01_unified_audit.md`.

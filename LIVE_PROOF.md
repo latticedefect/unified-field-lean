@@ -640,7 +640,8 @@ factor, `hecke_horizon_of_einstein`).
   range where the 4D gap is proved (`RH.HeckeCoupling.matched_uniformGap`). Since 2026-12-25: ym_gap's class *block* models are
   not that place. `ClassBlockInput` and its eight variants are each equivalent to the decay of the two descent terms, with no
   class in it (`RH.YmGapSupplied.class_inputs_tfae`, `coarseClassInput_iff`), so Ramanujan cannot help with them; what is open on
-  that route is `DescentDecay`. Reading A (`ClassTimeModel`, an equation between the transfer step and the half-step) is untouched.
+  that route is `DescentDecay`. Reading A (`ClassTimeModel`, an equation between the transfer step and the half-step) is false for every `SU(N)`, `SU(3)` among them, since 2027-01-01: no fixed
+  network carries the lattice in every volume (`RH.FixedNetwork.no_fixed_network_su3`; joins §842).
 - **C7.** Yang–Mills on a dynamical metric is the statement in which the two targets are one. Since 2026-12-25 (`Vendor/Whole/Dec25/HurwitzGauge/`) a
   Hecke object is a gauge weight in Lean: the conjugation-averaged Hurwitz step on each plaquette. In two dimensions its
   Wilson loops and torus partition function are given by the level-2 Hecke eigenvalues, with an area law and nothing assumed

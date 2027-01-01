@@ -16954,6 +16954,10 @@ import Vendor.Whole.Jan01.FrictionJoin.Streams
 import Vendor.Whole.Jan01.FrictionJoin.Networks
 import Vendor.Whole.Jan01.FrictionJoin.Arrow
 import Vendor.Whole.Jan01.FrictionJoin.EveryLevel
+import Vendor.Whole.Jan01.FixedNetwork.Truncate
+import Vendor.Whole.Jan01.FixedNetwork.Loops
+import Vendor.Whole.Jan01.FixedNetwork.Torus
+import Vendor.Whole.Jan01.FixedNetwork.NoFixedNetwork
 import Vendor.Whole.Jan01.FourColours.Frame
 import Vendor.Whole.Jan01.FourColours.Legs
 import Vendor.Whole.Jan01.FourColours.FamilyShape

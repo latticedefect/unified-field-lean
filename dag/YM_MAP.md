@@ -171,7 +171,7 @@ that tie fails on the thesis's own numbers (§6).
   Where the gap stands: §8.
 - **Thesis**: the continuum-assembly lemma in both readings.
 - **Between them**: no theorem in either repository maps a Brandt object into a 4D gauge theory, or a 4D gauge theory's
-  transfer matrix onto the Brandt operator. In `ym_gap` this is the class model (`ClassTimeInput`, `ClassBlockInput`), open.
+  transfer matrix onto the Brandt operator. In `ym_gap` this is the class model: `ClassTimeInput` is false for `SU(N)` (`RH.FixedNetwork.no_fixed_network_su`, joins §842), `ClassBlockInput` carries no number theory.
 
 ## 8. Where the 4D mass gap stands (written 2026-12-23, brought up to 2026-12-29)
 
