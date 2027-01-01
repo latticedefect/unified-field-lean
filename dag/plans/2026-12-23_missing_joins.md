@@ -17364,3 +17364,21 @@ Tom, 2026-12-31: "keep going on the points on no loop".
 **Triviality.** `zeros_from_returns` is the explicit formula with `primeMeasure_eq_returns` put in, which is von Mangoldt's function read as returns. Weyl's theorem is classical; I did not find it for flows in Mathlib or the tree.
 
 **Not here.** A space on which the zeros are the eigenvalues of this flow; the counterpart of `ℤ[1/6]` in constantterm/gln's curve. The gap does not move.
+
+## 664. Triality is the turn `ω` on two of four hexagonal planes of E₈, 2026-12-31
+
+Tom, 2026-12-31: "join it to the triality and spectral triple".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/TrialityPlanes.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.LisiTriality.tri` (Dec20, order 3, `tri_tri_tri`); `RH.GluedGenus.InE8Dbl`; `e8_cyclotomic` (join 662).
+
+- `four_planes`: eight roots of E₈ span an `A₂⁴`, four orthogonal hexagonal planes (Gram matrix four blocks `[[8, −4], [−4, 8]]`).
+- `triality_on_planes`: triality fixes two planes root by root and turns the other two by `ω` (`m ↦ n ↦ −m − n`).
+- `omega_fixes_nothing`: a turned plane has no fixed vector but `0`.
+
+**What it teaches.** The prime `3` at rank 8 is E₈ as a `ℤ[ω]`-lattice: `C¹⁰` turns with no fixed vector. Each `A₂` is `ℤ[ω]`, and Lisi's triality is the same turn `ω` on two of the four planes, `(1, 1, ω, ω)`. The four planes are glued by a group of order `9` (discriminant `81`, computed), the tetracode.
+
+**Computed, no Lean.** Triality fixes exactly 12 roots (`A₂ ⊕ A₂`) and has 76 orbits of size 3 on the other 228. It does not keep the charges of the tree's colour `A₂⁴` (`RH.ColourGlue.slot`): a different copy.
+
+**Not here.** `C¹⁰` on these same planes (other coordinates); the map carrying triality's `A₂⁴` onto the colour `A₂⁴`. The spectral triple: Connes' triple of the Standard Model is not in the tree; `RH.Horn.SpectralTriple` is a Laplacian spectrum on a compact orbifold, and no join to it was found.
