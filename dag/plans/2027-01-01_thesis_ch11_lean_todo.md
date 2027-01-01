@@ -58,7 +58,7 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 28 | the `L_{2n}` are the trace-form heights `Tr(w x²)` at `w = 1` | round trip = height | tree `RH.ThesisCh7.Golden.trace_form_gram` (ident for "round trip = height") |
 | 29 | `∑_f |U_{fi}|² = (U†U)_{ii} = 1` | normalization | item 20 |
 | 30 | radial multiplicative weight `f(r) = r^α` with `2f(1/√2) = 1` ⇒ `α = 2` | the exponent is forced | **new** `born_exponent` |
-| 31 | Gleason on `ℂ⁴` | the projector rule | cited (Gleason 1957), not ported |
+| 31 | Gleason on `ℂ⁴` | the projector rule | **new** `Bounds.trace_form`, `born_quadratic`, `born_pure`: a linear measure is `tr(ρ·)`, `|⟨m|ψ⟩|²` for a pure preparation; Gleason's step from additivity to linearity (dim ≥ 3) cited (Gleason 1957), not ported |
 | 32 | `M = [[0,1],[1,1]]`, `j(Mⁿ, 1/φ) = φⁿ`, Jacobian `φ^{−2n} = |uₙ|²` | half-density | tree `RH.ThesisCh7.Golden.automorphy`, `mobius_jacobian` |
 | 33 | `M² = [[1,1],[1,2]]`, `tr = 3`, `tr² − 4 det = 5` | 2, 3, 5 spine | **new** `fib_square` |
 | 34 | conservation = unitarity = Ramanujan | one fact | ident; the unitarity step is item 20 |
@@ -168,7 +168,7 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 123 | `n_sp² + n_int² = q²` ⇒ `n_sp n_int ≤ q²/2`; `2/q² = ½` at 2, `2/9` at 3 | the ½ | **new** `walk_budget` |
 | 124 | decoherence `(√2/3)^k`; gap `3 − 2√2` | Ramanujan decay | tree `massGap_eq`; ident |
 | 125 | Deligne `|a₂| ≤ 2√2` = Tsirelson `2√2`; `γ_EM = √8` | same number | **new** `chsh_golden` gives the Bell value from the golden `M₂` (not from Deligne, as the chapter says); ident |
-| 126 | `2√3` at `ℓ = 3` | Bell at 3 | open (the chapter's own open problem) |
+| 126 | `2√3` at `ℓ = 3` | Bell at 3 | **new** `Bounds.ell_not_chsh`, `ramanujan_eq_tsirelson_iff`, `tsirelson_matrix` (Mathlib's `tsirelson_inequality`): **settled** — no two-party quantum CHSH value reaches `2√ℓ` for `ℓ > 2`; `2√ℓ` is Tsirelson's value only at `ℓ = 2` |
 
 ## §11.6 Time and the crystallographic restriction
 
@@ -294,6 +294,10 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 229 | quantum gravity at one point of space | the QG layer, §11.6.8e | tree `RH.GravityLaw.Root.RootI` (45 clauses, no hypothesis) |
 | 230 | `G_{μν} = 8πG T_{μν}` from the lattice; the gravitational continuum limit (§11.6.8c–d, §11.9 `open:full-nonlinear-einstein`, `open:ricci-flow-continuum-limit`) | the field equations | tree `RH.GravityLaw.EinsteinLimit.rootIIJoint` (the lattice with `ħ` on `⌈ħ^(−1/49)⌉` points follows every Gowdy vacuum solution as `ħ → 0`, and only solutions), `rootIIVacuum` (all of Einstein's vacuum equations); joined in **new** `RH.ThesisCh11.Gravity.quantum_gravity` |
 | 231 | the strong field, the walls of the table (§11.6.8b, `open:schwarzschild-from-defect`) | beyond the weak field | tree `RH.GravityLaw.UnfoldedOnly.rootIIUnfolded`, `rootIIVacuumUnfolded`, `RH.GravityLaw.OnTheWall.rootIIAllWalls`, in `quantum_gravity` |
+| 233 | two cells compose by the tensor product (§11.5.2d, `open:entanglement-from-brandt-walks`) | composition law | tree `RH.GravityLaw.ManyPoints.inner_prodVec`, `tensorU_prodVec`, `tensorU_unique`, `prodBasis_apply` (the points of space of Root I/II compose by `⊗`); joined in **new** `RH.ThesisCh11.Gravity.points_compose`. The tree's points are the modular table's, not the Brandt cells |
+| 234 | the golden Bell pair, already in the tree | items 84, 89, 93–97 | tree `RH.MeasurementFrobenius.chsh_golden`, `M_sq`, `N_sq`, `M_anticomm_N`, `N_conj_A`, `H_ker`, `H_nonneg`, `H_eigen_two_a`, `H_eigen_four` (2026-12-30); joined by **new** `Bounds.golden_same`, `Bounds.sync_same`; uncertainty on the golden qubit `RH.MeasurementFrobenius.anticomm_uncertainty`, `golden_uncertainty` |
+| 235 | the graviton `S`-matrix, covariant kinematics (§11.6.8f) | graviton amplitude | open: nothing in the tree; the tree's light on the circle of tables is `RH.GravityLaw.FreeString.continuumCore` (one massless free field), not a scattering amplitude |
+| 236 | the Blacker–Hartnoll banner dictionary (§11.6.8f) | holographic face | open: no banner or Blacker–Hartnoll statement in the tree; the chapter calls its own match identification-grade |
 | 232 | the QG dynamics unitary (§11.6.8e) | finite unitarity | **new** `RH.ThesisCh11.Gravity.chapter_eleven_gravity`: `Closes.flip_unitary` on `B₂(167)` with `rootIIJoint`, `rootIIVacuum` |
 
 The tree's route is not the chapter's: Root II is the circle of Planck points following Gowdy's metrics, not the Brandt walk count
@@ -308,7 +312,9 @@ The tree's route is not the chapter's: Root II is the circle of Planck points fo
 5. §11.3, §11.6.3 (items 54, 132): Tom's `bass_ihara_poles` is `28 = 2·14 := by sage` and `tight_frame_is_4I` is `(4 : ℕ) = 4`; the statements themselves are the tree's `ramanujan_circle_167` and `fcc_tight_frame`.
 6. §11.5.4 / §11.6.8f (item 125): the chapter is right that the Bell value `2√2` comes from the anticommuting golden `M₂`, not from Deligne; `chsh_golden` proves it that way.
 
-## Open after this pass (the chapter's physics arrows; quantum gravity itself is proved, items 229–232)
+## Open after this pass
 
-Gleason, the physical tensor-product composition of cells and the
-prism-boundary transporter, the Krein/ghost dynamics beyond the finite statements, the Newtonian `1/r` on a finite lattice, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.
+The chapter's remaining physics: Gleason's additivity-to-linearity step (cited), deriving the projector measure and the prism
+transporter from `B₂(167)` itself, the graviton amplitude (item 235), the Blacker–Hartnoll dictionary (item 236). Quantum gravity is
+proved (items 229–232); the `ℓ = 3` Bell question is settled (item 126); composition by `⊗` is the tree's (item 233); the golden
+Bell pair was already the tree's (item 234).

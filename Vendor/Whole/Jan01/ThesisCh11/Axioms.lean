@@ -5,6 +5,7 @@ import Vendor.Whole.Jan01.ThesisCh11.Frames
 import Vendor.Whole.Jan01.ThesisCh11.Gaussian
 import Vendor.Whole.Jan01.ThesisCh11.Tables
 import Vendor.Whole.Jan01.ThesisCh11.Closes
+import Vendor.Whole.Jan01.ThesisCh11.Bounds
 
 /-! # Thesis chapter 11 (September text): the axioms of every theorem of `ThesisCh11`. Work list
 `dag/plans/2027-01-01_thesis_ch11_lean_todo.md`. -/
@@ -155,3 +156,12 @@ import Vendor.Whole.Jan01.ThesisCh11.Closes
 #print axioms RH.ThesisCh11.Closes.control_keeps
 #print axioms RH.ThesisCh11.Closes.control_invertible
 #print axioms RH.ThesisCh11.Closes.control_no_golden
+#print axioms RH.ThesisCh11.Bounds.tsirelson_matrix
+#print axioms RH.ThesisCh11.Bounds.chsh_expectation_le
+#print axioms RH.ThesisCh11.Bounds.ramanujan_eq_tsirelson_iff
+#print axioms RH.ThesisCh11.Bounds.ell_not_chsh
+#print axioms RH.ThesisCh11.Bounds.trace_form
+#print axioms RH.ThesisCh11.Bounds.born_quadratic
+#print axioms RH.ThesisCh11.Bounds.born_pure
+#print axioms RH.ThesisCh11.Bounds.golden_same
+#print axioms RH.ThesisCh11.Bounds.sync_same

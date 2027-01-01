@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Product
 import Vendor.Whole.Dec24.GravityLaw.Root.Path
 import Vendor.Whole.Dec30.EinsteinLimit.Only
 import Vendor.Whole.Dec30.EinsteinLimit.Vacuum
@@ -49,8 +50,18 @@ theorem chapter_eleven_gravity :
       EinsteinLimit.RootIIJoint ∧ EinsteinLimit.RootIIVacuum :=
   ⟨RH.ThesisCh11.Closes.flip_unitary, EinsteinLimit.rootIIJoint, EinsteinLimit.rootIIVacuum⟩
 
+/-- **How the tree composes points of space: by the tensor product** (§11.5.2d's "complex tensor-product composition",
+`ManyPoints/Product.lean`): the inner product of product states is the product of inner products, a product of one-point unitaries
+acts factor by factor and is the only bounded operator that does, and products of Hilbert bases are a Hilbert basis of the
+`N`-point space. The tree's points are those of the modular table (Root I, Root II), not the cells of the Brandt network. -/
+theorem points_compose :
+    type_of% (@ManyPoints.inner_prodVec) ∧ type_of% (@ManyPoints.tensorU_prodVec) ∧
+      type_of% (@ManyPoints.tensorU_unique) ∧ type_of% (@ManyPoints.prodBasis_apply) :=
+  ⟨@ManyPoints.inner_prodVec, @ManyPoints.tensorU_prodVec, @ManyPoints.tensorU_unique, @ManyPoints.prodBasis_apply⟩
+
 end RH.ThesisCh11.Gravity
 
 #print axioms RH.ThesisCh11.Gravity.quantum_gravity
 #print axioms RH.ThesisCh11.Gravity.chapter_eleven_gravity
 #print axioms RH.GravityLaw.Root.RootI
+#print axioms RH.ThesisCh11.Gravity.points_compose

@@ -19625,7 +19625,9 @@ Corrections: Fricke is `−1` on orbit-a (`fricke_minus`), not `+1` as §11.5.2'
 
 - **`Gravity`** (Tom 2027-01-01, "have to proven quantum gravity"): the chapter's open field equations and continuum limit are proved in the tree: `quantum_gravity` collects `rootIIJoint`, `rootIIVacuum`, `rootIIUnfolded`, `rootIIVacuumUnfolded`, `rootIIAllWalls`; `chapter_eleven_gravity` puts them with `Closes.flip_unitary`; Root I is `RH.GravityLaw.Root.RootI`. Standard axioms; the module loads 8.3 GB, so it prints its own axioms and stays out of `Axioms`. The tree's route (the circle of Planck points) is not the chapter's (the walk count `a₂ = 20`, the Ollivier flow).
 
-Open: Gleason, the physical tensor composition of cells and the prism transporter, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.
+- **`Bounds`**: `tsirelson_matrix` (Mathlib's `tsirelson_inequality` on `Matrix n n ℂ`), `chsh_expectation_le`, **`ell_not_chsh`**: for `ℓ > 2` no two-party quantum CHSH value reaches `2√ℓ`, and `2√ℓ = 2√2` only at `ℓ = 2` (`ramanujan_eq_tsirelson_iff`), which settles the chapter's `ℓ = 3` question; `trace_form`, `born_quadratic`, `born_pure` (a linear measure is `tr(ρ·)`, `|⟨m|ψ⟩|²` on a pure preparation; Gleason's additivity-to-linearity step cited). The golden Bell pair was already the tree's, `RH.MeasurementFrobenius.chsh_golden`, `H_ker` (2026-12-30): `golden_same`, `sync_same` join this chapter's `Bell` to it. `Gravity.points_compose`: the tree composes points of space by `⊗` (`ManyPoints.inner_prodVec`, `tensorU_unique`, `prodBasis_apply`). 155 `#print axioms` in `Axioms`, all standard.
+
+Open: Gleason's step (cited), deriving the projector measure and the prism transporter from `B₂(167)`, the graviton amplitude, the Blacker–Hartnoll dictionary.
 
 ## 793. Gross–Kohnen–Zagier on the golden surface; receipt 109's multipliers hold only below 200, 2027-01-01
 
