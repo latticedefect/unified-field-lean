@@ -19,8 +19,10 @@ The coefficients lie in `ℤ[α]`, with no 2 in a denominator: the curve has goo
 * `wD`, `Xn`, `Yn`: the formula, given by integer polynomials in `α, x, y` over every commutative ring; **`formula_map`**: it commutes with every map of rings. So reducing the
   coefficients is applying a map of rings.
 * **`omega_formula`**: over every algebraically closed field with `2 ≠ 0`, of any characteristic, for every root `α` of `X² − X + 2`, the tree's `ω` (a rational endomorphism with
-  `ω² − sω + 2 = 0`, `s = ±1`) sends the point `(x, y)` of 49a1 to `(X, Y)` with `w X = Xn`, `w² Y = Yn`, wherever `w ≠ 0`. The identities are exact: `4α²(wX − Xn)` and
-  `8α³(w²Y − Yn)` are combinations of Vélu's equations and `α² − α + 2`.
+  `ω² − ω + 2 = 0`) sends the point `(x, y)` of 49a1 to `(X, Y)` with `w X = Xn`, `w² Y = Yn`, wherever `w ≠ 0`. The identities are exact: `4α²(wX − Xn)` and
+  `8α³(w²Y − Yn)` are combinations of Vélu's equations and `α² − α + 2`. **The sign.** The tree gives `ω² − sω + 2 = 0` with `s = ±1`; here `s = +1`. The point
+  `P = (√−7, y₀) = (2α − 1, y₀)` of `cm7`, `y₀² = −28(3α + 2)`, has `ωP = −P` by Vélu's formula. With `s = −1` the relation would give `2P = 0`, so `y₀ = 0`, and then
+  `28 = 9(α² − α + 2) − (3α − 5)(3α + 2) = 0`, impossible away from 2 and 7. (Points of order a power of 2 cannot decide `s`, which is odd.)
 * `ZAlpha = ℤ[X]/(X² − X + 2)`, **`red2`**: its map to `𝔽₂` with `α ↦ 0`, whose kernel contains `2` and `α` (`red2_prime`); `toField`: its map to any field with a root `α`.
 * **`omega_reduces_to_frobenius`**: over every field of characteristic 2 containing `𝔽₂`, on 49a1 the formula at `α = 0` is `w = 1`, `Xn = x²`, `Yn = y²`, and the Frobenius
   `WeilPos.frobeniusPoint` sends `(x, y)` to that point.
@@ -31,8 +33,8 @@ The coefficients lie in `ℤ[α]`, with no 2 in a denominator: the curve has goo
 dual `1 − π`.
 
 **Triviality and what is not here.** The reduction is of the formula: the formula of the reduced curve's Frobenius is the reduction of `ω`'s. That the reduction of an endomorphism is
-computed by reducing its formula is the definition for a curve with good reduction and a formula with integral coefficients; a Néron model is not built. That the sign `s` is `+1` is
-computed, not proved (for `p = 11, 23, 29, 37, 43`, both roots, over `𝔽_p`); the reduction is the Frobenius, whose trace is `a₂ = 1` (`frobenius_two`).
+computed by reducing its formula is the definition for a curve with good reduction and a formula with integral coefficients; a Néron model is not built. The sign `s = +1` in
+characteristic 0 and the trace `a₂ = 1` of the Frobenius at 2 (`frobenius_two`) agree, as the reduction says they must.
 -/
 
 set_option autoImplicit false
@@ -75,7 +77,7 @@ theorem omega_formula {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (
     [(RH.OggShtuka.cm7 κ).IsElliptic] :
     ∃ ω : (RH.OggShtuka.cm7 κ).toAffine.Point →+ (RH.OggShtuka.cm7 κ).toAffine.Point,
       ω ∈ WeierstrassCurve.rationalHomSet κ (RH.OggShtuka.cm7 κ) (RH.OggShtuka.cm7 κ) ∧
-      (∃ s : ℤ, (s = 1 ∨ s = -1) ∧ ∀ P, ω (ω P) - s • ω P + (2 : ℤ) • P = 0) ∧
+      (∀ P, ω (ω P) + (2 : ℤ) • P = ω P) ∧
       ∀ (x y : κ) (h : (RH.OggShtuka.cm7 κ).toAffine.Nonsingular (4 * x - 1) (8 * y + 4 * x)), wD a x ≠ 0 →
         ∃ (X Y : κ) (h' : (RH.OggShtuka.cm7 κ).toAffine.Nonsingular (4 * X - 1) (8 * Y + 4 * X)),
           ω (.some _ _ h) = .some _ _ h' ∧ wD a x * X = Xn a x ∧ wD a x ^ 2 * Y = Yn a x y := by
@@ -95,7 +97,68 @@ theorem omega_formula {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (
   refine ⟨ω, hωr, ?_, ?_⟩
   · let ωE : AddMonoid.End ((RH.OggShtuka.cm7 κ).baseChange κ).toAffine.Point := ω
     obtain ⟨s, hs, hrel⟩ := RH.OggShtuka.cm7_omega_charPoly h2 ht ωE hωr hωP
-    exact ⟨s, hs, fun P => RH.OggShtuka.charPoly_apply ωE s 2 hrel P⟩
+    have hrelP : ∀ P : (RH.OggShtuka.cm7 κ).toAffine.Point, ω (ω P) - s • ω P + (2 : ℤ) • P = 0 :=
+      fun P => RH.OggShtuka.charPoly_apply ωE s 2 hrel P
+    rcases hs with rfl | rfl
+    · intro P
+      have := hrelP P
+      rw [one_smul] at this
+      rw [← sub_eq_zero, ← this]
+      abel
+    · exfalso
+      -- the point `(√−7, y₀)`, on which `ω` is `−1`
+      have h7 : (7 : κ) ≠ 0 := RH.OggShtuka.cm7_seven_ne_zero
+      have h28 : (28 : κ) ≠ 0 := by
+        rw [show (28 : κ) = 2 * 2 * 7 by norm_num]
+        exact mul_ne_zero (mul_ne_zero h2 h2) h7
+      obtain ⟨y0, hy0⟩ := IsAlgClosed.exists_pow_nat_eq (-28 * (3 * a + 2) : κ) two_pos
+      have hE : (RH.OggShtuka.cm7 κ).toAffine.Nonsingular (2 * a - 1) y0 := by
+        rw [← (RH.OggShtuka.cm7 κ).toAffine.equation_iff_nonsingular, Affine.equation_iff]
+        simp only [RH.OggShtuka.cm7]
+        linear_combination hy0 - 4 * (2 * a - 1) * ha
+      have hw0 : (2 * a - 1) - (a - 4) ≠ 0 := by
+        intro h0
+        have : (2 : κ) * 7 = 0 := by linear_combination ha - (a - 4) * h0
+        exact h7 ((mul_eq_zero.1 this).resolve_left h2)
+      have hy0ne : y0 ≠ 0 := by
+        rintro rfl
+        have h32 : 3 * a + 2 = 0 := by
+          have : (28 : κ) * (3 * a + 2) = 0 := by linear_combination hy0
+          exact (mul_eq_zero.1 this).resolve_left h28
+        exact h28 (by linear_combination 9 * ha - (3 * a - 5) * h32)
+      have h22 : (2 : κ) + (a - 4) ≠ 0 := by
+        rw [show (2 : κ) + (a - 4) = a ^ 2 by linear_combination -ha]
+        exact pow_ne_zero 2 ha0
+      obtain ⟨X7, Y7, h', e, hX, hY⟩ := hωP _ _ hE (sub_ne_zero.1 hw0)
+      have hX7 : X7 = 2 * a - 1 := by
+        have h1 : (2 + (a - 4)) * ((2 * a - 1) - (a - 4)) * (X7 - (2 * a - 1)) = 0 := by
+          linear_combination hX - (2 * a + 1) * ha
+        exact sub_eq_zero.1 ((mul_eq_zero.1 h1).resolve_left (mul_ne_zero h22 hw0))
+      have hY' : a ^ 3 * (((2 * a - 1) - (a - 4)) ^ 2 * Y7) =
+          y0 * (((2 * a - 1) - (a - 4)) ^ 2 + 7 * (3 * (a - 4) + 11)) := by
+        rw [hY, ← mul_assoc, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ ha0, one_pow, one_mul]
+      have hY7 : Y7 = -y0 := by
+        have h1 : a ^ 3 * ((2 * a - 1) - (a - 4)) ^ 2 * (Y7 + y0) = 0 := by
+          linear_combination hY' + y0 * (a ^ 3 + 7 * a ^ 2 + 14 * a + 1) * ha
+        exact eq_neg_of_add_eq_zero_left
+          ((mul_eq_zero.1 h1).resolve_left (mul_ne_zero (pow_ne_zero 3 ha0) (pow_ne_zero 2 hw0)))
+      subst hX7 hY7
+      have hneg : ω (.some _ _ hE) = -(.some _ _ hE) := by
+        rw [e, Affine.Point.neg_some]
+        congr 1
+        simp [WeierstrassCurve.Affine.negY, RH.OggShtuka.cm7]
+      have hr := hrelP (.some _ _ hE)
+      rw [hneg, map_neg, hneg, neg_neg, neg_one_zsmul, neg_neg, two_zsmul] at hr
+      have hPP : (Affine.Point.some _ _ hE : (RH.OggShtuka.cm7 κ).toAffine.Point) + .some _ _ hE = 0 := by
+        rw [← hr]
+        abel
+      have hPn := eq_neg_of_add_eq_zero_left hPP
+      rw [Affine.Point.neg_some] at hPn
+      have hy := (Affine.Point.some.inj hPn).2
+      simp only [WeierstrassCurve.Affine.negY, RH.OggShtuka.cm7] at hy
+      apply hy0ne
+      have : (2 : κ) * y0 = 0 := by linear_combination hy
+      exact (mul_eq_zero.1 this).resolve_left h2
   · intro x y h hw
     have hne : 4 * x - 1 ≠ a - 4 := by
       intro e
@@ -182,13 +245,14 @@ theorem omega_reduces_to_frobenius (x y : k) (h : ((E49 (ZMod 2)).baseChange k).
 end at2
 
 /-- **The reduction of `ω` at 2 is the Frobenius.** The formula of `ω` on 49a1 has coefficients in `ℤ[α]` and commutes with maps of rings; in every characteristic but 2 it
-is the tree's complex multiplication; reduced at the prime `(2, α)` it is the Frobenius, whose characteristic polynomial is the loop's. -/
+is the tree's complex multiplication, with `ω² − ω + 2 = 0`; reduced at the prime `(2, α)` it is the Frobenius, whose characteristic polynomial is the loop's. -/
 theorem reduction_is_frobenius :
     (red2 (AdjoinRoot.root _) = 0 ∧ red2 2 = 0) ∧
     (∀ (κ : Type) [Field κ] [IsAlgClosed κ] [DecidableEq κ] (_ : (2 : κ) ≠ 0) (a : κ) (ha : a ^ 2 - a + 2 = 0)
       [(RH.OggShtuka.cm7 κ).IsElliptic],
       ∃ ω : (RH.OggShtuka.cm7 κ).toAffine.Point →+ (RH.OggShtuka.cm7 κ).toAffine.Point,
         ω ∈ WeierstrassCurve.rationalHomSet κ (RH.OggShtuka.cm7 κ) (RH.OggShtuka.cm7 κ) ∧
+        (∀ P, ω (ω P) + (2 : ℤ) • P = ω P) ∧
         ∀ (x y : κ) (h : (RH.OggShtuka.cm7 κ).toAffine.Nonsingular (4 * x - 1) (8 * y + 4 * x)),
           wD (toField a ha (AdjoinRoot.root _)) x ≠ 0 →
           ∃ (X Y : κ) (h' : (RH.OggShtuka.cm7 κ).toAffine.Nonsingular (4 * X - 1) (8 * Y + 4 * X)),
@@ -203,9 +267,9 @@ theorem reduction_is_frobenius :
       WeilPos.frobeniusPoint k (E49 (ZMod 2)) * WeilPos.frobeniusPoint k (E49 (ZMod 2)) + 2 = WeilPos.frobeniusPoint k (E49 (ZMod 2))) := by
   refine ⟨red2_prime, ?_, ?_, fun _ _ _ _ _ _ => frobenius_two⟩
   · intro κ _ _ _ h2 a ha _
-    obtain ⟨ω, hωr, -, hf⟩ := omega_formula h2 ha
+    obtain ⟨ω, hωr, hrel, hf⟩ := omega_formula h2 ha
     rw [toField_root]
-    exact ⟨ω, hωr, hf⟩
+    exact ⟨ω, hωr, hrel, hf⟩
   · intro k _ _ _ x y h
     simp only [red2_prime.1, map_zero]
     obtain ⟨hw, -, -, h', e⟩ := omega_reduces_to_frobenius x y h
