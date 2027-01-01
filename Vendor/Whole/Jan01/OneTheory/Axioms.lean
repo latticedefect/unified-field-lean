@@ -12,3 +12,7 @@ import Vendor.Whole.Jan01.OneTheory.Theory
 #print axioms RH.OneTheory.root_of_trace
 #print axioms RH.OneTheory.four_instances
 #print axioms RH.OneTheory.theory
+#print axioms RH.OneTheory.delta_root_iff
+#print axioms RH.OneTheory.delta_strictRoot
+#print axioms RH.OneTheory.delta_strictRoot_gln
+#print axioms RH.OneTheory.delta_links

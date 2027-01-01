@@ -31,6 +31,7 @@ import Vendor.Whole.Dec29.GLnWaves.Join
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Jan01.BoundedGaps.Gaps
 import Vendor.Whole.Jan01.OneTheory.CurveRoot
+import Vendor.Whole.Jan01.OneTheory.DeltaRoot
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -145,6 +146,8 @@ structure Accepted : Prop where
   wave_ramanujan : type_of% @RH.GLnWaves.ramanujan_of_gln
   /-- On constantterm/gln: distinct waves give Wilson's area law for `SU(2)` in two dimensions. -/
   area_law : type_of% @RH.DistinctWaves.area_law_from_the_billiard
+  /-- On constantterm/gln: Ramanujan's `Δ` is a strict root of the one statement at every prime, `τ(p)² < 4p¹¹`. -/
+  delta_root : type_of% @RH.OneTheory.delta_strictRoot_gln
   /-- On AxiomMath's accepted Lean: primes at most `246` apart, past every `n₀`. -/
   bounded_gaps : type_of% @RH.BoundedGaps.prime_gap_le_246
 
@@ -201,6 +204,7 @@ theorem theory : Theory where
     { wave_wilson := @RH.GLnGalois.wilson_of_wave
       wave_ramanujan := @RH.GLnWaves.ramanujan_of_gln
       area_law := @RH.DistinctWaves.area_law_from_the_billiard
+      delta_root := @RH.OneTheory.delta_strictRoot_gln
       bounded_gaps := @RH.BoundedGaps.prime_gap_le_246 }
 
 end RH.OneTheory

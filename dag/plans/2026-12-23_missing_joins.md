@@ -20659,3 +20659,18 @@ horizons `p/2` and `½` (`RH.SpinningTop.handle_is_kerr`), and each Frobenius of
 horizon, is never reached by a curve, because `4p` is not a square: the same reason `RH.MatterFlip.matter_never_rests` gives for `τ`.
 
 **Not here.** A transfer of the root from one instance to another: the root is shared, not carried.
+## 855. Ramanujan's `Δ` is a strict root of the one statement at every prime, 2027-01-01
+
+Continues join 853. **Lean.** `Vendor/Whole/Jan01/OneTheory/DeltaRoot.lean`, `RH.OneTheory`, standard axioms (`OneTheory/Axioms.lean`).
+
+**Used by name.** `RH.Rank16Holonomy.DeligneBound`, `tau`; `RH.MatterFlip.sq_le_of_deligne`; `RH.PhaseIndependence.Shtuka.sqrt_pow_eleven`;
+`RH.PictureJoins.LehmerTurn.band_iff_abs_le`; `RH.GLnGalois.deligneBound_of_gln`; join 853's `band_iff_link`, `Step`.
+
+- `deltaStep p`: `q = p¹¹`, vacuum `p¹¹ + 1` (the eigenvalue `σ₁₁(p)` of `E₁₂`), the state `τ(p)`.
+- **`delta_root_iff`**: Deligne's bound is exactly that `Δ` is a root at every prime. **`delta_strictRoot`**: then strictly, since `τ(p)² = 4p¹¹`
+  would make `√p = |τ(p)|/(2p⁵)` rational. **`delta_strictRoot_gln`**: on constantterm/gln, at every prime (a field of `RH.OneTheory.Theory.Accepted`).
+  **`delta_links`**: `τ(p) = 2p^{11/2} · re g` for a unit quaternion `g`.
+
+**What it teaches.** Curves (weight 2) and `Δ` (weight 12) sit in the one statement the same way: the vacuum is the Eisenstein series, the state is
+the Frobenius, the band is `SU(2)`, and the edge is never reached because an odd power of a prime is not a square. `RH.MatterFlip.matter_never_rests`
+was this strictness read as an energy.
