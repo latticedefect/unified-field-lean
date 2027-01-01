@@ -21006,7 +21006,7 @@ Tom: "its 3d moving through it fwd and back", "Yes, in Lean". `Vendor/Whole/Jan0
 
 **Put in by hand.** Four fields: gravity's, its twin, and two copies of light. The copies are needed because chapter 10's light anticommutes (§10.1.1b) and gravity's field commutes, so the one cannot step to the other at the price of a number; join 862 did not say this. Also that a step costs `α`, that it carries a turn, and that the mass is read from the field and not from its twin.
 
-**Verdict.** The objection of join 862 is gone. But the protection holds whatever a step costs, so it is no evidence that the cost is `α`. `α²` is allowed and not derived; a better `G` tests it.
+**Verdict.** The objection of join 862 is gone. But the protection holds whatever a step costs, so it is no evidence that the cost is `α`. `α²` is allowed and not derived; a better `G` tests it. (Since: derived, if gravity's field is a change of the network that light walks on, with none of the four fields, join 869.)
 
 ## 866. A twin pair is one circle seen twice, compact at `p` and split at `p + 2`; which of the points of `ℤ₂`, `ℤ₃`, `ℤ₅` it shares, 2027-01-01
 
@@ -21047,3 +21047,23 @@ Tom: "what ever happeend to my density functional theorm clock and codes I feel 
 - `faceStab_isotropic`, `orthogonal_faceStab`, `face_distance`, `face_distance_attained`, `coface_distance`, `face_code_distance`: the flux code of the 4D lattice is a CSS stabilizer code, link rules against cubes; over every field its distance is `L²`.
 
 **Not here.** The computed clock link of 29 December: its mean is over many pairs of primes in one wave, not over a family at one pair. A map between the states of the gas and of gravity. The distance of the link side over `ℤ/N`, `N` composite. Nothing joins the density functional to the codes.
+
+## 869. Gravity's field is a change of the network that light walks on: `α` stays exactly, and the electron's mass is shifted by `α²` with nothing to choose, 2027-01-01
+
+`Vendor/Whole/Jan01/Pauli/Bell.lean`, `Moving.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "try and prove it", "prograde retreograde in time". Join 865 had allowed the shift with four fields, a cost and a turn put in by hand. None of them is needed.
+
+**The idea.** The thesis has the graviton as the elasticity of the lattice (§11.6.3). So gravity's field `h` is a change of the vacuum's network, `B → B + h`, and light walks on the changed network. Light's own action then says what a change costs: `u`, one step, which is `α`.
+
+**Used by name.** `RH.GapSurvival.B167_diag`, `Q_mul_P`; `RH.ThesisCh6.InterlaceAlpha.spec_injective`, `spec_ne_zero`; `RH.ThesisCh12.FieldEq.conj_reverses_time`; `RH.Pauli.vacuum_trace`, `vac_det`, `alone_det`, `alpha_kept`, `mass_limit`; Mathlib's `stdGaussian_map`.
+
+**Proved.**
+- **`keeps_symmetry`**: what commutes with the network is one number for each of its fifteen waves, and nothing else. With the weight `e^{−½ tr (B h²)}` (`forward_weight`) such a field gives the `1/√27` of the mass (`widths`); any other factor in the weight does not (`weight_fixed`).
+- **Backward in time**: the wave of `B` run backward in time is a wave of `−B` (`back_in_time`), so its weight has the other sign (`backward_weight`) and it is the forward wave turned by `i`. That is the twin of join 865, and it is not added. Forward and backward together are one complex number whose mean is nothing in every order (`bell_poly`), so they are hidden from every light (**`any_light`**).
+- **`light_average`, `alpha_kept_moving`**: chapter 10's light is one multiplet, and for it the forward wave alone is hidden on the average too, at every `u`. So `α` is the number of `alpha_from_network`, digit for digit. Two multiplets would feel it (`two_lights_feel`).
+- **`forward_spread`**: light moves each wave by `−u/(λ(1 − uλ))` and narrows it to `1/λ · (1 − u²/(λ(1 − uλ)²))`. **`forward_mass`**: the mass read from the spreads is `1 + 6u² + …` times the thesis's, with or without the wave backward in time. `backward_mass`: read from that one, `1 − 6u² + …`. `spread_is_alone`: the product of the spreads is one over the determinant of join 865's field alone.
+
+**Put in: three things, and no number.** That gravity's field is a change of the network that keeps its symmetry (the thesis's reading of gravity); that light walks on the changed network; that the mass is read from the spread of the forward wave about its mean. The last is a choice: the mean square about nought is not changed by light (`forward_square`), nor is the sum over the whole field, and read from those there is no shift.
+
+**Numbers, not theorems** (`u = α`). `G = 6.67440 · 10⁻¹¹`; measured `6.67430(15)`, `+0.7` errors; without the shift `−27`. Single measurements: `6.674484(78)`, `−1.0`; `6.674184(78)`, `+2.8`. The measured `G` asks for `0.957 ± 0.035` times `α²`. A field on the fifteen places instead of the fifteen waves: `+15` errors, and it moves `α`.
+
+**Verdict.** The order, the sign and the size of the shift follow from one picture of gravity with nothing left to fit. The picture is a postulate, and that `α²` fits was known before it was found, so the fit is not new evidence. A `G` good to one part in a million would decide it.

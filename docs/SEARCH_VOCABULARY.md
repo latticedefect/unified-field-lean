@@ -332,7 +332,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @electronmass: Rest mass of the electron; hierarchy problem; gravitational coupling of the electron; Planck mass
 - plain: how heavy the electron is, and why gravity is so weak on it: 107 golden steps below Planck
-- names: `trio_det` `alpha_kept` `added_const` `alone_det` `host_mass_limit` `twin_mass_limit` `sheet_mass_limit` `kernelMass` `negative twin` `two_sheets` `two_sheets_plain` `local_answer` `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
+- names: `light_average` `forward_mass` `backward_mass` `forward_spread` `alpha_kept_moving` `any_light` `keeps_symmetry` `weight_fixed` `spreadMass` `change of the network` `trio_det` `alpha_kept` `added_const` `alone_det` `host_mass_limit` `twin_mass_limit` `sheet_mass_limit` `kernelMass` `negative twin` `two_sheets` `two_sheets_plain` `local_answer` `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
 - where: Jan01/Pauli (Rung, Electron), Jan01/ThesisCh12 (Numbers, Stiffness, TreeJoins), Dec31/ThesisCh5 (HeckeTable), Dec30/ThesisDirac (ElectronLine, ElectronFlow, RestClock), docs/DERIVATION_CHAIN_CLEAN.md §9.1, docs/thesis_ch7 §7.3.2, docs/thesis_ch12 §12.1.2, intake/raw/thesis_lean_framework/Framework/Brandt/LeptonPhiDepth.lean
 
 ### @torsion: Einstein–Cartan theory; torsion bounce
@@ -342,7 +342,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @ghost: Four-derivative scalar field; Krein space; Ward identity; Lee–Wick ghosts
 - plain: a field with one negative-norm partner per mode, and a probability rule that still adds up
-- names: `trio_det` `pair_form` `pair_is_krein` `negative twin` `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
+- names: `backward` `back_in_time` `backward_weight` `any_light` `bell_poly` `prograde` `retrograde` `backward in time` `trio_det` `pair_form` `pair_is_krein` `negative twin` `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
 - where: Dec28/GhostField, Jan01/Pauli (Twin: the pair is hidden from light), Dec30/TreeStitch (LinksGravity), Nov17 (GhostHost)
 
 ### @lightreach: Conformal time; particle horizons; the periods of a universe's elliptic curve

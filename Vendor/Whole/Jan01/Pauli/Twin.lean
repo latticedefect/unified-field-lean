@@ -18,7 +18,7 @@ The pair is Bateman and Turok's host and ghost (`RH.GhostField`): in the sum `Ω
 
 **Numbers, not theorems** (2027-01-01). With `u = α`, Newton's constant is `6.67444 · 10⁻¹¹` read from the field, `+0.9` errors of the measured `6.67430(15)`, and `6.66599`, `−55`, read from the twin. `1/α` stays `137.0359991770`; without the twin it is `137.0347377`.
 
-**What it teaches.** The objection is gone: a field can shift the electron's mass by `α²` and leave `α` exactly alone. But the protection works for every cost of a step, so it is no evidence that the cost is `α`. **`α²` is allowed, and it is still not derived.**
+**What it teaches.** The objection is gone: a field can shift the electron's mass by `α²` and leave `α` exactly alone. But the protection works for every cost of a step, so it is no evidence that the cost is `α`. Here `α²` is allowed and not derived. `Moving.lean` gets it with nothing added by hand: there the twin is the same wave backward in time, and the cost is light's own.
 -/
 
 set_option autoImplicit false

@@ -16949,6 +16949,8 @@ import Vendor.Whole.Jan01.Pauli.Rung
 import Vendor.Whole.Jan01.Pauli.Vacuum
 import Vendor.Whole.Jan01.Pauli.Sheets
 import Vendor.Whole.Jan01.Pauli.Twin
+import Vendor.Whole.Jan01.Pauli.Bell
+import Vendor.Whole.Jan01.Pauli.Moving
 import Vendor.Whole.Jan01.Pauli.Axioms
 import Vendor.Whole.Jan01.OneConstant.Split
 import Vendor.Whole.Jan01.OneConstant.Universes

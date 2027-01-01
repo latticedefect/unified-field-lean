@@ -8,6 +8,8 @@ import Vendor.Whole.Jan01.Pauli.Rung
 import Vendor.Whole.Jan01.Pauli.Vacuum
 import Vendor.Whole.Jan01.Pauli.Sheets
 import Vendor.Whole.Jan01.Pauli.Twin
+import Vendor.Whole.Jan01.Pauli.Bell
+import Vendor.Whole.Jan01.Pauli.Moving
 
 #print axioms RH.Pauli.two_kinds
 #print axioms RH.Pauli.no_two_in_state
@@ -57,3 +59,20 @@ import Vendor.Whole.Jan01.Pauli.Twin
 #print axioms RH.Pauli.sheet_mass_limit
 #print axioms RH.Pauli.host_mass_limit
 #print axioms RH.Pauli.twin_mass_limit
+#print axioms RH.Pauli.bell_poly
+#print axioms RH.Pauli.keeps_symmetry
+#print axioms RH.Pauli.back_in_time
+#print axioms RH.Pauli.forward_weight
+#print axioms RH.Pauli.backward_weight
+#print axioms RH.Pauli.widths
+#print axioms RH.Pauli.weight_fixed
+#print axioms RH.Pauli.light_average
+#print axioms RH.Pauli.any_light
+#print axioms RH.Pauli.two_lights_feel
+#print axioms RH.Pauli.forward_square
+#print axioms RH.Pauli.forward_spread
+#print axioms RH.Pauli.backward_spread
+#print axioms RH.Pauli.forward_mass
+#print axioms RH.Pauli.backward_mass
+#print axioms RH.Pauli.spread_is_alone
+#print axioms RH.Pauli.alpha_kept_moving

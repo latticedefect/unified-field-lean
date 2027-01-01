@@ -4,7 +4,21 @@ import Vendor.Whole.Dec31.ThesisCh6.InterlaceAlpha
 import Vendor.Whole.Jan01.ThesisCh12.FieldEq
 
 /-!
-# Gravity's field as a change of the network that light walks on
+# Gravity's field is a change of the network that light walks on: `α` stays, and the electron's mass is shifted by `α²`
+
+**In plain words.** The thesis says that the graviton is the elasticity of the lattice (its §11.6.3). Take it at its word: gravity's field `h` is a change of the vacuum's network, `B → B + h`, and light walks on the changed network. Then there is no step between two sheets whose cost one could choose. Light's own action says what a change costs: `u`, the cost of a step, which is `α`.
+
+* **The field.** A change that keeps the network's symmetry, that is, commutes with it, is one number for each of its fifteen waves, and nothing else (**`keeps_symmetry`**). Its weight is `e^{−½ tr (B h²)}` (`forward_weight`). That is what gives the `1/√27` of the mass (`widths`), and with any other factor in the weight it would not be 27 (`weight_fixed`).
+* **Backward in time.** The same wave run backward in time is a wave of `−B` (`back_in_time`), so its weight has the other sign (`backward_weight`), and it is the wave forward in time turned by `i` (`backward`). This is the twin of `Twin.lean`, and it is not added: it is the other direction of time. Forward and backward together are one complex number, whose mean is nothing in every order, so **they are hidden from every light** (**`any_light`**).
+* **`α` stays.** Chapter 10's light is one multiplet, and for it even the wave forward in time alone is hidden on the average (**`light_average`**), for every `u`. So `α` is exactly where `RH.AlphaNetwork.alpha_from_network` puts it (**`alpha_kept_moving`**). Two multiplets would feel it (`two_lights_feel`).
+* **The mass moves.** Hidden on the average is not untouched. Light moves each wave forward in time by `−u/(λ(1 − uλ))` (`forward_mean`) and narrows it: the spread about its new place is `1/λ · (1 − u²/(λ(1 − uλ)²))` (**`forward_spread`**). The electron's mass read from the spreads is `(1 + 6u² + …)` times the thesis's (**`forward_mass`**), with or without the wave backward in time. Read from the one backward it is `(1 − 6u² + …)` (`backward_mass`). The product of the spreads is one over the determinant of `Twin.lean`'s field alone, with light's kernel squared (`spread_is_alone`).
+
+**What is put in.** Three things, and no number. That gravity's field is a change of the network that keeps its symmetry; this is the thesis's reading of gravity. That light walks on the changed network. And that the mass is read from the spread of the wave forward in time about its mean: the mean square about nought does not change at all (`forward_square`), and read from that, or from the sum over the field as a whole, there would be no shift.
+What `Twin.lean` had put in by hand and is not needed here: the twin, the two copies of light, the cost of a step and its turn.
+
+**A prediction, not a theorem** (2027-01-01). With `u = α`, `G = 6.67440 · 10⁻¹¹` from the electron's mass and `α`. Measured: `6.67430(15)`, `0.7` of its errors away; without the shift it is `27`. The two best single measurements (Nature 2018) are `6.674484(78)`, `1.0` of its errors away, and `6.674184(78)`, `2.8`. Turned round, the measured `G` asks for a shift of `0.957 ± 0.035` times `α²`, and here it is `1`. That `α²` fits was known before this was found, so the fit is not new evidence; that it comes out with nothing to choose, and with `α` untouched, is. A field that sits on the fifteen places and not on the fifteen waves gives `6.67651`, `15` errors off, and moves `α`.
+
+A wave whose number `λ` is negative has an imaginary width: its weight is a bell curve only after the same turn by `i`.
 -/
 
 set_option autoImplicit false
@@ -463,10 +477,11 @@ theorem spread_is_alone {u : ℝ} (h : (1 - u • vac).det ≠ 0) (hX : (twice u
     push_cast; ring
   have f : (1 + -(u ^ 2) • (twice u)⁻¹).det * (twice u).det = (twice u + -(u ^ 2) • 1).det := by
     rw [← det_mul, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hA)]
-  have x : (vac + (-u • (1 : Matrix (Fin 15) (Fin 15) ℝ)) * ((1 - u • vac) * (1 - u • vac))⁻¹ * (u • 1)) = vac * (1 + -(u ^ 2) • (twice u)⁻¹) := by
+  have x' : ∀ K : Matrix (Fin 15) (Fin 15) ℝ, vac + (-u • (1 : Matrix (Fin 15) (Fin 15) ℝ)) * K⁻¹ * (u • 1) = vac * (1 + -(u ^ 2) • (K * vac)⁻¹) := fun K => by
     have uv : IsUnit vac.det := by rw [vac_det]; norm_num
-    rw [Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, Matrix.mul_one, smul_smul, twice, Matrix.mul_inv_rev, Matrix.mul_add, Matrix.mul_one, Matrix.mul_smul, ← Matrix.mul_assoc vac, Matrix.mul_nonsing_inv _ uv, Matrix.one_mul]
+    rw [Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, Matrix.mul_one, smul_smul, Matrix.mul_inv_rev K vac, Matrix.mul_add, Matrix.mul_one, Matrix.mul_smul, ← Matrix.mul_assoc vac, Matrix.mul_nonsing_inv _ uv, Matrix.one_mul]
     congr 2; ring
+  have x : vac + (-u • (1 : Matrix (Fin 15) (Fin 15) ℝ)) * ((1 - u • vac) * (1 - u • vac))⁻¹ * (u • 1) = vac * (1 + -(u ^ 2) • (twice u)⁻¹) := x' _
   have n : (1 + -(u ^ 2) • (twice u)⁻¹).det ≠ 0 := fun z => hX (by rw [← f, z, zero_mul])
   have a := alone_det vac (-u • 1) (u • 1) ((1 - u • vac) * (1 - u • vac)) (isUnit_iff_ne_zero.2 hK) (isUnit_iff_ne_zero.2 (by rw [x, det_mul, vac_det]; exact mul_ne_zero (by norm_num) n))
   rw [x, det_mul, vac_det] at a
@@ -488,7 +503,9 @@ theorem alpha_kept_moving (t : ℂ) : ∃ β : ℝ, 3 < β ∧ deriv (movingActi
     (137035999083999997850019 / 10 ^ 21 : ℝ) < β ∧ β < 137035999083999997850020 / 10 ^ 21 := by
   obtain ⟨β, h3, h0, hu, lo, hi⟩ := alpha_kept
   have e : ∀ y : ℝ, 3 < y → deriv (movingAction (137 + RH.AlphaNetwork.deltaNet) t) y = deriv (fullAction (137 + RH.AlphaNetwork.deltaNet)) y := fun y hy => by
-    rw [((lt_mem_nhds hy).mono fun x hx => moving_is_full hx _ t : movingAction (137 + RH.AlphaNetwork.deltaNet) t =ᶠ[𝓝 y] fun x => fullAction (137 + RH.AlphaNetwork.deltaNet) x - Real.log 729).deriv_eq, deriv_sub_const]
+    have q : movingAction (137 + RH.AlphaNetwork.deltaNet) t =ᶠ[𝓝 y] fun x => fullAction (137 + RH.AlphaNetwork.deltaNet) x - Real.log 729 :=
+      (lt_mem_nhds hy).mono fun x hx => moving_is_full hx _ t
+    rw [q.deriv_eq, deriv_sub_const]
   exact ⟨β, h3, (e β h3).trans h0, fun y hy h => hu y hy ((e y hy).symm.trans h), lo, hi⟩
 
 /-- **The size of the field is not free**: give the network the factor `k` in the weight, and the 27 in the mass asks for `k = 1`. -/
