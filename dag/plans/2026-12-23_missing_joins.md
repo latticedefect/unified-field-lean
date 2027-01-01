@@ -22235,3 +22235,10 @@ corners' gases.
 
 **Not here.** `Res ζ_{ℚ(i)} = π/4` (the computation of `residue_three` with `h = 1`, `w = 4`, `D = −4`); the Artin representation `Ind 1 − 1` of a
 non-abelian field as a rung.
+
+## 918. Three of OpenAI's comparator statements in their own words: RH for every L(E, s), no Landau–Siegel zero, no Dirichlet zero right of 7/8, 2027-01-01
+
+Tom, 1 January: "keep mining". `Vendor/Whole/Jan01/ChallengeJoins/Zeros.lean`, `RH.ChallengeJoins`, no hypothesis. OpenAI's `lean/ComparatorChallenges/` at `a2bbc6fd79ca`, each statement word for word.
+
+**Proved.** `riemann_hypothesis` (their `EllipticCurveRiemannHypothesis`): for every elliptic curve over ℚ, `L(E, s)` is entire, equals `E.LSeries` right of `3/2`, and `Λ(s) = (√N/2π)^s Γ(s) L(s)` has `Λ(2 − s) = ±Λ(s)` and every zero on `Re s = 1`; from `RH.DensityFunctional.curveL_completion`, `curveL_eq_lSeries`, `completion_zero_re_eq_one`, with `completion_factor` for `(√N/2π)^s = N^(s/2)(2π)^(−s)`. `exists_absolute_real_zero_gap`, `dirichletRealZeroBound_proof` (their `SiegelZeros`): `c ≤ (1 − β) log q` with `c = ½ log 3`, since GRH (`RH.AlpogePortTargets.dirichletCriticalLine`) puts every real zero in `(0, 1)` at `½`. `LFunction_ne_zero_of_seven_eighths_lt_re` (their `DirichletSevenEighths`). **Triviality.** Each is a short corollary of what the tree had; the content is that OpenAI's statements are now theorems here in their words. The `ζ` case of 7/8 was already in (`Vendor/Nov05/Wire.lean`).
+

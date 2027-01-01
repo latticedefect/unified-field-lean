@@ -632,3 +632,9 @@ Mathlib at the version used here had none of these.
   symmetric-square `L`-function of a Maass wave of level one is entire, by Shimura's integral (`symSqEntire`, for the
   odd waves). Mathlib at this pin has none of them (for four squares, existence only; for the Gauss sum, its square
   only).
+
+## OpenAI's comparator statements in their words (1 January, join 918)
+
+Three of OpenAI's comparator statements are theorems here, word for word: the Riemann hypothesis for the `L`-function of every elliptic
+curve over `ℚ` (`RH.ChallengeJoins.riemann_hypothesis`), no Landau–Siegel zero (`exists_absolute_real_zero_gap`), and no Dirichlet zero
+right of `7/8` (`LFunction_ne_zero_of_seven_eighths_lt_re`). Each is a corollary of the tree's BSD cone or GRH.
