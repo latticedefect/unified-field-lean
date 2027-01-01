@@ -21639,3 +21639,30 @@ method, Selberg, Brun, Chen, Green–Tao, Gowers norms, Szemerédi, Matomäki–
 
 **Not here.** Characteristic 2 (every critical point is a double root of `f'`, the discriminant is a square, transposition inertia is wild). Over the
 integers the conjecture and twin primes (`RH.TwinPrime.TwinPrimeStatement`) stay open; what they need is in `2027-01-01_twin_primes_next.md`.
+
+## 896. The photon's `+1` is the primon gas's counterterm: the condensate at the photon's point is the density of species at `s = 1`, 2027-01-01
+
+Tom: "now do the photon's +1".
+
+**What was there.** `RH.DensityFabric.rank_plus_one_photon` (Dec28): the product of a curve's densities vanishes at the centre to order `rank + 1`, the `+1`
+being the simple pole of `ζ(2s − 1)` (`zetaShift_order`), the photon's pole (`photonL_order`), the neutral condensate `∏_p (1 − p^{1−2s})` emptying at
+`s = 1` (`PhotonCondensate.lean`). At the centre `densityCentreProduct = mertensProduct/centreProduct` (`densityCentreProduct_eq`), and the
+`(log x)^{−(r+1)}` under the deep form with Mertens (`density_centre_asymptotic_deep`). The neutral gas at its pole (`RH.GasCharge.neutral_at_one`, join 878),
+the counterterm summed, `s/(s − 1)` (`counterterm_closed`), and at `s = 1` `log log x + γ` (`counterterm_at_one`).
+
+**Proved** (`Vendor/Whole/Jan01/GasCharge/Photon.lean`, `RH.GasCharge`, standard axioms, no `sorry`, built through the queue).
+- **`photon_is_counterterm`**: `∏_{p ≤ x}(1 − 1/p) · e^{E_{x+1}(1)} → 1`; `mertensProduct_eq`, **`mertens_is_counterterm`**: the same for the tree's
+  `mertensProduct`.
+- `counterterm_order`: `s/(s − 1)` is meromorphic at `1` of order `−1`; **`counterterm_is_photon_pole`**: that order is `photonL`'s and `zetaShift`'s;
+  `counterterm_over_zeta`: `(s/(s − 1))/ζ(s) → 1` as `s → 1`.
+- `abs_cE_le_all`: the centre's coefficient has size at most `2` at every `n`; `centreProduct_pos`. **`centre_is_photon_over_bsd`**: for every elliptic curve
+  over `ℚ`, `∏ρ_p(½) · ∏ N_p/p · e^{E_{x+1}(1)} → 1`, no hypothesis.
+- **`rank_and_photon`**: under `DeepRHCentre (cE E) r C`, `∏ρ_p(½) · (log x)^r · e^{E_{x+1}(1)} → 1/C`.
+
+**What it teaches.** The photon's `+1` is the Hagedorn counterterm of the primon gas read at `s = 1`: the density of the species, `log log x + γ`. The neutral
+gas's one divergence and the photon's condensation are one divergence, and it is the extra zero of the product of the densities at the centre. What is left is
+the curve's own product, whose power of `log x` is the rank.
+
+**Triviality.** Products of limits; new is that the photon's `+1` and the counterterm are one function.
+
+**Not here.** The centre's asymptotic itself (Conrad's condition for the curve).

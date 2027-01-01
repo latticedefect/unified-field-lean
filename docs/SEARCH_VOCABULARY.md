@@ -229,7 +229,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @primongas: Primon gas; Julia's gas; deep Riemann hypothesis; renormalised Euler product; Hagedorn counterterm; thermodynamic limit of the Euler product
 - plain: the gas with one species per prime; its partition function is ζ, and right of the critical line it has a limit once the density of species is subtracted
-- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas` `GasCharge` `neutral_gas` `counterterm_closed` `bare` `neutral_at_one` `fermions_named` `pair_gas` `two_gases` `hole_mass_gases` `crystal_gases` `mass_over_time` `spin_over_time` `colour_over_time` `charge_mean` `charge_dies` `golden_charge` `charge_washed_out` `counterterm_at_one` `wave_gas` `every_wave_gas` `wave_gas_HY` `glued_gas` `thetaA_bound` `seriesA_tendsto` `tendsto_primesBelow` `wave's gas` `Maass form Euler product` `Satake charges` `curve_gas` `charged_euler` `cyclotomic_gases` `all_characters_gases` `cyclotomic_dedekind_gases` `cyclotomic_dedekind_far` `charged_count` `cyclotomic field as gases` `Dedekind zeta as gases`
+- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas` `GasCharge` `neutral_gas` `counterterm_closed` `bare` `neutral_at_one` `fermions_named` `pair_gas` `two_gases` `hole_mass_gases` `crystal_gases` `mass_over_time` `spin_over_time` `colour_over_time` `charge_mean` `charge_dies` `golden_charge` `charge_washed_out` `counterterm_at_one` `wave_gas` `every_wave_gas` `wave_gas_HY` `glued_gas` `thetaA_bound` `seriesA_tendsto` `tendsto_primesBelow` `wave's gas` `Maass form Euler product` `Satake charges` `curve_gas` `charged_euler` `cyclotomic_gases` `all_characters_gases` `cyclotomic_dedekind_gases` `cyclotomic_dedekind_far` `charged_count` `cyclotomic field as gases` `Dedekind zeta as gases` `photon_is_counterterm` `mertens_is_counterterm` `counterterm_order` `counterterm_is_photon_pole` `counterterm_over_zeta` `photon is the counterterm`
 - formulas: `primesBelow` `1 \+ \(p : ℂ\) \^ \(-s\)` `EN N s`
 - where: Dec31/PrimonGas, Jan01/GasCharge, Oct30/ZetaPoleDoor, Nov21/DrhChallenge, Nov12/PrimonGasLeeYang, Dec24/PrimeErrors, Nov16/BlowupReader
 
@@ -519,9 +519,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @photon: Perron–Frobenius eigenvector; Eisenstein part; trivial representation; pole of the zeta function
 - plain: the one uniform state every step leaves alone: the vacuum, and light
-- names: `photonFree` `photonLine` `photonCount` `vacuum_excluded` `PhotonPole` `vacuum_two_horizons` `ssMass` `trivial eigenvalue` `Perron` `constant function` `Eisenstein` `ample class` `uniform state` `all.ones`
+- names: `photonFree` `photonLine` `photonCount` `vacuum_excluded` `PhotonPole` `vacuum_two_horizons` `ssMass` `trivial eigenvalue` `Perron` `constant function` `Eisenstein` `ample class` `uniform state` `all.ones` `photon_is_counterterm` `counterterm_is_photon_pole` `rank_plus_one_photon` `photonL`
 - formulas: `\(p : ℝ\) \+ 1`
-- where: Dec24/PrimeLayer, Dec14/MassCongruence, Dec14/VertexWalks, Dec27/PastExtremal, Dec28/FreeTurns
+- where: Dec24/PrimeLayer, Dec14/MassCongruence, Dec14/VertexWalks, Dec27/PastExtremal, Dec28/FreeTurns, Dec28/DensityFabric, Jan01/GasCharge
 
 ### @flip: Functional equation; Fricke and Atkin–Lehner involutions; root number; CPT and duality
 - plain: swap the two sides; what stays put is the centre line
@@ -642,7 +642,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @density: Density functional theory; Hohenberg–Kohn and Kohn–Sham; entropy minimisation
 - plain: the primes' densities determine the wave, as electron density determines a molecule
-- names: `hohenberg_kohn` `pair_interaction` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities` `wave_density_right` `every_wave_density_right` `curve_density_right` `curveDensity` `curveDensity_centre` `density_eq` `density functional right of the line`
+- names: `hohenberg_kohn` `pair_interaction` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities` `wave_density_right` `every_wave_density_right` `curve_density_right` `curveDensity` `curveDensity_centre` `density_eq` `density functional right of the line` `centre_is_photon_over_bsd` `rank_and_photon` `photon's +1`
 - where: Dec24/DensityFunctional, Dec28/DensityFabric, Jan01/DensityStitch, Jan01/GasCharge
 
 ### @abc: abc conjecture; Szpiro, Hall and Lang; Vojta's height inequality

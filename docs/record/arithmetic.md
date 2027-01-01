@@ -44,6 +44,12 @@ every elliptic curve over ℚ the product of its densities tends to `L(E, σ + �
 (`curve_density_right`, 2027-01-01, `Vendor/Whole/Jan01/GasCharge/Density.lean`, join 884). At `σ = ½` the same product is
 `densityCentreProduct` (`curveDensity_centre`), which falls like `(log x)^{−(rank + 1)}` under the deep form at the centre.
 
+The `+1` of that `rank + 1` is the primon gas's counterterm. The neutral condensate at the photon's point is the density of the species at
+`s = 1`: `∏_{p ≤ x}(1 − 1/p) · e^{E_{x+1}(1)} → 1` (`RH.GasCharge.photon_is_counterterm`, `mertens_is_counterterm`), and the counterterm summed to
+infinity, `s/(s − 1)`, has the photon's simple pole at `s = 1` (`counterterm_is_photon_pole`). For every curve, with no hypothesis, the product of its
+densities at the centre is that counterterm over Birch and Swinnerton-Dyer's product (`centre_is_photon_over_bsd`); under the deep form
+`∏_{p ≤ x} ρ_p(½) · (log x)^r · e^{E_{x+1}(1)} → 1/C` (`rank_and_photon`, 2027-01-01, `Vendor/Whole/Jan01/GasCharge/Photon.lean`, join 896).
+
 **The density, the chemical potential and the fabric's hole are one formula** (`RH.DensityFabric`): the density of a
 prime is the tree's charged gas at the imaginary potential `i(θ − θ_p)` (`density_pairZ`, `density_charge`), and it is
 `S_R/(S_L − 2πJ cos(θ − θ_p))` for the fabric's hole of `p^{σ+½} + p^{½−σ}` (`density_fabric`). The gas's mean charge
