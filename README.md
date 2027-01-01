@@ -3,6 +3,7 @@
 **One small equation, `x² − λx + q = 0`, decides whether a spinning black hole has a horizon, how many points a curve can have, and whether a zero stands on Riemann's line. We followed it through number theory and physics in Lean 4. Einstein's equations come out of a quantum lattice, `1/137` comes out of a network of fifteen curves, and the zeros of `ζ` are the notes of a surface.**
 
 **Start with [the whole story](https://latticedefect.github.io/unified-field-lean/story.html)**: one page, one dial, and everything hangs on it.
+**In Lean, it is one theorem**: [Physics.lean](Physics.lean) states what a world is, the law of gravity, black holes, quantum gravity at one point and on a circle, the mass gap, confinement and the zeros of `ζ` on a single page, and proves every line with no hypothesis (`RH.FrontPage.physics`). What is open stands under it.
 
 Everything here that is called proved has been checked by Lean, down to its three standard axioms, and every result says whose proof it is. It is not finished. Four things are missing, and they are [named below](#what-is-open).
 
