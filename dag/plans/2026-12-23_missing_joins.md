@@ -20612,3 +20612,28 @@ Ramanujan's bound and the mass gap are one spectral condition.
 
 **Not here.** A new theorem. The open inputs of the two targets (the gap at weak coupling and its transport; Root II at a fixed `ħ`) stay in
 `RH.FrontPage.Open`. The Weil conjectures are not in `Numbers`: AxiomWeil's cone and grh-compact's still clash at the root (join 375).
+## 853. The fourth instance of the one statement: every elliptic curve, strictly, at every prime; the band is `SU(2)`, 2027-01-01
+
+Tom, 2027-01-01: "golf wire and conntect find the elegance". `RH.PastExtremal.root_instances` had the tree's one statement with three instances.
+
+**Lean.** `Vendor/Whole/Jan01/OneTheory/CurveRoot.lean`, `RH.OneTheory`, standard axioms (`OneTheory/Axioms.lean`), no hypothesis. The three new bridges
+are fields of `RH.OneTheory.Theory` (`four_instances`, `band_is_su2`, `no_horizon`; join 851).
+
+**Used by name.** `RH.PastExtremal.Step`, `Step.Root`, `Step.StrictRoot`, `Step.hole`, `Step.strictRoot_iff_no_horizon`, `root_instances`; `RH.WaveDoors.Band`;
+`RH.CurveExplicit.pairN`, `pairN_cases` (Hasse's bound at every prime, from OpenAI's atlas); `Nat.Prime.irrational_sqrt`; OpenAI's `Rotation.Trace`,
+`QGroup.norm_coe`; `Quaternion.normSq_def'`, `normSq_eq_norm_mul_self`.
+
+- **`band_iff_link`**: `l² ≤ 4q` exactly when `l = 2√q · re g` for a unit quaternion `g`; **`root_iff_links`**: a step is a root exactly when every state
+  above its vacuum is the trace of an `SU(2)` link scaled by `√q`.
+- **`sq_trace_lt`**, **`curve_strictRoot`**: for every elliptic curve over ℚ and every prime `p`, `a_p² < 4p`: the step with vacuum `p + 1` and state `a_p`
+  is a strict root. At a good prime Hasse's bound is strict because `a_p² = 4p` would make `√p = |a_p|/2` rational; at a bad prime `|a_p| ≤ 1`.
+- **`curve_no_horizon`**: the hole of every Frobenius, mass `a_p/4` and spin `√p/2`, has no horizon. **`curve_links`**: `a_p = 2√p · re g`, `g` a unit quaternion.
+- **`root_of_trace`**: OpenAI's Frobenius phases put `a_p` in the band at every good prime: the rank proof's trace law is the one statement.
+- **`four_instances`**: networks and curves (proved), waves (iff Ramanujan), lattice (iff the uniform gap).
+
+**What it teaches.** The one statement is the statement that the Frobenius is an `SU(2)` link: for a curve that is Hasse's theorem, for a network Ramanujan's
+bound at every level, for a wave Ramanujan–Petersson, for the gauge field the gap. The vacuum `p + 1` is the one state outside, the Kerr hole of two
+horizons `p/2` and `½` (`RH.SpinningTop.handle_is_kerr`), and each Frobenius of a curve is a hole with no horizon. The edge of the band, a hole with one
+horizon, is never reached by a curve, because `4p` is not a square: the same reason `RH.MatterFlip.matter_never_rests` gives for `τ`.
+
+**Not here.** A transfer of the root from one instance to another: the root is shared, not carried.

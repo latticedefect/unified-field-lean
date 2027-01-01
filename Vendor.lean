@@ -17208,3 +17208,5 @@ import Vendor.Whole.Jan01.IslandJoins.GoldenEnds
 import Vendor.Whole.Jan01.IslandJoins.EchoFactor
 import Vendor.Whole.Jan01.IslandJoins.Axioms
 import Vendor.Whole.Jan01.OneTheory.Theory
+import Vendor.Whole.Jan01.OneTheory.CurveRoot
+import Vendor.Whole.Jan01.OneTheory.Axioms

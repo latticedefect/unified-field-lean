@@ -91,6 +91,7 @@ flowchart TB
   GRAM[/"OPEN<br/>the mass of a particle"/]
   NET -->|alpha_from_network| MAT
   MAT --> GRAM
+  RANK ----->|curve_strictRoot| ONE
 
   SHA["<b>The shadow</b><br/>four dimensions in the ten of E₈ ⊕ U<br/>keep everything; light casts a mass;<br/>its points count the primes"]
   LAT -->|shadow_zeta| SHA
@@ -130,6 +131,7 @@ flowchart TB
 | networks | one statement | `RH.PastExtremal.every_level_root` | proved |
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
+| ranks: every elliptic curve over ℚ | one statement | `RH.OneTheory.curve_strictRoot`, `four_instances` | proved, no hypothesis, strictly at every prime: Hasse's bound, with `4p` not a square; the band is `SU(2)` (`band_iff_link`), and every Frobenius is a Kerr hole with no horizon (`curve_no_horizon`) |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
 | Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0`, on `⌈ħ^(−1/49)⌉` points. The momentum constraint is a condition on the states (`follows_nonzero_flux`, `rootIIVacuum`) |
 | the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint` | proved, no hypothesis: enough points, every solution followed by states of bounded energy, and what such states follow solves the field equations for `P`, `P'` (`onlySolutions_rate`). Not in it: the momentum constraint (next row), a fixed `ħ`, metrics with no symmetry |
@@ -157,7 +159,7 @@ flowchart TB
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
 
 **What the picture says.**
-- The two targets meet in one statement: the networks satisfy it, for the waves it is Ramanujan's bound, for the lattice it is the mass gap.
+- The two targets meet in one statement: the networks satisfy it, every elliptic curve satisfies it strictly at every prime (Hasse's bound), for the waves it is Ramanujan's bound, for the lattice it is the mass gap. The statement is that every state above the vacuum is `2√q` times the real part of a unit quaternion: an `SU(2)` link (`RH.OneTheory.band_iff_link`).
 - Two things are open on the two targets, both of Yang–Mills: the gap at weak coupling and its transport to `ℝ⁴`. Root II, with `ħ → 0` and ever more points together, is a theorem (`RH.GravityLaw.EinsteinLimit.rootIIJoint`). Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
 - Two joins are missing: a Hecke object in the lattice theory at weak coupling, and quantum Yang–Mills on a dynamical metric, where the two targets would be one. The classical field is there: the radiation of every closed universe is an `SU(2)` field (`RH.GaugeUniverse.every_universe_has_a_field`).
 - The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`). Its cusp part is

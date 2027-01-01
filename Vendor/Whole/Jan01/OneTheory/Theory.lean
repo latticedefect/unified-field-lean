@@ -30,6 +30,7 @@ import Vendor.Whole.Dec29.GLnGalois.LatticeParameter
 import Vendor.Whole.Dec29.GLnWaves.Join
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Jan01.BoundedGaps.Gaps
+import Vendor.Whole.Jan01.OneTheory.CurveRoot
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -108,6 +109,13 @@ structure Bridges : Prop where
   one_condition : type_of% @RH.PastExtremal.every_level_root
   /-- ... and so is the lattice mass gap. -/
   one_condition_gap : type_of% @RH.PastExtremal.uniformGap_iff_root
+  /-- The one statement, every state above the vacuum is in the band, with four instances: the networks and every elliptic curve
+  (proved), the waves (Ramanujan's bound) and the 4D lattice (the mass gap). -/
+  four_instances : type_of% @RH.OneTheory.four_instances
+  /-- The band is `SU(2)`: a value is in it exactly when it is `2√q` times the real part of a unit quaternion. -/
+  band_is_su2 : type_of% @RH.OneTheory.band_iff_link
+  /-- Every Frobenius of an elliptic curve is a Kerr hole with no horizon, at every prime. -/
+  no_horizon : type_of% @RH.OneTheory.curve_no_horizon
   /-- The tree's lattice gauge theory is OpenAI's, whose continuum is Yang–Mills on `ℝ⁴`. -/
   openai_lattice : type_of% @RH.OpenaiLawBridge.wilsonAction_eq
   /-- Each rational epoch of the billiard is an elliptic curve whose rank is an order of vanishing. -/
@@ -176,6 +184,9 @@ theorem theory : Theory where
       covers_are_hecke := @RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp
       one_condition := @RH.PastExtremal.every_level_root
       one_condition_gap := @RH.PastExtremal.uniformGap_iff_root
+      four_instances := @RH.OneTheory.four_instances
+      band_is_su2 := @RH.OneTheory.band_iff_link
+      no_horizon := @RH.OneTheory.curve_no_horizon
       openai_lattice := @RH.OpenaiLawBridge.wilsonAction_eq
       epoch_rank := @RH.PictureJoins.epoch_order_eq_rank
       handle_is_kerr := @RH.SpinningTop.handle_is_kerr
