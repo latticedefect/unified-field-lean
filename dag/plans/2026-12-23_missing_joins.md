@@ -18242,3 +18242,20 @@ Tom, 2026-12-31: "look at the circuits", "Join the circuit".
 **What it teaches.** OpenAI's circuits see a four-square block only through its norm, the quaternion norm. So the racket's quaternions turn them: the Pauli group on the left, the half-turns and the cycle of the axes by conjugation, and target and Gram do not move. The freedom in OpenAI's circuits is the racket's qubit, block by block.
 
 **Not here.** What the rank proof does with the orbit (it uses one circuit). The half-integral Hurwitz units as turns of the blocks (a parity condition the blocks do not carry). Jacobi's count `8σ(n)` of four-square blocks of odd norm `n`.
+
+## 712. The twisted box's one-loop purity exactly, and the flux splitting as a tunnelling, 2026-12-31
+
+Tom, 2026-12-31: "see if you can prove the M gap with all our stuff", "the determinitn work is the most important", "Compute it", "the tunneling though is new".
+
+**Lean.** `Vendor/Whole/Dec31/OneLoop/Purity.lean`, `RH.OneLoop`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.TwistedTorus.det_circ`, `det_lap`, `exists_root_y`, `detB`, `Am_pos`, `sector_limit`, `Zs_eq`, `Z1_small`, `wS` (Dec29).
+
+- `circ_purity`, `lap_purity_exact`: `(det lap t A)²/det lap (2t) A = ∏ᵢ ((yᵢᵗ − 1)/(yᵢᵗ + 1))²`, `yᵢ + 1/yᵢ = 2 + αᵢ`: each factor is `tanh²(tθᵢ/2)`, `θᵢ = log yᵢ`. The volume term `t Σ log yᵢ` cancels exactly. `factor_bounds`: each factor in `(0, 1)`, at least `1 − 4/yᵢᵗ`.
+- `det_purity_exact`: the twisted box's purity `detB(t)²/detB(2t)` is that product over the three colours.
+- `sectors_one_loop`: the two electric flux sectors have one one-loop limit.
+- `tunnelling`: their splitting `Zs(1) − Zs(−1) = Z1` lies in `[0, e^{−βδ}]` for one `δ > 0`. `tunnelling_relative`: on the one-loop scale `wS(β)^N` it tends to `0`.
+
+**What it teaches.** The determinant measures the box exactly and the volume cancels from the purity; but it cannot see the flux: the flux sectors split only by a tunnelling, exponentially small in `β`, against a one-loop weight polynomial in `1/β`. So the open step of the gap (link 5, flux against vacuum as the box grows) is the tunnelling rate `δ` and its dependence on the size, beyond every Gaussian determinant.
+
+**Not here.** Link 5 did not move. `δ` is not computed (compactness in `Z1_small`) and its dependence on `l` is open.
