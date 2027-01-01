@@ -24,6 +24,8 @@ import Vendor.Whole.Jan01.LightVortex.EnergySpin
 import Vendor.Whole.Jan01.LightVortex.Racket
 import Vendor.Whole.Jan01.LightVortex.Triangle
 import Vendor.Whole.Jan01.LightVortex.Wave
+import Vendor.Whole.Jan01.LightVortex.Leak
+import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -241,3 +243,18 @@ import Vendor.Whole.Jan01.LightVortex.Wave
 #print axioms RH.LightVortex.ring_of_holes
 #print axioms RH.LightVortex.vacuum_closes
 #print axioms RH.LightVortex.leptons_miss
+#print axioms RH.LightVortex.leak_many
+#print axioms RH.LightVortex.cavity_share
+#print axioms RH.LightVortex.cavity_leak
+#print axioms RH.LightVortex.depth_is_rung_less_leak
+#print axioms RH.LightVortex.mass_from_leak
+#print axioms RH.LightVortex.three_leptons
+#print axioms RH.LightVortex.electron_never_leaks
+#print axioms RH.LightVortex.lepton_facts
+#print axioms RH.LightVortex.triality_turns
+#print axioms RH.LightVortex.three_turns
+#print axioms RH.LightVortex.roots_weigh_the_same
+#print axioms RH.LightVortex.kept_iff
+#print axioms RH.LightVortex.states_are_waves
+#print axioms RH.LightVortex.dimension_is_wave
+#print axioms RH.LightVortex.three_dimensions
