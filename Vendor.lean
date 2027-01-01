@@ -16728,3 +16728,6 @@ import Vendor.Whole.Dec31.ThesisCh5.Wires2
 import Vendor.Whole.Dec31.ThesisCh6.Wires2
 import Vendor.Whole.Dec31.ThesisCh5.Wires3
 import Vendor.Whole.Dec31.ThesisCh6.Wires3
+import Vendor.Whole.Dec31.PrimePlaquette.PrimePlaquette
+import Vendor.Whole.Dec31.UniverseMix.UniverseMix
+import Vendor.Whole.Dec31.RipplesLight.RootIILight

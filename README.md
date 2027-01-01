@@ -14,7 +14,8 @@
 - **Einstein's equations from a quantum lattice (Root II)**: a circle of quantum tables, with Planck's constant `ħ` and a number of tables that grows as `ħ → 0`, follows every
   Gowdy solution of Einstein's vacuum equations inside the modular table, by states of bounded energy; and whatever such states follow there solves Einstein's equations for
   the metric's two gravitational waves. **States with the energy of those waves and total momentum zero follow every such vacuum metric, and only vacuum metrics: all of
-  Einstein's vacuum equations.** And on the lattice whose points are relabelled together, as gravity relabels them, universes that cross the table's walls are followed too. No hypothesis.
+  Einstein's vacuum equations.** And on the lattice whose points are relabelled together, as gravity relabels them, universes that cross the table's walls are followed too. With no condition on the states at all, what the lattice
+  follows is exactly Einstein's equations with light as the source. No hypothesis.
 - **The parity of twin primes is the parity of a rank**: `μ(n) μ(n + 2)` is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)`, whose
   `L`-function has sign `(−1)^rank`.
 - **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
@@ -244,6 +245,12 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    metric's waves, so that they carry no ripples the fields do not see, and that their total momentum round the circle tends to zero. Such states follow every Gowdy vacuum metric in the table (`everyVacuum_rate`), and what
    they follow is, with some periodic `λ`, a solution of all of Einstein's vacuum equations (`onlyVacuum_rate`).
 
+   **With light in it, and no condition on the states** (`RH.RipplesLight.rootII_light`, no hypothesis). Let streams of light run round the circle, one each way. Then the metrics that states of bounded energy follow inside the table are exactly the Gowdy metrics that solve
+   Einstein's equations with this light as the source. The light carries the momentum that the metric's waves lack (`light_momentum`, `light_least`), and it moves on its rays as a consequence of the equations (`gowdy_light_iff`).
+
+   **Superpositions of universes are mixtures** (`RH.UniverseMix.superposition`, `rootII_mix`, no hypothesis). States that follow two different metrics become orthogonal as `ħ → 0` (`RH.UniverseMix.orthogonal`), and a superposition of them shows in every field the mean over the metrics with the weights
+   `|aᵢ|²`, the phases gone. Every finite probability on vacuum metrics in the table is followed by one pure state for each `ħ`. Which universe is found is not said.
+
    **Across the walls** (`RH.GravityLaw.UnfoldedLimit.unfolded_follows`, no hypothesis). The walls of the table are marks of the labels on the torus, and gravity has one set of labels for all of space (`RH.LatticeWork.axes_fixed`). Take the lattice whose
    points are relabelled together, and not each by itself. On as many points as before it follows every periodic Gowdy vacuum metric, whatever walls it crosses, as long as at no time a relabelling leaves the whole universe as it is
    (`everySolutionU`). Every metric inside one copy of the table is such a one (`moves_of_inTable`), and a vacuum metric that crosses the wall `|z| = 1` is followed (`wavy_followed`). Not proved on this lattice: a bound on the energy of
@@ -285,6 +292,11 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      the sum of its variances link by link (`RH.CurvatureGap.poincare_every_box`).
    - **The primes sample Wilson's plaquette.** On constantterm/gln's Sato–Tate theorem, for a geometric Galois representation whose algebraic group is `SL(N)` each unramified prime away from `ℓ`
      gives a plaquette in SU(N), and weighted by Wilson's weight they sample the one-plaquette law at every `β ≥ 0` (`RH.GLnSatoTate.wilson_of_law`). It is one plaquette, and does not move the gap.
+   - **A prime is a plaquette of SU(2).** Give the plaquette the weight of the prime `q`. Going round the prime `n + 1` times is then an area of `n + 1` plaquettes, in every spin (`RH.PrimePlaquette.returns_are_area`), so a loop in the plane obeys the area law with string tension
+     `½ log q` for each half unit of spin, and no coupling is matched (`exact_tension`). The network of degree `q + 1` is the prime with the centre's sign forgotten (`network_is_even_half`). Two dimensions only.
+   - **SU(3) turns into SU(2) when one colour is held.** With a holding force `κ` the lattice of `SU(N + 1)` at `β` moves continuously to that of `SU(N)` at `βN/(N + 1)` as `κ → ∞` (`RH.ColourMorph.morph_end`). With the colour held hard enough SU(3) has a gap in every large volume for
+     `β ≤ 33/50`, and SU(2) at every `β` (`gap_held`, `gap_held_two`). Letting the colour go is open.
+   - **Wegner's duality on the four-dimensional torus:** the `ℤ/2` gauge theory at `β` is a sum over closed surfaces, each face weighing `tanh β` (`RH.FabricDuality.gauge_tanh`).
    - **Two-dimensional SU(2) Yang–Mills is `ζ`.** The area transform of the continuum torus is `Γ(s) ζ(2s)` (`RH.YangMillsTheta.mellin_ymTorus`), so the
      Riemann hypothesis is a statement about it, and about every genus `g` (`riemannHypothesis_iff_ymTorus`, `riemannHypothesis_iff_genus`). For `g ≥ 2`,
      `ζ(2g − 2)` is the limit of the partition function at zero area and the density of the flat connections
@@ -293,6 +305,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - A space-time with two commuting symmetries carries a torus; its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in
      time, and summing a wave over them is the Hecke operator at `p`; over all covers it is the wave times its `L`-function
      (`RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`, `wave_cover_sum`).
+   - **Why gravity adds the covers up.** In the time `log p` the torus can pass to `p + 1` covers, and number theory adds them with equal weights. Gravity forces that: a rule on the covers whose result does not depend on how the torus is labelled is a multiple of the Hecke operator at `p`
+     (`RH.LatticeWork.hecke_forced`, `gravity_forces_hecke`). Over the time `log N` the sky of the long waves closes by `N`, as Penrose's boost does, and so does the light cone (`penrose_clock`).
+   - Quantum unique ergodicity for the billiard's waves forces the symmetric square's integrals on the critical line to tend to zero (`RH.QueEisenstein.que_forces_symSq`), and its Eisenstein part follows from Lindenstrauss's published theorem
+     (`eisensteinPartR_of_lindenstrauss`).
    - The Laplacian of the modular table has a complete basis of Hecke waves, all with `Re s = ½` (`RH.GravityLaw.WaveBasis.exists_waveBasis`), counted by
      Weyl's law with an explicit error (`RH.GravityLaw.WeylLaw.table_weyl_law`); odd Hecke–Maass waves exist (`RH.BilliardBound.exists_hecke_wave`), and
      none has the `L`-function of a pair of shifted zeta functions (`RH.BilliardBound.HeckeWave.no_eisenstein`).
@@ -402,6 +418,16 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      At `2, 3, 5` the lattice `E₈` has a turn of that order, a power of its Coxeter element, that fixes no vector but 0 (`e8_cyclotomic`, `e8_fixes_nothing`).
      The same five primes are the prime Coxeter numbers of the Niemeier lattices, the even unimodular lattices of rank 24 (`prime_coxeter`, `niemeier_silent`).
      And the five quaternion orders at these primes have 24, 12, 6, 4 and 2 units, `24/(p − 1)` each time (`units_five`, `units_thirteen`, `all_turns`), which is also the number of blocks in the lattice.
+   - Deuring at those five primes: the quaternion orders are the endomorphism rings of supersingular curves, at 5, 7 and 13 of the one curve there is, and the units are its endomorphisms of norm 1 (`RH.RootTriangle.deuring_five`, `deuring_seven`,
+     `deuring_thirteen`). Wherever the golden ratio lies in `𝔽_p`, `p ≠ 5`, the network has a wave (`golden_has_wave`).
+   - Lehmer's number `1.17628…` is the Mahler measure of Lehmer's polynomial, whose other roots are its inverse and points of the unit circle, and it is the Mahler measure of the Coxeter element of `E₁₀` (`RH.LehmerMahler.mahler_lehmer`, `lehmer_roots`,
+     `coxStar_mahler`, `lehmerNumber_bounds`). That no smaller measure above 1 exists is Lehmer's question, and open here.
+   - A Collatz cycle of `K` steps, `m` of them odd, is a closed orbit of the billiard, and as a knot it links the trefoil `2m − K` times (`RH.CollatzKnot.collatz_cycle_link`, `collatz_cycle_ghys`).
+   - Weil's bound for cubic sums in characteristic 2: `(Σ_x χ(f(x)))² ≤ 4q` over `𝔽_q`, `q = 2ⁿ`, for every cubic `f` (`RH.WeilSums.cubic_sum_sq_le`).
+   - The Hamming, binary Golay and ternary Golay codes and the tetracode are perfect (`RH.AmplituhedronCodes.ham7_perfect`, `golay23_perfect`, `RH.PerfectCodes.golay11_perfect`, `tetracode_perfect`); the toric code is a stabilizer code with two logical qubits
+     (`RH.SymplecticCodes.toric_two_logical`).
+   - On constantterm/gln's theorems: every symmetric power of an elliptic curve over a number field has an entire completed `L`-function with its functional equation and every zero on `Re s = ½` (`RH.GLnHasseWeil.curve_symPow_zeros`, for the curve's Galois
+     representation with Hasse's bound); and the tones of the modular surface are eigenvalues of one unitary flow (`surface_isEigen_iff_flow`).
    - Hecke angles at different primes are independent: for distinct primes `pⱼ` and integers `tⱼ` with `tⱼ² ≤ 4pⱼ^{mⱼ}` and `pⱼ^{mⱼ} ∤ tⱼ²`, the angles
      `arccos(tⱼ/(2√(pⱼ^{mⱼ})))` and `π` are linearly independent over ℚ (`RH.PhaseIndependence.heckeAngles_linearIndependent`).
    - Twin primes in `𝔽_q[t]`, `q` odd: exactly `q(q − 2 + χ(−1))/4` monic quadratics `f` have `f` and `f + 1` both irreducible, `χ` the quadratic
@@ -545,6 +571,12 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      feels (`RH.ThesisDirac.load_is_stress`, `light_loads`);
    - the three families of matter in `E₈` have one coupling: whatever `SU(3) × E₆` keeps is one number times `E₈`'s bracket (`RH.FamilyCoupling.one_coupling`), and with any Higgs values in the three families
      it gives the squared masses `0, m², m²` (`masses`). That coupling is the rotation part of a turn; three different masses need the other part too (`massMatrix_vol`, `three_masses_iff`). The measured masses are not of the form `0, m², m²`;
+   - on the lattice with 24 neighbours Regge's curvature of a link is one sum over its neighbours (`RH.WaysJoins.regge_is_wayCurv`), and Einstein's weak equation holds way by way on the Hurwitz quaternions of any one norm exactly when it holds as a tensor equation
+     (`einstein_on_star`);
+   - started warm and carried by its evolution, in either direction of time, the quantum lattice of tables never has less thermal entropy at its energy than it began with (`RH.LatticeWork.gowdy_entropy_rises`);
+   - the gas of primes and the Weil form have one cutoff: the size of the box for the one is the highest energy for the other (`RH.PrimonGas.weilForm_eq_energy`, `box_sets_cutoff`);
+   - the triangulations of a polygon that the amplituhedron uses are finite subtrees of the tree of `PSL₂(ℤ)` (`RH.DefectJoin.count_eq_cusps`); and what the Ricci flow sheds from a supersingular network is symmetric under Frobenius at every prime level
+     (`RH.RicciMirror.ricci_mirror_supplied`);
    - the opening of a Myers–Perry hole is a vortex resonance: at fixed mass its free energy curves like the stretching theorem's pencil `r²‖y‖² − ‖b P y‖²`,
      the spin stretching the spin differences against the horizon radius, and the crossing theorem of the vortex and the gap gives its count of unstable
      directions, `1` up to `b² = r²` and `n` past it (`RH.HoleStretch.bend_eq_pencil`, `count_by_crossing`);
