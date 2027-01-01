@@ -19126,3 +19126,20 @@ universe that never turns, and the photon alone recollapses. LIVE_PROOF §§1–
 **Joined.** For q = 3, 5, 7, 11, 13 the Brandt block's (a, b) = (−1, −1), (−1, 0), (−2, 1), (0, 0), (−3, −1) are the eigenvalues of T(q²) on g₆ at B₂ ↦ y − 1 (`toK`); W = −1 on the block (`frob_odd`). That W = −1 is why Gross's ternary sum vanishes there (`RH.BrandtTower.ip_fixed_odd_vendored`).
 
 **Not here.** The signed Heegner divisor map (receipts 355, 359), which fixes the intertwiner's scale inside ℚ(√5).
+
+## 762. The zeros of every Dirichlet `L`-function as the eigenvalues of a unitary flow, `χ` paired with `χ̄`: constantterm/gln's `H1` split over characters, on the zeros' side, 2027-01-01
+
+Tom, 2027-01-01: "keep going on gln".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/DirichletZeros.lean` (`RH.MeetIntegers.DirichletZeros`), standard axioms, no hypothesis.
+
+**Used by name.** `New.grh`, `New.zeros_on_line` (grh-compact); `RH.FamilyDoor.LFunction_inv_eq_conj` (Nov20); `phase_eq`, `norm_phase`, `two_toReal` (Eigen).
+
+**The argument.** gln's `H1` splits over the irreps `π` of the flow's compact part, each with a height `t` (`Irrep`, line 18904). In the idèle class group these are Dirichlet characters. `HasOrder π m` is the order of `L(π)` at `½ − it` (line 18926), `TheoremB.le` and `ZerosArePoints₂.eq` make it the multiplicity, and `star` pairs `π` with its conjugate. On the zeros' side, for every `χ ≠ 1` mod `N`:
+- `Hc χ` is `ℓ²` over the zeros of `L(χ)` in the strip, with the flow `turnc` (unitary, a group);
+- `eigen_iff`: the eigenvalues are exactly the `l` with `L(χ, ½ + il) = 0`, by `New.grh`;
+- `conjc`: an antiunitary isometry `Hc χ → Hc χ̄` taking one flow to the other (`conjc_turnc`) and the eigenvalue `l` to `−l` (`conjc_eigen`). It comes from `L(χ̄, s) = conj L(χ, s̄)`.
+
+`Eigen.lean` is the case `χ = 1`, through `ξ`.
+
+**Not here.** The multiplicities. The space has one coordinate per zero, so the eigenspace is one-dimensional where gln asks for the order. An `ℓ²` over zeros with multiplicity would give `ZerosArePoints₂.eq` on this side.
