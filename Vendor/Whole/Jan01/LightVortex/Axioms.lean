@@ -8,6 +8,8 @@ import Vendor.Whole.Jan01.LightVortex.LockedLimits
 import Vendor.Whole.Jan01.LightVortex.PrimeReturn
 import Vendor.Whole.Jan01.LightVortex.Kronecker
 import Vendor.Whole.Jan01.LightVortex.OneClock
+import Vendor.Whole.Jan01.LightVortex.FourSpace
+import Vendor.Whole.Jan01.LightVortex.Leaf
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -75,3 +77,22 @@ import Vendor.Whole.Jan01.LightVortex.OneClock
 #print axioms RH.LightVortex.delta_spacetime
 #print axioms RH.LightVortex.delta_spacetime_all
 #print axioms RH.LightVortex.height_spacetime
+#print axioms RH.LightVortex.curve_moves
+#print axioms RH.LightVortex.carry_mul
+#print axioms RH.LightVortex.carry_injective
+#print axioms RH.LightVortex.star_euler
+#print axioms RH.LightVortex.one_turn
+#print axioms RH.LightVortex.two_steps_fill
+#print axioms RH.LightVortex.two_fill_the_sky
+#print axioms RH.LightVortex.delta_fills_the_sky
+#print axioms RH.LightVortex.quint_irreducible
+#print axioms RH.LightVortex.one_root_all
+#print axioms RH.LightVortex.lehmer_degree
+#print axioms RH.LightVortex.eigen_free
+#print axioms RH.LightVortex.lor_is_boost
+#print axioms RH.LightVortex.leaf
+#print axioms RH.LightVortex.ray_fills
+#print axioms RH.LightVortex.ray_hole
+#print axioms RH.LightVortex.leaf_torus
+#print axioms RH.LightVortex.leaf_dimension
+#print axioms RH.LightVortex.colours_close

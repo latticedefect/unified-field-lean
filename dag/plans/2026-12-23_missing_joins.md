@@ -20062,3 +20062,21 @@ Tom, 2027-01-01: "keep chasing arakelov", "didn't we have that writed already", 
 - `rung_h0`, `rung_h1`: so both ends of the tree's shtuka, for every set of legs, have `h⁰(w) = max 0 (n (w − ½ log 2))` and `h¹(w) = max 0 (n (½ log 2 − w))`, with `n = 8(k+1)`.
 
 **Not here.** The theta `h⁰` (`h0Ar = log θ`, Riemann–Roch `arakelov_rr`) of van der Geer–Schoof is a different function, smooth in `w`. This one is piecewise linear with its corners at the slopes, and the two are not compared.
+
+## 826. Four dimensions: a return is one plane for the scale and one for the turn; one such space carries every prime, and as a shadow it fills ten, 2027-01-01
+
+Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking serach and read". Join 813 had put each prime of a set in two planes of its own, in `4n + 2` dimensions, and called four dimensions missing. They were in the tree. `Vendor/Whole/Jan01/LightVortex/{FourSpace, Leaf}.lean`, `RH.LightVortex`, 19 theorems with axioms printed, standard, no `sorry`. **Read whole for it:** `ColourTime`, `OnlyFour`, `OnlyFourAll`, `FourTwice`, `TwoSwings`, `Shadows`, `TwoShadows`, `H4FoldClock`, `HoleQuasicrystal`, `H4Fold` but for its list of 2160 vectors; `Sky`, `Salem` and `TriangleStar` in the parts used; of Boyle and Mygdalas (arXiv:2601.07769) §§IV.A.3, IV.D.2, V.A, and the tree's note on the whole paper.
+
+**1. The return is a motion of four-dimensional space-time.** `RH.PenroseSky.boost (η + iθ)` is a boost by `η` and a turn by `θ` about the same axis: one plane each, two and two. At a prime it is the spin matrix `diag(α, α⁻¹)` of the eigenvalue `α = √p e^(iθ)` of Frobenius, and it moves the events by `log p` and `2θ` (`curve_moves`, no hypothesis). Frobenius is a spinor; the return is what it does to space-time.
+
+**2. All the primes, one space.** These motions commute and compose as numbers multiply (`boost_mul`, `carry_mul`), so every `n ≥ 1` moves the one space of four dimensions, by the scale `log n` (`carry_scale`), and different numbers differently (`carry_injective`). The sum over all of them of one star is Euler's product (`star_euler`). So the finite sets and the growing dimensions of join 813 belong to the torus of the phases, not to space-time. Two primes already carry one star near every point of the sky (`two_fill_the_sky`; `delta_fills_the_sky` for `Δ`, both on `OAILogIndependence`).
+
+**3. Why four.** `only_four_all` on the holes of join 813: with `n` planes of spin, in `2 + 2n` dimensions, gravity has waves and one empty space exactly for `n = 1` (`one_turn`). Gravity has room for one turn, and a return has one.
+
+**4. The shadow.** In `E₈ ⊕ U` the Coxeter step has Lehmer's polynomial: one scale, `log λ`, and four turns. With the plane of the scale and that of one turn (Boyle and Mygdalas) the tree now has (`leaf`, no hypothesis): the ten-dimensional form there is the interval of four-dimensional space-time; the step there is `boost (log λ + ix)`, **a return, as at a prime**; the leaf meets the lattice at zero only; and the ten coordinates of one ray of light in it have no relation over the whole numbers. So one ray of light in the four dimensions comes near every point of the torus of ten (`ray_fills`), and its rates are those of a vacuum hole (`ray_hole`). The turn never closes (`leaf_torus`). Of the leaves with `m` turns gravity allows `m = 1` (`leaf_dimension`). Underneath: Lehmer's polynomial has no rational factor (`lehmer_degree`, `one_root_all`).
+
+**5. The two projections differ.** The average over triality, the other reading of "4d is the projection into time" (`RH.ColourTime.avg_eq`), lands on directions that are roots and closes (`colours_close`).
+
+**What it teaches.** The torus keeps the phases apart and needs a dimension for each. Space-time has four and lets them act one after the other. An observer in the leaf sees endless flat space-time, and its light visits all ten.
+
+**Not here.** That our space-time is this leaf: proposed by Boyle and Mygdalas and by Tom, not derived. Which of the four turns. Any relation between `λ` and a prime. Their seesaw of the scales. `only_four_all` is about equations made of responses that never use a direction twice, with no torsion.

@@ -19,7 +19,7 @@ Tom, 2027-01-01: "Wire the primes", "its the solution to the spacetime physics".
 
 **Triviality check.** That any rates are those of a vacuum hole is the tree's `every_spiral_occurs`; that the clock fills is Kronecker's theorem (`Kronecker.lean`); what joins them is `rates_free`, which needs the logarithms and the angles at once.
 
-**Not here.** All primes at once, in one spacetime of finitely many dimensions: the sets are finite. Four dimensions: each prime takes two planes.
+**Not here.** All primes at once, in one spacetime of finitely many dimensions: the sets are finite. Here each prime has planes of its own, so that the phases are kept apart. As motions of space-time they are not apart: a return is a scale and a turn, one plane each, so four dimensions, and one space of four dimensions carries every prime (`FourSpace.lean`, `carry_mul`); and four dimensions wound in ten fill all ten (`Leaf.lean`).
 -/
 
 set_option autoImplicit false
