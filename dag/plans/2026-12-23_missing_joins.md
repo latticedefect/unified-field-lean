@@ -18741,3 +18741,19 @@ From OpenAI's release of 31 December 2026 (mining list, item 6; Newtonian V, The
 From OpenAI's release of 31 December 2026 (mining list, item 9; tensor curve I and II). `Dec31/WholeCounts/`, `RH.WholeCounts`, no hypothesis.
 
 **Proved.** `m` is a natural number exactly when `m(m − 1)⋯(m − n + 1) ≥ 0` for every `n` (`whole_iff`). Three copies of `φ` give `−φ⁻²` (`phi_three`), and so, negative, does the spin-½ of `SU(2)` at every level `k ≥ 2` (`spin_half_not_whole`). **What it teaches.** `φ` cannot count copies that are exchanged by permutations. That the exchange is then a braid is the known reading and is not proved.
+
+## 739. constantterm/gln's `PrimeNumbers` is proved: their rational primes of the line flow need no hypothesis, 2026-12-31
+
+Tom, 2026-12-31: "keep going on gln what else".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/PrimeNumbers.lean` (`RH.MeetIntegers.GLnPrimes`), 461 lines, standard axioms. The class `PrimeNumbers` is copied word for word from their `Challenge.lean` line 13727; `primeNumbers : PrimeNumbers`, `primeSum_tendsto`.
+
+**Used by name.** `RH.PrimeErrors.theta_sharp` (Dec24, from the tree's RH); Mathlib's `Chebyshev.theta`, `isLittleO_log_rpow_rpow_atTop`, `Real.abs_exp_sub_one_sub_id_le`.
+
+**The argument.** gln's `ratPrimes : Primes Flow.line` (line 15075), the rational primes as the primes of their line flow, needs `PrimeNumbers`: `Σ_p (log p/p) f(log p − t) → ∫ f` for continuous compactly supported `f`. In their file its instance is a `sorry` resting on `ChargedBitModelsWithSwapsExist` (line 15194). Here it is proved from `θ(x) = x + o(x)`:
+- each window of width `δ` in `log p − t` gets weight `δ + O(δ²)` eventually (`window_near`);
+- `f` is approximated by steps, with an ε/4 argument.
+
+So the primes weighted `log p/p` on the line flow converge to Lebesgue measure, and only the plain prime number theorem is needed.
+
+**Not here.** Their `Primes` structure itself, whose measure on `Flow` rests on instances `sorry`ed in their file (`instBorelSpaceCarrier`). The class is the whole of what `ratPrimes` uses.
