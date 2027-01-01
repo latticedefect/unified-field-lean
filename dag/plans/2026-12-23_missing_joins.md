@@ -19673,3 +19673,25 @@ From OpenAI's release of 31 December 2026, the arithmetic tensor curve series, r
 
 **What it teaches.** A value at a pole is a boundary evaluation, not a limit. Counting rational points by height reads off every zero of `ζ`. `F4`'s short reflections are triality. **Not here.** Koshliakov's formula; the continuation of the height zeta; `F4`'s `26` as a representation; the Hecke recurrence that makes `U₂` this matrix.
 
+## 797. constantterm/gln's Harder–Narasimhan lattice in every rank, from Alpöge's slope theory, 2027-01-01
+
+Tom, 2027-01-01: "akelov".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HNAllRanks.lean` (`RH.MeetIntegers.HNAllRanks`), 138 lines, standard axioms, no hypothesis.
+
+**Used by name.**
+- gln's `HarderNarasimhanLattice`, as copied in `HNLattice.lean` (join 756).
+- Alpöge's row0b `Formalism.HN`: `degree_supermodular`, `saturation_basic_properties`, `slope_characterization`, `covol_eq_relIndex_mul_covol`, `Formalism.F.covol_pos`, `Formalism.F.covolEqCovolume`.
+- `arDeg` (Arakelov).
+- Mathlib's `ZLattice.covolume_comap`, `PiLp.volume_preserving_ofLp`.
+
+**The argument.** Join 756 had only sublattices of full rank, and named the obstacle for lower rank: a Gram-determinant covolume, and supermodularity there. Both are proved in Alpöge's port: `Formalism.F.covol` through the Gram determinant, and `degree_supermodular`.
+- `allSubHN`: for any lattice `L` in a Euclidean space, all its sublattices, with rank and `deg = −log covol`, form gln's `HarderNarasimhanLattice`:
+  - `modular` and `supermodular` come from `degree_supermodular`;
+  - `torsion` is strict (`deg_lt_of_lt`: equal rank and `x < y` give an index of at least 2);
+  - `bounded` comes from `μ_max` (`deg_bounded`).
+- `allSubHN_full`: on `ℝⁿ` with the Euclidean metric, Alpöge's degree is the tree's `arDeg`.
+
+So gln's `h0`, `h1` and Harder–Narasimhan step are defined on the tree's lattices in every rank.
+
+**Not here.** gln proves nothing about `h0` and `h1`, beyond Riemann–Roch by definition.
