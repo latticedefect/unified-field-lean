@@ -61,15 +61,24 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](the-step.md) |
 | The continuum of points: the circle of tables at small coupling as a free closed string, with a Hilbert space, a cyclic vacuum and a unitary evolution | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 | Root II: as `ħ → 0` the quantum lattices of tables follow every Gowdy solution of Einstein's vacuum equations by states of bounded energy, and what such states follow solves Einstein's equations for its two waves; with the energy of the waves and total momentum zero, all of Einstein's vacuum equations | `RH.GravityLaw.EinsteinLimit.rootIIJoint`, `RH.GravityLaw.EinsteinLimit.rootIIVacuum`, `RH.GravityLaw.EinsteinLimit.follow_field` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) · [record](gravity.md#root-ii-is-a-theorem) |
+| Physics on one page: the laws of every quantum world, gravity's law, the Kerr hole, quantum gravity at one point and on a circle, the gap and confinement at strong coupling, the zeros of `ζ` | `RH.FrontPage.physics` | [Physics.lean](../../Physics.lean) |
+| A law of gravity in four dimensions that is a form and turns with the frame is Einstein's; only in four dimensions do waves in empty space and one empty space go together | `RH.FromSymmetry.natural_einstein`, `natural_empty`, `RH.CascadeBoxes.only_four_all` | [record](gravity.md) |
+| Root II across the walls of the table, all of Einstein's vacuum equations; on the walls, the equations of the two waves | `RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`, `RH.GravityLaw.OnTheWall.rootIIAllWalls` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
+| Eichler's trace formula at every prime level `p ≥ 5` | `RH.EichlerTrace.eichler_trace_formula`, `brandt_trace` | on Anthropic's Fermat library |
+| One space whose flow has exactly the zeros of `ζ` as eigenvalues, and whose length is a sum over the zeros and a sum over the primes | `RH.MeetIntegers.one_space_both` | [page](https://latticedefect.github.io/unified-field-lean/themap.html) · [record](the-map.md) |
+| The network at 167 and the cusp forms of level 167, one to one at every other prime | `RH.JL167.jl167_joint` | [page](https://latticedefect.github.io/unified-field-lean/jl167.html) · [record](jacquet-langlands.md) |
+| `α⁻¹ = 137.0359990839999978500…` from the table of the network at 167 | `RH.AlphaNetwork.alpha_from_network` | [page](https://latticedefect.github.io/unified-field-lean/thesis6.html) |
+| The turns of the octonions that fix one unit are `su(3)`; one Standard Model family three times in `E₈` | `RH.ThesisCh8.Sept.stab_eq_su3`, `RH.ThesisCh8.gen16_roots` | [page](https://latticedefect.github.io/unified-field-lean/chapter8.html) |
 
 **Open.**
 
 | Statement | Lean name | More |
 |---|---|---|
 | The Yang–Mills gap at weak coupling, and with it the continuum: what the Millennium problem asks for | `RH.OneBox.SmallBox` at large `β` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) |
-| Quantum gravity past Root II: universes that lie along a wall of the table, the circle at a fixed `ħ` with the points taken to infinity, metrics with no symmetry | `RH.GravityLaw.RootIILimit.RootIIRen` for the fixed `ħ` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
+| Quantum gravity past Root II: the momentum constraint for universes that lie along a wall of the table, the circle at a fixed `ħ` with the points taken to infinity, metrics with no symmetry | `RH.GravityLaw.RootIILimit.RootIIRen` for the fixed `ħ` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 | The classical limit of the waves on the modular surface (Lindenstrauss, published); their Ramanujan bound and zeros are proved in constantterm/gln | `LimitsAreArea` | [page](https://latticedefect.github.io/unified-field-lean/hartnoll.html) |
 | One shtuka over ℚ at every rank; at rank 16, Lehmer past `3.96 × 10¹⁴` on three residue classes (`CountCL` is Chenevier and Lannes's published theorem) | `RH.PhaseIndependence.LehmerTau` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html#rank16-s) |
+| The mass of a particle from the network at 167, and why each invariant stands at its corner of `α`'s table | no statement in Lean yet | [page](https://latticedefect.github.io/unified-field-lean/chapter7.html) |
 | The Collatz conjecture, in both of its halves | `RH.Collatz.CollatzConjecture` | [page](https://latticedefect.github.io/unified-field-lean/collatz.html) |
 
 Most of the project's own theorems have been checked by Lean and by nobody else.

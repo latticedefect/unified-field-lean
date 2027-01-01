@@ -240,9 +240,9 @@ any reciprocal Hecke gluing have their zeros on the imaginary axis (`RH.RotorLee
 (`RH.CMTorus.HodgeLocus.corner_weights_aut`).
 
 In four dimensions the Wilson lattice has a transfer operator whose trace powers are the partition function, a gap at
-every volume, and a gap uniform in the volume for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6`
+every volume, and a gap uniform in the volume for SU(2) up to `β = 11/25`, for SU(3) below `9/40` and for every SU(N) with `N ≥ 4` below `N²/40`
 (`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `RH.PatchWide.uniformGap_wide`,
-`RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`); and the gap at any coupling follows from one inequality between partition
+`RH.CurvatureGap.gap_ranges`); and the gap at any coupling follows from one inequality between partition
 functions on one finite box (`RH.OneBox.uniformGap_of_box`), the same criterion that closes the rotors. The shtuka's
 own step has a gap in that same definition at every prime level
 (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
@@ -256,8 +256,8 @@ gap, the area law for the flux and the area law between two static charges (`RH.
 
 ## The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale
 
-For SU(2) at `0 ≤ β ≤ 11/25`, SU(3) at `0 ≤ β ≤ 3/20` and every SU(N), `N ≥ 4`, at `0 ≤ β ≤ 1/6`, Wilson's lattice theory in four dimensions has a
-mass gap uniform in the volume, and the one-box inequality with it (for `N ≥ 3` by the centre, below: `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`). The first
+For SU(2) at `0 ≤ β ≤ 11/25`, SU(3) at `0 ≤ β < 9/40` and every SU(N), `N ≥ 4`, at `0 ≤ β < N²/40` (`RH.CurvatureGap.gap_ranges`, 31 December; before it `3/20` and `1/6`), Wilson's lattice theory in four dimensions has a
+mass gap uniform in the volume, and the one-box inequality with it (for `N ≥ 3` first by the centre, below: `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`). The first
 proof, by influences, gave `1/14` for every SU(N), and up to `2/5` and `1/14` the correlation of two plaquettes decays at one rate at every side
 (`RH.PatchWide.uniformGap_wide`, `uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
 inequality holds up to `1/14`, and up to `11/25` for SU(2) (`smallBox_fourteenth`, `RH.PatchWide.smallBox_wide`; by influences
@@ -438,7 +438,7 @@ Klein's quartic, whose stabiliser `±PSL2(𝔽7)` holds the curve's 168 symmetri
 induced nor self-dual up to a twist. Its normalised Frobenius class at a prime above 2 is an element of `SU(3)` with trace `(−7 + √−259)/16`,
 and every such class has determinant 1 (joins record §356). That these classes sample Haar measure on `SU(3)`
 is not proved. Stated as a named hypothesis, it makes them sample the one-plaquette law of the tree's `SU(3)` lattice theory, the weight
-whose gap is proved for `β ≤ 3/20`. The plaquette energy `⟨1 − Re tr U/3⟩_β` is then the limit, over the split primes, of
+whose gap is proved for `β < 9/40`. The plaquette energy `⟨1 − Re tr U/3⟩_β` is then the limit, over the split primes, of
 `Σ_p (1 − Re(t_p/p)/3) e^{−β(1 − Re(t_p/p)/3)} p^{−σ} / Σ_p e^{−β(1 − Re(t_p/p)/3)} p^{−σ}`, with `t_p` the form's Hecke eigenvalues
 (`RH.LoefflerSU3.wilson_of_loeffler`, `energy_of_loeffler`).
 

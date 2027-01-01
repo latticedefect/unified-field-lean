@@ -21,12 +21,13 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
   (`light_on_tables`). The escape of mass is a theorem (`noEscape`), and so is the
   symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
-  `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6` (`RH.PatchWide.uniformGap_wide`,
-  `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`), a gap and an area law for the blocked theory from every coupling
+  `β = 11/25`, for SU(3) below `9/40` and for every SU(N) with `N ≥ 4` below `N²/40` (`RH.PatchWide.uniformGap_wide`,
+  `RH.CurvatureGap.gap_ranges`), an area law for every SU(N) below `N²/24` (`wilson_loop_area`), a gap and an area law for the blocked theory from every coupling
   (`mk_uniformGapW`, `blocked_flux_area`), and a gap at every coupling in two dimensions. Open: the gap at weak coupling,
   where OpenAI's theory lives.
-- **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved. Proved:
-  what it forces. The renormalisation runs in a window, the gap closes like `1/n`, the heat is unbounded
+- **Quantum gravity along a circle of points: proved, as `ħ → 0`.** The quantum lattice follows every vacuum universe of Gowdy's kind in the table and nothing else (`RH.GravityLaw.EinsteinLimit.rootIIVacuum`), and the same across the walls
+  (`RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`). Open: a fixed `ħ`, the momentum constraint along a wall, and metrics with no symmetry. The earlier form, at a fixed `ħ` with the points taken to infinity first
+  (`RH.GravityLaw.Root.RootII`), is not proved; proved is what it forces. The renormalisation runs in a window, the gap closes like `1/n`, the heat is unbounded
   (`core_window`); with insertions as steep as the window allows it still runs to zero at every time
   (`Z_zero_normalised`); the lattice has a first law, and its temperature, entropy and heat satisfy Gibbs's inequality
   with the partition function of the gap (`gowdy_first_law`, `flipEntropy_le`).
@@ -45,8 +46,8 @@ in [LIVE_PROOF.md](../../LIVE_PROOF.md) and in the record of the joins,
 variable the scale is the rapidity `η = ½ log q` of the step: the continuum is `η → 0`, and the gap is proved for
 large `η`.
 
-- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6`.
-  On Shen, Zhu and Zhu's theorem of 2023, a named statement here, it holds for SU(3) below `3/16` and for `N ≥ 4` below `N²/48` (`RH.FiveProved.gap_ranges_with_szz`).
+- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 11/25`, for SU(3) below `9/40` and for every SU(N) with `N ≥ 4` below `N²/40` (`RH.CurvatureGap.gap_ranges`, by the curvature of the group,
+  past the range of Shen, Zhu and Zhu's theorem of 2023), so at every fixed `β` for every large enough `N` (`gap_every_coupling`).
   Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
   (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
   flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
@@ -156,10 +157,10 @@ large `η`.
 **4. The object above rank 8.**
 
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
-  definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture, and `CountCL` is equivalent
+  definition; two hypotheses, `CountCL` and `DeligneDelta`, remained in its rank-16 picture; `CountCL` is Chenevier and Lannes's published Théorème V.2.2 (`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`), so what is left at rank 16 is Lehmer's `τ(p) ≠ 0`. `CountCL` is equivalent
   to the Hecke relation of one Siegel form, `SchottkyEigen`; with constantterm/gln's accepted theorems `CountCL` is
   the only one, `RH.GLnGalois.rank16_of_gln`; that repository was accepted by Sutherland's comparator on 2026-12-30, so `DeligneDelta`
-  is proved elsewhere and `CountCL` is what is left). Its rank-`8k` table `photonGenus` is proved not to be
+  is proved elsewhere). Its rank-`8k` table `photonGenus` is proved not to be
   the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of the actual lattices is still to
   be built. Since 2026-12-31 it has any finite set of primes as the legs of one modification (`RH.EveryLeg`, join 627); above rank 8 the counts of those legs in the genus are a hypothesis.
 - That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.
@@ -212,7 +213,9 @@ large `η`.
 - Schanuel's theorem is proved in OpenAI's Lean (`OAI.NumberTheory.Transcendence.schanuel`). That proof is not compiled here, so in this tree it is a
   named statement (`RH.PhaseIndependence.OAISchanuel`), and three consequences follow from it (`RH.FourRows.schanuel_root`): logarithms of
   algebraic numbers that are independent over ℚ are algebraically independent, and so are `e` and `π`, and `π` with the logarithms of the primes.
-- The coupling of light. The equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` at level 167 says the inverse coupling is a
+- **A mass from the network.** `α⁻¹ = 137.0359990839999978500…` is derived from the table of the network at 167 (`RH.AlphaNetwork.alpha_from_network`). Open: why each invariant stands at its corner of that table, and the mass of any particle.
+  While `E₈`'s family symmetry keeps the coupling the up quarks have squared masses `0, m², m²` (`RH.FourColours.up_quarks`), so it has to be broken in the coupling itself.
+- The coupling of light, without the corner table. The equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` at level 167 says the inverse coupling is a
   bare value plus the mean number of steps of walkers who pay the coupling at every step; it has one solution,
   `137.036032 < β < 137.036033`, which is not the measured `137.035999177(21)`, and every `β > 3` is the dressed value
   of exactly one bare value, so the walks select none (`steps_is_mean`, `light_at_167`, `not_measured`,

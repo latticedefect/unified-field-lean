@@ -32,6 +32,7 @@ the forces it is the mass gap. For the zeta function it is the Riemann hypothesi
 - **The primes and the zeros on one space.** The integers make a flow whose closed loops are the primes, each of length `log p`. One length on its space is two sums, one over the zeros and one over the primes (`RH.MeetIntegers.one_space_both`). [See it](https://latticedefect.github.io/unified-field-lean/themap.html)
 - **The networks of supersingular curves are solved at every prime level**: Ramanujan's bound (`RH.PastExtremal.every_level_root`), how they spread (`RH.PastExtremal.EntryMult.serreMoments_supersingular`), and at 167 a match, one to one, between fourteen patterns on fifteen curves and fourteen modular forms, at every other prime at once
   (`RH.JL167.jl167_joint`). [Play them](https://latticedefect.github.io/unified-field-lean/jl167.html)
+- **A network can be counted without looking at it.** The steps that bring a curve back to itself are a sum of class numbers: Eichler's trace formula, at every prime level from 5 on (`RH.EichlerTrace.eichler_trace_formula`).
 - **The sign that hides twin primes is the parity of a rank.** `μ(n) μ(n + 2)` is the product of the local signs of one elliptic curve, `y² = x(x − n)(x + 2)` (`RH.FreyChain.twin_parity_nodes`), whose `L`-function has sign `(−1)^rank` (`RH.FreyChain.twinFrey_sign`).
 - **Old questions closed on the new proofs**: every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number (`RH.CongruentNumber.isCongruent_of_mod_eight`); abc over every imaginary quadratic field by a second proof (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`); Ogg's theorem on the Monster's primes (`RH.OggTheorem.ogg`);
   infinitely many even waves on the modular surface, Selberg's theorem (`RH.WaveSystem.TrackL4.even_cusp_count`).
@@ -42,6 +43,7 @@ Most are compiled here; for the rest the statement is copied word for word and [
 
 ### Gravity
 
+- **There was no choice about the law.** Ask that it turn with the frame as special relativity says, and that it read the curvature. Then it is Einstein's (`RH.FromSymmetry.natural_einstein`, `natural_empty`).
 - **At one point of space, gravity is quantum number theory.** Near a singularity a universe moves like a ball on a billiard table, and the table is the space of lattices. From Einstein's equations to the complete set of its quantum waves is one theorem of 45 clauses, with no hypothesis (`RH.GravityLaw.Root.RootI`).
 - **On a circle of points, Einstein's equations come out of a quantum lattice.** As Planck's constant goes to zero, the lattice follows every Gowdy universe that stays inside the table, and whatever it follows obeys Einstein's equations for the two gravitational waves (`RH.GravityLaw.EinsteinLimit.rootIIJoint`).
   Ask that the states carry no spare energy and no net momentum, and they follow all of the vacuum universes and nothing else (`RH.GravityLaw.EinsteinLimit.rootIIVacuum`). The same holds for universes that cross the table's walls (`RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`).
@@ -84,7 +86,7 @@ The thesis behind this project says that the world is a crystal, and that in eac
 | Page | What it holds |
 |---|---|
 | [The whole story](https://latticedefect.github.io/unified-field-lean/story.html) | the one page to read first, live |
-| [Milestones](docs/record/milestones.md) | the twenty-six major results in full, and the minor ones by subject |
+| [Milestones](docs/record/milestones.md) | the thirty-one major results in full, and the minor ones by subject |
 | [Where it stands](docs/record/standing.md) | each theorem with its Lean name and whose proof it is; what rests on a published theorem; whose build is deferred |
 | [Every page of the site](docs/record/pages.md) | each live page, with what it proves and what it does not |
 | [The record](docs/record/README.md) | everything, subject by subject |

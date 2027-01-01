@@ -533,6 +533,12 @@ place (`RH.DeuringQ.deuringUpperQ`); `p ∣ a` exactly when the Hasse invariant 
 `τ` at `p` is exactly the square-root cancellation of the curve sums over the `𝔽_{pⁿ}` (`RH.TowerShape.ramanujan_iff_cancellation`), and
 the Weil side of Deligne's bound needs only the `Sym¹⁰` sheaf (`ramanujan_of_sym10Sheaf`).
 
+## Eichler's trace formula at prime level
+
+On the class set of a maximal order in the definite quaternion algebra ramified at a prime `p ≥ 5`, for every `m ≥ 1`: `Σ_{[x]} #{γ ∈ O_x : nrd γ = m}/|O_x^×| = Σ_{s² ≤ 4m} H_p(4m − s²)` (`RH.EichlerTrace.eichler_trace_formula`, no hypothesis, 2027-01-01,
+`Vendor/Whole/Jan01/EichlerTrace`, 40 files). So `Tr B(ℓ) = Σ_{s² ≤ 4ℓ} H_p(4ℓ − s²)` at every prime `ℓ` (`brandt_trace`), `Tr B(ℓ)² = Σ_{s² ≤ 4ℓ²} H_p(4ℓ² − s²) + ℓ h` for `ℓ ≠ p` (`brandt_trace_sq`), and the class number is the case `m = 1` (`card_classSet`).
+The elements of norm `m` are sorted by trace, each trace by conductor, and Eichler's embedding theorem counts them over the classes. At the thesis's levels 167, 197, 263 and 349 the trace of `B₅²` is 136, 124, 178 and 200 (`trace_B5_sq_levels`).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

@@ -6,6 +6,8 @@
 
 ### Major milestones
 
+**The thirty-one, by subject.** *Physics as a whole*: 27. *Gravity*: 4, 20, 21, 24, 25, 28. *The forces*: 2, 3. *Matter*: 31. *The zeros and the primes*: 8, 15, 18, 19, 22, 23, 30. *Elliptic curves and abc*: 1, 5, 7, 12, 14. *Networks and modular forms*: 6, 9, 10, 11, 13, 29. *Lattices and codes*: 16, 17, 26.
+
 1. **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
    (`RH.CongruentNumber.isCongruent_of_mod_eight`), and a positive `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`
    (`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`), the direction that needed Birch and Swinnerton-Dyer included; in each class `1, 2, 3 mod 8`
@@ -78,7 +80,7 @@
 13. **Jacquet–Langlands for the supersingular networks**: at every prime level `p` and every prime `ℓ ≠ p`, each eigenvalue of the network's Hecke step on
    a vector of sum zero is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` (`RH.Physics.brandt_hecke_exact_every_level`); and it is `α + ᾱ` with `|α| = √ℓ`, `α`
    a root of an integer polynomial that a Frobenius at `ℓ` satisfies on torsion of `J₀(p)` (`frobenius_trace_every_level`). On Anthropic's Fermat
-   library.
+   library. At 167 the match is one to one: fourteen patterns on the fifteen curves are the fourteen cusp forms, at every prime but 167 at once (`RH.JL167.jl167_joint`).
 14. **Ogg's theorem**: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster (`RH.OggTheorem.ogg`).
 15. **Hardy's theorem**: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`).
 16. **The even unimodular lattices of rank 8, 16 and 24**: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
@@ -175,6 +177,17 @@
    (`MetricCodes.Johnson.main_binary_theorem`), and for all large `n` the kissing number in dimension `n` is at most `2^(0.39661 n)`, below Kabatiansky and
    Levenshtein's exponent of 1978 (`MetricCodes.Spherical.HigherHierarchy.NumericalMaximum.eventually_kissingNumber_lt_published`). OpenAI's *Ten Advances*
    (2026), ported to this pin: 12 modules, 5,283 theorems, no `sorry`. [Its page](https://latticedefect.github.io/unified-field-lean/codebound.html).
+27. **Physics on one page.** [Physics.lean](../../Physics.lean) says what a quantum world is, and then proves as one theorem with no hypothesis (`RH.FrontPage.physics`): laws that hold in every such world, the gas of the primes and the quantum lattice of gravity among them;
+   that gravity's law is Einstein's; the Kerr hole and its warmth; quantum gravity at one point and on a circle, across the walls and along them; the mass gap and confinement at strong coupling; and the zeros of `ζ`, on their line and as the tones of the modular surface. What is open stands under it, by name.
+28. **Gravity's law is Einstein's, from symmetry.** Let a law say a number for each direction of the frame and each three directions of space-time. If it is a form and turns with the Lorentz frame, it is `α (Ric − ½ R g) + λ g` (`RH.FromSymmetry.natural_einstein`), and if it reads the curvature at all, it is zero exactly if `Ric = c g` (`natural_empty`).
+   That it is linear in the curvature, the `−½` and conservation are results, not assumptions. And only in four dimensions can empty space carry a wave while every such law, built from responses of any order, has one empty space among those of constant curvature (`RH.CascadeBoxes.only_four_all`).
+29. **Eichler's trace formula at prime level.** For every prime `p ≥ 5` and every `m ≥ 1`, the returning steps of size `m` on the network of level `p`, each curve weighed by its symmetries, number `Σ H_p(4m − s²)` over the whole `s` with `s² ≤ 4m`: a count on a network, and a sum of class numbers (`RH.EichlerTrace.eichler_trace_formula`, no hypothesis).
+   So the trace of the step at every prime, and of its square, is known without the network (`brandt_trace`, `brandt_trace_sq`), and so is the number of curves (`card_classSet`). On the way: Eichler's embedding theorem for every quadratic order, and his mass formula. On Anthropic's Fermat library.
+30. **One space for the primes and the zeros.** Complete the test functions of the line of `ℤ` for Weil's form. Then the form is a squared length, translation is a unitary flow, and its eigenvalues are exactly the zeros of `ζ`. The same length is a sum over the zeros and a sum over the returns of the line to the loops of the primes (`RH.MeetIntegers.one_space_both`).
+   Every Dirichlet `L`-function has such a space, and at each level one flow holds them all (`RH.MeetIntegers.LevelSpace.joint_eigen_iff`). It is built with the proved Riemann hypothesis and does not prove it again. [See it](https://latticedefect.github.io/unified-field-lean/themap.html).
+31. **The mathematics of the thesis: one network at 167, and `E₈`.** `α⁻¹` is derived from the table of the network, the unique fixed point `137.0359990839999978500…` (`RH.AlphaNetwork.alpha_from_network`); which invariant stands at which corner is open. The turns of the octonions that hold one unit still are exactly `su(3)` (`RH.ThesisCh8.Sept.stab_eq_su3`).
+   `E₈`'s 240 roots hold one family of the Standard Model, each member once with its charges, three times over (`RH.ThesisCh8.gen16_roots`, `one_generation`), and a quark's charge must come in thirds, because `E₈` is family, colour, left and right glued by one code (`RH.FourColours.matter_glue`, `charge_forced`). A hop between twelve neighbours is Dirac's equation (`RH.ThesisDirac.hop_is_dirac`), and the
+   crystal hides itself at the rate `a²` (`RH.ThesisCh10.Continuum.symbol_rate`). That nature is built on these is the thesis's reading. No particle's mass is derived yet. [Nine questions](https://latticedefect.github.io/unified-field-lean/story.html#mat-s).
 
 ### Minor milestones
 
@@ -303,6 +316,12 @@
    - **The `L`-functions of every smooth proper variety over a number field**, of pure dimension, the bad primes included: in degree `m` every zero with `Re s > m/2` is on `Re s = (m + 1)/2` (`RH.VarietyZeros.variety_zeros`). OpenAI's Hasse–Weil theorem
      puts the zeros of the completed function there (`RH.VarietyZeros.Challenges.Hasse.HasseWeil`); proved here, that nothing is lost in passing to `L` itself.
 - **Classical theorems in the kernel, number theory.**
+   - **Birch and Swinnerton-Dyer's product at the centre.** If `∏_{p ≤ x} N_p/p` grows like `C (log x)^r`, then `r` is the rank, for every elliptic curve over ℚ (`RH.DeepCentre.deepRHCentre_exponent`, Goldfeld's theorem, no hypothesis). That it does grow so is Kuo and Murty's condition, given the prime number theorem for the symmetric square (`deepRHCentre_iff`).
+     Under it, the truncated explicit formula with its error, for every such curve (`explicitFormula_curve`).
+   - **Lehmer's conjecture is that no universe of `Δ` is flat.** At each prime Ramanujan's `Δ` is a universe of Boyle and Turok's kind that never turns back, strictly (`RH.DeltaUniverse.K_sq_lt_four`, `delta_twisted`), and `τ(p) = 0` would make it flat (`lehmer_iff_never_flat`). Below `3.96 × 10¹⁴` none is (`never_flat_below`).
+   - **An Euler factor is the field of one charge.** On the three-sphere, a prime's factor is the field of a charge at one point, felt at the class of Frobenius (`RH.SphereWaves.euler_charge`, `charge_harmonic`); the functional equation is the inversion in the sphere (`kelvin`), and the poles on the critical line are the times at which light from that point arrives (`pole_is_arrival`).
+   - **The shtuka moves between two balanced lattices.** Both ends of every modification of `E₈` and its powers are semistable, of the same slope `−½ log 2` (`RH.MeetIntegers.Semistable.rungAll_semistable`).
+   - **The twelve matter tones of 167 have no formula in roots**: the Galois group of their polynomial is the whole of `S₁₂` (`RH.DedekindGalois.Qb.galois_S12`).
    - **Deep RH, a proof with one cited input: Conrad's condition** `ψ₀(x, χ) = o(√x log x)`. Given it, the Euler products of every Dirichlet character but the trivial one converge at every point of the critical line (`RH.DeepLine.CharJoin.deepRHChar_iff`); everything else in the proof is in Lean with no hypothesis, and the condition is exactly what is needed.
      For a primitive character it does not mention the height, so one point decides the whole line: where `L ≠ 0`, the product converges at one such point only if it converges at all of them (`RH.DeepLine.DeepEquiv.sharpEuler_iff_psiLittleO_primitive`). Averaged over `[x, 2x]`, the log of the product converges at each such point with no input (`RH.DeepLine.EulerLog.avgEulerLog_tendsto_primitive`).
      And the condition itself holds for almost every `x`. For every primitive Dirichlet character `χ` and every `ε > 0`, the `x` at which `|ψ₀(x, χ)| > ε √x log x` have finite logarithmic measure (`RH.DeepLine.AlmostDeep.deepRH_almost_every_primitive`, no hypothesis). That there are none from some `x` on is what the
@@ -453,6 +472,14 @@
      `−65520/691` only on `Re s = ½`; for the Barnes–Wall lattice of rank 32 and `L(s, E₄Δ)` the value is `−16320/3617`
      (`RH.SixteenEuler.leechLockOnLine`, `bwLockOnLine`).
 - **Classical theorems in the kernel, physics.**
+   - **Where time gets a direction.** In a quantum world with its energies one by one everything that can be measured comes back, so nothing settles that was not still (`RH.CascadeScout.mean_returns`, `settles_iff`), and forgetting when one looks gives no arrow either, in gravity's quantum lattice at a fixed coupling (`RH.Friction.gravity_no_arrow`).
+     Quanta that forget at each hop do settle (`hops_settle`), and together they are a viscous fluid whose viscosity is the memory of the hops (`kinetic_limit`). On the supersingular networks Ramanujan's bound is a bound on that viscosity, at every prime level (`viscosity_every_level_free`).
+   - **One free constant.** In Einstein's equation `Λ` is constant exactly if matter is conserved, and the same metric leaves one number free between the two (`RH.OneConstant.constant_iff`, `one_constant`). Light has no trace, and so reads it: `Λ = R/4` (`light_reads`). The horizon of a universe has the entropy `A/4`, by the first law and its temperature (`UniverseHorizon.lean`).
+   - **On a space with no edge a source has a field only if it sums to zero** (`RH.ClosedSums.field_iff`, `no_lone_source`), and a closed slice holds quarks only by multiples of `N` (`su_colour`).
+   - **Massless waves on the three-sphere.** At the frequency `ν` the waves of spin `s` number `ν² − s²` for each hand, whatever the spin (`RH.SphereWaves.spin_count_freq`), a gravitational wave's `ν² − 4` (`graviton_count`).
+   - **Through a wall.** A wave that meets a barrier on a lattice is thrown back or gets through, and nothing is lost (`RH.Barrier.unitarity`); what gets through falls by a fixed factor for each layer (`tunnel_rate`).
+   - **How an outcome becomes a record.** A second body that is told the outcome reads a system out completely exactly if its states do not overlap (`RH.OneConstant.record_iff`), and many that are told a little do it together (`many_copies`). Two readers then never differ (`agree`). Which outcome one of them sees is not answered.
+   - **One up quark without mass, and two alike.** As long as `E₈`'s family symmetry keeps the coupling, the up quarks have squared masses `0, m², m²`, whatever the Higgs fields do (`RH.FourColours.up_quarks`). Three different ones need that symmetry broken in the coupling itself.
    - Mode stability of the Kerr black hole below extremality for scalar waves, at every real frequency other than `0` and `mΩ₊`
      (`RH.GravityLaw.Greybody.hole_noMode_all`).
    - Penrose's theorem of 1959: a moving sphere still looks round, because a change of observer moves the sky by a Möbius map

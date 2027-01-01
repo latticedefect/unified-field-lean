@@ -57,7 +57,12 @@ Further results, by subject:
 | No zero of a Hecke wave's `L`-function on the edge of its strip | `RH.GravityLaw.Root.waveEdge` | this project |
 | Mode stability of the Kerr black hole below extremality for scalar waves at every real frequency other than `0` and `mΩ₊` | `RH.GravityLaw.Greybody.hole_noMode_all` | this project |
 | A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |
-| A mass gap in four-dimensional lattice Yang–Mills with Wilson's weight, uniform in the volume: SU(2) for `β ≤ 11/25`, SU(3) for `β ≤ 3/20`, every SU(N) with `N ≥ 4` for `β ≤ 1/6` | `RH.PatchWide.uniformGap_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth` | this project |
+| A mass gap in four-dimensional lattice Yang–Mills with Wilson's weight, uniform in the volume: SU(2) for `β ≤ 11/25`, SU(3) for `β < 9/40`, every SU(N) with `N ≥ 4` for `β < N²/40`; Wilson's area law for every SU(N) at `β < N²/24` | `RH.PatchWide.uniformGap_wide`, `RH.CurvatureGap.gap_ranges`, `wilson_loop_area` | this project |
+| Physics on one page, one theorem | `RH.FrontPage.physics` | this project |
+| A law of gravity in four dimensions that is a form and turns with the Lorentz frame is Einstein's | `RH.FromSymmetry.natural_einstein`, `natural_empty` | this project |
+| Eichler's trace formula at every prime level `p ≥ 5` | `RH.EichlerTrace.eichler_trace_formula`, `brandt_trace` | this project, on Anthropic's Fermat library |
+| The turns of the octonions that fix one unit are `su(3)` | `RH.ThesisCh8.Sept.stab_eq_su3` | this project |
+| If Birch and Swinnerton-Dyer's product at the centre grows like a power of `log x`, the power is the rank | `RH.DeepCentre.deepRHCentre_exponent` | this project, on OpenAI's rank statement (Goldfeld) |
 | No zeros of the four-dimensional Wilson partition function near the real couplings: below `1/18` with one width for every SU(N) and every volume, and for SU(2) below `11/25` in every large box | `RH.GapStrip.strip_sites`, `RH.GapToStrip.noZeros_su2` | this project |
 | On a self-similar lattice of SU(2) links, sixteen plaquettes to a doubling, the Migdal–Kadanoff step is exact, and at every coupling the partition function forgets its edge with an area law | `RH.FractalFabric.cell_exact`, `forgets_all`, `area_law` | this project |
 | On `(ℤ/L)⁴` with Wilson's SU(2) action, at every coupling, the free links along one direction weigh most where the other links do not turn; the same for walls on any finite graph | `RH.OffSheet.heavy_le`, `walls_le` | this project |
