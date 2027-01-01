@@ -17330,3 +17330,20 @@ Tom, 2026-12-31: "Prove them" (the node's symmetries left open in join 656).
 **What it teaches.** The three silent levels above `3` are the three kinds of point on the `j`-line: the sixfold corner (`5`, inert in `ℚ(√−3)`), the fourfold corner (`7`, inert in `ℚ(i)`), and a plain point (`13`, split in both).
 
 **Not here.** That the turn groups have exactly `6, 4, 2` elements. The node's `j` at `13` is `5` (computed; Hasse coefficient `2b² + 7a³` of `y² = x³ + ax + b`), not in Lean. The levels `2` and `3` (`24` and `12` turns, `j = 0 = 1728`).
+
+## 662. The primes at 8 are E₈'s cyclotomic structures; one number `24/(p − 1)` at the silent primes, 2026-12-31
+
+Tom, 2026-12-31: "chase this this has to be hinting at somethign deep", "we hav ethe spectral tripple trialitity lots of things".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/CyclotomicLattice.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Connect.E8Arithmetic.coxE8`, `coxE8_orderOf_vendored`; `RH.OggTheorem.eq_of_mem_ssJSet_of_cert`, `cert13`; `RH.Thesis.PackingMass.monsterPrimes`.
+
+- `e8_cyclotomic`, `e8_fixes_nothing`: `C^15`, `C^10`, `C^6` (`C` the Coxeter element of E₈) have orders `2, 3, 5`, with integer `M` such that `M (C^(30/p) − 1) = p · 1`: they fix no nonzero vector, so E₈ is a lattice over `ℤ[ζ_p]` of rank `8/(p − 1) = 8, 4, 2`.
+- `node_thirteen_j`: at `13` the one node is `j = 5` (closes the gap of join 660).
+- `silent_in_ogg`: `{2, 3, 5, 7, 13}` lies in Ogg's fifteen primes (all nodes fixed by Frobenius, `RH.OggTheorem.ogg`).
+- `turns_table`: `24/(p − 1) = 24, 12, 6, 4, 2`.
+
+**What it teaches.** `p − 1 ∣ n` is the condition for a rank-`n` lattice to be a `ℤ[ζ_p]`-lattice. So the primes at 8 are E₈'s cyclotomic structures, and at 24 Leech's. At a silent prime, `k = 24/(p − 1)` is the node's turn count (`node_five`, `node_seven`, `mass_check`), Leech's rank over `ℤ[ζ_p]`, the exponent of the eta quotient `(η(z)/η(pz))^k` that is the coordinate of the genus-0 `X₀(p)`, and the `k` in the centraliser `p^(1+k)` of the Monster's class `pB`: `2^(1+24)·Co₁`, `3^(1+12)·2Suz`, `5^(1+6)·2J₂`, `7^(1+4)·2A₇`, `13^(1+2)` (Conway–Norton; literature, not in Lean).
+
+**Not here.** Leech's fixed-point-free automorphisms of orders `7` and `13` (no Leech automorphism group in the tree), the eta quotients as Hauptmoduln, the Monster centralisers. That `p − 1 ∣ n` is necessary. Connes' spectral triple of the Standard Model: the tree's Connes files are his Weil-positivity form, not the triple.

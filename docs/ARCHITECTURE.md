@@ -353,6 +353,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | the primes at rank 24, `2, 3, 5, 7, 13`, are the levels whose supersingular network has one node and no cusp form of weight 2; at every prime, waves + 1 = nodes; the first wave is at `11` | `RH.RootTriangle.one_node_tfae`, `waves_add_one`, `first_wave` |
 | light and the waves at `p` are tied modulo Mazur's number `n(p) = num((p − 1)/12)`, `1` exactly at the silent primes; `5 ∣ n(p)` iff `𝔽_p` has a fifth turn; at `11` the one wave is light modulo `5` | `RH.RootTriangle.silent_iff_eisen_one`, `fifth_turn_iff`, `first_wave_is_light_mod_five`, `golden_congruence` |
 | at the silent levels the one node is `j = 0` at `5` (third turn), `j = 1728` at `7` (quarter turn), and a plain point at `13` | `RH.RootTriangle.node_five`, `node_seven`, `node_thirteen` |
+| E₈ is a lattice over `ℤ[ζ_p]` for `p = 2, 3, 5` (turns `C^(30/p)` of the Coxeter element fix no vector); at `13` the node is `j = 5`; the silent primes lie in Ogg's list | `RH.RootTriangle.e8_cyclotomic`, `e8_fixes_nothing`, `node_thirteen_j`, `silent_in_ogg` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
 
 **Folders**

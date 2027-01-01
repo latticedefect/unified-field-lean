@@ -4,6 +4,7 @@ import Vendor.Whole.Dec31.RootTriangle.EightTwentyFour
 import Vendor.Whole.Dec31.RootTriangle.OneNode
 import Vendor.Whole.Dec31.RootTriangle.FirstWave
 import Vendor.Whole.Dec31.RootTriangle.NodeSymmetry
+import Vendor.Whole.Dec31.RootTriangle.CyclotomicLattice
 
 #print axioms RH.RootTriangle.triangle
 #print axioms RH.RootTriangle.smallest_gap
@@ -48,3 +49,9 @@ import Vendor.Whole.Dec31.RootTriangle.NodeSymmetry
 #print axioms RH.RootTriangle.node_five
 #print axioms RH.RootTriangle.node_seven
 #print axioms RH.RootTriangle.node_thirteen
+#print axioms RH.RootTriangle.e8_cyclotomic
+#print axioms RH.RootTriangle.fixes_nothing_of_cert
+#print axioms RH.RootTriangle.e8_fixes_nothing
+#print axioms RH.RootTriangle.node_thirteen_j
+#print axioms RH.RootTriangle.silent_in_ogg
+#print axioms RH.RootTriangle.turns_table
