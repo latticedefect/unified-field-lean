@@ -16,6 +16,7 @@ import Vendor.Whole.Dec24.GravityLaw.Bogoliubov
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Jan01.TorsionForms.Axioms
+import Vendor.Whole.Jan01.Pauli.Axioms
 import Theorems.Thm_RH_riemann_hypothesis
 
 /-!
@@ -55,6 +56,13 @@ structure Physics : Prop where
     Tendsto (fun T : ℝ => ((1 / T : ℝ) : ℂ) * ∫ t in (0 : ℝ)..T, φ.mean (W.later t (ThermalFlow.jump W.level i j))) atTop (𝓝 (if W.energy i - W.energy j = 0 then φ.mean (ThermalFlow.jump W.level i j) else 0))
   /-- A slow electron of Dirac's equation obeys Schrödinger's equation too, within `C (1 + |t|)/c`. -/
   slow_electron : type_of% @SchrodingerJoin.dirac_to_schrodinger
+  /-- Identical particles are of two kinds: exchange changes nothing, or it changes the sign. -/
+  two_kinds : ∀ {X : Type} {n : ℕ} {Ψ : (Fin n → X) → ℂ}, Ψ ≠ 0 → (∀ σ : Equiv.Perm (Fin n), ∃ c : ℂ, ∀ x, Ψ (x ∘ σ) = c * Ψ x) → Pauli.Same Ψ ∨ Pauli.Anti Ψ
+  /-- Of the second kind, no two are ever in one state. -/
+  exclusion : ∀ {X : Type} [Fintype X] {n : ℕ} {Ψ : (Fin n → X) → ℂ}, Pauli.Anti Ψ → ∀ {i j : Fin n}, i ≠ j → ∀ (φ : X → ℂ) (x : Fin n → X),
+    ∑ a, ∑ b, star (φ a) * star (φ b) * Ψ (Function.update (Function.update x i a) j b) = 0
+  /-- Dirac's electron is of the second kind: of the first its energy would have no floor, and of the second the floor is the filled sea. -/
+  electron_excludes : type_of% @Pauli.electron_is_anti
   /-- The primes are such a world. It can be warm only below the temperature `1`, and its sum is `ζ`. -/
   primes : ∀ β : ℝ, (primes.Bounded β ↔ 1 < β) ∧ (1 < β → ((ThermalFlow.part primes.energy β : ℝ) : ℂ) = riemannZeta β)
   /-- It is the gas of free quanta with the energies `log p`, one for each prime: unique factorisation. -/
@@ -82,10 +90,12 @@ structure Physics : Prop where
   no_torsion : type_of% @TorsionForms.cartan_empty
   /-- And spin turns a universe round: for dust with a spin there is one connection with that torsion, its curvature has a ceiling, and the universe never reaches zero size. -/
   spin_turns : type_of% @TorsionForms.spin_turns
-  /-- Dirac's electron has that spin, `½` in every state, so electrons as separate bodies turn the universe round, with a curvature of at most `48 m²`. -/
+  /-- Dirac's electron has that spin, `½` in every state, so electrons at rest that do not feel each other turn the universe round, with a curvature of at most `48 m²`. -/
   electron_turns : type_of% @TorsionForms.electron_turns
   /-- But one wave of them does not: Dirac's field, the same at every place and held by its own torsion, never stops a universe. -/
   one_wave : type_of% @TorsionForms.field_no_turn
+  /-- And packed electrons, each momentum taken once, have a smallest volume too; it is set by Planck's momentum and not by the electron's mass. -/
+  packed_turns : type_of% @Pauli.packed_turns
   /-- The turning hole of Kerr is empty space. -/
   hole : ∀ M a : ℝ, IsVacuum (KerrVacuum.kerrCos M a) (KerrVacuum.ansatzDomain a (KerrVacuum.kerrH M))
   /-- At every prime `p`, for every elliptic curve over `𝔽_p`, Frobenius is the horizon of such a hole: in the time `log p/κ` it moves the four dimensions by the spin matrix of an eigenvalue of Frobenius. -/
@@ -158,6 +168,9 @@ theorem physics : Physics where
   fringes r hr a := SchrodingerJoin.seen_two r hr a
   readout W φ i j := SchrodingerJoin.time_reads W φ i j
   slow_electron := @SchrodingerJoin.dirac_to_schrodinger
+  two_kinds := Pauli.two_kinds
+  exclusion := Pauli.no_two_in_state
+  electron_excludes := @Pauli.electron_is_anti
   primes := primes_warm
   lattice T n _ hε _ hβ := gravity_warm T n hε hβ
   primes_gas := ⟨TwoWorlds.primes_are_a_gas⟩
@@ -170,6 +183,7 @@ theorem physics : Physics where
   spin_turns := @TorsionForms.spin_turns
   electron_turns := @TorsionForms.electron_turns
   one_wave := @TorsionForms.field_no_turn
+  packed_turns := @Pauli.packed_turns
   hole := KerrVacuum.kerr_isVacuum
   hole_of_prime := @LightVortex.curve_kerr
   shadow := @LightVortex.the_shadow

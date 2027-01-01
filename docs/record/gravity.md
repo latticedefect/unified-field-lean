@@ -970,6 +970,9 @@ Where there is no spin there is no torsion, and the geometry is Einstein's: of t
 **The spin is the electron's** (join 840). An electron at rest in Dirac's equation has the spin `½` in every state (`RH.TorsionForms.rest_spin`), and so does the slow packet of Schrödinger's equation at every place and time (`slow_spin`). Electrons as separate bodies turn the universe round, with a curvature of at most `48 m²` (`electron_turns`).
 One wave does the opposite. Dirac's field, the same at every place, has a positive energy in the torsion that it makes, and the rate is never zero: `3H² = 8πG (m|ψ|² + 6πG|w|²/a⁶)` (`field_no_turn`; Kerlick 1975). The bounce belongs to matter as many separate spins.
 
+**Pauli's exclusion principle** ([Pauli](../../Vendor/Whole/Jan01/Pauli/), join 844). Identical particles are of two kinds: exchange changes nothing, or it changes the sign (`RH.Pauli.two_kinds`). With the sign no two share a state (`no_two_in_state`). Dirac's electron has levels below zero, so of the first kind its energy would fall without end; of the second the floor is the filled sea (`electron_is_anti`).
+Electrons that exclude each other cannot all be at rest, so the `48 m²` above is for electrons that do not feel each other. Packed, they still turn the universe: their momentum never passes `K`, with `K² ≈ 9π/(4Gs²)`, `s` the mean spin of each, which is Planck's scale and not the electron's mass (`packed_turns`).
+
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 
 Turok's four-derivative scalar has the action `−½(□φ + λ(∂φ)²)²`. Behind it stands a field with two components and a φ⁴

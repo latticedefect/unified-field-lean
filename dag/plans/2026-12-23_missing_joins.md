@@ -20465,7 +20465,7 @@ For electrons in any states, in any shares, the mean square of the spin density 
 
 **What it teaches.** The bounce belongs to matter as many separate spins. The same spin in one wave pulls instead of pushing.
 
-**Not here.** Which of the two describes dense matter; only the `tt` equation is used in 2, and that a solution of all the equations exists is not proved. Electrons at rest at that density are against Pauli's rule. That the Dirac field goes this way is Kerlick's (1975).
+**Not here.** Which of the two describes dense matter; only the `tt` equation is used in 2, and that a solution of all the equations exists is not proved. Electrons at rest at that density are against Pauli's rule (since then: `packed_turns`, join 844: with exclusion the turn stands, at Planck's momenta and not at `48 m²`). That the Dirac field goes this way is Kerlick's (1975).
 
 
 ## 841. Harmonic theta series on `Γ₀(N)` in weight `k + ν`; the eleven weight-3 thetas of discriminant `−167`, 2027-01-01
@@ -20509,3 +20509,19 @@ Tom, 2027-01-01: "please start going through the project and auditing and wiring
 **What it teaches.** The rank proof and the prime number theorem for the symmetric square are one fact about the same Frobenius phases: OpenAI needed the phases to fill a full group in every log window to build their points, and the second moment of a full group, `1/4`, is the mean `1` of `a_p²/p`, the Rankin–Selberg input that Birch and Swinnerton-Dyer's product at the centre was waiting on. The curves with complex multiplication have the same second moment on a different group (the normaliser of a circle is full too), so the join does not need to know which group it is.
 
 **Not here.** That `G` is all of `SU(2)` for a curve without complex multiplication, so not the Sato–Tate law as usually stated (OpenAI's `Shape` gives fullness only). Conrad's condition for the curve, which is now the whole of the deep form at the centre. The windowed law at coupling `β`, the one-link Wilson law sampled by a curve's primes (as `RH.GLnGalois.wilson_of_wave` for the waves): next, on `window_law`.
+
+## 844. Pauli's exclusion principle: the electron is of the second kind because its energy has a floor; packed electrons and the turn, 2027-01-01
+
+`Vendor/Whole/Jan01/Pauli/{Exclusion, Stable, Packed, Primes, Axioms}.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "solve the pauli eclusions principle now". The tree used exclusion and did not prove it: `RH.SpinSlip.seaEnergy` fills each state once, `RH.PrimonGas.fermion_gas` takes each prime once.
+
+**1. Two kinds.** If each reordering of `n` particles multiplies the wave by a number, that number is `1` for all or the sign for all (`two_kinds`). With the sign, no two are in one state, for every state (`no_two_in_state`), and `n` states can be filled together exactly if they are independent (`slater_ne_zero_iff`).
+
+**2. The electron is of the second kind.** Dirac's levels are `±E(p)` (`RH.SpinSlip.lev_abs`). Of the first kind any number of electrons go into one level below zero and the energy has no floor (`same_falls`). Of the second kind the least energy is reached and is `seaEnergy`, `−2E(p)` for each momentum (`anti_least`, `electron_is_anti`): the filled sea of `SpinSlip` is the ground state, by proof. At rest there is room for two and not for three (`at_rest_two`, `two_at_rest`).
+
+**3. Packed electrons and the bounce.** With each momentum at most once the least energy fills a ball of momenta (`fermi_least`). In the `tt` equation with the torsion of their spin there is one momentum `K` that they never pass, so the volume has a floor, and the universe stands still exactly at `K` (`packed_turns`); `K² = 9π/(4Gs²)` up to a part that vanishes with the mass, `s` the mean spin of each. So the `48 m²` of `electron_turns` (join 840) is for electrons at rest that do not feel each other; with exclusion the mass drops out and Planck's scale is left.
+
+**4. The primes.** Primes of the second kind make exactly the numbers without a square (`prime_once`), the gas of `fermion_gas`.
+
+**What it teaches.** Exclusion is what gives Dirac's world a floor. Matter that excludes pushes as `1/a⁴`, its torsion pulls the other way as `1/a⁶`, and torsion wins.
+
+**Not here.** The spin-statistics theorem for every spin (Fierz, Pauli), which needs fields and the light cone; part 2 is Dirac's argument from the sea, for electrons that do not act on each other. That the universe of part 3 exists; the value of `s` for fast electrons.

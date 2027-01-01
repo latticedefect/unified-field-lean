@@ -14,7 +14,7 @@ So a dust of them turns the universe round, with a curvature that is never more 
 
 **What it teaches.** The one number the universe's smallest size asks of matter is its spin for each mass, and for the electron that is `½` for `m`.
 
-**What it is not.** The electrons are many bodies, each with its spin, and not one wave: for Dirac's field itself as the source see `Field.lean`, where it goes the other way. Electrons at rest do not fill a volume at the density of the turn without moving (Pauli); nothing of that is here.
+**What it is not.** The electrons are many bodies, each with its spin, and not one wave: for Dirac's field itself as the source see `Field.lean`, where it goes the other way. Electrons at rest do not fill a volume at the density of the turn without moving (Pauli). With exclusion the universe still turns, but at Planck's momenta and not at `48 m²`: `RH.Pauli.packed_turns` (`Jan01/Pauli`).
 -/
 
 set_option autoImplicit false

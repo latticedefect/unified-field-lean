@@ -319,6 +319,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `slow_spin` `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `current` `two_pictures` `Noether current` `schrodinger` `schrodinger_iff` `schrodinger_coef` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `hasDerivAt_flow` `Schrödinger` `Schroedinger` `wave function` `hopping`
 - where: Jan01/TorsionForms (Electron), Jan01/SchrodingerJoin, Dec24/GravityLaw (Evolution, UnfoldedLattice, Root), Dec25/RootIILimit (HeatWave, CausalCut), Dec26/GeneratorSquare, Dec25/PenroseFocusing (Lens), Dec30/ThesisDirac (RestClock), Jan01/ThesisCh11, intake/raw/thesis_other/11_qm_brandt_arithmetic/sage/01_schrodinger_from_fcc_hopping.sage
 
+### @pauli: Pauli exclusion principle; Fermi–Dirac statistics; antisymmetric wave functions; degenerate Fermi gas
+- plain: no two electrons in one state; exchange changes the sign
+- names: `two_kinds` `no_two_in_state` `slater_ne_zero_iff` `same_falls` `anti_least` `electron_is_anti` `at_rest_two` `fermi_least` `packed_turns` `prime_once` `seaEnergy` `fermion_gas` `half_spin_silent` `exclusion` `Pauli` `fermion` `boson` `Slater determinant` `identical particles` `spin-statistics` `filled sea` `Dirac sea` `Fermi sea` `Fermi energy` `degeneracy pressure` `white dwarf` `squarefree`
+- where: Jan01/Pauli, Dec29/SpinSlip (the sea), Dec31/PrimonGas (Gas), Jan01/TorsionForms (Electron)
+
 ### @torsion: Einstein–Cartan theory; torsion bounce
 - plain: a universe that spin turns round before it can collapse
 - names: `electron_turns` `field_no_turn` `rest_spin` `every_direction` `axial torsion` `Kerlick` `Hehl–Datta` `Popławski` `spin fluid` `spin_bounce` `spin_turns` `torsion_is_fluid` `cartan_second` `cartan_empty` `TorsionForms` `TorsionBounce` `sheared_einstein` `torsion` `Cartan` `christoffel_unique` `christoffel_frame` `spinConn` `gamma_parallel` `t_torsion` `contorsion` `spin density` `ECKS`
