@@ -51,7 +51,7 @@ the `Γ₀(N)` law, the fifteen ideal lattices of `B(167, ∞)`, the binary form
 7. **[law done 01-01: `theta_multiplierP`, `binary_weight_three`, `weight_three_167`, join 841; independence `independent_167`, join 845; left: the 27]** **Weight 3, character `χ₋₁₆₇`**: the eleven CM forms as weight-3 harmonic theta series of the binary forms (step 5 at
    `n = 2`, `ν = 2`), independent (`q`-expansions), so `dim ≥ 11` for the CM part; the full `27` needs a dimension formula
    (Cohen–Oesterlé) or a trace formula with character: a further step.
-8. **[traces done 01-01: `weight_four_traces`]** **Weight 4**: `∑ᵢ (1/|Oᵢ^×|) ∑_{N(x)=p} (trd(x)² − p) = −2, −2, 8, −2` at
+8. **[done 01-01: traces `weight_four_traces`; the split `41 = 26 + 15` and the traces `11, 34, 83` on the 26, `LevelTheta/FrickeSplit.lean`, `fricke_split`, by kernel counts on the prime over 167 in each order, join 887]** **Weight 4**: `∑ᵢ (1/|Oᵢ^×|) ∑_{N(x)=p} (trd(x)² − p) = −2, −2, 8, −2` at
    `p = 2, 3, 5, 7`, Sage's `tr T_p | S₄(Γ₀(167))` (`dim 41`), as Eichler's trace formula says. Still to do: the degree-2 harmonic Brandt matrices on the fifteen lattices; their `T₃, T₅, T₇` on the 26-dimensional
    piece, traces `11, 34, 83` (the chapter's matter bridge), by kernel counts of lattice vectors.
 

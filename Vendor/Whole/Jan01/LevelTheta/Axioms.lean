@@ -13,6 +13,7 @@ import Vendor.Whole.Jan01.LevelTheta.Multiplier
 import Vendor.Whole.Jan01.LevelTheta.Harmonic
 import Vendor.Whole.Jan01.LevelTheta.Binary
 import Vendor.Whole.Jan01.LevelTheta.Independence
+import Vendor.Whole.Jan01.LevelTheta.FrickeSplit
 
 #print axioms RH.LevelTheta.fourier_kernel
 #print axioms RH.LevelTheta.thetaChar_S
@@ -77,3 +78,13 @@ import Vendor.Whole.Jan01.LevelTheta.Independence
 #print axioms RH.LevelTheta.solve11
 #print axioms RH.LevelTheta.vals_21
 #print axioms RH.LevelTheta.independent_167
+#print axioms RH.LevelTheta.Fricke.PB_radical
+#print axioms RH.LevelTheta.Fricke.PB_det
+#print axioms RH.LevelTheta.Fricke.PB_gram
+#print axioms RH.LevelTheta.Fricke.norm_trace_of_P
+#print axioms RH.LevelTheta.Fricke.completeH
+#print axioms RH.LevelTheta.Fricke.dim_weight_four
+#print axioms RH.LevelTheta.Fricke.fricke_traces
+#print axioms RH.LevelTheta.Fricke.norm167_iff_fixed
+#print axioms RH.LevelTheta.Fricke.fricke_trace_eq
+#print axioms RH.LevelTheta.Fricke.fricke_split

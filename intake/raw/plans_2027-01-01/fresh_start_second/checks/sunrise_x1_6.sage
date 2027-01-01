@@ -1,0 +1,5 @@
+F=Frac(PolynomialRing(QQ,'t')); t=F.gen()
+E=EllipticCurve(F,[0,t^2-6*t-3,0,16*t,0]); print('disc',factor(E.discriminant()))
+P=E([4*t,4*t*(t-1)]); print('order',[n for n in range(1,13) if n*P==0][:1])
+R=PolynomialRing(QQ,'a,b,c'); a,b,c=R.gens(); print('t=1:',factor((a+b+c)*(a*b+b*c+c*a)-a*b*c))
+S=PolynomialRing(QQ,'r,M'); r,M=S.gens(); print('a=M:',factor((r^2-6*M*r-3*M^2)^2-64*M^3*r))

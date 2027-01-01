@@ -202,7 +202,7 @@ Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the res
 
 ## §10.4.3 What a Feynman integral is
 140. [out] The Kerr-cell dictionary (loop momentum, measure, propagator, vertex, Mandelstam, Feynman and Schwinger parameters, Symanzik). Identification.
-141. [done (join)] Matrix-tree theorem for the Brandt Laplacian: tree ch. 5 `DiracKernel` (spanning tree, `rank_dE = 14`).
+141. [done 01-01, the theorem] Matrix-tree theorem for the Brandt Laplacian: `RH.NetworkTrees.matrix_tree` (Kirchhoff, any network with constant row sums); at 167 the trees toward each class are `1089` times its mass, `90387 = 83 · 1089` in all (`Level167.trees_167`, `all_trees`, `mazur_counts_trees`), join 889. Before: ch. 5 `DiracKernel` (one spanning tree, `rank_dE = 14`).
 142. [done] [L] **The two non-backtracking counts**: `N_{B_k} = Tr p_k(B)` (Chebyshev U) and `N_k = Tr s_k(B) + (E − V)(1 + (−1)^k)` (Chebyshev T, `s_k = α^k + β^k`). `N_{B_6} = 144`, `N_6 = 83`, `N_7 = 144`, `N_{B_7} = 264`; they agree at `k = 1` only, for `1 ≤ k ≤ 9`. Ih `two_counts`.
 143. [done] [L] `s_k = p_k − 2p_{k−2}`. Ih `s_eq_p`.
 144. [done] [L] `(1 − tB + qt²)·Σ_{k≤K} p_k t^k = 1 − p_{K+1}t^{K+1} + q p_K t^{K+2}`: the walk counts are the coefficients of the Bass matrix's inverse. Ih `bass_resolvent`.

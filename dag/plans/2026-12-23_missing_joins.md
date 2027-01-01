@@ -21441,6 +21441,84 @@ its counterterm, the density of its species. The mass of the holes and the colou
 
 **Not here.** Fields that are not abelian (Artin's `L`-functions). The line itself.
 
+## 887. The weight-4 split at 167: `41 = 26 + 15` under the Fricke involution, with `T₂, T₃, T₅, T₇` traces `5, 11, 34, 83` on the 26, 2027-01-01
+
+Tom: "Build items 1–3" (the second reading of new-physics `fresh_start`, `dag/plans/2027-01-01_fresh_start_second_reading.md`, item 1). The level-`N`
+theta plan's step 8 and chapter 8's matter bridge (`dag/plans/2026-12-31_thesis_ch8_lean_todo.md` item 132).
+
+**What was there.** The fifteen left orders of `B(167, ∞)` as lattices with the traces `tr T_p = −2, −2, 8, −2` of the weight-4 Brandt module
+(`RH.LevelTheta.Gz`, `trv`, `shell`, `w4`, `weight_four_traces`, `Vendor/Whole/Jan01/LevelTheta/Orders167.lean`); the tree's Fricke permutation
+`frob167 = (4 6)(7 8)` and its eleven fixed cells (`RH.ThesisCh4.frob_fixed_eleven`, `RH.ThesisCh4.Cascade.fricke_fixed`); `h(−167) = 11`
+(`RH.ThesisCh4.Cascade.class_numbers`).
+
+**Proved** (`Vendor/Whole/Jan01/LevelTheta/FrickeSplit.lean`, `RH.LevelTheta.Fricke`, standard axioms, no `sorry`, built through the queue).
+- The prime over 167 in each order: a basis `PB i` of the radical `{x : Gz i x ≡ 0 mod 167}` (`PB_radical`, index `167²`: `PB_det`, `Gz_rank_two`), the
+  form `Hz i = PB Gz PBᵀ/167` and the trace `tp i` on it (`PB_gram`, `PB_trace`, `norm_trace_of_P`), with complete boxes (`completeH`).
+- **`norm167_iff_fixed`**: `O_i` has an element of norm 167 exactly at the eleven cells `frob167` fixes.
+- **`dim_weight_four`**: `41 = 13·3 + 1 + 1` (three for each order with units `±1`, one at each corner).
+- **`fricke_traces`**: `Σ_i (1/|O_i^×|) Σ_{x ∈ P_i, N(x) = 167m} (trd(x)² − 167m) = 167·(−11, −12, −24, −60, −168)` at `m = 1, 2, 3, 5, 7`: `tr W` and
+  `tr(T_m W)`, `W = B(167)/167`.
+- **`fricke_trace_eq`**: `tr W = −(the fixed cells) = −11`, with `h(−167) = 11` and `fixCount c167 = 11`.
+- **`fricke_split`**: the `W = −1` part has dimension 26 and traces `5, 11, 34, 83`; the `W = +1` part dimension 15 and traces `−7, −13, −26, −85`. Sage's
+  Atkin–Lehner split of `S₄(Γ₀(167))` is the same (`intake/raw/plans_2027-01-01/fresh_start_second/checks/weight4_split.sage`).
+
+**What it teaches.** The 26 that chapter 8 and the fresh_start notes read as `F₄` is `(41 + h(−167))/2`: `√−167` lies in the eleven Fricke-fixed orders
+and turns the trace-zero part of each by a half-turn, trace `−1`. The same count gives `4 + 1` at 23, `8 + 3` at 47, `39 + 26` at 263.
+
+**Triviality.** Kernel counts on data, as `weight_four_traces`. New are the eleven norm-167 elements placed at the Fricke cells, the twisted traces, and the
+split with its reason.
+
+**Not here.** The weight-4 Brandt matrices and `W` as operators (the connecting ideals); Eichler's trace formula with the Atkin–Lehner twist, which says
+these sums are the traces (cited); that the `O_i` are orders.
+
+## 888. `Tr B(64) = 144` at exactly two prime levels, 167 and 431; with the genus, 167 alone, 2027-01-01
+
+Tom: "Build items 1–3" (`2027-01-01_fresh_start_second_reading.md`, item 2). The fresh_start notes (insights.md:16–26, 37:61) and the thesis (ch. 5
+l.2113) say `N_{B₆} = Tr T₆₄ = 144` at 167 alone; `RH.ThesisCh5.VacuumPrime.cavity_lock` had four levels, and chapter 5's list item 167 the census open.
+
+**What was there.** Eichler's trace formula at prime level, `grossTrace Λ m = eichlerSumP p m` (`RH.EichlerTrace.eichler_trace_formula`,
+`Vendor/Whole/Jan01/EichlerTrace/`); the genus of `X₀(p)` (`RH.ThesisCh5.VacuumPrime.genus_167`, `psi_prime`, `nu_card`).
+
+**Proved** (`Vendor/Whole/Jan01/CavityPrimes/Count.lean`, `Join.lean`, `RH.CavityPrimes`, standard axioms, no `sorry`, built through the queue).
+- `eulerSym_eq_eulerNat`: Euler's criterion with the power in `ℕ`. `hurwitzP_nonneg`, **`eichlerSumP_ge`**: `Tr B(64) ≥ (p − 1)/12`.
+- **`hurwitzP_eq_forms`**, **`forms_mid`**, **`eichlerSumP_64`**: for every `p`, `Tr B(64) = (p − 1)/12 + Σ w (1 − {O_e/p})/2` over the 234 reduced forms of
+  the discriminants `−(256 − s²)`, `|s| ≤ 15`, listed once by the kernel.
+- **`cavity_primes`**: for every prime `p ≥ 5`, `eichlerSumP p 64 = 144 ↔ p = 167 ∨ p = 431` (the 267 primes below 1730 by `check`).
+- **`gross_trace_144`**: the same for Gross's `Tr B(64)` in every definite quaternion algebra ramified exactly at `p` and every maximal order.
+- `four_levels`: the class numbers give `144, 117, 159, 141` at 167, 163, 173, 181, the tree's Brandt-matrix traces (`cavity_lock`). `genus_431`: 36.
+- **`cavity_and_genus`**: `Tr B(64) = 144 ∧ g(X₀(p)) = 14 ↔ p = 167`, over every prime `p ≥ 5`.
+
+**What it teaches.** `Tr B(64)` is `(p − 1)/12`, the two scalar traces, plus at most 232 from the class numbers of 29 orders, each counted when `p` does not
+split in it. The two meet at 144 at two primes. "167 is the unique prime with `N_{B₆} = 144`" is false; the conjunction with the genus is true, over all primes.
+
+**Triviality.** A finite check after a bound. New is that it is over every prime, in the quaternion algebra, and that it refutes the uniqueness.
+
+**Not here.** `Tr B(64)` as the trace of `p₆(B(2))` at every level (the tree has `brandt_trace`, `brandt_trace_sq`, not `ℓ⁶`); the golden sector at 431.
+
+## 889. Kirchhoff's matrix-tree theorem, and the spanning trees of the network at 167: `1089` times the mass, `90387 = 83 · 1089` in all, 2027-01-01
+
+Tom: "Build items 1–3" (`2027-01-01_fresh_start_second_reading.md`, item 3; new-physics `fresh_start`, notes_fano_feynman 107–113). Chapter 10's list item
+141 had only a spanning tree for connectivity (`RH.ThesisCh5`, `Triple.tree_facts`).
+
+**What was there.** `adj(N·I − B) = c·𝟏·mᵀ` for a gluing in detailed balance (`RH.ShtukaMassLaw.cuspDet_eq_const_mul`, `left_eigen_of_reciprocal`); at 167
+the row sums, the balance and the cusp value `det(3 − T₂ | cusp) = 90387`, with 83 dividing it (`RH.Exchange167.rowsum_two`, `photon_balance_two`,
+`det_cusp_two`, `eisenstein_dvd_two`, `det_of_cert`). No matrix-tree theorem in the tree or Mathlib.
+
+**Proved** (`Vendor/Whole/Jan01/NetworkTrees/MatrixTree.lean`, `Trees167.lean`, `RH.NetworkTrees`, standard axioms, no `sorry`, built through the queue).
+- **`matrix_tree`**: for any `B` over a commutative ring with every row summing to `N`, `adj(N·I − B)_{jj}` is the number of spanning trees toward `j`, each
+  weighed by its edges' multiplicities (`treeCount`, `IsTreeTo`). Through `adjugate_expand` (multilinearity in the rows), `det_stepMat_of_tree`
+  (triangular by the distance to `j`), `det_stepMat_of_not_tree` (a cycle avoiding `j` has rows summing to zero).
+- **`trees_167`**: at 167 the trees toward class `j` number `1089 · m_j`, `m = mass167`; `trees_times_weight`: `6534` at every class with its automorphisms;
+  `det_minor11`: the cofactor at class 11 is 2178 (a certificate).
+- **`all_trees`**, **`mazur_counts_trees`**: `90387` trees in all, the cusp value `det(3 − T₂ | cusp)`; Mazur's 83 divides it and is the sum of the masses.
+
+**What it teaches.** The trees toward a class are proportional to its mass because the walk is in detailed balance with the masses (the Markov chain tree
+theorem). Mazur's Eisenstein prime 83 at 167 is Eichler's mass `6 · (167 − 1)/12`, and the rest of the cusp value, `1089 = 33²`, is the trees per unit mass.
+
+**Triviality.** Kirchhoff's theorem is classical; new here, in Lean, with the reading of 83.
+
+**Not here.** That `B167 i k` is the number of 2-isogenies from class `i` into class `k` is the tree's reading of its Brandt matrix (cited).
+
 ## 890. Twin primes over `𝔽_q[t]` in every degree at a fixed `q`: the statements, and the main term proved, 2027-01-01
 
 Tom: "degrees above 4, and the twin prime statement over ℤ is what we need to solve", "Fixed-q every degree", "Yes, download it", then "no massive agents swarms", "you do it", "Keep going".
