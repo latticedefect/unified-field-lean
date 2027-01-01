@@ -19,6 +19,7 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 8. **[done] The quantum theorems, proved here.** `semiclassical_escape`, `six_entangle`, with `orders_agree_iff_five`, `share_lost`, `no_product_again`.
 
 8b. **[done] The force is the tree's own.** `einstein_gives_the_pull`, `others_vacuum`, `pull_is_gradient` (from `Dec24/GravityLaw/Linearised/Newton.lean`), `kepler_third`, `kepler_four_nine` (thesis chapter 4's `4³ = 8²`, `9³ = 27²`).
+8c. **[done] The vacuum's push.** `kepler_exact`, `rest_iff`, `light_circles`, `balance_in_the_open` in the exact hole with `Λ`; `kepler_push`, `push_needs_the_pair` for the bodies (`VacuumPush.lean`).
 
 ## B. Left, in the order to do it
 

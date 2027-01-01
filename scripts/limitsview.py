@@ -17,7 +17,7 @@ CITED = [('Jan01/EchoRay/EchoRay', ['finite_length', 'remaining_echo', 'curvatur
          ('Dec31/VacuumCensorship/TwoFailures', ['kerr_in_their_language', 'strong_fails', 'weak_fails', 'weyl_bounded', 'overspun_ray_not_singular', 'two_failures']),
          ('Dec31/DeSitterHole/Metric', ['isEinstein_hole']), ('Dec31/DeSitterHole/Horizons', ['static_iff', 'two_horizons', 'hole_is_hotter', 'deSitter_temperature']),
          ('Dec31/SixBodies/SixBodies', ['unique']),
-         ('Jan01/ShrinkingPair/Energy', ['any_lifetime', 'pair_closes', 'floor_stops_it']), ('Jan01/ShrinkingPair/EveryStart', ['every_start']), ('Jan01/ShrinkingPair/Horizon', ['leaves_newton', 'horizon_stops_it']),
+         ('Jan01/ShrinkingPair/Energy', ['any_lifetime', 'pair_closes', 'floor_stops_it']), ('Jan01/ShrinkingPair/EveryStart', ['every_start']), ('Jan01/ShrinkingPair/Horizon', ['leaves_newton', 'horizon_stops_it']), ('Jan01/ShrinkingPair/VacuumPush', ['kepler_exact', 'rest_iff', 'light_circles']),
          ('Jan01/ShrinkingPair/Quantum', ['quantum_floor']), ('Jan01/ShrinkingPair/SixFly', ['six_fly_off', 'simon_is_false', 'painleve', 'lasts_iff']),
          ('Dec31/FluidBreakdown/FluidBreakdown', ['breakdown_every_viscosity', 'not_navierStokesA_openai'])]
 
@@ -65,6 +65,7 @@ BODY = r'''
   <h2>A hole in a growing universe has a largest size</h2>
   <p class="lede"><span class="tag t-h">Proved here</span><br>With a cosmological constant <span class="mono">Λ &gt; 0</span> space itself flees, and far enough away there is a second horizon: the universe’s. A static hole fits between only if <span class="mono">27 M²H² &lt; 1</span> ({{static_iff}}, {{isEinstein_hole}}). Then the hole’s horizon is inside <span class="mono">r = 3M</span> and the universe’s is
   outside ({{two_horizons}}). The hole is always the hotter of the two ({{hole_is_hotter}}), and with no hole at all the universe still has a temperature, <span class="mono">H/2π</span> ({{deSitter_temperature}}).</p>
+  <p class="lede">A body circles the hole when <span class="mono">(Ω² + H²) r³ = M</span>: Kepler’s law with the energy of empty space in it, exact ({{kepler_exact}}). Where <span class="mono">H² r³ = M</span> the pull and the push are equal and it can hang at rest ({{rest_iff}}). Light circles at <span class="mono">3M</span>, as it would in a universe without that energy ({{light_circles}}).</p>
   <div class="ctl"><label>27 M²H² <input id="mh" type="range" min="0.02" max="1.2" step="0.005" value="0.45"><span id="mv" class="mono"></span></label></div>
   <div class="stage"><div class="chart"><h4>Where something can stand still</h4><div class="cap"><span class="mono">F = 1 − 2M/r − H²r²</span>, against <span class="mono">r/M</span>. Shaded: <span class="mono">F &gt; 0</span></div><div id="lapse"></div></div><div class="chart"><h4>The same, from above</h4><div class="cap"><span class="ax2">the hole’s horizon</span>, <span class="mono">3M</span> dashed, <span class="ax1">the universe’s</span></div><div id="disc"></div></div></div>
   <p class="say" id="saymh"></p>

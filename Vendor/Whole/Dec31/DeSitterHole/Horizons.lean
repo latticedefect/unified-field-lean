@@ -14,7 +14,9 @@ The hole of `Metric.lean` in four dimensions, `F = 1 − 2M/r − H² r²`, `M >
 
 **Triviality check.** All of `static_iff` is `(x − 1)²(x + 2) ≥ 0`. The temperature is the condition that there is no cone, as in the tree's other holes; no field is quantised here, and the number a detector would count is not derived.
 
-**What is not here.** That a light ray circles at `3M` in this metric; `27 M² H² = 1`, where the two horizons meet; spin.
+**Since 2027-01-01**: how things move in this metric, in `RH.ShrinkingPair` (`Jan01/ShrinkingPair/VacuumPush.lean`): light circles at `3M` (`light_circles`), and a circle is a free fall exactly when `(Ω² + H²) r³ = M` (`kepler_exact`).
+
+**What is not here.** `27 M² H² = 1`, where the two horizons meet; spin.
 -/
 
 set_option autoImplicit false

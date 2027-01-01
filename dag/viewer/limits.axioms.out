@@ -1,4 +1,4 @@
--- module Vendor/Whole/Dec31/DeSitterHole/Horizons.lean 3b4eb316717f3b0f
+-- module Vendor/Whole/Dec31/DeSitterHole/Horizons.lean 23eaf62ab2626a52
 -- module Vendor/Whole/Dec31/DeSitterHole/Metric.lean 3019dc7e945a4fc0
 -- module Vendor/Whole/Dec31/FluidBreakdown/FluidBreakdown.lean c03d2be41e7ccb30
 -- module Vendor/Whole/Dec31/SixBodies/SixBodies.lean 6eada61fcdf980d1
@@ -10,6 +10,7 @@
 -- module Vendor/Whole/Jan01/ShrinkingPair/Horizon.lean 4d6d66771de188fb
 -- module Vendor/Whole/Jan01/ShrinkingPair/Quantum.lean e765d3360ba9299e
 -- module Vendor/Whole/Jan01/ShrinkingPair/SixFly.lean f365ac638a73fd1d
+-- module Vendor/Whole/Jan01/ShrinkingPair/VacuumPush.lean 4f4bd82e28721375
 'RH.EchoRay.finite_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EchoRay.remaining_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EchoRay.curvature_is_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -35,6 +36,9 @@
 'RH.ShrinkingPair.every_start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ShrinkingPair.leaves_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ShrinkingPair.horizon_stops_it' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.kepler_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.light_circles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ShrinkingPair.Quantum.quantum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ShrinkingPair.six_fly_off' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ShrinkingPair.simon_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,4 +46,4 @@
 'RH.ShrinkingPair.lasts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluidBreakdown.breakdown_every_viscosity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluidBreakdown.not_navierStokesA_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 12788 MB, largest Lean process 6907 MB, 13 s compiling, done
+memguard: lowest available 32612 MB, largest Lean process 5513 MB, 2 s compiling, done
