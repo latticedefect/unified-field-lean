@@ -333,6 +333,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ## Gauge theory
 
+### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
+- plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
+- names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min`
+- where: Jan01/SchrodingerJoin (Interference, Washes), Dec30/MassRule (TurnCost), Jan01/OneConstant (Record), Jan01/Snap, Dec30/MeasurementFrobenius, Dec31/UniverseMix, Dec31/MixConverse, Jan01/ThesisCh11, Dec30/ThesisCh7 (PairInterference), Dec29/CollatzWindow (Interference)
+
 ### @schrodinger: Schrödinger's equation; unitary evolution; Foldy–Wouthuysen; paraxial wave equation
 - plain: how a quantum state moves in time: `i` times its rate is its energy
 - names: `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `current` `two_pictures` `Noether current` `schrodinger` `schrodinger_iff` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `Schrödinger` `hopping`

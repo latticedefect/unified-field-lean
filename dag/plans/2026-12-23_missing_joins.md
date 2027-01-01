@@ -20190,3 +20190,21 @@ Maynard–Tao's sieve turns level ½ into two primes among 50 admissible shifts,
 `TwinParityZ` (join 527): no level of distribution reaches 2.
 
 **Not here.** `TwinPrimeStatement`; PrimeGapsLib compiled on our pin (their toolchain v4.33.0-rc1, Mathlib 288f16d, a PNT+ fork).
+
+## 835. Interference in one place: every path at once, the record that takes the fringes away, the snap as the mean over time, 2027-01-01
+
+`Vendor/Whole/Jan01/SchrodingerJoin/` (`Interference`, `Washes`), `RH.SchrodingerJoin`, standard axioms, no `sorry`. Tom: "and we have the interference linked up right", "WHY are you not linking this stuff". The pieces were in six folders with no theorem between them: the sum over paths with a cost per turn (`RH.TurnCost`, Dec30), the readout (`RH.MeasurementFrobenius`), the snap (`RH.Snap`, join 770), the record (`RH.OneConstant.told_alone`, join 808), superposed universes (`RH.UniverseMix`, join 696) and Schrödinger's equation (join 819).
+
+**1. Every path at once** (`all_paths`). The hopping particle of `lattice_follows`, in any potential: its amplitude at a place is the limit of the sum over all paths of the product of what each step carries. It is `RH.TurnCost.path_sum` and `pow_tendsto_exp`, there for light on three colours.
+
+**2. The fringes** (`two_ways`, `hop_adds`, `fringes`). Amplitudes add, so the chance has a third term: for two waves `2 + 2 cos((k − l)·x − t(ω_k − ω_l))`. The lattice's pattern is Schrödinger's within `|t| a²/(8 m) ∫|k|⁴|φ + χ| ∫|φ + χ|` (`pattern_follows`).
+
+**3. A record takes them away** (`seen`, `visibility`, `no_fringes`). If a second body knows the way, the chance is the sum over all pairs of ways of the tree's state after the telling: the third term times the overlap of the two records. A perfect record leaves the sum of the chances.
+
+**4. So does a slow look** (`fringes_wash`, `time_reads`, `time_is_snap`). In every world the mean over time of the link between two levels is the link if their energies agree and zero if not. When the energies differ by whole numbers this mean is the tree's `snap`, entry by entry: measurement as snapping to whole numbers is the mean over time. It is the first open item under measurement in `2027-01-01_derivation_chain_work_list.md` (§4.2.6 to 4.2.7 of the origin document).
+
+**5. Universes** (`universes_do_not`). Superposed universes have no third term as `ħ → 0`: their own fields are the record.
+
+**What it teaches.** The fringes are what is left of "every path at once" while nothing keeps a record. Two things take them away, a record and time, and both leave the same weights. For a slit, for the lattice and for a universe it is one sum and one overlap.
+
+**Not here.** The choice of one outcome. A screen with two slits as walls in the lattice. Levels of one energy keep their links, as gravity's twins do.

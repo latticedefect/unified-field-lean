@@ -1,5 +1,5 @@
 import Vendor.Whole.Jan01.FrontPage.Two
-import Vendor.Whole.Jan01.SchrodingerJoin.Current
+import Vendor.Whole.Jan01.SchrodingerJoin.Washes
 import Vendor.Whole.Jan01.SphereField.Observer
 import Vendor.Whole.Jan01.TwoWorlds.Gravity
 import Vendor.Whole.Jan01.TwoWorlds.Quanta
@@ -44,7 +44,15 @@ structure Physics : Prop where
   motion : ∀ (W : World.{0, 0}) (x : W.Space) (i : W.Level) (t : ℝ), HasDerivAt (fun t : ℝ => inner ℂ (W.level i) (W.clock (-t) x)) (-Complex.I * (W.energy i * inner ℂ (W.level i) (W.clock (-t) x))) t
   /-- A particle that hops on the face-centred lattice follows Schrödinger's equation in space, in any potential, within `C t/n²`. -/
   hopping : type_of% @SchrodingerJoin.lattice_follows
-  /-- And so does a slow electron of Dirac's equation, within `C (1 + |t|)/c`. -/
+  /-- It takes every path at once: its amplitude at a place is the sum over all paths of what each step carries. -/
+  paths : type_of% @SchrodingerJoin.all_paths
+  /-- Two ways to one place show fringes, as strong as the records of the two ways are alike. -/
+  fringes : ∀ {n : Type} [Fintype n] [DecidableEq n] (r : Fin 2 → n → ℂ), (∀ i, OneConstant.overlap r i i = 1) → ∀ a : Fin 2 → ℂ,
+    ∑ k, ‖∑ i, a i * r i k‖ ^ 2 = ‖a 0‖ ^ 2 + ‖a 1‖ ^ 2 + 2 * (OneConstant.overlap r 0 1 * (a 0 * star (a 1))).re
+  /-- And a long look loses them, in every world: the mean over time keeps the weight of each level and no link between different energies. -/
+  readout : ∀ (W : World.{0, 0}) (φ : W.State) (i j : W.Level),
+    Tendsto (fun T : ℝ => ((1 / T : ℝ) : ℂ) * ∫ t in (0 : ℝ)..T, φ.mean (W.later t (ThermalFlow.jump W.level i j))) atTop (𝓝 (if W.energy i - W.energy j = 0 then φ.mean (ThermalFlow.jump W.level i j) else 0))
+  /-- A slow electron of Dirac's equation obeys Schrödinger's equation too, within `C (1 + |t|)/c`. -/
   slow_electron : type_of% @SchrodingerJoin.dirac_to_schrodinger
   /-- The primes are such a world. It can be warm only below the temperature `1`, and its sum is `ζ`. -/
   primes : ∀ β : ℝ, (primes.Bounded β ↔ 1 < β) ∧ (1 < β → ((ThermalFlow.part primes.energy β : ℝ) : ℂ) = riemannZeta β)
@@ -132,6 +140,9 @@ theorem physics : Physics where
   every_world := FrontPage.every_world
   motion := SchrodingerJoin.world_schrodinger
   hopping := @SchrodingerJoin.lattice_follows
+  paths := @SchrodingerJoin.all_paths
+  fringes r hr a := SchrodingerJoin.seen_two r hr a
+  readout W φ i j := SchrodingerJoin.time_reads W φ i j
   slow_electron := @SchrodingerJoin.dirac_to_schrodinger
   primes := primes_warm
   lattice T n _ hε _ hβ := gravity_warm T n hε hβ

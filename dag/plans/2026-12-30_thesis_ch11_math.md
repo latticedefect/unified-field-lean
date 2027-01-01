@@ -215,7 +215,7 @@ temperature. The sign is fermionic.
 - Forgetting the pointer leaves `ρ ↦ ½(ρ + WρW)`: coherence between the two sectors is gone.
 - Monitoring weakly for a time gives `½(1 + r)ρ + ½(1 − r)WρW` with `r = e^{−2γt}`.
 
-That is decoherence with an explicit apparatus. It does not pick the outcome.
+That is decoherence with an explicit apparatus. It does not pick the outcome. (Joined to the fringes, the paths and the mean over time 2027-01-01: `RH.SchrodingerJoin.seen`, `all_paths`, `time_is_snap`, join 835.)
 
 **The measurement is Frobenius, and it is trivial exactly at the Monster primes** (join 425, 2026-12-30; Tom: "Measurement =
 Frobenius. Write the link: collapse is the uniformiser shift, trivial exactly at the Monster primes").

@@ -16847,6 +16847,8 @@ import Vendor.Whole.Jan01.SchrodingerJoin.Free
 import Vendor.Whole.Jan01.SchrodingerJoin.Slow
 import Vendor.Whole.Jan01.SchrodingerJoin.Clock
 import Vendor.Whole.Jan01.SchrodingerJoin.Current
+import Vendor.Whole.Jan01.SchrodingerJoin.Interference
+import Vendor.Whole.Jan01.SchrodingerJoin.Washes
 import Vendor.Whole.Jan01.FrontPage.World
 import Vendor.Whole.Jan01.FrontPage.Two
 import Vendor.Whole.Jan01.TwoWorlds.Clocks
