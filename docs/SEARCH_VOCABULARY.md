@@ -567,7 +567,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @meetintegers: The field of integers; closed orbits of the scaling flow; the primes as periodic orbits
 - plain: meet the integers: one flow whose loops are the primes and whose notes are the zeros
-- names: `MeetIntegers` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator`
+- names: `MeetIntegers` `closed_iff` `scaling_product` `OrbitSystem.map` `map_unique` `seat` `leg_is_one_turn` `scaling site` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator`
 - where: Dec31/MeetIntegers, Dec31/GLnRoots, Dec27/SyntheticRR, Dec30/WaveSystem
 
 ## Lattices and codes

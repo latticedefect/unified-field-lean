@@ -302,6 +302,8 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | the integers as a flow: closed orbits the primes, eigenvalues the tones of the modular surface | `RH.MeetIntegers.orbits_and_tones` |
 | the length where two pieces of the integers cross is OpenAI's Euler characteristic, polarised | `RH.MeetIntegers.meetLen_eq_polar_unconditional` |
 | the shtuka's degree is the total length of the closed orbits at its legs, and their prime measure | `RH.MeetIntegers.degree_eq_length`, `degree_eq_measure` |
+| the scaling flow on the subgroups `x R` of `ℝ`: its closed orbits are exactly the primes, with lengths `log p`, and their product is `ζ` | `RH.MeetIntegers.closed_iff`, `scaling_product` |
+| the map from the closed orbits of the integers to it, one to one and forced; a leg of the shtuka is one turn round the orbit | `RH.MeetIntegers.OrbitSystem.map_unique`, `leg_is_one_turn` |
 | every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
 | a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
 

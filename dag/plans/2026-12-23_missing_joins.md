@@ -17294,6 +17294,26 @@ Tom, 2026-12-31: "chase this hard", of join 652 (`11` is both the first wave and
 
 **Not here.** Mazur's theorem at every prime. At `p ≡ 4 mod 5`, `φ ∈ 𝔽_p` but `5 ∤ n(p)` (`19`: `3`): the congruence mod `5` follows `ζ₅`, not `φ`. The node's symmetries at `5, 7, 13` (`j = 0`, `1728`, and a curve with only `±1`): `RH.OggShtuka`'s Deuring criteria are the route, not joined.
 
+## 659. The map between the two geometries, on the closed orbits: a leg of the shtuka is one turn, 2026-12-31
+
+Tom, 2026-12-31: "start on the map between the geometries", "you should write up a page specifically for this and the connections".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/{Scaling, Map}.lean`, standard axioms. `Scaling` and the turns have no hypothesis; the map has constantterm/gln's closed orbits as `OrbitSystem` (§638).
+
+**Used by name.** `rungAll`, `rungAll_down_up` (§627), `degree_eq_length` (§644), `OrbitSystem.orbit_product` (§638), `span_inf_eq_top`.
+
+**The statement.** `closed_iff`: `x R ⊂ ℝ`, `R` a subring of `ℚ`, returns under `t ↦ e^t` after a shortest time `ℓ > 0` exactly when `R = ℤ[1/p]` and `ℓ = log p`. `lattices`: so the closed orbits of a flow defined with no mention of primes are an `OrbitSystem`, with every prime; `scaling_product`: their product is `ζ`.
+`OrbitSystem.map`, `map_flow`, `map_injective`, `mem_range_map`, `map_unique`, `finite_missed`: constantterm/gln's orbits go into it, keeping time, in one way only up to starting points. `seat`, `map_seat`: a lattice sits on the orbit of `p` at `covol(L) ℤ[1/p]`, the time `log covol L`. `leg_is_one_turn`, `legs_turn`, `balanced_seat`: the shtuka's leg at `p` takes the seat once
+round and no less, each other leg moves it by its own length, and `L`, `L'` have one seat.
+
+**What it teaches.** §644 had two equal numbers, a degree and a length. There is a motion behind them. An orbit closes exactly when one prime is inverted, and a leg is a change at one prime: both say that the rest of the lattice does not see it.
+
+**Triviality.** Two circles of one length always have a map that keeps time. The content is `closed_iff`, `map_unique` and the turn. The points are those of Connes and Consani's scaling site.
+
+**Not here.** The rest of their curve `A(t)`; the points `x ℤ`, `x ℤ[1/6]`, on no closed orbit, which join the orbits of different primes; a wave carried by the map. The gap does not move.
+
+**Written up.** `docs/record/the-map.md` and the page `dag/viewer/themap.html` (`scripts/themapview.py`).
+
 ## 660. Which curve the one node is at `5`, `7`, `13`, 2026-12-31
 
 Tom, 2026-12-31: "Prove them" (the node's symmetries left open in join 656).

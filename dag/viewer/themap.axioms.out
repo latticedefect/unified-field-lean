@@ -1,0 +1,28 @@
+-- module Vendor/Whole/Dec31/DistinctWaves/Waves.lean 4a13fb14dccc523b
+-- module Vendor/Whole/Dec31/MeetIntegers/Crossing.lean f3bea0f32c5b83b4
+-- module Vendor/Whole/Dec31/MeetIntegers/Legs.lean a13988495f54e897
+-- module Vendor/Whole/Dec31/MeetIntegers/Map.lean 07df3c002bff137c
+-- module Vendor/Whole/Dec31/MeetIntegers/Orbits.lean ce423411e5114cc7
+-- module Vendor/Whole/Dec31/MeetIntegers/Scaling.lean 187b9c2c90d5956a
+'RH.MeetIntegers.mem_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.closed_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.OrbitSystem.map_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.OrbitSystem.map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.OrbitSystem.mem_range_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.OrbitSystem.map_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.OrbitSystem.finite_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.scaling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.map_seat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.common_seat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.seat_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.leg_is_one_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.legs_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.balanced_seat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.orbits_and_tones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.degree_eq_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.primeMeasure_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.turn_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.meetLen_eq_polar_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DistinctWaves.distinct_waves_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 17428 MB, largest Lean process 11994 MB, 17 s compiling, done

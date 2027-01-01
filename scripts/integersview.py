@@ -32,7 +32,7 @@ BODY = N.STORY + r'''
   </div>
   <p class="note"><b>Proved, no hypothesis:</b> the length where two pieces of the integers meet is the Euler characteristic of the tree’s own surface, polarised. <b>Proved, with the closed loops as the hypothesis:</b> the degree of the shtuka is the length of the loops at its legs.
   <b>Proved on theorems of constantterm/gln that an outside check accepted:</b> the zeros are the notes of the flow; several waves are a sheet of independent plaquettes; and, with Loeffler’s published form, the primes of ℚ(√−7) fill SU(3).
-  <b>Taken from their repository, not one of the 29 checked statements:</b> that the closed loops are the primes, and the formula for the length. <b>Not proved:</b> a map between their geometry and this one. Nothing here moves the mass gap.</p>
+  <b>Taken from their repository, not one of the 29 checked statements:</b> that the closed loops are the primes, and the formula for the length. <b>Not proved:</b> a map between their geometry and this one beyond the loops (<a href="themap.html">on the loops there is one</a>). Nothing here moves the mass gap.</p>
 </section>
 
 <section id="loops-s">
@@ -92,7 +92,7 @@ BODY = N.STORY + r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>A map</b> from their integers to this surface or to the shtuka’s lattices. Lengths, Euler characteristics and degrees agree; the spaces are not identified.</li>
+    <li><b>A map</b> from the whole of their integers to this surface or to the shtuka’s lattices. On the loops there is one: <a href="themap.html">the map between two geometries</a>.</li>
     <li><b>A form with group SU(N)</b> for N ≥ 4.</li>
     <li><b>Four dimensions.</b> Nothing on this page bears on the gap at weak coupling.</li>
   </ul>

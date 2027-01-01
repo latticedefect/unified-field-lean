@@ -78,7 +78,7 @@ at the distance `log n`, `n` a power of `p`, the prime counts with weight `log p
 **In words.** The tree's shtuka changes a lattice at a prime and is balanced at infinity. It can carry a leg at every prime of a finite set at once. Its degree is `log p` for each leg.
 
 **Proved, with no hypothesis on the shtuka's side** (`Legs.lean`): `degree_eq_length`: a leg at each prime of a finite set of closed orbits gives degree the total length of the orbits, at every rank `8(k + 1)`; `index_eq_exp`: and index `e^{length}`. `primeMeasure_at_prime`, `degree_eq_measure`: the
-degree is also the prime measure of the distances `log p`. It is an equality of degrees: no map from the flow to the lattices is built.
+degree is also the prime measure of the distances `log p`. It is an equality of degrees; the motion behind it is in [the map](the-map.md): the leg goes once round the loop.
 
 ## The colour group from one number at the prime 2
 
@@ -125,6 +125,6 @@ with the Frobenius data of an elliptic curve is automorphic, over every number f
 
 ## What is open
 
-- A map from constantterm/gln's integers to the tree's surface or its lattices. What is proved is that lengths, Euler characteristics and degrees agree.
+- A map from the whole of constantterm/gln's integers to the tree's surface or its lattices. On the closed orbits there is one, and a leg of the shtuka is one turn: [the map between two geometries](the-map.md).
 - A form with group `SU(N)`, `N ≥ 4`.
 - Four dimensions: nothing here is about the gap at weak coupling.
