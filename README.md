@@ -156,7 +156,7 @@ Arrows run from a result to what is built on it; dotted arrows lead to what is o
 
 ## Results by subject
 
-The results behind the tables above, in more detail and with the rest of their theorems.
+The results behind the tables above, in more detail and with the rest of their theorems. The twelve subjects, and their order, are those of [the architecture](docs/ARCHITECTURE.md#by-subject). Each has its mathematics, its physics, and between them the joins, where number theory and physics meet: theorems in which an object of the one is an object of the other.
 
 ### The idea
 
@@ -183,131 +183,34 @@ and the Hecke operator at `p` is a sum over the covers of degree `p` of a soluti
 [The dictionary](docs/record/dictionary.md) sets the three languages side by side, one row to an identity, and [the claims](docs/record/claims.md) say
 what we think it means, each kept apart from what is proved under it.
 
-### Conjectures that are theorems here
-
-- **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
-  ([`RH.CongruentNumber.isCongruent_of_mod_eight`](Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean)), and a positive `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`
-  ([`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`](Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean)), the direction that needed Birch and Swinnerton-Dyer included; in each class `1, 2, 3 mod 8`
-  an infinite family is not congruent, every prime `p ≡ 3 mod 8` among them ([`RH.CongruentNumber.not_isCongruent_prime`](Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean)). The congruent number problem
-  is one of the oldest in number theory. Stephens (1975) showed that the first statement follows from Birch and Swinnerton-Dyer; with OpenAI's proof
-  of its rank statement compiled in the same build, both hold outright.
-- **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
-  ([`RH.DensityFunctional.sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean)); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
-  Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications ([`RH.FourRows.szpiro_of_abc`](Vendor/Whole/Dec24/FourRows/FourRows.lean), `hall_of_abc`,
-  `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
-  `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
-  ([`RH.CurveZeta.zeros_on_lines`](Vendor/Whole/Dec25/CurveZeta/HasseWeil.lean), `pole_one`, `pole_two`).
-  One constant `C` bounds the integral points of every curve `y² = x³ + Ax + B` with no prime `p` such that `p⁴ ∣ A` and `p⁶ ∣ B`: at most
-  `C^{1 + rank}`, from OpenAI's abc and Alpöge's projects 05 and 10, and at most `C^{1 + r}` with `r` the order of `L(E, s)` at `s = 1`, with OpenAI's
-  rank statement ([`RH.FourRows.integralPoints_le_of_abc`](Vendor/Whole/Dec24/FourRows/FourRows.lean), [`RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`](Vendor/Whole/Dec25/InputJoins/MordellWeilInputOrder.lean)).
-  Strong BSD: `L(E, s)` has an entire continuation whose order at `1` is the rank and whose leading coefficient there is not zero, with no hypothesis
-  ([`RH.FiveProved.strongBSD_order_clause`](Vendor/Whole/Dec30/FiveProved/StrongBSDOrder.lean)); the value of that coefficient, `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, is proved: OpenAI's `strong_bsd`, accepted by the comparator, whose source is now in the
-  tree (`Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`) and is cited here as [`RH.StrongBSD.StrongBSD`](Vendor/Whole/Dec29/StrongBSD/Statement.lean): everything resting on it is proved.
-- **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
-  ([`RH.PrimesInAP.psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean)); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` ([`RH.NFExplicit.psiBoundK_all`](Vendor/Whole/Dec26/NFExplicit/RieszVonKoch.lean)); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
-  ([`RH.CurveExplicit.curve_trace_sum_bound`](Vendor/Whole/Dec26/CurveExplicit/CurvePrimeSum.lean)); Mills' theorem, with Mills' constant ([`RH.FormalConjectures.mills_exists`](Vendor/Whole/Dec29/FormalConjectures/Mills.lean), `mills_exists_least`); and
-  Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
-  (`Vendor/Whole/Dec29/FormalConjectures/`).
-
-### This project's own
-
-- **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
-  and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
-  its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
-  the critical line for `ζ`. Proved on it:
-  - the supersingular networks spread out by Serre's law at every prime `ℓ`, and obey Ramanujan's bound at every prime level
-   ([`RH.PastExtremal.EntryMult.serreMoments_supersingular`](Vendor/Whole/Dec27/PastExtremal/EntryMult.lean), [`RH.PastExtremal.every_level_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean));
-  - one root for both targets: every state above the vacuum is past extremal, which is Ramanujan's bound for the waves and the mass gap for the
-   lattice ([`RH.PastExtremal.rp_iff_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean), `uniformGap_iff_root`);
-  - the rank of an elliptic curve over ℚ is read off the densities at the primes: their product vanishes at the centre to order `rank + 1`, and the
-   ground state of all of them is at `σ = ½` ([`RH.DensityFabric.curve_density_product`](Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean), `ground_state_at_critical_line`).
-- **The spectrum of the modular surface, its even part.** The square-integrable functions are the constants, those with no constant term, and one copy of `L²(ℝ₊)` on
-  which the Laplacian is multiplication by `¼ + t²`, through the Eisenstein series on `Re s = ½` ([`RH.WaveSystem.continuous_spectrum`](Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean); the Laplacian on a dense
-  family). On that copy the wave equation `u″ = −(Δ − ¼)u` is solved by a unitary group that carries a profile along the cusp, and keeps its energy
-  ([`RH.WaveSystem.TrackF1.wave_equation`](Vendor/Whole/Dec30/WaveSystem/TrackF1/WaveEq.lean), `dAlembert`, `energy_norm`). In its energy space the group is a plain shift on a line, in one picture for what comes in along
-  the cusp and in another for what goes out, and what comes in goes out changed by the factor `φ(½ + it)`, `φ(s) = ξ(2s − 1)/ξ(2s)`, and by nothing else
-  ([`RH.WaveSystem.TrackF2.transRep_wave`](Vendor/Whole/Dec30/WaveSystem/TrackF2/TransRep.lean), `inRep_inData`, `outRep_inData`). Built from the cusp waves alone, its Lax–Phillips system has as eigenvalues exactly
-  `ρ/2 − ½`, one for each nontrivial zero `ρ` of `ζ`, so the Riemann hypothesis is the statement that every mode dies at the one rate `e^{−τ/4}`
-  ([`RH.WaveSystem.surface_isEigen_iff_zeta`](Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean), `surface_rh_iff_vertical`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
-  Every tone sits at half the inner-horizon depth of the Kerr hole of the photon's rung, and the lattice generator's resonances are the same tones moved by `½`
-  ([`RH.WaveSystem.surface_spectrum_inner_depth`](Vendor/Whole/Dec30/WaveSystem/Wired.lean), `surface_isEigen_iff_res`). The even cusp part splits into finite-dimensional eigenspaces of smooth even functions,
-  each holding an even Hecke–Maaß wave that does not let its mass escape up the cusp ([`RH.WaveSystem.TrackJ1.cusp_eigenspaces_dense`](Vendor/Whole/Dec30/WaveSystem/TrackJ1/Spectral.lean),
-  [`RH.WaveSystem.TrackK2.evenWave_of_eigenvalue`](Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean)); and **they are infinitely many: the even cusp forms span a space of dimension at least
-  `c T² − C T log T` below `T`, Selberg's count, proved here**, and **even Hecke–Maaß waves exist, with no hypothesis** ([`RH.WaveSystem.TrackL4.even_cusp_count`](Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean), `cusp_infinite`,
-  [`RH.WaveSystem.Bump.even_waves`](Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean)). The 167 network with Serre's ray as its
-  horn has the same theorem, its tones exactly the zeros of its echo inside the disc ([`RH.WaveSystem.TrackJ2.modularSpectrum_167`](Vendor/Whole/Dec30/WaveSystem/TrackJ2/Spectrum167.lean)).
-- **One space for the primes and the zeros.** Complete the test functions of the line of `ℤ` for Weil's form. Then the form is a squared length, translation is a unitary flow, and its eigenvalues are exactly the zeros of `ζ`. The same length is a sum over the zeros and a sum over the returns of the line to the loops of the primes ([`RH.MeetIntegers.one_space_both`](Vendor/Whole/Dec31/MeetIntegers/Both.lean)).
-  Every Dirichlet `L`-function has such a space, and at each level one flow holds them all ([`RH.MeetIntegers.LevelSpace.joint_eigen_iff`](Vendor/Whole/Dec31/MeetIntegers/LevelSpace.lean)). It is built with the proved Riemann hypothesis and does not prove it again. [See it](https://latticedefect.github.io/unified-field-lean/themap.html).
-- **The parity barrier of the twin prime problem is the parity of a rank.** Over `𝔽_q[t]` the parity input is a theorem in degree 2: for every `h ≠ 0` the monic
-  quadratics have `Σ μ(f) μ(f + h) = −q`, two-point Chowla ([`RH.TwinPrime.chowla_quadratic`](Vendor/Whole/Dec30/TwinPrime/ParityInput.lean)). Over `ℚ`, `μ(n) μ(n + 2)` is exactly the product of the local signs
-  at the nodes of the twin Frey curve `y² = x(x − n)(x + 2)`, one for each prime of `n(n + 2)` ([`RH.FreyChain.twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean)), and the sign of that curve's
-  `L`-function is `(−1)^rank`, by OpenAI's modularity and weakBSD ([`RH.FreyChain.twinFrey_sign`](Vendor/Whole/Dec30/FreyChain/TwinFrey.lean)). With the local root numbers, whose sign at each node is the Atkin–Lehner relation
-  proved in OpenAI's modularity (`OAI.NumberTheory.RankCircuits.XL.DL.euler`, compiled here) and whose product over the level with the factor at 2 is a named
-  statement checked with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
-  ([`RH.FreyChain.twin_parity_rank`](Vendor/Whole/Dec30/FreyChain/Chain.lean), `twinParityZ_iff_ranks`). The tree's Frey stitch builds the same curve, `freyAB n 2`, the sheet-swap quotient at `−2/n`,
-  and its two Fricke signs at the twin level agree ([`RH.TwinPrime.twinFrey_sheet`](Vendor/Whole/Dec30/TwinPrime/TwinFrey.lean), `two_fricke_signs` with [`RH.FreyChain.chi8_mul_chi8'`](Vendor/Whole/Dec30/FreyChain/Chain.lean)). At a twin prime pair `p`, `p + 2` the parity is forced: `(−1)^rank E_p(ℚ) = −(−2/p)`,
-  fixed by `p mod 8` ([`RH.TwinPrime.twin_prime_rank_parity`](Vendor/Whole/Dec30/TwinPrime/TwinForced.lean)). The average of
-  those signs is zero on OpenAI's two-point Chowla theorem, which is not compiled here ([`RH.TwinParity.twinParityZ`](Vendor/Whole/Jan01/TwinParity/Close.lean)).
-- **abc over the imaginary quadratic fields, by a second proof.** For every `ε > 0` there is one `A` such that
-  `ht x ≤ (1 + ε) logarithmicRadical x + A (1 + log |disc F|)^201` for every imaginary quadratic field `F` and every `x ≠ 0, 1` in it
-  ([`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean)), and the same over every field with one infinite place (`relativeAbc_onePlace_201`). OpenAI's
-  method for ℚ is rebuilt here over the integers of the field, with no hypothesis, independently of Alpöge's proof. Szpiro's inequality for the Frey
-  curve of every coprime `A + B = C` has an explicit constant: `log |Δ| ≤ (6 + ε) Σ_{p ∣ ABC} log p + log K` with `K = 16 · cutoff(ε/6)⁶`, from
-  OpenAI's effective abc ([`RH.AbcEffective.frey_szpiro_legs_effective`](Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean)).
-- **Jacquet–Langlands for the supersingular networks**: at every prime level `p` and every prime `ℓ ≠ p`, each eigenvalue of the network's Hecke step on
-  a vector of sum zero is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` ([`RH.Physics.brandt_hecke_exact_every_level`](Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean)); and it is `α + ᾱ` with `|α| = √ℓ`, `α`
-  a root of an integer polynomial that a Frobenius at `ℓ` satisfies on torsion of `J₀(p)` (`frobenius_trace_every_level`). On Anthropic's Fermat
-  library. At 167 the match is one to one: fourteen patterns on the fifteen curves are the fourteen cusp forms, at every prime but 167 at once ([`RH.JL167.jl167_joint`](Vendor/Whole/Dec31/JL167/AllPrimes.lean)).
-- **`τ`'s tower over every `𝔽_{pⁿ}`** (Ihara's theorem): `Σ_{(A,B) ∈ 𝔽_{pⁿ}²} h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)` with
-  `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹`, at every prime `p ≥ 5`, from point counts and class numbers alone: Popa and Zagier's tiling at every level
-  gives Kronecker–Hurwitz and Eichler–Selberg for `τ(n)` at every `n`, the Hurwitz relation `H(p²N) + (−N/p)H(N) + pH(N/p²) = (p + 1)H(N)`
-  moves the supersingular traces down two levels, and Deuring's count is exact over every `𝔽_q` ([`RH.TowerShape.towerLefschetz`](Vendor/Whole/Dec29/TowerShape/Proved.lean), `towerShape`,
-  [`RH.EichlerSelbergLevel.tau_level`](Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean), `classSum_zero_level`, [`RH.HurwitzP2.hurwitzH_p2`](Vendor/Whole/Dec29/HurwitzP2/Relation.lean)).
-- **The symmetric square of every odd Hecke wave is entire** ([`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`](Vendor/Whole/Dec25/SymSqEntire/Shimura/Proved.lean)).
-  [Gravity and the waves](docs/record/gravity.md)
-- **An elliptic curve of prime conductor as one eigenvector at every prime.** Let `dim S₂(Γ₀(p)) = 1`, as at `p = 11, 17, 19`, and let `E/ℚ` have conductor `p`. One vector of sum zero on the supersingular points in characteristic `p` is an eigenvector of the Hecke step at every prime `ℓ ≠ p`, with eigenvalue
-  `ℓ + 1 − #E(𝔽_ℓ)` ([`RH.CurveFluid.curve_speeds`](Vendor/Whole/Jan01/CurveFluid/Eigen.lean), `speeds_eleven`, `speeds_seventeen`, `speeds_nineteen`), from Jacquet–Langlands on these networks and OpenAI's modularity. In the kinetic model on the network, with these speeds, the viscosity at `ℓ` is a constant times `(ℓ + 1)/#E(𝔽_ℓ)` (`curve_fluid`).
-
-### Classical theorems
-
-- **Eichler's trace formula at prime level.** For every prime `p ≥ 5` and every `m ≥ 1`, the returning steps of size `m` on the network of level `p`, each curve weighed by its symmetries, number `Σ H_p(4m − s²)` over the whole `s` with `s² ≤ 4m`: a count on a network, and a sum of class numbers ([`RH.EichlerTrace.eichler_trace_formula`](Vendor/Whole/Jan01/EichlerTrace/Assembly.lean), no hypothesis).
-  So the trace of the step at every prime, and of its square, is known without the network (`brandt_trace`, `brandt_trace_sq`), and so is the number of curves (`card_classSet`). On the way: Eichler's embedding theorem for every quadratic order, and his mass formula. On Anthropic's Fermat library.
-- **Deligne's bound** `|τ(p)| ≤ 2p^{11/2}` at every prime, in two proved halves joined at the tower identity: Weil II on the surface
-  `{4A³ + 27B² ≠ 0}` for the weight-0 `Sym¹⁰` of the universal curve's monodromy puts the one eigenvalue that could break the bound in odd
-  cohomology, where it is at most `p^{13/2}` ([`RH.RamanujanTau.deligneBound_of_towerLefschetz`](Vendor/Whole/Dec29/RamanujanTau/Deligne.lean), on AxiomMath's Weil II), and the tower is the
-  theorem above. The two halves cannot yet share one Lean environment: the AxiomWeil port and the grh-compact and FLT files define twenty of
-  the same names. Each step is recomputed on [the τ page](https://latticedefect.github.io/unified-field-lean/tau.html).
-- **Deuring's theorem at every prime `p`**: over an algebraic closure of `𝔽_p`, the endomorphism ring of every supersingular elliptic curve is a maximal
-  order of a definite quaternion algebra ramified exactly at `p`; on Anthropic's Fermat library ([`RH.FltInputs.OggShtuka.deuringEnd_every_prime`](Vendor/Whole/Dec23/FltInputs/Applied.lean)).
-- **Ogg's theorem**: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster ([`RH.OggTheorem.ogg`](Vendor/Whole/Dec24/OggTheorem/OggJoins.lean)).
-- **Hardy's theorem**: infinitely many zeros of `ζ` on the critical line ([`RH.Hardy.hardy_zeta`](Theorems/Thm_RH_Hardy_hardy_zeta.lean)).
-- **The even unimodular lattices of rank 8, 16 and 24**: one, two and twenty-four ([`RH.WittEight.mordellRank8`](Vendor/Whole/Dec24/WittEight/Mordell.lean), [`RH.WittSixteen.wittRank16`](Vendor/Whole/Dec24/WittSixteen/Witt.lean),
-  [`RH.NiemeierClasses.niemeier`](Vendor/Whole/Dec24/NiemeierClasses/NiemeierTheorem.lean)); the Leech lattice's 196560 shortest vectors in their three shapes ([`RH.LeechLattice.leechMin_ncard`](Vendor/Whole/Dec14/LeechLattice/LeechLattice.lean)); Reed–Muller
-  duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code ([`RH.CodeDescent.rm_dual`](Vendor/Whole/Dec14/CodeDescent/CodeDescent.lean), `rm_minWeight`,
-  [`RH.Turyn.golay_from_tensor`](Vendor/Whole/Dec14/Turyn/Turyn.lean)).
-- **Hermite's bounds in dimensions 8 and 24**, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
-  `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
-  lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
-  Math Inc's packing proofs ([`RH.HermiteJoin.hermite_eight`](Vendor/Whole/Dec30/HermiteJoin/Hermite.lean), `hermite_twentyFour`, `e8_extremal_iff`, `min_two_iff_leech`, `optimal_centers_lattice`).
-- **For every number field `K`, the completed Dedekind zeta function** has Hecke's functional equation, from Alpöge's proof
-  ([`RH.InputJoins.DedekindFE.completedDedekind_one_sub`](Vendor/Whole/Dec25/InputJoins/DedekindFE.lean)); on it, the explicit formula of `ζ_K` and Weil's positivity at every level
-  (`explicit_formula_field`, `weil_nonneg_field`).
-- **Every Jensen polynomial of `Ξ` has only real zeros**, Pólya's form of the Riemann hypothesis, from OpenAI's proof
-  ([`RH.JensenHyperbolic.jensen_hyperbolic`](Vendor/Whole/Dec24/JensenHyperbolic/Polya.lean)). De Bruijn's strip theorem of 1950: if the zeros of `H_{t₀}` lie in `|Im z| ≤ δ`, then `H_t` has only
-  real zeros for `t ≥ t₀ + δ²/2` ([`RH.DeBruijnStrip.deBruijnStrip`](Vendor/Whole/Dec24/DeBruijnStrip/StripTheorem.lean)). With the Riemann hypothesis every zero of `H_t` is real for `t ≥ 0`, and
-  for every `t < 0` some zero is not, by Rodgers and Tao's theorem, ported from Prove2me ([`RH.HeatPull.landed`](Vendor/Whole/Dec30/HeatPull/HeatPull.lean), `no_margin`).
-- **The Riemann hypothesis for every smooth proper geometrically irreducible variety over a finite field**, in every dimension, and Lang–Weil with
-  the Betti numbers as its constant, from AxiomMath's Weil conjectures ([`RH.WeilRH.riemannHypothesis`](Vendor/Whole/Dec29/WeilRH/WeilRH.lean), `langWeil`).
-- **Binary codes below the McEliece–Rodemich–Rumsey–Welch bound, and kissing numbers below `2^(0.39661 n)`, from OpenAI's proof, compiled whole.** For every
-  `0 < δ < ½` the rate of binary codes of relative distance `δ` is strictly below the linear-programming bound of 1977
-  (`MetricCodes.Johnson.main_binary_theorem`), and for all large `n` the kissing number in dimension `n` is at most `2^(0.39661 n)`, below Kabatiansky and
-  Levenshtein's exponent of 1978 (`MetricCodes.Spherical.HigherHierarchy.NumericalMaximum.eventually_kissingNumber_lt_published`). OpenAI's *Ten Advances*
-  (2026), ported to this pin: 12 modules, 5,283 theorems, no `sorry`. [Its page](https://latticedefect.github.io/unified-field-lean/codebound.html).
-- **Two-point Chowla over `𝔽_q[t]` in every degree.** For odd `q ≥ 256n²`, `n ≥ 2` and every shift `h ≠ 0` of degree below `n`, `|Σ μ(f) μ(f + h)| ≤ 32n(⌊√q⌋ + 1)q^{n−1} + 24n²q^{n−1}` over the monic `f` of degree `n` ([`RH.ChowlaAll.chowla_two_point`](Vendor/Whole/Jan01/ChowlaAll/Chowla.lean)): Carmon and Rudnick's theorem with other constants. Over `ℤ` it is a theorem of OpenAI's, cited and not compiled here.
-
 [The minor milestones](docs/record/milestones.md#minor-milestones) have about a hundred more.
 
-### Quantum gravity
+### Gravity and the waves
+
+From Einstein's equations to the quantum waves near a singularity, black holes, Root I and Root II. [The record](docs/record/gravity.md)
+
+**Math**
+
+*This project's own*
+
+- **The symmetric square of every odd Hecke wave is entire** ([`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`](Vendor/Whole/Dec25/SymSqEntire/Shimura/Proved.lean)).
+  [Gravity and the waves](docs/record/gravity.md)
+
+**The joins**
+
+- **The quantum states of a vacuum universe near its singularity are the odd Hecke–Maass forms.** They are a complete basis for the Wheeler–DeWitt equation on the billiard's table, `PGL₂(ℤ)\ℍ`. [`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean)
+- **Hecke operators from Einstein's equations.** A space-time with two commuting symmetries carries a torus. Its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in time, and the sum of a wave over them is the Hecke
+  operator at `p`. The sum over all covers is the wave times its `L`-function ([`RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean), `wave_cover_sum`).
+- **The black hole of a prime.** Between its horizons a Kerr black hole is such a space-time, and the shape of its torus traces a path on the modular table ([`RH.GravityLaw.KerrTorus.kerr_interior_torus`](Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean)). For the hole whose horizons are in the ratio `p`, the inner end of the
+  path is the degree-`p` cover of the outer end (`inner_horizon_cover_rung`), and the path closes up on a geodesic given by a Pell equation ([`RH.GravityLaw.HoleBilliard.period_eq_arcosh`](Vendor/Whole/Dec24/GravityLaw/HoleBilliard.lean)).
+- **An answer to a question of Hartnoll and Yang.** The local factors of an odd Hecke wave never glue to one global character
+  ([`RH.BilliardBound.HeckeWave.no_global_character`](Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean)). [Their page](https://latticedefect.github.io/unified-field-lean/hartnoll.html)
+- **For any finite set of primes, a vacuum black hole whose horizon turns at their logarithms.** For distinct primes `p₁, …, pₙ` there is a Myers–Perry metric in `2n + 2` dimensions, a solution of Einstein's vacuum equations, whose `n` horizon angular velocities are `κ log pᵢ`, and whose horizon flow is dense in the torus
+  of its angles, returning near every point at arbitrarily late times ([`RH.LightVortex.height_spacetime`](Vendor/Whole/Jan01/LightVortex/OneClock.lean), no hypothesis). It rests on Kronecker's and Weyl's theorems for any number of rates, proved here (`visits`, `time_mean`).
+
+**Physics**
+
+*Quantum gravity*
 
 - **The whole chain**, from Einstein's vacuum equations near a singularity to the billiard on `PGL₂(ℤ)\ℍ` and its complete basis of waves, is one
   theorem of 45 clauses with no hypothesis ([`RH.GravityLaw.Root.RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean)).
@@ -332,7 +235,7 @@ what we think it means, each kept apart from what is proved under it.
 
 [The rest of Root II](docs/record/milestones.md#major-milestones): with light as the source, superpositions of universes, and universes that cross the walls of the table.
 
-### General relativity
+*General relativity*
 
 - **Gravity's law is Einstein's, from symmetry.** Let a law say a number for each direction of the frame and each three directions of space-time. If it is a form and turns with the Lorentz frame, it is `α (Ric − ½ R g) + λ g` ([`RH.FromSymmetry.natural_einstein`](Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean)), and if it reads the curvature at all, it is zero exactly if `Ric = c g` (`natural_empty`).
   That it is linear in the curvature, the `−½` and conservation are results, not assumptions. And only in four dimensions can empty space carry a wave while every such law, built from responses of any order, has one empty space among those of constant curvature ([`RH.CascadeBoxes.only_four_all`](Vendor/Whole/Dec31/CascadeBoxes/OnlyFourAll.lean)).
@@ -344,7 +247,29 @@ what we think it means, each kept apart from what is proved under it.
   ([`RH.PenroseProcess.christodoulou`](Vendor/Whole/Dec24/PenroseProcess/PenroseProcess.lean)); no overspinning of an extremal Kerr hole by scalar waves at first order, and the Newtonian limit of Einstein's
   equations to first order ([`RH.ColeyProblems.no_overspin`](Vendor/Whole/Dec25/ColeyProblems/Gravity.lean), `newtonian_limit`).
 
-### The forces
+*The forces*
+
+- The radiation of a closed universe can be an `SU(2)` field: near every moment of every closed universe with radiation, at every nonzero coupling, there is a classical field that solves Yang–Mills on
+  the moving metric and whose stress is that radiation, and the field obeys Friedmann's own equation ([`RH.GaugeUniverse.every_universe_has_a_field`](Vendor/Whole/Dec31/GaugeUniverse/Coupled.lean), `field_is_universe`). The order of the steps is that of
+  [emad-ii/physics](https://github.com/emad-ii/physics). [Its page](https://latticedefect.github.io/unified-field-lean/gaugeuniverse.html).
+
+### Gauge theory and the mass gap
+
+The four-dimensional lattice: where the gap is proved, what weak coupling needs, confinement. [The record](docs/record/gauge-theory.md)
+
+**Math**
+
+- **The flux code of the four-dimensional lattice** is a stabilizer code of distance `L²`, over every field. [`face_code_distance`](Vendor/Whole/Jan01/DensityStitch/FaceStabilizer.lean)
+
+**The joins**
+
+- **A prime is a plaquette of SU(2).** Give the plaquette the square of the prime's weight, with total one: `(1 − 1/q)/det(1 − q^{−1/2}u)²`. Going round the prime `n + 1` times is then an area of `n + 1` plaquettes, in every spin ([`RH.PrimePlaquette.returns_are_area`](Vendor/Whole/Dec31/PrimePlaquette/PrimePlaquette.lean)), so a loop in the plane obeys the area law with string tension
+  `½ log q` for each half unit of spin, and no coupling is matched (`exact_tension`). The prime's own weight has an area law too, with `log(k + 1)` more at spin `k/2` (`return_tension`). The network of degree `q + 1` is the prime with the centre's sign forgotten (`network_is_even_half`). Two dimensions only. [Its page](https://latticedefect.github.io/unified-field-lean/plaquette.html).
+- **Frobenius angles sample a lattice gauge law.** For every elliptic curve over `ℚ`, the Frobenius angles, weighted by Wilson's weight, converge to the one-link law of the curve's angle group, at every coupling. [`curve_wilson`](Vendor/Whole/Jan01/CurveSatoTate/Curves.lean)
+
+**Physics**
+
+*The forces*
 
 - **A mass gap on the four-dimensional lattice, the same in every large volume, with explicit ranges and no hypothesis**: SU(2) for `β ≤ 11/25`, SU(3)
   for `β < 9/40`, every SU(N) with `N ≥ 4` for `β < N²/40` ([`RH.PatchWide.uniformGap_wide`](Vendor/Whole/Dec29/PatchWide/Gap.lean), [`RH.CurvatureGap.gap_ranges`](Vendor/Whole/Dec31/CurvatureGap/Gap.lean)). The group is curved, and a link forgets its neighbours as long as its curvature, `N/2`, beats the pull on it, `20β/N`, counted over its six plaquettes and the fourteen links it is compared through. So at any fixed `β`, however large, the gap holds for every large enough `N` (`gap_every_coupling`; still strong coupling in 't Hooft's sense, `g²N > 80`),
@@ -366,14 +291,301 @@ what we think it means, each kept apart from what is proved under it.
 - **From every coupling the coarse gauge theory confines.** Double the lattice spacing often enough and the blocked SU(2) theory has a gap and an area
   law, whatever coupling it started from (`mk_uniformGapW`, `blocked_flux_area`). The comparison with the fine lattice is the open step.
   [Gauge theory](docs/record/gauge-theory.md)
-- The radiation of a closed universe can be an `SU(2)` field: near every moment of every closed universe with radiation, at every nonzero coupling, there is a classical field that solves Yang–Mills on
-  the moving metric and whose stress is that radiation, and the field obeys Friedmann's own equation ([`RH.GaugeUniverse.every_universe_has_a_field`](Vendor/Whole/Dec31/GaugeUniverse/Coupled.lean), `field_is_universe`). The order of the steps is that of
-  [emad-ii/physics](https://github.com/emad-ii/physics). [Its page](https://latticedefect.github.io/unified-field-lean/gaugeuniverse.html).
 
-### Matter
+### Networks of curves, and Hecke waves
+
+The supersingular networks, the one statement for both targets, the quaternion walks, the modular surface. [The record](docs/record/networks-and-waves.md)
+
+**Math**
+
+*This project's own*
+
+- **The spectrum of the modular surface, its even part.** The square-integrable functions are the constants, those with no constant term, and one copy of `L²(ℝ₊)` on
+  which the Laplacian is multiplication by `¼ + t²`, through the Eisenstein series on `Re s = ½` ([`RH.WaveSystem.continuous_spectrum`](Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean); the Laplacian on a dense
+  family). On that copy the wave equation `u″ = −(Δ − ¼)u` is solved by a unitary group that carries a profile along the cusp, and keeps its energy
+  ([`RH.WaveSystem.TrackF1.wave_equation`](Vendor/Whole/Dec30/WaveSystem/TrackF1/WaveEq.lean), `dAlembert`, `energy_norm`). In its energy space the group is a plain shift on a line, in one picture for what comes in along
+  the cusp and in another for what goes out, and what comes in goes out changed by the factor `φ(½ + it)`, `φ(s) = ξ(2s − 1)/ξ(2s)`, and by nothing else
+  ([`RH.WaveSystem.TrackF2.transRep_wave`](Vendor/Whole/Dec30/WaveSystem/TrackF2/TransRep.lean), `inRep_inData`, `outRep_inData`). Built from the cusp waves alone, its Lax–Phillips system has as eigenvalues exactly
+  `ρ/2 − ½`, one for each nontrivial zero `ρ` of `ζ`, so the Riemann hypothesis is the statement that every mode dies at the one rate `e^{−τ/4}`
+  ([`RH.WaveSystem.surface_isEigen_iff_zeta`](Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean), `surface_rh_iff_vertical`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
+  Every tone sits at half the inner-horizon depth of the Kerr hole of the photon's rung, and the lattice generator's resonances are the same tones moved by `½`
+  ([`RH.WaveSystem.surface_spectrum_inner_depth`](Vendor/Whole/Dec30/WaveSystem/Wired.lean), `surface_isEigen_iff_res`). The even cusp part splits into finite-dimensional eigenspaces of smooth even functions,
+  each holding an even Hecke–Maaß wave that does not let its mass escape up the cusp ([`RH.WaveSystem.TrackJ1.cusp_eigenspaces_dense`](Vendor/Whole/Dec30/WaveSystem/TrackJ1/Spectral.lean),
+  [`RH.WaveSystem.TrackK2.evenWave_of_eigenvalue`](Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean)); and **they are infinitely many: the even cusp forms span a space of dimension at least
+  `c T² − C T log T` below `T`, Selberg's count, proved here**, and **even Hecke–Maaß waves exist, with no hypothesis** ([`RH.WaveSystem.TrackL4.even_cusp_count`](Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean), `cusp_infinite`,
+  [`RH.WaveSystem.Bump.even_waves`](Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean)). The 167 network with Serre's ray as its
+  horn has the same theorem, its tones exactly the zeros of its echo inside the disc ([`RH.WaveSystem.TrackJ2.modularSpectrum_167`](Vendor/Whole/Dec30/WaveSystem/TrackJ2/Spectrum167.lean)).
+- **Jacquet–Langlands for the supersingular networks**: at every prime level `p` and every prime `ℓ ≠ p`, each eigenvalue of the network's Hecke step on
+  a vector of sum zero is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` ([`RH.Physics.brandt_hecke_exact_every_level`](Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean)); and it is `α + ᾱ` with `|α| = √ℓ`, `α`
+  a root of an integer polynomial that a Frobenius at `ℓ` satisfies on torsion of `J₀(p)` (`frobenius_trace_every_level`). On Anthropic's Fermat
+  library. At 167 the match is one to one: fourteen patterns on the fifteen curves are the fourteen cusp forms, at every prime but 167 at once ([`RH.JL167.jl167_joint`](Vendor/Whole/Dec31/JL167/AllPrimes.lean)).
+- **An elliptic curve of prime conductor as one eigenvector at every prime.** Let `dim S₂(Γ₀(p)) = 1`, as at `p = 11, 17, 19`, and let `E/ℚ` have conductor `p`. One vector of sum zero on the supersingular points in characteristic `p` is an eigenvector of the Hecke step at every prime `ℓ ≠ p`, with eigenvalue
+  `ℓ + 1 − #E(𝔽_ℓ)` ([`RH.CurveFluid.curve_speeds`](Vendor/Whole/Jan01/CurveFluid/Eigen.lean), `speeds_eleven`, `speeds_seventeen`, `speeds_nineteen`), from Jacquet–Langlands on these networks and OpenAI's modularity. In the kinetic model on the network, with these speeds, the viscosity at `ℓ` is a constant times `(ℓ + 1)/#E(𝔽_ℓ)` (`curve_fluid`).
+
+*Classical theorems*
+
+- **Eichler's trace formula at prime level.** For every prime `p ≥ 5` and every `m ≥ 1`, the returning steps of size `m` on the network of level `p`, each curve weighed by its symmetries, number `Σ H_p(4m − s²)` over the whole `s` with `s² ≤ 4m`: a count on a network, and a sum of class numbers ([`RH.EichlerTrace.eichler_trace_formula`](Vendor/Whole/Jan01/EichlerTrace/Assembly.lean), no hypothesis).
+  So the trace of the step at every prime, and of its square, is known without the network (`brandt_trace`, `brandt_trace_sq`), and so is the number of curves (`card_classSet`). On the way: Eichler's embedding theorem for every quadratic order, and his mass formula. On Anthropic's Fermat library.
+
+**The joins**
+
+- **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
+  and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
+  its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
+  the critical line for `ζ`. Proved on it:
+  - the supersingular networks spread out by Serre's law at every prime `ℓ`, and obey Ramanujan's bound at every prime level
+   ([`RH.PastExtremal.EntryMult.serreMoments_supersingular`](Vendor/Whole/Dec27/PastExtremal/EntryMult.lean), [`RH.PastExtremal.every_level_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean));
+  - one root for both targets: every state above the vacuum is past extremal, which is Ramanujan's bound for the waves and the mass gap for the
+   lattice ([`RH.PastExtremal.rp_iff_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean), `uniformGap_iff_root`);
+  - the rank of an elliptic curve over ℚ is read off the densities at the primes: their product vanishes at the centre to order `rank + 1`, and the
+   ground state of all of them is at `σ = ½` ([`RH.DensityFabric.curve_density_product`](Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean), `ground_state_at_critical_line`).
+- **One root for the two targets.** Ask that no state of a step other than its vacuum have two horizons. For the networks of curves that is proved.
+  For the waves it is Ramanujan's bound, and in its strict form for the lattice it is the mass gap (`rp_iff_root`, `uniformGap_iff_root`).
+  [Networks and waves](docs/record/networks-and-waves.md)
+- **Every tone of a supersingular network is a universe.** At every odd prime level, each eigenvalue `λ` of the step at 2 on a vector of sum zero is a radiation universe of Boyle and Turok with `K = λ/√2`. Ramanujan's bound, `K² ≤ 4`, says that it never turns back. The eigenvalue 3 of the constant vector has `K > 2`, and its universe recollapses. [`modes_are_twisted_universes`](Vendor/Whole/Dec31/OneLoop/UniverseTransfer.lean), [`photon_recollapses`](Vendor/Whole/Dec31/OneLoop/UniverseTransfer.lean)
+- **Hurwitz quaternions and modular forms of level 2.** For every `n ≥ 1`, the sum of the character of `Symⁿ` over the Hurwitz quaternions of norm `m` is 24 times the sum of the `m`-th coefficients of the normalised eigenforms of weight `n + 2` on `Γ₀(2)`. [`eichler_link`](Vendor/Whole/Dec25/EichlerLink/Link.lean)
+
+**Physics**
+
+- **Bell's inequality on the network at 167.** Two copies of the golden plane `ker(B² + B − I)` of its step at 2 carry two spins ½ and their entangled state. The CHSH value there is `2√2`, the most that quantum mechanics allows. [`chsh_golden`](Vendor/Whole/Jan01/ThesisCh11/Bell.lean)
+
+### Primes and the zeta function
+
+What the proved Riemann hypotheses give, the other forms of the statement, pairs of primes. [The record](docs/record/primes-and-zeta.md)
+
+**Math**
+
+*Conjectures that are theorems here*
+
+- **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+  ([`RH.PrimesInAP.psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean)); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` ([`RH.NFExplicit.psiBoundK_all`](Vendor/Whole/Dec26/NFExplicit/RieszVonKoch.lean)); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
+  ([`RH.CurveExplicit.curve_trace_sum_bound`](Vendor/Whole/Dec26/CurveExplicit/CurvePrimeSum.lean)); Mills' theorem, with Mills' constant ([`RH.FormalConjectures.mills_exists`](Vendor/Whole/Dec29/FormalConjectures/Mills.lean), `mills_exists_least`); and
+  Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
+  (`Vendor/Whole/Dec29/FormalConjectures/`).
+
+*This project's own*
+
+- **The parity barrier of the twin prime problem is the parity of a rank.** Over `𝔽_q[t]` the parity input is a theorem in degree 2: for every `h ≠ 0` the monic
+  quadratics have `Σ μ(f) μ(f + h) = −q`, two-point Chowla ([`RH.TwinPrime.chowla_quadratic`](Vendor/Whole/Dec30/TwinPrime/ParityInput.lean)). Over `ℚ`, `μ(n) μ(n + 2)` is exactly the product of the local signs
+  at the nodes of the twin Frey curve `y² = x(x − n)(x + 2)`, one for each prime of `n(n + 2)` ([`RH.FreyChain.twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean)), and the sign of that curve's
+  `L`-function is `(−1)^rank`, by OpenAI's modularity and weakBSD ([`RH.FreyChain.twinFrey_sign`](Vendor/Whole/Dec30/FreyChain/TwinFrey.lean)). With the local root numbers, whose sign at each node is the Atkin–Lehner relation
+  proved in OpenAI's modularity (`OAI.NumberTheory.RankCircuits.XL.DL.euler`, compiled here) and whose product over the level with the factor at 2 is a named
+  statement checked with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
+  ([`RH.FreyChain.twin_parity_rank`](Vendor/Whole/Dec30/FreyChain/Chain.lean), `twinParityZ_iff_ranks`). The tree's Frey stitch builds the same curve, `freyAB n 2`, the sheet-swap quotient at `−2/n`,
+  and its two Fricke signs at the twin level agree ([`RH.TwinPrime.twinFrey_sheet`](Vendor/Whole/Dec30/TwinPrime/TwinFrey.lean), `two_fricke_signs` with [`RH.FreyChain.chi8_mul_chi8'`](Vendor/Whole/Dec30/FreyChain/Chain.lean)). At a twin prime pair `p`, `p + 2` the parity is forced: `(−1)^rank E_p(ℚ) = −(−2/p)`,
+  fixed by `p mod 8` ([`RH.TwinPrime.twin_prime_rank_parity`](Vendor/Whole/Dec30/TwinPrime/TwinForced.lean)). The average of
+  those signs is zero on OpenAI's two-point Chowla theorem, which is not compiled here ([`RH.TwinParity.twinParityZ`](Vendor/Whole/Jan01/TwinParity/Close.lean)).
+
+*Classical theorems*
+
+- **For every number field `K`, the completed Dedekind zeta function** has Hecke's functional equation, from Alpöge's proof
+  ([`RH.InputJoins.DedekindFE.completedDedekind_one_sub`](Vendor/Whole/Dec25/InputJoins/DedekindFE.lean)); on it, the explicit formula of `ζ_K` and Weil's positivity at every level
+  (`explicit_formula_field`, `weil_nonneg_field`).
+- **Every Jensen polynomial of `Ξ` has only real zeros**, Pólya's form of the Riemann hypothesis, from OpenAI's proof
+  ([`RH.JensenHyperbolic.jensen_hyperbolic`](Vendor/Whole/Dec24/JensenHyperbolic/Polya.lean)). De Bruijn's strip theorem of 1950: if the zeros of `H_{t₀}` lie in `|Im z| ≤ δ`, then `H_t` has only
+  real zeros for `t ≥ t₀ + δ²/2` ([`RH.DeBruijnStrip.deBruijnStrip`](Vendor/Whole/Dec24/DeBruijnStrip/StripTheorem.lean)). With the Riemann hypothesis every zero of `H_t` is real for `t ≥ 0`, and
+  for every `t < 0` some zero is not, by Rodgers and Tao's theorem, ported from Prove2me ([`RH.HeatPull.landed`](Vendor/Whole/Dec30/HeatPull/HeatPull.lean), `no_margin`).
+- **Two-point Chowla over `𝔽_q[t]` in every degree.** For odd `q ≥ 256n²`, `n ≥ 2` and every shift `h ≠ 0` of degree below `n`, `|Σ μ(f) μ(f + h)| ≤ 32n(⌊√q⌋ + 1)q^{n−1} + 24n²q^{n−1}` over the monic `f` of degree `n` ([`RH.ChowlaAll.chowla_two_point`](Vendor/Whole/Jan01/ChowlaAll/Chowla.lean)): Carmon and Rudnick's theorem with other constants. Over `ℤ` it is a theorem of OpenAI's, cited and not compiled here.
+
+**The joins**
+
+- **The twin prime parity is a mean over the epochs of a closed universe.** `μ(m² − 1)` averages to zero exactly when the rank signs of the billiard's epochs at `u = n/2` do. † Uses the classical formula for local root numbers. [`twinParityZ_iff_epochs`](Vendor/Whole/Dec31/SpinningTop/TwinEpochs.lean)
+- **An echo of period `log p` and the Euler factor.** On a ray where each period `L` multiplies the remaining affine time by `e^{−kL}`, as in the self-similar echoes of vacuum gravitational collapse, the remaining length is one period times `(1 − e^{−kL})⁻¹`. At `L = log p` this is the Euler factor `(1 − p^{−k})⁻¹`. [`echo_is_prime`](Vendor/Whole/Jan01/IslandJoins/EchoFactor.lean)
+
+**Physics**
+
+- **Thermal states.** A clock with given energies has one equilibrium state at most. For the energies `log n` it exists exactly for `β > 1`, with partition function `ζ(β)`. [`kms_iff`](Vendor/Whole/Dec31/ThermalFlow/Thermal.lean), [`primes_kms`](Vendor/Whole/Dec31/ThermalFlow/Levels.lean)
+
+### Elliptic curves, abc and the arithmetic theorems
+
+Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. [The record](docs/record/arithmetic.md)
+
+**Math**
+
+*Conjectures that are theorems here*
+
+- **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
+  ([`RH.CongruentNumber.isCongruent_of_mod_eight`](Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean)), and a positive `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`
+  ([`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`](Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean)), the direction that needed Birch and Swinnerton-Dyer included; in each class `1, 2, 3 mod 8`
+  an infinite family is not congruent, every prime `p ≡ 3 mod 8` among them ([`RH.CongruentNumber.not_isCongruent_prime`](Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean)). The congruent number problem
+  is one of the oldest in number theory. Stephens (1975) showed that the first statement follows from Birch and Swinnerton-Dyer; with OpenAI's proof
+  of its rank statement compiled in the same build, both hold outright.
+- **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
+  ([`RH.DensityFunctional.sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean)); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
+  Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications ([`RH.FourRows.szpiro_of_abc`](Vendor/Whole/Dec24/FourRows/FourRows.lean), `hall_of_abc`,
+  `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
+  `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
+  ([`RH.CurveZeta.zeros_on_lines`](Vendor/Whole/Dec25/CurveZeta/HasseWeil.lean), `pole_one`, `pole_two`).
+  One constant `C` bounds the integral points of every curve `y² = x³ + Ax + B` with no prime `p` such that `p⁴ ∣ A` and `p⁶ ∣ B`: at most
+  `C^{1 + rank}`, from OpenAI's abc and Alpöge's projects 05 and 10, and at most `C^{1 + r}` with `r` the order of `L(E, s)` at `s = 1`, with OpenAI's
+  rank statement ([`RH.FourRows.integralPoints_le_of_abc`](Vendor/Whole/Dec24/FourRows/FourRows.lean), [`RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`](Vendor/Whole/Dec25/InputJoins/MordellWeilInputOrder.lean)).
+  Strong BSD: `L(E, s)` has an entire continuation whose order at `1` is the rank and whose leading coefficient there is not zero, with no hypothesis
+  ([`RH.FiveProved.strongBSD_order_clause`](Vendor/Whole/Dec30/FiveProved/StrongBSDOrder.lean)); the value of that coefficient, `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, is proved: OpenAI's `strong_bsd`, accepted by the comparator, whose source is now in the
+  tree (`Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`) and is cited here as [`RH.StrongBSD.StrongBSD`](Vendor/Whole/Dec29/StrongBSD/Statement.lean): everything resting on it is proved.
+
+*This project's own*
+
+- **abc over the imaginary quadratic fields, by a second proof.** For every `ε > 0` there is one `A` such that
+  `ht x ≤ (1 + ε) logarithmicRadical x + A (1 + log |disc F|)^201` for every imaginary quadratic field `F` and every `x ≠ 0, 1` in it
+  ([`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean)), and the same over every field with one infinite place (`relativeAbc_onePlace_201`). OpenAI's
+  method for ℚ is rebuilt here over the integers of the field, with no hypothesis, independently of Alpöge's proof. Szpiro's inequality for the Frey
+  curve of every coprime `A + B = C` has an explicit constant: `log |Δ| ≤ (6 + ε) Σ_{p ∣ ABC} log p + log K` with `K = 16 · cutoff(ε/6)⁶`, from
+  OpenAI's effective abc ([`RH.AbcEffective.frey_szpiro_legs_effective`](Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean)).
+- **`τ`'s tower over every `𝔽_{pⁿ}`** (Ihara's theorem): `Σ_{(A,B) ∈ 𝔽_{pⁿ}²} h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)` with
+  `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹`, at every prime `p ≥ 5`, from point counts and class numbers alone: Popa and Zagier's tiling at every level
+  gives Kronecker–Hurwitz and Eichler–Selberg for `τ(n)` at every `n`, the Hurwitz relation `H(p²N) + (−N/p)H(N) + pH(N/p²) = (p + 1)H(N)`
+  moves the supersingular traces down two levels, and Deuring's count is exact over every `𝔽_q` ([`RH.TowerShape.towerLefschetz`](Vendor/Whole/Dec29/TowerShape/Proved.lean), `towerShape`,
+  [`RH.EichlerSelbergLevel.tau_level`](Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean), `classSum_zero_level`, [`RH.HurwitzP2.hurwitzH_p2`](Vendor/Whole/Dec29/HurwitzP2/Relation.lean)).
+
+*Classical theorems*
+
+- **Deuring's theorem at every prime `p`**: over an algebraic closure of `𝔽_p`, the endomorphism ring of every supersingular elliptic curve is a maximal
+  order of a definite quaternion algebra ramified exactly at `p`; on Anthropic's Fermat library ([`RH.FltInputs.OggShtuka.deuringEnd_every_prime`](Vendor/Whole/Dec23/FltInputs/Applied.lean)).
+- **Ogg's theorem**: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster ([`RH.OggTheorem.ogg`](Vendor/Whole/Dec24/OggTheorem/OggJoins.lean)).
+
+**The joins**
+
+- **Frobenius as a Lorentz transformation.** For a Frobenius eigenvalue `α = √p e^{iθ}` of an elliptic curve over `𝔽_p`, `diag(α, α⁻¹)` acts on Minkowski space as a boost of rapidity `log p` and a rotation by `2θ`. [`curve_moves`](Vendor/Whole/Jan01/LightVortex/FourSpace.lean)
+- **Frobenius as a Kerr horizon.** For every elliptic curve over `𝔽_p` there is a Kerr metric whose horizon flow, for the time `log p/κ`, is that Lorentz transformation. Its shape is `(a/M)² = (2θ)²/(log² p + (2θ)²)`. The time is put in. [`curve_kerr`](Vendor/Whole/Jan01/LightVortex/FourJoins.lean), [`kerr_shape`](Vendor/Whole/Jan01/LightVortex/FourJoins.lean)
+- **The tennis racket theorem and Frobenius.** The free motion of a rigid body with integer moments of inertia `a < b < c` lies on an elliptic curve. There is an `N`, depending only on `a`, `b`, `c`, such that at every prime `ℓ ≡ −1 (mod 4N)` not dividing the angular velocity, the sign of Frobenius on the curve of a steady rotation is `+1` about the middle axis, the unstable one, and `−1` about the other two. For a body in general motion, `ℓ + 1 − a_ℓ = 4(M − a cos θ)` in the Kerr metric with `M = (ℓ + 1)/4`, `a = √ℓ/2`, whose horizons are at `ℓ/2` and `½`. [`frobenius_reads_stability`](Vendor/Whole/Dec31/SpinningTop/Primes.lean), [`handle_is_kerr`](Vendor/Whole/Dec31/SpinningTop/HandleKerr.lean)
+- **A rank for every rational epoch of the billiard.** The epoch `u` of the BKL map has the curve `y² = x(x − 1)(x + u)`. For rational `u ≠ 0, −1`, the order of vanishing of its `L`-function at 1 is its rank. [`epoch_order_eq_rank`](Vendor/Whole/Dec25/PictureJoins/EpochCurve.lean)
+- **Lehmer's conjecture as flatness.** Give `Δ` at the prime `p` the universe of Boyle and Turok with `K = τ(p)/p^{11/2}`, where `K = 3κ/√(λr)` measures the spatial curvature. It is spatially flat exactly when `τ(p) = 0`, so Lehmer's conjecture says that none is flat. None is for `p < 3.96 × 10¹⁴`. [`lehmer_iff_never_flat`](Vendor/Whole/Jan01/DeltaUniverse/Flat.lean)
+
+**Physics**
+
+- **A spinning body held by a partner.** Alone, a rigid body does not stay in rotation about its middle axis. Coupled to a partner held in a fast enough steady rotation, it does, for all time and in the full nonlinear motion. [`racket_in_field_stable`](Vendor/Whole/Dec31/SpinningTop/CasimirStability.lean)
+
+### Hodge classes, Frobenius and purity
+
+The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `GL_n`. [The record](docs/record/hodge-and-frobenius.md)
+
+**Math**
+
+*This project's own*
+
+- **One space for the primes and the zeros.** Complete the test functions of the line of `ℤ` for Weil's form. Then the form is a squared length, translation is a unitary flow, and its eigenvalues are exactly the zeros of `ζ`. The same length is a sum over the zeros and a sum over the returns of the line to the loops of the primes ([`RH.MeetIntegers.one_space_both`](Vendor/Whole/Dec31/MeetIntegers/Both.lean)).
+  Every Dirichlet `L`-function has such a space, and at each level one flow holds them all ([`RH.MeetIntegers.LevelSpace.joint_eigen_iff`](Vendor/Whole/Dec31/MeetIntegers/LevelSpace.lean)). It is built with the proved Riemann hypothesis and does not prove it again. [See it](https://latticedefect.github.io/unified-field-lean/themap.html).
+
+*Classical theorems*
+
+- **Deligne's bound** `|τ(p)| ≤ 2p^{11/2}` at every prime, in two proved halves joined at the tower identity: Weil II on the surface
+  `{4A³ + 27B² ≠ 0}` for the weight-0 `Sym¹⁰` of the universal curve's monodromy puts the one eigenvalue that could break the bound in odd
+  cohomology, where it is at most `p^{13/2}` ([`RH.RamanujanTau.deligneBound_of_towerLefschetz`](Vendor/Whole/Dec29/RamanujanTau/Deligne.lean), on AxiomMath's Weil II), and the tower is the
+  theorem above. The two halves cannot yet share one Lean environment: the AxiomWeil port and the grh-compact and FLT files define twenty of
+  the same names. Each step is recomputed on [the τ page](https://latticedefect.github.io/unified-field-lean/tau.html).
+- **The Riemann hypothesis for every smooth proper geometrically irreducible variety over a finite field**, in every dimension, and Lang–Weil with
+  the Betti numbers as its constant, from AxiomMath's Weil conjectures ([`RH.WeilRH.riemannHypothesis`](Vendor/Whole/Dec29/WeilRH/WeilRH.lean), `langWeil`).
+
+**The joins**
+
+- **The primes of `ℚ(√−7)` fill SU(3).** On constantterm/gln's theorems and Loeffler's published form: through that form of weight (3, 3) their eigenvalues are spread like those of a random matrix of SU(3), and with Wilson's weight they sample its plaquette at every coupling ([`RH.SU3Form.loeffler_image`](Vendor/Whole/Dec31/SU3Form/Full.lean), `loeffler_wilson`).
+- **Hecke–Maass forms sample a lattice gauge law.** The Frobenius angles of any odd Hecke–Maass form, weighted by Wilson's weight, converge to the one-link law of SU(2) at every coupling. † [`wilson_of_wave`](Vendor/Whole/Dec29/GLnGalois/LatticeParameter.lean)
+
+**Physics**
+
+- **Wilson's area law for SU(2) in two dimensions, from Hecke eigenvalues.** Averaged over the primes with Wilson's weight, the eigenvalues of distinct Hecke–Maass forms give the area law at every coupling. † On constantterm/gln's theorems. [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean)
+
+### The step and the shtuka over ℚ
+
+The one object: a lattice changed at a prime, its quadratic, its charge, and one object over all places. [The record](docs/record/the-step.md)
+
+**Math**
+
+- **Shtukas over `ℚ`.** A candidate definition, satisfied at ranks 2, 4 and 8 by `ℤ²`, `D₄` and `E₈`. [`doubling_run`](Vendor/Whole/Dec15/HurwitzShtuka/HurwitzShtuka.lean)
+
+**The joins**
+
+- **Hecke polynomials and Kerr horizons.** For `λ² ≥ 4q`, the roots of `x² − λx + q` are twice the horizon radii of the Kerr metric with `M = λ/4`, `a = √q/2`. For `λ² ≤ 4q`, Ramanujan's bound, they are complex conjugates. [`hole_frobenius`](Vendor/Whole/Dec13/RhoDelta/Fabric.lean)
+- **Kneser neighbours as boosts.** Two `p`-neighbouring even lattices become one lattice after a hyperbolic plane is added. [`map_nbrIso`](Vendor/Whole/Dec24/D16Rung/Rank18.lean)
+
+**Physics**
+
+- **Gravity as the double copy of electromagnetism, on the step at a prime.** The classical double copy, cited and not proved here, doubles the rapidity. On the step at `q` this takes the eigenvalue `λ` to `λ² − 2q`, which is `T_{q²} − q`. Gravity's step then decays faster than the electromagnetic one, and its gap is at least `(q − 1)²`. [`gravity_eq_hecke`](Vendor/Whole/Dec14/DoubleCopy/DoubleCopy.lean), [`gravity_decays_faster`](Vendor/Whole/Dec14/DoubleCopy/DoubleCopy.lean), [`gravity_gap_ge`](Vendor/Whole/Dec14/DoubleCopy/DoubleCopy.lean)
+
+### Lattices, codes and sphere packing
+
+Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [The record](docs/record/lattices-and-codes.md)
+
+**Math**
+
+*Classical theorems*
+
+- **The even unimodular lattices of rank 8, 16 and 24**: one, two and twenty-four ([`RH.WittEight.mordellRank8`](Vendor/Whole/Dec24/WittEight/Mordell.lean), [`RH.WittSixteen.wittRank16`](Vendor/Whole/Dec24/WittSixteen/Witt.lean),
+  [`RH.NiemeierClasses.niemeier`](Vendor/Whole/Dec24/NiemeierClasses/NiemeierTheorem.lean)); the Leech lattice's 196560 shortest vectors in their three shapes ([`RH.LeechLattice.leechMin_ncard`](Vendor/Whole/Dec14/LeechLattice/LeechLattice.lean)); Reed–Muller
+  duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code ([`RH.CodeDescent.rm_dual`](Vendor/Whole/Dec14/CodeDescent/CodeDescent.lean), `rm_minWeight`,
+  [`RH.Turyn.golay_from_tensor`](Vendor/Whole/Dec14/Turyn/Turyn.lean)).
+- **Hermite's bounds in dimensions 8 and 24**, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
+  `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
+  lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
+  Math Inc's packing proofs ([`RH.HermiteJoin.hermite_eight`](Vendor/Whole/Dec30/HermiteJoin/Hermite.lean), `hermite_twentyFour`, `e8_extremal_iff`, `min_two_iff_leech`, `optimal_centers_lattice`).
+- **Binary codes below the McEliece–Rodemich–Rumsey–Welch bound, and kissing numbers below `2^(0.39661 n)`, from OpenAI's proof, compiled whole.** For every
+  `0 < δ < ½` the rate of binary codes of relative distance `δ` is strictly below the linear-programming bound of 1977
+  (`MetricCodes.Johnson.main_binary_theorem`), and for all large `n` the kissing number in dimension `n` is at most `2^(0.39661 n)`, below Kabatiansky and
+  Levenshtein's exponent of 1978 (`MetricCodes.Spherical.HigherHierarchy.NumericalMaximum.eventually_kissingNumber_lt_published`). OpenAI's *Ten Advances*
+  (2026), ported to this pin: 12 modules, 5,283 theorems, no `sorry`. [Its page](https://latticedefect.github.io/unified-field-lean/codebound.html).
+- **`E₈` from the seven-colouring of the hexagonal tiling.** The colours that meet at the corners are the squares modulo 7 and their shifts. With a parity digit they span the code whose lattice is `E₈`. [`corners_give_e8`](Vendor/Whole/Jan01/PlaneSeven/Joins.lean)
+
+**The joins**
+
+- **Even self-dual lattices as families of black holes.** At every prime `p`, the number of `p`-neighbours of an even self-dual lattice of dimension `n` is the trace of Frobenius on a Galois representation. Its eigenvalues pair off as the two horizon radii of rotating black holes: `n/2` of them, one extremal and the rest below extremality. The number below extremality, `n/2 − 1`, is the number of rotation planes of a Myers–Perry black hole in `n` dimensions. [`global_holes`](Vendor/Whole/Dec18/TurokCmHartnollMp/GlobalHoles.lean) in dimension 8, [`ladder_holes`](Vendor/Whole/Dec18/TurokCmHartnollMp/LadderHoles.lean) in 16, 24 and 32, [`spin_vertex_myersPerry`](Vendor/Whole/Dec24/PlaneJoins/CascadeSpins.lean)
+- **Four dimensions as a shadow.** Minkowski space in the ten dimensions of `E₈ ⊕ U`: one light ray in it determines every continuous function on the ten-torus, distinct lattice points have distinct shadows, and nonzero null lattice vectors have timelike ones. Of the null vectors that meet a fixed one once, `240(n³ + 1)` have energy `n` exactly if `n` is prime, and their shadows are as many. An even self-dual lattice of dimension ten with one time direction and a null vector is this one. [`the_shadow`](Vendor/Whole/Jan01/LightVortex/Shadow.lean), [`prime_iff_shell`](Vendor/Whole/Jan01/LightVortex/Shadow.lean), [`shadow_euler`](Vendor/Whole/Jan01/LightVortex/Shadow.lean), [`shadows_count_primes`](Vendor/Whole/Jan01/LightVortex/TimeCount.lean), [`forced_shadow`](Vendor/Whole/Jan01/LightVortex/Forced.lean)
+- **The eight lengths of `E₈`.** On the Coxeter plane, the 240 roots project to eight lengths, thirty roots each, and the second is `φ` times the first. These are the mass ratios of Zamolodchikov's `E₈` field theory, a result cited and not proved here; the first two were observed in a magnet with the ratio `φ` (Coldea and others, 2010). [`e8_masses`](Vendor/Whole/Jan01/LightVortex/Masses.lean), [`golden_mass`](Vendor/Whole/Jan01/LightVortex/Masses.lean)
+
+**Physics**
+
+- **Mass on the shadow.** A null vector of `E₈ ⊕ U` has a timelike shadow in the four-dimensional subspace, whose interval is the squared length of the part of the vector outside it. The squared mass `M²` and the energy `t` of the shadow satisfy `κ ≤ t⁴ (M²/3)³` with one `κ > 0`, so below any energy there is a least mass. Among subspaces of this kind, only the four-dimensional one has both gravitational waves and a unique vacuum. [`shade_split`](Vendor/Whole/Jan01/LightVortex/Shadow.lean), [`mass_costs_energy`](Vendor/Whole/Jan01/LightVortex/ChargeNorm.lean), [`least_mass`](Vendor/Whole/Jan01/LightVortex/ChargeNorm.lean), [`leaf_dimension`](Vendor/Whole/Jan01/LightVortex/Leaf.lean)
+
+### Positive geometry
+
+The amplituhedron, the cosmohedron, the positive Grassmannian. [The record](docs/record/positive-geometry.md)
+
+**Math**
+
+- **The cluster algebra of the Grassmannian `Gr(3, 8)` is of type `E₈`.** Six mutations take its rectangle seed to one whose Cartan companion is the Cartan matrix of `E₈`. [`gr38_typeE8`](Vendor/Whole/Dec26/GrassmannCluster/GrassmannE8.lean)
+
+**The joins**
+
+- **The amplituhedron's sign flips and the perfect codes.** The flips of every word of 8 signs are one Hamming codeword with at most one flip changed, in exactly one way. For 24 signs they are one Golay codeword with at most three changed. [`eight_signs`](Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean), [`twentyfour_signs`](Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean)
+
+**Physics**
+
+- **The amplituhedron and the cosmohedron.** At `m = 4` every generic point of the amplituhedron has exactly `k` sign flips, and the faces of the cosmohedron are the nested subdivisions of a polygon. [`flips_four`](Vendor/Whole/Dec28/ArkaniHamed/FlipCount.lean), [`cosmohedron_faces`](Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean)
+
+### The Collatz map
+
+Loops and escaping orbits. The conjecture is open in both halves. [The record](docs/record/collatz.md)
+
+**Math**
+
+- **The Collatz map** has no cycle with one or two runs of odd steps except the trivial one: theorems of Steiner and Simons. [`steiner`](Vendor/Whole/Dec27/Collatz/OneRunSteiner.lean), [`tworun_simons`](Vendor/Whole/Dec27/Collatz/TwoRunSimons.lean)
+
+**The joins**
+
+- **A Collatz cycle is a closed orbit of the billiard.** Read its odd and even steps as the two shears of the modular group, and a cycle of `K` steps, `m` of them odd, is a closed orbit of the BKL billiard. As a knot in the three-sphere it links the trefoil `2m − K` times. [`collatz_cycle_link`](Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean), [`collatz_cycle_ghys`](Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean)
+
+**Physics**
+
+- **Ghys's theorem for the BKL billiard.** A closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its era lengths. [`ghys`](Vendor/Whole/Dec29/GhysLink/Ghys.lean)
+
+### Dirac's operator, the electron, the strength of light
+
+Dirac's matrices on the golden plane at 167, masses, colour.
+
+**Math**
+
+*Matter*
 
 - **The mathematics of the thesis: one network at 167, and `E₈`.** `α⁻¹` is derived from the table of the network, the unique fixed point `137.0359990839999978500…` ([`RH.AlphaNetwork.alpha_from_network`](Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean)); which invariant stands at which corner is open. The turns of the octonions that hold one unit still are exactly `su(3)` ([`RH.ThesisCh8.Sept.stab_eq_su3`](Vendor/Whole/Dec31/ThesisCh8/Su3Stab.lean)).
   `E₈`'s 240 roots hold one family of the Standard Model, each member once with its charges, three times over ([`RH.ThesisCh8.gen16_roots`](Vendor/Whole/Dec30/ThesisCh8/Generations.lean), `one_generation`), and a quark's charge must come in thirds, because `E₈` is family, colour, left and right glued by one code ([`RH.FourColours.matter_glue`](Vendor/Whole/Jan01/FourColours/Frame.lean), `charge_forced`). The nearest-neighbour hop on the face-centred cubic lattice is Dirac's operator ([`RH.ThesisDirac.hop_is_dirac`](Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean)), and the lattice Laplacian differs from the continuum's by `O(a²)` ([`RH.ThesisCh10.Continuum.symbol_rate`](Vendor/Whole/Dec31/ThesisCh10/Continuum.lean)). That nature is built on these is the thesis's reading. No particle's mass is derived yet.
+
+**The joins**
+
+- **The electron's constants around a hole and modular forms of odd weight.** Separate Dirac's equation around a hole without spin. The constants that occur for bounded solutions are, up to sign, the exponents at infinity of the holomorphic forms of odd weight. [`electron_values_eq_exponents`](Vendor/Whole/Dec31/CarterHecke/CarterHecke.lean)
+
+**Physics**
+
+*Matter*
+
 - **Schrödinger's equation from hopping on the face-centred cubic lattice, with the error.** Let `ψ` be a `C⁴` solution of `i ∂_t ψ = −(1/2m) ∇²ψ + Vψ` in a periodic box, `V` any real potential, which may depend on time. A particle that hops between
   the twelve nearest neighbours on `n³` points, in the same potential and from the same start, stays within `C t/n²` of `ψ` in root mean square for `0 ≤ t ≤ T`, with one `C` for every `n` ([`RH.SchrodingerJoin.lattice_follows`](Vendor/Whole/Jan01/SchrodingerJoin/Box.lean)). In all of space, with no potential, a packet `φ` at the spacing `a` stays within
   `|t| a²/(16m) ∫ |k|⁴ |φ|` at every point (`hop_to_schrodinger`). In the box the smooth solution is assumed to exist.
@@ -382,23 +594,25 @@ what we think it means, each kept apart from what is proved under it.
 - **In `E₈`'s coupling the charged leptons have the masses of the down quarks, and measurement says otherwise.** One root of `SO(10)` takes the anti-down quark to the electron and leaves the neutral Higgs fields of the 27 alone. So for all their values the two mass matrices are transposes of each other up to signs, and the six
   charged leptons have the six masses of the down quarks ([`RH.Leptons.electron_is_down`](Vendor/Whole/Jan01/Leptons/Relation.lean), `same_levels`). Of the seven couplings that `SU(3) × SO(10)` allows, all the masses agree for every Higgs value exactly when two have the same size (`agree_iff`), and the product of the six always agrees (`product_stays`). Measured masses do not
   agree, so these Higgs fields alone do not give them. Of the fifteen neutral leptons at least three stay massless for all Higgs values (`three_massless`), while at least two of nature's three neutrinos have mass.
+- **Dirac's and Maxwell's equations from one action.** On a four-dimensional lattice whose sites have 24 neighbours, take the electron's hopping term and a cost for the phase round each triangle. The action is stationary in the electron field exactly when Dirac's equation holds, and in the phases exactly when Maxwell's equation holds with the electron's current as its source. Charge is therefore conserved. As the spacing tends to zero the second becomes `∂_ν F_μν = j_μ`, up to the coupling. A classical charge in the same potential obeys the Lorentz force, and two charges obey Coulomb's law. The coupling is put in. [`dirac_of_action`](Vendor/Whole/Jan01/OneLagrangian/Action.lean), [`maxwell_of_action`](Vendor/Whole/Jan01/OneLagrangian/Action.lean), [`maxwell`](Vendor/Whole/Jan01/OneLagrangian/Limit.lean), [`lorentz`](Vendor/Whole/Jan01/OneLagrangian/Charge.lean), [`coulomb`](Vendor/Whole/Jan01/OneLagrangian/Alpha.lean)
 
-### Where number theory and physics meet
+### The road to the Riemann hypothesis, October and November
 
-- **Hecke operators from Einstein's equations.** A space-time with two commuting symmetries carries a torus. Its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in time, and the sum of a wave over them is the Hecke
-  operator at `p`. The sum over all covers is the wave times its `L`-function ([`RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean), `wave_cover_sum`).
-- **The black hole of a prime.** Between its horizons a Kerr black hole is such a space-time, and the shape of its torus traces a path on the modular table ([`RH.GravityLaw.KerrTorus.kerr_interior_torus`](Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean)). For the hole whose horizons are in the ratio `p`, the inner end of the
-  path is the degree-`p` cover of the outer end (`inner_horizon_cover_rung`), and the path closes up on a geodesic given by a Pell equation ([`RH.GravityLaw.HoleBilliard.period_eq_arcosh`](Vendor/Whole/Dec24/GravityLaw/HoleBilliard.lean)).
-- **One root for the two targets.** Ask that no state of a step other than its vacuum have two horizons. For the networks of curves that is proved.
-  For the waves it is Ramanujan's bound, and in its strict form for the lattice it is the mass gap (`rp_iff_root`, `uniformGap_iff_root`).
-  [Networks and waves](docs/record/networks-and-waves.md)
-- **A prime is a plaquette of SU(2).** Give the plaquette the square of the prime's weight, with total one: `(1 − 1/q)/det(1 − q^{−1/2}u)²`. Going round the prime `n + 1` times is then an area of `n + 1` plaquettes, in every spin ([`RH.PrimePlaquette.returns_are_area`](Vendor/Whole/Dec31/PrimePlaquette/PrimePlaquette.lean)), so a loop in the plane obeys the area law with string tension
-  `½ log q` for each half unit of spin, and no coupling is matched (`exact_tension`). The prime's own weight has an area law too, with `log(k + 1)` more at spin `k/2` (`return_tension`). The network of degree `q + 1` is the prime with the centre's sign forgotten (`network_is_even_half`). Two dimensions only. [Its page](https://latticedefect.github.io/unified-field-lean/plaquette.html).
-- **The primes of `ℚ(√−7)` fill SU(3).** On constantterm/gln's theorems and Loeffler's published form: through that form of weight (3, 3) their eigenvalues are spread like those of a random matrix of SU(3), and with Wilson's weight they sample its plaquette at every coupling ([`RH.SU3Form.loeffler_image`](Vendor/Whole/Dec31/SU3Form/Full.lean), `loeffler_wilson`).
-- **An answer to a question of Hartnoll and Yang.** The local factors of an odd Hecke wave never glue to one global character
-  ([`RH.BilliardBound.HeckeWave.no_global_character`](Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean)). [Their page](https://latticedefect.github.io/unified-field-lean/hartnoll.html)
-- **For any finite set of primes, a vacuum black hole whose horizon turns at their logarithms.** For distinct primes `p₁, …, pₙ` there is a Myers–Perry metric in `2n + 2` dimensions, a solution of Einstein's vacuum equations, whose `n` horizon angular velocities are `κ log pᵢ`, and whose horizon flow is dense in the torus
-  of its angles, returning near every point at arbitrarily late times ([`RH.LightVortex.height_spacetime`](Vendor/Whole/Jan01/LightVortex/OneClock.lean), no hypothesis). It rests on Kronecker's and Weyl's theorems for any number of rates, proved here (`visits`, `time_mean`).
+The project's own attack on RH, before it was closed in December: the Weil form and its levels, the widening step, Lee–Yang, the Brandt towers, kernel certificates, and what was ruled out. Nothing waits for it, and much of it is used by the subjects above. [Its folders and routes](docs/ARCHITECTURE.md#the-road-to-the-riemann-hypothesis-october-and-november)
+
+**Math**
+
+*Classical theorems*
+
+- **Hardy's theorem**: infinitely many zeros of `ζ` on the critical line ([`RH.Hardy.hardy_zeta`](Theorems/Thm_RH_Hardy_hardy_zeta.lean)).
+
+**The joins**
+
+- **The term of a prime in the Euler product is a Kerr black hole.** In the November explicit formula, the term of `p` at the angle `θ` is `(r₋ − a cos θ)/(M − a cos θ)` for the hole with `M = (p + 1)/4` and `a = √p/2`. [`euler_term_kerr`](Vendor/Whole/Nov16/Bootstrap.lean)
+
+**Physics**
+
+- **The hole of a prime.** The Kerr hole with `M = (p + 1)/4` and `a = √p/2` has its horizons at `p/2` and `½`, in the ratio `p`. [`rung_horizons`](Vendor/Whole/Nov16/Bootstrap.lean)
 
 ## How the project is organised
 
