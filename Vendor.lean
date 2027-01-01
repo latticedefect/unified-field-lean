@@ -16837,3 +16837,4 @@ import Vendor.Whole.Dec31.ShortCounts.ShortCounts
 import Vendor.Whole.Dec31.ExactRipple.Radial
 import Vendor.Whole.Dec31.ExactRipple.Virial
 import Vendor.Whole.Dec31.ExactRipple.Light
+import Vendor.Whole.Dec31.ExactRipple.Transmission

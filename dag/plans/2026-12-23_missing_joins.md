@@ -18991,3 +18991,17 @@ Tom, 2026-12-31: "keep chasing arakelov". The lead came from the gln reading ses
 **The argument.** `fullSubHN L`: the sublattices of finite index of a lattice `L ⊂ ℝⁿ`, with rank `n` and degree `arDeg`, satisfy every axiom of gln's structure. `arDeg_sup_add_inf`: supermodularity holds with equality, `arDeg X + arDeg Y = arDeg (X + Y) + arDeg (X ∩ Y)`, from `[X + Y : X] = [Y : X ∩ Y]`. `arDeg_lt`: torsion, a proper sublattice has strictly smaller degree (index `≥ 2`). gln itself only defines `h0`, `h1` and `step` on the structure and proves nothing about them.
 
 **Not here.** Sublattices of lower rank. That needs the covolume of a rank-`k` lattice (a Gram determinant), which Mathlib's `ZLattice.covolume` lacks, and the inequality `covol (X + Y) covol (X ∩ Y) ≤ covol X covol Y`. Without them the Harder–Narasimhan filtration of a lattice (Stuhler–Grayson) is still open; in equal rank it is trivial.
+
+## 759. Nothing is lost on the way: the lattice passes the ripples on like light, 2026-12-31
+
+Tom: "write it up no energy escapes because its perfect transmission with light". File `Dec31/ExactRipple/Transmission.lean`, `RH.GravityLaw.EinsteinLimit`.
+
+**What was there**, used by name: `Tight`, `start_gap`, `Slow.compare`, `Fw.ripple_light_limit` (755), `Slow.energy_law`, `energy_split`, `exists_slow`, `gowdy_first_law`. And the reading itself: `docs/DERIVATION_CHAIN_CLEAN.md` has light pass through the lattice without resistance, "perfect transmission → m_γ = 0", and a mass as what "creates impedance and traps energy".
+
+**Joined.** **`tight_later`**: for unit states of bounded energy of the lattices, whatever they follow: if no energy has escaped at one time, none has at any later time. **`Fw.transmission`**: so for states that follow a solution, between any two later times the energy of the ripples changes as that of light, `e^(−(t − s))`, and by nothing else.
+
+**What it teaches.** In 755 "no energy escapes" was asked for. Here the evolution is shown to keep it: neither the bonds nor the walls of the table send energy away. A state near a slow curve has at least the bonds of the curve, and both lose twice their bonds, so the state cannot keep energy that the curve has not.
+
+**What is the reading.** "Perfect transmission" is the name for this: what goes in at `s` comes out at `t`, redshifted. The theorem has no wave that meets a wall, no 429 nodes and no mass in it. That energy which does escape is a mass is a guess.
+
+**Not here.** That the states begin with nothing escaped: it stays a condition on the states at one time. That such states with ripples exist.
