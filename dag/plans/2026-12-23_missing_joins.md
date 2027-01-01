@@ -17833,3 +17833,17 @@ Tom, 2026-12-31: "okay waht else the cycles, twin prime colltacz, cirtcuils", th
 **What it teaches.** The sign read off `n mod 32` in §624 was the factor at `2`, and the factor at `2` is `χ₄(n)`: it cancels against the `χ₄(n)` already there. The twin prime parity input is, with nothing left over, that near the bang of the closed universe the epochs `u = n/2` have even and odd rank equally often.
 
 **Not here.** `TwinParityZ` itself (two-point Chowla, open; Tao's 2016 theorem is the logarithmic average). `EpochRootSign` stays named (Deligne's factorisation; Rohrlich's and Rizzo's local values at the additive primes).
+
+## 690. The `L`-functions of every variety, the bad primes included, on OpenAI's Hasse–Weil theorem, 2026-12-31
+
+Tom: "push it conitnue". Folder `Dec31/VarietyZeros/` (`Statement`, `Zeros`), `RH.VarietyZeros`.
+
+**Found first.** `docs/record/open.md`, part 5: "The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's". `RH.WeilDischarge.weilConjectures` has the good primes, over finite fields. `RH.GLnHasseWeil` has constantterm/gln's form, which starts from a pure Galois representation and not from a variety.
+
+**Named.** `Challenges.Hasse.HasseWeil`: OpenAI's theorem (family 389, `openai/math` at `a2bbc6fd79ca`), word for word: for every smooth proper variety of pure dimension over a number field and every degree `m`, factors at all primes, the continuation, the functional equation under `s ↦ m + 1 − s`, and the zeros of the completed function on `Re s = (m + 1)/2`. Their proof is not built here.
+
+**Joined.** **`zeros_on_line`**: the same for `L` itself, every zero with `Re s > m/2`, because there the factors at infinity have no zero or pole (`arch_order`) and the completed function is their product with `L` everywhere. In odd degree the completed function has no pole. **`variety_zeros`**: for every variety.
+
+**Triviality.** The line is theirs; what is proved is that nothing is lost in passing to `L`.
+
+**Not here.** That the tree's `curveL` is the case of an elliptic curve in degree 1: their schemes are functors of points, and no elliptic curve is written as one. The count of points on a singular fibre, whose extra factor `∏ (1 − p^{−s})` stays as in the open list.

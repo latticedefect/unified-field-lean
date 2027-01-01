@@ -16709,3 +16709,4 @@ import Vendor.Whole.Dec31.ThesisCh5.VacuumPrime
 import Vendor.Whole.Dec31.ThesisCh5.FlipOrbits
 import Vendor.Whole.Dec31.ThesisCh5.FrameworkPorts
 import Vendor.Whole.Dec31.ThesisCh5.Axioms
+import Vendor.Whole.Dec31.VarietyZeros.Zeros

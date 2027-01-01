@@ -203,11 +203,10 @@ large `η`.
   (`intake/raw/plans_2026-12-25/rank33_search/NOTES.md`).
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
-- The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts
-  (the nonsingular points of a singular cubic, `pⁿ − a_pⁿ` over `𝔽_{pⁿ}`, would add `∏_{p | N} (1 − p^{−s})`, zeros on
-  `Re s = 0` only). The symmetric powers of `L(E, s)`, whose Riemann hypothesis OpenAI claimed on 19 December without
-  Lean, are not stated; the tree has Langlands' argument that Ramanujan's bound is the trivial bound on every symmetric
-  power (`RH.BilliardBound.ramanujan_iff_symTrivial`).
+- Not open: the `L`-functions of a variety in every degree, with factors at the bad primes. OpenAI proved Hasse–Weil in Lean for every smooth proper variety over a number field (31 December 2026; named
+  here, not built), and the zeros of each `L` with `Re s > m/2` are on `Re s = (m + 1)/2` (`RH.VarietyZeros.variety_zeros`). Left: that `L(E, s)` as the tree defines it is the case of a curve in degree 1;
+  and the count of points on a singular cubic (`pⁿ − a_pⁿ` nonsingular ones over `𝔽_{pⁿ}`) is not the motive's factor: it would add `∏_{p | N} (1 − p^{−s})`, zeros on `Re s = 0` only.
+  The symmetric powers of an elliptic curve have their zeros on the line on constantterm/gln's theorem (`RH.GLnHasseWeil.curve_symPow_zeros`).
 - Schanuel's theorem is proved in OpenAI's Lean (`OAI.NumberTheory.Transcendence.schanuel`). That proof is not compiled here, so in this tree it is a
   named statement (`RH.PhaseIndependence.OAISchanuel`), and three consequences follow from it (`RH.FourRows.schanuel_root`): logarithms of
   algebraic numbers that are independent over ℚ are algebraically independent, and so are `e` and `π`, and `π` with the logarithms of the primes.

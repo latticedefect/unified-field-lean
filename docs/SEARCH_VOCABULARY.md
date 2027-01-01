@@ -552,6 +552,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ## Hodge, Frobenius, purity
 
+### @hasseweil: Hasse–Weil conjecture; L-function of a variety; motivic L-functions; bad primes
+- plain: the function that counts the points of a variety at all primes at once, and where it vanishes
+- names: `HasseWeil` `variety_zeros` `zeros_on_line` `AnalyticLaw` `HasseWeilWithTrueFactors` `HasL` `curve_symPow_zeros` `GLnHasseWeil` `bad primes`
+- where: Dec31/VarietyZeros, Dec31/GLnHasseWeil
+
 ### @weilconj: Weil conjectures; Deligne's Weil II; Lefschetz trace formula; Lang–Weil bound
 - plain: counting points on any shape over a finite field, with the best possible error
 - names: `weilConjectures` `langWeil` `WeilRH` `HasDeligneConclusions` `Lefschetz` `Weil II` `étale cohomology` `exponential sum` `WeilFamily` `purity|isPure`

@@ -321,7 +321,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named)
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named), `VarietyZeros` (Hasse–Weil for every smooth proper variety, named)
 
 ### The step and the shtuka over ℚ
 
