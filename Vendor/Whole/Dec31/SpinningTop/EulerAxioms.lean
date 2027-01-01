@@ -13,6 +13,7 @@ import Vendor.Whole.Dec31.SpinningTop.TwinRule
 import Vendor.Whole.Dec31.SpinningTop.CycleHoles
 import Vendor.Whole.Dec31.SpinningTop.CollatzEpoch
 import Vendor.Whole.Dec31.SpinningTop.QubitHurwitz
+import Vendor.Whole.Dec31.SpinningTop.QubitCircuit
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -183,3 +184,12 @@ import Vendor.Whole.Dec31.SpinningTop.QubitHurwitz
 #print axioms RH.SpinningTop.Qubit.hurwitz_count_is_node
 #print axioms RH.SpinningTop.Qubit.had_eq_circuit
 #print axioms RH.SpinningTop.Qubit.code_is_racket_hadamard
+#print axioms RH.SpinningTop.Qubit.lmat_mulVec
+#print axioms RH.SpinningTop.Qubit.lmat_euler
+#print axioms RH.SpinningTop.Qubit.lmat_omega
+#print axioms RH.SpinningTop.Qubit.orth_dot
+#print axioms RH.SpinningTop.Qubit.gram_turn
+#print axioms RH.SpinningTop.Qubit.circuit_turn
+#print axioms RH.SpinningTop.Qubit.conjW_is_omega
+#print axioms RH.SpinningTop.Qubit.racketTurns_orth
+#print axioms RH.SpinningTop.Qubit.racket_turns_circuits

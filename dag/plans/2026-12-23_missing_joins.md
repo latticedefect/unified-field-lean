@@ -18225,3 +18225,20 @@ Tom: "Converse for mixtures", what join 696 left open. Files `Dec31/MixConverse/
 **Triviality.** Not formal: the mean of non-solutions could have had the mean law. What excludes it is that a quantum state can be cut at no cost where it is not.
 
 **Not here.** Infinite mixtures. That every limit of states of bounded energy is a mixture of metrics: here the limit is given as a finite mixture of `C²` metrics that stay in the table. Fields tested one at a time (`FollowsMix`) as the hypothesis: a state could agree with one metric in one field and with another in another field; whether that can happen was not decided.
+## 711. OpenAI's circuits are turned by the racket's quaternions, 2026-12-31
+
+Tom, 2026-12-31: "look at the circuits", "Join the circuit".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/QubitCircuit.lean`, 9 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `OAI.NumberTheory.RankCircuits.Spectral.Exterior.circuit`, `gram`, `gram_apply`, `PackSlots`, `Ten`, `padding` (OpenAI's circuits of the rank proof, built in the tree under `Ports/OpenaiErh`); `qmk_mul`, `coords`, `omega_cycle`, `conj_axis` (§709).
+
+**The argument.** OpenAI's rank proof builds circuits: for bounds `L` and a target `u`, a family `v` on the slots `Bool ⊕ (ι × ι × (Fin 2 ⊕ Fin 4 ⊕ Fin 4))` containing `u` with `gram v = diag(padding L)`. The two `Fin 4` blocks are Lagrange's four squares (OpenAI's `four`). The rank proof uses them through `Spectral.Pool.doubledCircuit` and `Harp.Pool.Ready.make_circuit`.
+- **Four squares are the quaternion norm.** `lmat a b c d`, left multiplication by `a + b i + c j + d k`, is the quaternion product (`lmat_mulVec`), and `lmatᵀ lmat = (a² + b² + c² + d²)·1` (`lmat_euler`, Euler's identity).
+- **A turn keeps the Gram.** For `gᵀ g = 1`, turning both four-square blocks of every pair by `g` (`turnV`) keeps the Gram (`gram_turn`, from `(g x)·(g y) = x·(gᵀ g y)`, `orth_dot`) and the target (`turnV_target`).
+- **Circuits go to circuits.** So OpenAI's circuit, turned, is again a circuit (`circuit_turn`). The racket's integral turns, the 8 Pauli quaternions on the left and the half-turns and the cycle of the axes by conjugation (`conjW_is_omega`), are orthogonal (`racketTurns_orth`), and each carries every circuit to a circuit (`racket_turns_circuits`).
+- **Why conjugation.** `2ω = 1 + i + j + k` has norm `4` (`lmat_omega`): `ω` does not act on integer blocks on the left, only by conjugation, the permutation of the axes.
+
+**What it teaches.** OpenAI's circuits see a four-square block only through its norm, the quaternion norm. So the racket's quaternions turn them: the Pauli group on the left, the half-turns and the cycle of the axes by conjugation, and target and Gram do not move. The freedom in OpenAI's circuits is the racket's qubit, block by block.
+
+**Not here.** What the rank proof does with the orbit (it uses one circuit). The half-integral Hurwitz units as turns of the blocks (a parity condition the blocks do not carry). Jacobi's count `8σ(n)` of four-square blocks of odd norm `n`.

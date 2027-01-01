@@ -16628,6 +16628,7 @@ import Vendor.Whole.Dec31.SpinningTop.CycleHoles
 import Vendor.Whole.Dec31.SpinningTop.CollatzEpoch
 import Vendor.Whole.Dec31.SpinningTop.QubitAxes
 import Vendor.Whole.Dec31.SpinningTop.QubitHurwitz
+import Vendor.Whole.Dec31.SpinningTop.QubitCircuit
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Dec31.CurvatureGap.Poincare
