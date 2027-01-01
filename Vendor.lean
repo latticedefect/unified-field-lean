@@ -17468,6 +17468,9 @@ import Vendor.Whole.Jan01.ThetaNotEigen.ThetaNotEigen
 import Vendor.Whole.Jan01.ThetaNotEigen.Axioms
 import Vendor.Whole.Jan01.HoleSheet.Sheet
 import Vendor.Whole.Jan01.HoleSheet.Axioms
+import Vendor.Whole.Jan01.HoleNetwork.Network
+import Vendor.Whole.Jan01.HoleNetwork.Trees
+import Vendor.Whole.Jan01.HoleNetwork.Axioms
 import Vendor.Whole.Jan01.InterferenceStitch.Returns
 import Vendor.Whole.Jan01.InterferenceStitch.Satake
 import Vendor.Whole.Jan01.InterferenceStitch.Readout

@@ -29,7 +29,8 @@ dimensions with the spins `r/p^{c−k}` (`glued_axes`).
   `r/p` (`axisSpin_sq_le`), and the size is its only unstable direction. It is never a flat sheet.
 * **`one_warm`, `one_exists`, `one_flattens`, `one_sheet`**: a hole with one spin in `D = 2n + 2 ≥ 6` dimensions is warm at every
   spin, so it has no extremal spin; at any mass it exists at every spin; at fixed mass its horizon becomes thinner than any fraction
-  of its spin; and past a spin it is a sheet with a second unstable direction (`one_fast`).
+  of its spin; and past a spin it is a sheet with a second unstable direction (`one_fast`). The existence and uniqueness of the
+  horizon in odd `D ≥ 7` is `RH.HeckeHoles.mpHigh_exists_unique`.
 * **`kerr_round`**: in four dimensions every warm hole has `b² < r²` and one unstable direction: the opening is its extremal end
   (`kerr_opens_cold`), so it cannot become a sheet.
 * **`kn_round`**: a Kerr–Newman hole, `a² + Q² ≤ M²`, has `a² ≤ r₊²`, with equality only for `Q = 0` and `a² = M²`: the charge keeps

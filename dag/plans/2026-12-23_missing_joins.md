@@ -21969,3 +21969,37 @@ Tom, 1 January: "Do Selberg's ¼", "I thought you had the answer in GLn". `Vendo
 
 **Named.** `SelbergClassical`: of gln's `SelbergBoundClassicalForms` (`Challenge.lean:31131`, a conjunct of `Results.ramanujan_selberg`), the field `real` of `Hyperbolic ℚ` (a nonzero Maass form has `μ ≥ ¼` at each real place, or a discrete-series value `(l/2)(1 − l/2)`, `2 ≤ l ≤ |k|`) and the fields `zero`, `forms` of `Rational N` at every level (the classical Maass forms of level `N` and character `χ` are those Maass forms); fields dropped, so weaker than theirs. Their definitions copied word for word. **Proved.** `selberg_quarter`: every nonzero Maass cusp form of weight 0 on `Γ₀(N)`, every `N ≥ 1` and character (the tree's `RH.GLnWaves.IsMaassForm`), has `λ` real and `λ ≥ ¼`. **Not needed, not kept.** The archimedean route through OpenAI's generalized Ramanujan (`dag/plans/2027-01-01_selberg_quarter_plan.md`, stopped): gln has the result, and gln's `Kind.maass (t : ℝ)` is tempered by type.
 
+
+## 910. The network of the shtuka is its holes: the walk mixes at the photon hole's `a/M`, every other mode is at or past extremality, and the trees are pinned between `(√ℓ ∓ 1)^{2(h−1)}` at every prime level, 2027-01-01
+
+Tom: "wire it up and join it and see where it take us" (after join 898, `RH.HoleSheet`). `Vendor/Whole/Jan01/HoleNetwork/`
+(`Network.lean`, `Trees.lean`), built through the queue, 26 theorems on the standard axioms.
+
+The objects: the `ℓ`-isogeny network of the supersingular classes at a prime level `p` (`YangMills.HalfStepFamily`, Ramanujan's
+bound at every level, `RH.FltInputs.ramanujan_every_level`); its Laplacian `(ℓ + 1) − B`, whose trees are the cusp value
+(`RH.NetworkTrees.sum_treeCount_eq_cuspDet`); the hole of a Hecke eigenvalue `λ`, mass `λ/4`, spin `√ℓ/2`
+(`RH.HeckeHoles.kerrDelta_hole`), the photon's with horizons `ℓ/2`, `1/2` (`photon_hole`).
+
+- **`r_eq_spin_over_mass`**, `kappa_eq`, `one_sub_r_eq`, `four_gap`: the walk's contraction `r = 2√q/(q + 1)` (the tree's
+  `HalfStepFamily.r`, at every level in the transfer operator's definition, `RH.PictureJoins.brandt_hasRatio_every_level`) is the
+  photon hole's `a/M`; `κ = (a/M)²`; the gap `1 − r = (M − a)/M`; `4(M − a) = (√q − 1)²`. `kappa_le_one` is that hole's Kerr bound.
+- **`photon_round`**, **`no_gap_iff_opening`**: the photon's hole is round, and the walk has no gap exactly when it is on the
+  opening `a² = r₊²` of `HoleSheet`/`HoleStretch` (`kerr_opens_cold`), which is `q = 1`.
+- **`mode_sq_le`**, **`mode_overExtremal`**, `mode_mass_le_spin`: every real mode `B u = λ u`, `λ ≠ q + 1`, has `λ² ≤ 4q`: a hole
+  with no two real horizons, its mass at most the photon hole's spin. The photon is the network's only warm hole.
+- **`spring_energy`**: off the constants the springs' energy is between `4(M − a)` and `4(M + a)` per unit of weighted norm.
+- **`trace_adjugate_conj`**, `symLap_isHermitian`, **`zero_unique`**, `exists_zero`, **`eig_bounds`**: in the frame of the masses the
+  Laplacian is symmetric; with the bound at `q ≥ 2` exactly one eigenvalue is `0` and the others lie in `[4(M − a), 4(M + a)]`.
+- **`trees_bounds`**, `trees_family`, **`trees_every_level`**: `(√ℓ − 1)^{2(h−1)} ≤ Σⱼ trees toward j ≤ (√ℓ + 1)^{2(h−1)}` for the
+  `ℓ`-isogeny network of the `h` supersingular classes at every prime level, no hypothesis.
+- **`holes_every_level`**: the walk, modes and springs statements at every prime level.
+
+**What it teaches.** The Brandt walk that the tree already identified with the Yang–Mills transfer step mixes at the rate of one
+hole, the photon's: its gap is that hole's distance from extremality, the springs' stiffness four times it, and the trees (the cusp
+value every mass law divides) a product of `h − 1` stiffnesses each between `4(M − a)` and `4(M + a)`. The other modes are holes on
+or past the opening, with horizons on `|r| = a`. A walk with no gap would need the photon's hole on the opening, which only `q = 1`
+allows.
+
+**Not here.** The gap at weak coupling of Yang–Mills: the transfer step here is the Brandt walk's, not the lattice gauge field's at
+large `β`. The product formula `Σ trees = ∏ (q + 1 − λ)` over the cusp modes is used inside `trees_bounds` but not stated. At
+`ℓ = 2` the lower bound is below one; it is sharp in the exponent only as `ℓ` grows.
