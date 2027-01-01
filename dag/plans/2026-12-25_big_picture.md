@@ -485,7 +485,8 @@ the reader's own search only. Search again by name before building any of them.
 - **D5. OpenAI's Artin input to modularity is a case of Alpöge's theorem.** `XL.Seed.Might` against
   `ArtinHolomorphy.Statement` at `K = ℚ`, octahedral. Checked: `XL.Seed` is named in no tree file.
 - **D6. The Sato–Tate moment.** OpenAI's `moment G ≤ 1/4` and `RankinBound` against the tree's `stMoment_two` and
-  `mean_coeff_sq`: `(re g)² = (χ₂ + 1)/4`. Checked: no file names both.
+  `mean_coeff_sq`: `(re g)² = (χ₂ + 1)/4`. Checked: no file names both. (Later: side by side, `RH.WaveDoors.second_moment_join`; for
+  elliptic curves with the angles in the group, 2027-01-01, `RH.CurveSatoTate.curve_second_moment_join`, join 847.)
 - **D7. Dwork and the Gauss sums.** OpenAI's tag datum with `π^(p−1) = −p` against the Gauss sums on the spin circle;
   the statement is Gross–Koblitz. The archimedean half is joined. Reader.
 - **D8. Three class field theories.** project-zeros' cyclic one, grh-compact's `artin_reciprocity`, OpenAI's. The last

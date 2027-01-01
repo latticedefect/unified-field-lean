@@ -20538,3 +20538,39 @@ On the way: `coeffs_zero` (uniqueness of `q`-expansions: a power series with `�
 **Used by name.** `hasSum_wSeries`, `shell`, `shell_zero`, `mem_shell` (`Dec24/ThetaEveryRank/Weighted`); `binL`, `binL_gram`, `binL_even`, `mem_binL`, `e_li`, `Psq`, `Psq_le` (join 841); Mathlib's `FormalMultilinearSeries.ofScalars`, `hasFPowerSeriesOnBall`, `Function.Periodic.invQParam`, `qParam_right_inv`, `im_invQParam`.
 
 **What it is not.** The sixteen non-CM forms and `dim S₃(Γ₀(167), χ₋₁₆₇)^new = 27` (a dimension or trace formula with character). Packaging as Mathlib `ModularForm`s (holomorphy at all cusps) is not done.
+## 847. The angle group of every elliptic curve and the one-link law its primes sample; the golden unit at both ends of the strip; an echo of length `log p` is one Euler factor; STATE rows for eleven folders, 2027-01-01
+
+Tom, 2027-01-01: "Continue the list" (the audit, `dag/plans/2027-01-01_unified_audit.md`, items A2, A3, C, D).
+
+**Lean.** `Vendor/Whole/Jan01/CurveSatoTate/{Wilson, Curves}.lean` (8 theorems), `Vendor/Whole/Jan01/IslandJoins/{GoldenEnds, EchoFactor, Axioms}.lean` (5 theorems).
+`#print axioms` standard for all 13 (`CurveSatoTate/Axioms.lean`, `IslandJoins/Axioms.lean`), no `sorry`, `lake build` inside `scripts/memguard.sh`.
+
+**Used by name.** Join 843's `window_law`, `moment_full`, `curve_law`, `exists_short_model`; OpenAI's `ST.shape` (Haar law, traces and the Rankin bound give a full
+group) and `Join.ST.RankinService` (the Rankin bound of every curve, from modularity); Mathlib's `integral_exp_pos`; `RH.WaveDoors.haar_cos_sq`
+(`∫₀^π cos²θ (2/π) sin²θ = 1/4`); `RH.Lerch.stark_five`, `RH.Lerch.chi5`, `tab5`; `RH.GoldenResidue.LFunction_chi5_one`, `chi5_apply`,
+`RH.Golden.chi5`; `RH.EchoRay.Echo`, `remaining`, `period`, `finite_length`; `RH.LightVortex.prime_factor`, `factor_form`.
+
+- `AngleGroup a G`: phases in `G` whose real parts are `a_p/(2√p)`, equidistributed in log windows for the Haar measure of `G`: the object that
+  `RH.WaveDoors.WaveAngleGroup` stood in for, with the angles in the group. **`angleGroup_full`**: every angle group of a curve is full.
+  `curve_angleGroup`: every elliptic curve over ℚ has one. **`curve_second_moment_join`**: the window mean of `cos²θ_p` tends to the Haar moment
+  of the angle group, which is the Sato–Tate value `1/4` (`moment_eq_satoTate`, `window_moment`).
+- `wilsonMean`, `wilsonG`, **`wilson_window`**, **`curve_wilson`**: at every coupling `β` the primes of a window, weighted by `log p/p` and by
+  `e^{2β cos θ_p}` (`RH.GLnGalois.wilsonWeight` at `cos θ_p = a_p/(2√p)`), sample the one-link law of the angle group,
+  `∫_G f(re g) e^{2β re g} / ∫_G e^{2β re g}`, for every continuous `f`.
+- **`chi5_eq`**, `LFunction_eq`: the two `χ₅` of the tree are one function on `ℤ/5` and one `L`-function (the table `0, 1, −1, −1, 1` is the
+  Legendre symbol; `fin_cases` and `rfl` on the ℤ-valued table). **`golden_ends`**: `L′(χ₅, 0) = (√5/2) L(χ₅, 1)`.
+- **`echo_euler_factor`**: an echo of length `log p` has `remaining = period · (1 − p^(−k))⁻¹`; **`echo_is_prime`**: the ray's whole remaining
+  affine length is one period times the Euler factor of `p` at `s = k`.
+- `dag/STATE.md`: rows for `PositroidBoundary`, `PerfectCodes`, `ComputableEq`, `DedekindGalois`, `EdgeModes`, `GLnHasseWeil`, `GLnLanglands`,
+  `JL167`, `JLEveryLevel`, `ThesisCh10`, `ThesisCh4`, written from their joins-record sections and module headers; `graph_update.py --check` had
+  listed them.
+
+**What it teaches.** The Wilson law that the tree had for the billiard's waves only on constantterm/gln's Sato–Tate theorem holds for every elliptic
+curve from the rank proof alone, on the curve's own group: a curve's primes are a sample of one-link lattice gauge theory at every coupling. Which
+group is the one open question on that side, and it is the same question as the Sato–Tate conjecture in log windows. `golden_ends` is the
+functional equation of `χ₅` read off its two values: the regulator `log φ` at `s = 0` and the class number formula `2 log φ/√5` at `s = 1`. An
+echo is a collapse that repeats with a factor, and a repetition of length `log p` is summed by the Euler factor of `p`: `ReturnFactor`'s blow-up
+and `EchoRay`'s ray are the same geometric series.
+
+**Not here.** `G = SU(2)` for a curve without complex multiplication, where `curve_wilson` would be `RH.WilsonLoops.wilsonLaw`. The functional
+equation of `χ₅` as a theorem (here both sides are values). `EnergyTime`, `VarietyZeros`, `GoldenTwists` stay unjoined (reasons in the audit file, §C).

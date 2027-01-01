@@ -139,7 +139,8 @@ large `η`.
   nothing wider does.
   Since 2026-12-29, on constantterm/gln's accepted theorems, each wave's Frobenius elements are `SU(2)` links with `tr = a_p`, and the
   primes weighted by `e^{β a_p}` sample the one-link Wilson law at every coupling (`RH.GLnGalois.wilson_of_wave`); for `SU(N)` only its
-  principal `SU(2)` (`principal_of_wave`).
+  principal `SU(2)` (`principal_of_wave`). For every elliptic curve over ℚ, with no hypothesis, the primes sample the one-link law of the
+  curve's angle group in log windows (`RH.CurveSatoTate.curve_wilson`, join 847); that the group is `SU(2)` for a curve without complex multiplication is not proved.
   `SU(3)` itself needs a form on `GL_3` with full group. constantterm/gln classify (induced, adjoint, full) but construct none, and
   Feit's rank-12 genus over `ℤ[ω]` has only pieces of dimension 1, 2 and 4. Loeffler's weight-`(3,3)` form on the rank-3 genus over
   `ℚ(√−7)` is full. That genus has two classes, `O_E³` and the Jacobian of Klein's quartic, and the form's normalised Frobenius classes

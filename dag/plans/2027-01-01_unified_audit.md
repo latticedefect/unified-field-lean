@@ -15,8 +15,8 @@ Read from the source at `f893519fb` plus the working tree. Three counts, each fr
 | # | what waits | what supplies it | state |
 |---|---|---|---|
 | A1 | `RH.DeepCentre.Centre.SymSquarePNT` (named, "not in the tree"): Birch and Swinnerton-Dyer's product at the centre waits on it | OpenAI's rank proof shows, for every elliptic curve over ℚ, that `log p` and the Frobenius angle are jointly equidistributed (`RADCOM/ST`: `Rotation.Haar`, `G.Full`, `Rotation.Trace`, produced by `C07.Stage.build`). Compiled here, never exported | **done** (join 843): `RH.CurveSatoTate.symSquarePNT`, `deepRHCentre_iff_conrad`, `Vendor/Whole/Jan01/CurveSatoTate/` |
-| A2 | the one-link Wilson law sampled by primes, `RH.GLnGalois.wilson_of_wave`, rests on constantterm/gln | the same law of A1, for elliptic curves, with no hypothesis | after A1 |
-| A3 | `RH.WaveDoors.Moment`: "the tree has no closed group of the angles and no windowed mean" | A1 gives both, for curves | after A1 |
+| A2 | the one-link Wilson law sampled by primes, `RH.GLnGalois.wilson_of_wave`, rests on constantterm/gln | the same law of A1, for elliptic curves, with no hypothesis | **done** (join 847): `RH.CurveSatoTate.curve_wilson`, for the curve's angle group |
+| A3 | `RH.WaveDoors.Moment`: "the tree has no closed group of the angles and no windowed mean" | A1 gives both, for curves | **done** (join 847): `AngleGroup`, `angleGroup_full`, `curve_second_moment_join` |
 
 ## B. Theorems never given a proof that is here
 
@@ -33,9 +33,13 @@ Read from the source at `f893519fb` plus the working tree. Three counts, each fr
 
 ## C. Folders with no link
 
+**Done** (join 847), `Vendor/Whole/Jan01/IslandJoins/`: `Lerch` to `GoldenResidue` (`golden_ends`), `EchoRay` to `LightVortex.ReturnFactor` (`echo_euler_factor`). Left, with the reason: `EnergyTime` (its three constants, `h/2`, `ħ/2` and the flip `h/π`, answer three questions; no theorem here takes one to another), `VarietyZeros` (needs an elliptic curve as one of OpenAI's functors of points), `GoldenTwists` (the twists' Sha is a prediction, join 572).
+
 `EnergyTime` (spread times lifetime) to the one definition of a quantum world, `RH.FrontPage.World`; `EchoRay` to the rays of the tree's metrics; `Lerch` (`L′(χ₅, 0) = log φ`) to the golden surface; `VarietyZeros` to `WeilRH`; `GoldenTwists`.
 
 ## D. Records
+
+**Done** (join 847): a STATE row for each of the 11 folders, from its joins-record section and module headers. `PositroidBoundary` is only partly built (`CWLarge`, `CWThreeSix`, `Eulerian` not) and not in `Vendor.lean`; its row says so.
 
 - 11 folders with no row in `dag/STATE.md`: `PositroidBoundary`, `PerfectCodes`, `ComputableEq`, `DedekindGalois`, `EdgeModes`, `GLnHasseWeil`, `GLnLanglands`, `JL167`, `JLEveryLevel`, `ThesisCh10`, `ThesisCh4`.
 - `dag/graph.jsonl` is behind by 885 modules. The update runs many Lean processes: for a quiet time.
