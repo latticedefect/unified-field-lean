@@ -256,8 +256,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @hawking: Hawking radiation; Bogoliubov coefficients; greybody factors; mode stability
 - plain: a hole glows, and how much of the glow gets out
-- names: `hawking_` `Bogoliubov` `greybody` `noMode` `exists_hole_scattering` `Whiting` `Teukolsky` `Planck` `occ_planck` `occupation`
-- where: Dec24/GravityLaw, Dec25/RootIILimit
+- names: `hole_spin_half` `spin_half_number` `spin_half_le_one` `Hawking radiation of fermions` `fermi_of_bogoliubov` `hawking_` `Bogoliubov` `greybody` `noMode` `exists_hole_scattering` `Whiting` `Teukolsky` `Planck` `occ_planck` `occupation`
+- where: Jan01/Pauli (Hole), Dec24/GravityLaw, Dec25/RootIILimit
 
 ### @thermo: Black-hole thermodynamics; first law; Bekenstein–Hawking and Cardy entropy
 - plain: heat, temperature and disorder of holes, universes and lattices, with one bookkeeping law
@@ -307,8 +307,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @radiation: Stefan–Boltzmann law; blackbody on the three-sphere; Eisenstein series E₄
 - plain: the warm light filling a closed universe, counted mode by mode
-- names: `stefan_boltzmann` `light_count` `scalar_exact` `RadiationEntropy` `Casimir` `gas_first_law` `weyl_complete`
-- where: Dec28/RadiationEntropy
+- names: `shy_filled` `fermi` `stefan_boltzmann` `light_count` `scalar_exact` `RadiationEntropy` `Casimir` `gas_first_law` `weyl_complete`
+- where: Jan01/Pauli (Warm), Dec28/RadiationEntropy
 
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
@@ -322,7 +322,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @pauli: Pauli exclusion principle; Fermi–Dirac statistics; antisymmetric wave functions; degenerate Fermi gas
 - plain: no two electrons in one state; exchange changes the sign
-- names: `two_kinds` `no_two_in_state` `slater_ne_zero_iff` `same_falls` `anti_least` `electron_is_anti` `at_rest_two` `fermi_least` `packed_turns` `prime_once` `seaEnergy` `fermion_gas` `half_spin_silent` `exclusion` `Pauli` `fermion` `boson` `Slater determinant` `identical particles` `spin-statistics` `filled sea` `Dirac sea` `Fermi sea` `Fermi energy` `degeneracy pressure` `white dwarf` `squarefree`
+- names: `shy` `shy_filled` `primes_shy` `hole_spin_half` `spinHalfNumber` `Fermi–Dirac distribution` `occupation number` `two_kinds` `no_two_in_state` `slater_ne_zero_iff` `same_falls` `anti_least` `electron_is_anti` `at_rest_two` `fermi_least` `packed_turns` `prime_once` `seaEnergy` `fermion_gas` `half_spin_silent` `exclusion` `Pauli` `fermion` `boson` `Slater determinant` `identical particles` `spin-statistics` `filled sea` `Dirac sea` `Fermi sea` `Fermi energy` `degeneracy pressure` `white dwarf` `squarefree`
 - where: Jan01/Pauli, Dec29/SpinSlip (the sea), Dec31/PrimonGas (Gas), Jan01/TorsionForms (Electron)
 
 ### @torsion: Einstein–Cartan theory; torsion bounce

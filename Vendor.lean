@@ -16938,6 +16938,8 @@ import Vendor.Whole.Jan01.Pauli.Exclusion
 import Vendor.Whole.Jan01.Pauli.Stable
 import Vendor.Whole.Jan01.Pauli.Packed
 import Vendor.Whole.Jan01.Pauli.Primes
+import Vendor.Whole.Jan01.Pauli.Warm
+import Vendor.Whole.Jan01.Pauli.Hole
 import Vendor.Whole.Jan01.Pauli.Axioms
 import Vendor.Whole.Jan01.OneConstant.Split
 import Vendor.Whole.Jan01.OneConstant.Universes

@@ -92,3 +92,13 @@ His repository has one newer commit than the copy read (`09ff338`): guides only.
 41. **[done 2027-01-01, `RH.Leptons.electron_is_down`, `same_levels`, join 820] What his thirty cascade files hold for our E₈.** His `Physics/Cascade`, `Reflection`, `Determination`. Open ends of join 810: the charged leptons and their partners; what a neutral Higgs value can do for down quarks and leptons at once.
 42. **[done 2027-01-01, `RH.TurningLambda.isEinstein_turning`, `sum_entropies`, join 827] A turning hole with `Λ`.** His `Derivations/` on holes, tides and moving observers (`Horizon*`, `GravityFlow`, `RelativeFlow`, `Curvature*`, `Tidal*`, `Trace*`), `Limits`. Open end of join 808: Kerr with `Λ`, that it solves the equations, its horizons, and the entropies with spin.
 43. **[done 2027-01-01 at levels 11, 17, 19, `RH.CurveFluid.curve_fluid`, join 821] One curve, all primes, one fluid.** Open end of join 809: the eigenvector of the supersingular networks that belongs to a curve, the same at every prime, and the product of its viscosities as the product of Birch and Swinnerton-Dyer. His `Derivations/{Transport, KineticFlow, CollisionOrbit, BeatSpectrum, BeatMass, AdvectedFlow, ResolvedTransport}`.
+
+## C5. The fourth round (Tom, 2027-01-01: "keep mining the cascade repo")
+
+His repository is at `09ff338`, guides only since the copy read; no new Lean. About 38 of his files were named in none of our notes. Their statements and docstrings were read now, not every proof.
+
+44. **[done 2027-01-01, `RH.Pauli.shy_filled`, `hole_spin_half`, join 849] Fermi's law and a hole's radiation of massless spin ½.** His `ThermalProbe`, `ThermalTrace` (occupations of eight modes). Ours had the law as a definition and the hole's spin ½ with two hypotheses.
+45. **[have] Tides in every frame fix the curvature; the mass from them without a direction.** `TidalScan`, `TidalOrbit`. Ours: `Dec31/CascadeBoxes/TwentyNumbers.lean`, `RH.ClosedSums.reads_weyl`.
+46. **[have] A plane wave with any profile; only four dimensions; the closed universe with radiation.** `WaveSymbol`, `OneVacuum`, `ScaleRigidity`, `Cylinder`, `SourceEvolution`. Ours: `wave_vacuum`, `only_four_lorentz`, `RH.GaugeUniverse`, `Friedmann`.
+47. **[leave] His eight modes and one doublet**: `GaugeFeedback`, `BeforeProjection`, `AmbientOrbit`, `Doublet*`, `Hidden*`, `Signed*`, `ChargedFlow`, `RotatedPair`, `SlotOrbit`, `Coherence`, `ClockProjection`, `InverseSource`, `StepSix*`, `ThermalGeometry`, `FibreDynamics`, `ModeReading`, `ConnectionIdentity`, `Joint`, `CrossChecks`, `BeforeReading`, `HiddenAlgebra`, `Bridge/Carriers`.
+48. **[leave, small] The motion of the whole fluid cannot be read from relative velocities**: `FluidProjection`, a vortex with a drift.

@@ -63,6 +63,8 @@ structure Physics : Prop where
     ∑ a, ∑ b, star (φ a) * star (φ b) * Ψ (Function.update (Function.update x i a) j b) = 0
   /-- Dirac's electron is of the second kind: of the first its energy would have no floor, and of the second the floor is the filled sea. -/
   electron_excludes : type_of% @Pauli.electron_is_anti
+  /-- Where quanta exclude each other, a warm world fills a place of the energy `ε` to `1/(e^{βε} + 1)`: Fermi's law. -/
+  fermi : type_of% @Pauli.shy_filled
   /-- The primes are such a world. It can be warm only below the temperature `1`, and its sum is `ζ`. -/
   primes : ∀ β : ℝ, (primes.Bounded β ↔ 1 < β) ∧ (1 < β → ((ThermalFlow.part primes.energy β : ℝ) : ℂ) = riemannZeta β)
   /-- It is the gas of free quanta with the energies `log p`, one for each prime: unique factorisation. -/
@@ -110,6 +112,8 @@ structure Physics : Prop where
   hole_is_warm : ∀ {M a : ℝ}, 0 ≤ a → a < M → ∀ {Ω κ : ℝ} {p : Coord 4}, p 1 = rp M a → Real.sin (p 2) ≠ 0 → Horizon.IsHorizonData M a Ω κ p →
     ∀ {om m : ℝ}, 0 < om - m * Ω → ∀ {φ : ℝ → ℂ}, ContDiff ℝ ∞ φ → HasCompactSupport φ → φ ≠ 0 →
     Tendsto (fun δ => Bogoliubov.occupation (Bogoliubov.toU κ (Bogoliubov.packet φ (om - m * Ω) δ))) (𝓝[>] 0) (𝓝 ((1 / (Real.exp ((om - m * Ω) / (κ / (2 * Real.pi))) - 1) : ℝ) : ℂ))
+  /-- It radiates massless quanta of spin one half too, at the same temperature and by Fermi's law, for every frequency. -/
+  hole_spin_half : type_of% @Pauli.hole_spin_half
   /-- Empty space that expands at the rate `H` is warm at `H/2π`: what one observer sees of a free field is in heat balance there and at no other temperature, for every mass and dimension. -/
   space_is_warm : type_of% @SphereField.observer_warm
   -- Quantum gravity
@@ -175,6 +179,7 @@ theorem physics : Physics where
   two_kinds := Pauli.two_kinds
   exclusion := Pauli.no_two_in_state
   electron_excludes := @Pauli.electron_is_anti
+  fermi := @Pauli.shy_filled
   primes := primes_warm
   lattice T n _ hε _ hβ := gravity_warm T n hε hβ
   primes_gas := ⟨TwoWorlds.primes_are_a_gas⟩
@@ -194,6 +199,7 @@ theorem physics : Physics where
   shadow_forced := @LightVortex.forced_shadow
   hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
+  hole_spin_half := @Pauli.hole_spin_half
   space_is_warm := @SphereField.observer_warm
   one_point := Root.RootI
   limit := EinsteinLimit.rootIIVacuum

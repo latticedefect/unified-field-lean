@@ -20580,3 +20580,15 @@ and `EchoRay`'s ray are the same geometric series.
 
 **Not here.** `G = SU(2)` for a curve without complex multiplication, where `curve_wilson` would be `RH.WilsonLoops.wilsonLaw`. The functional
 equation of `χ₅` as a theorem (here both sides are values). `EnergyTime`, `VarietyZeros`, `GoldenTwists` stay unjoined (reasons in the audit file, §C).
+
+## 849. Fermi's law from exclusion, and Hawking's radiation of massless spin one half from the metric, 2027-01-01
+
+`Vendor/Whole/Jan01/Pauli/{Warm, Hole}.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "keep mining the cascade repo". On our worlds (join 824) and our Hawking theorem (`RH.GravityLaw.Bogoliubov`). Two things in the tree were put in: `RH.RadiationEntropy.fermi` was a definition, and `RH.HawkingRungs.fermi_of_bogoliubov` took both relations as hypotheses.
+
+**1. Fermi's law.** The world whose levels are the finite sets of places (`shy ε`; the sharing one is `RH.TwoWorlds.gas`, join 824) can be warm exactly if one quantum can (`shy_bounded`), its sum is `∏ (1 + e^{−βε})` (`shy_part`), and a place is filled to `1/(e^{βε} + 1)` (`shy_filled`). For the energies `log p` the sum is `ζ(β)/ζ(2β)` (`primes_shy`).
+
+**2. Spin one half from a hole.** In the horizon's coordinate a spinor takes the root of the change of scale, and keeps `∫|ψ|²` (`spinor_mass`) where the scalar wave keeps the Klein–Gordon form (`kg_conserved`). The share of its negative frequencies is, for every packet and with no limit, the average of Fermi's law (`below_spinorU`, from `|Γ(½ + iν)|² = π/cosh πν`). So the hole of Kerr radiates massless quanta of spin one half at `κ/2π`, for every frequency (`hole_spin_half`), never more than one to a state (`spin_half_le_one`); it is the warm world of part 1 (`hole_is_shy`).
+
+**What it teaches.** One transform gives both laws: `−1` with the form of what shares, `+1` with the total of what excludes. Where the hole turns faster than the wave (`ω < mΩ`) light is amplified (`RH.KerrSuperradiance`), and these only fill more than half (`more_than_half`).
+
+**Not here.** The electron: its mass and its charge are not in it; how the spinor of the whole metric comes down to one null coordinate; the part scattered back. That the number found is the share of the negative frequencies is the definition (the filled sea of `electron_is_anti`), not derived from a field operator.

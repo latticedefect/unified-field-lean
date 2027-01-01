@@ -975,6 +975,9 @@ One wave does the opposite. Dirac's field, the same at every place, has a positi
 **Pauli's exclusion principle** ([Pauli](../../Vendor/Whole/Jan01/Pauli/), join 844). Identical particles are of two kinds: exchange changes nothing, or it changes the sign (`RH.Pauli.two_kinds`). With the sign no two share a state (`no_two_in_state`). Dirac's electron has levels below zero, so of the first kind its energy would fall without end; of the second the floor is the filled sea (`electron_is_anti`).
 Electrons that exclude each other cannot all be at rest, so the `48 m²` above is for electrons that do not feel each other. Packed, they still turn the universe: their momentum never passes `K`, with `K² ≈ 9π/(4Gs²)`, `s` the mean spin of each, which is Planck's scale and not the electron's mass (`packed_turns`).
 
+**Massless spin ½ from a black hole** (join 849). In a warm world of quanta that exclude each other a place of the energy `ε` is filled to `1/(e^{βε} + 1)` (`RH.Pauli.shy_filled`). Kerr's horizon fills massless waves of spin one half by the same law at `κ/2π`, with `Ω` and `κ` read off the metric, for every frequency (`hole_spin_half`). The scalar case is `RH.GravityLaw.Bogoliubov.hawking_metric`. For `ω < mΩ` light is amplified; these are not, they fill between one half and one (`more_than_half`).
+This is not yet the electron: its mass and charge are not here, and the wave is taken near the horizon.
+
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 
 Turok's four-derivative scalar has the action `−½(□φ + λ(∂φ)²)²`. Behind it stands a field with two components and a φ⁴

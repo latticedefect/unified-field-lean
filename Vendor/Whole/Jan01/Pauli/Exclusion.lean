@@ -14,7 +14,7 @@ import Mathlib.Analysis.Complex.Basic
 * `no_two_alike`, **`no_two_in_state`**: exclusion, for places and for every state.
 * **`slater_ne_zero_iff`**: `n` particles of the second kind can have the states `φ₁ … φₙ` exactly if these are independent.
 
-Which kind the electron is, is `Stable.lean`.
+Which kind the electron is, is `Stable.lean`; what a warm world of them holds, `Warm.lean`; what a hole radiates of them, `Hole.lean`.
 -/
 
 set_option autoImplicit false

@@ -1,6 +1,8 @@
 import Vendor.Whole.Jan01.Pauli.Stable
 import Vendor.Whole.Jan01.Pauli.Packed
 import Vendor.Whole.Jan01.Pauli.Primes
+import Vendor.Whole.Jan01.Pauli.Warm
+import Vendor.Whole.Jan01.Pauli.Hole
 
 #print axioms RH.Pauli.two_kinds
 #print axioms RH.Pauli.no_two_in_state
@@ -15,3 +17,13 @@ import Vendor.Whole.Jan01.Pauli.Primes
 #print axioms RH.Pauli.packed_turns
 #print axioms RH.Pauli.found_iff
 #print axioms RH.Pauli.prime_once
+#print axioms RH.Pauli.shy_bounded
+#print axioms RH.Pauli.shy_part
+#print axioms RH.Pauli.shy_filled
+#print axioms RH.Pauli.primes_shy
+#print axioms RH.Pauli.spinor_mass
+#print axioms RH.Pauli.below_spinorU
+#print axioms RH.Pauli.spin_half_le_one
+#print axioms RH.Pauli.spin_half_number
+#print axioms RH.Pauli.hole_spin_half
+#print axioms RH.Pauli.hole_is_shy
