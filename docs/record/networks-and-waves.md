@@ -342,6 +342,8 @@ endomorphism ring. This is the classical count of the fixed points of an Atkin�
 formula gives every row of the item: at 197, 263, 349, `(V, P, f) = (17, 49, 1), (23, 66, 2), (29, 87, 1)`, new parts 16, 21, 30
 split `(8, 8)`, `(10, 11)`, `(15, 15)`, as the thesis has.
 
+The modes on which reversal is `−1` are currents: they run round the loops of the network and pile up nowhere, one for each independent loop. The other seven are tensions, which cancel at every curve. [The page](https://latticedefect.github.io/unified-field-lean/jl167.html#link-s) draws both.
+
 Not here: the 42 edges identified with FLT's places of `X₀(2)` and reversal with FLT's `W₂`, which would make the edge modes the
 newforms in Lean; the rows at 197, 263, 349 in Lean (they need each network's `Φ₂`-data, as 167 has).
 
