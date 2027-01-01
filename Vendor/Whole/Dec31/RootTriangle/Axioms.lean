@@ -13,6 +13,7 @@ import Vendor.Whole.Dec31.RootTriangle.NodeUnits
 import Vendor.Whole.Dec31.RootTriangle.NodeUnitsAll
 import Vendor.Whole.Dec31.RootTriangle.DeuringNodes
 import Vendor.Whole.Dec31.RootTriangle.DeuringLow
+import Vendor.Whole.Dec31.RootTriangle.CasimirTwoForty
 
 #print axioms RH.RootTriangle.triangle
 #print axioms RH.RootTriangle.smallest_gap
@@ -108,3 +109,6 @@ import Vendor.Whole.Dec31.RootTriangle.DeuringLow
 #print axioms RH.RootTriangle.ss_j_zero_three
 #print axioms RH.RootTriangle.deuring_two_j
 #print axioms RH.RootTriangle.deuring_three_j
+#print axioms RH.RootTriangle.casimir_is_zeta
+#print axioms RH.RootTriangle.casimir_is_e8
+#print axioms RH.RootTriangle.casimir_is_two_three_five

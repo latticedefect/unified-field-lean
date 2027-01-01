@@ -378,6 +378,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | at all five silent levels the node's turns are `24, 12, 6, 4, 2 = 24/(p − 1)` quaternion units, in the tree's maximal orders of the five class-number-one algebras | `RH.RootTriangle.units_five`, `units_thirteen`, `all_turns` |
 | with Deuring proved (the FLT tree's theorem), the five orders are endomorphism rings of supersingular curves, at `5, 7, 13` of the one node itself, with `6, 4, 2` endomorphisms of norm `1` | `RH.RootTriangle.deuring_five`, `deuring_seven`, `deuring_thirteen` |
 | at `2` and `3` every supersingular curve is `j = 0`, with ring the Hurwitz order and `Lam1 0` | `RH.RootTriangle.ss_j_zero_two`, `deuring_two_j`, `deuring_three_j` |
+| the derivation chain's Casimir `240 = 2⁴·3·5` is `2/ζ(−3)`, the roots of E₈, the coefficient of `E₄`, and the largest number dividing `p⁴ − 1` for `p ∉ {2, 3, 5}` | `RH.RootTriangle.casimir_is_zeta`, `casimir_is_e8`, `casimir_is_two_three_five` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
 
 **Folders**

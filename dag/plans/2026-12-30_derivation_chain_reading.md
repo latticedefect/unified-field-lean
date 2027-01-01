@@ -323,3 +323,4 @@ Mazur–Rubin's (2-Selmer groups of quadratic twists change only through local c
 "Everything reduces to 2, 3, 5" is no evidence by itself: as products only `12, 144, 54, 72` and the like do, and with one addition or subtraction every whole number up to 430 does.
 `a₂ + a₃ = a₅` on the golden plane at 167 is true (`two_and_three`, `golden_five`) but holds for 106 of 925 elliptic curves of conductor below 5000 prime to 30, so it is no law.
 The chain's `Z_B + 1 = 7`, `Z_A + 1 = 13` and its twin pairs `(5, 7)`, `(11, 13)` are the silent levels and the first wave: `RH.RootTriangle.silent_above_five`, `twins_round_twelve`, join 668. Its `12` there is the `12` of `ζ(−1) = −1/12` (`mass_is_zeta`).
+§4.1.6's Casimir `240 = 2⁴ × 3 × 5` is `2/ζ(−3)`, the 240 roots of E₈ and the coefficient of `E₄`, and the largest number dividing `p⁴ − 1` for `p ∉ {2, 3, 5}`: `RH.RootTriangle.casimir_is_zeta`, `casimir_is_e8`, `casimir_is_two_three_five`, join 708. Its `(5/3) · 144` is a fit.

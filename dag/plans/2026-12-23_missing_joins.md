@@ -18105,3 +18105,19 @@ Tom: chapter 7 mined as chapters 4–6 were ("the agent who read it does it"; "w
 **Triviality.** Many items are integer identities (the chapter reads small integers as framework constants); they are decided, not claimed as structure. The content is in `rem_of_aeval`/`golden_remainders`, `kernel_is_photon`, `plane_spectrum`, the `cornerA` solutions, `height_cosh` and `automorphy`.
 
 **Not here.** The mass and mixing readings (speculative); Kohnen's weight-3/2 form; the Ollivier curvatures; the point counts `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370`; `N_B6 − 11` at the lepton levels; the orbit-b factors at 197, 263, 349; the flip-orbit regrouping and the Ricci response; `B₃/Z ≅ PSL₂(ℤ)`.
+
+## 708. The derivation chain's Casimir `240` is E₈'s, 2026-12-31
+
+Tom, 2026-12-31: "anything else you see search its a big document", then "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/CasimirTwoForty.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.ZetaLadder.riemannZeta_neg_odd_values`; `RH.Thesis.PackingE8.e8RootsDbl_card`; `RH.RadiationEntropy.cub_eq_E4`; `eight` (join 648).
+
+- `casimir_is_zeta`: `240 = 2/ζ(−3)`, so the Casimir coefficient `π²/240` is `π² ζ(−3)/2`.
+- `casimir_is_e8`: `240` is the number of roots of E₈ and the coefficient of its theta series `E₄ = 1 + 240 Σ σ₃(n) qⁿ`.
+- `casimir_is_two_three_five`: `240 = 2⁴ · 3 · 5` is the largest number dividing `p⁴ − 1` for every prime `p ∉ {2, 3, 5}`, and `2, 3, 5` are the primes with `p − 1 ∣ 4`.
+
+**What it teaches.** The chain's factorisation `240 = 2⁴ × 3 × 5` (§4.1.6) is right, for a reason the chain does not give: the primes of `240` are the primes at rank `8`, and `240 = 2/ζ(−3)` is von Staudt at weight `4`.
+
+**Not here.** The chain's derivation `240 = (5/3) · 144` and its mode-suppression mechanism. Its `Δ = 1728 MeV = 12³` (the `j`-value of the node at `7` and Klein's `1728` are `12³` too; recorded as a line, not a theorem).
