@@ -15,6 +15,7 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [A leg is one turn](#a-leg-is-one-turn)
 - [The points on no loop](#the-points-on-no-loop)
 - [Where the zeros are](#where-the-zeros-are)
+- [The zeros as notes](#the-zeros-as-notes)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -91,6 +92,19 @@ On the loop of `p` the line is back where it was at the times `log p, 2 log p, 3
 
 So the zeros are not on any one loop, and not on the line by itself. They are what is heard when the line's returns to all the loops are taken together. This is the explicit formula; what is new is that its prime side is a count of returns in a flow.
 
+## The zeros as notes
+
+**Proved, on constantterm/gln's accepted flow** (`Notes.lean`). Their flow (`PointsFlow`, one of the 29 accepted statements) is unitary, gives each of its elements a time, and has eigenspaces whose dimensions are the orders of the zeros of the completed `ζ`.
+
+- **`flowLine`, `flowLine_mul`**: each element of their flow is a time on the line of `ℤ`, and composing elements is moving along the line. Their time is the line's time.
+- **`note_on_line`**: an eigenvector for the zero `½ + iγ` turns by `e^{iγξ}` when the line moves by `ξ`. It is a note of frequency `γ`.
+- **`count_eq`**: in the strip the dimension of its eigenspace is the multiplicity of the zero of `ζ` (`Zeta23.WeilEF.completedZeta_zeros_strip`, in the tree). `notes_are_zeros`: there are no other notes.
+- **`flow_trace`**: **the trace formula of the line.** The notes of the flow, each counted by the dimension of its eigenspace and played against a test function, are the two poles, less the infinite place, less the returns of the line to all the loops.
+
+One side is the spectrum of a flow and the other is its closed orbits, as in Selberg's trace formula for a surface. As mathematics it is the explicit formula. What is added is that the counts agree and that the two sides share one clock.
+
+**Where it stops.** The notes live on the points of constantterm/gln's curve, and the returns on subgroups of `ℝ`. They share the time and nothing else. One space carrying both would be Connes' adèle class space, and it is not built here.
+
 ## What it connects
 
 | | what the prime `p` is there | where `log p` appears | Lean |
@@ -110,7 +124,7 @@ The last two rows are readings, not consequences of the map. The theorems named 
 - **Assumed:** that the closed loops of constantterm/gln's flow are the primes (`OrbitSystem`). It is a theorem of their repository (`fieldOfIntegers`) and not one of the 29 statements that were checked. Everything about the scaling flow, the seats and the turns holds without it, with the primes themselves as the loops.
 - **Easy, given the lengths:** two loops of the same length always have a map that keeps time. What had to be proved is that the scaling flow has these loops and no others, that the map is forced, and that a leg is a turn.
 - **Missing: the rest of their curve.** Their `A(t)` lives in a continuous geometry and has more in it than its loops. The map starts from the loops, and says nothing of the rest.
-- **Missing: the zeros as notes of this flow.** `zeros_from_returns` is an equality of sums. No space is given here on which the zeros are the eigenvalues of the scaling flow. constantterm/gln have one for theirs (`PointsFlow`), and the tree has an operator (`surface_isEigen_iff_operator`); neither is tied to the line.
+- **Missing: one space for both sides.** The zeros are the notes of constantterm/gln's flow, which runs on the line's time (`flow_trace`), but the notes act on the points of their curve and the returns are those of subgroups of `ℝ`. No single space carries both.
 - **Missing: what `x ℤ[1/6]` is on the other side.** The orbits that come back without closing have no counterpart named in constantterm/gln's curve.
 - **Missing: the waves.** The map does not carry a wave from the surface to the loops.
 - It says nothing about the mass gap.

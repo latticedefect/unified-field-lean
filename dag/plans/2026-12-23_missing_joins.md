@@ -17410,6 +17410,22 @@ Tom, 2026-12-31: "Yes, prove them".
 
 **Not here.** The local root number at `2` (`w₂E`), which stays PARI's table in `EpochRootSign`.
 
+## 667. The zeros tied to the line: the notes of constantterm/gln's flow, and the trace formula of the line, 2026-12-31
+
+Tom, 2026-12-31: "tie the zeros to the line".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Notes.lean`, standard axioms. Hypothesis: constantterm/gln's `PointsFlow` (`points_are_zeros_definition`, accepted), named, not built.
+
+**Used by name.** `zeros_from_returns`, `line_flow` (§663); `RH.GLnRoots.PointsFlow`, `re_eq_half`, `exists_eig_iff`, `order_ne_zero_iff` (Dec31/GLnRoots); `Zeta23.WeilEF.completedZeta_zeros_strip` (P2M).
+
+**The statement.** `flowLine`, `flowLine_mul`: an element `z` of their flow is the time `pos z` on the line of `ℤ`, and composing is moving along it. `note_on_line`: an eigenvector for `½ + iγ` turns by `e^{iγ pos z}`. `count_eq`: the dimension of its eigenspace is the multiplicity of the zero of `ζ`. `notes_are_zeros`. `flow_trace`: the notes, counted by dimension, against a test function, are the poles less the infinite place less the returns of the line.
+
+**What it teaches.** Their flow and the line run on one clock, and the explicit formula is a trace formula for it: spectrum on one side, closed orbits on the other, as for Selberg's surface.
+
+**Triviality.** `flow_trace` is `zeros_from_returns` with `count_eq` put in; `note_on_line` is the eigenvalue equation with `Re ρ = ½` (from unitarity) written out. What is new is that the two counts agree, which needed the order of the completed `ζ` to be that of `ζ` in the strip.
+
+**Not here.** One space carrying both sides (Connes' adèle class space); the rest of their curve. The gap does not move.
+
 ## 668. The derivation chain's 6, 12, 7, 13, 11 and its twin primes are the silent levels and the first wave, 2026-12-31
 
 Tom, 2026-12-31: "anything else in derivation chain clean we should look at", then "Prove it".

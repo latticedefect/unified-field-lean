@@ -15,6 +15,7 @@ CITED = [(M + 'Scaling', ['mem_per', 'closed_away', 'closed_iff']),
          (M + 'Map', ['map_flow', 'map_injective', 'mem_range_map', 'map_unique', 'finite_missed', 'scaling_product', 'map_seat', 'common_seat', 'seat_closed', 'leg_is_one_turn', 'legs_turn', 'balanced_seat']),
          (M + 'Free', ['ringOf_inverted', 'free_iff', 'loop_iff', 'dense_iff', 'line_injective', 'line_to_loop', 'line_seat_to_loop', 'leg_on_line']),
          (M + 'Winding', ['line_equidistributed', 'two_loops', 'all_loops', 'returns_are', 'primeMeasure_eq_returns', 'zeros_from_returns']),
+         (M + 'Notes', ['flowLine_mul', 'note_on_line', 'count_eq', 'notes_are_zeros', 'flow_trace']),
          (M + 'Orbits', ['orbits_and_tones']), (M + 'Legs', ['degree_eq_length', 'primeMeasure_at_prime']), (M + 'Crossing', ['turn_weight', 'meetLen_eq_polar_unconditional']),
          ('Dec31/DistinctWaves/Waves', ['distinct_waves_independent'])]
 
@@ -28,6 +29,7 @@ BODY = N.STORY + r'''
   <p class="note"><b>Proved, no hypothesis:</b> the scaling flow’s closed loops are exactly the primes, with lengths log p; their product is ζ(s); a leg at p is one full turn of the lattice’s place on the loop of p, at every rank 8(k + 1).
   <b>Proved, with constantterm/gln’s loops as the hypothesis:</b> the map from their loops, one to one, keeping time, and forced. That hypothesis is a theorem of their repository, not one of the 29 checked statements.
   <b>Also with no hypothesis:</b> the orbit of ℤ is a line over every loop at once, and the sum over the zeros of ζ is the poles, less the infinite place, less the returns of that line.
+  <b>On their accepted flow:</b> its time is the line’s, its notes are the zeros with their multiplicities, and notes against returns is a trace formula.
   <b>Not here:</b> the rest of their curve beyond its loops; anything about the mass gap.</p>
 </section>
 
@@ -92,6 +94,18 @@ BODY = N.STORY + r'''
   <p>It peaks at the returns. Exactly: <b>the sum over the zeros is the two poles, less the infinite place, less the returns of the line</b> ({{zeros_from_returns}}). The returns are also, to the letter, the prime part of the measure that said how two pieces of the integers meet ({{primeMeasure_eq_returns}}).</p>
   <p>So the zeros are not on any one loop. They are what is heard when the line’s returns to <i>all</i> the loops are taken together. The equality is the explicit formula of number theory; what is added is that its prime side counts returns in a flow.</p>
   </div>
+</section>
+
+<section id="note-s">
+  <h2>The zeros as notes</h2>
+  <div class="story">
+  <p>“What is heard” can be made literal. constantterm/gln built a flow on the points of the curve <span class="mono">y² = x³ − x</span> that keeps lengths, and each step of it has a time. Send each step to that time on the line: stepping twice is moving twice along the line ({{flowLine_mul}}). <b>Their clock is the line’s clock.</b></p>
+  <p>Their flow has notes: vectors it only turns. A note for the zero <span class="mono">½ + iγ</span> turns at the rate <span class="mono">γ</span>: move the line by <span class="mono">ξ</span> and it turns by <span class="mono">e^{iγξ}</span> ({{note_on_line}}). The notes are exactly the zeros ({{notes_are_zeros}}). There are as many independent notes at a zero as its multiplicity ({{count_eq}}).</p>
+  <p>So the picture above is a <b>trace formula</b>. On one side, the notes of a flow. On the other, the returns of the line, each as long as its loop ({{flow_trace}}). That is the shape of Selberg’s trace formula for a surface, where the notes are its tones and the returns are its closed geodesics.</p>
+  </div>
+  <div class="fig"><div class="controls"><label>time on the line <input type="range" id="nt" min="0" max="3" step="0.005" value="0.69"></label><button class="btn sm" id="ngo">play</button></div><div class="chart"><div id="notes"></div></div>
+  <p class="cap2">Each dial is a note: the zero ½ + iγ, turning at the rate γ as the line moves. Below, their sum, −2 Σ cos(γξ), against the time on the line. The marks below the axis are the returns of the line. The dials drawn are the first eight zeros; the sum uses thirty.</p></div>
+  <p class="note"><b>What is assumed:</b> their flow, one of their 29 accepted statements. <b>What is not claimed:</b> that one space carries both sides. The notes act on the points of their curve, the returns are those of subgroups of ℝ, and they share only the clock. As a formula it is the explicit formula; what is added is that the counts agree and that both sides run on one clock.</p>
 </section>
 
 <section id="con-s">
@@ -174,18 +188,26 @@ function drawZer(){ const n = +$('zn').value, G = ZZ[n - 1] * 1.15, W = 760, H =
   for (let p = 2; p < 34; p++){ let pr = true; for (let q = 2; q * q <= p; q++) if (p % q === 0) pr = false; if (!pr) continue; for (let k = 1; p ** k < 33.2; k++) sp.push([k * Math.log(p), Math.log(p) / p ** (k / 2), p ** k]); } const m = Math.max(...sp.map(s => s[1]));
   sp.forEach(s => { g += `<line x1="${f1(X(s[0]))}" x2="${f1(X(s[0]))}" y1="${Y(0)}" y2="${f1(Y(0) - 130 * s[1] / m)}" stroke="var(--s2)" stroke-width="2.5" stroke-opacity=".8" data-tip="return at log ${s[2]}"/>` + (s[2] < 20 || s[2] === 23 ? txt(X(s[0]), 318, s[2], 'text-anchor="middle"') : ''); }); svg('zer', W, H, 'the sum over the zeros against the returns of the line', g + txt(30, 318, 'log of')); }
 
+function drawNotes(){ const t = +$('nt').value, W = 760, H = 360; let g = '';
+  ZZ.slice(0, 8).forEach((y, i) => { const u = y * t / TAU, cx = 55 + 93 * i; g += dial(cx, 70, 34, u - Math.floor(u), 0, '') + txt(cx, 128, 'γ = ' + num(y, 1), 'text-anchor="middle"'); });
+  const a = 0.45, b = 3, X = x => 30 + 700 * (x - a) / (b - a), P = []; let top = .1; for (let i = 0; i <= 700; i++){ const x = a + (b - a) * i / 700; let s = 0; ZZ.forEach(y => { const w = y / 116; s -= 2 * Math.cos(y * x) * (1 - w * w); }); P.push([x, s]); top = Math.max(top, s); }
+  const Y = v => 260 - 80 * v / top; g += `<line x1="30" x2="730" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><path d="${line(P, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="1.4"/>`;
+  for (let p = 2; p < 21; p++){ let pr = true; for (let q = 2; q * q <= p; q++) if (p % q === 0) pr = false; if (!pr) continue; for (let k = 1; p ** k < 20.2; k++){ const x = k * Math.log(p); if (x > a) g += `<line x1="${f1(X(x))}" x2="${f1(X(x))}" y1="${Y(0) + 48}" y2="${Y(0) + 62}" stroke="var(--s2)" stroke-width="2.5"/>` + txt(X(x), Y(0) + 78, p ** k, 'text-anchor="middle"'); } }
+  if (t >= a) g += `<line x1="${f1(X(t))}" x2="${f1(X(t))}" y1="160" y2="${Y(0) + 64}" stroke="var(--ink)" stroke-dasharray="4 3"/>`; svg('notes', W, H, 'the notes turning as the line moves, and their sum', g + txt(730, 160, 'time ' + num(t, 3), 'text-anchor="end"')); }
+
 const run = (id, to, f) => { const e = $(id); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 2600); e.value = u * to; f(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+$('nt').addEventListener('input', drawNotes); $('ngo').addEventListener('click', () => run('nt', 3, drawNotes));
 $('lt').addEventListener('input', drawOver); $('zn').addEventListener('input', drawZer); $('lgo').addEventListener('click', () => { const e = $('lt'); let t0; const go = t => { t0 = t0 || t; const u = Math.min(1, (t - t0) / 20000); e.value = 60 * u; drawOver(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); });
 ['fp', 'ft'].forEach(i => $(i).addEventListener('input', drawComb)); ['gp', 'gt'].forEach(i => $(i).addEventListener('input', drawLeg)); $('hs').addEventListener('change', drawDials); $('cp').addEventListener('input', drawHub);
 $('fgo').addEventListener('click', () => run('ft', 1, drawComb)); $('ggo').addEventListener('click', () => run('gt', 2, drawLeg));
-drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer();
+drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes();
 '''
 
 
 def main():
     B = lambda f, h: N.block(N.path_of(M + f), h)
     code = {'__FLOW__': B('Scaling', 'def flow'), '__GEN__': B('Scaling', 'def gen'), '__CL__': B('Scaling', 'def Closed'), '__CI__': N.statement(N.path_of(M + 'Scaling'), 'theorem closed_iff'), '__MAP__': B('Map', 'def map')}
-    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('con-s', 'What it connects'),
+    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('con-s', 'What it connects'),
             ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 

@@ -308,6 +308,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | every point of the scaling flow is a set of primes: none, a free line; one, a loop; more, an orbit that comes back without closing. The line of `ℤ` lies over every loop | `RH.MeetIntegers.subringEquiv`, `dense_iff`, `line_to_loop` |
 | the line is equidistributed over the loops of two primes, and of any finite set on OpenAI's independence of the logarithms of the primes | `RH.MeetIntegers.two_loops`, `all_loops` |
 | the zeros of `ζ` are the poles, less the infinite place, less the returns of the line to the loops | `RH.MeetIntegers.zeros_from_returns` |
+| the trace formula of the line: constantterm/gln's flow, whose time is the line's, has the zeros as its notes with their multiplicities, and its notes are the poles less the infinite place less the returns | `RH.MeetIntegers.flow_trace`, `note_on_line`, `count_eq` |
 | every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
 | a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
 
