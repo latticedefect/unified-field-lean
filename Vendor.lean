@@ -16688,6 +16688,7 @@ import Vendor.Whole.Dec31.MeetIntegers.Arakelov
 import Vendor.Whole.Dec31.MeetIntegers.PrimeNumbers
 import Vendor.Whole.Dec31.MeetIntegers.Quaternions
 import Vendor.Whole.Dec31.MeetIntegers.DirichletZeros
+import Vendor.Whole.Dec31.MeetIntegers.LevelSpace
 import Vendor.Whole.Dec31.MeetIntegers.Degrees
 import Vendor.Whole.Dec31.MeetIntegers.IntegerLegs
 import Vendor.Whole.Dec31.MeetIntegers.HNLattice

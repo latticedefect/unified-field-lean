@@ -19175,3 +19175,18 @@ Tom: "aren't you supposed to be mining". From OpenAI's release of 31 December 20
 **What it teaches.** The three periodic objects on the list (Alpöge and Buckmaster's turned profile `RH.HiggsTorus.TurnedPeriod`, the echo of collapse, the loops of length `log p`) are one definition: after one period a thing comes back multiplied by a fixed factor. The exponent of the singularity is the ratio of the two factors.
 
 **Not here.** That the vacuum metric with an echo exists (their Theorem 3.7); beams and the threshold for waves.
+
+## 769. One space at level `N` for all its characters: the flow of `ℝ × (ℤ/N)ˣ` whose joint eigenvalues are the zeros of every `L(χ)`, constantterm/gln's `H1` shape on the zeros' side, 2027-01-01
+
+Tom, 2027-01-01: "keep going on gln".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LevelSpace.lean` (`RH.MeetIntegers.LevelSpace`), standard axioms, no hypothesis.
+
+**Used by name.** `Zc`, `ordc`, `on_line` (DirichletZeros, from `New.grh`); `phase_eq`, `norm_phase` (Eigen); Mathlib's `DirichletCharacter.unit_norm_eq_one`, `MulChar.ext`.
+
+**The argument.** gln's `H1` splits over the irreps `(π, t)` of their flow, with `π` a representation of its compact part (`Flow.ker`) and `t` a height (`Irrep.matrix`), and with multiplicity given by the order of `L(π)` (`HasOrder`, `TheoremB`). In the idèle class group the compact part is `Ẑ^×`. At level `N`:
+- `HN N` is `ℓ²` over the pairs `(χ, ρ)`, a character mod `N` and a zero of `L(χ)`;
+- `act t u` multiplies the coordinate of `(χ, ½ + iγ)` by `χ(u) e^{iγt}`, and is a unitary action of `ℝ × (ℤ/N)ˣ` (`norm_act`, `act_mul`);
+- `joint_eigen_iff`: there is `v ≠ 0` with `act t u v = χ₀(u) e^{ilt} v` for all `t, u` iff `L(χ₀, ½ + il) = 0`. The compact part separates the characters (`MulChar.ext`) and time separates the zeros.
+
+**Not here.** Multiplicities (one coordinate per zero), and the maps from level `N` to level `NM`.
