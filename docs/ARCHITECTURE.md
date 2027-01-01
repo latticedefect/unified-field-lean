@@ -296,7 +296,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
-- *the ledger of `RH ⟺ X`, closed: every pre-port door stated with the root supplied.* Dec13: `TieOut` · Dec23: `RootFill` · Dec24: `TieOutFill` · Dec25: `PictureJoins` (`TieOutRest`) · Dec29: `RHPhysics` · Dec30: `TreeStitch` · Dec31: `LedgerClose`
+- *the ledger of `RH ⟺ X`, closed: every pre-port door stated with the root supplied.* Dec13: `TieOut` · Dec23: `RootFill` · Dec24: `TieOutFill` · Dec25: `PictureJoins` (`TieOutRest`) · Dec29: `RHPhysics` · Dec30: `TreeStitch` · Dec31: `LedgerClose` · Jan01: `Supplied` (Weil's and Li's criteria, `Ξ` Laguerre–Pólya, the Rankin–Selberg integral at the zeros)
 - *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP` · Jan01: `BoundaryPoisson` (the boundary term of Poisson summation, the height zeta of `P¹(ℚ)`), `Lerch` (`ζ(0, a) = ½ − a`, Lerch's even half, `L′(χ₅, 0) = log φ`)
 - *other forms of the statement.* Dec14: `ZetaLadder` · Dec19: `SelbergCounterexample` · Dec24: `DeBruijnStrip`, `FieldWeilLevels`, `JensenHyperbolic` · Dec25: `ZetaDirac` · Dec29: `ThesisCh14` · Dec30: `HeatPull`
 - *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage` · Jan01: `ChowlaAll` (two-point Chowla over `𝔽_q[t]` in every degree, from Pellet and Stepanov; join 817), `ChowlaMany` (Chowla over `𝔽_q[t]` at any number of points, the triple, and the degree-2 triple as Legendre's curve; join 839), `BoundedGaps` (Bombieri–Vinogradov from the tree's GRH; gaps ≤ 246; join 834), `TwinParity` (`TwinParityZ` from two-point Chowla; join 838)
@@ -311,7 +311,8 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | proved | Lean |
 |---|---|
 | the order of `L(E, s)` at 1 is the rank, every curve over ℚ | `RH.DensityFunctional.weakBSD_rat` |
-| the sharp explicit formula for every elliptic curve over ℚ; if `∏_{p≤x} N_p/p ~ C (log x)^r` then `r` is the rank (Goldfeld); the asymptotic is Kuo–Murty's `Σ Λ_E(n)/√n = o(√x log x)` given the prime number theorem for `Sym² E` | `RH.DeepCentre.explicitFormula_curve`, `deepRHCentre_exponent`, `deepRHCentre_iff` |
+| the sharp explicit formula for every elliptic curve over ℚ; if `∏_{p≤x} N_p/p ~ C (log x)^r` then `r` is the rank (Goldfeld); the asymptotic is Kuo–Murty's `Σ Λ_E(n)/√n = o(√x log x)`, with nothing else assumed | `RH.DeepCentre.explicitFormula_curve`, `deepRHCentre_exponent`, `RH.CurveSatoTate.deepRHCentre_iff_conrad` |
+| the Frobenius phases of every elliptic curve over ℚ are equidistributed in log windows for Haar measure on a full group (OpenAI's law, taken out of their rank proof); so the mean of `a_p²/p` is `1`, the prime number theorem for `Sym² E` | `RH.CurveSatoTate.curve_law`, `frobenius_law`, `second_moment`, `symSquarePNT` |
 | every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number | `RH.CongruentNumber.isCongruent_of_mod_eight` |
 | abc; over imaginary quadratic fields a second proof (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`) | `RH.AbcRow.conjecture` |
 | Ogg's theorem | `RH.OggTheorem.ogg` |
@@ -334,7 +335,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
 
 **Folders**
-- *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD` · Jan01: `DeepCentre`
+- *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD` · Jan01: `DeepCentre`, `CurveSatoTate` (OpenAI's Frobenius law for every curve; the prime number theorem for `Sym² E`; join 843)
 - *congruent numbers.* Dec25: `CongruentNumbers`, `GaussianFrobenius`, `TwoClassGenus` · Jan01: `EpochTwist` (21 by OpenAI's point on the Schwarzschild epoch; the twist a half-turn of Frobenius)
 - *abc, Beal, Frey curves.* Dec14: `AbcEffective`, `AbcFormalConjectures`, `AbcRow`, `AbcSubspace`, `BealBridge`, `FreyCollapse`, `FreyStitch` · Dec24: `FourRows` · Dec25: `AlpogeP05Bridge`, `InputJoins`, `NumberFieldAbc` · Dec29: `FormalConjectures` · Dec30: `FreyChain` · Dec31: `SpinningTop` (the tennis racket; the Bianchi II bounce; Myers–Perry)
 - *Ogg, Deuring, supersingular curves.* Dec14: `CMCorners`, `OggShtuka` · Dec23: `DeuringBridge` · Dec24: `EisensteinTorus`, `IcosianStitch`, `OggTheorem`, `TwistHasse` · Dec28: `SqrtNegSeven` · Dec29: `DeuringCount`, `DeuringQ`, `SupersingularQ`

@@ -14,11 +14,13 @@ Read from the source at `f893519fb` plus the working tree. Three counts, each fr
 
 | # | what waits | what supplies it | state |
 |---|---|---|---|
-| A1 | `RH.DeepCentre.Centre.SymSquarePNT` (named, "not in the tree"): Birch and Swinnerton-Dyer's product at the centre waits on it | OpenAI's rank proof shows, for every elliptic curve over ℚ, that `log p` and the Frobenius angle are jointly equidistributed (`RADCOM/ST`: `Rotation.Haar`, `G.Full`, `Rotation.Trace`, produced by `C07.Stage.build`). Compiled here, never exported | being written: `Vendor/Whole/Jan01/CurveSatoTate/` |
+| A1 | `RH.DeepCentre.Centre.SymSquarePNT` (named, "not in the tree"): Birch and Swinnerton-Dyer's product at the centre waits on it | OpenAI's rank proof shows, for every elliptic curve over ℚ, that `log p` and the Frobenius angle are jointly equidistributed (`RADCOM/ST`: `Rotation.Haar`, `G.Full`, `Rotation.Trace`, produced by `C07.Stage.build`). Compiled here, never exported | **done** (join 843): `RH.CurveSatoTate.symSquarePNT`, `deepRHCentre_iff_conrad`, `Vendor/Whole/Jan01/CurveSatoTate/` |
 | A2 | the one-link Wilson law sampled by primes, `RH.GLnGalois.wilson_of_wave`, rests on constantterm/gln | the same law of A1, for elliptic curves, with no hypothesis | after A1 |
 | A3 | `RH.WaveDoors.Moment`: "the tree has no closed group of the angles and no windowed mean" | A1 gives both, for curves | after A1 |
 
 ## B. Theorems never given a proof that is here
+
+**Done** (join 843), `Vendor/Whole/Jan01/Supplied/`: Weil's and Li's criteria, `Ξ` Laguerre–Pólya, the height zeta's poles, `PsiPow`, the Barnes–Wall lock, `RankinDivisible`, and the two Deligne theorems on gln. Read and found filled already, by the `supply`/`tie_fill` macros or an unconditional form: `DeltaUniverse` (`delta_universes_gln`), `que_of_limits_noEscape` and `isTight_waveP` (`TreeStitch.WaveCopies`), `mertensSqrt_of_thesisRH` (`SorryLinks`), `zeros_time_reversal` (`TieOutFill`), `jensen_hyperbolic` (through `xi_laguerrePolya`). Left: `limitsAreArea_of_line` and `que_of_line` need three open inputs (`EvenWeylDensity`, `SymSqLine`, `CuspPart`) beside the two proved ones.
 
 | statement proved | theorems still waiting |
 |---|---|

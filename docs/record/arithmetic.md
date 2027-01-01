@@ -166,8 +166,10 @@ rank as exponent, the truncated product sees the same `rank + 1` as the continua
 The sharp truncated explicit formula holds for every elliptic curve over ℚ (`RH.DeepCentre.explicitFormula_curve`, 2027-01-01,
 `Vendor/Whole/Jan01/DeepCentre`), with the central zero of order the rank among its zeros. That zero contributes exactly `rank · log log x` to the
 logarithm of `∏ N_p/p`, so if the product is `~ C (log x)^r` then `r` is the rank (`deepRHCentre_exponent`, Goldfeld, no hypothesis). The asymptotic
-with the rank as exponent is `Σ_{n ≤ x} Λ_E(n)/√n = o(√x log x)` (`deepRHCentre_iff`, Kuo–Murty), given the prime number theorem for `Sym² L(E, s)`
-(`SymSquarePNT`, named), which gives the prime squares' `−½ log 2`; it follows from the curve's moments (`deepRHCentre_of_subGaussian`). OpenAI's proof
+with the rank as exponent is `Σ_{n ≤ x} Λ_E(n)/√n = o(√x log x)` (`deepRHCentre_iff`, Kuo–Murty), with the prime number theorem for `Sym² L(E, s)`
+(`SymSquarePNT`), which gives the prime squares' `−½ log 2`: proved for every curve from the Frobenius law inside OpenAI's rank proof, which
+for every curve equidistributes the Frobenius phases in log windows for Haar measure on a full group (`RH.CurveSatoTate.curve_law`, `symSquarePNT`,
+`deepRHCentre_iff_conrad`, join 843); it follows from the curve's moments (`deepRHCentre_of_subGaussian`). OpenAI's proof
 has the smoothed form: the triangular count has the rank as its `T²/2` coefficient (`RampLaw`, their Corollary `cor:counts`).
 
 **Mertens' theorems.** The PrimeNumberTheorem+ port gave Mertens' first theorem in von Mangoldt form (`Mertens.E1Lambda.ge`, `le`).

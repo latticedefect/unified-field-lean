@@ -17184,3 +17184,7 @@ import Vendor.Whole.Jan01.SmallOpen.OddWords
 import Vendor.Whole.Jan01.SmallOpen.DeligneDrinfeld
 import Vendor.Whole.Jan01.BoundedGaps.Gaps
 import Vendor.Whole.Jan01.TwinParity.Joins
+import Vendor.Whole.Jan01.CurveSatoTate.Law
+import Vendor.Whole.Jan01.CurveSatoTate.Axioms
+import Vendor.Whole.Jan01.Supplied.Supplied
+import Vendor.Whole.Jan01.Supplied.Axioms

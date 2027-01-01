@@ -127,8 +127,9 @@ large `η`.
   is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x` is proved
   (`RH.MertensProd.mertens_product`, `RH.DensityFabric.mertensProduct_holds`), so with the deep form alone the truncated
   product of a curve's densities at the centre falls like `(log x)^{−(rank + 1)}` (`curve_density_centre_deep`). Since 2027-01-01: if the asymptotic
-  holds, its exponent is the rank (`RH.DeepCentre.deepRHCentre_exponent`, Goldfeld, proved), and it is Kuo–Murty's condition given the prime number
-  theorem for the symmetric square (`deepRHCentre_iff`, `SymSquarePNT` named).
+  holds, its exponent is the rank (`RH.DeepCentre.deepRHCentre_exponent`, Goldfeld, proved), and it is Kuo–Murty's condition with nothing else assumed: the prime number
+  theorem for the symmetric square is proved, from the Frobenius law inside OpenAI's rank proof (`RH.CurveSatoTate.symSquarePNT`,
+  `deepRHCentre_iff_conrad`, join 843). What is open is that condition.
 
 **3. Where the two targets meet.**
 

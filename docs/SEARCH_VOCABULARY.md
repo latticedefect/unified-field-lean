@@ -525,8 +525,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @satotate: Sato–Tate law; Serre's equidistribution; Plancherel measure; Weyl's law
 - plain: how the angles are spread out, over primes or over levels
-- names: `SatoTateLaw` `serreMoments` `jointLaw` `plancherel` `NetworkDense` `wilson_of_wave` `tiltedMean` `Sato.Tate` `Serre.s law` `equidistribut` `Weyl.s law` `pair correlation`
-- where: Dec28/SerreLaw, Dec27/PastExtremal, Dec25/SpinCharacters, Dec29/GLnGalois, Dec29/LoefflerSU3, Dec30/OpenEnd
+- names: `SatoTateLaw` `serreMoments` `jointLaw` `plancherel` `NetworkDense` `wilson_of_wave` `tiltedMean` `Sato.Tate` `Serre.s law` `equidistribut` `Weyl.s law` `pair correlation` `CurveSatoTate` `curve_law` `frobenius_law` `window_law` `window_square` `second_moment` `symSquarePNT` `SymSquarePNT` `Rotation.Haar` `RankinBound` `QGroup.Full` `logDensity_pWeight` `log window`
+- where: Dec28/SerreLaw, Dec27/PastExtremal, Dec25/SpinCharacters, Dec29/GLnGalois, Dec29/LoefflerSU3, Dec30/OpenEnd, Jan01/CurveSatoTate
 
 ### @surface: Eisenstein series; continuous spectrum; scattering matrix; Lax–Phillips theory; Selberg zeta function
 - plain: the modular surface rings, and its tones are the zeros of zeta, halved

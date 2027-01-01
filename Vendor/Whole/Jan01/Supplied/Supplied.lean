@@ -47,7 +47,11 @@ theorem li_positivity : RH.FormalConjectures.FCLiPositive :=
   RH.FormalConjectures.fcLi_of_rh RH.riemann_hypothesis
 
 /-- **`Ξ` in the Laguerre–Pólya class**, in the Taylor form of the Jensen polynomials. -/
-theorem xi_laguerrePolya_proved := RH.JensenHyperbolic.xi_laguerrePolya RH.riemann_hypothesis
+theorem xi_laguerrePolya_proved :
+    ∃ R : ℕ → Polynomial ℂ, (∀ N, RH.JensenHyperbolic.WRR (R N)) ∧
+      ∀ k, Filter.Tendsto (fun N => (k.factorial : ℂ) * (R N).coeff k) Filter.atTop
+        (nhds ((RH.Hammer.JensenClosed.RH.Jensen.γ k : ℝ) : ℂ)) :=
+  RH.JensenHyperbolic.xi_laguerrePolya RH.riemann_hypothesis
 
 /-- **The height zeta of `P¹(ℚ)` has its poles in the strip on the line.** -/
 theorem height_poles_on_line {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) (hz : riemannZeta s = 0) :
@@ -66,7 +70,11 @@ theorem rankinDivisible : RH.GravityLaw.SymSqEntireProof.RankinDivisible :=
 
 /-- **Matter never rests**, on constantterm/gln's accepted statements. -/
 theorem matter_never_rests_gln (hR : RH.GLnGalois.EigenformRepresentation) (hT : RH.GLnGalois.RepresentationRamanujan)
-    {p : ℕ} (hp : p.Prime) (h0 : RH.Rank16Holonomy.tau p ≠ 0) :=
+    {p : ℕ} (hp : p.Prime) (h0 : RH.Rank16Holonomy.tau p ≠ 0) :
+    ∃ u : ℝ, 0 < u ∧ |(RH.Rank16Holonomy.tau p : ℝ)| = 2 * (p : ℝ) ^ ((11 : ℝ) / 2) / Real.cosh u ∧
+      ∀ (n : ℕ) (ℓ : Fin (n + 1) → RH.BilliardBound.W), (∀ z : UpperHalfPlane, RH.RingFlux.flux ℓ • z = ModularGroup.S • z) →
+        ∀ z : UpperHalfPlane, RH.HoleComplexTime.HorizonPt (RH.MatterFlip.matterM p) (RH.MatterFlip.matterA p) z →
+          IsLeast (RH.RingFlux.energies ℓ z) ((2 * u) ^ 2 / (n + 1)) :=
   RH.MatterFlip.matter_never_rests (RH.GLnGalois.deligneBound_of_gln hR hT) hp h0
 
 /-- **Lehmer's conjecture is that the turn of no prime closes**, on constantterm/gln's accepted statements. -/

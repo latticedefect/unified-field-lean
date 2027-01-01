@@ -703,6 +703,10 @@ All in Lean, standard axioms. Built here unless the entry says "accepted Lean".
   - the theorems of `RH.BsdRank` and `RankJoins` that took `WeakBSD` as a hypothesis, without it; `L(E, 1) ≠ 0` for the Fermat cubic
     `y² = x³ − 432` (`curveL_fermatCubic_one_ne_zero`).
   - Feeds: the rank on the densities, `−rank E(ℚ)` as the residue of the excess (`rank_density_curve_unconditional`).
+  - **Its Frobenius law** (`Vendor/Whole/Jan01/CurveSatoTate/`, 2027-01-01, join 843): inside the proof, for every curve, the Frobenius phases at the good primes
+    are equidistributed in log windows for Haar measure on a full group (`RH.CurveSatoTate.curve_law`, `frobenius_law`). So the mean of `a_p²/p` is `1`
+    (`second_moment`), the prime number theorem for `Sym² E` (`symSquarePNT`, no hypothesis), and Birch and Swinnerton-Dyer's product at the centre is
+    Conrad's condition for the curve with nothing else assumed (`deepRHCentre_iff_conrad`).
   - **Congruent numbers** (`Vendor/Whole/Dec25/CongruentNumbers/`): every squarefree `n ≡ 5`, `6` or `7 mod 8` is the area of
     a rational right triangle (`RH.CongruentNumber.isCongruent_of_mod_eight`, from `isCongruent_of_mod_eight_eq_five`,
     `isCongruent_of_mod_eight_eq_six`, `isCongruent_of_mod_eight_eq_seven`). In each class `1, 2, 3 mod 8` an infinite family
