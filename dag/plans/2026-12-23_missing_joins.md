@@ -19078,3 +19078,17 @@ Tom, 2027-01-01: "we have the casimmir function".
 **What it teaches.** The flip is stopped for good, not only to first order. The partner's field makes the energy minus a multiple of the Casimir positive definite around the steady spin, and since both are conserved the racket never leaves a neighbourhood of its middle axis. Alone (`k = 0`) the coefficient `r − p` of `L₁²` is negative and no such function exists: the flip.
 
 **Not here.** Both rackets moving: the six-variable energy–Casimir function has the cross term `λ u₃ v₃`, and its definiteness is not proved. The tree's `RH.Thesis.GraphCasimir.casimir s = s(1 − s)` (of `sl₂`) is not joined to the rigid body's `|L|²` (of `so(3)`).
+
+## 766. Ripples exist, and they fade as light does: states of the lattice with energy the fields do not see, 2026-12-31
+
+Tom: "Prove they exist". Files `Dec31/ExactRipple/{StandingWave, Exist}.lean`, `RH.GravityLaw.EinsteinLimit`. It closes what 755 and 759 left open: that there are states with `A > 0` from which no energy has escaped.
+
+**What was there**, used by name: `fol_sharp`, `states_of_follow`, `Fw.form_limit`, `Fw.current`, `kin_ge`, `fsq_near`, `XF_scaled`, `current_diff`, `exists_slow`, `exists_linear_flow`, `isWave_const`, `later_energy` (`EinsteinLimit`); `gowdy_path` (`RootIILimit`); `exists_gowdyFlow`, `exists_waveSystem`; `Slow.compare`, `rest_le`, `Fw.ripple_light_limit`, `Fw.transmission` (755, 759).
+
+**Joined.** No hypothesis. **`standing_wave`**: on a universe that stands still there are exact classical ripples of any energy, as low as we like, with no height and a bounded speed at the first time; they get faster as they get lower. `wave_states`: for every wave map in the table, states that follow it with its energy. **`stiff`**: a function of the core near such states has at least their energy, less a multiple of its distance; the multiple depends on the greatest speed of the wave and not on how fast it ripples. **`exists_ripples`**: for every `A ≥ 0`, unit states that follow the still universe, with the energy `A` beyond it, and `Tight`. **`ripples_exist`**: so there are lattices, evolutions and states for which the energy of the ripples tends to `e^(−(t − a)) A` at every time `t` of the interval.
+
+**What it teaches.** The fields can see a universe in which nothing moves while it holds any energy in ripples too fine for them, and that energy redshifts as light. What keeps it from escaping is that the speed of the ripples is bounded: then a part of the state with little norm has little energy.
+
+**Triviality.** For `A = 0` it is the still universe. The content is `A > 0`.
+
+**Not here.** Ripples on a universe that moves. Ripples of the length of the lattice spacing: these are long next to it. That the rate fails for states from which energy escapes.
