@@ -329,8 +329,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @instanton: Fractional instantons; self-dual fields; topological charge ½
 - plain: a clog in the flux that will not drain; its price tends to π²
-- names: `clog` `clog_limit` `cheapest_one_hand` `instanton` `self.dual` `topological charge` `hands_le` `farPrice` `one hand`
-- where: Dec29/DiracHands, Dec29/FractalFabric, Dec29/KerrClog, Dec29/TwoEnds
+- names: `clog` `clog_limit` `cheapest_one_hand` `instanton` `self.dual` `topological charge` `hands_le` `farPrice` `one hand` `clog_floor` `box_action_floor` `Z1_explicit` `tunnelling rate` `'t Hooft flux`
+- where: Dec29/DiracHands, Dec29/FractalFabric, Dec29/KerrClog, Dec29/TwoEnds, Dec31/OneLoop (ClogBox: the floor on the box `t × a × l × l`, `2tal²/P²`)
 
 ### @leeyang: Lee–Yang zeros; Vitali's theorem; analyticity in the coupling
 - plain: where a system's partition function can vanish; no zeros near the real line means no phase change

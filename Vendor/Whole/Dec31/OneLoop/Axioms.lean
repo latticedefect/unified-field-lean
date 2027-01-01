@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec31.OneLoop.Purity
 import Vendor.Whole.Dec31.OneLoop.Transfer
 import Vendor.Whole.Dec31.OneLoop.Swaps
+import Vendor.Whole.Dec31.OneLoop.ClogBox
 
 #print axioms RH.OneLoop.circ_purity
 #print axioms RH.OneLoop.lap_purity_exact
@@ -23,3 +24,13 @@ import Vendor.Whole.Dec31.OneLoop.Swaps
 #print axioms RH.OneLoop.one_loop_mass
 #print axioms RH.OneLoop.splitting_is_swaps
 #print axioms RH.OneLoop.swaps_two_sided
+#print axioms RH.ClogBox.line_link_le
+#print axioms RH.ClogBox.line_line_le
+#print axioms RH.ClogBox.sheet_le
+#print axioms RH.ClogBox.sheet_sq
+#print axioms RH.ClogBox.fold
+#print axioms RH.ClogBox.floor
+#print axioms RH.ClogBox.box_sign
+#print axioms RH.ClogBox.box_action_floor
+#print axioms RH.ClogBox.Z1_explicit
+#print axioms RH.ClogBox.cube_floor

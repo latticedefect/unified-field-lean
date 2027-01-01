@@ -208,6 +208,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 | the twisted box's one-loop purity exactly: `(det lap t)²/det lap 2t = ∏ tanh²(tθᵢ/2)`, the volume cancelled; the two flux sectors have one one-loop limit, and their splitting is a tunnelling, at most `e^{−βδ}` | `RH.OneLoop.lap_purity_exact`, `det_purity_exact`, `tunnelling` |
 | one transfer matrix `[[a, −1], [1, 0]]`: the racket's handle is its boost (`a > 2`), the moving body its rotation (`|a| < 2`), each mode of the twisted box a boost (`det circ = tr Tᵗ − 2`), and the amplituhedron's lens row a chain of it | `RH.OneLoop.circ_det_trace`, `lens_chain`, `handle_boost`, `mode_rapidity` |
 | the twisted box's one-loop mass lies between `log(1 + 2/l)` and `π/l`; its flux splitting is the swap count `artanh(Z1/Z0)`, at least `½ t e^{−2βl²}` and at most `e^{−βδ}` | `RH.OneLoop.one_loop_mass`, `splitting_is_swaps`, `swaps_two_sided` |
+| the clog floor on the twisted box: every field with both units of twist costs at least `2 t a l²/P²`, `P` the largest product of two sides (`2` on the cube), so the tunnelling amplitude `Z1 ≤ e^{−β·2tal²/P²}`, the rate `2l²/(ta)` explicit | `RH.ClogBox.fold`, `floor`, `box_action_floor`, `Z1_explicit` |
 | in two dimensions the gap at every coupling, for gauge fields and for rotors (`RH.RotorGap.rotorGap2D`) | `RH.TwoDTransfer.uniformGap2D` |
 
 **Folders**

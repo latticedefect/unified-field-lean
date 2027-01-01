@@ -18597,3 +18597,26 @@ theorem on the network; written up in `docs/record/networks-and-waves.md`.
 
 **Not here.** The 42 edges as FLT's `ssPlaces 167 2 κ` and reversal as FLT's `W₂` (the bridge that would make the edge modes the
 newforms in Lean); the rows at 197, 263, 349 in Lean.
+
+## 733. The clog floor on the twisted box: the tunnelling amplitude with an explicit rate, 2026-12-31
+
+Tom, 2026-12-31: "Port it" (the cube's clog floor `RH.Clog.clog_floor`, two crossed units cost at least `2`, to the box `t × a × l × l` of
+`Dec29/TwistedTorus`, to make the `δ` of `Z1_small` a number). Searched first: the tree had `Z1_small` (a `δ > 0` by compactness),
+`OneSite.holFar` (a `κ₀` by compactness on one site) and `Explicit.box_rate` (`K m³³`, `K` not computed); no computed action floor for the box.
+New, `Vendor/Whole/Dec31/OneLoop/ClogBox.lean` (`RH.ClogBox`, 10 theorems with `#print axioms`, standard):
+
+- `line_link_le`, `line_line_le`, `sheet_le`, `sheet_sq`: Clog's fold on any finite lattice with four commuting shifts of periods
+  `n₀, n₁, n₂, n₃`; Cauchy–Schwarz over the `n_μ n_ν` faces of a sheet.
+- **`fold`**: `Σ_x unitCost tw (the four closed lines through x) ≤ Σ_{μ<ν} (n_μ n_ν)² · Σ_x cost(face of μν)`, for any signs whose every sheet
+  carries the sign of its plane. **`floor`**: with `RH.Clog.unit_two`, `2|X| ≤ P² · action` for two crossed units, `P ≥` every `n_μ n_ν`.
+- `box_sign`: on the box, the sheet sums of the two units of twist (`sB = sW · s01`, as bits `bitB`) are one in `(0, 1)` and `(2, 3)`, zero
+  elsewhere (`sB_cs`, `sheet_pair`, `wall_count`, `crd_stp`, `stp_round`).
+- **`box_action_floor`**: every field of the box with both units costs at least `2 t a l² / P²`, `P = max(ta, tl, al, l²)`.
+  `cube_floor`: `2` on `l⁴`, as `clog_floor`.
+- **`Z1_explicit`**: `Z1 ≤ exp(−β · 2 t a l² / P²)`. With `t ≥ a ≥ l` the rate is `2 l²/(t a)`, the shape of 't Hooft's flux energy
+  (transverse area over twisted area).
+
+What it joins: `RH.OneLoop.swaps_two_sided` now has both sides as numbers, the swap count between `½ t e^{−2βl²}` and
+`e^{−2βl²/(ta)}` (for `t ≥ a ≥ l`); on the cube the two exponents are `2βl²` and `2β`. The open step of link 5 is unchanged: the rate here is a
+lower bound that does not grow with `l` on the cube, where the lower side grows like `l²`; closing the gap between `2` and `2l²` is the
+action of a spread-out unit of flux. LIVE_PROOF §§1–4 unchanged.
