@@ -1,8 +1,10 @@
 -- GENERATED statement from intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean@221d40752 (lines 1-724, 726-869; commit 221d40752, plans 2026-11-07/weil positivity: HeckeMatch) :: HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet
 -- (intake copy intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean; laid out at the pin as module Plans.Nov07.HeckeMatch = config preamble + lines 1-724, 726-869 of the copy with its recorded source patches).
 -- Generator: scripts/pipeline/stubs_plan.py --units unit64 (Stage 2 spans; no namespace renames).
--- Do not edit; frozen at Gate A.
+-- Statement frozen at Gate A; closed 2027-01-01 by the Solution it imports.
 import Architect
+import P2M.Util
+import Solutions.S_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Mathlib.Algebra.Algebra.Defs
@@ -138,7 +140,8 @@ theorem ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet
     (hα : (heckeAlphaC κ N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ N ℓ).toRingHom.IsIntegral)
     (i j : ClassSet (Submodule.finiteIdeleStabilizer R)) :
     ssHeckeMatrixC q' κ N ℓ hα hβ (e i) (e j) =
-      classSetHeckeMatrix (Submodule.finiteIdeleStabilizer R) (primeHeckeSet R ℓ) i j := by sorry
+      classSetHeckeMatrix (Submodule.finiteIdeleStabilizer R) (primeHeckeSet R ℓ) i j := by
+  p2m_exact_reverting @P2MW.S_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet.solution
 
 end
 

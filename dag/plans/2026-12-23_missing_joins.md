@@ -228,7 +228,7 @@ of all 113,344 Lean files on disk outside `.lake/packages` (`intake`, `Ports`, `
 **Left, of the 24 live `sorry`s the scan found (17 closed, 18 since 2026-12-28):**
 - `RH.ClosedPolynomial.hasse_3375`: closed on 2026-12-28 (§180). `RH.SorryFill.ClosedPolynomial.SqrtNegSevenEnd`, the rational
   endomorphism `γ` of `y² = x³ − 35x − 98` with `γ ∘ γ = [−7]`, is a theorem, from the curve's 2-isogeny.
-- `HeckeMatch.geomFibreCount` and `HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet` at level `N`: the
+- (closed 2027-01-01, §858) `HeckeMatch.geomFibreCount` and `HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet` at level `N`: the
   second follows from the first. Missing at level `N`: the swap of the two degeneracy maps on `charLDegeneracyRoof κ N ℓ`,
   the orbit map's places as `resVS κ N E C`, and a form of `ssPlace_eq_of_evalAt_jGeomGen_eq` there.
 - `RH.Thesis.CC.Open.band_concentration`: twelve numerical bounds on the top eigenvalue of the sinc kernel.
@@ -20701,3 +20701,17 @@ Tom: "is intersting", "Yes, in Lean". `Vendor/Whole/Jan01/QuarkFirst/{Walk, Aver
 **Used by name.** `one_iff`, `one_floor`, `letter_quark`, `letter_class`, `integral_cv`, `excited_le` (`RH.ColourOrbits`); `orbit_floor`, `plaq_loop` (`RH.PrimeOrbits`); `exists_eigenbasis`, `exists_continuous_eigen`, `kerOp_compact` (`RH.TransferOperator`); `exp_rem` (`RH.FixedNetwork`).
 
 **What it is not.** The gap at weak coupling. `Λ` is the value of the empty slice, and at weak coupling the vacuum itself lies below `Λ quarkLink⁴` (numerics, one plaquette: from `β` between 5 and 6). What is owed is a contraction measured from the vacuum (`RH.ColourOrbits.ratio_of_orbits`). `SU(N)`, `N ≥ 4`, above `β = 1/2` is not here.
+
+## 858. The supersingular Hecke matrix counts neighbours at every level: two November stubs closed, 2027-01-01
+
+Tom 2027-01-01: "so through the solutions folder and see if we have missed anything to close". `Vendor/Whole/Jan01/FibreCount/`, `RH.FibreCount`, standard axioms, no `sorry`.
+
+**Proved.** `geomFibreCount` is `HeckeMatch.geomFibreCount` for every `N` prime to `q'` and `ℓ`; `ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet` is the matrix statement at every level. Both are in `Theorems/` with a Solution.
+
+**Why.** The automorphism of `X₀(Nℓ)` that exchanges its two maps to `X₀(N)` turns the column into a sum of ramification indices over the points above `(E, C)`. Those points are pairs `(C', D)` (`joinEquiv`); the orders of `j − j(E)` above and below count subgroups; an automorphism of `E` carries each `C'` of the same point to `C`, so their number cancels.
+
+**What had blocked it.** On 2026-12-24 five closures of the Fermat tree had no compiled files. They have since been built. The one statement missing was that a rational isomorphism is a change of variables on the points, `exists_variableChange_points`.
+
+**Used by name.** `exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap`, `moduliPlace_orbitClauses`, `inertiaDegAlong_heckeAlphaC_eq_one` (the Fermat tree); `exists_comp_eq_of_dualPair_vendored` (`HeckeMatch`); `ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_geomFibreCount` (`RH.HeckeMatchLevelOne`).
+
+**Left without a Solution.** `RH.Thesis.CC.Skel.sonin_trace_identity` and `eps_form_bound`, Connes and Consani's Theorems 7 and 11. They lie on an old road to RH, which is proved.

@@ -1,7 +1,7 @@
 -- DAG composition, not generated from a source: the rung route's input reduced to the root (the Prove2me "reduction"
--- shape: a solution that imports a statement resting on an open one). The only content is the application of
+-- shape). The only content is the application of
 -- RH.Connections.rungMap_all_iff_rh (sealed: `RungMap D` at every rung in (2, 4] is equivalent to RiemannHypothesis) to
--- RH.riemann_hypothesis. While the root rests on an open statement this solution carries sorryAx through it.
+-- RH.riemann_hypothesis, which is proved.
 import Theorems.Thm_RH_Connections_rungMap_all_iff_rh
 import Theorems.Thm_RH_riemann_hypothesis
 

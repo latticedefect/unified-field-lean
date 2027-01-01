@@ -1,8 +1,10 @@
 -- GENERATED statement from intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean@221d40752 (lines 1-724, 726-869; commit 221d40752, plans 2026-11-07/weil positivity: HeckeMatch) :: HeckeMatch.geomFibreCount
 -- (intake copy intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean; laid out at the pin as module Plans.Nov07.HeckeMatch = config preamble + lines 1-724, 726-869 of the copy with its recorded source patches).
 -- Generator: scripts/pipeline/stubs_plan.py --units unit64 (Stage 2 spans; no namespace renames).
--- Do not edit; frozen at Gate A.
+-- Statement frozen at Gate A; closed 2027-01-01 by the Solution it imports.
 import Architect
+import P2M.Util
+import Solutions.S_HeckeMatch_geomFibreCount
 import Definitions.Def_U64_HeckeMatch
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Algebra.Hom
@@ -54,13 +56,14 @@ section
 open scoped Quaternion TensorProduct NumberField Pointwise
 open QuaternionAlgebra CerednikDrinfeld ModularCurve AlgebraicCurve
 
-/-- OPEN (G): the geometric fibre count of `GeomFibreCount`. -/
+/-- (G): the geometric fibre count of `GeomFibreCount`, at every level. -/
 @[blueprint "thm:heckematch-geomfibrecount"]
 theorem geomFibreCount {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
     (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]
     (N : ℕ) [NeZero N] (hq'N : ¬ q' ∣ N) (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N)
     (hα : (heckeAlphaC κ N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ N ℓ).toRingHom.IsIntegral) :
-    GeomFibreCount q' κ N ℓ hα hβ := by sorry
+    GeomFibreCount q' κ N ℓ hα hβ := by
+  p2m_exact_reverting @P2MW.S_HeckeMatch_geomFibreCount.solution
 
 end
 

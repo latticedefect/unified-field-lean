@@ -26,8 +26,6 @@ CLOSED_BY = {
     'RH.Thesis.CC.Open.photonFree_lt_two': F + 'ConnesConsani.photonFree_lt_two',
 }
 WHY_OPEN = {
-    'HeckeMatch.geomFibreCount': 'Proved at level one (RH.SorryFill.geomFibreCount_levelOne); open at the other levels.',
-    'HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet': 'Proved at level one (RH.SorryFill.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_one); open at the other levels.',
     'RH.Thesis.CC.Skel.sonin_trace_identity': 'Connes and Consani, Theorem 7: published, not in Lean.',
     'RH.Thesis.CC.Skel.eps_form_bound': 'Connes and Consani, Theorem 11: published, not in Lean.',
     'RH.Thesis.CC.Open.band_concentration': 'Twelve numerical constants of a time-band operator, computed in floating point and not verified.',
