@@ -22022,3 +22022,36 @@ Tom: "Keep going", "Keep going on Prop. 1 and Prop. 2", "Go on to (c5)", "Go on 
 **What it teaches.** On each fibre of the derivative the Möbius function is a product of quadratic characters of residue fields (Pellet with the derivative), so the long divisors become short sums of characters, and Lemma 3 is the one place cohomology enters for them. With Prop. 1's class comparison the same holds for the short divisors: the elementary layer of the twin count over `𝔽_q[t]` at fixed `q` is complete.
 
 **Not here.** (I) `ClassComparison` and (II) `ShortComplete` themselves. The integers: none of this reaches twin primes over ℤ.
+
+## 912. The one-theory page joined to the day's work and to the older outside proofs: 37 theorems of number theory and 28 bridges in one proposition, 2027-01-01
+
+Tom, 2027-01-01: "do you want to update and join onto the new/older work", "I want to solve everything else and it will pop".
+
+**In Lean.** `RH.OneTheory.theory` (`Vendor/Whole/Jan01/OneTheory/Theory.lean`), standard axioms (fixed by `#guard_msgs`), built under
+`scripts/memguard.sh`: three modules (`Everywhere`, `Theory`, `Axioms`), 197 s, one Lean process of 18.5 GB.
+
+- **`Numbers`, 17 more (37 in all).** The Riemann hypothesis for every number field, Artin's holomorphy and Dedekind's conjecture
+  (Alpöge: `RH.AlpogePortErh.erh`, `RH.AlpogePortTargets.artinHolomorphy`, `dedekindConjecture`); the Riemann hypothesis for `L(E, s)`
+  (`RH.DensityFunctional.curveL_zero_re_eq_one`); Fermat (`RH.BealBridge.fermatLastTheorem`); Mordell–Weil over every number field (Stoll,
+  `WeierstrassCurve.Affine.fg_point_of_numberField`); `E₈` and the Leech lattice the densest (`RH.PackingJoins.spherePackingConstant_eight`,
+  `spherePackingConstant_twentyFour`); abc over every number field (`RH.AlpogeP05Bridge.uniformImpl`); twin primes over every `𝔽_q[t]`,
+  `q ≥ 7` (join 848, `RH.TwinFq.twinPrimeStatementFq`) and their count in degree 4 (join 876, `RH.TwinPrime.QuarticNu.degreeFourCount`);
+  prime k-tuples for every odd `q` (join 893, `RH.PrimeTuples.prime_tuples_odd`); twisted Chebotarev over `𝔽_{q²}(t)` (join 872,
+  `RH.PrimeTuples.chebotarev_twisted`); every curve's Euler product at every `Re s > 1` (join 881, `RH.GasCharge.curve_euler_right`); the class
+  number formula as the primes' gas at `s = 1` (join 906, `RH.GasCharge.field_gas_at_one`); `Tr B(64) = 144` exactly at 167 and 431 (join 888,
+  `RH.CavityPrimes.cavity_primes`); the mass divides the network's spanning trees at every prime level (join 891, `RH.NetworkTrees.trees_every_level`).
+- **`Bridges`, 8 more (28 in all).** The 4D lattice is a strict root at each volume and every coupling, and that alone gives no one `q` for all
+  volumes (join 871, `RH.VolumeRoot.volume_root`, `exchange_fails`); the photon's `+1` is the primon gas's counterterm (join 896,
+  `RH.GasCharge.photon_is_counterterm`); every cyclotomic field is one neutral and `φ(N) − 1` charged gases (join 886, `cyclotomic_gases`); a
+  prime's density is the fringe pattern of its returns, and with Frobenius for a clock every state keeps its mean exactly at the Monster primes
+  (join 873, `RH.InterferenceStitch.density_is_fringes`, `frobenius_keeps_iff_monster`); the hole Frobenius glues is round in every even
+  `D ≥ 4` (join 898, `RH.HoleSheet.frobenius_round`); the corners of the plane's seven colours make `E₈` (join 875, `RH.PlaneSeven.corners_give_e8`).
+
+**Not on the page.** The day's physics belongs on `Physics.lean`, which other sessions keep (the One Lagrangian, `α`); the crystal's gap in each
+phase (join 864), folded light (892), the bodies in Einstein's equations and the quadrupole formula (870, 874, 895) and the horizon fluid (894)
+are not on it yet. `RH.TwinFq.twin_iff_all_fields` (join 877) waits on its module's rebuild. The Weil conjectures and Deligne's bound from the
+Weil side stay off: the AxiomWeil port declares seventeen names that OpenAI's rank proof, which the page imports, also declares
+(`OAI.NumberTheory.Transcendence.Geo`).
+
+**What it teaches.** The page holds the primes' statements over `ℤ` and over `𝔽_q[t]` side by side, and the gases of the primes over `ℤ` as
+bridges. Its one open instance is unchanged: the lattice at one `q` for all volumes (`open_gap_is_root`, `volume_not_uniform`).

@@ -24,9 +24,9 @@ The project starts there and goes in three directions.
 
 **One proposition.** Most of the main results of all three are a single Lean proposition, [`Theory`](Vendor/Whole/Jan01/OneTheory/Theory.lean), proved with no hypothesis. Its build fails unless the proof depends only on Lean's three standard axioms. It has four parts:
 
-- `Numbers`: twenty theorems of number theory, among them the Riemann hypothesis and its form for Dirichlet `L`-functions, the rank of every elliptic curve over `ℚ` and its parity, congruent numbers, abc, Ramanujan's bound at every level, and Selberg's theorem.
+- `Numbers`: thirty-seven theorems of number theory, among them the Riemann hypothesis and its forms for Dirichlet `L`-functions and for every number field, Artin's and Dedekind's conjectures, the rank of every elliptic curve over `ℚ` and its parity, Fermat, abc over every number field, Mordell–Weil, the densest packings in 8 and 24 dimensions, Ramanujan's bound at every level, Selberg's theorem, and twin primes and prime tuples over `𝔽_q[t]`.
 - `Physics`: the results in physics, themselves one theorem, [`physics`](Physics.lean).
-- `Bridges`: twenty theorems that join the two subjects, most of the [connections](#connections) below among them.
+- `Bridges`: twenty-eight theorems that join the two subjects, most of the [connections](#connections) below among them.
 - `Accepted`: seven statements that follow from Lean proofs not compiled here, each as an implication from the statements it uses.
 
 Each part quotes theorems proved elsewhere in the repository. What `Theory` adds is that all of them, and the bridges between them, sit in one statement under one axiom check.
@@ -701,7 +701,7 @@ lake build +FinalCheck
 
 [FinalCheck.lean](FinalCheck.lean) compiles only if both Riemann hypothesis theorems rest on the three standard axioms and nothing else. The first build compiles about 2,100 modules besides Mathlib.
 
-To check the main results together, build `Vendor.Whole.Jan01.OneTheory.Theory`. It compiles only if `Theory` is proved on the three standard axioms. One Lean process needs about 17 GB of memory.
+To check the main results together, build `Vendor.Whole.Jan01.OneTheory.Theory`. It compiles only if `Theory` is proved on the three standard axioms. One Lean process needs about 19 GB of memory.
 
 To check another result, follow its link, build that module, and run `#print axioms` on the theorem's full name. For Birch and Swinnerton-Dyer, build `Vendor.Whole.Dec24.DensityFunctional.Axioms.WeakBSDProof`: 14,697 modules, with about 15 GB of memory for one Lean process.
 

@@ -33,6 +33,28 @@ import Vendor.Whole.Jan01.BoundedGaps.Gaps
 import Vendor.Whole.Jan01.OneTheory.CurveRoot
 import Vendor.Whole.Jan01.OneTheory.DeltaRoot
 import Vendor.Whole.Jan01.OneTheory.Everywhere
+import Vendor.Whole.Dec24.AlpogePortErh.PortErh
+import Vendor.Whole.Dec24.AlpogePortTargets.ArtinDedekind
+import Vendor.Whole.Dec14.BealBridge.BealBridge
+import Vendor.Whole.Dec19.MordellWeil.RankDoor
+import Vendor.Whole.Dec24.PackingJoins.Viazovska
+import Vendor.Whole.Dec24.PackingJoins.LeechOptimal
+import Vendor.Whole.Dec25.AlpogeP05Bridge.LogMax
+import Vendor.Whole.Jan01.TwinFq.Infinite
+import Vendor.Whole.Jan01.PrimeTuples.DirAssembly
+import Vendor.Whole.Jan01.PrimeTuples.ChebotarevTwisted
+import Vendor.Whole.Jan01.DegreeFour.Count
+import Vendor.Whole.Jan01.GasCharge.Curve
+import Vendor.Whole.Jan01.GasCharge.NumberField
+import Vendor.Whole.Jan01.GasCharge.Cyclotomic
+import Vendor.Whole.Jan01.GasCharge.Photon
+import Vendor.Whole.Jan01.CavityPrimes.Count
+import Vendor.Whole.Jan01.NetworkTrees.EveryLevel
+import Vendor.Whole.Jan01.VolumeRoot.VolumeRoot
+import Vendor.Whole.Jan01.InterferenceStitch.Frobenius
+import Vendor.Whole.Jan01.InterferenceStitch.Returns
+import Vendor.Whole.Jan01.HoleSheet.Sheet
+import Vendor.Whole.Jan01.PlaneSeven.Joins
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -51,7 +73,12 @@ billiard's rational epochs are curves whose ranks are orders of vanishing (`epoc
 (`covers_are_hecke`), its tones are the zeros of `ζ` (in `Physics`). Ramanujan's bound at every level and the lattice mass gap are one
 spectral condition (`one_condition`); Lehmer's conjecture is that no universe of `Δ` is flat (`lehmer_flat`); four dimensions, as the
 shadow of `E₈ ⊕ U`, count the primes (`shadow`); and the Weil form of `ζ` has a mass gap in every box that closes in infinite volume
-(`weil_box`).
+(`weil_box`). A number field is a gas of the primes, one neutral part and charged ones (`cyclotomic_gas`), whose value at the photon's pole
+is the class number formula (`class_number`), and the photon's `+1` is that gas's counterterm (`photon_counterterm`). A prime's density is
+the fringe pattern of its returns (`prime_fringes`), and with Frobenius for a clock every state keeps its mean exactly at the Monster primes
+(`monster_clock`). The hole Frobenius glues is round in every even dimension (`round_hole`); the corners of the plane's seven colours make
+`E₈` (`corners_e8`). The 4D lattice is a strict root at each volume and every coupling (`volume_root`); what is open is one `q` for all
+volumes (`volume_not_uniform`, `open_gap_is_root`).
 -/
 
 set_option autoImplicit false
@@ -100,6 +127,40 @@ structure Numbers : Prop where
   lehmer : type_of% @RH.LehmerClasses.lehmer_lt_396156469247999
   /-- Two-point Chowla over `𝔽_q[t]` in every degree. -/
   chowla : type_of% @RH.ChowlaAll.chowla_two_point.{0}
+  /-- The Riemann hypothesis for every number field (Alpöge). -/
+  erh : Alpoge.ExtendedRiemannHypothesis.Statement
+  /-- Artin's holomorphy conjecture (Alpöge). -/
+  artin : Alpoge.ArtinHolomorphy.Statement
+  /-- Dedekind's conjecture (Alpöge). -/
+  dedekind : Alpoge.DedekindConjecture.Statement
+  /-- The Riemann hypothesis for `L(E, s)`, every elliptic curve over `ℚ` (OpenAI). -/
+  curve_zeros : type_of% @RH.DensityFunctional.curveL_zero_re_eq_one
+  /-- Fermat's Last Theorem (OpenAI's Beal). -/
+  fermat : FermatLastTheorem
+  /-- Mordell–Weil over every number field (Stoll). -/
+  mordell_weil : type_of% @WeierstrassCurve.Affine.fg_point_of_numberField.{0}
+  /-- `E₈` is the densest packing in dimension 8 (Viazovska). -/
+  packing_eight : type_of% @RH.PackingJoins.spherePackingConstant_eight
+  /-- The Leech lattice is the densest in dimension 24 (Cohn–Kumar–Miller–Radchenko–Viazovska). -/
+  packing_twentyfour : type_of% @RH.PackingJoins.spherePackingConstant_twentyFour
+  /-- abc over every number field, uniformly (Alpöge). -/
+  abc_fields : Alpoge.AbcStatement.UniformImpl
+  /-- Infinitely many twin primes over every `𝔽_q[t]`, `q ≥ 7`, for every shift. -/
+  twin_Fq : type_of% @RH.TwinFq.twinPrimeStatementFq.{0}
+  /-- The number of twin prime pairs of degree 4 over `𝔽_q[t]`, `q ≡ 1 (mod 4)`. -/
+  twin_degree_four : type_of% @RH.TwinPrime.QuarticNu.degreeFourCount
+  /-- The prime k-tuples conjecture over `𝔽_q[t]` for every odd `q`: `nᵐ N = qⁿ + O(q^{n−1/2})`. -/
+  tuples_Fq : type_of% @RH.PrimeTuples.prime_tuples_odd
+  /-- Chebotarev over `𝔽_{q²}(t)` in Bombieri's twisted form: every twisted Frobenius count is `q² + 1 + O(|G| g q)`. -/
+  chebotarev : type_of% @RH.PrimeTuples.chebotarev_twisted.{0, 0}
+  /-- The Euler product of every elliptic curve over `ℚ` converges to `L(E, s)` at every `Re s > 1`. -/
+  curve_euler : type_of% @RH.GasCharge.curve_euler_right
+  /-- The class number formula as the limit of the primes' gas of a number field at `s = 1`. -/
+  class_number : type_of% @RH.GasCharge.field_gas_at_one
+  /-- `Tr B(64) = 144` at exactly two primes, `167` and `431`. -/
+  cavity : type_of% @RH.CavityPrimes.cavity_primes
+  /-- At every prime level the mass of the supersingular network divides its spanning trees. -/
+  trees : type_of% @RH.NetworkTrees.trees_every_level
 
 /-- **The bridges**: each line a theorem in which an object of number theory is an object of physics. No hypothesis. -/
 structure Bridges : Prop where
@@ -144,6 +205,22 @@ structure Bridges : Prop where
   shadow : type_of% @RH.LightVortex.shadows_count_primes
   /-- The Weil form of `ζ` has a gap in every box, and the gap closes as the box grows. -/
   weil_box : type_of% @RH.WeilGap.weil_gap
+  /-- The 4D lattice is a strict root of the one statement at each volume and every coupling, for every `SU(N)` ... -/
+  volume_root : type_of% @RH.VolumeRoot.volume_root
+  /-- ... and a root at each volume does not by itself give one `q` for all volumes. -/
+  volume_not_uniform : type_of% @RH.VolumeRoot.exchange_fails
+  /-- The photon's `+1` is the primon gas's counterterm: `∏_{p ≤ x}(1 − 1/p) e^{E(1)} → 1`. -/
+  photon_counterterm : type_of% @RH.GasCharge.photon_is_counterterm
+  /-- Every cyclotomic field is one neutral gas of the primes and `φ(N) − 1` charged ones, right of the line. -/
+  cyclotomic_gas : type_of% @RH.GasCharge.cyclotomic_gases
+  /-- A prime's density is the fringe pattern of its returns, read from the angle of Frobenius. -/
+  prime_fringes : type_of% @RH.InterferenceStitch.density_is_fringes
+  /-- With Frobenius on the supersingular curves for its clock, every state is its own mean over time exactly at the Monster primes. -/
+  monster_clock : type_of% @RH.InterferenceStitch.frobenius_keeps_iff_monster
+  /-- The hole that Frobenius glues at every prime, in every even dimension `D ≥ 4`, is round. -/
+  round_hole : type_of% @RH.HoleSheet.frobenius_round
+  /-- The corners of the plane's seven colours are the prime ladder at 7, and their lattice is `E₈` with 240 roots. -/
+  corners_e8 : type_of% @RH.PlaneSeven.corners_give_e8
 
 /-- **What follows from accepted Lean not compiled here**, as implications from its named statements. -/
 structure Accepted : Prop where
@@ -191,7 +268,24 @@ theorem theory : Theory where
       golden := @RH.IslandJoins.golden_ends
       ogg := @RH.OggTheorem.ogg
       lehmer := @RH.LehmerClasses.lehmer_lt_396156469247999
-      chowla := @RH.ChowlaAll.chowla_two_point.{0} }
+      chowla := @RH.ChowlaAll.chowla_two_point.{0}
+      erh := RH.AlpogePortErh.erh
+      artin := RH.AlpogePortTargets.artinHolomorphy
+      dedekind := RH.AlpogePortTargets.dedekindConjecture
+      curve_zeros := @RH.DensityFunctional.curveL_zero_re_eq_one
+      fermat := RH.BealBridge.fermatLastTheorem
+      mordell_weil := @WeierstrassCurve.Affine.fg_point_of_numberField.{0}
+      packing_eight := @RH.PackingJoins.spherePackingConstant_eight
+      packing_twentyfour := @RH.PackingJoins.spherePackingConstant_twentyFour
+      abc_fields := RH.AlpogeP05Bridge.uniformImpl
+      twin_Fq := @RH.TwinFq.twinPrimeStatementFq.{0}
+      twin_degree_four := @RH.TwinPrime.QuarticNu.degreeFourCount
+      tuples_Fq := @RH.PrimeTuples.prime_tuples_odd
+      chebotarev := @RH.PrimeTuples.chebotarev_twisted.{0, 0}
+      curve_euler := @RH.GasCharge.curve_euler_right
+      class_number := @RH.GasCharge.field_gas_at_one
+      cavity := @RH.CavityPrimes.cavity_primes
+      trees := @RH.NetworkTrees.trees_every_level }
   physics := RH.FrontPage.physics
   bridges :=
     { covers := @RH.GravityLaw.HoleLattice.cover_isGowdySolution
@@ -213,7 +307,15 @@ theorem theory : Theory where
       walk := @RH.EichlerLink.eichler_link
       echo_prime := @RH.IslandJoins.echo_is_prime
       shadow := @RH.LightVortex.shadows_count_primes
-      weil_box := @RH.WeilGap.weil_gap }
+      weil_box := @RH.WeilGap.weil_gap
+      volume_root := @RH.VolumeRoot.volume_root
+      volume_not_uniform := @RH.VolumeRoot.exchange_fails
+      photon_counterterm := @RH.GasCharge.photon_is_counterterm
+      cyclotomic_gas := @RH.GasCharge.cyclotomic_gases
+      prime_fringes := @RH.InterferenceStitch.density_is_fringes
+      monster_clock := @RH.InterferenceStitch.frobenius_keeps_iff_monster
+      round_hole := @RH.HoleSheet.frobenius_round
+      corners_e8 := @RH.PlaneSeven.corners_give_e8 }
   accepted :=
     { wave_wilson := @RH.GLnGalois.wilson_of_wave
       wave_ramanujan := @RH.GLnWaves.ramanujan_of_gln
