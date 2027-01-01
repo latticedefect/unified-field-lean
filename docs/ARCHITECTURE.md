@@ -193,35 +193,31 @@ The statement graph, every theorem with what it uses, is `dag/graph.jsonl`, and 
 Every folder of December's Lean is listed once, 389 with the few earlier ones that belong to a subject. A folder is `Vendor/Whole/<date>/<name>`. A new folder gets its line here when it is
 made. The full account of each subject, with every result, is its page of [the record](record/README.md).
 
+Each subject has its mathematics, its physics, and between them the joins: theorems in which an object of the one is an object of the other.
+
 ### Gravity and the waves
 
 From Einstein's equations to the quantum waves near a singularity, black holes, Root I and Root II. [The record](record/gravity.md)
 
+**Math**
+
 | proved | Lean |
 |---|---|
-| Root I: quantum gravity at one point of space, 45 clauses | `RH.GravityLaw.Root.RootI` |
 | Weyl's law for Root I's waves: for `T ≥ 1` their number up to height `T` is `T²/24`, within `23 T^{5/3}` | `RH.GravityLaw.WeylLaw.table_weyl_law` |
-| Einstein's tensor from symmetry: in four dimensions, a law that is a form in the frame and the curvature and turns with the Lorentz frame is `α(Ric − ½Rg) + λg`; that it is linear in the curvature is proved | `RH.FromSymmetry.natural_einstein` |
-| the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
-| so does the Myers–Perry metric, in `2n + 2` dimensions, for every mass parameter and all spins | `RH.GravityLaw.MyersPerryVacuum.mpMetric_isVacuum` |
-| Carter's constant from the hole's twistor (Walker and Penrose); it enters the radial motion multiplied by Hecke's quadratic | `RH.DiracTwistor.carter_const_of_twistor`, `RH.CarterHecke.carter_frobenius` |
-| Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
-| the same for massless quanta of spin ½: Fermi's law at the temperature `κ/2π` | `RH.Pauli.hole_spin_half` |
-| the first law of Kerr's horizon, every quantity taken from the metric: `dA = (8π/κ)(dM − Ω dJ)` | `RH.GravityLaw.Horizon.first_law_of_metric` |
-| on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
-| there the two shapes of a gravitational wave run at `1 ± c q²`, with `c` the form of the eighth degree that Hurwitz's units keep | `RH.WaysJoins.waves_part`, `eighth_kept` |
-| the units allow no other splitting at this order, for any balanced law of one strain on the cells; on the rung of norm `m` its number is a coefficient of `η(2z)¹²`, whose square is `Δ` | `RH.WaysJoins.forced`, `rung_split`, `rung_square` |
-| on every odd rung whose number is not 0 both waves are there | `RH.WaysJoins.rung_waves`, `Law.wave_iff` |
-| the third rung has every wave of the first, at the same wave numbers | `RH.WaysJoins.first_and_third`, `gravity_on_three` |
-| that number is a trace of Frobenius at all but finitely many primes | `RH.WaysJoins.rung_eigenform`, `rung_galois`, `split_is_frobenius` |
-| every wave of the lattice that strains a cell spins in space and grows or decays in the lattice's time, at every wave number | `RH.WaysJoins.spins_and_grows` |
 | no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |
 | Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
+| at every odd node of the Frey curves of coprime sums and of the epoch curves, the `a_p` of the Euler factor (Mathlib's `localPolynomial`, OpenAI's `localFactor`) is the node's sign; the named root-number statements are equivalent to their form with `w_p = −a_p` | `RH.SpinningTop.frey_ap`, `epoch_ap`, `freyRootSignAp_iff`, `epochRootSignAp_iff` |
+| at a prime dividing `Q` an even number of times the epoch curve, rescaled by `p^{v/2}`, is a Frey curve with a node, and its Euler factor's `a_p` is `(PQ'/p)`; the named statement with `w_p = −a_p` at every odd node is equivalent to `EpochRootSign` | `RH.SpinningTop.frey_localPolynomial_smul`, `epoch_rescaled`, `epoch_ap_even`, `epochRootSignNodes_iff` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| Carter's constant from the hole's twistor (Walker and Penrose); it enters the radial motion multiplied by Hecke's quadratic | `RH.DiracTwistor.carter_const_of_twistor`, `RH.CarterHecke.carter_frobenius` |
+| there the two shapes of a gravitational wave run at `1 ± c q²`, with `c` the form of the eighth degree that Hurwitz's units keep | `RH.WaysJoins.waves_part`, `eighth_kept` |
+| the units allow no other splitting at this order, for any balanced law of one strain on the cells; on the rung of norm `m` its number is a coefficient of `η(2z)¹²`, whose square is `Δ` | `RH.WaysJoins.forced`, `rung_split`, `rung_square` |
+| that number is a trace of Frobenius at all but finitely many primes | `RH.WaysJoins.rung_eigenform`, `rung_galois`, `split_is_frobenius` |
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
-| the radiation of a closed universe is an `SU(2)` field: Yang–Mills on the metric and Einstein's equations with the field as source, solved together near every moment of every closed universe with radiation | `RH.GaugeUniverse.isGaugeUniverse_iff`, `every_universe_has_a_field`, `static_iff` |
-| the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
-| what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
-| every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0`, on `⌈ħ^(−1/49)⌉` points) | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, `wave_followed` |
 | a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
 | a cycle `M = (a b; c d)` carries the quadratic form `F_M = c x² + (d − a) x y − b y²`, the same at every epoch up to conjugation; over every DVR of odd residue characteristic the epoch curve has a handle where `1 + u` vanishes, and there `F_M(1, −1) = a − b + c − d` vanishes: the holes of a cycle lie over primes that divide a value of its form | `RH.SpinningTop.epoch_handle_dvr`, `cycle_holes`, `cycForm_conj` |
 | near the bang an epoch of the closed universe is a sum `P + Q + R = 0`, each bounce reverses the sign of one of them, and the row is Euclid's algorithm | `RH.SpinningTop.einstein_row`, `flip_is_sign`, `squares_fill` |
@@ -230,8 +226,26 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the rank parity of a rational epoch is the product of its row's bounce factors down to the Schwarzschild epoch; along an era it is a two-point correlation of multiplicative functions at the era's step; the twin Frey curve twisted by `−2` is the epoch at `u = n/2`, so eras of step `2` read the twin parity | `RH.SpinningTop.row_parity`, `era_sequence`, `integer_parity`, `twin_is_epoch`, `twin_parity_epoch` |
 | the parity input of the twin prime problem holds exactly when the rank signs of the closed universe's epochs at `u = n/2` average to `0`; the twin Frey curve and its twist by `−2` have rank parities that multiply to a sign read off `n mod 32` | `RH.SpinningTop.twinParityZ_iff_epochs`, `moebius_eq_epochRankSign`, `twin_twist_parity` |
 | with the factor at `2` read off its rule (`w₂(n, 2) = χ₄(n)`), the twin prime parity input is that the epochs at `u = n/2` have even rank as often as odd: `μ(m² − 1) = −(−1)^rank E_{(m−1)/2}`, and the twin Frey curve and that epoch differ in parity exactly by `χ₈′(n)` | `RH.SpinningTop.moebius_eq_rank`, `twinParityZ_iff_rank_parity`, `twin_twist_chi` |
-| at every odd node of the Frey curves of coprime sums and of the epoch curves, the `a_p` of the Euler factor (Mathlib's `localPolynomial`, OpenAI's `localFactor`) is the node's sign; the named root-number statements are equivalent to their form with `w_p = −a_p` | `RH.SpinningTop.frey_ap`, `epoch_ap`, `freyRootSignAp_iff`, `epochRootSignAp_iff` |
-| at a prime dividing `Q` an even number of times the epoch curve, rescaled by `p^{v/2}`, is a Frey curve with a node, and its Euler factor's `a_p` is `(PQ'/p)`; the named statement with `w_p = −a_p` at every odd node is equivalent to `EpochRootSign` | `RH.SpinningTop.frey_localPolynomial_smul`, `epoch_rescaled`, `epoch_ap_even`, `epochRootSignNodes_iff` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| Root I: quantum gravity at one point of space, 45 clauses | `RH.GravityLaw.Root.RootI` |
+| Einstein's tensor from symmetry: in four dimensions, a law that is a form in the frame and the curvature and turns with the Lorentz frame is `α(Ric − ½Rg) + λg`; that it is linear in the curvature is proved | `RH.FromSymmetry.natural_einstein` |
+| the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
+| so does the Myers–Perry metric, in `2n + 2` dimensions, for every mass parameter and all spins | `RH.GravityLaw.MyersPerryVacuum.mpMetric_isVacuum` |
+| Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
+| the same for massless quanta of spin ½: Fermi's law at the temperature `κ/2π` | `RH.Pauli.hole_spin_half` |
+| the first law of Kerr's horizon, every quantity taken from the metric: `dA = (8π/κ)(dM − Ω dJ)` | `RH.GravityLaw.Horizon.first_law_of_metric` |
+| on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
+| on every odd rung whose number is not 0 both waves are there | `RH.WaysJoins.rung_waves`, `Law.wave_iff` |
+| the third rung has every wave of the first, at the same wave numbers | `RH.WaysJoins.first_and_third`, `gravity_on_three` |
+| every wave of the lattice that strains a cell spins in space and grows or decays in the lattice's time, at every wave number | `RH.WaysJoins.spins_and_grows` |
+| the radiation of a closed universe is an `SU(2)` field: Yang–Mills on the metric and Einstein's equations with the field as source, solved together near every moment of every closed universe with radiation | `RH.GaugeUniverse.isGaugeUniverse_iff`, `every_universe_has_a_field`, `static_iff` |
+| the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
+| what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
+| every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0`, on `⌈ħ^(−1/49)⌉` points) | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, `wave_followed` |
 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
@@ -249,6 +263,26 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 
 The four-dimensional lattice: where the gap is proved, what weak coupling needs, confinement. [The record](record/gauge-theory.md)
 
+**Math**
+
+| proved | Lean |
+|---|---|
+| one resolvent `(a − A)⁻¹`, `a = u + u⁻¹`: the trees' Green's function at `q = 1` is the line's propagator `u^{|n|}/(u⁻¹ − u)`, the circle's is its sum over images, the coincident propagator is the mass derivative of the one-loop determinant `log(tr T_aᵗ − 2)`, `u = e^{iθ}` is real time, at `a = 2` (the photon point) the circle's determinant vanishes | `RH.Propagator.line_green`, `tree_one_kernel`, `circ_green`, `jacobi`, `feynman_real_time`, `massless_edge` |
+| the flux code of the four-dimensional lattice is a stabilizer code of distance `L²`, over every field | `RH.DensityStitch.face_code_distance` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| the network's propagator `((u⁻¹ + qu) − B)⁻¹` has Ihara's determinant, the photon massless and every other mode of the 2-isogeny network at mass `½ log 2` at every odd prime level; the line propagator is reflection positive, one Osterwalder–Schrader state of energy the rapidity | `RH.Propagator.network_det`, `mode_mass_every_level`, `line_reflection_positive`, `os_mass` |
+| Boyle–Turok's universe `a'² = a⁴ − K a² + 1` is the characteristic polynomial of the transfer matrix, `det(a² − T_K)`: the twisted time torus (never turns) is a rotation, the recollapse a boost, the static universe the massless edge; every photon-free mode of the supersingular network at every odd prime level is a universe that never turns, the photon recollapses | `RH.Propagator.potential_det`, `twisted_iff_rotation`, `recollapse_iff_boost`, `modes_are_twisted_universes`, `photon_recollapses` |
+| the vacuum (photon) recollapses at BoostRotation's rapidity `η = ½ log q`, which is the mass of every matter mode; a mode's Satake angle is the modulus `sec²(θ/2)` of its universe's time torus, its sheet swap a 2-isogeny; `landen(e^z) = sech²(z/2)` for the boost and the rotation | `RH.Propagator.rapidity_is_mass`, `satake_cross_ratio`, `satake_torus`, `mode_torus`, `landen_exp` |
+| Ramanujan's `Δ` at every prime is a universe that never turns (strictly, since `τ(p)² ≠ 4p¹¹`), a rotation by the Satake angle with poles of mass `(11/2) log p`; `E₁₂` recollapses at that rapidity; the Satake angle is the modulus of `Δ`'s time torus | `RH.DeltaUniverse.K_sq_lt_four`, `delta_twisted`, `delta_mass`, `delta_rapidity_is_mass`, `delta_torus`, `delta_universes_gln` |
+| Lehmer's conjecture `τ(p) ≠ 0` is that no universe of `Δ` is flat: flat is Satake angle `π/2` and the square time torus `j = 1728`; none below `396156469247999` is flat | `RH.DeltaUniverse.lehmer_iff_never_flat`, `flat_torus`, `never_flat_below` |
+| a prime is a plaquette of SU(2): `n + 1` turns round it are an area of `n + 1`, with string tension `½ log q` for each half unit of spin; two dimensions | `RH.PrimePlaquette.returns_are_area`, `exact_tension` |
+
+**Physics**
+
 | proved | Lean |
 |---|---|
 | the gap in every large volume: SU(2) at `β ≤ 11/25` | `RH.PatchWide.uniformGap_wide` |
@@ -263,13 +297,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 | one transfer matrix `[[a, −1], [1, 0]]`: the racket's handle is its boost (`a > 2`), the moving body its rotation (`|a| ≤ 2`), each mode of the twisted box a boost (`det circ = tr Tᵗ − 2`), and the amplituhedron's lens row a chain of it | `RH.OneLoop.circ_det_trace`, `lens_chain`, `handle_boost`, `mode_rapidity` |
 | the twisted box's one-loop mass lies between `log(1 + 2/l)` and `π/l`; its flux splitting is `Z1 ≤ e^{−βδ}`, and the swap count `artanh(Z1/Z0)` is at least `½ t e^{−2βl²}` | `RH.OneLoop.one_loop_mass`, `splitting_is_swaps`, `swaps_two_sided` |
 | the clog floor on the twisted box: every field with both units of twist costs at least `2 t a l²/P²`, `P` the largest product of two sides (`2` on the cube), so the tunnelling amplitude `Z1 ≤ e^{−β·2tal²/P²}`, the rate `2l²/(ta)` explicit | `RH.ClogBox.fold`, `floor`, `box_action_floor`, `Z1_explicit` |
-| one resolvent `(a − A)⁻¹`, `a = u + u⁻¹`: the trees' Green's function at `q = 1` is the line's propagator `u^{|n|}/(u⁻¹ − u)`, the circle's is its sum over images, the coincident propagator is the mass derivative of the one-loop determinant `log(tr T_aᵗ − 2)`, `u = e^{iθ}` is real time, at `a = 2` (the photon point) the circle's determinant vanishes | `RH.Propagator.line_green`, `tree_one_kernel`, `circ_green`, `jacobi`, `feynman_real_time`, `massless_edge` |
-| the network's propagator `((u⁻¹ + qu) − B)⁻¹` has Ihara's determinant, the photon massless and every other mode of the 2-isogeny network at mass `½ log 2` at every odd prime level; the line propagator is reflection positive, one Osterwalder–Schrader state of energy the rapidity | `RH.Propagator.network_det`, `mode_mass_every_level`, `line_reflection_positive`, `os_mass` |
-| Boyle–Turok's universe `a'² = a⁴ − K a² + 1` is the characteristic polynomial of the transfer matrix, `det(a² − T_K)`: the twisted time torus (never turns) is a rotation, the recollapse a boost, the static universe the massless edge; every photon-free mode of the supersingular network at every odd prime level is a universe that never turns, the photon recollapses | `RH.Propagator.potential_det`, `twisted_iff_rotation`, `recollapse_iff_boost`, `modes_are_twisted_universes`, `photon_recollapses` |
-| the vacuum (photon) recollapses at BoostRotation's rapidity `η = ½ log q`, which is the mass of every matter mode; a mode's Satake angle is the modulus `sec²(θ/2)` of its universe's time torus, its sheet swap a 2-isogeny; `landen(e^z) = sech²(z/2)` for the boost and the rotation | `RH.Propagator.rapidity_is_mass`, `satake_cross_ratio`, `satake_torus`, `mode_torus`, `landen_exp` |
 | scattering through a barrier on the lattice: the current is kept, `|r|² + |t|² = 1`; the barrier's amplitude exactly; above the band the transmission falls like `e^{−nθ}`, `θ` the rapidity of the barrier's boost, the OS mass: tunnelling is the boost of one step | `RH.Barrier.unitarity`, `barrier_amplitude`, `tunnel_rate`, `tunnelling`, `barrier_is_boost` |
-| Ramanujan's `Δ` at every prime is a universe that never turns (strictly, since `τ(p)² ≠ 4p¹¹`), a rotation by the Satake angle with poles of mass `(11/2) log p`; `E₁₂` recollapses at that rapidity; the Satake angle is the modulus of `Δ`'s time torus | `RH.DeltaUniverse.K_sq_lt_four`, `delta_twisted`, `delta_mass`, `delta_rapidity_is_mass`, `delta_torus`, `delta_universes_gln` |
-| Lehmer's conjecture `τ(p) ≠ 0` is that no universe of `Δ` is flat: flat is Satake angle `π/2` and the square time torus `j = 1728`; none below `396156469247999` is flat | `RH.DeltaUniverse.lehmer_iff_never_flat`, `flat_torus`, `never_flat_below` |
 | in two dimensions the gap at every coupling, for gauge fields and for rotors (`RH.RotorGap.rotorGap2D`) | `RH.TwoDTransfer.uniformGap2D` |
 
 **Folders**
@@ -284,18 +312,31 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 
 The supersingular networks, the one statement for both targets, the quaternion walks, the modular surface. [The record](record/networks-and-waves.md)
 
+**Math**
+
 | proved | Lean |
 |---|---|
 | Ramanujan's bound at every prime level | `RH.FltInputs.ramanujan_every_level` |
 | Jacquet–Langlands at every prime level `p`: each eigenvalue of the step at a prime `ℓ ≠ p` on a vector of sum zero is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` | `RH.Physics.brandt_hecke_exact_every_level` |
 | Eichler's trace formula at every prime level `p ≥ 5`: the weighted count of returning steps of size `m` is the sum of class numbers `Σ H_p(4m − s²)` over `s² ≤ 4m` | `RH.EichlerTrace.eichler_trace_formula` |
-| one statement for the networks, the waves (`rp_iff_root`) and the gap (`uniformGap_iff_root`) | `RH.PastExtremal.every_level_root` |
 | Serre's law for the networks | `RH.PastExtremal.EntryMult.serreMoments_supersingular` |
 | one eigenform for all primes at every level | `RH.BrandtCommute.eigenform_every_level` |
 | the tones of the modular surface are the zeros of `ζ`, halved | `RH.WaveSystem.surface_isEigen_iff_zeta` |
-| the walk on SU(2) by the Hurwitz quaternions has the Hecke eigenvalues of level 2 | `RH.EichlerLink.eichler_link` |
 | the spanning trees of the network at 167 toward each class are `1089` times its mass, `90387 = 83 · 1089` in all: Mazur's 83 counts trees (Kirchhoff's theorem, any network with constant row sums) | `RH.NetworkTrees.Level167.trees_167`, `mazur_counts_trees`; `RH.NetworkTrees.matrix_tree` |
 | `Tr B(64) = 144` at exactly two prime levels, 167 and 431; with genus 14, 167 alone among every prime | `RH.CavityPrimes.cavity_primes`, `gross_trace_144`, `cavity_and_genus` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| one statement for the networks, the waves (`rp_iff_root`) and the gap (`uniformGap_iff_root`) | `RH.PastExtremal.every_level_root` |
+| the walk on SU(2) by the Hurwitz quaternions has the Hecke eigenvalues of level 2 | `RH.EichlerLink.eichler_link` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| Bell's inequality on two copies of the golden plane of the network at 167: the CHSH value is `2√2`, the most quantum mechanics allows | `RH.ThesisCh11.Bell.chsh_golden` |
 
 **Folders**
 - *Ramanujan at every level, from the Fermat tree.* Nov19: `FltRamanujan` · Dec14: `MixedEichlerShimura` · Dec23: `FltInputs`, `KroneckerFill` · Dec24: `HeckeMatchLevelOne` · Dec25: `KroneckerSupplied` · Jan01: `FibreCount` (the supersingular Hecke column counts neighbours at every level, and the matrix is that of the Eichler order's ideal classes; a rational isomorphism of curves is a change of variables on points)
@@ -307,6 +348,8 @@ The supersingular networks, the one statement for both targets, the quaternion w
 ### Primes and the zeta function
 
 What the proved Riemann hypotheses give, the other forms of the statement, pairs of primes. [The record](record/primes-and-zeta.md)
+
+**Math**
 
 | proved | Lean |
 |---|---|
@@ -328,16 +371,29 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | the gap closes exponentially fast: `bottom x ≤ C x² e^{−πx/(2e⁶)}` for `x ≥ e¹²` | `RH.WeilGap.bottom_le_exp` |
 | deep RH for `ζ` right of the line: the Euler products, renormalised by `e^{∫ t^{−s}(1−1/t)/log t}`, converge on `Re s > ½`; the primon gases have a thermodynamic limit there | `RH.PrimonGas.deepRHZeta`, `boson_gas`, `fermion_gas` |
 | every nontrivial Dirichlet character right of the line: `θ(x, χ) = O(√x log² x)`, the prime series converges, and the Euler product tends to `L(s, χ)` with no counterterm | `RH.PrimonGas.thetaChi_bound`, `primeSeriesRight`, `charged_gas` |
+| the truncated explicit formula for every primitive Dirichlet `χ`, one constant for all: `‖ψ₀(χ, x) + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))`, from the sharp truncated Perron formula and the contour at `Re s = ¼` | `RH.DeepLine.explicitFormulaQuarter`, `perron_sharp` |
+| deep RH on the critical line for every primitive `χ`, proved from one cited input, Conrad's `ψ₀(χ, x) = o(√x log x)`, and equivalent to it, at one nonzero point as at all; the condition holds off a set of finite logarithmic measure, and smoothed over `[x, 2x]` at every height | `RH.DeepLine.DeepEquiv.deepRH_iff`, `AlmostDeep.deepRH_almost_every_primitive`, `TwistedPsi.avgPsiT_littleO_primitive` |
+| Conrad's condition at every `x`, and deep RH on the whole line, from sub-Gaussian moments `∫_X^{X²} (|ψ₀|/√u)^{2k} du/u ≤ log X (Ck)^k` at `k = ⌊log X⌋` (named, open; proved at `k = 1`) | `RH.DeepLine.Moments.psiLittleO_of_subGaussian`, `CharJoin.deepRHChar_of_subGaussian`, `moment_one_le` |
+| the comparator's deep RH for characters (`DRH_for_comparator`) is Conrad's condition for every primitive `χ ≠ 1`, zeros on the line included; it follows from the moments | `RH.DeepLine.CharJoin.deepRHChar_iff`, `deepRHChar_of_subGaussian`, `tail_tendsto` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
 | the neutral gas's limit named: the counterterm is the pole, `exp ∫₁^∞ t^{−s}(1 − 1/t)/log t = s/(s − 1)`, and the renormalised gas tends to `(s − 1)ζ(s)/s` at every `Re s > ½` (to `1` at `s = 1`) (join 878) | `RH.GasCharge.counterterm_closed`, `neutral_gas`, `neutral_at_one`, `fermions_named` |
 | **Hartnoll and Yang's waves are charged gases of the primes**: every odd Hecke wave of the billiard, its charges `e^{±iθ_p}` at each prime, has its Euler product converging to its `L`-function at every `Re u > ½`, with no counterterm; `λ_p = 2√p cosh(iθ_p)` is an imaginary potential; the glue's charges `p^{±iε}` need two counterterms (join 878) | `RH.GasCharge.wave_gas`, `every_wave_gas` (on constantterm/gln), `wave_gas_HY`, `wave_potential`, `glued_gas` |
 | the mass of a Kerr hole and the colour of a crystal over all their times, between the walls `½ < Re s < 1`, are the neutral gas times a gas with the charge mod 4, and mod 3; the spin and a colour's share the same times `2^s − 1`, `(3^s − 1)/2`; the one-prime charged pair over all primes is `L(s, χ)L(s, ψ)` (join 878) | `RH.GasCharge.hole_mass_gases`, `crystal_gases`, `mass_over_time`, `spin_over_time`, `colour_over_time`, `pair_gas` |
 | **every cyclotomic field is one neutral gas and `φ(N) − 1` charged gases**: at every `Re s > ½`, `s ≠ 1`, `s/(s − 1)` times the renormalised primon gas and the charged gases of the non-principal characters mod `N` tend to `ζ(s) ∏_{χ ≠ 1} L(χ, s)`; with the primes of `N` put back, to `∏_χ L(χ, s)`, which is every continuation of `ζ_{ℚ(ζ_N)}` times its finitely many factors over `N` (join 886) | `RH.GasCharge.cyclotomic_gases`, `all_characters_gases`, `cyclotomic_dedekind_gases`, `charged_count` |
 | the mean charge `χ` in the warm gas of the primes is `L(β, χ)/ζ(β)`, it dies at the last temperature at the rate `L(1, χ)` (`2 log φ/√5` for `ℚ(√5)`), and for `½ < β ≤ 1` the cut-off mean goes to zero, the counterterm being `log log x + γ` (Mertens) (join 878) | `RH.GasCharge.charge_mean`, `charge_dies`, `golden_charge`, `counterterm_at_one`, `charge_washed_out` |
 | the Weil form at level `x`, on windows with zero pole moment, is the window-averaged mean energy of the primon gas with cutoff `log x` on the critical line; the box `[−log x/2, log x/2]` sets that cutoff; right of the line the renormalised energy has its UV limit | `RH.PrimonGas.weilForm_eq_energy`, `box_sets_cutoff`, `renormalised_energy_limit` |
-| the truncated explicit formula for every primitive Dirichlet `χ`, one constant for all: `‖ψ₀(χ, x) + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))`, from the sharp truncated Perron formula and the contour at `Re s = ¼` | `RH.DeepLine.explicitFormulaQuarter`, `perron_sharp` |
-| deep RH on the critical line for every primitive `χ`, proved from one cited input, Conrad's `ψ₀(χ, x) = o(√x log x)`, and equivalent to it, at one nonzero point as at all; the condition holds off a set of finite logarithmic measure, and smoothed over `[x, 2x]` at every height | `RH.DeepLine.DeepEquiv.deepRH_iff`, `AlmostDeep.deepRH_almost_every_primitive`, `TwistedPsi.avgPsiT_littleO_primitive` |
-| Conrad's condition at every `x`, and deep RH on the whole line, from sub-Gaussian moments `∫_X^{X²} (|ψ₀|/√u)^{2k} du/u ≤ log X (Ck)^k` at `k = ⌊log X⌋` (named, open; proved at `k = 1`) | `RH.DeepLine.Moments.psiLittleO_of_subGaussian`, `CharJoin.deepRHChar_of_subGaussian`, `moment_one_le` |
-| the comparator's deep RH for characters (`DRH_for_comparator`) is Conrad's condition for every primitive `χ ≠ 1`, zeros on the line included; it follows from the moments | `RH.DeepLine.CharJoin.deepRHChar_iff`, `deepRHChar_of_subGaussian`, `tail_tendsto` |
+| the system with energies `log n` is in heat balance exactly for `β > 1`, in one state, with partition function `ζ(β)` | `RH.ThermalFlow.primes_kms` |
+| an echo of period `log p`: the length still to run is one period times the Euler factor of `p` | `RH.IslandJoins.echo_is_prime` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| a clock with given energies has one thermal state at most, and one exactly if its partition function is finite | `RH.ThermalFlow.kms_iff` |
 
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
@@ -353,21 +409,34 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 
 Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. [The record](record/arithmetic.md)
 
+**Math**
+
 | proved | Lean |
 |---|---|
 | the order of `L(E, s)` at 1 is the rank, every curve over ℚ | `RH.DensityFunctional.weakBSD_rat` |
 | the sign of the functional equation of `L(E, s)` is `(−1)^rank`, every curve over ℚ | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` |
 | the sharp explicit formula for every elliptic curve over ℚ; if `∏_{p≤x} N_p/p ~ C (log x)^r` then `r` is the rank (Goldfeld); the asymptotic is Kuo–Murty's `Σ Λ_E(n)/√n = o(√x log x)`, with nothing else assumed | `RH.DeepCentre.explicitFormula_curve`, `deepRHCentre_exponent`, `RH.CurveSatoTate.deepRHCentre_iff_conrad` |
-| **every elliptic curve over ℚ is a charged gas of the primes right of its centre**: its two charges `e^{±iθ_p}` at a good prime and `t_p/√p, 0` at a bad one (Hasse), and `∏_{p≤x}(1 − t_p p^{−s} + d_p p^{−2s})^{−1} → L(E, s)` at every `Re s > 1`, with nothing taken off and no hypothesis; OpenAI's Euler product, stated for `Re s > 3/2`, converges down to the centre; any two charges of size at most one whose sum has square-root error do the same (join 881) | `RH.GasCharge.curve_gas`, `curve_euler_right`, `openai_euler_right`, `curve_charges`, `charged_euler` |
-| **the density functional right of the line**: the product of the primes' densities at the angle `0`, in the order of the primes, tends for every odd Hecke wave with Ramanujan's bound and its zeros on the line to `L(ψ, σ)/ζ(2σ)` at every `σ > ½` (every wave, on constantterm/gln), and for every elliptic curve over ℚ to `L(E, σ + ½)/ζ(2σ)` times the bad primes' correction, nonzero, with no hypothesis; at `σ = ½` it is the centre's product `densityCentreProduct` (join 884) | `RH.GasCharge.wave_density_right`, `every_wave_density_right`, `curve_density_right`, `curveDensity_centre`, `density_eq` |
 | the Frobenius phases of every elliptic curve over ℚ are equidistributed in log windows for Haar measure on a full group (OpenAI's law, taken out of their rank proof); so the mean of `a_p²/p` is `1`, the prime number theorem for `Sym² E` | `RH.CurveSatoTate.curve_law`, `frobenius_law`, `second_moment`, `symSquarePNT` |
-| every angle group of a curve is full, with the Sato–Tate moment `1/4`; at every coupling the primes of every elliptic curve sample the one-link lattice law of its angle group | `RH.CurveSatoTate.angleGroup_full`, `curve_second_moment_join`, `curve_wilson` |
 | every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number | `RH.CongruentNumber.isCongruent_of_mod_eight` |
 | abc; over imaginary quadratic fields a second proof (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`) | `RH.AbcRow.conjecture` |
 | Ogg's theorem | `RH.OggTheorem.ogg` |
 | `τ`'s tower over every `𝔽_{pⁿ}` | `RH.TowerShape.towerLefschetz` |
 | the sign of the twin Frey curve is the parity of its rank | `RH.FreyChain.twinFrey_sign` |
 | for odd `n` with `n(n + 2)` squarefree, `μ(n) μ(n + 2)` is the product of the twin Frey curve's local signs at its odd nodes | `RH.FreyChain.twin_parity_nodes` |
+| at a prime dividing `Q` an odd number of times the epoch curve's Euler factor is `1`, additive reduction: rescaled by `ℓ^{k+1}` it is a Frey curve with all three roots `0` mod `ℓ` and `c₄ = ℓ²·unit`, so economical; at the end of an era these cusps become nodes and the primes of `P − Q` to an odd power become cusps | `RH.SpinningTop.epoch_ap_odd`, `economical_of_c₄`, `era_end_cusps` |
+| the epoch curve at `2`, for `P`, `Q` odd: `a₂ = 1` if `32 ∣ P + Q` (split multiplicative), `−1` if `16 ∥ P + Q` (good, four points), `0` otherwise (additive); for `P` even with `16 ∤ P`, additive; the semistable model is `Y² + XY = X³ + 4βX² + βX`, `β = (P + Q)/(16Q)` | `RH.SpinningTop.two_odd`, `two_P_even`, `semistable_model` |
+| the epoch curve at `2`, the rest: `16 ∣ P` and `Q = 2^v Q'` with `v` odd, `v = 2`, or `v ≥ 4` even and `PQ' ≡ 3 (mod 4)` are additive (`a₂ = 0`); `v = 4` with `PQ' = 4t + 1` is good, `a₂ = −1` or `1` by the parity of `t`; `v ≥ 6` even with `PQ' = 4t + 1` is multiplicative, split for `t` even; minimality from `Δ < 2¹²`, `c₄ = 64·unit` (no model has `c₄ ≡ 4 mod 8`), or Kraus's `c₆ ≡ 3 (mod 4)` | `RH.SpinningTop.two_P_16`, `two_Q_odd`, `two_Q_two`, `two_Q_even_add`, `two_Q_semistable`, `econ_kraus`, `econ_c4_64` |
+| the factor at `2` of `EpochRootSign`: PARI's table `w₂E` is `−a₂` at every epoch multiplicative at `2` and `1` at every epoch good at `2`, proved from the Euler factors; `EpochRootSign` is equivalent to its form with `−a₂` and `1` there, so PARI's number is needed only where the reduction at `2` is additive | `RH.SpinningTop.w₂E_mult`, `w₂E_good`, `epochRootSignTwo_iff` |
+| the factor at `2` at the additive classes as a rule in `v₂(P)`, `v₂(Q)`, `v₂(P + Q)` and the odd parts mod `8` (`χ = (−1/·)`): `P, Q` odd: `−1`, or `χ(P)χ((P + Q)')` at `4 ∥ P + Q`; `Q` odd, `P` even: `χ(P'Q)`, `1`, `1`, `−1` for `v₂(P) = 1, 2, 3, ≥ 4`; `Q` even: `χ(PQ')` for `v₂(Q)` odd, `−1` exactly at `PQ' ≡ 5 mod 8` for `v₂(Q) = 2`, `−1` for `v₂(Q) ≥ 4` even; proved equal to PARI's table; `EpochRootSign` restated with it | `RH.SpinningTop.w₂A`, `w₂E_add`, `w₂R`, `w₂R_eq`, `epochRootSignRule_iff` |
+| `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| **every elliptic curve over ℚ is a charged gas of the primes right of its centre**: its two charges `e^{±iθ_p}` at a good prime and `t_p/√p, 0` at a bad one (Hasse), and `∏_{p≤x}(1 − t_p p^{−s} + d_p p^{−2s})^{−1} → L(E, s)` at every `Re s > 1`, with nothing taken off and no hypothesis; OpenAI's Euler product, stated for `Re s > 3/2`, converges down to the centre; any two charges of size at most one whose sum has square-root error do the same (join 881) | `RH.GasCharge.curve_gas`, `curve_euler_right`, `openai_euler_right`, `curve_charges`, `charged_euler` |
+| **the density functional right of the line**: the product of the primes' densities at the angle `0`, in the order of the primes, tends for every odd Hecke wave with Ramanujan's bound and its zeros on the line to `L(ψ, σ)/ζ(2σ)` at every `σ > ½` (every wave, on constantterm/gln), and for every elliptic curve over ℚ to `L(E, σ + ½)/ζ(2σ)` times the bad primes' correction, nonzero, with no hypothesis; at `σ = ½` it is the centre's product `densityCentreProduct` (join 884) | `RH.GasCharge.wave_density_right`, `every_wave_density_right`, `curve_density_right`, `curveDensity_centre`, `density_eq` |
+| every angle group of a curve is full, with the Sato–Tate moment `1/4`; at every coupling the primes of every elliptic curve sample the one-link lattice law of its angle group | `RH.CurveSatoTate.angleGroup_full`, `curve_second_moment_join`, `curve_wilson` |
 | a free spinning body is a Frey curve `A + B = C` with one term to each axis; Frobenius's sign tells the axis that flips (the tennis racket's) from the two that do not, at every prime `ℓ ≡ −1 (mod 4N)` | `RH.SpinningTop.on_curve`, `legs_add`, `frobenius_reads_stability` |
 | a moving top with whole-number moments has an `L`-function; at a clear prime on the level of an axis its Euler factor is `1 − (reading·mo/p) X`: the racket's sign where the prime sees the spin as steady, the sign of the squared angular momentum where it sees the body move; off the levels a pure turn | `RH.SpinningTop.factor_mid`, `factor_mid_steady`, `factor_mid_moving`, `factor_turn`, `racket_in_factors` |
 | the odd multiples of a rational spin's point, on the curve of its energy and angular momentum, are rational spins of the same level (Stoll's descent map); a spin whose point has infinite order has infinitely many partners, its odd multiples, and `L` of its curve vanishes at `1`; the point has infinite order when `2` divides `b y²` more often than `abc·en²·off a·off c`; the flip runs on the level `off b = 0` | `RH.SpinningTop.rational_spins`, `infinitely_many_spins`, `two_adic_racket`, `racket_level`, `top_123`, `flip_on_level`, `spins_on_motion` |
@@ -377,12 +446,18 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | the handle is the Kerr hole of the prime: its pair is the horizons `ℓ/2`, `½` (ratio `ℓ`), the flip's rapidity is `½ log(r₊/r₋)`, and a moving body's gap to it is `4(M − a cos θ) ≥ 4(M − a) = (√ℓ − 1)²`, four times the mass above extremality | `RH.SpinningTop.handle_is_kerr` |
 | the Bianchi II bounce moves the holes: on the epoch's curve `u ↦ u − 1` closes the handles (`a_ℓ = 1`) at the primes of `P + Q`, makes every prime of the kept number `P` a handle (out of a circle when `ℓ ≡ 3 mod 4`), and opens nodes `(−1/ℓ)` at the primes of `P − Q`; each handle is the Kerr hole of `ℓ` | `RH.SpinningTop.bounce_moves_holes` |
 | the bounce at the end of an era, `P/Q ↦ Q/(P − Q)`: the holes of `P + Q` close and the primes of `P` become handles as inside an era, but the denominator changes, so the old cusps (primes of `Q`) become nodes `(−1/ℓ)` and the primes of `P − Q` become the new cusps | `RH.SpinningTop.era_end_moves_holes` |
-| at a prime dividing `Q` an odd number of times the epoch curve's Euler factor is `1`, additive reduction: rescaled by `ℓ^{k+1}` it is a Frey curve with all three roots `0` mod `ℓ` and `c₄ = ℓ²·unit`, so economical; at the end of an era these cusps become nodes and the primes of `P − Q` to an odd power become cusps | `RH.SpinningTop.epoch_ap_odd`, `economical_of_c₄`, `era_end_cusps` |
-| the epoch curve at `2`, for `P`, `Q` odd: `a₂ = 1` if `32 ∣ P + Q` (split multiplicative), `−1` if `16 ∥ P + Q` (good, four points), `0` otherwise (additive); for `P` even with `16 ∤ P`, additive; the semistable model is `Y² + XY = X³ + 4βX² + βX`, `β = (P + Q)/(16Q)` | `RH.SpinningTop.two_odd`, `two_P_even`, `semistable_model` |
-| the epoch curve at `2`, the rest: `16 ∣ P` and `Q = 2^v Q'` with `v` odd, `v = 2`, or `v ≥ 4` even and `PQ' ≡ 3 (mod 4)` are additive (`a₂ = 0`); `v = 4` with `PQ' = 4t + 1` is good, `a₂ = −1` or `1` by the parity of `t`; `v ≥ 6` even with `PQ' = 4t + 1` is multiplicative, split for `t` even; minimality from `Δ < 2¹²`, `c₄ = 64·unit` (no model has `c₄ ≡ 4 mod 8`), or Kraus's `c₆ ≡ 3 (mod 4)` | `RH.SpinningTop.two_P_16`, `two_Q_odd`, `two_Q_two`, `two_Q_even_add`, `two_Q_semistable`, `econ_kraus`, `econ_c4_64` |
-| the factor at `2` of `EpochRootSign`: PARI's table `w₂E` is `−a₂` at every epoch multiplicative at `2` and `1` at every epoch good at `2`, proved from the Euler factors; `EpochRootSign` is equivalent to its form with `−a₂` and `1` there, so PARI's number is needed only where the reduction at `2` is additive | `RH.SpinningTop.w₂E_mult`, `w₂E_good`, `epochRootSignTwo_iff` |
-| the factor at `2` at the additive classes as a rule in `v₂(P)`, `v₂(Q)`, `v₂(P + Q)` and the odd parts mod `8` (`χ = (−1/·)`): `P, Q` odd: `−1`, or `χ(P)χ((P + Q)')` at `4 ∥ P + Q`; `Q` odd, `P` even: `χ(P'Q)`, `1`, `1`, `−1` for `v₂(P) = 1, 2, 3, ≥ 4`; `Q` even: `χ(PQ')` for `v₂(Q)` odd, `−1` exactly at `PQ' ≡ 5 mod 8` for `v₂(Q) = 2`, `−1` for `v₂(Q) ≥ 4` even; proved equal to PARI's table; `EpochRootSign` restated with it | `RH.SpinningTop.w₂A`, `w₂E_add`, `w₂R`, `w₂R_eq`, `epochRootSignRule_iff` |
-| `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
+| the tennis racket is a qubit: the body's three half-turns, the Pauli matrices up to phase and the epoch curve's three points of order `2` are one Klein group over the axes; the commutator is the tree's `sympForm`, the three Lagrangians are the stabilizer states; `S` is a shift of the curve over `ℚ`, `H` the twist by `−1`; the half-turns with the cycle of the axes generate the 24 Hurwitz units, the turns of the one node at `2`; the racket's `H` is the circuits' gate, OpenAI's code transform on every qubit | `RH.SpinningTop.Qubit.two_torsion_toPt`, `pauli_comm_symp`, `lagrangian_iff`, `hurwitz_from_racket`, `code_is_racket_hadamard` |
+| OpenAI's rank circuits (`Spectral.Exterior.circuit`: integer vectors with a target and a diagonal Gram, filled by four squares) are turned into circuits by every integral turn of the racket's quaternions: the 8 Paulis on the left, the half-turns and the cycle of the axes by conjugation; four squares are the quaternion norm (Euler's identity) | `RH.SpinningTop.Qubit.circuit_turn`, `racket_turns_circuits`, `gram_turn`, `lmat_euler` |
+| in the price of the RH proof (`RH.CircuitPrice`) one racket is free: its half-turns, Hadamard and phase gate are integral at every place, so a circuit of them costs nothing and never entangles two rackets; the circuits' controlled NOT is the controlled half-turn of two rackets, and it entangles them for exactly one wire | `RH.SpinningTop.Qubit.racket_circuit_free`, `racket_no_bell`, `cnot_is_controlled_halfTurn`, `two_rackets_bell` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| two spherical tops coupled spin to spin (`λ z z'`) turn each other about the third axis, the only motion; at `λ s t = π/2` the second top has made a quarter turn, its direction set by the first's spin, so the two outcomes are a half-turn apart: the controlled half-turn derived from mechanics; quantum mechanically `Z ⊗ Z` at a quarter turn, the controlled `Z` up to free gates, one wire; its Boltzmann operator `e^{βJ Z⊗Z}` gives the tree's Lee–Yang two-spin `isingZ`, zeros on `|z| = 1`, and at imaginary `β` the gate | `RH.SpinningTop.Qubit.coupled_unique`, `coupled_controlled_halfTurn`, `ising_quarter`, `cz_to_cnot`, `ising_two_spins`, `coupled_leeYang`, `boltzmann_imaginary` |
+| two tops with any moments coupled by `λ L₃ M₃`: uncoupled they are the tree's `Motion`; energy and spin sizes conserved; the racket's flip of the first top (half-turn about its first axis) reverses the coupling; for tops symmetric about the coupled axis the controlled half-turn holds exactly at every moment | `RH.SpinningTop.Qubit.free_is_motion`, `energy_const`, `flip_reverses_coupling`, `axisym_unique`, `axisym_controlled_halfTurn` |
+| two coupled rackets with all moments different: steady rotations about the coupled axis; held steady, the second racket makes the first a gyrostat (rotor `λ s' L₃`, energy and spin conserved); linearized, the middle-axis spin that flips alone (`αβ > 0`, growth) is stable past `λ s' > (p − r) s` (`αβ < 0`, an ellipse); two rackets past both thresholds stop each other's flip | `RH.SpinningTop.Qubit.partner_on_axis`, `gyrostat_energy`, `lin_bounded`, `lin_grows`, `free_flip_unstable`, `partner_stops_flip`, `mutual_stop` |
+| the partner stops the flip nonlinearly: from the gyrostat's energy and Casimir, `V = ½(r+k−p)L₁² + ½(r+k−q)L₂² + ½k(L₃−s)²` is conserved, definite past `k > p − r` (the partner's `λ s' > (p − r) s`), so the steady spin about the middle axis is Lyapunov stable | `RH.SpinningTop.Qubit.lyapunov_conserved`, `casimir_stops_flip`, `casimir_stable`, `racket_in_field_stable` |
 
 **Folders**
 - *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD` · Jan01: `DensityStitch` (the Kohn–Sham interaction of two primes read by the twin link; the primon gas's warm state on gravity's clock; the 4D flux code as a stabilizer code of distance `L²`; join 868), `DeepCentre`, `CurveSatoTate` (OpenAI's Frobenius law for every curve; the prime number theorem for `Sym² E`; join 843), `GasCharge` (every curve's Euler product right of the centre, as a charged gas; the density functional right of the line; joins 881, 884)
@@ -395,6 +470,8 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 
 The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `GL_n`. [The record](record/hodge-and-frobenius.md)
 
+**Math**
+
 | proved | Lean |
 |---|---|
 | the Weil conjectures, every dimension | `RH.WeilDischarge.weilConjectures` |
@@ -404,9 +481,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | Langlands reciprocity for `GL_n`, every rank and number field, on constantterm/gln | `RH.GLnGalois.reciprocity` |
 | every symmetric power of an elliptic curve is automorphic, over every number field, on the same | `RH.GLnGalois.curve_symPow_automorphic` |
 | every symmetric power of every odd Hecke wave is one cusp form on `GL_{m+1}` over `ℚ`, unramified at every prime, on the same | `RH.WavePowers.wave_powers` |
-| two different odd waves have different `\|a_p\|` at infinitely many primes, so different waves are independent plaquettes, on the same | `RH.DistinctWaves.apart_of_not_proportional`, `distinct_waves_independent` |
 | a character of `ℚ` of finite order, ramified nowhere, is trivial | `RH.DistinctWaves.rat_trivial` |
-| Loeffler's form over `ℚ(√−7)` has the whole of `SU(3)`, on the same and on his published form | `RH.SU3Form.loeffler_image` |
 | the integers as a flow: closed orbits the primes, eigenvalues the tones of the modular surface | `RH.MeetIntegers.orbits_and_tones` |
 | the length where two pieces of the integers cross is OpenAI's Euler characteristic, polarised | `RH.MeetIntegers.meetLen_eq_polar_unconditional` |
 | the shtuka's degree is the total length of the closed orbits at its legs, and their prime measure | `RH.MeetIntegers.degree_eq_length`, `degree_eq_measure` |
@@ -429,6 +504,20 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
 | a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
 
+**The joins**
+
+| proved | Lean |
+|---|---|
+| two different odd waves have different `\|a_p\|` at infinitely many primes, so different waves are independent plaquettes, on the same | `RH.DistinctWaves.apart_of_not_proportional`, `distinct_waves_independent` |
+| Loeffler's form over `ℚ(√−7)` has the whole of `SU(3)`, on the same and on his published form | `RH.SU3Form.loeffler_image` |
+| the Frobenius angles of every odd Hecke wave, weighted by Wilson's weight, sample the one-link law of SU(2) at every coupling, on constantterm/gln | `RH.GLnGalois.wilson_of_wave` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| Wilson's area law for SU(2) in two dimensions, at every coupling, from the Hecke eigenvalues of distinct waves, on constantterm/gln | `RH.DistinctWaves.area_law_from_the_billiard` |
+
 **Folders**
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
@@ -438,6 +527,8 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 ### The step and the shtuka over ℚ
 
 The one object: a lattice changed at a prime, its quadratic, its charge, and one object over all places. [The record](record/the-step.md)
+
+**Math**
 
 | proved | Lean |
 |---|---|
@@ -452,6 +543,19 @@ The one object: a lattice changed at a prime, its quadratic, its charge, and one
 | rank 24: the Frobenius equation of the Niemeier genus on gln, Weissauer and Chenevier–Lannes's Théorème E; seven constituents built here | `RH.TreeStitch.Rank24Gln.globalHolonomy_rank24_of_published` |
 | rank 32: every eigen-system a genus's theta series sees, on gln's representation of `E₄Δ`; the Siegel side is left | `RH.TreeStitch.Rank32Gln.rank32_visible_holonomy_of_gln`, `globalHolonomy_rank32_of_gln` |
 
+**The joins**
+
+| proved | Lean |
+|---|---|
+| for `λ² ≥ 4q` the roots of `X² − λX + q` are twice the horizon radii of the Kerr hole of mass `λ/4` and spin `√q/2` | `RH.RhoDelta.hole_frobenius` |
+| two `p`-neighbouring even lattices are one lattice after a hyperbolic plane is added, where the step is a Lorentz boost | `RH.D16Rung.map_nbrIso` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| gravity as the double copy of electromagnetism (the double copy is cited): the rapidity doubles, which on the step at `q` is `T_{q²} − q`; gravity's step decays faster, and its gap is at least `(q − 1)²` | `RH.DoubleCopy.gravity_eq_hecke`, `gravity_decays_faster`, `gravity_gap_ge` |
+
 **Folders**
 - *the shtuka.* Dec13: `RhoDelta`, `ShtukaRungs` · Dec14: `AbsoluteShtuka`, `CdBalance`, `GaussianShtuka`, `MassCongruence`, `ShtukaMassLaw`, `ShtukaThree` · Dec15: `CdData`, `FamilyNodes`, `GlobalShtuka`, `HurwitzShtuka` · Dec16: `OctavianLift`, `ShtukaRH` · Dec17: `GaussianLadder` · Dec24: `SpectralShtuka` · Dec25: `IcosianEveryLevel`, `RungPrice` · Dec31: `EveryLeg`
 - *rank 16: holonomy, shells.* Dec13: `Rank16Holonomy` · Dec14: `ShellDoor` · Dec15: `ShellInertia` · Dec25: `ShellTwoAdic`
@@ -460,6 +564,8 @@ The one object: a lattice changed at a prime, its quadratic, its charge, and one
 ### Lattices, codes and sphere packing
 
 Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [The record](record/lattices-and-codes.md)
+
+**Math**
 
 | proved | Lean |
 |---|---|
@@ -470,7 +576,6 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | `ℤ²`, `D₄`, `E₈` and Barnes–Wall 16, 32 are one lattice doubled four times | `RH.DoublingLadder.doubling_ladder` |
 | the rank-16 walk has a gap at every prime | `RH.D16Rung.massGap_lattices_every_prime` |
 | `120 σ_K(ν)` icosians of norm `ν` | `RH.GoldenLadder.count_tp` |
-| the triangle `2² + (√5)² = 3²` is the pair `φ²`, `φ⁻²` (sum `3`, product `1`), the hole of `λ = 3`, `q = 1`; Frobenius swaps it at `2` and `3`, the two meet at `5`, and `φ^p = F(p) φ + F(p − 1)` mod `p`; every odd prime splits over `−1`, `−2` or `2` | `RH.RootTriangle.triangle`, `triangle_hole`, `frobenius_is_fib`, `splits_and_adds` |
 | the primes at rank 8 are `2, 3, 5` (`240`), at rank 24 `2, 3, 5, 7, 13` (`65520`); E₈'s exponents are `1` and seven primes | `RH.RootTriangle.eight`, `twentyfour`, `eight_sets_primes` |
 | the primes at rank 24, `2, 3, 5, 7, 13`, are the levels whose supersingular network has one node and no cusp form of weight 2; at every prime, waves + 1 = nodes; the first wave is at `11` | `RH.RootTriangle.one_node_tfae`, `waves_add_one`, `first_wave` |
 | light and the waves at `p` are tied modulo Mazur's number `n(p) = num((p − 1)/12)`, `1` exactly at the silent primes; `5 ∣ n(p)` iff `𝔽_p` has a fifth turn; at `11` the one wave is light modulo `5` | `RH.RootTriangle.silent_iff_eisen_one`, `fifth_turn_iff`, `first_wave_is_light_mod_five`, `golden_congruence` |
@@ -478,7 +583,6 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | E₈ is a lattice over `ℤ[ζ_p]` for `p = 2, 3, 5` (turns `C^(30/p)` of the Coxeter element fix no vector); at `13` the node is `j = 5`; the silent primes lie in Ogg's list | `RH.RootTriangle.e8_cyclotomic`, `e8_fixes_nothing`, `node_thirteen_j`, `silent_in_ogg` |
 | Lisi's triality is `(1, 1, ω, ω)` on four hexagonal planes `A₂⁴` of E₈: it fixes two and turns two with no fixed vector | `RH.RootTriangle.four_planes`, `triality_on_planes` |
 | the derivation chain's `Z_B + 1 = 7` and `Z_A + 1 = 13` are the silent levels above `5`; round `6` both twins silent, round `12` the upper silent and `11` the first wave; the mass `(p − 1)/12` is `(1 − p) ζ(−1)` | `RH.RootTriangle.silent_above_five`, `twins_round_twelve`, `mass_is_zeta` |
-| the tree's two colour readings of E₈ are one picture: triality's fixed planes are `ColourTime`'s time, its turned planes the colour charge; carried onto `ColourGlue`'s planes it fixes two, turns two by `ω`, and keeps every tetracode charge | `RH.RootTriangle.fixed_planes_are_time`, `frame_map`, `triC_colours`, `triC_keeps_charge` |
 | the silent primes `2, 3, 5, 7, 13` are exactly the prime Coxeter numbers of the Niemeier lattices, each the lattice `A_{p−1}^{24/(p−1)}` | `RH.RootTriangle.prime_coxeter`, `prime_coxeter_classes`, `niemeier_silent` |
 | the one node's turns are counted by quaternion units: `24` (Hurwitz), `12` (`Lam1 0`), `4` (`Lam1 1`) at `2, 3, 7`, each `24/(p − 1)` | `RH.RootTriangle.units_three`, `units_seven`, `turns_match` |
 | at all five silent levels the node's turns are `24, 12, 6, 4, 2 = 24/(p − 1)` quaternion units, in the tree's maximal orders of the five class-number-one algebras | `RH.RootTriangle.units_five`, `units_thirteen`, `all_turns` |
@@ -486,6 +590,21 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | at `2` and `3` every supersingular curve is `j = 0`, with ring the Hurwitz order and `Lam1 0` | `RH.RootTriangle.ss_j_zero_two`, `deuring_two_j`, `deuring_three_j` |
 | the derivation chain's Casimir `240 = 2⁴·3·5` is `2/ζ(−3)`, the roots of E₈, the coefficient of `E₄`, and the largest number dividing `p⁴ − 1` for `p ∉ {2, 3, 5}` | `RH.RootTriangle.casimir_is_zeta`, `casimir_is_e8`, `casimir_is_two_three_five` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| the triangle `2² + (√5)² = 3²` is the pair `φ²`, `φ⁻²` (sum `3`, product `1`), the hole of `λ = 3`, `q = 1`; Frobenius swaps it at `2` and `3`, the two meet at `5`, and `φ^p = F(p) φ + F(p − 1)` mod `p`; every odd prime splits over `−1`, `−2` or `2` | `RH.RootTriangle.triangle`, `triangle_hole`, `frobenius_is_fib`, `splits_and_adds` |
+| the tree's two colour readings of E₈ are one picture: triality's fixed planes are `ColourTime`'s time, its turned planes the colour charge; carried onto `ColourGlue`'s planes it fixes two, turns two by `ω`, and keeps every tetracode charge | `RH.RootTriangle.fixed_planes_are_time`, `frame_map`, `triC_colours`, `triC_keeps_charge` |
+| at every prime the neighbours of an even self-dual lattice of dimension `n` are counted by a Frobenius whose eigenvalues pair off as the horizon radii of `n/2` rotating holes, one extremal: dimension 8, and 16, 24 and 32 | `RH.GlobalHoles.global_holes`, `RH.LadderHoles.ladder_holes` |
+| Minkowski space of four dimensions in the ten of `E₈ ⊕ U`, with its metric: the lattice's step is a boost and a turn on it | `RH.LightVortex.the_shadow` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| the smaller the mass of a shadow of light, the greater its energy; below any energy there is a least mass | `RH.LightVortex.mass_costs_energy`, `least_mass` |
 
 **Folders**
 - *classification.* Dec14: `Rank24Ladder` · Dec24: `NiemeierClasses`, `RungCount`, `ThetaEveryRank`, `WittEight`, `WittRoots`, `WittSixteen` · Jan01: `LevelTheta` (level-`N` theta: theta with characteristics, `S`- and `T`-laws in every rank; the fifteen maximal orders of `B(167, ∞)` as lattices, reproducing the tree's Eichler weights and the diagonals of `B₂`, `B₃`, and the weight-4 Brandt traces `−2, −2, 8, −2`; Schoeneberg's law at level `N ∣ c` up to the phase of `G_c(a, 0)`, `theta_level`, with `|G_c(a, 0)|² = c^r|L*/L|`, join 823; reciprocity `G^L_c(a, 0) ∝ (ic²/a)^k G^{√c L*}_a(−1, 0)`, join 833; Schoeneberg's theorem, `theta_multiplier`: `Θ_L(γτ) = ((−1)^k|L*/L|/p)(cτ + d)^k Θ_L(τ)` on `Γ₀(N)` in every even rank, join 837; harmonic weight `k + ν` (`theta_multiplierP`) and the eleven weight-3 thetas of discriminant `−167` on `Γ₀(167)` with `(−167/·)` (`weight_three_167`), join 841, linearly independent (`independent_167`), join 845; the weight-4 split `41 = 26 + 15` under the Fricke involution with traces `5, 11, 34, 83` on the 26, the 26 being `(41 + h(−167))/2`, `FrickeSplit`, join 887; plan `dag/plans/2027-01-01_level_N_theta_plan.md`)
@@ -500,10 +619,23 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 
 The amplituhedron, the cosmohedron, the positive Grassmannian. [The record](record/positive-geometry.md)
 
+**Math**
+
+| proved | Lean |
+|---|---|
+| the cluster algebra of the Grassmannian `Gr(3, 8)` is of type `E₈` | `RH.GrassmannCluster.gr38_typeE8` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| its binary code is tiled by the Hamming code; at 24 by the Golay code (`twentyfour_signs`) | `RH.AmplituhedronCodes.eight_signs` |
+
+**Physics**
+
 | proved | Lean |
 |---|---|
 | a point of the amplituhedron has exactly `k` sign flips, `m = 4`; `m = 2` is `flips_two` | `RH.ArkaniHamedJoin.flips_four` |
-| its binary code is tiled by the Hamming code; at 24 by the Golay code (`twentyfour_signs`) | `RH.AmplituhedronCodes.eight_signs` |
 
 **Folders**
 - *all of it.* Dec25: `AmplituhedronABL`, `PositiveGeometry` · Dec26: `GrassmannCluster` · Dec28: `ArkaniHamed`, `CellDefect`, `CellGap` · Dec29: `AmplituhedronCodes`, `AmplituhedronParity`, `CodeSeam`, `DefectJoin`, `PositroidBoundary`, `SymplecticCodes`
@@ -512,17 +644,24 @@ The amplituhedron, the cosmohedron, the positive Grassmannian. [The record](reco
 
 Loops and escaping orbits. The conjecture is open in both halves. [The record](record/collatz.md)
 
+**Math**
+
 | proved | Lean |
 |---|---|
 | no second loop with one run of odd steps; with two, `tworun_simons` | `RH.Collatz.steiner` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
 | a Collatz cycle's triple `3^m + g = 2^K` is the epoch `u = g/3^m` with `1 + u = e^Λ`; for `K ≥ 5` it is split multiplicative at `2` (the Kerr hole of `2`), a node `(−1/ℓ)` at each odd `ℓ ∣ g`, and at `3` a node `(g/3)` or additive as `m` is even or odd; with `EpochRootSign` its rank parity is `epochSign(g, 3^m)`, nothing left at `2` | `RH.SpinningTop.collatz_two`, `collatz_gap`, `collatz_three`, `collatz_parity`, `collatz_heat` |
-| the tennis racket is a qubit: the body's three half-turns, the Pauli matrices up to phase and the epoch curve's three points of order `2` are one Klein group over the axes; the commutator is the tree's `sympForm`, the three Lagrangians are the stabilizer states; `S` is a shift of the curve over `ℚ`, `H` the twist by `−1`; the half-turns with the cycle of the axes generate the 24 Hurwitz units, the turns of the one node at `2`; the racket's `H` is the circuits' gate, OpenAI's code transform on every qubit | `RH.SpinningTop.Qubit.two_torsion_toPt`, `pauli_comm_symp`, `lagrangian_iff`, `hurwitz_from_racket`, `code_is_racket_hadamard` |
-| OpenAI's rank circuits (`Spectral.Exterior.circuit`: integer vectors with a target and a diagonal Gram, filled by four squares) are turned into circuits by every integral turn of the racket's quaternions: the 8 Paulis on the left, the half-turns and the cycle of the axes by conjugation; four squares are the quaternion norm (Euler's identity) | `RH.SpinningTop.Qubit.circuit_turn`, `racket_turns_circuits`, `gram_turn`, `lmat_euler` |
-| in the price of the RH proof (`RH.CircuitPrice`) one racket is free: its half-turns, Hadamard and phase gate are integral at every place, so a circuit of them costs nothing and never entangles two rackets; the circuits' controlled NOT is the controlled half-turn of two rackets, and it entangles them for exactly one wire | `RH.SpinningTop.Qubit.racket_circuit_free`, `racket_no_bell`, `cnot_is_controlled_halfTurn`, `two_rackets_bell` |
-| two spherical tops coupled spin to spin (`λ z z'`) turn each other about the third axis, the only motion; at `λ s t = π/2` the second top has made a quarter turn, its direction set by the first's spin, so the two outcomes are a half-turn apart: the controlled half-turn derived from mechanics; quantum mechanically `Z ⊗ Z` at a quarter turn, the controlled `Z` up to free gates, one wire; its Boltzmann operator `e^{βJ Z⊗Z}` gives the tree's Lee–Yang two-spin `isingZ`, zeros on `|z| = 1`, and at imaginary `β` the gate | `RH.SpinningTop.Qubit.coupled_unique`, `coupled_controlled_halfTurn`, `ising_quarter`, `cz_to_cnot`, `ising_two_spins`, `coupled_leeYang`, `boltzmann_imaginary` |
-| two tops with any moments coupled by `λ L₃ M₃`: uncoupled they are the tree's `Motion`; energy and spin sizes conserved; the racket's flip of the first top (half-turn about its first axis) reverses the coupling; for tops symmetric about the coupled axis the controlled half-turn holds exactly at every moment | `RH.SpinningTop.Qubit.free_is_motion`, `energy_const`, `flip_reverses_coupling`, `axisym_unique`, `axisym_controlled_halfTurn` |
-| two coupled rackets with all moments different: steady rotations about the coupled axis; held steady, the second racket makes the first a gyrostat (rotor `λ s' L₃`, energy and spin conserved); linearized, the middle-axis spin that flips alone (`αβ > 0`, growth) is stable past `λ s' > (p − r) s` (`αβ < 0`, an ellipse); two rackets past both thresholds stop each other's flip | `RH.SpinningTop.Qubit.partner_on_axis`, `gyrostat_energy`, `lin_bounded`, `lin_grows`, `free_flip_unstable`, `partner_stops_flip`, `mutual_stop` |
-| the partner stops the flip nonlinearly: from the gyrostat's energy and Casimir, `V = ½(r+k−p)L₁² + ½(r+k−q)L₂² + ½k(L₃−s)²` is conserved, definite past `k > p − r` (the partner's `λ s' > (p − r) s`), so the steady spin about the middle axis is Lyapunov stable | `RH.SpinningTop.Qubit.lyapunov_conserved`, `casimir_stops_flip`, `casimir_stable`, `racket_in_field_stable` |
+| a Collatz cycle of `K` steps, `m` of them odd, is a closed orbit of the billiard, and as a knot it links the trefoil `2m − K` times | `RH.CollatzKnot.collatz_cycle_link`, `collatz_cycle_ghys` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| a closed orbit of the BKL billiard, as a knot in the three-sphere, links the trefoil by the alternating sum of its era lengths (Ghys) | `RH.GhysLink.ghys` |
 
 **Folders**
 - *all of it.* Dec27: `Collatz`, `TwoLogs` · Dec28: `CollatzTable` · Dec29: `CollatzKnot`, `CollatzWindow`
@@ -530,6 +669,21 @@ Loops and escaping orbits. The conjecture is open in both halves. [The record](r
 ### Dirac's operator, the electron, the strength of light
 
 Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B₂(167)` is derived** (Tom 2026-12-31, "Yes, relabel"): `RH.AlphaNetwork.alpha_from_network` builds the α map from the matrix alone (the base `6σ₂ − 4σ₀ = 240`, `S` the golden discriminant, `Z_A² = N_{B₆}`) and puts its unique fixed point in `(137.035999083999997850019, …020)`, no hypothesis. Open: which invariant sits at which corner functional (§6.4.2), and that this is the measured `α⁻¹` (a prediction: digits 4–8 lie below `10⁻⁹`). The other routes to `α` (the sea's running, defect angles, the cell corner, gravity's pull, ray counts; Dec26, Dec29 `SpinSlip`) did not reach the value and stay speculative (Tom 2026-12-29). [The record](record/gravity.md)
+
+**Math**
+
+| proved | Lean |
+|---|---|
+| the turns of the octonions that hold one unit still are exactly `su(3)` | `RH.ThesisCh8.Sept.stab_eq_su3` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
+| one family of the Standard Model in the roots of `E₈`, each member once with its charges, three times over | `RH.ThesisCh8.gen16_roots`, `one_generation` |
+
+**Physics**
 
 | proved | Lean |
 |---|---|
@@ -539,7 +693,6 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B
 | and Dirac's equation from the same action: it is at rest against every change of the one field exactly when the other solves his equation on the lattice | `RH.OneLagrangian.dirac_of_action` |
 | `α` is what each standing wave of that light holds and the strength of the force between two charges; a cell whose open waves hold one unit has the network's `α` | `RH.OneLagrangian.wave_costs`, `holds_eq`, `coulomb`, `alpha_of_waves` |
 | the value of `α` at rest does not follow from the sea and light | `RH.SpinSlip.no_value_follows` |
-| Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 
 **Folders**
 - *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Jan01: `OneLagrangian` (light, charge and force from the action on the ways) · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html)) · Dec31: `ThesisCh4` (chapter 4's eigenvalues: no eigenvalue of `B₂(167)` on `|λ| = 2`, the orbit-b 4 + 8, the golden sector in the core; Arkani-Hamed: the cosmohedron's Catalan numbers as vertex counts and Hecke moments at `q = 1`, finite-spin exponentiation, join 717), `FamilyCoupling` · Jan01: `FourColours` (`E₈`'s four colours are family, colour, left and right; why quarks have thirds), `Leptons` (the electron is the down quark's fourth colour: one set of masses) · Dec31: `ThesisCh7` (chapter 7's September text joined, speculative mass readings: every particle's digits through chapter 6's `A`, golden closure `X² + X − 1` at 167/197/263/349 by one 2 × 2 evaluation, the colour-plane matrix and its spectrum `11, −4, −6`, the photon the only kernel of the Hecke transition, Tom's `MassBackbones`/`PMNSAngle`/`WeakMixingAngles`/`QuarkSector` under his names; second pass: the lepton levels' orbit-b factors, `#E₁₉₇(𝔽₂₆₃), #E₁₉₇(𝔽₃₄₉)`, the Ollivier curvatures certified, `ℤ[φ]` a PID, `B₃ ↠ SL₂(ℤ)`, the lepton potential; joins §700, §714; the `E₈` root graph from the second moment, 56-regular, `AX = 28X`, the 15 frames with `CX = 0`, `RootGraph`, `RootGraph2`; Moxness's fold normalised, `FoldShells`; the Q-matrices, `QMatrix`; join 778) · Dec31: `ThesisCh8` (chapter 8's September text joined: the twelve FCC neighbours are `8 ⊕ 4` under the `[111]` rotation, not `8 + 3 + 1`; `dim su(3) = n² − 1` and the Gell-Mann basis, Casimir `4/3`, the ninth gluon as the trace; `|O_h| = 48 = |Φ(F₄)|`; `|GL(3,2)| = 168`, the tree's Fano plane is `PG(2,2)` and its lines the Hamming code's weight-3 words; the E₈ structure factor, tight frame and Gram spectrum `60⁸0²³²` from the 7-design; `240 = 72 + 6 + 162` and the sectors `40, 96, 66, 38` counted; the orbit-b Hecke power sums of §8.5.4 and the golden collapse at `q = 5, 11, 47`; Tom's gauge files under his names; join 721; open items 01-01: `dim Der(𝕆) = 14` and its `e₇`-stabiliser 8, the characteristic polynomials of `B₃, B₅, B₇` and `Q₅(2) = 7168`, the sector tables exact, the photon `ℓ + 1` at every level, join 760; `Stab_{G₂}(e₇) = su(3)` as matrix Lie algebras, `T₁₃`, Euler's pentagonal theorem, join 790; no even unimodular lattice in ℝ²⁶ (Tom's `rank_dvd_eight`), `E₈ ⊃ F₄ × G₂` at the level of characters, join 798) · Jan01: `Dec31/ThesisCh10` (chapter 10's effective action: its saddle is ch. 6's Banach equation and unique on `z > 3`, the Gamma integral, Bass–Hashimoto and the Ramanujan circle, the colours `R/G/B_c` of `B₂(167)`, the chiral blocks and Tom's gammas; join 781)
@@ -550,6 +703,24 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B
 The project's own attack on RH, before it was closed in December: the Weil form and its levels, the widening step, Lee–Yang, the Brandt towers, kernel certificates, and what was ruled out.
 Nothing waits for it, and much of it is used by the subjects above. It is everything dated from `Oct29` to `Nov22`, in `Vendor/Whole/` and directly under `Vendor/`, and `Vendor/Dec12`,
 `Vendor/Dec13` and `Vendor/Dec17`, except the few November folders listed above. Its statements are in `Theorems/`, one file each. The routes: [dag/ROUTES.md](../dag/ROUTES.md); the history: `dag/STATE.md` §§1, 3, 4, 7–10.
+
+**Math**
+
+| proved | Lean |
+|---|---|
+| infinitely many zeros of `ζ` on the critical line (Hardy) | `RH.Hardy.hardy_zeta` |
+
+**The joins**
+
+| proved | Lean |
+|---|---|
+| the term of a prime in the explicit formula is the Kerr hole of mass `(p + 1)/4` and spin `√p/2` | `RH.Bootstrap.Kerr.euler_term_kerr` |
+
+**Physics**
+
+| proved | Lean |
+|---|---|
+| that hole has its horizons at `p/2` and `½`, in the ratio `p` | `RH.Bootstrap.Kerr.rung_horizons` |
 
 ## What each folder of the repository is
 
