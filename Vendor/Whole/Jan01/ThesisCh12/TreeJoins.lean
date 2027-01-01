@@ -8,6 +8,9 @@ import Vendor.Whole.Jan01.ThesisCh12.Bounce
 import Vendor.Whole.Jan01.ThesisCh12.KreinGas
 import Vendor.Whole.Jan01.ThesisCh12.FieldEq
 import Vendor.Whole.Dec30.ThesisDirac.NearSites
+import Vendor.Whole.Nov17.YmGapNewer.ErgoHecke
+import Vendor.Whole.Dec31.ThesisCh4.H4Items
+import Vendor.Whole.Jan01.FrictionJoin.EveryLevel
 
 /-!
 # Thesis chapter 12 (September text): the open items, joined to what the tree already has
@@ -156,5 +159,94 @@ theorem gradient_from_roads {E : Type*} [Fintype E] (p : E → ℝ) (hp : ∀ e,
         (RH.ThesisDirac.bentLaw p fun e => t * b e) / t ^ 2) (nhdsWithin 0 {0}ᶜ)
       (nhds ((∑ e, (a e - b e) ^ 2 * p e - (∑ e, (a e - b e) * p e) ^ 2) / 2)) :=
   RH.ThesisDirac.entropy_is_gradient hp hs a b
+
+/-! ## The golden rate is the Kerr angular potential (item 68) -/
+
+/-- **At the golden rung `q = φ^{2n}` the horizon's angular velocity, in units of its diameter, is `2/(φⁿ + φ⁻ⁿ)`**
+(`ErgoHecke.contraction_eq_rotation`: it is the Hecke walk's contraction `2√q/(q + 1)`); at the first rung it is `2/√5`, so
+`r₊Ω_H` times the gap `1/φ + φ = √5` between the two golden modes, the coefficient of `[B|_{V_g}, J_g] = −√5σ_x`, is `1`. -/
+theorem golden_rate_is_kerr (n : ℕ) :
+    2 * ErgoHecke.rPlus (goldenRatio ^ (2 * n)) * ErgoHecke.omega (goldenRatio ^ (2 * n)) (ErgoHecke.rPlus (goldenRatio ^ (2 * n))) =
+        2 / (goldenRatio ^ n + goldenRatio⁻¹ ^ n) ∧
+      ErgoHecke.rPlus (goldenRatio ^ 2) * ErgoHecke.omega (goldenRatio ^ 2) (ErgoHecke.rPlus (goldenRatio ^ 2)) *
+        (goldenRatio⁻¹ + goldenRatio) = 1 ∧ goldenRatio⁻¹ + goldenRatio = Real.sqrt 5 := by
+  have hφ := goldenRatio_pos
+  have key : ∀ n : ℕ, 2 * ErgoHecke.rPlus (goldenRatio ^ (2 * n)) *
+      ErgoHecke.omega (goldenRatio ^ (2 * n)) (ErgoHecke.rPlus (goldenRatio ^ (2 * n))) =
+        2 / (goldenRatio ^ n + goldenRatio⁻¹ ^ n) := fun n => by
+    have hq : 0 < goldenRatio ^ (2 * n) := pow_pos hφ _
+    rw [← ErgoHecke.contraction_eq_rotation hq]
+    have hs : √(goldenRatio ^ (2 * n)) = goldenRatio ^ n := by
+      rw [pow_mul', Real.sqrt_sq (pow_nonneg hφ.le _)]
+    rw [hs, inv_pow]
+    have hn : 0 < goldenRatio ^ n := pow_pos hφ n
+    field_simp
+    ring
+  have hsum : goldenRatio⁻¹ + goldenRatio = Real.sqrt 5 := by
+    rw [inv_goldenRatio, goldenConj, goldenRatio]; ring
+  refine ⟨key n, ?_, hsum⟩
+  have k1 := key 1
+  simp only [mul_one, pow_one] at k1
+  have h5 : 0 < goldenRatio⁻¹ + goldenRatio := by have := inv_pos.mpr hφ; linarith
+  calc ErgoHecke.rPlus (goldenRatio ^ 2) * ErgoHecke.omega (goldenRatio ^ 2) (ErgoHecke.rPlus (goldenRatio ^ 2)) *
+        (goldenRatio⁻¹ + goldenRatio)
+      = (2 * ErgoHecke.rPlus (goldenRatio ^ 2) * ErgoHecke.omega (goldenRatio ^ 2) (ErgoHecke.rPlus (goldenRatio ^ 2))) / 2 *
+        (goldenRatio⁻¹ + goldenRatio) := by ring
+    _ = 1 := by rw [k1, add_comm goldenRatio]; field_simp
+
+/-! ## The particle of the Planck cell (item 123) -/
+
+/-- **If the floor is the Planck cell** (`Δ = 1/m_Pl²`) and `m_Pl = m_e φ^{107}√(27/25)`, the spin-fluid particle has
+`m² = (3/32)m_Pl² = (81/800) m_e² φ^{214}`: the cell fixes the one mass left (`cell_spinFluid`). Speculative as a value. -/
+theorem planck_cell_mass {m mPl me : ℝ} (hm : 0 < m) (hP : 0 < mPl) (hcell : 3 / (32 * m ^ 2) = 1 / mPl ^ 2)
+    (hPl : mPl = me * goldenRatio ^ 107 * Real.sqrt (27 / 25)) :
+    m ^ 2 = 3 / 32 * mPl ^ 2 ∧ m ^ 2 = 81 / 800 * me ^ 2 * goldenRatio ^ 214 := by
+  have h1 : m ^ 2 = 3 / 32 * mPl ^ 2 := by
+    have hm2 : m ^ 2 ≠ 0 := by positivity
+    have hP2 : mPl ^ 2 ≠ 0 := by positivity
+    field_simp at hcell; linarith
+  refine ⟨h1, ?_⟩
+  rw [h1, hPl, mul_pow, mul_pow, Real.sq_sqrt (by norm_num), ← pow_mul]; ring
+
+/-! ## The window and the neighbour rule (item 177) -/
+
+/-- **An exact window and neighbour rule for the `E₈ → H₄` stencil**: the perpendicular window `⟨v, Gv⟩ = 0` accepts one
+Elser–Sloane shell, `120` roots (`RH.ThesisCh4.H4.two_shells`), and from every accepted root the accepted neighbours at
+inner product `1` number `32`, those across `24` (`shell_incidence`): the same rule at every root. -/
+theorem window_rule :
+    RH.Connect.E8Fold.roots.countP (fun v => decide (RH.ThesisCh4.H4.shell v = 0)) = 120 ∧
+      ∀ v ∈ RH.Connect.E8Fold.roots, RH.ThesisCh4.H4.inc v true 1 = 32 ∧ RH.ThesisCh4.H4.inc v false 1 = 24 := by
+  obtain ⟨-, h120, -⟩ := RH.ThesisCh4.H4.two_shells
+  refine ⟨h120, fun v hv => ?_⟩
+  obtain ⟨-, h⟩ := RH.ThesisCh4.H4.shell_incidence
+  obtain ⟨h1, h2⟩ := h v hv
+  simp only [Prod.mk.injEq] at h1 h2
+  exact ⟨h1.2.2.2.1, h2.2.2⟩
+
+/-! ## The viscosity (item 157) -/
+
+/-- **The viscosity of the golden modes at 167**: with `q = 2` the factor `(q + 1)/(q + 1 − λ)` of
+`RH.Friction.family_eigen` is `3/(3 + φ)` at `λ = −φ` and `3/(4 − φ)` at `λ = 1/φ`; their product is `9/11`, their sum `21/11`;
+both lie in Ramanujan's band `[3/(√2 + 1)², 3/(√2 − 1)²]` of `RH.Friction.viscosity_every_level_free`. -/
+theorem golden_viscosity :
+    3 / (3 + goldenRatio) * (3 / (3 - goldenRatio⁻¹)) = 9 / 11 ∧
+      3 / (3 + goldenRatio) + 3 / (3 - goldenRatio⁻¹) = 21 / 11 ∧
+      3 / (Real.sqrt 2 + 1) ^ 2 ≤ 3 / (3 + goldenRatio) ∧ 3 / (3 - goldenRatio⁻¹) ≤ 3 / (Real.sqrt 2 - 1) ^ 2 := by
+  have hs := goldenRatio_sq
+  have e : 3 - goldenRatio⁻¹ = 4 - goldenRatio := by rw [inv_goldenRatio, goldenConj, goldenRatio]; ring
+  have hφ1 : 1 < goldenRatio := one_lt_goldenRatio
+  have hφ2 : goldenRatio < 2 := by nlinarith
+  have h11 : (3 + goldenRatio) * (4 - goldenRatio) = 11 := by nlinarith
+  have ha : (0 : ℝ) < 3 + goldenRatio := by linarith
+  have hb : (0 : ℝ) < 4 - goldenRatio := by linarith
+  have r2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have r21 : 1 < Real.sqrt 2 := by rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have r22 : Real.sqrt 2 < 1.5 := by nlinarith [Real.sqrt_nonneg 2]
+  rw [e]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [div_mul_div_comm, h11]; norm_num
+  · rw [div_add_div _ _ ha.ne' hb.ne', h11]; ring_nf
+  · apply div_le_div_of_nonneg_left (by norm_num) ha; nlinarith
+  · apply div_le_div_of_nonneg_left (by norm_num) (by nlinarith); nlinarith
 
 end RH.ThesisCh12.TreeJoins

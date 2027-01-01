@@ -199,3 +199,7 @@ import Vendor.Whole.Jan01.ThesisCh12.Closing
 #print axioms RH.ThesisCh12.TreeJoins.golden_window
 #print axioms RH.ThesisCh12.TreeJoins.relax_is_site_flow
 #print axioms RH.ThesisCh12.TreeJoins.gradient_from_roads
+#print axioms RH.ThesisCh12.TreeJoins.golden_rate_is_kerr
+#print axioms RH.ThesisCh12.TreeJoins.planck_cell_mass
+#print axioms RH.ThesisCh12.TreeJoins.window_rule
+#print axioms RH.ThesisCh12.TreeJoins.golden_viscosity

@@ -19517,6 +19517,13 @@ lattice coupling on three points of the squeeze axis (`shear_square_is_coupling`
 window is `HoleQuasicrystal`'s golden winding (`golden_window`, 177). Left: `m` from the modes, Kerr's `Ω` as the golden rate, `ν`, the
 E₈→H₄ windowed moments.
 
+**Fourth pass (Tom 01-01, "close the rest, search the tree first").** `TreeJoins.lean`: `golden_rate_is_kerr` (the `ErgoHecke` hole at
+`q = φ^{2n}` is the golden rung; `2r₊Ω_H = 2/(φⁿ + φ⁻ⁿ)`, and at rung 1 `r₊Ω_H·√5 = 1`, `√5` the golden gap of `[B|_{V_g}, J_g]`);
+`golden_viscosity` (`FrictionJoin`'s network viscosity at 167: factors `3/(3+φ)`, `3/(4−φ)`, product `9/11`, inside Ramanujan's band);
+`window_rule` (the perpendicular window accepts 120 roots with 32 accepted neighbours each, `H4.two_shells`, `shell_incidence`);
+`planck_cell_mass` (`m² = (3/32)m_Pl²`, speculative as a value). Not in the tree after search: a mass from the seven negative
+modes; the isotropy of one 120-root shell.
+
 ## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
 
 Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".
