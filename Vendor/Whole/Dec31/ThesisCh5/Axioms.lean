@@ -1,3 +1,6 @@
+import Vendor.Whole.Dec31.ThesisCh5.Wires3
+import Vendor.Whole.Dec31.ThesisCh5.Wires2
+import Vendor.Whole.Dec31.ThesisCh5.Wires
 import Vendor.Whole.Dec31.ThesisCh5.GraphTriple
 import Vendor.Whole.Dec31.ThesisCh5.Chirality
 import Vendor.Whole.Dec31.ThesisCh5.HeckeTable
@@ -81,3 +84,25 @@ import Vendor.Whole.Dec31.ThesisCh5.FrameworkPorts
 #print axioms RH.Thesis.Framework.Brandt.VelocitySpectrum.velocity_sum_rule
 #print axioms RH.Thesis.Framework.OrbitPolynomials.qa_at_two
 #print axioms RH.Thesis.Framework.YangMills.mass_gap_positive_at_q17
+#print axioms RH.ThesisCh5.Wires.cusp_gap
+#print axioms RH.ThesisCh5.Wires.cusp_ihara_circle
+#print axioms RH.ThesisCh5.Wires.ramanujan_winding
+#print axioms RH.ThesisCh5.Wires.gap_floor
+#print axioms RH.ThesisCh5.Wires.deuring_every_level
+#print axioms RH.ThesisCh5.Wires.class_relation_two
+#print axioms RH.ThesisCh5.Wires.golden_census
+#print axioms RH.ThesisCh5.Wires.golden_odd
+#print axioms RH.ThesisCh5.Wires.hop_wires
+#print axioms RH.ThesisCh5.Wires2.isogeny_graph
+#print axioms RH.ThesisCh5.Wires2.network_shape
+#print axioms RH.ThesisCh5.Wires2.fricke
+#print axioms RH.ThesisCh5.Wires2.hecke_algebra
+#print axioms RH.ThesisCh5.Wires2.pencil
+#print axioms RH.ThesisCh5.Wires3.ogg_wire
+#print axioms RH.ThesisCh5.Wires3.e197_wire
+#print axioms RH.ThesisCh5.Wires3.golden_primes
+#print axioms RH.ThesisCh5.Wires3.counts
+#print axioms RH.ThesisCh5.Wires3.e8_wire
+#print axioms RH.ThesisCh5.Wires3.golden_side
+#print axioms RH.ThesisCh5.Wires3.landau
+#print axioms RH.ThesisCh5.Wires3.alpha_backbones

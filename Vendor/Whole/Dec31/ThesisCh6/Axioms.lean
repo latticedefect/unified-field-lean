@@ -1,3 +1,6 @@
+import Vendor.Whole.Dec31.ThesisCh6.Wires3
+import Vendor.Whole.Dec31.ThesisCh6.Wires2
+import Vendor.Whole.Dec31.ThesisCh6.Wires
 import Vendor.Whole.Dec31.ThesisCh6.FrameworkAlpha
 import Vendor.Whole.Dec31.ThesisCh6.Sectors
 import Vendor.Whole.Dec31.ThesisCh6.Algebraic
@@ -79,3 +82,25 @@ import Vendor.Whole.Dec31.ThesisCh6.Characters
 #print axioms RH.ThesisCh6.Characters.reflection_is_wick_sq
 #print axioms RH.ThesisCh6.Characters.rational_satake
 #print axioms RH.ThesisCh6.Characters.satake_prime
+#print axioms RH.ThesisCh6.Wires.fixed_point
+#print axioms RH.ThesisCh6.Wires.resolvent_shape
+#print axioms RH.ThesisCh6.Wires.resolvent_walks
+#print axioms RH.ThesisCh6.Wires.steps_mean
+#print axioms RH.ThesisCh6.Wires.action_minimum
+#print axioms RH.ThesisCh6.Wires.digit_system
+#print axioms RH.ThesisCh6.Wires.cavity
+#print axioms RH.ThesisCh6.Wires2.golden_b
+#print axioms RH.ThesisCh6.Wires2.walk_counts
+#print axioms RH.ThesisCh6.Wires2.route_two
+#print axioms RH.ThesisCh6.Wires2.weyl_ricci
+#print axioms RH.ThesisCh6.Wires2.golden_norms
+#print axioms RH.ThesisCh6.Wires2.levels
+#print axioms RH.ThesisCh6.Wires2.three_four_five
+#print axioms RH.ThesisCh6.Wires3.steps_shares
+#print axioms RH.ThesisCh6.Wires3.temperature
+#print axioms RH.ThesisCh6.Wires3.cavity_hecke
+#print axioms RH.ThesisCh6.Wires3.e8_fourth
+#print axioms RH.ThesisCh6.Wires3.golden_identities
+#print axioms RH.ThesisCh6.Wires3.newton_det
+#print axioms RH.ThesisCh6.Wires3.golden_e8
+#print axioms RH.ThesisCh6.Wires3.depth_214

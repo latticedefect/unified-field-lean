@@ -16720,3 +16720,9 @@ import Vendor.Whole.Dec31.ThesisCh5.FlipOrbits
 import Vendor.Whole.Dec31.ThesisCh5.FrameworkPorts
 import Vendor.Whole.Dec31.ThesisCh5.Axioms
 import Vendor.Whole.Dec31.VarietyZeros.Zeros
+import Vendor.Whole.Dec31.ThesisCh5.Wires
+import Vendor.Whole.Dec31.ThesisCh6.Wires
+import Vendor.Whole.Dec31.ThesisCh5.Wires2
+import Vendor.Whole.Dec31.ThesisCh6.Wires2
+import Vendor.Whole.Dec31.ThesisCh5.Wires3
+import Vendor.Whole.Dec31.ThesisCh6.Wires3

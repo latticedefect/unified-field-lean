@@ -22,19 +22,19 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 ## §5.1.3 The Deuring correspondence
 
-6. [L] The Brandt entry counts 2-isogenies between the supersingular curves: row `i` is the factorisation of `Φ₂(j_i, X)` over the 15 supersingular j's. **tree:** `Dec30/ThesisCh5/Network:phi_two_correspondence` (from `RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ_vendored`), `is_isogeny_graph`; `Nov01/Brandt167Isogeny:brandt167_eq_card_isoNbr_vendored`.
+6. [done (wire): `ThesisCh5.Wires2.isogeny_graph`] [L] The Brandt entry counts 2-isogenies between the supersingular curves: row `i` is the factorisation of `Φ₂(j_i, X)` over the 15 supersingular j's. **tree:** `Dec30/ThesisCh5/Network:phi_two_correspondence` (from `RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ_vendored`), `is_isogeny_graph`; `Nov01/Brandt167Isogeny:brandt167_eq_card_isoNbr_vendored`.
 7. [L] Deuring: the supersingular j's are in bijection with `Cl(O)`. [external theorem] **missing** (the tree has the curve side, not the ideal side).
 8. [L] `B(167, ∞) ⊗ ℝ ≅ ℍ`; the Hecke operators are commuting correspondences, not inner automorphisms, so no Standard Model spectral-triple theorem is inherited. [the chapter's own caution] **missing** (the isomorphism; small in Mathlib).
 
 ## §5.1.4 Pizer's algorithm; the explicit matrix
 
-9. [L] The explicit matrix (eq. b2-167-explicit), entries in `{0, 1, 2, 3}`, equal to Sage's `BrandtModule(167).hecke_matrix(2)` from `QuaternionAlgebra(ℚ, −1, −167)`. **tree:** `B167`; `Network:same_matrix` (the three frozen copies are one matrix); `Nov01/Connect167:brandt167_eq_thesisB167`.
-10. [L] `B[0,1] = 2 ≠ 1 = B[1,0]`, `B[11,2] = 3 ≠ 1 = B[2,11]`, and these four are the only asymmetric entries. **tree:** `Dec14/Exchange167:chiral_two` (exactly `{(0,1),(1,0),(2,11),(11,2)}`); `RicciBrandt/BrandtMatrix167:b167_not_symmetric`, `b167_chiral_1728`, `b167_chiral_0` (Tom's names).
+9. [done (wire): `ThesisCh5.Wires2.isogeny_graph`] [L] The explicit matrix (eq. b2-167-explicit), entries in `{0, 1, 2, 3}`, equal to Sage's `BrandtModule(167).hecke_matrix(2)` from `QuaternionAlgebra(ℚ, −1, −167)`. **tree:** `B167`; `Network:same_matrix` (the three frozen copies are one matrix); `Nov01/Connect167:brandt167_eq_thesisB167`.
+10. [done (wire): `ThesisCh5.Wires2.network_shape`] [L] `B[0,1] = 2 ≠ 1 = B[1,0]`, `B[11,2] = 3 ≠ 1 = B[2,11]`, and these four are the only asymmetric entries. **tree:** `Dec14/Exchange167:chiral_two` (exactly `{(0,1),(1,0),(2,11),(11,2)}`); `RicciBrandt/BrandtMatrix167:b167_not_symmetric`, `b167_chiral_1728`, `b167_chiral_0` (Tom's names).
 11. [out] The asymmetries as "the shadow of the Wilson–Dirac chiral vertices".
 
 ## §5.1.5 3-regularity
 
-12. [L] Every row sums to 3: `B·1 = 3·1`; the column sums are not all 3. **tree:** `RicciBrandt/BrandtMatrix167:b167_photon_eigenvector`; `MassFormula:rowSum167_vendored`; `Exchange167:rowsum_two`.
+12. [done (wire): `ThesisCh5.Wires2.network_shape`] [L] Every row sums to 3: `B·1 = 3·1`; the column sums are not all 3. **tree:** `RicciBrandt/BrandtMatrix167:b167_photon_eigenvector`; `MassFormula:rowSum167_vendored`; `Exchange167:rowsum_two`.
 13. [L] In general the supersingular `q`-isogeny graph is `(q + 1)`-regular. **tree:** `YangMills.HalfStepFamily` (Ward's `q + 1`, `Definitions/Def_U64_LatticeClasses`), `RH.FltInputs.ramanujan_every_level` (every prime level, every `ℓ ≠ p`).
 
 ## §5.1.6 Symmetry up to multiplicity
@@ -46,7 +46,7 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 16. [L] Convention `max(B_ij, B_ji)`: 15 vertices, 19 support edges, 22 edges with multiplicity; cycle ranks 5, 8, 12 (with the 4 loop units). **missing**.
 17. [L] Loops at `{0, 12, 14}` with weights `{1, 2, 1}`, total `σ₁ = 4`. **tree:** `ThesisCh4/FrameworkJoins3:self_loops`.
-18. [L] The multi-edges are exactly `(0,1) × 2` and `(2,11) × 3`, the two chiral pairs. **tree:** `Exchange167:chiral_two` (the asymmetric pairs); the multiplicities **missing** as a statement.
+18. [done (wire): `ThesisCh5.Wires2.network_shape`] [L] The multi-edges are exactly `(0,1) × 2` and `(2,11) × 3`, the two chiral pairs. **tree:** `Exchange167:chiral_two` (the asymmetric pairs); the multiplicities **missing** as a statement.
 19. [L] Exactly one bridge, the edge `(9, 12)`; the 14-vertex block (21 edges with multiplicity) is bridgeless. **missing**.
 20. [D] A bridge lies on no cycle, so every closed walk crossing `(9, 12)` crosses back: "the always-open edge". Graph fact [L]; the physical identity of the edge is open in the chapter. **missing** (Mathlib `SimpleGraph.IsBridge`).
 21. [L] The cycle double cover theorem (external, 2026) gives the block a CDC; the full graph has none. **missing** (named statement; the bridge half is item 20).
@@ -56,9 +56,9 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 ## §5.2.1 What "supersingular" means
 
-25. [L] Three senses: ss curves at p; ss primes of `E/ℚ` (`a_p = 0`); Ogg's 15 Monster primes, where `X₀⁺(p)` has genus 0. **tree:** Ogg: `RH.OggTheorem.ogg`; `MassFormula:ogg_membership_vendored`.
-26. [L] `E₁₉₇` has supersingular primes `{3, 5, 59, 317, 467}` below 500. **tree:** `Theorems/Thm_RH_Connect_CoxeterFrobenius_traces_first_ten` (`a₃ = a₅ = 0`), `CoxeterFrobenius_trace_59` (`a₅₉ = 0`); 317, 467 **missing**.
-27. [L] Eichler–Deuring: `h_ss(p) = ⌊p/12⌋ + ε(p mod 12)` with `ε = 0, 1, 1, 2` at `1, 5, 7, 11`; j = 0 ss iff `p ≡ 2 (3)`, j = 1728 ss iff `p ≡ 3 (4)`. **tree:** `FrameworkJoins3:class_number_167 … class_number_349` (the four values, arithmetic); `Dec29/DeuringCount` (Deuring's count of curves of a given trace, `deuringCount_proved`) is the deep form; the mod-12 table as a theorem **missing**. **Tom:** `EichlerDeuringFormula:eichlerDeuringEpsilon`, `supersingularCount` (def), `hss_*` (native), `p167_mod12` (sage).
+25. [done (wire): `ThesisCh5.Wires3.ogg_wire`] [L] Three senses: ss curves at p; ss primes of `E/ℚ` (`a_p = 0`); Ogg's 15 Monster primes, where `X₀⁺(p)` has genus 0. **tree:** Ogg: `RH.OggTheorem.ogg`; `MassFormula:ogg_membership_vendored`.
+26. [done (wire): `ThesisCh5.Wires3.e197_wire`] [L] `E₁₉₇` has supersingular primes `{3, 5, 59, 317, 467}` below 500. **tree:** `Theorems/Thm_RH_Connect_CoxeterFrobenius_traces_first_ten` (`a₃ = a₅ = 0`), `CoxeterFrobenius_trace_59` (`a₅₉ = 0`); 317, 467 **missing**.
+27. [done (wire): `ThesisCh5.Wires.deuring_every_level`] [L] Eichler–Deuring: `h_ss(p) = ⌊p/12⌋ + ε(p mod 12)` with `ε = 0, 1, 1, 2` at `1, 5, 7, 11`; j = 0 ss iff `p ≡ 2 (3)`, j = 1728 ss iff `p ≡ 3 (4)`. **tree:** `FrameworkJoins3:class_number_167 … class_number_349` (the four values, arithmetic); `Dec29/DeuringCount` (Deuring's count of curves of a given trace, `deuringCount_proved`) is the deep form; the mod-12 table as a theorem **missing**. **Tom:** `EichlerDeuringFormula:eichlerDeuringEpsilon`, `supersingularCount` (def), `hss_*` (native), `p167_mod12` (sage).
 
 ## §5.2.2 The Dirac connection
 
@@ -68,10 +68,10 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 ## §5.2.3 The 15 j-invariants
 
-31. [L] 11 of the 15 supersingular j's lie in 𝔽₁₆₇ and 4 in 𝔽₁₆₇² \ 𝔽₁₆₇ (two Frobenius pairs); 11 = h(−167). **tree:** `Connect167:card_frob167_fixed` (11 Frobenius-fixed), `frob167_swaps`, `ThesisCh4/GoldenCore:frob_fixed_eleven`; `RH.Thesis.FLT167.ssJ` (the 15 values in 𝔽₁₆₇[i]); h(−167) = 11: `ThesisCh4/Cascade:class_numbers` (`hurwitz12 167 = 12·11`).
+31. [done (wire): `ThesisCh5.Wires2.network_shape`] [L] 11 of the 15 supersingular j's lie in 𝔽₁₆₇ and 4 in 𝔽₁₆₇² \ 𝔽₁₆₇ (two Frobenius pairs); 11 = h(−167). **tree:** `Connect167:card_frob167_fixed` (11 Frobenius-fixed), `frob167_swaps`, `ThesisCh4/GoldenCore:frob_fixed_eleven`; `RH.Thesis.FLT167.ssJ` (the 15 values in 𝔽₁₆₇[i]); h(−167) = 11: `ThesisCh4/Cascade:class_numbers` (`hurwitz12 167 = 12·11`).
 32. [done: `HeckeTable.rational_ssj`] [L] The rational j's are `{0, 15, 27, 30, 58, 59, 89, 112, 131, 132, 151}`, and `1728 ≡ 58 (mod 167)`. **tree:** `RH.Thesis.FLT167.ssJ` (values); the set equality **missing** (one `decide` on `ssJ`).
-33. [L] `|Aut| = 6` at j = 0, 4 at j = 1728, 2 at the other 13. **tree:** `Exchange167:w_census` (`w 0 = 2`, `w 11 = 3`, thirteen 1's, i.e. `|Aut|/2`); `MassFormula:mass_aut167_vendored`.
-34. [fix] "self-adjoint with respect to the mass weights `w_i = 6/|Aut_i|`" is inverted. The weights with `B_ij r_j = B_ji r_i` are `r = |Aut|/2 = (2 at j = 1728, 3 at j = 0, 1 else)` (the chapter's own §5.5.10), and the inner product is `μ = 1/r = 2/|Aut|`. **tree:** `Exchange167:w_census`, `detailed_balance_two`; `Connect167:thesisEichlerWeights`.
+33. [done (wire): `ThesisCh5.Wires2.network_shape`] [L] `|Aut| = 6` at j = 0, 4 at j = 1728, 2 at the other 13. **tree:** `Exchange167:w_census` (`w 0 = 2`, `w 11 = 3`, thirteen 1's, i.e. `|Aut|/2`); `MassFormula:mass_aut167_vendored`.
+34. [done (wire): `ThesisCh5.Wires2.network_shape`] [fix] "self-adjoint with respect to the mass weights `w_i = 6/|Aut_i|`" is inverted. The weights with `B_ij r_j = B_ji r_i` are `r = |Aut|/2 = (2 at j = 1728, 3 at j = 0, 1 else)` (the chapter's own §5.5.10), and the inner product is `μ = 1/r = 2/|Aut|`. **tree:** `Exchange167:w_census`, `detailed_balance_two`; `Connect167:thesisEichlerWeights`.
 35. [L] The j = 0 order's norm form has 12 minimal vectors (hexagonal) and det 167²; the j = 1728 Gram matrix is `[[2,0,1,0],[0,2,0,1],[1,0,84,0],[0,1,0,84]]`, det 167², 4 minimal vectors. **missing** (the 4 × 4 det and the minimal-vector count are finite).
 36. [done: `Ch5.dim2_eq_ZA_mul_b`] [L] `84 = (p + 1)/2 = 12 · 7 = dim₂ CP³`. **tree:** arithmetic; `dim₂` is Tom's `CP3Spectrum:dim2_eq_ZA_mul_b` (native). **missing** in the tree (one `decide`).
 37. [out] `ζ(−1) = −1/12 = −1/Z_A`, the Bekenstein `1/4 = 1/σ₁`, the BDL qutrit and Fano readings of the Gram defects.
@@ -95,10 +95,10 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 ## §5.2.4b 240 = 15 × 16
 
-52. [L] `240 = 15 × 16`, `16 = dim S⁺(D₅)`. **tree:** `FrameworkJoins:roots_per_curve` (`240/15 = 16`).
+52. [done (wire): `ThesisCh5.Wires3.counts`] [L] `240 = 15 × 16`, `16 = dim S⁺(D₅)`. **tree:** `FrameworkJoins:roots_per_curve` (`240/15 = 16`).
 53. [fix] The branching `16 → (3,2) + (3̄,1) + (1,2) + (1,1)` with "6 + 3 + 2 + 1 = 12 complex degrees of freedom" omits two pieces: the SO(10) 16 is `(3,2)_{1/6} + (3̄,1)_{−2/3} + (3̄,1)_{1/3} + (1,2)_{−1/2} + (1,1)_{1} + (1,1)_0`, `6 + 3 + 3 + 2 + 1 + 1 = 16`. The 12 is the count without `d^c` and `ν^c`. [L] as corrected. **Tom:** `E8ColorDecomposition:spinor_16_split` (sage). **missing**.
 54. [L] An explicit partition of the 240 E₈ roots into 15 blocks of 16, each an independent set of the inner-product-1 graph; all 6720 = 240·28 edges between blocks; each root's 56 neighbours meet each other block in exactly 4; the block-incidence matrix is `16·4·(J − I)`. **missing** (the E₈ roots are in the tree: `e8RootsDbl`, `E8Fold`; the partition is a finite certificate).
-55. [L] Shed/core: `3·16 = 48 = |Φ(F₄)|`, `12·16 = 192 = 4·48`; the shed cells' `|Aut| = 4, 6, 2` multiply to 48. **tree:** `FrameworkJoins:phi_F4_eq_sigma1_ZA` (arithmetic). The Aut product **missing** (one line on `w_census`).
+55. [done (wire): `ThesisCh5.Wires3.counts`] [L] Shed/core: `3·16 = 48 = |Φ(F₄)|`, `12·16 = 192 = 4·48`; the shed cells' `|Aut| = 4, 6, 2` multiply to 48. **tree:** `FrameworkJoins:phi_F4_eq_sigma1_ZA` (arithmetic). The Aut product **missing** (one line on `w_census`).
 56. [out] Three generations as the shed vertices; BTV's 48; `log₂ 16 = 4 = σ₁` as the Bekenstein bit count; "the substrate is the stage, B₂(167) is the play".
 57. [D] The uniform block matrix shows that the E₈ geometry does not encode B₂(167)'s pattern; the pattern is the level's arithmetic. (Follows from item 54 for this partition; the chapter does not show every partition is uniform.) **missing**.
 
@@ -121,7 +121,7 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 ## §5.3.3 The golden sector and its abelian surface
 
 65. [done: `OrbitPolynomials.qa_at_*`] [L] The roots of `T² + T − 1` are `1/φ` and `−φ`; `Q_a(−1) = −1`, `Q_a(0) = −1`, `Q_a(1) = 1`, `Q_a(2) = 5`; disc = 5. **tree:** `AlphaDigits:golden_poly`, `CharPoly:golden_split`, `gp`, `gm`. **Tom:** `OrbitAPolynomial:qa_at_*` (std). The four evaluations: port (std).
-66. [L] The golden pair is the Frobenius-odd sector: on the span of `e₄ − e₆`, `e₇ − e₈` the matrix is `[[0, −1], [−1, −1]]`-type with `B² + B − I = 0`. **tree:** `Network:golden_is_frobenius_odd`, `Theorems/Thm_RH_Connect_BrandtGolden_frob_minus_space` (Frobenius-odd vectors are exactly the golden span), `GoldenCore:golden_off_cm`, `frob_on_golden`.
+66. [done (wire): `ThesisCh5.Wires.golden_odd`] [L] The golden pair is the Frobenius-odd sector: on the span of `e₄ − e₆`, `e₇ − e₈` the matrix is `[[0, −1], [−1, −1]]`-type with `B² + B − I = 0`. **tree:** `Network:golden_is_frobenius_odd`, `Theorems/Thm_RH_Connect_BrandtGolden_frob_minus_space` (Frobenius-odd vectors are exactly the golden span), `GoldenCore:golden_off_cm`, `frob_on_golden`.
 67. [L] Jacquet–Langlands at 167: `charpoly(B₂(167))/(T − 3)` is the Hecke polynomial of `T₂` on `S₂(Γ₀(167))`, and the same at every `q ≤ 43`. **tree:** `Dec25/EichlerNew/DimTwo:eichler_jacquet_langlands_two'` (a level-free statement under hypotheses `MultOne`, `EichlerBasisAt2`); at 167 **missing** as a theorem.
 68. [L] The golden newform `f₆` has coefficient field `ℚ(√5)` (disc 5, totally real), `ℤ[a₂] = ℤ[φ]` of index 1; Shimura gives a simple abelian surface `A_f` with real multiplication by `ℤ[φ]`. **tree:** `.lake/ym_gap/YMGap/GoldenCurve.lean`, `GoldenJacobian.lean` (the golden surface as `J(C)`, `C = 27889.a.27889.1`: point counts, Euler factors, `golden_weil`, the sextic); RM by the maximal order **missing**.
 69. [L] ℚ(√5) has narrow class number 1, so `A_f` gives a point on the one Hilbert modular component; the Galois involution swaps `(τ₁, τ₂)`. [external] **missing**.
@@ -131,7 +131,7 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 73. [L] Root number −1 (`a₁₆₇ = −1`, Atkin–Lehner +1); `L(f₆, 1) = 0`, `L′(f₆, 1) = 0.81964…, 1.11670…`; Kolyvagin–Logachev ⇒ `rank A_f(ℚ) = 2`, Ш finite; `A_f(ℚ)/tors ≅ ℤ[φ]·P` up to finite index. **tree:** the AL sign `Theorems/Thm_RH_Connect_BrandtGolden_golden_in_AL_plus`, `Spectrum167:fricke_plus`; rank, Ш: LMFDB-level facts in the memory note (rank 2 and Ш = 1 proved there), not Lean; `Dec30/GoldenTwists/NoPoints` (join 572) has the twists. **missing** (as Lean statements; named outside theorems).
 74. [L] Every Heegner point for the 36 discriminants below 200 is `±φᵏ`, `±√5 φᵏ` or `±2φᵏ` times one point; the multipliers are the weight-3/2 Kohnen coefficients (GKZ), zero at every inert discriminant. [computation] **missing** (join 572's note has the D = 43, 67, 163 ratios).
 75. [L] Heights `h₁ = 0.176895449810` at the matter place `a₂ ↦ −φ`, `h₂ = 0.141127694506` at `a₂ ↦ 1/φ`. [out: numbers]
-76. [L] `f₆` is not CM: only `a₁₁ = 0` among `p < 300`. **tree:** `ThesisCh4/HeckeLadder:golden_hecke_table` (`a₁₁ = 0`, and no other zero to 97); 101–293 **missing**.
+76. [done (wire): `ThesisCh5.Wires3.golden_side` (a₁₁ = 0; the search to 300 open`] [L] `f₆` is not CM: only `a₁₁ = 0` among `p < 300`. **tree:** `ThesisCh4/HeckeLadder:golden_hecke_table` (`a₁₁ = 0`, and no other zero to 97); 101–293 **missing**.
 77. [L] RM abelian surfaces have 2-dimensional moduli, elliptic curves 1-dimensional: the golden sector is not an elliptic modulus. **missing** (named).
 78. [out] The golden sector as the jitterbug's quasicrystal inflation; the Elser–Sloane route; `m = m_e φⁿ` and Koide (chapter 7); the P⁵[3] motive reading; the adelic lift.
 
@@ -140,7 +140,7 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 79. [L] `Gal(Q_b/ℚ) = S₁₂`, order 12!. **Tom:** `QbCoreIdentities:orbit_b_galois_order` (sage), `OrbitSmoothnessGeometry:galOrbitB_order` (native, a literal). **missing**.
 80. [fix] "The 12 eigenvalues are algebraic integers in ℚ(√−167) + wild": the roots are real, `disc(Q_b) > 0` (Sage: squarefree part 42201142751074381537), so ℚ(√−167) is not a subfield of the splitting field; its quadratic subfield is ℚ(√disc). [L] as corrected: `disc(Q_b) > 0` and is not a square. **tree:** real roots `OrbitThreshold:orbitB_roots`, `CharPoly:qb_roots_eq`; the discriminant **missing**.
 81. [L] h(−167) = 11; the 11-dimensional CM part of `S₃(Γ₀(167), χ₋₁₆₇)` is spanned by the Hecke characters of `Cl(ℚ(√−167))`. **tree:** h: `Cascade:class_numbers`. **Tom:** `ClassNumberOf167:classNumberMinus167` (an abbrev, placeholder by his own note). The CM dimension **missing**.
-82. [L] The Ono–Saad form of the Eichler–Selberg trace formula (Hurwitz class numbers `H(4q − s²)`). **tree:** `Dec29/DeuringCount/ClassRelations:classRelation_two_proved`, `towerOne_iff_eichlerSelberg_proved` (the class-number relations behind the trace formula). The level-4 denominator 1/144 reading [out].
+82. [done (wire): `ThesisCh5.Wires.deuring_every_level`, `class_relation_two`] [L] The Ono–Saad form of the Eichler–Selberg trace formula (Hurwitz class numbers `H(4q − s²)`). **tree:** `Dec29/DeuringCount/ClassRelations:classRelation_two_proved`, `towerOne_iff_eichlerSelberg_proved` (the class-number relations behind the trace formula). The level-4 denominator 1/144 reading [out].
 83. [out] The perfect-square orbit radii `{16, 64, 144, 225, 529}` (chapter 4's OB-02/03 refute the radii); "wild = the reduction's maximal-disorder face".
 84. [L] `Q_b mod 11 = (linear)(irreducible of degree 11)`; `mod 5` irreducible; `mod 13` cycle type `[1,1,2,3,5]`, odd. (Sage confirms all three.) **missing** (finite factorisations over `ZMod p`).
 85. [fix][D] The chapter's Galois argument does not close: its candidate list omits **PGL(2, 11)** acting on 𝐏¹(𝔽₁₁), which contains a 12-cycle (odd) and an 11-cycle fixing one point; and M₁₁, M₁₂, PSL(2, 11) on 12 points do contain 11-cycles fixing a point. Corrected argument: mod 37, `Q_b` factors `[1, 4, 7]` (and mod 43 `[5, 7]`), so the Galois group has an element whose 20th power is a 7-cycle; the 11-cycle fixing a point makes the group 2-transitive, hence primitive; Jordan's theorem (a primitive group containing a `p`-cycle with `p ≤ n − 3`) gives `A₁₂` or `S₁₂`; the odd class mod 13 gives `S₁₂`. **missing**.
@@ -150,25 +150,25 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 87. [out] The three-sector table as one picture (identification).
 88. [L] The Elser–Sloane 4 × 8 rotation has entries in `{0, ±1, φ, 1/φ, φ²}`. **tree:** `Nov01/E8Fold` (the fold), `FrameworkJoins2:e8_h4_shared_coxeter`. The entry set **missing**. The Brandt readings of the entries [out].
-89. [L] The golden fold sends the 240 roots to two shells of 120, `|π∥|² = 4` and `4 + 4φ = 4φ²`, ratio φ²; each shell has 60 antipodal, 1920, 3240, 1920 pairs at inner products −2(…); antipodal pairs stay in one shell. **tree:** `Nov01/E8Fold:two_shells_vendored`; chapter 4 item 11 (`|x∥|²|x⊥|² = 4/5`). The pair distributions **missing**.
+89. [done (wire): `ThesisCh5.Wires3.e8_wire`] [L] The golden fold sends the 240 roots to two shells of 120, `|π∥|² = 4` and `4 + 4φ = 4φ²`, ratio φ²; each shell has 60 antipodal, 1920, 3240, 1920 pairs at inner products −2(…); antipodal pairs stay in one shell. **tree:** `Nov01/E8Fold:two_shells_vendored`; chapter 4 item 11 (`|x∥|²|x⊥|² = 4/5`). The pair distributions **missing**.
 90. [L] The golden part over the rational part is `1/√2` on shell 1 and `√2` on shell 2. **missing** (check against the normalisation of item 89).
 91. [out] The fold as a Wick rotation (Euclidean/Lorentzian shells), Newman–Janis `z → z + ia`.
 92. [L] `N(2) = 4`, `N(2 + φ) = 5`, `N(2φ + 3) = 11` in ℤ[φ]; `4 + 5 + 11 = 20 = N_B₂`. **tree:** `ThesisCh4/Substrate:norm_q_sub_phi_sq` (the norm form); the three values **missing** (one `norm_num` each). The Pythagorean and matter-prime readings [out].
-93. [L] Weyl–Ricci: `R(q) = (q² − 3q + 1) + N(a_q(f₆))` = −2, 0, 12, 34 at q = 2, 3, 5, 7; the Weyl part is `T² + T − 1` at `T = q − 2`. **tree:** `HeckeLadder:weyl_ricci_table`, `ricci_seven_sigma3`, `GoldenCore:weyl_shift`, `ricci_three`, `weyl_ricci_two`, `weyl_ricci_three`.
+93. [done (wire): `ThesisCh5.Wires3.golden_side`] [L] Weyl–Ricci: `R(q) = (q² − 3q + 1) + N(a_q(f₆))` = −2, 0, 12, 34 at q = 2, 3, 5, 7; the Weyl part is `T² + T − 1` at `T = q − 2`. **tree:** `HeckeLadder:weyl_ricci_table`, `ricci_seven_sigma3`, `GoldenCore:weyl_shift`, `ricci_three`, `weyl_ricci_two`, `weyl_ricci_three`.
 94. [out] "The YM vacuum is Ricci-flat"; the proton cost `34 = 29 + 5`; "walk counts are curvature sums".
 95. [fix] "The golden and wild sectors are algebraically disjoint because √5 is not in ℚ(√−167)": the wild splitting field does not contain ℚ(√−167) (item 80); disjointness has to be stated as `ℚ(√5) ⊄ splitting field of Q_b` (its only quadratic subfield is ℚ(√disc Q_b), and `disc Q_b` is not 5 times a square). [L] as corrected. **missing**.
 96. [L] `Gal(orbit-a) = C₂`, `Gal(orbit-b) = S₁₂`; the weight-4 lift of degree 26 has Galois group `S₂₆`. **Tom:** `OrbitSmoothnessGeometry:smoothness_gap`, `weight4_lift_rougher` (native, literals). **missing**.
-97. [L] The chapter's own correction of 09-07: `f₆` is not dihedral (no CM; only `a₁₁ = 0` below 300). Joined with item 76.
-98. [fix] "exactly two cuspidal orbits because 167 is prime, one Galois orbit per Atkin–Lehner eigenspace": Galois orbits are not Atkin–Lehner eigenspaces in general (an AL eigenspace can hold several orbits; 173 and 181 are examples where the split is `(4, 10)`, `(5, 9)` and the orbit structure must be checked separately), and Maeda in the level aspect is a conjecture. At 167 the AL split `(2, 12)` coincides with the Galois orbits: [L] at 167. **tree:** `Spectrum167:fricke_plus`, `fricke_minus` (the AL split is the factor split).
+97. [done (wire): `ThesisCh5.Wires3.golden_side`] [L] The chapter's own correction of 09-07: `f₆` is not dihedral (no CM; only `a₁₁ = 0` below 300). Joined with item 76.
+98. [done (wire): `ThesisCh5.Wires2.fricke`] [fix] "exactly two cuspidal orbits because 167 is prime, one Galois orbit per Atkin–Lehner eigenspace": Galois orbits are not Atkin–Lehner eigenspaces in general (an AL eigenspace can hold several orbits; 173 and 181 are examples where the split is `(4, 10)`, `(5, 9)` and the orbit structure must be checked separately), and Maeda in the level aspect is a conjecture. At 167 the AL split `(2, 12)` coincides with the Galois orbits: [L] at 167. **tree:** `Spectrum167:fricke_plus`, `fricke_minus` (the AL split is the factor split).
 99. [out] Smooth = shear, rough = compression; the F₄ matter side and G₂ gauge side of the bridge problem (chapter 13).
 
 ## §5.3.6b Hecke universality across q = 2, 3, 5, 7
 
 100. [L] `charpoly(B₃(167)) = (T − 4)(T² + T − 1)Q_b⁽³⁾`. **tree:** `HeckeLadder:B3`, `GoldenCore:b3_on_golden`, `b3_block`, `Cascade:golden_T2_T3`; `RicciBrandt/BrandtMatrix167:b3_167_four_regular`. The full factorisation **missing** (a `charpoly_of_krylov` certificate as in `Signatures`).
-101. [L] `T₂, T₃, T₅, T₇` commute on the explicit matrices. **tree:** `FrameworkJoins2:t2_t3_commute`, `t5_t7_commute`; `Exchange167:hecke_commute`.
+101. [done (wire): `ThesisCh5.Wires2.hecke_algebra`] [L] `T₂, T₃, T₅, T₇` commute on the explicit matrices. **tree:** `FrameworkJoins2:t2_t3_commute`, `t5_t7_commute`; `Exchange167:hecke_commute`.
 102. [L] On the golden plane `a₂ = 1/φ` (one place), `a₃ = −a₂ − 1`, `a₅ = −1`, `a₇ = a₂ − 2`; orbit-a factors `T² + T − 1`, `T² + T − 1`, `(T + 1)²`, `T² + 5T + 5`. **tree:** `HeckeLadder:golden_hecke_table` (to `q = 97`), `FrameworkJoins2:hecke_same`, `golden_composites`.
 103. [fix] "roots `a₀ − 2` and `ā₀ − 2 = −φ − 1 = −φ²`": `ā₀ − 2 = −φ − 2 = −(φ² + 1) = −√5·φ`; the roots of `T² + 5T + 5` are `(−5 ± √5)/2 = −1.382, −3.618`. [L] as corrected.
-104. [L] Perron eigenvalue `q + 1` = 3, 4, 6, 8, and the orbit-b factor keeps degree 12 at each q. **tree:** regularity `b3_167_four_regular`, `FrameworkJoins2:b5_167_six_regular`, `b7_167_eight_regular`. The degree-12 factor at q = 3, 5, 7 **missing**.
+104. [done (wire): `ThesisCh5.Wires2.hecke_algebra`] [L] Perron eigenvalue `q + 1` = 3, 4, 6, 8, and the orbit-b factor keeps degree 12 at each q. **tree:** regularity `b3_167_four_regular`, `FrameworkJoins2:b5_167_six_regular`, `b7_167_eight_regular`. The degree-12 factor at q = 3, 5, 7 **missing**.
 105. [out] "The golden polynomial persists at the two forces closest to the golden fold" (the Wick-angle reading).
 106. [done: `HeckeTable.hecke_traces`] [L] `Tr B_q = 4, 6, 8, 14` at q = 2, 3, 5, 7. **tree:** `b167_trace`, `b3_167_trace`; `FrameworkJoins2:B5_167`, `B7_167` (the matrices); the q = 5, 7 traces **missing** (one `decide +kernel` each).
 107. [done: `HeckeTable.hecke_traces`] [L] `Tr B_q² = 50, 72, 136, 192`. **tree:** `b167_sq_trace`, `b3_167_sq_trace`; q = 5, 7 **missing**. [out] `α = 1/√50`, `α_s = 1/√72` (chapter 9's running is not Lean).
@@ -183,15 +183,15 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 116. [out] `1/12` as Connes' `ξ₀`; `1/8 = 1/rank E₈`; `θ₅` as the Kerr extremality angle; `4/5` as the Kerr/CFT central charge per quantum (the equality `c_i/J_i = 12/15` is chapter 4's).
 117. [L] `Im μ = √|Δ_q|/2`: `√7, √11, 4, √3`; only q = 5 rational. **missing**.
 118. [D] The fourteen cuspidal phases on the q = 2 circle sum to `6.857π`; is the deficit from 7π exactly π/7? (The chapter: open.) **missing** (the sum is `Σ arccos(λ_i/(2√2))`; a closed form would come from `charpoly_roots`).
-119. [L] `2cos(π/n)` = 1, √2, φ, √3, `2cos(π/7)` at n = 3 … 7; the crystallographic orders are `{1, 2, 3, 4, 6}`. **tree:** `Theorems/Thm_Thermo47_two_cos_pi_div_five` (`2cos(π/5) = φ`), `Dec30/TwinLink/SpinFrames:cos_pi_div_five_gold`; Mathlib `Real.cos_pi_div_four`, `cos_pi_div_six`; crystallographic restriction: Tom's `YangMills/CrystallographicRestriction3D` (in the build as `Theorem_YM3`). n = 7 **missing** (its minimal polynomial `x³ − x² − 2x + 1`).
-120. [L] `tan²(Wick) − tan²(magic) = 1/φ`. **tree:** `ThesisCh4/Substrate:wick_magic_gap` (chapter 6 item 38).
+119. [done (wire): `ThesisCh5.Wires3.golden_side`] [L] `2cos(π/n)` = 1, √2, φ, √3, `2cos(π/7)` at n = 3 … 7; the crystallographic orders are `{1, 2, 3, 4, 6}`. **tree:** `Theorems/Thm_Thermo47_two_cos_pi_div_five` (`2cos(π/5) = φ`), `Dec30/TwinLink/SpinFrames:cos_pi_div_five_gold`; Mathlib `Real.cos_pi_div_four`, `cos_pi_div_six`; crystallographic restriction: Tom's `YangMills/CrystallographicRestriction3D` (in the build as `Theorem_YM3`). n = 7 **missing** (its minimal polynomial `x³ − x² − 2x + 1`).
+120. [done (wire): `ThesisCh5.Wires3.golden_side`] [L] `tan²(Wick) − tan²(magic) = 1/φ`. **tree:** `ThesisCh4/Substrate:wick_magic_gap` (chapter 6 item 38).
 121. [out] Quark oscillation readings; "π generates the other irrationals".
 
 ## §5.3.6c The velocity angle
 
 122. [L] Mass and momentum fractions `cos²θ_q`, `sin²θ_q` (item 115); Lorentz factors `secθ` = `2√2`, `2√3`, `√5 = φ + 1/φ`, `2√7/5`. **missing** (arithmetic; `√5 = φ + 1/φ` is `FrameworkJoins:golden_disc_eq_S`-type).
 123. [L] The electron anchor: `x = 2^s + 2^{1−s} = 2√2 cos(τ log 2)`; `x = 1` gives `θ_e = arccos(1/(2√2)) = 1.2094292028881888…`, `τ_e = 1.7448375133130819…`, `cos²θ_e = 1/8`, equal to the EM orbit-trace phase because `−Tr a₂ = 1`. **tree:** `RH.GapSurvival.spectral_rapidity` (the coordinate). The identity **missing** (one line); the digits [out].
-124. [L] For p < 400, `T² + T − 1 | charpoly B₂(p)` exactly at 23, 67, 107, 167, 191, 199, 251, 383; at 251 the golden space is 4-dimensional. **tree:** `Nov20/LevelJoin/Phi4Cert:goldenSector_23 … goldenSector_251`, `finrank_goldenSector_251`, `noGolden_11 … noGolden_293` (every prime 11 ≤ p < 300). 307–397 (with 383) **missing**.
+124. [done (wire): `ThesisCh5.Wires.golden_census`] [L] For p < 400, `T² + T − 1 | charpoly B₂(p)` exactly at 23, 67, 107, 167, 191, 199, 251, 383; at 251 the golden space is 4-dimensional. **tree:** `Nov20/LevelJoin/Phi4Cert:goldenSector_23 … goldenSector_251`, `finrank_goldenSector_251`, `noGolden_11 … noGolden_293` (every prime 11 ≤ p < 300). 307–397 (with 383) **missing**.
 125. [L] Orbit phase against eigenvalue phases: `cos θ_orbit = −(cos θ₁ + cos θ₂)` in the chapter's normalisation; Satake angles 1.350511052940, 2.179813245556. [L] the identity (check the factor: with `cos θ_i = λ_i/(2√2)`, `Σ cos θ_i = Tr/(2√2)` while `cos θ_orbit = −Tr/(2√2)`). Digits [out]. **missing**.
 126. [L] At the eigenvalue level the only rational `cos² = λ²/(4q)` in the tower are the photon at every level and `λ = −2` at 197 (`cos² = 1/2`, `θ = 3π/4`). **tree:** `Signatures:spectrum_197` (the spectrum at 197). The census statement **missing**.
 127. [out] "Gravity is weakest because it is almost pure rest mass"; `2√2` as Tsirelson; "E² = p² + m² is Pythagoras on the Ramanujan circle" (the photon has θ = 0 in one sentence and 90° in the next: the reading is not consistent).
@@ -204,13 +204,13 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 131. [done: `HeckeTable.det_197_is_points_167`] [L] `det B₂(167)/3 = −9`, `det B₂(197)/3 = 52 = #E₁₉₇(𝔽₁₆₇)`? (the chapter: `52 = #E₁₉₇(𝔽₁₆₇)`; `#E₁₉₇(𝔽₁₆₇) = 156`, so the equality is `det B₂(197) = 156 = #E₁₉₇(𝔽₁₆₇)`). **tree:** `Signatures:dets` (`det B₂(197) = 156`), `det_B` (−27), `Theorems/Thm_RH_Connect_CoxeterFrobenius_points_167` (156). [fix] the chapter's "52 = #E₁₉₇(𝔽₁₆₇)" should read "156 = 3·52 = #E₁₉₇(𝔽₁₆₇)"; join: `dets` with `points_167`.
 132. [L] The weight-4 newform orbit of degree 26 at 167 and 263 has Galois group S₂₆ (no F₄ action). **missing**. [out] "do not re-open the F₄ question" (recorded).
 133. [L] Each tower prime is the unique prime with its `(H(p), p mod 12)`; degrees `H(p) + 1 = 16, 18, 24, 30`. **missing** (finite: `H(p) = ⌊p/12⌋ + ε` determines p up to the residue class).
-134. [L] `Σ m_i(E₈) = h·rank/2 = 120`. **tree:** `FrameworkJoins2:e8_coxeter_sum`, `e8_coxeter_sum_formula`.
+134. [done (wire): `ThesisCh5.Wires3.counts`] [L] `Σ m_i(E₈) = h·rank/2 = 120`. **tree:** `FrameworkJoins2:e8_coxeter_sum`, `e8_coxeter_sum_formula`.
 135. [out] Dechant's 3D origin of E₈ (cited theorem); the three-stage provenance; `n_e = 2F₁₀ − F₄ = 107` [L: `FrameworkJoins2:n_e_via_fibonacci`].
 
 ## §5.3.8 Walk counts and the tower
 
-136. [L] `σ₁ … σ₆ = 4, 50, 34, 278, 284, 1844`. **tree:** `RicciBrandt/BrandtMatrix167:b167_trace … b167_six_trace` (Tom's names), `FrameworkJoins:σ_values`, `AlphaDigits:sigma_values`.
-137. [L] Orbit-b power sums `p₃⁽ᵇ⁾ = 11`, `p₅⁽ᵇ⁾ = 52`. **tree:** `RicciBrandt/BrandtMatrix167:p3b_is_beta0`, `p5b_is_dimF4`; `FrameworkJoins:β₀_from_orbit_b`.
+136. [done (wire): `ThesisCh5.Wires2.hecke_algebra`] [L] `σ₁ … σ₆ = 4, 50, 34, 278, 284, 1844`. **tree:** `RicciBrandt/BrandtMatrix167:b167_trace … b167_six_trace` (Tom's names), `FrameworkJoins:σ_values`, `AlphaDigits:sigma_values`.
+137. [done (wire): `ThesisCh5.Wires2.hecke_algebra`] [L] Orbit-b power sums `p₃⁽ᵇ⁾ = 11`, `p₅⁽ᵇ⁾ = 52`. **tree:** `RicciBrandt/BrandtMatrix167:p3b_is_beta0`, `p5b_is_dimF4`; `FrameworkJoins:β₀_from_orbit_b`.
 138. [out] `97 = σ₂ + L₈`, `1836 = 34·54`, `273 = 278 − 5` (chapter 7's backbones; `FrameworkJoins:proton_backbone`, `pion_backbone`, `z_boson_backbone` have the arithmetic).
 139. [done: `FlipOrbits.walks_are_orbit_sums, prime_orbits_167, det_as_orbits (the orbit-count meaning for all d open)`] [L] Bowen–Lanford: `1/det(I − uB) = Π_d (1 − u^d)^{−π_d}`, so `σ_k = Σ_{d|k} d·π_d`; at 167 `π_d = 4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881` (d ≤ 12). **missing** (the divisor sum is Möbius inversion of the traces; the product formula is a theorem for nonnegative integer matrices).
 140. [L] `det(I − uB) = det(I − tB + 2t²I)/(1 + 2t²)^{15}` under `u = t/(1 + 2t²)`. **tree:** `Dec30/ThesisCh5/Hop:pencil_split` (`(1 + qt²)(1 − a·hop) = 1 − at + qt²`), `hop`; the determinant form **missing** (one step from `pencil_split` on the eigenvalues).
@@ -245,14 +245,14 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 160. [done: `Ch5.c1_* (numbers); the ss criterion still named`] [L] C1: j = 0 ss ⇔ `p ≡ 2 (3)`; j = 1728 ss ⇔ `p ≡ 3 (4)`; both ⇔ `p ≡ 11 (12)`; `167 ≡ 11`, `163 ≡ 7`. **tree:** the two CM cells are supersingular at 167 as vertices of the network (`RH.Thesis.FLT167.ssJ_zero`, `Connect167:frob167_fixes_CM`). The mod-3/mod-4 criterion **missing** (named). **Tom:** `Ch5/Theorem16L:c1_*` (native), `Prime167Forced:p167_j0_supersingular` (sage).
 161. [done: `HeckeTable.class_numbers_163`] [L] C2: `h(−167) = 11`, `h(−163) = 1`. **tree:** `Cascade:class_numbers` (167); 163 **missing** (one `decide +kernel` on `RH.Gross23.hurwitz12`). **Tom:** `Theorem16L:c2_class_number` (`11 = β₀`, a constant identity only).
 162. [out] "Matter requires a nontrivial class group"; at 163 "no matter structure".
-163. [L] C3: `T² + T − 1 | charpoly B₂(167)`, and not at 163. **tree:** `Phi4Cert:goldenSector_167`, `noGolden_163`; `CharPoly:cpZ_factor`. **Tom:** absent from `Theorem16L`.
+163. [done (wire): `ThesisCh5.Wires.golden_census`] [L] C3: `T² + T − 1 | charpoly B₂(167)`, and not at 163. **tree:** `Phi4Cert:goldenSector_167`, `noGolden_163`; `CharPoly:cpZ_factor`. **Tom:** absent from `Theorem16L`.
 164. [L] C4: `Q_b` irreducible with Galois group S₁₂ at 167; at 163 the cuspidal charpoly factors `1 + 5 + 7`. **missing** (irreducibility: from item 84's mod-5 irreducibility; 163 needs its matrix). **Tom:** absent from `Theorem16L`; `VacuumPrimeForced:cond4_wild_matter_degree` (`rfl` on a literal).
 165. [done: `VacuumPrime.genus_163, cusp_dims; Tom's c5_163_fails`] [L] C5: `g(X₀(167)) = 14`, `g(X₀(163)) = 13`. **Tom:** `Theorem16L:c5_genus` (`(167 + 1)/12 = 14`), `GenusFormula:genus_163` (native). **missing** in the tree (the genus formula; item 48).
 166. [L] 14 is also the vertex count of the rhombic dodecahedron (FCC Voronoi cell). **Tom:** `G2AsOctonionAutomorphism:dim_G2_eq_genus_eq_voronoi` (`rfl` on abbrevs). **missing** (a count on the FCC Voronoi cell). The other readings of 14 [out].
 167. [done: `VacuumPrime.cavity_lock (144, 117, 159, 141); 367 and the 74-prime census open`] [L] C6: `N_B₆(B₂(p)) = Tr T₆₄` is 144 at 167, 117 at 163, 159 at 173, 141 at 181; `361 = 19²` at 367; 144 at 167 alone among the 74 primes `11 ≤ p < 400`. **tree:** `nb6_is_144`; `Signatures:nb6_cascade` (23, 67, 107 and the lepton levels); 163, 173, 181, 367 and the census **missing** (the certificates `c163 …` would be needed).
-168. [L] `M₄(E₈) = 144`: the E₈ fourth moment `Σ_β (α·β)⁴ = 144` (Bannai–Sloane 7-design constant). **tree:** `Dec30/ThesisCh8/Roots:fourth_moment`, `moments_along_a_root`.
+168. [done (wire): `ThesisCh5.Wires3.e8_wire`] [L] `M₄(E₈) = 144`: the E₈ fourth moment `Σ_β (α·β)⁴ = 144` (Bannai–Sloane 7-design constant). **tree:** `Dec30/ThesisCh8/Roots:fourth_moment`, `moments_along_a_root`.
 169. [L] The census counts: `p ≡ 11 (12)` at 19 primes, golden at 8, genus 14 at 3 (167, 173, 181), `σ₁ = 4` at 10, `Z_p(1) − H` a unit fraction at 23 and 197 only; no named property has prime set exactly `{167, 197, 263, 349}`. **tree:** golden part item 124. The rest **missing** (finite).
-170. [L] The AL split of `S₂(Γ₀(p))`: (2, 12) at 167, (4, 10) at 173, (5, 9) at 181; `(2, 12) = (rank G₂, |Φ(G₂)|)`. **tree:** 167: `Spectrum167:fricke_plus`, `fricke_minus`. **Tom:** `Theorem16L:g2_split_rank` (native). 173, 181 **missing**.
+170. [done (wire): `ThesisCh5.Wires2.fricke`] [L] The AL split of `S₂(Γ₀(p))`: (2, 12) at 167, (4, 10) at 173, (5, 9) at 181; `(2, 12) = (rank G₂, |Φ(G₂)|)`. **tree:** 167: `Spectrum167:fricke_plus`, `fricke_minus`. **Tom:** `Theorem16L:g2_split_rank` (native). 173, 181 **missing**.
 171. [out] "167 is the unique prime where the supersingular arithmetic and the E₈ geometry become the same integer"; the G₂ Cartan-plus-roots reading.
 
 ## §5.4.2b The CM/wild split; the self-loops
@@ -261,7 +261,7 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 173. [L] The golden eigenspace is supported on exactly the 4 non-rational cells. **tree:** `GoldenCore:golden_off_cm` (support `{4, 6}` and `{7, 8}`), `Network:golden_is_frobenius_odd`, `Thm_RH_Connect_BrandtGolden_frob_minus_space`.
 174. [D] Why the golden pair sits there: Frobenius (`W₁₆₇`, the permutation `(4 6)(7 8)`) commutes with B; its −1 space has dimension = the number of conjugate pairs = 2, and at 167 that 2-dimensional B-invariant space carries `T² + T − 1`. **tree:** `Connect167:brandt167_frob_invariant_vendored`, `frobMat_comm`, `frobMat_trace`; `Spectrum167:Wmat`. Joined.
 175. [L] Automorphism orders of elliptic curves in characteristic ≥ 5 lie in `{2, 4, 6}`: no order 5. **tree:** `Dec29/DeuringCount/AutBound:orderOf_le_card_aut`, `formAut_le_card_aut`; `Theorems/Thm_RH_Connect_OrderLadder_no_order_five_quaternion_Q` (no order-5 unit in a rational quaternion algebra). The `{2, 4, 6}` statement **missing** as one theorem.
-176. [L] The automorphism census `1 + 1 + 13 = 15`. **tree:** `Exchange167:w_census`. **Tom:** `Prime167Forced:aut_census_167` (sage).
+176. [done (wire): `ThesisCh5.Wires2.network_shape`] [L] The automorphism census `1 + 1 + 13 = 15`. **tree:** `Exchange167:w_census`. **Tom:** `Prime167Forced:aut_census_167` (sage).
 177. [L] `Tr B₂(167) = 4 = 3 + 1` (Eisenstein + cuspidal), by Eichler's trace formula with the discriminants `s² − 8 ∈ {−8, −7, −4}`. **tree:** `Theorems/Thm_RH_Connect_BrandtCharpoly_trace_B` (4); `FrameworkJoins3:self_loops` (`1 + 2 + 1`); the trace-formula form **missing** (via `Dec29/DeuringCount/ClassRelations`). **Tom:** `Prime167Forced:self_loop_trace_167` (sage).
 178. [out] "The jitterbug's crystal/quasicrystal split IS the self-loop/orbit-a split".
 
@@ -288,22 +288,22 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 189. [done: `HeckeTable.e197_invariants`] [L] `E₁₉₇: y² + y = x³ − 5x + 4` (197a1): `#E(𝔽₂, 𝔽₃, 𝔽₅, 𝔽₇) = 5, 4, 6, 11`; `c₄ = 240`; `Δ = 197`; `a₃ = a₅ = 0`. **tree:** `Def_RH_Lattice_OrderLadder:E197`, `E197_Δ`; `Thm_RH_Connect_CoxeterFrobenius_traces_first_ten` (`a₂ … a₂₉ = −2, 0, 0, −3, 4, −2, −8, −3, −3, 7`). `c₄ = 240` **missing** (one `norm_num`).
 190. [L] It is the only curve of conductor < 10⁴ with good reduction at 2, 3, 5, 7 and these four counts (225e1/e2 match without the good-reduction qualifier); among the 58 prime-conductor curves < 500 it is unique. [census] **missing** (needs the Cremona table; named).
-191. [L] `#E₁₉₇(𝔽₁₆₇) = 156`, `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370`, `#E₁₉₇(𝔽₃₁₁) = 339`. **tree:** `Thm_RH_Connect_CoxeterFrobenius_points_167`. 263, 349, 311 **missing** (same `numPoints` method).
+191. [done (wire): `ThesisCh5.Wires3.e197_wire`] [L] `#E₁₉₇(𝔽₁₆₇) = 156`, `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370`, `#E₁₉₇(𝔽₃₁₁) = 339`. **tree:** `Thm_RH_Connect_CoxeterFrobenius_points_167`. 263, 349, 311 **missing** (same `numPoints` method).
 192. [L] Hasse windows: a prime with `#E(𝔽_p) = N` lies in `[(√N − 1)², (√N + 1)²]`; checking every prime there, 156, 238, 370 are met only at 167, 263, 349. **missing** (finite; the Hasse bound is in the tree through `ramanujan_every_level`-type bounds, or Mathlib's for elliptic curves over finite fields if present).
 193. [out] The muon-mass census (conditional on inputs fixed at 263; the chapter: "a consistency statement, not a derivation"); the tau admits many levels; the audits of 09-08.
 194. [L] α control: at level 167 the δ = 0 fixed point is 137.031867026726 (= chapter 6 item 15); "level 137" gives 137.006162786390. [numerical] **tree:** `RH.DressedLight.every_coupling` (existence); the windows **missing**.
-195. [L] `167, 263 ≡ 3 (4)`, `197, 349 ≡ 1 (4)`: inert vs split in ℤ[i]. **tree:** `FrameworkJoins:tower_mod4_split` (Tom's name).
+195. [done (wire): `ThesisCh5.Wires3.counts`] [L] `167, 263 ≡ 3 (4)`, `197, 349 ≡ 1 (4)`: inert vs split in ℤ[i]. **tree:** `FrameworkJoins:tower_mod4_split` (Tom's name).
 196. [fix] "cross-level partners (H(263) = 13 = N₊(167))": `H(263) = 23`; 13 is `h(−263)` (`Cascade:class_numbers`: `hurwitz12 263 = 12·13`). The partnership is `h(−263) = 13 = N₊(167)`.
 197. [done: `HeckeTable.e197_sym2_and_euler`] [L] `Π_{p ≤ 29} p/#E₁₉₇(𝔽_p) = (7·17·19·29)/(2¹⁰·3³·23)`; the first four factors give `7/44`. **missing** (from `traces_first_ten`).
 198. [done: `HeckeTable.e197_sym2_and_euler`] [L] The Coxeter exponents split `{7, 17, 19, 29}` (sum 72) and `{1, 11, 13, 23}` (sum 48), total 120. **missing** (arithmetic). [out] mass/mixing reading.
-199. [L] Coxeter-pair products `a₁a₂₉, a₇a₂₃, a₁₁a₁₉, a₁₃a₁₇ = 7, 9, −12, 16`; `e₁, e₂, e₃` of `{9, −12, 16}` = 13, −156, −1728; `e₂ = −#E₁₉₇(𝔽₁₆₇)`; differences `{21, −28, −7}`. **tree:** `Thm_RH_Connect_CoxeterFrobenius_coxeter_pair_products`, `coxeter_sym_functions`, `e2_is_minus_points_167` (Tom's `CoxeterFrobenius`, there `by sage`, here proved). Differences **missing**.
+199. [done (wire): `ThesisCh5.Wires3.e197_wire`] [L] Coxeter-pair products `a₁a₂₉, a₇a₂₃, a₁₁a₁₉, a₁₃a₁₇ = 7, 9, −12, 16`; `e₁, e₂, e₃` of `{9, −12, 16}` = 13, −156, −1728; `e₂ = −#E₁₉₇(𝔽₁₆₇)`; differences `{21, −28, −7}`. **tree:** `Thm_RH_Connect_CoxeterFrobenius_coxeter_pair_products`, `coxeter_sym_functions`, `e2_is_minus_points_167` (Tom's `CoxeterFrobenius`, there `by sage`, here proved). Differences **missing**.
 200. [done: `HeckeTable.e197_sym2_and_euler`] [L] `a_p² − p` for p ≤ 29: 2, −3, −5, 2, 5, −9, 47, −10, −14, 20. **tree:** from `traces_first_ten`; `Thm_RH_Connect_CoxeterFrobenius_ladder_first_ten` (a related ladder test). The list **missing** (one `decide`). **Tom:** `CoxeterFrobenius:sym2_at_coxeter_primes` (std), `sym2_at_17_is_L8` (sage).
 201. [out] "Five of the six theorems of the E₁₉₇ ↔ E₈ bridge" (the sixth is Ogg: `RH.OggTheorem.ogg`).
 
 ## §5.4.6 The geodesic selection rule
 
 202. [L] A closed geodesic of trace t on `X₀(N)` needs `(t² − 4 | N) ≠ −1`. **missing** (named; the hyperbolic classes of Γ₀(N) of trace t).
-203. [L] `(5 | 167) = −1` (167 ≡ 2 mod 5): the golden geodesic (t = 3, D = 5, length `4 log φ = 2 arccosh(3/2)`) is absent from `X₀(167)`. **tree:** `Theorems/Thm_RH_Connect_BrandtGolden_no_golden_root_167` (`T² + T − 1` has no root mod 167, which is the same symbol), `OrderLadder:golden_root_iff_mod_thirty`. The geodesic statement **missing**.
+203. [done (wire): `ThesisCh5.Wires3.golden_primes`] [L] `(5 | 167) = −1` (167 ≡ 2 mod 5): the golden geodesic (t = 3, D = 5, length `4 log φ = 2 arccosh(3/2)`) is absent from `X₀(167)`. **tree:** `Theorems/Thm_RH_Connect_BrandtGolden_no_golden_root_167` (`T² + T − 1` has no root mod 167, which is the same symbol), `OrderLadder:golden_root_iff_mod_thirty`. The geodesic statement **missing**.
 204. [done: `HeckeTable.kronecker_table`] [L] Kronecker table: `(t² − 4 | 167) = −1` at t = 3, 7, 8, 12, 13, 17, 167 and `+1` at 4, 5, 6, 15, 23, 29, 137 (Sage confirms all 14). **missing** (Mathlib `jacobiSym`, `decide`).
 205. [fix] "the same congruence that makes 5 inert in ℚ(√5) and gives the golden sector": 5 is ramified in ℚ(√5); `(5 | p) = −1` says p is inert in ℚ(√5). And the golden factor is not governed by `(5 | p)`: 191 ≡ 1, 199 ≡ 4, 251 ≡ 1 (mod 5) carry it with `(5 | p) = +1`. [L] as corrected: at the golden levels below 300, `(5 | p)` takes both signs (`Phi4Cert` with `jacobiSym`).
 206. [out] "The vacuum is the geometry defined by what it removes"; "α⁻¹ = 137 is present".
@@ -312,23 +312,23 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 207. [done: `Ch5.photon_zero_energy (Tom's H167)`] [L] `H = 3I − B`: `H·1 = 0`; H is self-adjoint and `≥ 0` in `ℓ²(μ)`; `ker H` is the photon line. **tree:** `RicciClip:H167_isSymmetric`, `H167_isPositive`, `H167_nonneg_form`, `H167_ker_eq_span_photon`; `Spectrum167:H_photon`, `H_traces` (`Tr H = 41`, `Tr H² = 161`). **Tom:** `Ch5/HamiltonianGap:photon_zero_energy` (native).
 208. [done: `tree RH.Thesis.RicciFlow.orbitA_laplacian_sum, orbitA_laplacian_prod (sum 7, product 11)`] [L] Golden energies `3 − 1/φ` and `3 + φ` (sum 7, product 11); orbit-b energies in ≈ [0.36, 5.36]. **tree:** `GoldenCore:golden_energy_two` (trace 7), `golden_energy_four`; `OrbitThreshold:eigenvalue_places`. The product 11 **missing** (det of `3 − goldBlock`).
-209. [L] `K = I − uB = (1 − 3u)I + uH`; `charpoly(3) = 0`; the critical hopping `1/3` at every level; `a·m_W = (x − 3)/2` vanishes at x = 3. **tree:** `Hop:hop_photon` (`1/(q + 1)`), `Readings:photon_two_horizons`; the identity is one `ring`. **missing** as stated (trivial).
+209. [done (wire): `ThesisCh5.Wires.hop_wires`] [L] `K = I − uB = (1 − 3u)I + uH`; `charpoly(3) = 0`; the critical hopping `1/3` at every level; `a·m_W = (x − 3)/2` vanishes at x = 3. **tree:** `Hop:hop_photon` (`1/(q + 1)`), `Readings:photon_two_horizons`; the identity is one `ring`. **missing** as stated (trivial).
 210. [out] "H is the Wilson fermion's Laplacian"; κ/κ_c for muon and tau (numbers).
 211. [D] "H = 3I − B is forced by locality and reversibility" (an identification: any `f(B)` with `f(3) = 0` would do as well). [out]
 
 ## §5.5.2 The Ramanujan–Deligne gap
 
-212. [L] `|λ_cusp| ≤ 2√2`; gap `≥ 3 − 2√2 = (√2 − 1)²`; at 167 the top cuspidal `|λ| ≈ 2.639`, gap 0.3607. **tree:** `Ramanujan167:brandt167_ramanujan_vendored`, `RH.GapSurvival.ramanujan_two`, `Network:cusp_in_band`; gap: `Dec30/ThesisCh5/Family:photon_first_167`, `RH.ThesisCh9.gap_ge`; `RicciFlowMassGap`. The value 0.36067 as a window **missing**.
-213. [L] All 14 cuspidal `T₂` eigenvalues give Hashimoto roots of modulus √2 (`μ² − λμ + 2 = 0`, `λ² < 8`). **tree:** `Ramanujan167:ihara_root_on_circle_vendored`, `brandt167_ihara_rh_vendored`.
+212. [done (wire): `ThesisCh5.Wires.cusp_gap`] [L] `|λ_cusp| ≤ 2√2`; gap `≥ 3 − 2√2 = (√2 − 1)²`; at 167 the top cuspidal `|λ| ≈ 2.639`, gap 0.3607. **tree:** `Ramanujan167:brandt167_ramanujan_vendored`, `RH.GapSurvival.ramanujan_two`, `Network:cusp_in_band`; gap: `Dec30/ThesisCh5/Family:photon_first_167`, `RH.ThesisCh9.gap_ge`; `RicciFlowMassGap`. The value 0.36067 as a window **missing**.
+213. [done (wire): `ThesisCh5.Wires.cusp_ihara_circle`] [L] All 14 cuspidal `T₂` eigenvalues give Hashimoto roots of modulus √2 (`μ² − λμ + 2 = 0`, `λ² < 8`). **tree:** `Ramanujan167:ihara_root_on_circle_vendored`, `brandt167_ihara_rh_vendored`.
 214. [fix] "The golden eigenvalues φ, −1/φ are visible in this spectrum": they are `1/φ` and `−φ`.
 215. [L] `λ₇ ≈ −0.068`, the smallest `|λ|`, within 1.6° of θ = π/2. **tree:** `OrbitThreshold:root_between`, `eigenvalue_places` (the roots located). The window **missing**; the readings (Goldstone, glueball, BF) [out].
 216. [done: `Ch5.gap_positive, gap_at_framework_primes; YangMills.mass_gap_positive_at_*`] [L] `Δ(q) = (q + 1) − 2√q = (√q − 1)² > 0` at every q; `(q + 1)² > 4q`. **tree:** `FrameworkJoins3:ramanujan_squared_lt_eisenstein_squared`, `mass_gap_integer_form`; `RH.ThesisCh9.gap_floor_isGLB`, `Hagedorn:photon_first_tower` (the tower's greatest lower bound). **Tom:** `HamiltonianGap:gap_positive` (std, `nlinarith`), `MassGapPositivityInteger` (std). Port `gap_positive` under his name.
 
 ## §5.5.3–5.5.4 't Hooft; energy as flip count
 
-217. [L] `T₂, T₃, T₅, T₇, T₁₁, T₁₃` commute on the Brandt module. **tree:** item 101 (2, 3, 5, 7); `HeckeLadder:B11`, `B13` (the matrices); commutation with 11, 13 **missing**.
+217. [done (wire): `ThesisCh5.Wires2.hecke_algebra`] [L] `T₂, T₃, T₅, T₇, T₁₁, T₁₃` commute on the Brandt module. **tree:** item 101 (2, 3, 5, 7); `HeckeLadder:B11`, `B13` (the matrices); commutation with 11, 13 **missing**.
 218. [out] B₂(167) as 't Hooft's 1993 automaton (the chapter: "a structural identification, not a derivation"); Witten's area term; energy as flip count; mass as colour defect.
-219. [L] At s = 1, `u = 1/3`: the cost per flip `log 3` equals the graph's entropy per flip. **tree:** `Hop:hop_photon`; `RH.GapSurvival.spectral_rapidity`. [out] the "temperature" wording (the chapter's own: the cell has T_H = 0).
+219. [done (wire): `ThesisCh5.Wires.hop_wires`] [L] At s = 1, `u = 1/3`: the cost per flip `log 3` equals the graph's entropy per flip. **tree:** `Hop:hop_photon`; `RH.GapSurvival.spectral_rapidity`. [out] the "temperature" wording (the chapter's own: the cell has T_H = 0).
 
 ## §5.5.5 The Weil anchoring and Theorem 1.6.K
 
@@ -336,18 +336,18 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 221. [fix] (3) "the 15 theta series of the ideal classes span M₂": the basis theorem is about Brandt's theta matrix `θ_{ij}` of `I_i⁻¹I_j`; one row spans `M₂` only if that vertex is a cyclic vector for the Hecke algebra (at 167 the photon vertex `e₀` must be checked; `CharPoly:cyclic_injective` has `e₄` cyclic for B).
 222. [L] The chapter's own caveat: the Heisenberg representation is `167²`-dimensional, not 167. [out]
 223. [out] `Γ_eff = −z + log P(z) + 122 log z` is spectral data, not the Chamseddine–Connes action (the chapter's own).
-224. [L] Sector factorisation of the Bass–Hashimoto pencil: `det(I − uB + 2u²I) = (1 − u)(1 − 2u) Π_{f ∈ 𝓕} (1 − a_f(2)u + 2u²)` over ℚ[u]. **tree:** `RicciBrandt/Ricci167:pencil_photon_factor_167`, `pencil_eigen_167`; `IharaRicciOperator:iharaPencil`, `pencil_photon_factor`; `Hop:pencil_split`. The product over the 14 newforms **missing** (from `charpoly_eq`: `Π(1 − λu + 2u²) = u^{15}·2^{15}·… `; a one-step identity from the charpoly).
+224. [done (wire): `ThesisCh5.Wires2.pencil`] [L] Sector factorisation of the Bass–Hashimoto pencil: `det(I − uB + 2u²I) = (1 − u)(1 − 2u) Π_{f ∈ 𝓕} (1 − a_f(2)u + 2u²)` over ℚ[u]. **tree:** `RicciBrandt/Ricci167:pencil_photon_factor_167`, `pencil_eigen_167`; `IharaRicciOperator:iharaPencil`, `pencil_photon_factor`; `Hop:pencil_split`. The product over the 14 newforms **missing** (from `charpoly_eq`: `Π(1 − λu + 2u²) = u^{15}·2^{15}·… `; a one-step identity from the charpoly).
 225. [L] The chapter's own correction: this is not `Z_I(u)⁻¹`; the Bass prefactor `(1 − u²)^{r−1}` has `r − 1 = |E| − |V| = 15/2` (out-degree sum 45 is odd; the symmetrised matrix has row sums {3, 4, 5}), so no undirected multigraph has these data; Möbius inversion of the pencil gives `π₂ = −7`. [L] the parity fact. **missing**.
 226. [done: `FlipOrbits.prime_orbits_197 (263, 349 open)`] [L] `π_d` at 197: 1, 26, 4, 55, 30; at 263: 2, 35, 8, 77, 46; at 349: 3, 43, 6, 97, 42 (d ≤ 5). **missing** (as item 139).
 227. [L] Under `u = 2^{−s}`, `1 − a_f u + 2u² = L₂(f, s)⁻¹`; the product over q of the local factors (Jacquet–Langlands at each q, checked q ≤ 43) assembles `Π_f L(f, s)`. **tree:** `Readings:one_quadratic`, `hop_exponent`; `RH.OneUnit`. The L-function assembly **missing** (named).
 228. [L] Theorem 1.6.K in the chapter's own precise form: the local factor has the partition-function form `1 − c_p p^{−s} + p^{−2s}` under `v = √q·u`; the identification with Hartnoll–Yang's gas is an identification. [L] the local-factor identity. **tree:** `Readings:hop_sech`, `hop_band` (`2√q·hop = sech(η_q + log ρ)`), `Hop:critical_hop`.
-229. [L] Hartnoll–Yang's averaged law `⟨log(1 − cr + r²)⟩ = −((p − 1)/2) log(1 − r²/p)` and the finite-level departure `−(tr B − 3)t/H_c + t²[3/2 − (tr B² − 9)/(2H_c)] + O(t³)`. **tree:** `RH.OpenEnd.SerreExchange.shells_averaged` (join 501: Serre's law averages each Ihara factor to `((q − 1)/2) log(1 − t²)`), `Hagedorn:cusp_free_energy`. The departure expansion **missing** (check its quoted coefficients 1/28, 3/44, 4/56 against `H_c`).
+229. [done (wire): `ThesisCh5.Wires2.pencil`] [L] Hartnoll–Yang's averaged law `⟨log(1 − cr + r²)⟩ = −((p − 1)/2) log(1 − r²/p)` and the finite-level departure `−(tr B − 3)t/H_c + t²[3/2 − (tr B² − 9)/(2H_c)] + O(t³)`. **tree:** `RH.OpenEnd.SerreExchange.shells_averaged` (join 501: Serre's law averages each Ihara factor to `((q − 1)/2) log(1 − t²)`), `Hagedorn:cusp_free_energy`. The departure expansion **missing** (check its quoted coefficients 1/28, 3/44, 4/56 against `H_c`).
 230. [L] Their charged-fermion Witten index (eqs. 99–100) on the level's modes at 2 is the pencil `det(I − tB + 2t²I)`. **missing** (named).
 231. [out] "The gas Hartnoll–Yang describe at the end of time is the gas of 2-isogeny flips" (identification; their states are weight-0 Maass forms of level 1 and do not transfer, the chapter's own precision note); the KS distances.
 232. [L] Matsuura–Ohta: for a regular graph `log Z_I(u) = Σ_k N_k u^k/k` with `N_k` the non-backtracking closed walks. [external] **missing** (named). [fix, item 113] the chapter's `{20, 18, 38, 60, 144}` are Hecke traces, not the `N_k` of this theorem. [out] Kazakov–Migdal = the SM Lagrangian.
-233. [L] Cor. 1.6.K.1: the roots of `1 − au + 2u²` lie on `|u| = 1/√2` iff `|a| ≤ 2√2`; strict at 167 (max 2.639). **tree:** `Ramanujan167:brandt167_ihara_rh_vendored`, `Readings:hop_edge_iff`, `RH.OpenEnd.Winding.ramanujan_iff_no_halfway`.
-234. [L] Hecke multiplicativity on B₂(167): `a₆ = a₂a₃`, `a₁₀ = a₂a₅`, `a₄ = a₂² − 2`, … (8 relations); `f₆` has every `a_n ∈ ℤ[φ]`. **tree:** `FrameworkJoins2:t15_eq_t3_mul_t5`, `t14_eq_t2_mul_t7`, `t21_eq_t3_mul_t7`, `t35_eq_t5_mul_t7`, `t2_sq_eq_t4_plus_two`, `t3_sq_eq_t9_plus_three`, `golden_composites` (Tom's `HeckeMultiplicativity167` names, proved). `T₆ = T₂T₃`, `T₁₀ = T₂T₅` **missing** (same method).
-235. [L] Root numbers: ε = −1 on the golden pair (`L(f, 1) = 0`, rank 1 at each place), ε = +1 on the 12 (`L(f, 1) ≠ 0`, rank 0); the Fricke partition is the orbit partition. **tree:** `Spectrum167:fricke_plus`, `fricke_minus` (the partition). The L-values **missing** (named).
+233. [done (wire): `ThesisCh5.Wires.cusp_ihara_circle`, `ramanujan_winding`] [L] Cor. 1.6.K.1: the roots of `1 − au + 2u²` lie on `|u| = 1/√2` iff `|a| ≤ 2√2`; strict at 167 (max 2.639). **tree:** `Ramanujan167:brandt167_ihara_rh_vendored`, `Readings:hop_edge_iff`, `RH.OpenEnd.Winding.ramanujan_iff_no_halfway`.
+234. [done (wire): `ThesisCh5.Wires2.hecke_algebra`] [L] Hecke multiplicativity on B₂(167): `a₆ = a₂a₃`, `a₁₀ = a₂a₅`, `a₄ = a₂² − 2`, … (8 relations); `f₆` has every `a_n ∈ ℤ[φ]`. **tree:** `FrameworkJoins2:t15_eq_t3_mul_t5`, `t14_eq_t2_mul_t7`, `t21_eq_t3_mul_t7`, `t35_eq_t5_mul_t7`, `t2_sq_eq_t4_plus_two`, `t3_sq_eq_t9_plus_three`, `golden_composites` (Tom's `HeckeMultiplicativity167` names, proved). `T₆ = T₂T₃`, `T₁₀ = T₂T₅` **missing** (same method).
+235. [done (wire): `ThesisCh5.Wires2.fricke`] [L] Root numbers: ε = −1 on the golden pair (`L(f, 1) = 0`, rank 1 at each place), ε = +1 on the 12 (`L(f, 1) ≠ 0`, rank 0); the Fricke partition is the orbit partition. **tree:** `Spectrum167:fricke_plus`, `fricke_minus` (the partition). The L-values **missing** (named).
 
 ## §5.5.6 The level-2 Brandt module; the phonon polynomial
 
@@ -358,8 +358,8 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 ## §5.5.7 The cross-level Atkin–Lehner table
 
-240. [L] `U_p` is an involution on the Brandt module; `(N₊, N₋) = (13, 2), (11, 6), (18, 5), (18, 11)` at 167, 197, 263, 349; traces 11, 5, 13, 7. **tree:** `FrameworkJoins:alTable_from_fricke`, `alTable_traces`, `hE7_is_Nplus_at_muon_and_tau`, `Nminus_197_is_ZB` (Tom's names, proved from `Cascade:fricke_fixed`).
-241. [L] The Jacquet–Langlands sign flip: cuspidal `U_p = +1` dimension plus the Eisenstein line = `N₊`; Sage's Fricke sign is `−U_p` on newforms. **tree:** `Spectrum167:fricke_plus`, `fricke_minus` (167). Other levels **missing**.
+240. [done (wire): `ThesisCh5.Wires2.fricke`] [L] `U_p` is an involution on the Brandt module; `(N₊, N₋) = (13, 2), (11, 6), (18, 5), (18, 11)` at 167, 197, 263, 349; traces 11, 5, 13, 7. **tree:** `FrameworkJoins:alTable_from_fricke`, `alTable_traces`, `hE7_is_Nplus_at_muon_and_tau`, `Nminus_197_is_ZB` (Tom's names, proved from `Cascade:fricke_fixed`).
+241. [done (wire): `ThesisCh5.Wires2.fricke`] [L] The Jacquet–Langlands sign flip: cuspidal `U_p = +1` dimension plus the Eisenstein line = `N₊`; Sage's Fricke sign is `−U_p` on newforms. **tree:** `Spectrum167:fricke_plus`, `fricke_minus` (167). Other levels **missing**.
 242. [fix] "N₋(197) = 6 = Z_B is the electron's golden eigenspace": `T² + T − 1` does not divide `charpoly B₂(197)` (`Cascade:lepton_no_golden`, `Phi4Cert:noGolden_197`); the 6 is the `U = −1` space, `g(X₀⁺(197)) = 6`.
 243. [out] The chapter's own caveat: 63% of `|Tr U_p|` for p ≤ 500 are Fibonacci or Lucas, so the trace sequence is at baseline.
 
@@ -367,10 +367,10 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 
 244. [out] Photon / lepton / quark as exact closure / colour-neutral deficit / single-colour deficit of a 6π braid (identification).
 245. [L] `B₃/Z(B₃) ≅ PSL₂(ℤ) ≅ ℤ/2 * ℤ/3`; `(σ₁σ₂σ₁)² = (σ₁σ₂)³` is central. **missing** (Mathlib has `BraidGroup`? no; named).
-246. [L] j = 0 and j = 1728 are the elliptic points of orders 3 and 2, both supersingular at 167. **tree:** item 160.
+246. [done (wire): `ThesisCh5.Wires3.golden_side`] [L] j = 0 and j = 1728 are the elliptic points of orders 3 and 2, both supersingular at 167. **tree:** item 160.
 247. [out] "3 colours and 2 chiralities are the torsion orders of the modular group"; the phase-transition reading with the jitterbug coordinate as order parameter; gravity as the descent down the laminated ladder.
-248. [L] The Mexican hat `F = −(a/2)|δ|² + (b/4)|δ|⁴`: minima `|δ| = √(a/b)`, radial mass² `2a`, phase mass² 0. **tree:** `Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias:hp_landau_derivative`, `ordered_saddle`, `quartic_closed_form` (the thesis's own Landau Lean). The stated masses **missing** (calculus).
-249. [L] `143 = N_B₆ − 1`; `v = 2π/143` gives `a/b = (2π/143)²`; the icosahedron's circumradius `√(φ + 2)/2` for unit edge. **tree:** `FrameworkJoins:cavity_144`, `coprime_3_143`, `one_short`. The radius **missing**.
+248. [done (wire): `ThesisCh5.Wires3.landau`] [L] The Mexican hat `F = −(a/2)|δ|² + (b/4)|δ|⁴`: minima `|δ| = √(a/b)`, radial mass² `2a`, phase mass² 0. **tree:** `Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias:hp_landau_derivative`, `ordered_saddle`, `quartic_closed_form` (the thesis's own Landau Lean). The stated masses **missing** (calculus).
+249. [done (wire): `ThesisCh5.Wires3.counts`] [L] `143 = N_B₆ − 1`; `v = 2π/143` gives `a/b = (2π/143)²`; the icosahedron's circumradius `√(φ + 2)/2` for unit edge. **tree:** `FrameworkJoins:cavity_144`, `coprime_3_143`, `one_short`. The radius **missing**.
 250. [out] α as a duty cycle `1/(N_B₆ − b)`.
 
 ## §5.5.9 The velocity spectrum
@@ -388,22 +388,22 @@ Tree names are built with the standard axioms unless marked. Tom's: `native` = `
 258. [done: `Triple.real_structure_sq, real_structure_dirac, real_structure_grading, order_zero, order_one`] [L] `J_B` (antilinear; `(Jω)_ij = −ω̄_ji`): `J² = 1`, `J𝒟 = 𝒟J`, `Jγ = γJ` (KO-dimension 0); order zero and order one `[[𝒟, a], b°] = 0`. **missing**.
 259. [L] The orienting Hochschild cycle `c_B` with `π(c_B) = γ`; intersection form `Q_ij = δ_ij − 1{i ≠ j, B_ij > 0}`, rank 15, det 9. **missing** (the det is a finite check).
 260. [L] Lipschitz seminorm `‖[𝒟, a]‖² = max_j ½Σ_{i≠j} B_ji|a_j − a_i|²`; its kernel is the constants (connected support); the Connes distance across (2, 11) is `√(2/3)`. **missing**. The diameter 4.8628 at (0, 14) [out: numerical].
-261. [L] `W₁₆₇` is the vertex permutation `(4 6)(7 8)`; its edge lift `U_W` is unitary, `U_W² = 1`, commutes with `𝒟_B`, γ, `J_B`, normalises `A_B`; `ker(W + 1) = ker(B² + B − I)`, dimension 2. **tree:** the vertex part: `Connect167:frobMat`, `frobMat_sq`, `frobMat_comm`, `Spectrum167:Wmat`, `Thm_RH_Connect_BrandtGolden_frob_minus_space`. The edge lift **missing**.
+261. [done (wire): `ThesisCh5.Wires.golden_odd` (the vertex permutation; the edge lift open)] [L] `W₁₆₇` is the vertex permutation `(4 6)(7 8)`; its edge lift `U_W` is unitary, `U_W² = 1`, commutes with `𝒟_B`, γ, `J_B`, normalises `A_B`; `ker(W + 1) = ker(B² + B − I)`, dimension 2. **tree:** the vertex part: `Connect167:frobMat`, `frobMat_sq`, `frobMat_comm`, `Spectrum167:Wmat`, `Thm_RH_Connect_BrandtGolden_frob_minus_space`. The edge lift **missing**.
 262. [done: `tree RH.Thesis.RicciFlow.orbitA_laplacian_prod`] [L] On the golden sector `3I − B` has polynomial `x² − 7x + 11`. **tree:** `GoldenCore:golden_energy_two` (trace 7); the determinant 11 **missing** (item 208).
 263. [D] Why the chapter 11 tests failed: 19 unoriented simple edges square to the simple graph Laplacian, not to H; the weighted oriented edges square to H. [L] the contrast: the simple Laplacian `≠ 3I − B`. **missing**.
-264. [L] `Δ₁₆₇ = 0.360673320509…` (first positive eigenvalue of H) `≥ (√2 − 1)² = 0.171572875254…`. **tree:** the bound as item 212; the value **missing** (window).
+264. [done (wire): `ThesisCh5.Wires.cusp_gap` (Δ₁₆₇ ≥ (√2 − 1)²)] [L] `Δ₁₆₇ = 0.360673320509…` (first positive eigenvalue of H) `≥ (√2 − 1)² = 0.171572875254…`. **tree:** the bound as item 212; the value **missing** (window).
 265. [done: `Triple.rank_dE, rank_dstarE, finrank_ker_dstarE, dirac_zero_modes (1 + 24)`] [L] `rank d = 14`, so `dim ker 𝒟_B = 53 − 28 = 25` (the constant plus 24 edge modes). **missing**. [note] 24 = 38 − 14 counts the oriented edge space; the undirected cycle rank is 5 (item 16).
 266. [L] Product with the Standard Model finite triple: `D² = 𝒟_B² ⊗ 1 + 1 ⊗ D_F²` (the cross terms cancel since `γ𝒟_B = −𝒟_Bγ`); KO 0 + 6 = 6; `A_B ⊗ A_F ≅ C(V, A_F)`. [L] the square identity (abstract algebra). **missing**.
 267. [out] What does not follow (the chapter's own): no `A_F`, no SM representation, no KO-6 from the arithmetic; the t-dependent `𝒟_B(t)` is open.
 
 ## §5.6 Forward connections
 
-268. [L] α's fixed point `α⁻¹ = 137 + Tr[B(βI − B)⁻¹] + δ`. **tree:** chapter 6's list (`RH.AlphaDigits.alphaFull`, `alpha_theorem`). [fix] "matching CODATA to 15 digits … no measured α on the right-hand side": chapter 6's own §6.4.4–6.4.5 withdraw this (the digits are calibrated to CODATA 2018).
-269. [L] Backbones `273 = σ₄ − S`, `1836 = σ₃·Q_b′(1)`, `133 = N_B₆ − β₀`, `97 = σ₂ + L₈`. **tree:** `FrameworkJoins:pion_backbone`, `proton_backbone`, `higgs_backbone`, `z_boson_backbone`; `FrameworkJoins3:neutron_backbone`. [out] "matches PDG to 0.000 ppm" (the digits are the masses rewritten, chapter 7 memory).
+268. [done (wire): `ThesisCh5.Wires3.alpha_backbones`] [L] α's fixed point `α⁻¹ = 137 + Tr[B(βI − B)⁻¹] + δ`. **tree:** chapter 6's list (`RH.AlphaDigits.alphaFull`, `alpha_theorem`). [fix] "matching CODATA to 15 digits … no measured α on the right-hand side": chapter 6's own §6.4.4–6.4.5 withdraw this (the digits are calibrated to CODATA 2018).
+269. [done (wire): `ThesisCh5.Wires3.alpha_backbones`] [L] Backbones `273 = σ₄ − S`, `1836 = σ₃·Q_b′(1)`, `133 = N_B₆ − β₀`, `97 = σ₂ + L₈`. **tree:** `FrameworkJoins:pion_backbone`, `proton_backbone`, `higgs_backbone`, `z_boson_backbone`; `FrameworkJoins3:neutron_backbone`. [out] "matches PDG to 0.000 ppm" (the digits are the masses rewritten, chapter 7 memory).
 270. [done: `LeptonPhiDepth.n_tau_saturation, tower_span`] [L] `n_τ^sat = Z_A + Z_B − 1 = 17`. **Tom:** `LeptonPhiDepth:n_tau_saturation` (sage). **missing** (arithmetic). [out] "caps the tower at three generations".
 271. [L] `SU(3) = Stab_{G₂}(e)` for a unit imaginary octonion. [external, classical] **missing** (named). `n_c = 3`, `dim G₂ = 14`, `b = 7` (Fano lines). **Tom:** `FanoOctonion:fano_lines_eq_b` (sage).
 272. [done: `E8F4G2.e8_branching_dim`] [L] `E₈ ⊃ F₄ × G₂`: `248 = (52, 1) + (1, 14) + (26, 7)`. **Tom:** `E8DecompositionF4G2:e8_branching_dim` (sage). **missing**.
-273. [L] `Δ(3) = (√3 − 1)²`. **tree:** item 216 (`q = 3`). [out] glueballs at N = 7, 8, 11, 12 and `Λ_QCD ≈ 213 MeV` (numerics; join record's "three glueballs" are `Theorem_YM3`).
+273. [done (wire): `ThesisCh5.Wires3.golden_side`] [L] `Δ(3) = (√3 − 1)²`. **tree:** item 216 (`q = 3`). [out] glueballs at N = 7, 8, 11, 12 and `Λ_QCD ≈ 213 MeV` (numerics; join record's "three glueballs" are `Theorem_YM3`).
 274. [L] `240 = 72 + 6 + 162` (the C₃ colour decomposition). **Tom:** `E8ColorDecomposition:c3_color_decomposition` (sage). **missing**.
 275. [out] Γ_eff's Taylor expansion as the Standard Model Lagrangian; chapters 11–13 forward notes.
 
