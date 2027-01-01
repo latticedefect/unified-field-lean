@@ -4,6 +4,12 @@
 -- module Vendor/Whole/Dec31/SixBodies/SixBodies.lean 3e318333a41b3387
 -- module Vendor/Whole/Dec31/VacuumCensorship/Tensors.lean 14bcc40bd9c8a233
 -- module Vendor/Whole/Dec31/VacuumCensorship/TwoFailures.lean 780700ec1b19062d
+-- module Vendor/Whole/Jan01/EchoRay/EchoRay.lean dd3898ae2e729531
+'RH.EchoRay.finite_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.remaining_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.curvature_is_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.kretschmann_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.ricci_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.k_eq_kretschmann' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.kerr_in_their_language' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,4 +30,4 @@
 'RH.SixBodies.bs1B' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluidBreakdown.breakdown_every_viscosity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluidBreakdown.not_navierStokesA_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 22794 MB, largest Lean process 8007 MB, 5 s compiling, done
+memguard: lowest available 19222 MB, largest Lean process 5421 MB, 6 s compiling, done

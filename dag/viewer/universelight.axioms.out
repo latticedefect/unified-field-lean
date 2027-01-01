@@ -1,6 +1,9 @@
+-- module Vendor/Whole/Dec31/ExactRipple/Escape.lean 0e0cddb22527e6d2
 -- module Vendor/Whole/Dec31/ExactRipple/ExactRipple.lean 28cd709ec1a5ed6b
--- module Vendor/Whole/Dec31/ExactRipple/Exist.lean 14a33d8136674e10
+-- module Vendor/Whole/Dec31/ExactRipple/Exist.lean 68a5d0cc2f523591
 -- module Vendor/Whole/Dec31/ExactRipple/Forced.lean 373bb4c04cd80a36
+-- module Vendor/Whole/Dec31/ExactRipple/Moving.lean 8880bb0ef357445a
+-- module Vendor/Whole/Dec31/ExactRipple/ShortExist.lean 1fdfeecea17c49ea
 -- module Vendor/Whole/Dec31/ExactRipple/StandingWave.lean bf846967834f10dc
 -- module Vendor/Whole/Dec31/RipplesLight/Classical.lean 4419e9bbae2fda56
 -- module Vendor/Whole/Dec31/RipplesLight/RootIILight.lean 4c1337e9b0cd3104
@@ -19,6 +22,9 @@
 'RH.GravityLaw.EinsteinLimit.standing_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.EinsteinLimit.stiff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.EinsteinLimit.ripples_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.EinsteinLimit.ripples_exist_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.EinsteinLimit.ripples_exist_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.EinsteinLimit.escape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.near_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.apart_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,4 +32,4 @@
 'RH.UniverseMix.superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.not_one_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.rootII_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16889 MB, largest Lean process 6015 MB, 4 s compiling, done
+memguard: lowest available 17614 MB, largest Lean process 6016 MB, 5 s compiling, done
