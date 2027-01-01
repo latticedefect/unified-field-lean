@@ -27,6 +27,6 @@ Storyboard: the beat on the tetracode (`e8_glue`, 27 roots for each word, the co
 Real joins: the tetracode is the table of matter; charge is forced; the star's eight are quarks, antiquarks and weak roots. The mass part is sharper than the scout's.
 
 ## Left
-* Charged leptons: they have partners too (two fields of charge `−1` in the 27, as the down quarks by the same symmetry of family, left and right); not written.
+* Charged leptons: they have partners too (two fields of charge `−1` in the 27, as the down quarks by the same symmetry of family, left and right). Done in `Jan01/Leptons/`.
 * Which Higgs values a potential would choose; `SU(5)` and the Standard Model's group in the place of `SO(10)`.
 * Whether `hand` can be singled out: it is a choice, as `mapW` was.

@@ -19789,7 +19789,7 @@ the shape of the cusp form's time torus. With `RH.GLnGalois.satoTate_of_gln` the
 - **`World`**: levels, an energy for each, a clock that turns each level at its energy. States, observables, heat balance and changes of description (`Same`) are defined once for all.
 - **`every_world`**: in each, the clock fixes the warm state (`kms_iff`), everything comes back (`mean_returns`), what settles never moved (`settles_iff`), a mean that never falls is constant (`no_second_law`), and **the warm state is the same in every description** (`Same.warm`, new: a unitary that commutes with the clock carries `e^(−βE)/Z` to `e^(−βE)/Z`, and one is finite iff the other is).
 - **`primes`, `gravity`**: the gas of primes and the quantum lattice of gravity are two such worlds (`primes_warm`, `gravity_warm`).
-- **`physics : Physics`**: the page. Worlds, closed spaces and information; the law of gravity from symmetry, why four, the hole and its temperature; Root I, Root II in three forms; the gap, the area law, colour; the zeros of `ζ` and the tones of the modular surface. Each line is proved by a named theorem, with no hypothesis.
+- **`physics : Physics`**: the page. Worlds, Schrödinger's equation (`motion`, `hopping`, `slow_electron`, join 819), closed spaces and information; the law of gravity from symmetry, why four, the hole and its temperature; Root I, Root II in three forms; the gap, the area law, colour; the zeros of `ζ` and the tones of the modular surface. Each line is proved by a named theorem, with no hypothesis.
 - **`Open`**: `Gap` (every coupling), `FixedPlanck` (`RootIIRen`), `MomentumAlong` (the momentum constraint along a wall), as statements that nothing uses. In words only: the gap in the continuum, metrics with no symmetry, fields and matter on a quantum metric.
 
 **What it teaches.** Gravity's lattice and the primes obey one list of laws for one reason: each is a list of energies with a clock. Where they differ is the list: one sum is finite at every temperature, the other is `ζ`.
@@ -19955,3 +19955,55 @@ shared between `f` and `f + h`. Over `ℤ` the same sum is `TwinParityZ`, and `�
 integers carries a discriminant.
 
 **Not here.** `TwinParityZ` over `ℤ`; the limit `n → ∞` at fixed `q` (Sawin–Shusterman's regime), which is the analogue of `ℤ`.
+
+## 819. Schrödinger's equation from our lattice and from Dirac's equation, with the errors, 2027-01-01
+
+`Vendor/Whole/Jan01/SchrodingerJoin/` (`Box`, `Free`, `Slow`, `Clock`), `RH.SchrodingerJoin`, standard axioms, no `sorry`. Tom: "don't we have schrodinger as well", "why don't you join this stuff". It joins what the tree had in pieces: the lattice's symbol `σ_a(k) → |k|²` (`RH.ThesisCh10.Continuum.symbol_rate`), Dirac's energy and its turn to rest (`RH.SpinSlip.ham`, `turn_to_rest`), and the argument of `01_schrodinger_from_fcc_hopping.sage` (thesis chapter 11). `dag/plans/2026-12-30_thesis_ch11_math.md` had it as "not found on the FCC lattice".
+
+**1. Hopping follows Schrödinger's equation in any potential** (`lattice_follows`). Let `ψ` be a smooth solution of `i ∂_t ψ = −(1/2m) ∇² ψ + V ψ` in a box with its sides joined, `V` any real function of time and place. A particle that hops between the twelve neighbours of the face-centred lattice with `n` points on a side, in the same potential and from the same start, stays within `C t/n²` of `ψ` in the mean over the points, one `C` for all `n`. The hop is the Laplacian up to `3 M a²` (`hop_near`), and errors add and do not grow (`close`).
+
+**2. Every packet of waves in all of space** (`hop_to_schrodinger`). For every `φ` with `∫ (1 + |k|⁴)|φ| < ∞` both solutions are made (`packet_solves`, `packet_hops`), start the same, and differ at every place by at most `|t| a²/(16 m) ∫ |k|⁴|φ|`.
+
+**3. A slow electron** (`dirac_to_schrodinger`). A packet of electrons at rest in the sense of `γ⁰`, run by Dirac's equation with the speed of light `c` (`electron_solves`), its clock `e^(−i m c² t)` taken off, is Schrödinger's packet with the same mass up to `C (1 + |t|)/c`, one `C` for all `c ≥ 1`. The limit is classical (Pauli; Foldy and Wouthuysen).
+
+**4. The clock of a world** (`world_schrodinger`, `hop_world`). In every world of the front page a state moves by Schrödinger's equation, and the hopping particle in a fixed potential is such a world, its clock the hopping; so its means all come back (`hop_returns`).
+
+**What it teaches.** The mass is the slowness of the hop: the rate is `1/(8 m a²)`. In Dirac's equation the same mass is also a fast clock that no one sees. Take it off and what is left is the hop seen from far away.
+
+**Not here.** `i` and the rule `i ∂_t = H` are put in on the lattice. In the box the solution is taken as given and smooth. No field acts on the electron. Hopping by Dirac's own operator on the lattice (`hop_is_dirac`) followed in both limits at once.
+
+## 820. In E₈ the electron is the fourth colour of the down quark: the same masses, which nature does not have, 2027-01-01
+
+`Vendor/Whole/Jan01/Leptons/` (`Fields`, `Relation`, `Neutral`, `OneMass`, `Axioms`, `NOTES.md`), `RH.Leptons`, standard axioms, no `sorry`. It closes the charged leptons of join 810. Built on `down_two`, `neutralHiggs`, `seven_couplings` (`FourColours`) and `one_coupling` (`FamilyCoupling`).
+
+**1. Who they are.** In each family two fields have the charge −1 and no colour, the electron and a partner, two have +1 (`lepton_all`), and five have neither charge nor colour (`neutral_all`). The Higgs field that joins the leptons `i, j` is the one that joins the down quarks `j, i` (`same_higgs`).
+
+**2. The relation.** One root of SO(10) takes the anti-down quark to the electron. So with E₈'s coupling `M_e = ± M_dᵀ ±`, a sign for each field (`electron_is_down`), and all six squared masses agree for every value of all four neutral Higgs fields (`same_levels`). Only that one step has to be kept, not E₆ and not the families (`relation`).
+
+**3. With the seven couplings of SU(3) × SO(10)** the levels agree for all Higgs values iff the numbers of `16·10·16` and `10·16·16` have the same size (`agree_iff`), as they do if the coupling is the same when its places go round (`one_field`). The product of the six masses agrees always (`product_stays`).
+
+**4. Neutrinos.** The block `ν ν^c` is that of the up quarks (`neutrino_up`). Of the fifteen neutral leptons at least three have no mass with E₈'s coupling, for every Higgs value, and at least two with the seven (`three_massless`, `two_massless`).
+
+**5. One mass or several** (from emad-ii/physics `Vacuum.lean`, `mixture`, made general): a sum of `wᵢ/(t + sᵢ)` that reads as one mass at any three scales is one mass (`one_mass`); two do not settle it (`two_not_enough`).
+
+**Against experiment.** It disagrees: `m_μ/m_e ≈ 207` and `m_s/m_d ≈ 20`, and at least two neutrinos have a mass. Both are known faults of the 27 by itself. No mass is claimed, and the three massless states are not a prediction of three light neutrinos.
+
+**What it teaches.** The equality is not from E₈ having one number. It is because the lepton is the quark's fourth colour, and no Higgs value inside the 27 can tell the two apart. What tells them apart has to come from outside it.
+
+**Not here.** That field; a potential that picks the Higgs values; that exactly three are massless for some values (seen in numbers only).
+
+## 821. One elliptic curve is one fluid at every prime, at the levels with one wave, 2027-01-01
+
+`Vendor/Whole/Jan01/CurveFluid/` (`Modular`, `Eigen`, `Levels`, `Fluid`, `Rank`, `Axioms`, `NOTES.md`), `RH.CurveFluid`, standard axioms, no `sorry`. It takes up the open end of join 809 (`RH.Friction.family_points`). Put together by name: OpenAI's modularity with its level, the Fermat tree's Hecke operators, the eigenvector of every step at once (`RH.BrandtCommute.eigenform_every_level`), Jacquet–Langlands from the networks to the forms (`RH.Physics.brandt_hecke_exact_every_level`), Ramanujan at every prime level, and the rank on the densities.
+
+**1. The curve's form.** A curve with good reduction away from a prime `p` and multiplicative reduction at `p` has its modular form on `Γ₀(p)` (`level_eq`), with first coefficient 1 and `ℓ`-th coefficient `ℓ + 1 − #E(𝔽_ℓ)` (`curve_form`).
+
+**2. One set of speeds.** If `Γ₀(p)` has one form, as at 11, 17 and 19 (`first_wave`, `finrank_seventeen`, `finrank_nineteen`), there is one vector on the supersingular points at `p` with `B(ℓ) v = (ℓ + 1 − #E(𝔽_ℓ)) v` for every prime `ℓ ≠ p` (`curve_speeds`, `speeds_eleven`, `speeds_seventeen`, `speeds_nineteen`).
+
+**3. One fluid.** The gas that runs with those speeds and hops on the `ℓ`-network has the viscosity `(c²/r) ⟨u²⟩ (ℓ + 1)/#E(𝔽_ℓ)`, `⟨u²⟩` the same at every `ℓ` (`curve_fluid`). Over any set of primes the product of these is `∏ (1 + 1/ℓ)` over Birch and Swinnerton-Dyer's `∏ #E(𝔽_ℓ)/ℓ` (`viscosity_product`, algebra).
+
+**4. The rank.** For every elliptic curve over ℚ the densities whose excess has the residue `−rank E(ℚ)` are its point counts at all but finitely many primes (`rank_of_counts`; `rank_density_curve_unconditional` had them behind an `∃`). `rank_of_fluid` says it with the viscosities.
+
+**What it teaches.** The points of a curve are read as friction: where the curve has many points the fluid is thin. The network at 11 has room for one wave, and the curve's form is that wave.
+
+**Not here.** Levels with more than one wave, 37 the first: Jacquet–Langlands from forms to networks with multiplicities. How the product grows with the primes. The line, `c` and `r` are put in by hand, as in join 809.

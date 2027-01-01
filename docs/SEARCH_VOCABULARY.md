@@ -103,11 +103,13 @@ Each line is a theorem: the two are one object, or one statement.
 | Poincaré recurrence, almost periodic functions, no equilibration for discrete spectrum | a closed world never settles; forgetting is leaking | everything measured comes back; only an open surface forgets | `RH.CascadeScout.mean_returns`, `settles_iff`, `gravity_never_warms`, `gravity_no_second_law`, `zeta_returns`, `zeta_no_limit`, `surface_forgets` |
 | Fredholm alternative for a graph Laplacian, Gauss's law on a compact space, N-ality, neutrality of a closed universe | what a closed space cannot hold | charge, colour and momentum round the circle sum to zero, one law | `RH.ClosedSums.current_iff`, `field_iff`, `no_lone_source`, `source_167`, `su_colour`, `no_electron_alone`, `momentum_closes`, `lambda_unique` |
 | Lovelock's theorem in four dimensions, natural tensors, O(p,q)-equivariant maps, Weyl's invariant theory | Einstein's equation from symmetry | a law that is a form and turns with the frame | `RH.FromSymmetry.natural_einstein`, `natural_empty`, `two_numbers`, `covariant_three_numbers`, `empty_is_einstein`, `form_affine`, `flux_across`; also `RH.GravityLaw` `only_four_all` |
+| Pati–Salam SU(4), quark–lepton unification, `M_e = M_dᵀ`, exotic leptons of the 27, seesaw | the electron is the fourth colour of the down quark | charged leptons, neutrinos in E₈ | `RH.Leptons.lepton_all`, `electron_is_down`, `same_levels`, `agree_iff`, `neutrino_up`, `three_massless`; `one_mass` (a spectral density read at three scales) |
 | Massless fields of helicity `s` on S³, spin-weighted harmonics, linearised gravity on the Einstein static universe | waves on the three-sphere, the graviton's count | frequency squared less spin squared | `RH.SphereWaves.spin_count`, `spin_count_freq`, `light_onto`, `graviton_mem`, `graviton_count`, `four_spins`; also `RH.DiracTwistor.every_spin` |
 | Berry connection of a plane of states, meron | the gauge field is the connection of the lowest waves | both signs of frequency in equal parts | `RH.SphereWaves.waves_make_field`, `field_is_waves`, `share_static`, `transport` |
 | Spherical design, unisolvent set of degree 2; Kelvin transform | fourteen ways; a prime as a charge | the critical line is the sphere | `RH.SphereWaves.sees_iff`, `least_fourteen`; `euler_charge`, `critical_sphere`, `kelvin`, `pole_is_arrival` |
 | Trinification, SU(3)⁴ in E₈, the tetracode, charge quantisation, triality of SU(3) | the four colours are family, colour, left, right | why a quark has a third of a charge | `RH.FourColours.matter_glue`, `charge_colour`, `charge_forced`, `where_states_are`, `hand_tri`, `not_colour_alone`, `family_shape`, `any_higgs`, `seven_couplings`, `down_escapes`; also `RH.ColourGlue.e8_glue`, `RH.ThesisCh8.gen16`, `RH.FamilyCoupling.one_coupling` |
 | Kinetic (diffusive) limit, Green–Kubo formula, Goldstein–Taylor model | viscosity of a walk, friction from exchange | Ramanujan's bound is a bound on a viscosity | `RH.Friction.kinetic_limit`, `viscosity_bounds`, `family_bounds`, `viscosity_every_level_free`, `family_points`, `level11`, `two_streams`; the arrow of time: `fold_no_arrow`, `gravity_no_arrow`, `hops_settle` |
+| Eichler–Shimura for a curve of prime conductor on the Brandt module, Birch–Swinnerton-Dyer product | one curve is one fluid at every prime | the points of a curve are friction | `RH.CurveFluid.level_eq`, `curve_form`, `curve_speeds`, `curve_fluid`, `viscosity_product`, `rank_of_counts` |
 | Unimodular gravity, trace-free Einstein equations, running vacuum energy | one free constant between two sources | light reads `Λ` from the curvature | `RH.OneConstant.exchange`, `constant_iff`, `one_constant`, `light_reads`, `traceless_iff`, `universe_curvature`, `gauge_curvature`, `field_iff` |
 | Gibbons–Hawking entropy, Schwarzschild–de Sitter thermodynamics | the entropy of a universe's horizon | every hole costs `π r₁ r₂` | `RH.OneConstant.first_law`, `edge_temperature`, `entropy_forced`, `empty_is_inside`, `two_entropies`, `empty_is_most`, `hole_costs` |
 | PT and CPT of Weyl's equation; decoherence, pointer states | two signs; a record | only the product of time's direction and space's hand is fixed | `RH.OneConstant.linear_iff`, `anti_iff`; `told_alone`, `record_iff`, `record_is_readout`, `many_copies` |
@@ -302,8 +304,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @torsion: Einstein–Cartan theory; torsion bounce
 - plain: a universe that spin turns round before it can collapse
-- names: `TorsionBounce` `sheared_einstein` `torsion` `Cartan`
-- where: Dec29/TorsionBounce
+- names: `TorsionBounce` `sheared_einstein` `torsion` `Cartan` `christoffel_unique` `christoffel_frame` `spinConn` `gamma_parallel` `t_torsion` `contorsion` `spin density` `ECKS`
+- where: Dec29/TorsionBounce, Dec24/GravityLaw/BianchiNine (Frame), Dec26/DiracTwistor, docs/thesis_ch12 §12.1.6
 
 ### @ghost: Four-derivative scalar field; Krein space; Ward identity; Lee–Wick ghosts
 - plain: a field with one negative-norm partner per mode, and a probability rule that still adds up
@@ -326,6 +328,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - where: Dec21/FrontierDeSitter
 
 ## Gauge theory
+
+### @schrodinger: Schrödinger's equation; unitary evolution; Foldy–Wouthuysen; paraxial wave equation
+- plain: how a quantum state moves in time: `i` times its rate is its energy
+- names: `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `schrodinger` `schrodinger_iff` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `Schrödinger` `hopping`
+- where: Jan01/SchrodingerJoin, Dec24/GravityLaw (Evolution, UnfoldedLattice, Root), Dec25/RootIILimit (HeatWave), Dec25/PenroseFocusing (Lens), Dec30/ThesisDirac (RestClock), Jan01/ThesisCh11
 
 ### @lattice: Wilson lattice gauge theory; transfer matrix; reflection positivity; Osterwalder–Schrader axioms
 - plain: the strong force on a grid, and the operator that moves it one tick in time

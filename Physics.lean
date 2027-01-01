@@ -1,4 +1,6 @@
 import Vendor.Whole.Jan01.FrontPage.Two
+import Vendor.Whole.Jan01.SchrodingerJoin.Clock
+import Vendor.Whole.Jan01.SchrodingerJoin.Slow
 import Vendor.Whole.Jan01.ClosedSums.Axioms
 import Vendor.Whole.Jan01.CompressionJoin.Fold
 import Vendor.Whole.Jan01.FromSymmetry.Axioms
@@ -34,6 +36,12 @@ structure Physics : Prop where
   -- Every world
   /-- In every quantum world with a list of energies: the clock fixes the warm state, everything comes back, what settles never moved, and the description does not matter. -/
   every_world : ∀ W : World.{0, 0}, Laws W
+  /-- In each of them a state moves by Schrödinger's equation: `i` times the rate of an amplitude is its energy times the amplitude. -/
+  motion : ∀ (W : World.{0, 0}) (x : W.Space) (i : W.Level) (t : ℝ), HasDerivAt (fun t : ℝ => inner ℂ (W.level i) (W.clock (-t) x)) (-Complex.I * (W.energy i * inner ℂ (W.level i) (W.clock (-t) x))) t
+  /-- A particle that hops on the face-centred lattice follows Schrödinger's equation in space, in any potential, within `C t/n²`. -/
+  hopping : type_of% @SchrodingerJoin.lattice_follows
+  /-- And so does a slow electron of Dirac's equation, within `C (1 + |t|)/c`. -/
+  slow_electron : type_of% @SchrodingerJoin.dirac_to_schrodinger
   /-- The primes are such a world. It can be warm only below the temperature `1`, and its sum is `ζ`. -/
   primes : ∀ β : ℝ, (primes.Bounded β ↔ 1 < β) ∧ (1 < β → ((ThermalFlow.part primes.energy β : ℝ) : ℂ) = riemannZeta β)
   /-- The quantum lattice of gravity is such a world. It can be warm at every temperature. -/
@@ -109,6 +117,9 @@ end Open
 /-- **Every line of the page is a theorem.** -/
 theorem physics : Physics where
   every_world := FrontPage.every_world
+  motion := SchrodingerJoin.world_schrodinger
+  hopping := @SchrodingerJoin.lattice_follows
+  slow_electron := @SchrodingerJoin.dirac_to_schrodinger
   primes := primes_warm
   lattice T n _ hε _ hβ := gravity_warm T n hε hβ
   closed_space _ _ _ hc s := ClosedSums.field_iff hc s
