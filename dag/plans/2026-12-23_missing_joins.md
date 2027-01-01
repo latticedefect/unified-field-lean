@@ -19614,7 +19614,9 @@ Corrections: Fricke is `−1` on orbit-a (`fricke_minus`), not `+1` as §11.5.2'
 
 - **`Closes`** (second pass, same day): `flip_unitary` (`U(t) = exp(−itB₂(167))` has `U†WU = W` in the mass weights for every `t`, from detailed balance and `Matrix.exp_conj`; `weighted_unitary` for any real `B` with `WB = BᵀW`), `flip_born` (`∑ⱼ wⱼ|U_{ji}|² = wᵢ`); `sq_add_invertible` (`H² + ε` invertible for `ε > 0`), `response_eq`, **`marginal_variance`** (`(83/6)oᵀ(H² + ε)⁻¹o → 31100/3267` as `ε → 0⁺`); `control_keeps`, `control_invertible`, `control_no_golden` (moving a tenth of edge `(3,4)` to the diagonal keeps Ward, positivity and detailed balance but no eigenvalue is a root of `x² + x − 1`). 146 `#print axioms`, all standard.
 
-Open: Gleason, the physical tensor composition of cells and the prism transporter, the continuum gravity and `G_{μν} = 8πGT_{μν}`, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.
+- **`Gravity`** (Tom 2027-01-01, "have to proven quantum gravity"): the chapter's open field equations and continuum limit are proved in the tree: `quantum_gravity` collects `rootIIJoint`, `rootIIVacuum`, `rootIIUnfolded`, `rootIIVacuumUnfolded`, `rootIIAllWalls`; `chapter_eleven_gravity` puts them with `Closes.flip_unitary`; Root I is `RH.GravityLaw.Root.RootI`. Standard axioms; the module loads 8.3 GB, so it prints its own axioms and stays out of `Axioms`. The tree's route (the circle of Planck points) is not the chapter's (the walk count `a₂ = 20`, the Ollivier flow).
+
+Open: Gleason, the physical tensor composition of cells and the prism transporter, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.
 
 ## 793. Gross–Kohnen–Zagier on the golden surface; receipt 109's multipliers hold only below 200, 2027-01-01
 

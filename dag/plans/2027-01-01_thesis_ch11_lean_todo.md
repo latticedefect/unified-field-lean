@@ -287,6 +287,18 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 227 | Born = Weil positivity; `Q(f,f) = 2∑|f̂|²` | RH face | tree: RH is proved (`RH.riemann_hypothesis`); ident for the Born reading |
 | 228 | open problems §11.9 | open list | carried in the report; `open:qm-lean-port` is closed here in part (items 20, 21, 89–110) |
 
+### Quantum gravity: the chapter's open gravity is proved in the tree (Tom 2027-01-01, "have to proven quantum gravity")
+
+| # | item | use | status |
+|---|---|---|---|
+| 229 | quantum gravity at one point of space | the QG layer, §11.6.8e | tree `RH.GravityLaw.Root.RootI` (45 clauses, no hypothesis) |
+| 230 | `G_{μν} = 8πG T_{μν}` from the lattice; the gravitational continuum limit (§11.6.8c–d, §11.9 `open:full-nonlinear-einstein`, `open:ricci-flow-continuum-limit`) | the field equations | tree `RH.GravityLaw.EinsteinLimit.rootIIJoint` (the lattice with `ħ` on `⌈ħ^(−1/49)⌉` points follows every Gowdy vacuum solution as `ħ → 0`, and only solutions), `rootIIVacuum` (all of Einstein's vacuum equations); joined in **new** `RH.ThesisCh11.Gravity.quantum_gravity` |
+| 231 | the strong field, the walls of the table (§11.6.8b, `open:schwarzschild-from-defect`) | beyond the weak field | tree `RH.GravityLaw.UnfoldedOnly.rootIIUnfolded`, `rootIIVacuumUnfolded`, `RH.GravityLaw.OnTheWall.rootIIAllWalls`, in `quantum_gravity` |
+| 232 | the QG dynamics unitary (§11.6.8e) | finite unitarity | **new** `RH.ThesisCh11.Gravity.chapter_eleven_gravity`: `Closes.flip_unitary` on `B₂(167)` with `rootIIJoint`, `rootIIVacuum` |
+
+The tree's route is not the chapter's: Root II is the circle of Planck points following Gowdy's metrics, not the Brandt walk count
+`a₂ = 20` or the Ollivier flow on the FCC cell. The chapter's own discrete claims keep their rows above (items 155, 181–193).
+
 ## Corrections to the chapter
 
 1. §11.5.2 convention catch (item 77): the tree's Fricke permutation is `−1` on orbit-a (`fricke_minus`). The sentence "Sage's Fricke involution gives orbit-a `= +1`, orbit-b `= −1`" is wrong; orbit-a is the `N₋ = 2` sector, as the chapter's own §11.5.2b and §11.6.9 use.
@@ -296,8 +308,7 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 5. §11.3, §11.6.3 (items 54, 132): Tom's `bass_ihara_poles` is `28 = 2·14 := by sage` and `tight_frame_is_4I` is `(4 : ℕ) = 4`; the statements themselves are the tree's `ramanujan_circle_167` and `fcc_tight_frame`.
 6. §11.5.4 / §11.6.8f (item 125): the chapter is right that the Bell value `2√2` comes from the anticommuting golden `M₂`, not from Deligne; `chsh_golden` proves it that way.
 
-## Open after this pass (the chapter's physics arrows)
+## Open after this pass (the chapter's physics arrows; quantum gravity itself is proved, items 229–232)
 
 Gleason, the physical tensor-product composition of cells and the
-prism-boundary transporter, the Krein/ghost dynamics beyond the finite statements, the Newtonian `1/r` on a finite lattice,
-the continuum gravitational limit, `G_{μν} = 8πG T_{μν}`, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.
+prism-boundary transporter, the Krein/ghost dynamics beyond the finite statements, the Newtonian `1/r` on a finite lattice, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound.

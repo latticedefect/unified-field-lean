@@ -17025,6 +17025,7 @@ import Vendor.Whole.Jan01.ThesisCh11.Frames
 import Vendor.Whole.Jan01.ThesisCh11.Gaussian
 import Vendor.Whole.Jan01.ThesisCh11.Tables
 import Vendor.Whole.Jan01.ThesisCh11.Closes
+import Vendor.Whole.Jan01.ThesisCh11.Gravity
 import Vendor.Whole.Jan01.ThesisCh11.Axioms
 import Vendor.Whole.Jan01.HeckeLegs.Legs
 import Vendor.Whole.Jan01.HeckeLegs.PrimeReadings
