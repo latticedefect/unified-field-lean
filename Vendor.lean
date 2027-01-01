@@ -16687,6 +16687,7 @@ import Vendor.Whole.Dec31.MeetIntegers.Arakelov
 import Vendor.Whole.Dec31.MeetIntegers.PrimeNumbers
 import Vendor.Whole.Dec31.MeetIntegers.Degrees
 import Vendor.Whole.Dec31.MeetIntegers.IntegerLegs
+import Vendor.Whole.Dec31.MeetIntegers.HNLattice
 import Vendor.Whole.Dec31.SU3Form.Full
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Dec31.FamilyCoupling.Axioms

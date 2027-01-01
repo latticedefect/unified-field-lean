@@ -18964,3 +18964,15 @@ Tom: "Prove the rate", and before it "the geometry might force it". Files `Dec31
 **Triviality.** For states without ripples both sides are zero (`Fw.no_ripple_iff`). The content is for `A > 0`.
 
 **Not here.** That there are states with `A > 0` that satisfy the condition: not shown in Lean. That the rate fails without the condition: an argument on paper only. The energy at each place. A fixed `ħ`.
+
+## 756. The sublattices of finite index are a Harder–Narasimhan lattice of constantterm/gln, 2026-12-31
+
+Tom, 2026-12-31: "keep chasing arakelov". The lead came from the gln reading session.
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HNLattice.lean` (`RH.MeetIntegers.HNLattice`), standard axioms, no hypothesis.
+
+**Used by name.** gln's `GaussianFoundations.HarderNarasimhanLattice` (`Challenge.lean` 12298), copied word for word; `arDeg`, `arDeg_sub`, `arDeg_sub_le`, `relIndex_pos` (join 737); `RH.CdBalance.span_inf_eq_top`; Mathlib's `AddSubgroup.relIndex_sup_left` (the second isomorphism theorem), `inf_relIndex_right`, `relIndex_eq_one`.
+
+**The argument.** `fullSubHN L`: the sublattices of finite index of a lattice `L ⊂ ℝⁿ`, with rank `n` and degree `arDeg`, satisfy every axiom of gln's structure. `arDeg_sup_add_inf`: supermodularity holds with equality, `arDeg X + arDeg Y = arDeg (X + Y) + arDeg (X ∩ Y)`, from `[X + Y : X] = [Y : X ∩ Y]`. `arDeg_lt`: torsion, a proper sublattice has strictly smaller degree (index `≥ 2`). gln itself only defines `h0`, `h1` and `step` on the structure and proves nothing about them.
+
+**Not here.** Sublattices of lower rank. That needs the covolume of a rank-`k` lattice (a Gram determinant), which Mathlib's `ZLattice.covolume` lacks, and the inequality `covol (X + Y) covol (X ∩ Y) ≤ covol X covol Y`. Without them the Harder–Narasimhan filtration of a lattice (Stuhler–Grayson) is still open; in equal rank it is trivial.
