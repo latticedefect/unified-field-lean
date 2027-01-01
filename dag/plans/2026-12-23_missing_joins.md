@@ -21198,6 +21198,21 @@ Tom: "what ever happeend to my density functional theorm clock and codes I feel 
 
 **Verdict.** The order, the sign and the size of the shift follow from one picture of gravity with nothing left to fit. The picture is a postulate, and that `α²` fits was known before it was found, so the fit is not new evidence. A `G` good to one part in a million would decide it.
 
+## 871. The one statement holds at each volume at every coupling; what is open is one `q` for all volumes, 2027-01-01
+
+Tom: "lets go through and audit links and try and find forcing unconditional to prove everything". `Vendor/Whole/Jan01/VolumeRoot/VolumeRoot.lean`, `RH.VolumeRoot`, standard axioms, no `sorry`. The audit itself: `dag/plans/2027-01-01_unified_audit.md` §E.
+
+**Proved, no hypothesis.**
+- **`volume_root`**: for every `SU(N)`, every `β ≥ 0` and every side `L` there is `q > 1` at which the lattice is a strict root (from `transfer_hasRatio`). `uniformGap_iff_root` is the same with `q` chosen before `L`.
+- **`exchange_fails`**: `diag(1, 1 − 1/(n + 2))` is a strict root for each `n`, and no `q` serves for all large `n`. So the one statement, proved on other objects or at each volume, does not force the gap.
+- `WeakGap`, `weakGap_iff_root`, `weakGap_of_gap`: the gap from some coupling on, for each `SU(N)`, as the root. Open.
+
+**What it teaches.** Nothing found forces the gap. The open part is that `q` does not run to `1` as the volume grows, and that has to come from the lattice.
+
+**Why `WeakGap`.** `RH.FrontPage.Open.Gap` asks for the gap at every coupling for every `N`. For `N ≥ 5` simulations show a first-order transition of Wilson's action (Creutz 1981; arXiv:2311.10243), where two phases weigh the same and a gap uniform in the volume should fail. That is numerics, not a theorem. `WeakGap` asks nothing there.
+
+**Triviality.** `volume_root` is the gap of a compact positive kernel in other words. It is not progress on the gap.
+
 ## 872. Chebotarev over `𝔽_{q²}(t)` in Bombieri's twisted form: every twisted Frobenius count on a Galois cover of the line is `q² + 1 + O(|G| g q)`, 2027-01-01
 
 Tom, 2027-01-01: "Do these steps in order, then stop: 2. Chebotarev over 𝔽_q(t) with an explicit error, bridging to the tree's Weil bound"; "we should
