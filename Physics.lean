@@ -108,6 +108,8 @@ structure Physics : Prop where
   coulomb : type_of% @OneLagrangian.coulomb
   /-- `1/α` is the cost of light: every standing wave costs that times what it has in it, whatever its length, so each holds `α` of it on the mean (`OneLagrangian.holds_eq`). -/
   wave_costs : type_of% @OneLagrangian.wave_costs.{0}
+  /-- A cell has twelve contacts, and light that comes in at one and goes out at another makes 144 patterns. The light of the action can carry 137 of them: seven are dark to it, whatever the rule, as long as it treats the contacts alike. -/
+  light_carries_137 : type_of% (OneLagrangian.light_137 ℝ)
   /-- If the 137 open waves of a cell hold one unit together, fifteen of them going over by the network at 167, there is one strength, `1/α = 137.035999083999997850…`, and with it the action gives Maxwell's equation with `4πα`. That a cell of nature holds one unit is a reading, and not proved. -/
   alpha_of_waves : type_of% @OneLagrangian.alpha_of_waves
   /-- On the lattice `E₈` a charge that is whole for all that has no colour comes in thirds, by the colour. -/
@@ -244,6 +246,7 @@ theorem physics : Physics where
   force_in_waves := @OneLagrangian.source_least
   coulomb := @OneLagrangian.coulomb
   wave_costs := @OneLagrangian.wave_costs
+  light_carries_137 := OneLagrangian.light_137 ℝ
   alpha_of_waves := @OneLagrangian.alpha_of_waves
   charge_in_thirds := @FourColours.charge_forced
   charges_cancel := @ThesisCh8.charges_cancel

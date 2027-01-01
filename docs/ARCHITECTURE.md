@@ -694,6 +694,7 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹` from `B
 | Maxwell's equation with the electron's current, the charge kept and the Lorentz force, from one action on the 24 ways | `RH.OneLagrangian.maxwell_of_action`, `maxwell`, `charge_kept`, `lorentz` |
 | and Dirac's equation from the same action: it is at rest against every change of the one field exactly when the other solves his equation on the lattice | `RH.OneLagrangian.dirac_of_action` |
 | `α` is what each standing wave of that light holds and the strength of the force between two charges; a cell whose open waves hold one unit has the network's `α` | `RH.OneLagrangian.wave_costs`, `holds_eq`, `coulomb`, `alpha_of_waves` |
+| of the 144 patterns on pairs of a cell's contacts that light can carry 137; seven are dark to it | `RH.OneLagrangian.light_137`, `dark_iff`, `carried`, `walls_carried` |
 | the value of `α` at rest does not follow from the sea and light | `RH.SpinSlip.no_value_follows` |
 
 **Folders**

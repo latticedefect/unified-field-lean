@@ -437,6 +437,10 @@ in place are `5 + 2 = 7`, the five with no sign and the two handed ones (`turns_
 belong to a kind that reaches the walls (`turns_fix_reach`), two of its dimensions do. That is the seven of the note of 2026-09-12, not the seven of `ringing_seven`: the
 two readings of `144 − 7` use different sevens.
 
+**What light can carry.** With the light of the action on the 24 ways in the place of the windows there is a third seven, and it has a reason (`RH.OneLagrangian`, `Jan01/OneLagrangian/Cell.lean`, join 897). What light
+leaves round the triangles of a cell is itself a pattern on neighbouring pairs of contacts (`flux_all`). Every rule that makes such light out of a pattern and treats the contacts alike loses the five patterns with no sign and
+the two that change their sign only in the mirrors `z → −z`, and no more (`dark_iff`): `144 − 7 = 137` are carried (`light_137`). Of the seven that the walls pin light carries five (`walls_carried`).
+
 **The billiard's shears turn the cell.** Read modulo 4, a matrix of determinant one permutes the six points of the line
 over `ℤ/4`, the cube's six faces, so every matrix of the billiard turns the cube, products to products
 (`RH.DrumWalls.turnOf_mul`), and the 24 turns are products of the two shears (`onto_turns`); `(1 1; 0 1)` is the

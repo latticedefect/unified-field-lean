@@ -21351,7 +21351,7 @@ Tom: "did we solve the gas and the charge recently I feel like we didn't use it 
 
 **What it teaches.** Why a share of a unit is the strength of a charge: both are the cost of light turned over. A stiff light answers a charge little and holds little. And the sentence of appendix I is exact on the lattice: particles are conditions on the waves, and the force is what the energy of the waves does. That the sum over the waves of a large lattice is `1/r²` is not proved: `coulomb` takes the field of a charge at rest as it is in the continuum, `−α q/r` with the flux `4πα q`.
 
-**Put in.** That a cell's open waves hold one unit; that fifteen go over by `B₂(167)`, and `δ`; why the pinned seven are left out and not the 29 other pinned patterns. And that the 137 are waves of this light: the action has twelve standing waves for each site, the 137 are patterns on pairs of ways, and no theorem carries the one into the other.
+**Put in.** That a cell's open waves hold one unit; that fifteen go over by `B₂(167)`, and `δ`; why the pinned seven are left out and not the 29 other pinned patterns. And that the 137 are waves of this light: the action has twelve standing waves for each site, the 137 are patterns on pairs of ways, and no theorem carries the one into the other. (Since: the 137 are the patterns that this light can carry, join 897.)
 
 ## 881. Every elliptic curve over `ℚ` is a charged gas of the primes right of its centre: its Euler product converges down to `s = 1`, 2027-01-01
 
@@ -21666,3 +21666,24 @@ the curve's own product, whose power of `log x` is the rank.
 **Triviality.** Products of limits; new is that the photon's `+1` and the counterterm are one function.
 
 **Not here.** The centre's asymptotic itself (Conrad's condition for the curve).
+
+## 897. The 137 from the light of the action: of the 144 patterns of a cell it can carry 137, and seven are dark to it, 2027-01-01
+
+`Vendor/Whole/Jan01/OneLagrangian/Cell.lean` (`RH.OneLagrangian`), standard axioms, no `sorry`. Tom: "go after the gap, prove the 137 are waves of this light". Join 880 had the number 137 from a count, 144 less the seven standing waves that the walls pin, and no theorem that the count had to do with the light of the Lagrangian.
+
+**Used by name.** `RH.OneLagrangian.round`, `round_swap`, `contacts_are_ways`, `CellHoldsOne`; `RH.DrumWalls.Ct`, `act`, `R`, `kind`, `chi`, `standing_iff`, `signs`, `finrank_kinds`; `RH.TwelveRound.contacts`, `ringing_137`.
+
+**Proved.**
+- **The light of a cell is among the patterns** (`flux_mem`, `flux_all`, `flux_turned`): what the angles leave round the triangle of the site and two neighbouring contacts is a number for the pair, with the other sign when the two change places; every such pattern is light of the action; the 48 moves turn both alike. 24 dimensions of the 144.
+- **Dark** (`dark_fixed`, `dark_iff`, **`dark_seven`**): take every linear rule that makes light of the cell out of a pattern and treats the contacts alike up to the cube's moves. The patterns of which none makes any light are those that the 24 moves without the sign of the mirrors `z → −z` leave alone: the five with no sign, one for each angle between two contacts, and two more. Seven.
+- **137** (**`light_137`**, `carried`): the patterns up to the dark ones have 137 dimensions, and of every pattern that is not dark some rule makes angles on the ways with something left round a triangle, which is light that costs something.
+- **`alpha_from_light`**: the equation for `α` says that what the light of the action can carry in a cell holds one unit.
+- **Not the seven of the walls** (`walls_carried`): of the seven signed standing waves that are pinned (`ringing_seven`) light carries five; two are dark. And not the seven that the turns leave alone (`turns_fix_seven`): the two handed ones are carried.
+
+**Why.** The 48 moves take one side of a triangle, with its direction, to each of the 48 once (`once`). So all that a rule can lose of a pattern is what the mirrors that turn a side round leave alone. It is the rule that no light goes from a state without a turn to another: light has no wave that is the same from all sides.
+
+**What it teaches.** The tree had two readings of `144 − 7` with different sevens (`NodesBlock.lean`), and neither had light in it. With the light of the action put in there is a third, and it is the one with a reason. "Pinned at the walls" gives 36, and "dark to light" gives seven.
+
+**What it is not.** 137 separate waves: in a cell light has 24. They are the patterns that it can carry. That such a count comes out at seven is no rare chance, about one in five, as the small kinds have the dimensions 5, 3, 2 and 2; other targets in the place of light leave out 36, 12, 5 or none (computed).
+
+**Still put in.** One unit for a cell, the same share for each pattern, fifteen that go over by `B₂(167)`, and `δ`.

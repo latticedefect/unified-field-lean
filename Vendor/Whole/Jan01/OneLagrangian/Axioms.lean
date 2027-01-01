@@ -1,5 +1,6 @@
 import Vendor.Whole.Jan01.OneLagrangian.Charge
 import Vendor.Whole.Jan01.OneLagrangian.Alpha
+import Vendor.Whole.Jan01.OneLagrangian.Cell
 
 #print axioms RH.OneLagrangian.feel_closed
 #print axioms RH.OneLagrangian.light_varied
@@ -34,3 +35,15 @@ import Vendor.Whole.Jan01.OneLagrangian.Alpha
 #print axioms RH.OneLagrangian.open_137
 #print axioms RH.OneLagrangian.cell_is_alpha
 #print axioms RH.OneLagrangian.alpha_of_waves
+#print axioms RH.OneLagrangian.flux_mem
+#print axioms RH.OneLagrangian.flux_all
+#print axioms RH.OneLagrangian.flux_turned
+#print axioms RH.OneLagrangian.once
+#print axioms RH.OneLagrangian.dark_fixed
+#print axioms RH.OneLagrangian.dark_iff
+#print axioms RH.OneLagrangian.dark_seven
+#print axioms RH.OneLagrangian.light_137
+#print axioms RH.OneLagrangian.carried
+#print axioms RH.OneLagrangian.walls_carried
+#print axioms RH.OneLagrangian.open_is_carried
+#print axioms RH.OneLagrangian.alpha_from_light
