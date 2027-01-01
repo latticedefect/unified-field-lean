@@ -12,7 +12,7 @@ Tom, 2027-01-01: "now join the flip to the electron's half turn".
 * **`pass_exchanges`**: for a phase of which 143 close, the twelvefold of the pair is the pair exchanged; and the tree's half-turn `crossM` carries the one to the other.
 
 **2. An exchange is a half-turn, and its square is −1.**
-* **`exchange_squares`**: whatever matrix `A` carries a pair of two different phases to the pair exchanged, `A² = −det A`. So a turn of space (`det A = 1`) has the square `−1`, always, and a mirror (`det A = −1`) has `+1`.
+* **`exchange_squares`**: whatever matrix `A` carries a pair of two different phases to the pair exchanged, `A² = −det A`. So a turn of space (`det A = 1`) has the square `−1`, always. A matrix with `det A = −1` has `+1`; it moves space as the turn `iA` does, so it is no mirror (`number_moves_nothing`, `TwoPasses.lean`).
 * **`exchange_is_half_turn`**: such a turn is, in some frame, the turn of space by `180°`, `boost (iπ)`. So two passes are `360°`, and the spinor has the sign `−1`; four are `720°`, and it is back (`four_passes`).
 
 **3. Who needs it.**
@@ -23,7 +23,7 @@ Tom, 2027-01-01: "now join the flip to the electron's half turn".
 
 **What it teaches.** The half turn does not have to be put in beside the missing cell. A phase that a pass turns over can be brought back by two passes only if the thing that is turned gets the sign `−1`. So the electron needs `720°` because it misses, and light does not need it because it closes.
 
-**What does not come out.** That a pass is a turn of space and not a mirror is put in: with a mirror the sign is `+1`. So is the rule of two passes itself (`Twelve.lean`), and that the electron is the pair of a phase and its twelvefold, and that its loop is two passes long. A round of one colour, 143 cells, closes on the clock of 13, so this says nothing of the spin of a quark, which is a half as well. At a prime `p` in the place of 12 the exchange of `z` and `z^p` is what Frobenius does to the two characters of a supersingular curve (known, not proved here); 12 is not a prime, and no curve is given.
+**What does not come out.** Put in here: the rule of two passes (`Twelve.lean`), the determinant one, and that the electron is the pair of a phase and its twelvefold; `TwoPasses.lean` gets all three from one relation, and `NodePass.lean` has the reason: a pass is the mirror in time. That its loop is two passes long is put in and stays so. A round of one colour, 143 cells, closes on the clock of 13, so this says nothing of the spin of a quark, which is a half as well. At a prime `p` in the place of 12 the exchange of `z` and `z^p` is what Frobenius does to the two characters of a supersingular curve (known, not proved here); 12 is not a prime, and no curve is given.
 
 **Triviality check.** `exchange_squares` is that a two-by-two matrix without a diagonal squares to minus its determinant. The content is `sign_forced_iff`: that the sign is forced for the phases that miss, and for no others.
 -/
@@ -72,7 +72,7 @@ theorem exchange_shape {A : Matrix (Fin 2) (Fin 2) ℂ} {x y : ℂ} (hxy : x ≠
   · linear_combination a
   · linear_combination -b
 
-/-- **The square of an exchange is minus its determinant**: `−1` for a turn and `+1` for a mirror. -/
+/-- **The square of an exchange is minus its determinant**: `−1` for a turn, which has determinant one. -/
 theorem exchange_squares {A : Matrix (Fin 2) (Fin 2) ℂ} {x y : ℂ} (hxy : x ≠ y) (h : A * diagonal ![x, y] = diagonal ![y, x] * A) : A * A = (-A.det) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
   obtain ⟨a, b⟩ := exchange_shape hxy h
   have d : -A.det = A 0 1 * A 1 0 := by rw [det_fin_two, a, b]; ring

@@ -17243,6 +17243,8 @@ import Vendor.Whole.Jan01.LightVortex.Confinement
 import Vendor.Whole.Jan01.LightVortex.Slip
 import Vendor.Whole.Jan01.LightVortex.Twelve
 import Vendor.Whole.Jan01.LightVortex.FlipTurn
+import Vendor.Whole.Jan01.LightVortex.TwoPasses
+import Vendor.Whole.Jan01.LightVortex.NodePass
 import Vendor.Whole.Jan01.LightVortex.Axioms
 import Vendor.Whole.Jan01.ChowlaAll.Chowla
 import Vendor.Whole.Jan01.ChowlaMany.Many

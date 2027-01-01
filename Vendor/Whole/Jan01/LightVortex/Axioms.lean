@@ -31,6 +31,8 @@ import Vendor.Whole.Jan01.LightVortex.Confinement
 import Vendor.Whole.Jan01.LightVortex.Slip
 import Vendor.Whole.Jan01.LightVortex.Twelve
 import Vendor.Whole.Jan01.LightVortex.FlipTurn
+import Vendor.Whole.Jan01.LightVortex.TwoPasses
+import Vendor.Whole.Jan01.LightVortex.NodePass
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -316,3 +318,20 @@ import Vendor.Whole.Jan01.LightVortex.FlipTurn
 #print axioms RH.LightVortex.electron_forced
 #print axioms RH.LightVortex.round_of_two_passes
 #print axioms RH.LightVortex.scaled_flip
+#print axioms RH.LightVortex.pass_entry
+#print axioms RH.LightVortex.passes_are_components
+#print axioms RH.LightVortex.kept_or_exchanged
+#print axioms RH.LightVortex.two_passes_back
+#print axioms RH.LightVortex.electron_pair
+#print axioms RH.LightVortex.always_minus_one
+#print axioms RH.LightVortex.number_moves_nothing
+#print axioms RH.LightVortex.lightStep_pow
+#print axioms RH.LightVortex.stretch_is_pass
+#print axioms RH.LightVortex.mirror_is_half_turn
+#print axioms RH.LightVortex.prime_mirror
+#print axioms RH.LightVortex.every_node_twice
+#print axioms RH.LightVortex.node_phase
+#print axioms RH.LightVortex.node_is_twelvefold_iff
+#print axioms RH.LightVortex.pair_is_light_and_return
+#print axioms RH.LightVortex.steps_of_the_pair
+#print axioms RH.LightVortex.electron_is_trapped_light
