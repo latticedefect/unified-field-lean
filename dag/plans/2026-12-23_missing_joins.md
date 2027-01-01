@@ -20754,6 +20754,8 @@ Tom, 2027-01-01: "keep going, wire and connect more". Continues joins 853 and 85
 `RH.CurvatureGap.gap_ranges`; `RH.FrontPage.Open.Gap` (`Physics.lean`); `RH.HeckeHoles.kerrDelta`; joins 853 and 855.
 
 - **`vacuum_horizons`**: the vacuum of every step, mass `(q + 1)/4` and spin `√q/2`, has `kerrDelta = (r − q/2)(r − ½)`: horizons exactly `q/2` and `½`.
+  It is November's rung hole, joined by name, not a second copy: **`vacuum_is_rung_hole`** (`RH.Bootstrap.Kerr.rung_horizons`, `r₊ = q/2`, `r₋ = ½`;
+  ratio `q`, `RH.KerrDoubling.rung_horizon_ratio`).
 - **`wave_root_gln`**: on constantterm/gln every wave of the billiard is a root at every prime.
 - **`lattice_root_strong`**: the 4D `SU(N)` lattice is a strict root in every large volume at strong coupling (`SU(2)` to `11/25`, `SU(3)` below `9/40`,
   `SU(N ≥ 4)` below `N²/40`).

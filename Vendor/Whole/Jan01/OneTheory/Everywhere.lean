@@ -2,6 +2,7 @@ import Vendor.Whole.Jan01.OneTheory.DeltaRoot
 import Vendor.Whole.Dec29.GLnWaves.Join
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Physics
+import Vendor.Whole.Nov16.Bootstrap
 
 /-!
 # OneTheory.Everywhere: the one statement on every object of the tree, and the open gap as its last instance
@@ -10,7 +11,8 @@ The one statement: **every state above the vacuum is in the band** (`RH.PastExtr
 (`band_iff_link`). Where it stands:
 
 * **`vacuum_horizons`**: the vacuum of every step at `q`, the hole of mass `(q + 1)/4` and spin `√q/2`, has its horizons exactly at `q/2` and
-  `½`, ratio `q` (as `RH.SpinningTop.handle_is_kerr` and `RH.KerrDoubling`): the one state outside the band.
+  `½`, ratio `q`: the one state outside the band. It is the tree's rung hole of November, `RH.Bootstrap.Kerr.rung_horizons`, in the form of
+  `RH.HeckeHoles.kerrDelta` (**`vacuum_is_rung_hole`**), and the handle of `RH.SpinningTop.handle_is_kerr`.
 * Proved at every prime: the supersingular networks (`RH.PastExtremal.every_level_root`), every elliptic curve, strictly (`curve_strictRoot`).
 * **`wave_root_gln`**: on constantterm/gln, every wave of the billiard at every prime (`RH.GLnWaves.ramanujan_of_gln` through
   `RH.PastExtremal.rp_iff_root`); with `delta_strictRoot_gln`, `Δ` too.
@@ -37,6 +39,13 @@ theorem vacuum_horizons {q : ℝ} (hq : 0 ≤ q) (r : ℝ) :
     rw [div_pow, Real.sq_sqrt hq]
     ring
   rw [e, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+
+/-- **The vacuum's two horizons are the rung hole's**, `RH.Bootstrap.Kerr.rung_horizons`: `r₊ = q/2`, `r₋ = ½` (ratio `q`,
+`RH.KerrDoubling.rung_horizon_ratio`). -/
+theorem vacuum_is_rung_hole {q : ℝ} (hq : 1 < q) (r : ℝ) :
+    RH.HeckeHoles.kerrDelta ((q + 1) / 4) (√q / 2) r = 0 ↔
+      r = RH.KerrComplexTime.rp ((q + 1) / 4) (√q / 2) ∨ r = RH.KerrComplexTime.rm ((q + 1) / 4) (√q / 2) := by
+  rw [vacuum_horizons (by linarith), (RH.Bootstrap.Kerr.rung_horizons hq).1, (RH.Bootstrap.Kerr.rung_horizons hq).2]
 
 /-- **On constantterm/gln, every wave of the billiard is a root at every prime.** -/
 theorem wave_root_gln (hE : RH.GLnWaves.EigenformSource) (hC : RH.GLnWaves.MaassCoefficients) :
