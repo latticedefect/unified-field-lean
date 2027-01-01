@@ -31,7 +31,8 @@ CITED = [(G + 'PrimeSum', ['EN_continuousOn', 'primeSum_sub_EN_tendsto']),
          ('Dec31/DeepLine/TwistedPsi', ['avgPsiT_littleO_primitive']),
          ('Dec31/DeepLine/DeepEquiv', ['sharpEuler_iff_psiLittleO_primitive', 'deepRH_iff']),
          ('Dec31/DeepLine/AlmostDeep', ['deepRH_almost_every_primitive']),
-         ('Dec31/DeepLine/Moments', ['slow_variation', 'moment_one_le', 'psiLittleO_of_subGaussian', 'deepRH_of_subGaussian'])]
+         ('Dec31/DeepLine/Moments', ['slow_variation', 'moment_one_le', 'psiLittleO_of_subGaussian', 'deepRH_of_subGaussian']),
+         ('Dec31/DeepLine/CharJoin', ['tail_tendsto', 'deepRHChar_iff', 'deepRHChar_of_subGaussian'])]
 FILES = [W + f + '.lean' for f, _ in CITED]
 
 
@@ -105,7 +106,7 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
       <span class="mono">ψ₀(χ, x) = o(√x log x)</span> ({{deepRH_iff}}), and the tree proves it off a set of finite logarithmic measure ({{deepRH_almost_every_primitive}})
       and on average at every height ({{avgPsiT_littleO_primitive}}), from a truncated explicit formula proved here ({{explicitFormulaQuarter}}).</li>
   </ol>
-  <p class="note" style="margin-bottom:0">The mathematics is a classical consequence of RH and GRH. New here: twenty-six theorems in Lean on the standard axioms, the two open statements of the record
+  <p class="note" style="margin-bottom:0">The mathematics is a classical consequence of RH and GRH. New here: twenty-nine theorems in Lean on the standard axioms, the two open statements of the record
   right of the line closed, the line reduced to one condition, and the reading of the critical line as the phase boundary of the renormalised gas.</p>
   </div>
 </section>
@@ -226,6 +227,7 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
   ({{zeroCount_holds}}, {{recip_bound}}) give <span class="mono">‖ψ₀ + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))</span> ({{explicitFormulaQuarter}}). Stopping the contour at
   <span class="mono">¼</span> costs an <span class="mono">x^{1/4}</span> term, below every zero’s <span class="mono">√x</span>, and nothing in any conclusion.</p>
   <p>At every <span class="mono">x</span>: one exception keeps <span class="mono">|ψ₀|/√u</span> large on an interval of log-length <span class="mono">ε/√x</span>, because <span class="mono">ψ₀</span> moves slowly ({{slow_variation}}). The mean square allows <span class="mono">1/log² x</span> of exceptions; moments of order <span class="mono">2k</span>, <span class="mono">k = ⌊log X⌋</span>, over <span class="mono">[X, X²]</span> allow none if they are sub-Gaussian, <span class="mono">log X (Ck)^k</span>: then Conrad’s condition holds at every <span class="mono">x</span> ({{psiLittleO_of_subGaussian}}) and the Euler products converge on the whole line ({{deepRH_of_subGaussian}}). At <span class="mono">k = 1</span> the bound is Cramér’s ({{moment_one_le}}). That pairs of zeros fix all their moments, as for free fermions, is open.</p>
+  <p>The comparator’s deep RH for characters, the products over the primes converging at every point of the line, is exactly this condition ({{deepRHChar_iff}}), and so follows from the moments ({{deepRHChar_of_subGaussian}}). The two ways of cutting the product differ by the prime squares past <span class="mono">√x</span>, which add up to <span class="mono">½ log 2</span> for a real character at the centre ({{tail_tendsto}}): Conrad’s <span class="mono">√2</span>. At a zero on the line the products fall to <span class="mono">0</span>, at least as fast as <span class="mono">(log x)^{−m}</span>.</p>
 </section>
 
 <section id="read-s">

@@ -8885,3 +8885,13 @@ The search found the same gap four ways (the stopped hole's flow, Cramér's meas
 `(εk)^{2k}/√x` into them, too much, so Conrad's condition holds at every `x` and deep RH holds on the whole line (`psiLittleO_of_subGaussian`,
 `deepRH_of_subGaussian`, standard axioms). At `k = 1` the moment bound is proved (Cramér). The rest is that pairs of zeros determine all their moments, as for
 free fermions: the GUE picture, and CASCADE's thermal `allMoments` in Mostaque's repository, whose statement is the same shape for a thermal state. Open.
+
+### 10.542 The 31st: the comparator's deep RH is one condition per character
+
+Tom: "what does this wire onto and show", "Build the join". Join 753, `DeepLine/CharJoin.lean`.
+
+The comparator's deep RH for characters (`DRH_for_comparator`) is now exactly Conrad's condition for every primitive `χ ≠ 1` (`deepRHChar_iff`), zeros
+on the line included, and follows from the moments (`deepRHChar_of_subGaussian`). The two truncations of the Euler product differ by the prime squares past
+`√x`, whose sum tends to `½ log 2` for real characters at the centre: Conrad's `√2`, in Lean. At a zero on the line the products go to `0` because the
+zero's wave, integrated against the kernel it sits on, is exactly `m log log x`. With `RH.PrimonGas.deepRHZeta` for `ζ` right of the line, both of the
+comparator's deep statements are placed: one proved, one reduced to the moments.

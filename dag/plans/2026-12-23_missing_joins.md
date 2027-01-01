@@ -18897,3 +18897,30 @@ Tom, 2026-12-31: "do the two coupled rackets with all moments different".
 **What it teaches.** The second racket acts on the first as a rotor along the coupled axis, the gyrostat's term `λ s' L₃`, and shifts its stability. Past `λ s' > (p − r) s` the middle axis, the one the racket flips off, becomes linearly stable. Two rackets coupled strongly enough spin steadily about the axis neither can keep alone.
 
 **Not here.** Nonlinear stability (energy–Casimir: `F = H − (μ/2)|L|²`, `μ = r + λ s'/s`, definite exactly when `αβ < 0`); only the linear motion is proved. The general motion of two coupled rackets, not claimed integrable. The timing of the flip against the coupling.
+
+## 753. The comparator's deep RH is Conrad's condition, zeros included, and follows from the moments, 2026-12-31
+
+Tom, 2026-12-31: "what does this wire onto and show", "Build the join".
+
+**Lean.** `Vendor/Whole/Dec31/DeepLine/{CharJoin, ZeroAtLine}.lean`, `RH.DeepLine.CharJoin`, standard axioms (`PortAxioms.lean`).
+
+**Used by name.** `RH.DRHDoors.DeepRHChar` (the comparator's `DRH_for_comparator` word for word), `RH.ClockSum.clockSum`, `tendsto_prod_of_clockSum`,
+`prod_eq_exp`, `summable_rem` (Nov21); `RH.PrimonGas.primeSeriesRight`, `primeSum_sub_EN_tendsto` (Dec31); `RH.BlowupReader.Line.main_bound` (Nov16);
+`DeepEquiv.sharpEuler_iff_psiLittleO_primitive`, `EulerLog.eulerLog_eq`, `IntegralConv.window_step`, `explicitFormulaQuarter`, `grhChi`,
+`RH.PrimesInAP.one_le_order_of`; Mathlib's `primitiveCharacter`, `LFunction_changeLevel`.
+
+- `tail_tendsto`: the prime squares past the cutoff, `Σ_{√x < p ≤ x} χ(p)² p^{−1−2it}/2`, converge: to `0` for `χ²` non-principal (the prime series at `1 + 2it`),
+  to `0` for `χ²` principal and `t ≠ 0` (`E_N` and the oscillation bound), to `½ log 2` for `χ²` principal and `t = 0` (`∫ du/(u log u)` across `(√x, x]`): Conrad's `√2`.
+- `eulerNat_eq`, `summable_gE`, `clockSum_iff_sharpEuler`: the comparator's clock sum and DeepLine's Euler log differ by that tail and the absolutely convergent cubes.
+- `eulerProd_primitive_eq`, `LFunction_ne_zero_iff_primitive`: an imprimitive `χ` is its primitive character up to the finitely many factors at `p ∣ N`.
+- `offZeros_iff`: the comparator's statement where `L ≠ 0` ⟺ Conrad's condition for every primitive `χ ≠ 1` (`DeepRHPrimitiveChar`).
+- `ZeroAtLine.zInt_at_zero`, `re_eulerLog_tendsto_atBot`: at a zero `ρ₀ = ½ + it` of multiplicity `m`, its explicit-formula term is exactly
+  `m (log log B − log log A) + O(1/log A)` (`u^{ρ₀} u^{−s−1} = u^{−1}`), the other zeros converge, so `Re eulerLog ≤ C − m log log x` and the products tend to `0`.
+- `deepRHChar_iff`: `DeepRHChar ⟺ DeepRHPrimitiveChar`, zeros included. `deepRHChar_of_subGaussian`: `DRH_for_comparator` from `SubGaussianMoments`.
+- `deepRHPrimitive_iff`: DeepLine's `DeepRHPrimitive` is `DeepRHPrimitiveChar` and the `ζ` case `ψ(x) − x = o(√x log x)`, which the comparator's characters do not reach.
+
+**What it teaches.** The comparator's two deep forms are now both placed: the `ζ` form right of the line is a theorem (`RH.PrimonGas.deepRHZeta`), and the
+character form on the line is exactly Conrad's condition, one statement about `ψ₀` per character, which rests on the zeros' moments (join 730). At a zero on the
+line the product is not stuck: its logarithm falls like `−m log log x`, the zero's own wave integrated against the kernel it sits on.
+
+**Not here.** `SubGaussianMoments`; the `ζ` case on the line.

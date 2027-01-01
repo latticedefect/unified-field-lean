@@ -419,7 +419,9 @@ input is a truncated explicit formula proved here, `‖ψ₀(χ, x) + Σ_{|γ| �
 from the sharp truncated Perron formula (`perron_sharp`) and the contour at `Re s = ¼`. Conrad's condition for every `x` follows from sub-Gaussian
 moments of `ψ₀(χ, u)/√u` over `[X, X²]` at order `k = ⌊log X⌋` (`RH.DeepLine.Moments.psiLittleO_of_subGaussian`; the named `SubGaussianMoments`, proved at
 `k = 1` by Cramér's mean square): one exception would put `(εk)^{2k}/√x` into them. That the zeros' pairs fix all their moments (the GUE, free-fermion
-picture) is open.
+picture) is open. The comparator's deep RH for characters (`DRH_for_comparator`: the products over primes converge on the line, nonzero off
+the zeros) is exactly this condition for every primitive `χ ≠ 1` (`RH.DeepLine.CharJoin.deepRHChar_iff`); the two truncations differ by
+`Σ_{√x<p≤x} χ(p)² p^{−1−2it}/2 → ½ log 2` for real `χ` at the centre, Conrad's `√2`, and at a zero the products tend to `0`.
 
 ## Twin primes among polynomials over a finite field
 

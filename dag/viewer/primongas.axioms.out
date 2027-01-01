@@ -1,4 +1,5 @@
 -- module Vendor/Whole/Dec31/DeepLine/AlmostDeep.lean 11c9d94ba78a5f85
+-- module Vendor/Whole/Dec31/DeepLine/CharJoin.lean 6f6ccd1c45745da3
 -- module Vendor/Whole/Dec31/DeepLine/DeepEquiv.lean dea82e08c1e6e9a2
 -- module Vendor/Whole/Dec31/DeepLine/Moments.lean 01dcb4daec29a8b6
 -- module Vendor/Whole/Dec31/DeepLine/Perron.lean 48caa1e7e9172797
@@ -38,4 +39,7 @@
 'RH.DeepLine.Moments.moment_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeepLine.Moments.psiLittleO_of_subGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeepLine.Moments.deepRH_of_subGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 30124 MB, largest Lean process 11111 MB, 27 s compiling, done
+'RH.DeepLine.CharJoin.tail_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.CharJoin.deepRHChar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.CharJoin.deepRHChar_of_subGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28529 MB, largest Lean process 11193 MB, 20 s compiling, done
