@@ -27,6 +27,7 @@ import Vendor.Whole.Jan01.LightVortex.Wave
 import Vendor.Whole.Jan01.LightVortex.Leak
 import Vendor.Whole.Jan01.LightVortex.ThreeLeptons
 import Vendor.Whole.Jan01.LightVortex.WaveMasses
+import Vendor.Whole.Jan01.LightVortex.Confinement
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -267,3 +268,15 @@ import Vendor.Whole.Jan01.LightVortex.WaveMasses
 #print axioms RH.LightVortex.tau_from_two
 #print axioms RH.LightVortex.electron_closes
 #print axioms RH.LightVortex.koide_is_two
+#print axioms RH.LightVortex.third_is_frame
+#print axioms RH.LightVortex.same_levels_iff
+#print axioms RH.LightVortex.om_is_centre
+#print axioms RH.LightVortex.elec_is_centre
+#print axioms RH.LightVortex.elec_closes_iff
+#print axioms RH.LightVortex.elec_turns
+#print axioms RH.LightVortex.leptons_close
+#print axioms RH.LightVortex.carries_twisted
+#print axioms RH.LightVortex.steps_one
+#print axioms RH.LightVortex.confined_iff
+#print axioms RH.LightVortex.quark_power
+#print axioms RH.LightVortex.line_pays
