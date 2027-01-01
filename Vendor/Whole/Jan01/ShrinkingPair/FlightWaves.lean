@@ -15,7 +15,9 @@ Tom, 2027-01-01: "look at what we have in the tree the pshysics should show you 
 
 **Triviality check.** Each proof is short: momentum is conserved, `virial` is known, and the strain of a Kepler pair is `face_on` with Kepler's law put in. New is the join.
 
-**Not here.** That a detector feels the trace: it feels the part of the source across the line of sight with the trace taken out, and for more than two bodies nothing is proved about that part. The source formula is the one for slow bodies, put in and not derived (`PairWaves/Source.lean`), and before the end of a flight some body is faster than light (`leaves_newton`), so near the end it says what Newton's bodies would send and not what real ones do. The energy that the wave takes from the bodies.
+**Where the rest is.** A detector does not feel the trace. It feels the part of the source across the line of sight with the trace taken out; for any number of bodies seen from above that is `strain_is_holonomy` (`Holonomy.lean`). The source formula is the one for slow bodies and is put in here. For two bodies on Kepler's circle it is derived from Einstein's first-order equations in `PairWaves/Pair.lean` (`pair_quadrupole`, `formula_derived`), up to an error that goes to zero beside the wave as the orbit gets wide (`wide_pair`).
+
+**Not here.** That the part a detector feels passes every bound in a flight: `source_diverges` is about the trace. Before the end of a flight some body is faster than light (`leaves_newton`), so near the end the formula says what Newton's bodies would send and not what real ones do. The energy that the wave takes from the bodies.
 -/
 
 set_option autoImplicit false
