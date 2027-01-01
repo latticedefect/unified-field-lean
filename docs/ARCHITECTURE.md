@@ -222,7 +222,7 @@ The supersingular networks, the one statement for both targets, the quaternion w
 
 **Folders**
 - *Ramanujan at every level, from the Fermat tree.* Nov19: `FltRamanujan` · Dec14: `MixedEichlerShimura` · Dec23: `FltInputs`, `KroneckerFill` · Dec24: `HeckeMatchLevelOne` · Dec25: `KroneckerSupplied`
-- *the one statement, Serre's law, the networks themselves.* Dec14: `TreeTrapping`, `VertexWalks` · Dec25: `GrassmannLevels` · Dec26: `TwinNode` · Dec27: `PastExtremal` · Dec28: `SerreLaw` · Dec29: `RHPhysics`, `RicciMirror` · Dec30: `BrandtCommute`, `MeasurementFrobenius`, `ThesisCh5`
+- *the one statement, Serre's law, the networks themselves.* Dec14: `TreeTrapping`, `VertexWalks` · Dec25: `GrassmannLevels` · Dec26: `TwinNode` · Dec27: `PastExtremal` · Dec28: `SerreLaw` · Dec29: `RHPhysics`, `RicciMirror` · Dec30: `BrandtCommute`, `MeasurementFrobenius`, `ThesisCh5` · Dec31: `ThesisCh5` (chapter 5: the network's Dirac operator, `d*d = 3I − B₂(167)` from detailed balance, a KO-dimension-0 real triple with the first-order condition; the Hecke sector table `tr T_{2^k}`; the chirality amplitude `f_RR = (A_k − B_k)/2`; E₁₉₇ and 163; the network connected, 25 zero modes; the genus of X₀(p) by Riemann–Hurwitz and Theorem 1.6.L at 167 against 163; prime flip-orbits; Tom's chapter-5 Lean under his names)
 - *the quaternion walks.* Dec25: `EichlerHurwitz`, `EichlerLink`, `EichlerNew`, `EichlerTheta`, `HurwitzWalk`, `SpinCharacters` · Dec26: `EichlerW2` · Dec28: `HurwitzWeil` · Dec29: `WeilWired`
 - *the modular surface and open networks.* Dec30: `LatticeHP`, `OpenEnd`, `WaveSystem`
 
