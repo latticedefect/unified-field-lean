@@ -216,7 +216,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @primongas: Primon gas; Julia's gas; deep Riemann hypothesis; renormalised Euler product; Hagedorn counterterm; thermodynamic limit of the Euler product
 - plain: the gas with one species per prime; its partition function is ζ, and right of the critical line it has a limit once the density of species is subtracted
-- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas` `GasCharge` `neutral_gas` `counterterm_closed` `bare` `neutral_at_one` `fermions_named` `pair_gas` `two_gases` `hole_mass_gases` `crystal_gases` `mass_over_time` `spin_over_time` `colour_over_time` `charge_mean` `charge_dies` `golden_charge` `charge_washed_out` `counterterm_at_one` `wave_gas` `every_wave_gas` `wave_gas_HY` `glued_gas` `thetaA_bound` `seriesA_tendsto` `tendsto_primesBelow` `wave's gas` `Maass form Euler product` `Satake charges`
+- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas` `GasCharge` `neutral_gas` `counterterm_closed` `bare` `neutral_at_one` `fermions_named` `pair_gas` `two_gases` `hole_mass_gases` `crystal_gases` `mass_over_time` `spin_over_time` `colour_over_time` `charge_mean` `charge_dies` `golden_charge` `charge_washed_out` `counterterm_at_one` `wave_gas` `every_wave_gas` `wave_gas_HY` `glued_gas` `thetaA_bound` `seriesA_tendsto` `tendsto_primesBelow` `wave's gas` `Maass form Euler product` `Satake charges` `curve_gas` `charged_euler`
 - formulas: `primesBelow` `1 \+ \(p : ℂ\) \^ \(-s\)` `EN N s`
 - where: Dec31/PrimonGas, Jan01/GasCharge, Oct30/ZetaPoleDoor, Nov21/DrhChallenge, Nov12/PrimonGasLeeYang, Dec24/PrimeErrors, Nov16/BlowupReader
 
@@ -228,9 +228,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @deepcentre: Birch and Swinnerton-Dyer's product at the centre; Goldfeld's theorem; Kuo–Murty; deep RH at the centre of L(E, s); N_p/p ~ C (log x)^r
 - plain: how the number of points of a curve modulo each prime, multiplied up, grows with the primes, and why its power of log x is the rank
-- names: `DeepCentre` `deepRHCentre_iff` `deepRHCentre_exponent` `deepRHCentre_of_subGaussian` `explicitFormula_curve` `explicitFormula_input` `SymSquarePNT` `CurvePsiLittleO` `CurveSubGaussian` `cE` `SE` `DeepRHCentre` `centreProduct` `RampLaw` `cor:counts` `Goldfeld` `Kuo–Murty` `Mestre`
+- names: `DeepCentre` `deepRHCentre_iff` `deepRHCentre_exponent` `deepRHCentre_of_subGaussian` `explicitFormula_curve` `explicitFormula_input` `SymSquarePNT` `CurvePsiLittleO` `CurveSubGaussian` `cE` `SE` `DeepRHCentre` `centreProduct` `RampLaw` `cor:counts` `Goldfeld` `Kuo–Murty` `Mestre` `curve_gas` `curve_euler_right` `openai_euler_right` `curve_charges` `charged_euler` `curve's gas` `Euler product right of the centre`
 - formulas: `centreProduct` `curveC E n` `N_p/p`
-- where: Jan01/DeepCentre, Dec28/DensityFabric, Dec26/CurveExplicit, Dec24/DensityFunctional, Ports/OpenaiErh/OAI/NumberTheory/BSD/RADCOM/C09/Energy
+- where: Jan01/DeepCentre, Dec28/DensityFabric, Dec26/CurveExplicit, Dec24/DensityFunctional, Ports/OpenaiErh/OAI/NumberTheory/BSD/RADCOM/C09/Energy, Jan01/GasCharge
 
 ### @weilgap: Spectral gap of the Weil form; bottom of the Weil quadratic form over unit windows; coercivity; zeros as a uniqueness set; distinct zeros on the line
 - plain: the Weil form is a system in a box of size log x/2; it has a gap in every box and goes massless as the box grows

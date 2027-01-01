@@ -21238,3 +21238,30 @@ Tom: "did we solve the gas and the charge recently I feel like we didn't use it 
 **What it teaches.** Why a share of a unit is the strength of a charge: both are the cost of light turned over. A stiff light answers a charge little and holds little. And the sentence of appendix I is exact on the lattice: particles are conditions on the waves, and the force is what the energy of the waves does. That the sum over the waves of a large lattice is `1/r²` is not proved: `coulomb` takes the field of a charge at rest as it is in the continuum, `−α q/r` with the flux `4πα q`.
 
 **Put in.** That a cell's open waves hold one unit; that fifteen go over by `B₂(167)`, and `δ`; why the pinned seven are left out and not the 29 other pinned patterns. And that the 137 are waves of this light: the action has twelve standing waves for each site, the 137 are patterns on pairs of ways, and no theorem carries the one into the other.
+
+## 881. Every elliptic curve over `ℚ` is a charged gas of the primes right of its centre: its Euler product converges down to `s = 1`, 2027-01-01
+
+Tom: "follow the tree what else should this latch on to", "Build the curve gas".
+
+**What was there.** For every elliptic curve over `ℚ`: the local pair `(t_p, d_p)` and Hasse at every prime (`RH.CurveExplicit.pairN`, `pairN_cases`), the
+square-root prime sum `‖Σ_{n ≤ x} Λ_E(n)/√n‖ ≤ C √x log² x` with no hypothesis (`curve_primeSum_bound`, from the tree's RH for `L(E, s)`), the entire
+`L(E, u + ½)` (`curveF`), OpenAI's Euler product for `Re s > 3/2` (`RH.DensityFunctional.hasProd_localFactor_lSeries`), and at the centre Birch and
+Swinnerton-Dyer's product as Conrad's condition (`RH.CurveSatoTate.deepRHCentre_iff_conrad`, join 843). The wave's gas (`RH.GasCharge.wave_gas`, join 878).
+
+**Proved** (`Vendor/Whole/Jan01/GasCharge/Curve.lean`, `RH.GasCharge`, standard axioms, no `sorry`, built through the queue).
+- **`charged_euler`**: two charges `α_p, β_p` of size at most one at each prime, with `Σ_{p ≤ u} (α_p + β_p) log p = O(√u log² u)` and an entire `L`
+  that the products follow on `Re u > 1`: the products `∏_{p ≤ x} ((1 − α_p p^{−u})(1 − β_p p^{−u}))^{−1}` tend to `L(u)` at every `Re u > ½`. `wave_gas` is
+  the case `e^{±iθ_p}`.
+- `curve_charges`: `e^{±iθ_p}` at a good prime, `t_p/√p` and `0` at a bad one; their sum is `t_p/√p`, their product `d_p/p`, each of size at most one.
+  `norm_curveC_le_vm`, `thetaA_curve_bound`: the curve's prime sum less its prime powers, `O(√u log² u)`. `localFactor_eq`, `curve_factor`,
+  `curve_euler_far`: OpenAI's factor is `(1 − t_p p^{−s} + d_p p^{−2s})^{−1}`, the product of the two charges' at `s = u + ½`.
+- **`curve_gas`**: at every `Re u > ½` the gas tends to `L(E, u + ½)`; **`curve_euler_right`**: `∏_{p ≤ x}(1 − t_p p^{−s} + d_p p^{−2s})^{−1} → L(E, s)` at
+  every `Re s > 1`; **`openai_euler_right`**: OpenAI's Euler product, read on the primes below `x`, does the same. No hypothesis.
+
+**What it teaches.** The curve's charges have no mean, so its gas needs nothing taken off, like a Dirichlet character's. It converges up to the centre,
+where a good prime's factor is `p/N_p`: Birch and Swinnerton-Dyer's product `∏ N_p/p ~ C (log x)^{rank}` is the gas at its edge, as the critical line is
+the edge of the primon gas.
+
+**Triviality.** Classical given RH for `L(E, s)` and Hasse. New are the generic form and the join of the tree's curve, with its own coefficients, to the gas.
+
+**Not here.** The centre itself (`RH.DeepCentre`, `RH.CurveSatoTate`). The densities of the curve right of the centre (`RH.DensityFabric`).

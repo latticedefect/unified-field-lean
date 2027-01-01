@@ -172,6 +172,13 @@ for every curve equidistributes the Frobenius phases in log windows for Haar mea
 `deepRHCentre_iff_conrad`, join 843); it follows from the curve's moments (`deepRHCentre_of_subGaussian`). OpenAI's proof
 has the smoothed form: the triangular count has the rank as its `T²/2` coefficient (`RampLaw`, their Corollary `cor:counts`).
 
+Right of the centre nothing has to be taken off. Every elliptic curve over ℚ is a charged gas of the primes: at a good prime its two
+charges are `e^{±iθ_p}`, `t_p = 2√p cos θ_p` (Hasse), at a bad one `t_p/√p` and `0`, and the Euler product
+`∏_{p ≤ x}(1 − t_p p^{−s} + d_p p^{−2s})^{−1}` tends to `L(E, s)` at every `Re s > 1` (`RH.GasCharge.curve_gas`, `curve_euler_right`,
+2027-01-01, `Vendor/Whole/Jan01/GasCharge/Curve.lean`, join 881), from the curve's square-root prime sum (`curve_primeSum_bound`). OpenAI's
+Euler product, stated for `Re s > 3/2`, converges down to the centre (`openai_euler_right`). At a good prime the factor at `s = 1` is
+`p/N_p`, so Birch and Swinnerton-Dyer's product is the curve's gas at its centre, the edge of the region where the gas has a limit.
+
 **Mertens' theorems.** The PrimeNumberTheorem+ port gave Mertens' first theorem in von Mangoldt form (`Mertens.E1Lambda.ge`, `le`).
 From it: the prime form `|Σ_{p ≤ t} log p/p − log t| ≤ C` (`RH.MertensProd.S_sub_log_le`, the prime powers bounded through
 `vonMangoldt_regroup_vendored`), Abel's summation `Σ_{p ≤ x} 1/p = S(x)/log x + ∫ S(t)/(t log² t) dt` (`recipSum_eq`), the second

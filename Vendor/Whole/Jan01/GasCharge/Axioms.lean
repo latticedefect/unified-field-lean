@@ -2,6 +2,7 @@ import Vendor.Whole.Jan01.GasCharge.Pair
 import Vendor.Whole.Jan01.GasCharge.Corners
 import Vendor.Whole.Jan01.GasCharge.WarmCharge
 import Vendor.Whole.Jan01.GasCharge.Wave
+import Vendor.Whole.Jan01.GasCharge.Curve
 
 #print axioms RH.GasCharge.counterterm_closed
 #print axioms RH.GasCharge.neutral_gas
@@ -37,3 +38,11 @@ import Vendor.Whole.Jan01.GasCharge.Wave
 #print axioms RH.GasCharge.wave_potential
 #print axioms RH.GasCharge.every_wave_gas
 #print axioms RH.GasCharge.glued_gas
+#print axioms RH.GasCharge.charged_euler
+#print axioms RH.GasCharge.curve_charges
+#print axioms RH.GasCharge.thetaA_curve_bound
+#print axioms RH.GasCharge.localFactor_eq
+#print axioms RH.GasCharge.curve_euler_far
+#print axioms RH.GasCharge.curve_gas
+#print axioms RH.GasCharge.curve_euler_right
+#print axioms RH.GasCharge.openai_euler_right
