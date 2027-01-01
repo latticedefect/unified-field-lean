@@ -17847,3 +17847,27 @@ Tom: "push it conitnue". Folder `Dec31/VarietyZeros/` (`Statement`, `Zeros`), `R
 **Triviality.** The line is theirs; what is proved is that nothing is lost in passing to `L`.
 
 **Not here.** That the tree's `curveL` is the case of an elliptic curve in degree 1: their schemes are functors of points, and no elliptic curve is written as one. The count of points on a singular fibre, whose extra factor `∏ (1 − p^{−s})` stays as in the open list.
+## 694. The holes of a cycle of the billiard lie over the primes its quadratic form represents, 2026-12-31
+
+Tom, 2026-12-31: "do the cycles".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/CycleHoles.lean`, 9 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `integer_epoch_curve` (§623), `RH.FreyCollapse.frey_localPolynomial`, `freyC`. Read, not imported: `RH.EraKnot` (a cycle is a hyperbolic matrix of whole numbers), `RH.DedekindSum.ghys_length` (`a + d = λ + 1/λ`, length `2 log λ`), `RH.GhysLink.ghys`.
+
+**The argument.**
+- **`epoch_handle_dvr`**, **`epoch_node_dvr`**: over every discrete valuation ring `R` of odd residue characteristic, for `u ∈ R`:
+  - where `1 + u` is in the maximal ideal, the epoch curve `y² = x(x − 1)(x + u)` has a split node, `localPolynomial = 1 − X`: a handle;
+  - where `u` is, it is `1 − X` or `1 + X` as `−1` is a square in the residue field or not.
+  This is §626's `epoch_ap` for the localisation of any number field at any odd prime, so for the quadratic fields of the cycles.
+- `fixed_root`: the Kasner parameter of a cycle `M = (a b; c d)` is a root of `F_M(x, y) = c x² + (d − a) x y − b y²`, of discriminant `(a + d)² − 4 det M` (`cycForm_disc`).
+- **`hole_divides_form`**: where `1 + u` is in the maximal ideal, so is `F_M(1, −1) = a − b + c − d`, which is `c · N(1 + u)`.
+- **`cycForm_conj`**, **`conj_root`**: the next epochs are `u' = g⁻¹ u` for the partial words `g`. Each is a root of the form of `adj(g) M g`, and that form at `(1, −1)` is `F_M(g (1, −1))`.
+- **`cycle_holes`**: so at every epoch of the cycle, every hole lies over a prime dividing a value of the single form `F_M`.
+
+**Checked in Sage.** The one-era cycles `M = (n 1; 1 0)`, `u = (n + √(n² + 4))/2`, have `N(1 + u) = n = F_M(1, −1)` (`one_era`). The epoch curve over `ℚ(u)` is split multiplicative at every prime of `1 + u`, for `n = 3, 5, 7, 15, 21`.
+
+**What it teaches.** A cycle carries one binary quadratic form, the same at each of its epochs up to equivalence. The holes it opens, the Kerr holes of the primes (§643), lie over the primes that form represents. Cycles of the billiard, classes of binary quadratic forms, which are the ideal classes of `ℚ(√D)` by Gauss, and the holes of the primes are one bookkeeping.
+
+**Not here.** The converse, that every prime the form represents gives a hole, which needs the primes of `ℚ(√D)`. Which primes the cycle's length `2 log λ` selects.
+- **Second batch** (`ThesisCh5/Wires2.lean`, `ThesisCh6/Wires2.lean`, standard axioms): the network as the 2-isogeny graph with Φ₂'s factorisation and its shape (chiral pairs, detailed balance, Aut weights, Frobenius); Fricke and the Atkin–Lehner table; the Hecke algebra at 167; the Bass–Hashimoto pencil and Serre's averaged law; ch. 6's golden pair and `b = 7`, route two to the digits, the Weyl–Ricci values with `a₁₁ = 0`, the golden norms, the lepton levels.

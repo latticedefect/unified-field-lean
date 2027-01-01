@@ -10,6 +10,7 @@ import Vendor.Whole.Dec31.SpinningTop.TwoAdicRest
 import Vendor.Whole.Dec31.SpinningTop.RootTwo
 import Vendor.Whole.Dec31.SpinningTop.RootTwoAdd
 import Vendor.Whole.Dec31.SpinningTop.TwinRule
+import Vendor.Whole.Dec31.SpinningTop.CycleHoles
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -138,3 +139,12 @@ import Vendor.Whole.Dec31.SpinningTop.TwinRule
 #print axioms RH.SpinningTop.moebius_eq_rank
 #print axioms RH.SpinningTop.twinParityZ_iff_rank_parity
 #print axioms RH.SpinningTop.twin_twist_chi
+#print axioms RH.SpinningTop.epoch_handle_dvr
+#print axioms RH.SpinningTop.epoch_node_dvr
+#print axioms RH.SpinningTop.fixed_root
+#print axioms RH.SpinningTop.cycForm_disc
+#print axioms RH.SpinningTop.cycForm_conj
+#print axioms RH.SpinningTop.conj_root
+#print axioms RH.SpinningTop.hole_divides_form
+#print axioms RH.SpinningTop.cycle_holes
+#print axioms RH.SpinningTop.one_era
