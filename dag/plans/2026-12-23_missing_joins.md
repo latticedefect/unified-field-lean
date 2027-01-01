@@ -18648,3 +18648,20 @@ Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRi
 **Triviality.** The upper bound is `Fw.later` with the ripples left in. The lower bound and the earlier times are new.
 
 **Not here: the rate of light for the quantum states.** `forced_le` does not carry over as it stands. By an argument on paper, not in Lean, bounded energy is not enough: a part of the state of vanishing weight can hold a finite energy far from the solution, as motion, where the fields do not see it. A condition that keeps the energy near is needed, such as a bounded norm of `H` on the states. Then: the operator of the vertical field `iχ`, the virial law of `z − w(t, θ_j)`, slow curves with the whole energy, and the limit. `XF_kinetic`, `energy_far` and `steps_near` are there for it.
+## 738. Two tops with unequal moments, coupled spin to spin: the racket's flip reverses the coupling, 2026-12-31
+
+Tom, 2026-12-31: "do the tops with unequal moments".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/UnequalTops.lean`, 7 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `Motion`, `half_period` (read), `rotX`, `rotY`, `rot_unique`, `const_of_deriv_zero` (§727).
+
+**The argument.** Two tops with inverse moments `p, q, r` and `p', q', r'`, coupled by `λ L₃ M₃`, in angular momentum: `L̇₁ = (r − q) L₂ L₃ + λ M₃ L₂`, `L̇₂ = (p − r) L₃ L₁ − λ M₃ L₁`, `L̇₃ = (q − p) L₁ L₂`, and the same for `M` with `λ L₃` (`CoupledU`).
+- **Euler's equations.** At `λ = 0`, with `L = (a x, b y, c z)`, these are the tree's `Motion` of both tops (`free_is_motion`).
+- **Conservation.** The energy `½ Σ I⁻¹ L² + λ L₃ M₃` (`energy_const`) and the size of each spin (`casimir_const`).
+- **Symmetries.** The second top's half-turn about the third axis takes motions to motions (`halfTurn_second`). The first top's half-turn about its first axis, `(L₁, −L₂, −L₃)`, takes a motion with coupling `λ` to one with `−λ` (`flip_reverses_coupling`). That half-turn is the racket's flip (`half_period`).
+- **Symmetric about the coupled axis** (`p = q`, `p' = q'`): the third spins are constant and each top turns at its own precession rate plus the coupling, `(r − p) L₃ + λ M₃`, the only motion (`axisym_unique`). The controlled half-turn holds exactly at any moments (`axisym_controlled_halfTurn`): the precession is a common turn of both branches.
+
+**What it teaches.** Unequal moments keep the controlled half-turn for tops symmetric about the coupled axis: their precession only adds a turn that is the same in both branches, a free gate. When the first top is a racket, its own flip reverses its third spin and so the sign of the coupling: the racket's flip is the control, which the racket applies to itself once each half period.
+
+**Not here.** A closed form for two coupled rackets with all moments different (only conservation and the symmetries are proved). The timing of the flip against the coupling's quarter period.
