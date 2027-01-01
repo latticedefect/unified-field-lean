@@ -6,6 +6,7 @@ import Vendor.Whole.Dec31.SpinningTop.BounceHoles
 import Vendor.Whole.Dec31.SpinningTop.EraEnd
 import Vendor.Whole.Dec31.SpinningTop.OddCusps
 import Vendor.Whole.Dec31.SpinningTop.TwoAdic
+import Vendor.Whole.Dec31.SpinningTop.TwoAdicRest
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -86,3 +87,15 @@ import Vendor.Whole.Dec31.SpinningTop.TwoAdic
 #print axioms RH.SpinningTop.two_additive
 #print axioms RH.SpinningTop.two_odd
 #print axioms RH.SpinningTop.two_P_even
+#print axioms RH.SpinningTop.kraus_c₆
+#print axioms RH.SpinningTop.c4_ne_four
+#print axioms RH.SpinningTop.econ_kraus
+#print axioms RH.SpinningTop.econ_c4_64
+#print axioms RH.SpinningTop.redPair_twoGood'
+#print axioms RH.SpinningTop.redPair_twoNode'
+#print axioms RH.SpinningTop.two_P_16
+#print axioms RH.SpinningTop.two_Q_odd
+#print axioms RH.SpinningTop.two_Q_two
+#print axioms RH.SpinningTop.two_Q_even_add
+#print axioms RH.SpinningTop.semistable_Q
+#print axioms RH.SpinningTop.two_Q_semistable

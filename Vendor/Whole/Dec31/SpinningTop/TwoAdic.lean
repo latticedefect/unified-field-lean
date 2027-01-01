@@ -17,7 +17,7 @@ for `P, Q` odd it depends only on `v = v₂(P + Q)`: additive for `v ≤ 3`, goo
   - `v ≤ 3`: in units of `Q` the curve is the Frey curve of `Q² + PQ` with `Δ = 2^{4+2v}·(odd)`, `4 + 2v < 12`, so that model is minimal (`economical_of_Δ_lt`) and `Δ ≡ c₄ ≡ 0`: additive, `a₂ = 0`.
 * **`two_P_even`**: for `P` even with `v₂(P) ≤ 3`, the same model has `Δ = 2^{4+2v₂(P)}·(odd)`: additive, `a₂ = 0`.
 
-**Not here.** `P` divisible by `16`, and `Q` even. For those Sage's rule above is a computation.
+**Not here.** `P` divisible by `16`, and `Q` even, are `TwoAdicRest.lean`.
 -/
 
 set_option autoImplicit false

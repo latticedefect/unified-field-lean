@@ -17382,3 +17382,30 @@ Tom, 2026-12-31: "join it to the triality and spectral triple".
 **Computed, no Lean.** Triality fixes exactly 12 roots (`A₂ ⊕ A₂`) and has 76 orbits of size 3 on the other 228. It does not keep the charges of the tree's colour `A₂⁴` (`RH.ColourGlue.slot`): a different copy.
 
 **Not here.** `C¹⁰` on these same planes (other coordinates); the map carrying triality's `A₂⁴` onto the colour `A₂⁴`. The spectral triple: Connes' triple of the Standard Model is not in the tree; `RH.Horn.SpectralTriple` is a Laplacian spectrum on a compact orbifold, and no join to it was found.
+## 666. The epoch curve at `2`, every remaining case: `16 ∣ P`, and `Q` even, 2026-12-31
+
+Tom, 2026-12-31: "Yes, prove them".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/TwoAdicRest.lean`, 12 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Found first (Sage).** In every additive case the obvious Frey-type model is already minimal: its `c₄`, `c₆`, `Δ` valuations are those of Sage's `local_minimal_model(2)`. So the work is to prove minimality.
+
+**Minimality at `2`.**
+- `economical_of_Δ_lt` (§657): `Δ = 2^k·unit`, `k < 12`.
+- **`econ_c4_64`**: `c₄ = 64·unit`. A smaller model would have `c₄ ≡ 4 (mod 8)`. No integral model does (**`c4_ne_four`**), since `c₄ ≡ (a₁² + 4a₂)² (mod 8)`, which is `0` or `1`.
+- **`econ_kraus`**: `c₄ = 16·unit` and `c₆ = 64γ`, `γ ≡ 1 (mod 4)`. A smaller model would have `c₄` a unit, so `c₆ ≡ −a₁⁶ ≡ 3 (mod 4)` (**`kraus_c₆`**), while its `c₆` would be `γ` times a sixth power of a unit, `≡ 1`.
+
+**The cases.**
+- **`two_P_16`**: `Q` odd, `16 ∣ P`: the Frey model of `Q² + PQ` satisfies `econ_kraus`; additive.
+- With `Q = 2^v Q'`, `Q'` odd (so `P` odd), the rescaled model `freyAB(2^{2m} Q'², P Q' 2^{2m}/2^v)` (`iso_rescaled`):
+  - **`two_Q_odd`**: `v` odd, `econ_c4_64`; additive.
+  - **`two_Q_two`**: `v = 2`, `Δ = 2⁸·unit`; additive.
+  - **`two_Q_even_add`**: `v ≥ 4` even, `PQ' ≡ 3 (mod 4)`, `econ_kraus`; additive.
+- **`two_Q_semistable`**: `v = 2j + 4`, `PQ' = 4t + 1`. With `x = (2σ)² X`, `y = (2σ)³ Y + (2σ)² σ X`, `σ = 1/(2^{j+2} Q')`, the curve is `Y² + XY = X³ + (t − 2^{2j+2} Q'²) X² − 2^{2j} P Q'³ X`, with `c₄` odd (`semistable_Q`).
+  - `j = 0`: it reduces to `Y² + XY = X³ + tX² + X`, good: `a₂ = −1` (`t` even, four points) or `1` (`t` odd, two points, `twoGood'`).
+  - `j ≥ 1`: it reduces to `Y² + XY = X³ + tX²`, a node: split, `a₂ = 1`, for `t` even; non-split, `a₂ = −1`, for `t` odd (tangents `X² + X + 1`, `twoNode'`).
+- Spot-checked against Sage on eleven pairs, among them `(9, 16)`: `−1`; `(13, 64)`: `−1`; `(17, 48)`: `0`.
+
+**What it teaches.** With §650, §657 and §628, every prime of every epoch's curve now has its Euler factor in Lean. At `2` the rule is Frey's in disguise: semistable exactly when two of the roots `0, 1, −u` are `2`-adically close and the third sits at `−1 (mod 4)` from them. For `P, Q` odd these are `1` and `−u`; for `Q` even they are `0` and `1` after the rescaling, with `PQ' ≡ 1 (mod 4)`.
+
+**Not here.** The local root number at `2` (`w₂E`), which stays PARI's table in `EpochRootSign`.
