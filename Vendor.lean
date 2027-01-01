@@ -17207,3 +17207,4 @@ import Vendor.Whole.Jan01.CurveSatoTate.Curves
 import Vendor.Whole.Jan01.IslandJoins.GoldenEnds
 import Vendor.Whole.Jan01.IslandJoins.EchoFactor
 import Vendor.Whole.Jan01.IslandJoins.Axioms
+import Vendor.Whole.Jan01.OneTheory.Theory

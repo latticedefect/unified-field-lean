@@ -20592,3 +20592,23 @@ equation of `χ₅` as a theorem (here both sides are values). `EnergyTime`, `Va
 **What it teaches.** One transform gives both laws: `−1` with the form of what shares, `+1` with the total of what excludes. Where the hole turns faster than the wave (`ω < mΩ`) light is amplified (`RH.KerrSuperradiance`), and these only fill more than half (`more_than_half`).
 
 **Not here.** The electron: its mass and its charge are not in it; how the spinor of the whole metric comes down to one null coordinate; the part scattered back. That the number found is the share of the negative frequencies is the definition (the filled sea of `electron_is_anti`), not derived from a field operator.
+## 851. One theory, as one Lean proposition: number theory, physics and the bridges, proved with no hypothesis, 2027-01-01
+
+Tom, 2027-01-01: "can you keep going please there is way moer to do, golf wire and conntect find the elegance".
+
+**Lean.** `Vendor/Whole/Jan01/OneTheory/Theory.lean`, `RH.OneTheory`: `Numbers`, `Bridges`, `Accepted`, `Theory`, and **`theory : Theory`**, whose axioms a
+`#guard_msgs` fixes as `propext`, `Classical.choice`, `Quot.sound`. `lake build` inside `scripts/memguard.sh` (51,593 jobs, 85 s for the file).
+
+**What it is.** The statement the project was started for (CLAUDE.md: "a unified field theory for both number theory and physics, in kernel-checked Lean
+4"), as a structure with one proof. `Physics.lean` is one of its four parts. Every field is `type_of% @X` of a theorem `X` of the tree and its proof is
+`@X`, so the page adds no mathematics: what it adds is that the bridges are stated in one place beside what they join, and that one `#print axioms`
+covers all of it. The bridges are the fourteen theorems of the tree, found by the audit and the README's list A–E, in which an object of number theory
+is an object of physics with no hypothesis; what rests on accepted Lean not compiled here is a separate part, `Accepted`, as implications.
+
+**The picture it draws** (the module docstring): a prime `p` is a return of length `log p`, the closed orbit of the scaling flow, the period of an echo
+(summed by the Euler factor of `p`), a fold of the billiard's table; its Frobenius is an `SU(2)` link, whose prime samples are the one-link lattice law
+(for every curve, `curve_wilson`; for the Hurwitz walk, the Hecke eigenvalues of level `2`); the handle of a moving body at `p` is the Kerr hole of `p`;
+Ramanujan's bound and the mass gap are one spectral condition.
+
+**Not here.** A new theorem. The open inputs of the two targets (the gap at weak coupling and its transport; Root II at a fixed `ħ`) stay in
+`RH.FrontPage.Open`. The Weil conjectures are not in `Numbers`: AxiomWeil's cone and grh-compact's still clash at the root (join 375).
