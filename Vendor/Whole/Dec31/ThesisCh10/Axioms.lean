@@ -89,3 +89,4 @@ import Vendor.Whole.Dec31.ThesisCh10.Spacetime
 #print axioms RH.ThesisCh10.Spacetime.cubic4_rate
 #print axioms RH.ThesisCh10.Spacetime.cubic4_limit
 #print axioms RH.ThesisCh10.Spacetime.lattice_lagrangian
+#print axioms RH.DiracTwistor.maxwell_iff

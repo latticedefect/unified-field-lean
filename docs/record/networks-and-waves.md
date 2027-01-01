@@ -603,3 +603,15 @@ In Lean: `hop_eq_inv_hecke`, `offShell_slope_is_hessian`, `condenses_iff_horizon
 ## Thesis chapter 5 laid out by what it needs (join 551, 2026-12-30)
 
 The hopping algebra of chapter 5 is in `ThesisCh5/Hop.lean`, 0.4 GB of compiled imports. The photon-first statement now holds for every Ramanujan half-step family (`ThesisCh5/Family.lean`, through join 536's `eigen_sq_le`): the 167 network is one instance, and the families of `ramanujan_every_level` give it at every prime level (`ThesisCh5/EveryLevel.lean`). The Serre chain is imported only by the two theorems that use Serre's law, and `adsDim` moved to `ThesisCh9/AdsDim.lean`, so Readings no longer loads it (9.2 GB to 6.0 GB).
+
+## Thesis chapter 10 (September text): one maximum, an exact integral, the lattice Lagrangian in four dimensions (join 781, 2027-01-01)
+
+`Vendor/Whole/Dec31/ThesisCh10/` (`Colour`, `Clifford`, `Ihara`, `Action`, `Continuum`, `Spacetime`, with `Axioms`; 82 theorems printed, standard axioms). Work list `dag/plans/2027-01-01_thesis_ch10_lean_todo.md`: 161 items, 95 done, 14 corrections. Page: [thesis10.html](https://latticedefect.github.io/unified-field-lean/thesis10.html#sept).
+
+- **The action.** `Γ(z) = −z + log det(z − B₂(167)) + 122 log z` has `zΓ′(z) = −z + 137 + Σλ/(z − λ)` (`saddle_identity`, `saddle_iff`): its balance is chapter 6's Banach equation and `122 = 137 − H(167)` is forced. Since every eigenvalue is at most 3, `Γ′` is strictly decreasing on `z > 3`, so there is exactly one balance there, in `[137.0315, 137.0322]` (`saddle_exists_unique`). `∫₀^∞ z¹²² e^{−z} det(z − B) dz = 122! · 49236337454724545874032077556403` (`gamma_integral`).
+- **Ihara.** `det(1 − tB + 2t²) = t¹⁵ det((t⁻¹ + 2t) − B)` (`bass_change`, the same identity as join 761's `network_det`); `|λ| ≤ 2√q` puts both zeros of `1 − λt + qt²` on `|t|² = 1/q` (`ramanujan_circle`); the two non-backtracking counts agree only at the first step (`two_counts`).
+- **The colours.** The chapter's `R/G/B_c` is `{0,2,3,5,7,12,14}`, `{1,4,6,9,11,13}`, `{8,10}`; with the non-backtracking walks, every number of §10.1.6 and §10.4.2 is a theorem (`coarsened_invariants`, `M3_eq`, `commutator_norms`, `only_green_commutes`).
+- **The lattice Lagrangian.** On the FCC neighbours the scalar symbol is `|k|²` up to `a²|k|⁴/8` and the cubic vertex is the Gram numerator up to `O(a²)` (`Continuum.symbol_rate`, `cubic_rate`). The twelve neighbours are the time slice of the 24 ways `±e_μ ± e_ν` (`Spacetime.fcc_is_space`); on those `Σ(k·v)⁴ = 12|k|⁴` exactly (`ways_four`), so the first artifact `a²|k|⁴/12` is rotation invariant in four dimensions. `lattice_lagrangian`: the symbol, the cubic vertex and Maxwell's energy (`RH.ThesisDirac.triangles_are_maxwell`) on one lattice; Maxwell's equations are `RH.DiracTwistor.maxwell_iff`, Dirac's operator with the network at each site `RH.ThesisDirac.oneWilson`.
+
+**Open.** The Lorentzian continuation (the ways are Euclidean); the network as the lattice rather than at each site; the Lie closures and the colour quartet (Sage only).
+
