@@ -638,3 +638,9 @@ Mathlib at the version used here had none of these.
 Three of OpenAI's comparator statements are theorems here, word for word: the Riemann hypothesis for the `L`-function of every elliptic
 curve over `ℚ` (`RH.ChallengeJoins.riemann_hypothesis`), no Landau–Siegel zero (`exists_absolute_real_zero_gap`), and no Dirichlet zero
 right of `7/8` (`LFunction_ne_zero_of_seven_eighths_lt_re`). Each is a corollary of the tree's BSD cone or GRH.
+
+## Strong BSD over number fields, named (1 January, join 921)
+
+OpenAI's strong Birch and Swinnerton-Dyer statement for every abelian variety over every number field is named on the tree's own
+abelian varieties (`RH.NumberFieldBSD.NumberFieldBSDStatement`); from it, `ord_{s=1} L(A, s) = rank A(K)`, Ш finite, and
+`L(A, 1) ≠ 0` exactly when the rank is `0`. The bridge to the tree's elliptic curves over `ℚ` is open.

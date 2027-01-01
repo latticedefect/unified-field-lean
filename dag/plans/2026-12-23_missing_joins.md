@@ -22275,3 +22275,10 @@ the `C₄` curve, "2-isogenous at equal `s`" and "`j_C4(s) = j_BV((s − 9)/(s �
 **Not here.** That the maps are group homomorphisms; the sunrise integral as an elliptic dilogarithm on `E_t`; Laporta's constants
 as periods and L-values of `f = (η₁η₂η₃η₆)²` (the October numerics). The extremal-Kerr ISCO product `(r² − 6Mr − 3M²)² − 64M³r =
 (r − M)³(r − 9M)` factors like `Δ`; nothing joins them.
+
+## 921. OpenAI's strong BSD for every abelian variety over every number field, named on the tree's abelian varieties, 2027-01-01
+
+Tom, 1 January: "keep mining", "Commit, then bridge". `Vendor/Whole/Jan01/NumberFieldBSD/{Statement, Uses}.lean`. OpenAI's `ComparatorChallenges/NumberFieldBSD.lean` (solution `OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer`).
+
+**Named.** `RH.NumberFieldBSD.NumberFieldBSDStatement`: for every abelian variety `A` over every number field `K`, `A(K)` finitely generated, every Ш finite, arithmetic data and a Hasse–Weil `L` exist, `ord_{s=1} L = rank A(K)` and `L^{(r)}(1)/r!` is the BSD quotient of every choice of data. Their lines 1–154 (`Points`, `IsAV`, the Euler product, the Tate module) are word for word the tree's `BSDSpec.Abelian.StatementsAbelianEuler` (ERH port, used by `Dec27/GLnPolarized`, `Dec28/WeilDischarge`) and are imported; lines 155–636 copied word for word in their namespaces. **Proved from it.** `mordellWeil`, `sha_finite`, `rank_eq_order`, `leading_eq`, `L_one_ne_zero_iff` (`L(A, 1) ≠ 0 ↔ rank A(K) = 0`). **Not here.** The bridge from a `WeierstrassCurve` over ℚ to `Points ℚ`, which would identify this with `weakBSD_rat` and `RH.StrongBSD.StrongBSD`.
+
