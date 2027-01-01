@@ -22,3 +22,5 @@ import Vendor.Whole.Jan01.OneTheory.Theory
 #print axioms RH.OneTheory.open_gap_iff
 #print axioms RH.OneTheory.everywhere
 #print axioms RH.OneTheory.vacuum_is_rung_hole
+#print axioms RH.OneTheory.root_iff_local_rh
+#print axioms RH.OneTheory.curve_local_rh

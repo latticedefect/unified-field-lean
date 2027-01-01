@@ -55,6 +55,7 @@ import Vendor.Whole.Jan01.InterferenceStitch.Frobenius
 import Vendor.Whole.Jan01.InterferenceStitch.Returns
 import Vendor.Whole.Jan01.HoleSheet.Sheet
 import Vendor.Whole.Jan01.PlaneSeven.Joins
+import Vendor.Whole.Jan01.OneTheory.LocalRH
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -161,6 +162,8 @@ structure Numbers : Prop where
   cavity : type_of% @RH.CavityPrimes.cavity_primes
   /-- At every prime level the mass of the supersingular network divides its spanning trees. -/
   trees : type_of% @RH.NetworkTrees.trees_every_level
+  /-- The local Riemann hypothesis for every elliptic curve over `ℚ` at every prime: every zero of `1 − a_p p^{−s} + p·p^{−2s}` is on `Re s = ½`. -/
+  curve_local_rh : type_of% @RH.OneTheory.curve_local_rh
 
 /-- **The bridges**: each line a theorem in which an object of number theory is an object of physics. No hypothesis. -/
 structure Bridges : Prop where
@@ -205,6 +208,9 @@ structure Bridges : Prop where
   shadow : type_of% @RH.LightVortex.shadows_count_primes
   /-- The Weil form of `ζ` has a gap in every box, and the gap closes as the box grows. -/
   weil_box : type_of% @RH.WeilGap.weil_gap
+  /-- The one statement is the local Riemann hypothesis: a step at a prime power is a root exactly when the local factor of every state
+  above its vacuum has its zeros on `Re s = ½`. -/
+  root_is_local_rh : type_of% @RH.OneTheory.root_iff_local_rh
   /-- The 4D lattice is a strict root of the one statement at each volume and every coupling, for every `SU(N)` ... -/
   volume_root : type_of% @RH.VolumeRoot.volume_root
   /-- ... and a root at each volume does not by itself give one `q` for all volumes. -/
@@ -285,7 +291,8 @@ theorem theory : Theory where
       curve_euler := @RH.GasCharge.curve_euler_right
       class_number := @RH.GasCharge.field_gas_at_one
       cavity := @RH.CavityPrimes.cavity_primes
-      trees := @RH.NetworkTrees.trees_every_level }
+      trees := @RH.NetworkTrees.trees_every_level
+      curve_local_rh := @RH.OneTheory.curve_local_rh }
   physics := RH.FrontPage.physics
   bridges :=
     { covers := @RH.GravityLaw.HoleLattice.cover_isGowdySolution
@@ -308,6 +315,7 @@ theorem theory : Theory where
       echo_prime := @RH.IslandJoins.echo_is_prime
       shadow := @RH.LightVortex.shadows_count_primes
       weil_box := @RH.WeilGap.weil_gap
+      root_is_local_rh := @RH.OneTheory.root_iff_local_rh
       volume_root := @RH.VolumeRoot.volume_root
       volume_not_uniform := @RH.VolumeRoot.exchange_fails
       photon_counterterm := @RH.GasCharge.photon_is_counterterm

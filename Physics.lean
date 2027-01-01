@@ -24,6 +24,11 @@ import Vendor.Whole.Dec24.GravityLaw.Friedmann
 import Vendor.Whole.Jan01.FourColours.Frame
 import Vendor.Whole.Dec30.ThesisCh8.Generations
 import Theorems.Thm_RH_riemann_hypothesis
+import Vendor.Whole.Jan01.CrystalStep.PhaseGap
+import Vendor.Whole.Jan01.FoldedLight.Fold
+import Vendor.Whole.Jan01.HorizonFluid.HorizonFluid
+import Vendor.Whole.Jan01.StringStitch.RingLight
+import Vendor.Whole.Jan01.StringStitch.StringRipples
 
 /-!
 # Physics, on one page
@@ -173,6 +178,10 @@ structure Physics : Prop where
   electron_at_horizon : type_of% @Pauli.electron_at_horizon
   /-- Empty space that expands at the rate `H` is warm at `H/2π`: what one observer sees of a free field is in heat balance there and at no other temperature, for every mass and dimension. -/
   space_is_warm : type_of% @SphereField.observer_warm
+  /-- A horizon is a viscous fluid: Raychaudhuri's equation along it is the energy balance of a fluid with shear viscosity `η = 1/16π` and bulk viscosity `ζ = −1/16π` (Damour). -/
+  horizon_fluid : type_of% @HorizonFluid.horizon_fluid
+  /-- With the entropy a quarter of the area, its shear viscosity over its entropy density is `η/s = 1/4π`. -/
+  eta_over_s : type_of% @HorizonFluid.eta_over_s
   -- Quantum gravity
   /-- At one point of space: from Einstein's equations to the Hecke waves, 45 clauses. -/
   one_point : type_of% Root.RootI
@@ -182,6 +191,10 @@ structure Physics : Prop where
   limit_across : UnfoldedOnly.RootIIVacuumUnfolded
   /-- And for universes that lie along a wall, the field equations of the two waves. -/
   limit_along : OnTheWall.RootIIAllWalls
+  /-- On the circle of tables only light is left: after `n` steps every table is within `2N‖c‖/√(n + 1)` of the mean of the start, the wave that is the same at every table. -/
+  light_is_left : type_of% @StringStitch.light_is_left
+  /-- And the string's waves in the expanding Gowdy universe fade as light does, whatever the number of tables and the strength. -/
+  string_fades : type_of% @StringStitch.string_fades_as_light
   -- The forces
   /-- The gauge fields of `SU(N)` on the four-dimensional lattice have a mass gap, the same in every large volume, at strong coupling. -/
   gap : (∀ β : ℝ, 0 ≤ β → β ≤ 11 / 25 → TransferOperator.UniformGap 2 β) ∧ (∀ β : ℝ, 0 ≤ β → β < 9 / 40 → TransferOperator.UniformGap 3 β) ∧
@@ -190,6 +203,10 @@ structure Physics : Prop where
   confinement : type_of% @CurvatureGap.wilson_loop_area
   /-- A closed slice holds quarks only by multiples of `N`. -/
   colour : type_of% @ClosedSums.su_colour
+  /-- The smallest `SU(3)` crystal with flux has a gap in each phase of the centre at every weak coupling: past some `b₀`, one level on top and every other at most `θ` times it, for every `θ > (2 − √3)²`. -/
+  crystal_gap : type_of% @CrystalStep.phase_gap
+  /-- Gluons are folded light: an `SU(3)` field with a unit of flux has the levels of light on a box three times as wide, the light that adds to nothing over the nine places folded on one. -/
+  gluons_fold : type_of% @FoldedLight.folded_light.{0, 0}
   -- The primes
   /-- The four-dimensional shadow of `E₈` counts them: `n` is prime exactly if `240 (n³ + 1)` of its points have the number `2n`, and its zeta function is `ζ(s) ζ(s − 3)` up to a factor. -/
   shadow_primes : type_of% @LightVortex.prime_iff_shell ∧ type_of% @LightVortex.shadow_zeta
@@ -283,13 +300,19 @@ theorem physics : Physics where
   hole_spin_half := @Pauli.hole_spin_half
   electron_at_horizon := @Pauli.electron_at_horizon
   space_is_warm := @SphereField.observer_warm
+  horizon_fluid := @HorizonFluid.horizon_fluid
+  eta_over_s := @HorizonFluid.eta_over_s
   one_point := Root.RootI
   limit := EinsteinLimit.rootIIVacuum
   limit_across := UnfoldedOnly.rootIIVacuumUnfolded
   limit_along := OnTheWall.rootIIAllWalls
+  light_is_left := @StringStitch.light_is_left
+  string_fades := @StringStitch.string_fades_as_light
   gap := ⟨fun β h h' => (CurvatureGap.gap_ranges.1 β h h').2, fun β h h' => (CurvatureGap.gap_ranges.2.1 β h h').2, fun N hN β h h' => (CurvatureGap.gap_ranges.2.2 N hN β h h').2⟩
   confinement := @CurvatureGap.wilson_loop_area
   colour := @ClosedSums.su_colour
+  crystal_gap := @CrystalStep.phase_gap
+  gluons_fold := @FoldedLight.folded_light.{0, 0}
   shadow_primes := ⟨@LightVortex.prime_iff_shell, @LightVortex.shadow_zeta⟩
   primes_in_time := @LightVortex.shadows_count_primes
   zeros := RH.riemann_hypothesis

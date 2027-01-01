@@ -22152,3 +22152,28 @@ Tom: "Prove it". `Vendor/Whole/Jan01/PairWaves/{SolveTable, SolveOne, Solve, Sta
 **Not here.** The field at a real tone, as the limit of a source switched on slowly, and so which way its waves run. How it falls off far away. That it is the only bounded one. The energy that the wave takes. Of the pair its quadrupole is on the lattice and not its size. Times are turned as in `WaysJoins`.
 
 **Triviality.** `compact_load` is a Fourier integral once `solvedC` is there; the work is `one_link`, and that the cubic has no zero. The rule was found by computer, and the proof does not use how.
+
+## 914. The one statement is the local Riemann hypothesis, and every curve over `ℚ` satisfies it at every prime; the day's physics on the physics page, 2027-01-01
+
+Tom, 2027-01-01: "keep going, wire and connect more".
+
+**In Lean.** `Vendor/Whole/Jan01/OneTheory/LocalRH.lean` (`RH.OneTheory`) and `Physics.lean`, standard axioms; `RH.OneTheory.theory` and
+`RH.FrontPage.physics` rebuilt, each fixed by `#guard_msgs` to the three standard axioms. Built under `scripts/memguard.sh`, five modules.
+
+- **`root_iff_local_rh`**: a step with `q = p^{m+1}` a prime power is a root of the one statement exactly when the normalised local factor
+  `1 − (l/√p^m) p^{−s} + p·p^{−2s}` of every state above its vacuum has its zeros on `Re s = ½` (from `RH.WaveDoors.band_pow_iff_local_rh`).
+  For `Δ`, `q = p¹¹`, it is `RH.SpectralShtuka.deligneBound_iff_local_rh` at each prime. A bridge of `Theory` (`root_is_local_rh`).
+- **`curve_local_rh`**: for every elliptic curve over `ℚ` and every prime `p`, every zero of `1 − a_p p^{−s} + p·p^{−2s}` is on `Re s = ½`,
+  from Hasse's bound, strict (`sq_trace_lt`), and `RH.WaveDoors.band_iff_local_rh`. At a good prime it is the Euler factor of `L(E, s)`. A field
+  of `Numbers`.
+- **The physics page**, six more lines: a horizon is a viscous fluid and `η/s = 1/4π` (join 894, `RH.HorizonFluid.horizon_fluid`, `eta_over_s`);
+  on the circle of tables only light is left, and the string's waves fade as light (join 908, `RH.StringStitch.light_is_left`,
+  `string_fades_as_light`); the smallest `SU(3)` crystal has a gap in each phase of the centre at every weak coupling (join 864,
+  `RH.CrystalStep.phase_gap`); gluons are folded light (join 892, `RH.FoldedLight.folded_light`).
+
+**Not yet on the page.** Six bodies, the quadrupole formula and the bodies in Einstein's exact equations (joins 846, 870, 874, 895): their
+folders, `PairWaves` and `ShrinkingPair`, hold uncommitted work of another session.
+
+**What it teaches.** At a prime power the one statement and the Riemann hypothesis are one condition read two ways: a state is in the band
+`l² ≤ 4q` exactly when its local factor has its zeros on the line. Every curve over `ℚ` satisfies it at every prime, as the supersingular
+networks do at every level (`RH.SpectralShtuka.brandt_local_rh`); for `Δ` at every prime it is Deligne's bound.

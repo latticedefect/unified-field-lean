@@ -24,9 +24,9 @@ The project starts there and goes in three directions.
 
 **One proposition.** Most of the main results of all three are a single Lean proposition, [`Theory`](Vendor/Whole/Jan01/OneTheory/Theory.lean), proved with no hypothesis. Its build fails unless the proof depends only on Lean's three standard axioms. It has four parts:
 
-- `Numbers`: thirty-seven theorems of number theory, among them the Riemann hypothesis and its forms for Dirichlet `L`-functions and for every number field, Artin's and Dedekind's conjectures, the rank of every elliptic curve over `ℚ` and its parity, Fermat, abc over every number field, Mordell–Weil, the densest packings in 8 and 24 dimensions, Ramanujan's bound at every level, Selberg's theorem, and twin primes and prime tuples over `𝔽_q[t]`.
+- `Numbers`: thirty-eight theorems of number theory, among them the Riemann hypothesis and its forms for Dirichlet `L`-functions and for every number field, Artin's and Dedekind's conjectures, the rank of every elliptic curve over `ℚ` and its parity, Fermat, abc over every number field, Mordell–Weil, the densest packings in 8 and 24 dimensions, Ramanujan's bound at every level, Selberg's theorem, twin primes and prime tuples over `𝔽_q[t]`, and the local Riemann hypothesis of every elliptic curve over `ℚ` at every prime.
 - `Physics`: the results in physics, themselves one theorem, [`physics`](Physics.lean).
-- `Bridges`: twenty-eight theorems that join the two subjects, most of the [connections](#connections) below among them.
+- `Bridges`: twenty-nine theorems that join the two subjects, most of the [connections](#connections) below among them.
 - `Accepted`: seven statements that follow from Lean proofs not compiled here, each as an implication from the statements it uses.
 
 Each part quotes theorems proved elsewhere in the repository. What `Theory` adds is that all of them, and the bridges between them, sit in one statement under one axiom check.
