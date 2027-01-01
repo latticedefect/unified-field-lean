@@ -18544,3 +18544,31 @@ Tom, 2026-12-31: "Prove both".
 **What it teaches.** The twisted box has two scales: a one-loop mass of order `1/l` that closes as the box grows, and a tunnelling, the swaps between the flux sectors, exponentially small in `β`. The gap on `ℝ⁴` must come from the second as the box grows; `RH.SwapGrowth.thickness_decides` (`κ(2l) > κ(l)/4`) is where it is open.
 
 **Not here.** Link 5 did not move. `κ(2l) > κ(l)/4`; the rate `δ` in terms of `l`.
+
+## 731. The forms of level 334 are the modes of the 167 network's edges: `42 = 1 + 28 + 13`, and `W₂` splits the 13 as `7 + 6`, 2026-12-31
+
+Tom, 2026-12-31: "prove the level-2 multiplicities 1 + 28 + 13 and see if there is a discovery and write it up". Thesis chapter 5,
+item 236.
+
+**Lean.** `Vendor/Whole/Dec31/EdgeModes/{Flip, Network167, Axioms}.lean`, `RH.EdgeModes`, standard axioms, no hypothesis named.
+
+**Used by name.** `B167` (`Definitions/Def_RH_Thesis_Framework_Brandt`), `RH.Thesis.FLT167.ssJ`; Mathlib's `Matrix.rank_transpose`,
+`dotProduct_self_eq_zero`, `Submodule.finrank_sup_add_finrank_inf_eq`, `LinearMap.finrank_range_add_finrank_ker`. Written here: the
+general edge-mode count (`flip_split`).
+
+- `EdgeData.flip_split`: for a connected, non-bipartite network with oriented edges and the flip: old modes `2V − 1`, new modes
+  `P − 2V + 1`, the flip `+1` on `E − V` new modes and `−1` on `(E − f) − (V − 1)` (`P` oriented edges, `E` unoriented, `f` self-dual).
+- `edges_are_B167`: the 42 edges of the 167 network are `B167`'s `Φ₂`-edges, the double edge out of 1728 and the triple edge out of 0
+  counted once; `flp_fixed`: reversal fixes only the loops at `j = 1728` and `j = 151 = 8000`; `net167_connected`, `net167_nonBipartite`.
+- `net167_split`: old `29 = 1 + 2·14`, new **13**, reversal `+1` on **7**, `−1` on **6**.
+
+**What it teaches (the discovery).** The thesis's `1 + 28 + 13` is the constants, two copies of the fourteen node tones, and thirteen
+modes that live only on the edges. The sign of `W₂` on the newforms of level `2p` is the parity of an edge mode under reversal,
+and the two signs differ by `f − 1`, `f = [p ≡ 3 mod 4] + [p ≡ 5, 7 mod 8]` the supersingular curves among `j = 1728`, `8000` (where 2
+ramifies in the endomorphism ring): `tr(W₂ | S₂^new(Γ₀(2p))) = f − 1`. Sage (12-31): `W₂` on the 13 newforms of level 334 has
+`(x + 1)⁶(x − 1)⁷`, the same as reversal on the new edge modes; `U₂ = −W₂` gives the thesis's `(6, 7)`. The formula reproduces the
+item's whole table: 197 `(8, 8)`, 263 `(10, 11)`, 349 `(15, 15)`. It is the classical Atkin–Lehner fixed-point count, here as a
+theorem on the network; written up in `docs/record/networks-and-waves.md`.
+
+**Not here.** The 42 edges as FLT's `ssPlaces 167 2 κ` and reversal as FLT's `W₂` (the bridge that would make the edge modes the
+newforms in Lean); the rows at 197, 263, 349 in Lean.

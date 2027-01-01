@@ -130,3 +130,5 @@ headline theorems, the corrections, and what stays open, each linked to its Lean
 - **Every level (12-31, `Dec31/JLEveryLevel/`, join 724)**: `jl_every_level`: the Brandt matrices of `X₀(L)` mod `p` carry the
   `T_ℓ`/`U_ℓ` eigenvalues of `S₂(Γ₀(Lp))` (up to conjugation; exactly for real ones); item 236 at `(167, 2)`: 42 places,
   `dim S₂(Γ₀(334)) = 41 = 2·14 + 13`, `jl_334`.
+- **The edge modes (12-31, `Dec31/EdgeModes/`, join 731)**: the 42 level-2 points are the network's edges; old `1 + 28`, new 13,
+  reversal (`W₂`) `+1` on 7, `−1` on 6 (`net167_split`, from the general `flip_split`); `tr W₂ | new = f − 1`.

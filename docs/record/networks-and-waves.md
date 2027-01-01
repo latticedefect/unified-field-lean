@@ -24,6 +24,7 @@ Drawn on the site: [Light and matter on the networks](https://latticedefect.gith
 - [Hecke operators on hyperbolic five-space](#hecke-operators-on-hyperbolic-five-space)
 - [One eigenform for all primes, at every prime level](#one-eigenform-for-all-primes-at-every-prime-level)
 - [The network at 167 and the forms of level 167: one list of tones, at every prime](#the-network-at-167-and-the-forms-of-level-167-one-list-of-tones-at-every-prime)
+- [The forms of level 334 are the modes of the network's edges](#the-forms-of-level-334-are-the-modes-of-the-networks-edges)
 - [Frobenius as a measurement, and the golden qubit at 167](#frobenius-as-a-measurement-and-the-golden-qubit-at-167)
 - [The Eisenstein series of the modular surface, and Maass and Selberg's relation](#the-eisenstein-series-of-the-modular-surface-and-maass-and-selbergs-relation)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
@@ -312,6 +313,37 @@ hypothesis). The step at 2 has fourteen different tones on the patterns other th
 (`cq_eq_dq`). Each eigenform has one pattern, with the same number at every `q ≠ 167` (`jl167_joint`), and `charpoly(T_q) · (X − (q + 1)) = charpoly(B_q(167))` (`jl167_every_prime`).
 
 Not here: the same with multiplicities at other levels, where the step at 2 may have a tone twice. [The page](https://latticedefect.github.io/unified-field-lean/jl167.html) sets the network's numbers against PARI's forms at the 25 primes below 100.
+
+## The forms of level 334 are the modes of the network's edges
+
+Thesis chapter 5, item 236: the Brandt module of the Eichler order of level 2 at 167 has dimension `42 = 1 + 28 + 13`, with the
+operator at 2 equal to `±1` on the thirteen new forms with multiplicities `(6, 7)` (joins 724 and 731, 2026-12-31; Lean in `Vendor/Whole/Dec31/EdgeModes/`).
+
+A point of the level-2 structure is a supersingular curve with a subgroup of order 2, that is an edge of the 167 network: one of
+the `Φ₂`-edges `B₂(167)` counts, taken once where an automorphism moves it (the double edge out of `j = 1728`, the triple edge out
+of `j = 0`). There are 42 (`RH.EdgeModes.edges_are_B167`; FLT's count of the supersingular places of `X₀(2)` mod 167 gives the
+same 42, `RH.JLEveryLevel.card_places`). Reversing an edge, `E → E/C` to `E/C → E`, is the Fricke involution `W₂`. It fixes two
+edges (`flp_fixed`): the loop at `j = 1728`, whose 2-isogeny `1 + i` is its own dual up to a unit, and the loop at `j = 151`,
+which is `8000 = j(√−2)` mod 167.
+
+A function on the edges is *old* if it comes from the nodes, `e ↦ h₁(source) + h₂(target)`, and *new* if its sum out of and into
+every node is zero. For any network that is connected and not bipartite (`RH.EdgeModes.EdgeData.flip_split`, no hypothesis on the
+network beyond those two): the old functions have dimension `2V − 1`, the new ones `P − 2V + 1`, and on the new ones reversal is
+`+1` on `E − V` and `−1` on `(E − f) − (V − 1)`, where `P` is the number of oriented edges, `E` of unoriented ones and `f` of
+self-dual loops. At 167 (`net167_split`): old `29 = 1 + 2 · 14`, new **13**, reversal `+1` on **7** and `−1` on **6**. So the
+thesis's `1 + 28 + 13` is the constants, two copies of the fourteen tones of the nodes, and thirteen modes that live on the edges
+alone; `dim S₂(Γ₀(334)) = 41 = 2 · 14 + 13` is the same count on the forms side (`RH.JLEveryLevel.split_334`).
+
+On the thirteen newforms of level 334, `W₂` has characteristic polynomial `(x + 1)⁶(x − 1)⁷` (Sage, 12-31), exactly that of reversal
+on the new edge modes, and `U₂ = −W₂` there gives the thesis's `(6, 7)`. The sign of `W₂` on a newform of level `2p` is the parity
+of an edge mode under reversal, and the two signs differ by `f − 1`: `tr(W₂ | new) = f − 1`, with `f = [p ≡ 3 mod 4] + [p ≡ 5, 7
+mod 8]` counting the curves `j = 1728` and `j = 8000` that are supersingular at `p`, the two places where 2 ramifies in the
+endomorphism ring. This is the classical count of the fixed points of an Atkin–Lehner involution, read on the network. The same
+formula gives every row of the item: at 197, 263, 349, `(V, P, f) = (17, 49, 1), (23, 66, 2), (29, 87, 1)`, new parts 16, 21, 30
+split `(8, 8)`, `(10, 11)`, `(15, 15)`, as the thesis has.
+
+Not here: the 42 edges identified with FLT's places of `X₀(2)` and reversal with FLT's `W₂`, which would make the edge modes the
+newforms in Lean; the rows at 197, 263, 349 in Lean (they need each network's `Φ₂`-data, as 167 has).
 
 ## Frobenius as a measurement, and the golden qubit at 167
 
