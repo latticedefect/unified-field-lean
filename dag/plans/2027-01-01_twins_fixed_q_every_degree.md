@@ -155,6 +155,79 @@ these is to be searched by statement before any is called missing. And the bridg
   (summation by parts), `main_identity` (`= J b_J + Σ_i b_{i+J}`), `main_abs_le`, and `ω(h) = o(n)`. So the assembly needs
   only `ShortDivisors` and `LongDivisors`: left in the elementary layer are Prop. 1 from (I) and Prop. 2 from (II), and the
   assembly of Section 1.
+- **Prop. 1 is proved** (2027-01-01, `ShortAvg.lean`, `Short.lean`, standard axioms): **`shortDivisors_of : ClassComparison F →
+  ShortDivisors F`**. `sum_progSum_unitRes` (the classes prime to `g` average to `Σ_{(F,g)=1} Λ(F)`), `sum_lambda_not_coprime_le`
+  (the prime powers not prime to `g` weigh `≤ n ω(g)`), `progSum_sub_avg_le` (`|S_a − qⁿ/φ(g)| ≤ n 2^{D+5n+2} q^{(D+1)/2} + nm`), then
+  the numerics with `(1 − δ) log q = (3/4) log q + (1/2) log(600ep)`.
+- **Prop. 2, the plan** (pp. 4–6). (a) The von Mangoldt identity over `F[X]`: `Λ(N) = −Σ_{L ∣ N monic} μ(L) deg L` (also the first
+  line of Section 1). (b) The factorisation (5): for `j > J`, `N = BC + h = QZ` with `deg Q ≤ n/2`, `C = u + QW`, `Z = v₀ + BW`,
+  `W ∈ M_d`, `d = j − k > n/200`, so `longSum` is a sum over at most `q^{n−d}` pairs `(B, Q)` (weights `≤ 2n⁴` in all) of the two
+  `W`-sums `Σ_W μ(C)` and `Σ_W μ(C) μ(Z)`. (c) The `W`-sums are `O(q^{d − c₁ n})`: the fibres `W = r + s^p` over the derivative;
+  `D = Af′ − A′f = A²r′ + Aa′ − A′a` is constant on a fibre; Pellet with the derivative,
+  `μ(f) = ε Π_{P^e ∥ D, P ∤ A} η_P(s + c_P)^e`, `c_P^p = r + a/A (mod P)`; `ShortComplete` on each fibre with `R = 600p`; the local
+  averages `|⟨u_P⟩| ≤ |P|⁻¹` at `P ∣ A`; the count `q^{d/2 + o(n)}` of the `Y` with `λAGY² ≡ Qu′ − Q′u (mod Q²)`; and
+  `0 < c₁ ≤ min(1/3200, ϵ/(200p))`, `ϵ = 2δ`. Order: (a) first (it is needed by the assembly too), then (b), then (c).
+  **(a) is proved** (`VonMangoldt.lean`, standard axioms): `sum_powerset_signed`, `polyLambda_eq_signed`, `sum_moebius_dvd_eq`,
+  **`polyLambda_eq_neg_sum`**: `Λ(N) = −Σ_{j ≤ n} j Σ_{C ∈ M_j, C ∣ N} μ(C)` for `N` monic of degree `n`.
+  **The split, stated** (`LongStatements.lean`): `WSumBound F c₁ K` (the two `W`-sums `≤ K q^{d − c₁ n}` for all the data of (5));
+  `LongFromWSum F` ((b): `WSumBound → LongDivisors`), `WSumFromShortComplete F` ((c): `ShortComplete → ∃ c₁ K, WSumBound`);
+  `longDivisors_of_halves` (proved). (b) in pieces: the parametrisation `C = u + QW` of the `C ∈ M_j` with `Q ∣ BC + h`
+  (`(B, Q) = (Q, h) = 1`, `u ≡ −h/B (mod Q)`); complementary divisors `L ↔ N/L`; the bound
+  `Σ_{k'} k' · q^{k} · K q^{j−k−c₁n} ≤ n(n+1) K q^{j − c₁ n}` per `(j, B)`, then `Σ_B`, `Σ_j j` to `2n⁴ K q^{(1−c₁)n}`.
+  **(b) is proved** (2027-01-01, `LongParam.lean`, `LongWSum.lean`, `LongAssembly.lean`, standard axioms): **`longFromWSum :
+  LongFromWSum F`**, with no hypothesis on `q`. `sum_dvd_eq_sum_W` (the `C ∈ M_j` with `Q ∣ BC + h` are `u + QW`, `W ∈ M_{j−k}`),
+  `divByMonic_eq` (`Z = v₀ + BW`), `sum_dvd_compl` (`L ↦ N/L` exchanges the divisors of degree `k` and `n − k`), `coprime_of_dvd`
+  (the terms with `(B, Q) ≠ 1` or `(Q, h) ≠ 1` are empty), `abs_sum_Q_le` (one `Q`), `abs_Y_le` (one degree of divisors:
+  `≤ K q^{j − c₁n}`), `expand_X`, `abs_X_le` (one `B`: `≤ (n+1)n K q^{j−c₁n}`), `abs_longSum_le` (`|longSum n h| ≤ 2K n⁴ q^{(1−c₁)n}`),
+  and `longDivisors_of : WSumFromShortComplete F → ShortComplete F → LongDivisors F`. Left of Prop. 2: (c).
+  **(c) in six pieces.** (c1) The error of Lemma 3 is `O(q^{−ϵt})`: **proved** (`LemmaThreeTail.lean`): `tail_le` (Rankin with
+  `z = t/M`: `Σ_{t−1 ≤ i ≤ M} C(M,i) xⁱ ≤ e^t (Rx)^{t−1}` for `xR ≤ 1`, `M ≤ Rt`), `shortComplete_err_le`
+  (`2 Σ_{i ≥ t−1} C(M,i) q^{−i/2} ≤ 2√q (600ep/√q)^t` when `(600ep)² < q`, `M ≤ 600p·t`). (c2) The local averages: **proved**
+  (`LocalAvg.lean`): `resEquiv` (residues of degree `< deg C` ≃ `F[X]/(C)`), `quadChar_eq_quadraticChar` (`quadChar P` is the
+  quadratic character of the field `F[X]/(P)`), `quadChar_congr`, `quadChar_mul`, `sum_quadraticChar_sub` (`Σ χ(y − α) = 0`),
+  `sum_quadraticChar_sub_mul` (`Σ χ(y − α)χ(y − β) = −1`, `α ≠ β`), `abs_avgLocal_le_one`, `abs_avgLocal_le`
+  (`|⟨u_P⟩| ≤ |P|⁻¹` when `∅ ≠ S_P ⊆ C_P`, `|C_P| ≤ 2`). (c3) The fibres over the derivative: **proved** (`Fibres.lean`):
+  `sum_fibres` (`Σ_{W ∈ M_d} G(W) = Σ_ρ Σ_{deg s < t} G(r_ρ + s^p)`, `r_ρ = X^d + Σ_{p ∤ i} ρᵢ Xⁱ`, `t = ⌈d/p⌉`), `fib_monic`,
+  `coeff_fib`, `derivative_fib` (`(r_ρ + s^p)′ = r_ρ′`), `derivative_repPoly_injective`, `card_NPIdx` (`q^{d−t}` fibres).
+  (c4) Pellet with the derivative: **proved** (`NormChar.lean`, `PelletDeriv.lean`, standard axioms). `quadraticChar_norm`
+  (`χ_F ∘ N_{K/F} = χ_K`, from Mathlib's `FiniteField.algebraMap_norm_eq_pow`), `quadChar_eq_resultant` (`η_P(x) = χ_q(Res(P, x))`,
+  through `AdjoinRoot.norm_mk_eq_resultant` of Stoll's Mordell–Weil port, `Dec19/MordellWeil/Stoll/Mathlib/Polynomial.lean`),
+  `exists_pth_root_mod`, `quadChar_fib` (`η_P(g + As^p) = η_P(A) η_P(s + c_P)`), `dvd_fib_iff` (`P ∣ g + As^p ⟺ P ∣ s + c_P`);
+  `eq_C_mul_prod_nf`, `resultant_multiset_prod`, **`pellet_deriv`** (`A f′ = D + fA′`, `D ≠ 0`:
+  `μ(f) = (−1)^m χ(c₀) Π_{P ∈ nf(D)} η_P(f)`), **`pellet_deriv_zero`** (`D = 0 ⇒ μ(f) = 0`), **`pellet_fib`**
+  (`μ(g + As^p) = ε Π_{P ∈ nf(D), P ∤ A} η_P(s + c_P)`, `|ε| ≤ 1`, `ε` constant on the fibre).
+  (c5) The count: **proved** (`YCount.lean`, standard axioms): `pow_dvd_mul_split` (`P^{n+m+1} ∣ ab ⇒ P^{n+1} ∣ a ∨ P^{m+1} ∣ b`),
+  `pow_dvd_of_squarefree`, `dvd_of_forall_pow_dvd` (CRT over the prime powers of `Q`), `card_le_of_congr` (one class mod `Q`:
+  `≤ q^{e − k + 1}`), **`card_Y_le`** (`R` squarefree: the `Y` of degree `≤ e` with `Q² ∣ RY² − E` number `≤ 2^{ω(Q)} q^{e−k+1}`,
+  by `Y ≡ ±Y₀ (mod P^b)`), `decomp` (`D = λ·A·G·Y²`, `oddOut`, `oddIn`, `sqPart`), `squarefree_oddPart`, `sum_inv_pow_deg_le`,
+  **`sum_degOdd_le`** (`Σ_{D ≡ E (Q²), deg D < L} q^{−deg A(D)} ≤ L·q·2^{|Z|}·2^{ω(Q)}·q^{(L−1)/2 − k + 1}`). Tom asked (2027-01-01,
+  mid-(c5)) to look at the new Frobenius ideal and the 167/π work (`PlaneSeven/TwoFrobenius.lean`, `FrobeniusShtuka.lean`,
+  join 875): read whole; nothing in them enters (c5) (it is a square-root count modulo prime powers in `𝔽_q[T]`; their congruence
+  is the anisotropy of `7a² + b²` modulo 167). (c6) The assembly: **proved** (2027-01-01; `LocalProd.lean`, `FibreBound.lean`, `FibreSum.lean`, `WSumAssembly.lean`, standard
+  axioms). `uLocal_mul` (`u_P(C₁,S₁)·u_P(C₂,S₂) = u_P(C₁∪C₂, S₁∆S₂)`: at a shared residue the exponents add mod 2),
+  `isCoprime_iff_primes`, `rootMod`/`resid` (the chosen `c_P` and `a_P = −c_P mod P`), `mu_fib_local`, `isCoprime_fib_iff`,
+  `coprime_indicator`; `local_identity`, **`fibre_local_bound`** (one fibre: `≤ q^t (q^{−Σ_{A′} deg P} + 2√q (600ep/√q)^t)` from
+  `ShortComplete`, `shortComplete_err_le`, `abs_avgLocal_le`); `param_facts` (`Qv₀ = Bu + h`, `(u,Q) = (v₀,B) = 1`), `fib_setup`
+  (`deg h + deg D₁ + deg D₂ ≤ 3n − 1 < 600d ≤ 600p·t`), `resid_ne` (`a_P ≠ b_P` at `P ∤ BQh`, from `Qg₂ − Bg₁ = h`),
+  **`fibre_one`**, **`fibre_two`**; `sum_over_fibres`, `sum_phi_le` (`Σ_ρ q^{−deg A(D₁(ρ))} ≤ 1 + L q 2^{ω(Qh)} 2^{ω(Q)} q^{d/2+1}`),
+  `numerics` (`c₁ = min(1/10000, θ/(200p))`, `q^{−θ} = 600ep/√q`, `K = 14400 q³ 2^{2q^{10800}} + 2√q`, `ω ≤ q^{10800} + deg/10800`),
+  **`wSumFromShortComplete : WSumFromShortComplete F`**, and **`longDivisors_of_shortComplete : ShortComplete F → LongDivisors F`**:
+  **Prop. 2 is proved from Lemma 3.**
+- **Section 1, the assembly: proved** (2027-01-01; `Section1Expand.lean`, `Section1.lean`, standard axioms). `sum_affine`
+  (`Σ_{B ∈ M_{n−j}} f(h + CB) = Σ_{G ∈ M_n, C ∣ G − h} f(G)`), `isCoprime_of_lambda_pair` (`Λ(F)Λ(F + h) ≠ 0 ⇒ (F, h) = 1`),
+  **`twinSum_eq`** (the expansion (1): `S_n(h) = −Σ_{j ≤ n} j Y_j`), `twinSum_split` (`= −Σ_{1 ≤ j ≤ J} j Y_j − longSum n h`),
+  `progSum_eq`, `sum_not_coprime_B_le` (dropping `(B, h) = 1` costs `≤ n ω(h) ≤ n²`), `ySum_sub_le`
+  (`|Y_j − qⁿ a_j(h)| ≤ q^j (C₀ q^{(1−δ)(n−j)} + n²)` from `ShortDivisors`), `pow_four_le`, **`twinCount_of_parts :
+  ShortDivisors F → LongDivisors F → MainTermBound F → TwinCountEveryDegree F`** (`c = ½ min(1/4, 99δ/200, 99/200, c₁)`), and
+  **`twinCount_of : ClassComparison F → ShortComplete F → TwinCountEveryDegree F`**. **Lichtman's Theorem 1 (twin primes over
+  `𝔽_q[t]` for fixed odd `q > (600ep)²`, every degree, with the singular series) is proved from the two cohomological inputs**
+  (I) `ClassComparison` (Prop. 1's comparison of two classes, Weil II through the ordered-root cover, the Betti bound of Lemma 2 and
+  the pole argument) and (II) `ShortComplete` (Lemma 3, Sawin–Shusterman's short-against-complete bound); the elementary layer is
+  complete. Left: (I) and (II), in the AxiomWeil port (`weightBound` 03VH, `traceFormula` 03V2) with the bridge from concrete
+  affine varieties, Lemma 1 and Lemma 2.
+  `WSumBound` now also assumes `(B, h) = 1` (2027-01-01): the second sum needs `(v₀, B) = 1`, which is `Qv₀ ≡ h (mod B)` with
+  `(B, h) = 1`; `longSum` has that condition, so `abs_sum_Q_le` passes it on and (b) stays proved. For (c6): at `P ∣ h` the two
+  zeros coincide (`c₂^p − c₁^p ≡ h/(BQ) ≡ 0`), so `S_P` is taken by the parity of the summed exponent at each residue.
 - **The main term, route as carried out** (coefficients, no complex analysis): `H_h(z) = Σ_i b_i z^i`; `a_j = b_j − b_{j−1}`, so
   `Σ_{1 ≤ j ≤ J} j a_j + 𝔖_q(h) = Σ_{i ≥ J} b_i + J b_J` once `𝔖_q(h) = Σ_i b_i`; `|b_i| ≤ G(√q) q^{−i/2}` with `G` the majorant product
   (nonnegative coefficients), `G(√q) ≤ (1 − q^{−1/2})^{−ω(h)} K_q`, `ω(h) = o(n)` from `card_primeDivisors_le_pow`. Next bricks: (A, done as `card_expVecs`) the

@@ -22003,3 +22003,22 @@ allows.
 **Not here.** The gap at weak coupling of Yang–Mills: the transfer step here is the Brandt walk's, not the lattice gauge field's at
 large `β`. The product formula `Σ trees = ∏ (q + 1 − λ)` over the cusp modes is used inside `trees_bounds` but not stated. At
 `ℓ = 2` the lower bound is below one; it is sharp in the exponent only as `ℓ` grows.
+
+## 911. Twin primes over `𝔽_q[t]` in every degree at a fixed `q`: Theorem 1 from the two cohomological inputs; Props. 1, 2 and Section 1 proved, 2027-01-01
+
+Tom: "Keep going", "Keep going on Prop. 1 and Prop. 2", "Go on to (c5)", "Go on to (c6)", "Section 1 assembly", "Commit and push".
+
+**Proved** (standard axioms; every file built as a module and in `Vendor.lean`; `Vendor/Whole/Jan01/TwinEveryDegree/`, `RH.TwinEveryDegree`):
+- **Theorem 1 from (I) and (II)**: `twinCount_of : ClassComparison F → ShortComplete F → TwinCountEveryDegree F` (`Section1.lean`): for `q` odd, `q > (600ep)²`, there are `c > 0` and `C` with `|Σ_{F ∈ M_n} Λ(F)Λ(F + h) − 𝔖_q(h) qⁿ| ≤ C q^{(1−c)n}` for every `n` and every `h ≠ 0` of degree `< n`.
+- Section 1 (`Section1Expand.lean`, `Section1.lean`): `isCoprime_of_lambda_pair` (`Λ(F)Λ(F + h) ≠ 0 ⇒ (F, h) = 1`), `sum_affine` (`B ↦ h + CB`), `twinSum_eq` (the expansion (1)), `twinSum_split` (at `J = ⌊101n/200⌋`), `sum_not_coprime_B_le`, `ySum_sub_le`, `pow_four_le`, `twinCount_of_parts : ShortDivisors F → LongDivisors F → MainTermBound F → TwinCountEveryDegree F`.
+- Prop. 1 (`ShortAvg.lean`, `Short.lean`): `sum_progSum_unitRes`, `sum_lambda_not_coprime_le`, `progSum_sub_avg_le`, `shortDivisors_of : ClassComparison F → ShortDivisors F`.
+- Prop. 2, the expansion (`VonMangoldt.lean`, `LongStatements.lean`, `LongParam.lean`, `LongWSum.lean`, `LongAssembly.lean`): `polyLambda_eq_neg_sum` (`Λ(N) = −Σ_{C ∣ N} μ(C) deg C`), `sum_dvd_eq_sum_W` (`C = u + QW`), `sum_dvd_compl` (`L ↔ N/L`), `abs_sum_Q_le`, `abs_longSum_le`, `longFromWSum : LongFromWSum F`.
+- Prop. 2, the `W`-sums (`LemmaThreeTail`, `LocalAvg`, `Fibres`, `NormChar`, `PelletDeriv`, `YCount`, `LocalProd`, `FibreBound`, `FibreSum`, `WSumAssembly`): `shortComplete_err_le` (Lemma 3's error is `2√q (600ep/√q)^t`), `abs_avgLocal_le` (`|⟨u_P⟩| ≤ |P|⁻¹`), `sum_fibres` (`W = r + s^p`), `quadChar_eq_resultant` (`η_P = χ_q ∘ Res(P, ·)`), `pellet_deriv`, `pellet_fib` (`μ(g + As^p) = ε Π_{P ∤ A} η_P(s + c_P)`), `card_Y_le` (`Y ≡ ±Y₀ (mod P^b)`), `sum_degOdd_le`, `uLocal_mul`, `fibre_local_bound`, `fibre_one`, `fibre_two`, `wSumFromShortComplete`, `longDivisors_of_shortComplete : ShortComplete F → LongDivisors F`.
+
+**Joins.** Pellet's formula of `Dec30/TwinPrime` (`RH.TwinPrime.pellet`) is the base of Pellet with the derivative. Stoll's Mordell–Weil port (`Dec19/MordellWeil/Stoll/Mathlib/Polynomial.lean`, `AdjoinRoot.norm_mk_eq_resultant`) gives the residue character as the character of a resultant, with Mathlib's `FiniteField.algebraMap_norm_eq_pow`. `RH.ChowlaAll.monicOf` parametrises the monic polynomials throughout, and the main term of join 890 (`mainTermBound`) closes Section 1.
+
+**Correction.** `WSumBound` now also assumes `(B, h) = 1`: the second `W`-sum needs `(v₀, B) = 1`, and `longSum` carries the condition.
+
+**What it teaches.** On each fibre of the derivative the Möbius function is a product of quadratic characters of residue fields (Pellet with the derivative), so the long divisors become short sums of characters, and Lemma 3 is the one place cohomology enters for them. With Prop. 1's class comparison the same holds for the short divisors: the elementary layer of the twin count over `𝔽_q[t]` at fixed `q` is complete.
+
+**Not here.** (I) `ClassComparison` and (II) `ShortComplete` themselves. The integers: none of this reaches twin primes over ℤ.
