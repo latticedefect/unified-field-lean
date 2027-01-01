@@ -21117,3 +21117,19 @@ Tom: "Close it".
 **How.** Paper proof first, checked in numbers at `q = 5, 13, 17, 29`; the seven part statements type-checked as stubs with the assembly; five parts proved by one agent each; no checker afterwards.
 
 **Not here.** Degrees above 4. `RH.TwinPrime.TwinPrimeStatement`. The docstrings of `QuarticOctic.lean` and `Jan01/TwinFq/Cyclotomy.lean` still call `DegreeFourCount` "stated": they were left as they are so that their importers are not rebuilt.
+
+## 877. For every `N`: a twin pair is exactly a pair at which every quadratic field reads Frobenius as its symbol, 2027-01-01
+
+Tom: "can you prove for all z", "the cycles continue we have for all N", "degrees above 4, and the twin prime statement over ℤ is what we need to solve".
+
+**Read whole first.** `Dec31/SpinningTop/CycleHoles.lean` (`cycle_holes`, `one_era`: every cycle of the billiard has its holes over the primes its form represents, for every `n`), `TwinEpochs.lean`, `TwinRule.lean` (`moebius_eq_rank`: `μ(m² − 1)` is minus the rank parity of the epoch at `u = (m − 1)/2`, for every `m`), `Dec30/TwinPrime/FrickeCharacter.lean` (`no_polynomial_character`). Each takes `n` as given.
+
+**Proved** (`Vendor/Whole/Jan01/TwinFq/AllFields.lean`, `RH.TwinFq`, no hypothesis, standard axioms).
+- `exists_euler_witness`, `prime_iff_euler_all`: an odd `n > 1` is prime exactly when `a^{(n−1)/2} ≡ (a/n) (mod n)` for every integer `a` (Solovay–Strassen). A composite squarefree `n = pm` fails at `a ≡ g (mod p)`, `a ≡ 1 (mod m)`, `g` a non-residue; `p² ∣ n` fails at `1 + n/p`, of order `p` prime to `n − 1`.
+- `twin_iff_all_fields`: odd `n > 1`: `n`, `n + 2` are twin primes exactly when the criterion holds for every `a` at `n` and at `n + 2`.
+- `twin_shares_iff`: for twin primes `p, p + 2` and `2 ≤ N < p`, the point `x_N = (√N − 1)/(√N + 1)` of `ℤ_N` (join 866) is at both twins or neither exactly when `(N / p(p + 2)) = 1`.
+- `upper_twin_iff_cycle`: `K + 1` is prime exactly when `ℤ/(K + 1)` has an element of exact order `K` (Lucas, Mathlib), the split circle of `split_circle` as a criterion.
+
+**What it teaches.** A fixed field, or any finite set, cannot tell a twin pair from an impostor (`no_polynomial_character`; `561, 563` pass at `√2` and `√−2`). All fields together can. Over `𝔽_q[t]` two fields decide the tower `X^{2^k} − β` for every `k` (`irreducible_two_pow_iff`, join 859); that is the whole difference between the two settings.
+
+**Not here.** That infinitely many `n` pass the criterion: `RH.TwinPrime.TwinPrimeStatement`, equivalently the marked Type II estimate with no marks (join 852). Degrees above 4 over `𝔽_q[t]`: for large `q` the twin count in every degree is `k = 2` of `prime_tuples_every_degree`, in progress in another session; for fixed `q` the inputs missing are Weil II for affine varieties and the Betti bound for intersections of quadrics (Lichtman, read 2026-12-13).
