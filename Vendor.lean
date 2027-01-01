@@ -17196,6 +17196,9 @@ import Vendor.Whole.Jan01.LightVortex.Twist
 import Vendor.Whole.Jan01.LightVortex.Winding
 import Vendor.Whole.Jan01.LightVortex.Mobius
 import Vendor.Whole.Jan01.LightVortex.EnergySpin
+import Vendor.Whole.Jan01.LightVortex.Racket
+import Vendor.Whole.Jan01.LightVortex.Triangle
+import Vendor.Whole.Jan01.LightVortex.Wave
 import Vendor.Whole.Jan01.LightVortex.Axioms
 import Vendor.Whole.Jan01.ChowlaAll.Chowla
 import Vendor.Whole.Jan01.ChowlaMany.Many

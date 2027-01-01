@@ -21,6 +21,9 @@ import Vendor.Whole.Jan01.LightVortex.Twist
 import Vendor.Whole.Jan01.LightVortex.Winding
 import Vendor.Whole.Jan01.LightVortex.Mobius
 import Vendor.Whole.Jan01.LightVortex.EnergySpin
+import Vendor.Whole.Jan01.LightVortex.Racket
+import Vendor.Whole.Jan01.LightVortex.Triangle
+import Vendor.Whole.Jan01.LightVortex.Wave
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -220,3 +223,21 @@ import Vendor.Whole.Jan01.LightVortex.EnergySpin
 #print axioms RH.LightVortex.all_turned_iff
 #print axioms RH.LightVortex.frobenius_is_half_round
 #print axioms RH.LightVortex.hole_is_the_same
+#print axioms RH.LightVortex.flip_up_and_down
+#print axioms RH.LightVortex.no_light_in_it
+#print axioms RH.LightVortex.racket_is_mobius
+#print axioms RH.LightVortex.frobenius_is_stretch_and_flip
+#print axioms RH.LightVortex.electron_is_between
+#print axioms RH.LightVortex.no_blow_down
+#print axioms RH.LightVortex.triangle_six
+#print axioms RH.LightVortex.planes_turn_iff
+#print axioms RH.LightVortex.many_triangles
+#print axioms RH.LightVortex.one_half
+#print axioms RH.LightVortex.own_mirror
+#print axioms RH.LightVortex.gold_hop
+#print axioms RH.LightVortex.gold_hops
+#print axioms RH.LightVortex.electron_is_a_wave
+#print axioms RH.LightVortex.one_step
+#print axioms RH.LightVortex.ring_of_holes
+#print axioms RH.LightVortex.vacuum_closes
+#print axioms RH.LightVortex.leptons_miss
