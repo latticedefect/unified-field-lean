@@ -17624,3 +17624,15 @@ Tom, 2026-12-31: "build the one space for both sides".
 **What it teaches.** The backbone `137 = 144 − 7` is not "one polynomial two ways" in the chapter's loose sense: the cavity is `σ₁(2⁶) + Σ a₆₄` over the two newforms, and the golden quadratic contributes exactly `4` of the `144`. The digits are fixed by six corners plus two coefficients (`c₅`, `c₈`) as well as by six corners plus two moments; either pair closes the two-dimensional kernel `zQ(z)(a + bz)`.
 
 **Not here.** Irreducibility of the degree-16 polynomial and the interlacing of its roots; `SL₂(ℤ)^ab ≅ ℤ/12` itself and the Weil representation / discriminant forms (items 131, 138–140); the Smith form and the resultant derivation of `det A` (items 94–95); the finite slot and energy searches (items 90, 96, 99–100, 106); the Pfaffian (135–136); E₁₉₇'s data (114, 116–117); the per-vertex self-energy (152; the tree's Green function at a cell is `Dec30/OpenEnd/Resonances167`, to join).
+
+## 655. The Weil gap and the primon gas are one cutoff: the box's infrared size is the gas's ultraviolet cutoff, 2026-12-31
+
+Tom, 2026-12-31: "how is that related to chemical potentials or the i, j and the divergence UV/IR", "so link it".
+
+**Lean.** `Vendor/Whole/Dec31/PrimonGas/UVIR.lean`, standard axioms. `energy x s = Σ_{n ≤ x} Λ(n) n^{−s}`, the gas's mean energy with cutoff `log x`.
+- `primeSym_eq_re_energy`: the Weil form's prime kernel `P_x(τ)` (`RH.Door2.primeSym`) is `Re U_x(½ + iτ)`.
+- `weilForm_eq_energy`: `W_x(g) = (1/π) ∫₀^∞ ĝ² (k − 2 Re U_x(½ + iτ))` on photon-free windows (`RH.Door2.weilForm_fourier`).
+- `box_sets_cutoff`: for a window of level `x` the averaged energy is the same at every cutoff `y ≥ x` (`primeComb_eq_of_le`).
+- `renormalised_energy_limit`: the `s`-derivatives of `Σ_{p<N} p^{−s} − E_N(s)` converge locally uniformly on `Re s > ½` (Mathlib's `TendstoLocallyUniformlyOn.deriv`).
+
+**What it teaches.** One family, the cutoff energies of the primon gas, read at both ends: right of the line it has a UV limit after the Hagedorn counterterm (join 646); on the line it has no limit, and its average against a window's spectrum is the Weil form, whose box size `L` is the cutoff `log x = 2L`, gapped in every box and massless as `L → ∞` (joins 632, 636). The infrared limit of the box is the ultraviolet limit of the gas. The statements are identities and a derivative; the content is in the two ends. The chemical-potential reading (the ½ as the number potential of `RH.ChemicalPotential`, `χ(p)` and `p^{−it}` as imaginary potentials for charge and energy) is a reading, not a theorem here.

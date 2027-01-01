@@ -667,6 +667,14 @@ what we think it means, each kept apart from what is proved under it.
   As `ħ → 0` that leaves the solutions of Einstein's equations for the two waves of a Gowdy universe, and every such solution inside the table is reached (`RH.GravityLaw.EinsteinLimit.follow_field`).
   The last of Einstein's equations, the momentum constraint, is a condition on the states: with it they follow the vacuum metrics and nothing else (`rootIIVacuum`).
   [Gravity and the waves](docs/record/gravity.md#root-ii-is-a-theorem)
+- **The primon gas has a thermodynamic limit right of the critical line, and charge cancels its divergence.** The gas with one species per prime has
+  partition function `ζ`; right of the line its whole divergence is the density of species, and subtracting it leaves a nonzero limit (the record's
+  deep Riemann hypothesis for `ζ`, `RH.PrimonGas.deepRHZeta`, `boson_gas`). Give the species the charges of a Dirichlet character and nothing has to be
+  subtracted: the bare Euler product tends to `L(s, χ)` (`charged_gas`). Classical from RH and GRH; new in Lean, with the record's two open statements
+  closed. [Its page](https://latticedefect.github.io/unified-field-lean/primongas.html)
+- **The Weil form is gapped in every box and massless in infinite volume.** With RH its bottom over windows of the box `[−L, L]` is positive at every
+  level and tends to zero, at most `C x² e^{−πx/(2e⁶)}`; what gaps the box is the count of distinct zeros (`RH.WeilGap.weil_gap`, `bottom_le_exp`).
+  [Its page](https://latticedefect.github.io/unified-field-lean/weilgap.html)
 - **Hysteresis measures a gap.** A black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's
   bound and the trivial eigenvalue (`RH.Hysteresis.band_eq`). [Its page](https://latticedefect.github.io/unified-field-lean/hysteresis.html)
 - **The rank of an elliptic curve is read off densities.** The densities at the primes determine a wave that satisfies Ramanujan's bound, as the density

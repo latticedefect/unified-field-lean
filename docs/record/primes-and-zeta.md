@@ -405,6 +405,12 @@ A gas whose species carry the charges `χ(p)` of a nontrivial Dirichlet characte
 `Σ_{p ≤ x} χ(p) p^{−s}` converges locally uniformly on `Re s > ½` (`primeSeriesRight`, the record's `PrimeSeriesRight`), and the bare
 Euler product tends to `L(s, χ)` there (`charged_gas`).
 
+The gas and the Weil gap of the section above are one cutoff seen from two sides. The gas's mean energy with cutoff `log x` is
+`U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}`; the Weil form at level `x` is its real part on the critical line averaged against the window's
+spectrum, `W_x(g) = (1/π) ∫ ĝ² (k − 2 Re U_x(½ + iτ))` (`RH.PrimonGas.weilForm_eq_energy`), and a window of the box `[−L, L]` sees the
+cutoff `log x = 2L` and nothing above it (`box_sets_cutoff`). Right of the line the renormalised energy has its UV limit
+(`renormalised_energy_limit`); on the line only the window-average is controlled, and it is the gapped, massless form.
+
 ## Twin primes among polynomials over a finite field
 
 Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. Degree 2, `q` odd: `q(q − 2 + χ(−1))/4` (`RH.TwinPrime.card_twin_quadratic`). Degree 3,

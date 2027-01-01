@@ -242,6 +242,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | the gap closes exponentially fast: `bottom x ≤ C x² e^{−πx/(2e⁶)}` for `x ≥ e¹²` | `RH.WeilGap.bottom_le_exp` |
 | deep RH for `ζ` right of the line: the Euler products, renormalised by `e^{∫ t^{−s}(1−1/t)/log t}`, converge on `Re s > ½`; the primon gases have a thermodynamic limit there | `RH.PrimonGas.deepRHZeta`, `boson_gas`, `fermion_gas` |
 | every nontrivial Dirichlet character right of the line: `θ(x, χ) = O(√x log² x)`, the prime series converges, and the Euler product tends to `L(s, χ)` with no counterterm | `RH.PrimonGas.thetaChi_bound`, `primeSeriesRight`, `charged_gas` |
+| the Weil form at level `x` is the window-averaged mean energy of the primon gas with cutoff `log x` on the critical line; the box `[−log x/2, log x/2]` sets that cutoff; right of the line the renormalised energy has its UV limit | `RH.PrimonGas.weilForm_eq_energy`, `box_sets_cutoff`, `renormalised_energy_limit` |
 
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`

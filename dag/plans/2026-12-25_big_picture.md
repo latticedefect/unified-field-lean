@@ -8841,3 +8841,23 @@ follow it to `L(s, χ)` by the identity theorem.
 **What it teaches.** The divergence of the primon gas is the density of its species, and charge neutrality cancels it: a gas whose
 charges are equidistributed over the classes has a thermodynamic limit right of the line with no renormalisation at all. As mathematics
 this is a classical consequence of GRH; what is new is the Lean and the closing of the record's statement.
+
+### 10.539 The 31st: the box's infrared size is the gas's ultraviolet cutoff
+
+Tom: "how is that related to chemical potentials or the i, j and the divergence UV/IR", "so link it". Join 655, `PrimonGas/UVIR.lean`.
+
+The primon gas's states up to energy `log x` are the prime powers `n ≤ x`, and its mean energy with that cutoff is
+`U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}`. The Weil form at level `x` turns out to be that energy on the critical line: its prime kernel is
+`Re U_x(½ + iτ)` (`primeSym_eq_re_energy`), so `W_x(g)` is the pole's square plus the archimedean energy minus twice the gas's energy
+averaged against the window's spectrum (`weilForm_eq_energy`, from `RH.Door2.weilForm_fourier`). A window of the box `[−L, L]` sees the
+gas only up to energy `log x = 2L`: raising the cutoff changes nothing (`box_sets_cutoff`, from the window's support). Right of the line
+the same gas has an ultraviolet limit, and so has its energy, the derivative of the renormalised free energy (`renormalised_energy_limit`).
+
+**What it teaches.** Today's two results are the two ends of one limit. The box's infrared size is the gas's ultraviolet cutoff, by
+Fourier duality between the window variable `w` and the energy `log p`. Right of the line the gas's UV limit exists after one
+counterterm, the Hagedorn term; on the line the energy has no limit, and what survives is its window-average, the Weil form, positive
+in every box and massless as the box grows. The square-root fluctuations of the primes decide both: right of ½ they are summable, on ½
+they are only averageable. Read with `RH.ChemicalPotential`: the ½ is the number potential that lowers the energy `s log q` to
+`(s − ½) log q`; `χ(p)` and `p^{−it}` are imaginary potentials for charge and energy, Ramanujan's bound being that the charge's
+potential is imaginary (`ramanujan_iff_imaginary`). Those are readings; the joins above are theorems, identities and a derivative, whose
+content is in the ends they join.
