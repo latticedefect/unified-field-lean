@@ -19091,7 +19091,7 @@ Tom: "Prove they exist". Files `Dec31/ExactRipple/{StandingWave, Exist}.lean`, `
 
 **Triviality.** For `A = 0` it is the still universe. The content is `A > 0`.
 
-**Not here.** Ripples on a universe that moves. Ripples of the length of the lattice spacing: these are long next to it. That the rate fails for states from which energy escapes.
+**Not here.** Ripples on a universe that moves, ripples of the length of the lattice spacing, and that the rate fails for states from which energy escapes: proved on 2027-01-01, joins 771, 772, 773.
 
 ## 765. The universe's potential is the transfer matrix's characteristic polynomial: the twisted time torus is a rotation, the recollapse a boost, the networks' modes universes that never turn, 2027-01-01
 
@@ -19190,3 +19190,35 @@ Tom, 2027-01-01: "keep going on gln".
 - `joint_eigen_iff`: there is `v ≠ 0` with `act t u v = χ₀(u) e^{ilt} v` for all `t, u` iff `L(χ₀, ½ + il) = 0`. The compact part separates the characters (`MulChar.ext`) and time separates the zeros.
 
 **Not here.** Multiplicities (one coordinate per zero), and the maps from level `N` to level `NM`.
+
+## 771. Energy that has escaped does not fade: the condition of the rate of light is needed, 2027-01-01
+
+Tom: "okay close the opened"; earlier, "it either kicks into a mass particle, or decays as heat". Files `Dec31/ExactRipple/{Polarized, Escape}.lean`, `RH.GravityLaw.EinsteinLimit`. It closes what 755 and 766 left open.
+
+**What was there**, used by name: `energyN_form`, `coupOp_symm`, `gRen_rate`, `Fw.form_limit`, `wave_states`, `follow_family` (766), `totE_deriv`, `Fw.ripple_light_limit` (755, 759), `isWave_const`.
+
+**Joined.** No hypothesis. **`Pol.wave`**: with `P' = 1/4` everywhere a Gowdy universe is `P_tt = e^(−2t) P_θθ`; `steadyU_energy`: the one that expands at the steady speed `R` has the energy `L R²/2` at every time. `totE_comb`: the energy of a sum of two states, up to the product of the roots. **`escape_exists`**: for every `A > 0` there are unit states of bounded energy that follow the universe standing still, whose energy beyond it tends to `A` at every time of the interval, and energy has escaped from them (`¬Tight`). They are the still universe with a part of norm `ε` that expands at the speed `√(2A/L)/ε`.
+
+**What it teaches.** Escaped energy is all motion and no bonds, and the bonds are what the first law takes from. So it stands still while light falls as `e^(−t)`: the two ends of `Fw.ripple_between`, between no fall and `e^(−2t)`, are not both idle, for the upper one is reached.
+
+**Not here.** That escaped energy is a mass: nothing says it rests at a place.
+
+## 772. Ripples on a universe that moves, 2027-01-01
+
+File `Dec31/ExactRipple/Moving.lean`. **What was there**: as in 766, with Mathlib's Riemann–Lebesgue lemma.
+
+**Joined.** **`moving_wave`**: on every universe with `P' = 1/4`, whatever `P` does in place and time, there are exact ripples of any energy, as low as we like; the energies add because the overlap of a fixed speed with a fast wave tends to zero (`overlap`). `stiff_motion`, `stiff_bonds`: what has little norm has little energy, also when the universe moves. **`ripples_exist_moving`**: for every such solution with `P > 0` on the interval, states that follow it with the energy `A` beyond it, none escaped, and it falls as `e^(−(t − a)) A`.
+
+**What it teaches.** Ripples need no quiet background. They ride on a universe that expands and has waves of its own, they redshift as light does, and it is not changed by them.
+
+**Not here.** Universes with both fields `P`, `P'` moving: the tree has no theorem that gives their solutions from their start.
+
+## 773. The shortest ripples, each point against its neighbours, fade as light does, 2027-01-01
+
+Files `Dec31/ExactRipple/{Short, ShortExist}.lean`. **What was there**: `grad_fst_x`, `grad_fst_y`, `lattice_growth`, the packets of `fol_sharp` with their bounds (`dataBound_of`, `relE_small`, `comp_pkF_sub_le`), `siteF`, `Fw.ripple_light_limit`.
+
+**Joined.** No hypothesis. **`exists_short_lattice`**: on the line of a still universe the classical lattice is linear, so the wave `cos(2π⌊(n+1)/2⌋ j/(n+1))`, which is `(−1)^j` for an even number of points, is an exact solution of the lattice, with any energy. **`fol_short`**: packets that carry it. **`short_stiff`**: near them nothing with little norm has more than a little energy. **`ripples_exist_short`**: states that follow the still universe and carry this wave (`ShortAt`) with the energy `A`; none has escaped; it falls as `e^(−(t − a)) A`.
+
+**What it teaches.** The lattice has no length below which ripples stop being light in this sense: at its own spacing the energy still falls as light's. Short ripples go round the circle more slowly than light; the rate does not see that, because motion and bonds are equal in the mean at every length.
+
+**Triviality, all three.** For `A = 0` they say nothing new; the content is `A > 0`.

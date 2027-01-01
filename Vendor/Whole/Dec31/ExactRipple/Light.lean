@@ -13,7 +13,7 @@ States follow a solution `w` of the field equations (`Fw`). `exE` is the energy 
 
 **Why.** The first law takes twice the bonds from the energy. The current of the field that points from the path to the points of the lattice is small, because the points are near the path, and its derivative is twice the motion of the ripples less twice their bonds (`virial_law`). So in the mean over the time motion and bonds are equal, and the energy falls at its own size.
 
-**The condition is on the states at one time.** Without it a part of the state of vanishing weight may carry a finite energy away from `w`. That such states exist, and that the rate fails for them, is not proved here.
+**The condition is on the states at one time.** Without it a part of the state of vanishing weight may carry a finite energy away from `w`. Such states exist and the rate fails for them: `escape_exists` (`Escape.lean`).
 
 **Not here.** The energy at each place. The lattice at a fixed `ħ`.
 -/

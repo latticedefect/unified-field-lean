@@ -12,7 +12,7 @@ Tom, 2026-12-31: "no energy escapes because its perfect transmission with light"
 
 **Why.** A state from which no energy has escaped has a slow curve near it with the whole of its energy. The energy of both falls by twice the bonds, and the state has at least the bonds of the curve. So the state cannot keep energy that the curve has not.
 
-**Not here.** That states begin so: it stays a condition on the states at one time. Transmission in the sense of a wave that meets a wall and is not reflected is another statement.
+**Not here.** That every state begins so: some do not (`escape_exists`), and it stays a condition on the states at one time. Transmission in the sense of a wave that meets a wall and is not reflected is another statement.
 -/
 
 set_option autoImplicit false

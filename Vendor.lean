@@ -16847,3 +16847,8 @@ import Vendor.Whole.Dec31.ExactRipple.Transmission
 import Vendor.Whole.Dec31.ExactRipple.StandingWave
 import Vendor.Whole.Dec31.ExactRipple.Exist
 import Vendor.Whole.Jan01.EchoRay.EchoRay
+import Vendor.Whole.Dec31.ExactRipple.Polarized
+import Vendor.Whole.Dec31.ExactRipple.Escape
+import Vendor.Whole.Dec31.ExactRipple.Moving
+import Vendor.Whole.Dec31.ExactRipple.Short
+import Vendor.Whole.Dec31.ExactRipple.ShortExist

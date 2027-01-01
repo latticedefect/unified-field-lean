@@ -12,7 +12,7 @@ Tom, 2026-12-31: "Prove they exist". `Fw.ripple_light` and `Fw.transmission` are
 * **`exists_ripples`**: for every `A ≥ 0` there are unit states that follow the universe that stands still, have the energy `A` beyond it, and from which none has escaped. They follow exact classical ripples that get faster and lower as `ħ → 0`.
 * **`ripples_exist`**: so there are lattices, evolutions and states for which the energy of the ripples is `e^(−(t − a)) A` in the limit at every time `t`. No hypothesis.
 
-**Not here.** Ripples on a universe that moves. Ripples of the length of the lattice spacing: these are long next to it.
+**Elsewhere.** Ripples on a universe that moves: `Moving.lean`. These ripples are long next to the spacing of the lattice; the shortest ones are in `ShortExist.lean`.
 -/
 
 set_option autoImplicit false
