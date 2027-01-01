@@ -251,6 +251,8 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | deep RH for `ζ` right of the line: the Euler products, renormalised by `e^{∫ t^{−s}(1−1/t)/log t}`, converge on `Re s > ½`; the primon gases have a thermodynamic limit there | `RH.PrimonGas.deepRHZeta`, `boson_gas`, `fermion_gas` |
 | every nontrivial Dirichlet character right of the line: `θ(x, χ) = O(√x log² x)`, the prime series converges, and the Euler product tends to `L(s, χ)` with no counterterm | `RH.PrimonGas.thetaChi_bound`, `primeSeriesRight`, `charged_gas` |
 | the Weil form at level `x` is the window-averaged mean energy of the primon gas with cutoff `log x` on the critical line; the box `[−log x/2, log x/2]` sets that cutoff; right of the line the renormalised energy has its UV limit | `RH.PrimonGas.weilForm_eq_energy`, `box_sets_cutoff`, `renormalised_energy_limit` |
+| the truncated explicit formula for every primitive Dirichlet `χ`, one constant for all: `‖ψ₀(χ, x) + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))`, from the sharp truncated Perron formula and the contour at `Re s = ¼` | `RH.DeepLine.explicitFormulaQuarter`, `perron_sharp` |
+| deep RH on the critical line for every primitive `χ` is Conrad's `ψ₀(χ, x) = o(√x log x)`; it holds off a set of finite logarithmic measure, and smoothed over `[x, 2x]` at every height | `RH.DeepLine.DeepEquiv.deepRH_iff`, `AlmostDeep.deepRH_almost_every_primitive`, `TwistedPsi.avgPsiT_littleO_primitive` |
 
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
@@ -260,6 +262,7 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 - *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage`
 - *the Weil form in a box: its gap and its massless limit.* Dec31: `WeilGap`
 - *the primon gas: deep RH right of the line, the thermodynamic limit.* Dec31: `PrimonGas`
+- *deep RH on the line: Conrad's condition, almost everywhere and smoothed; the truncated explicit formula.* Dec31: `DeepLine`
 
 ### Elliptic curves, abc and the arithmetic theorems
 

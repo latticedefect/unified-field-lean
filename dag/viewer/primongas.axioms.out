@@ -1,3 +1,10 @@
+-- module Vendor/Whole/Dec31/DeepLine/AlmostDeep.lean 11c9d94ba78a5f85
+-- module Vendor/Whole/Dec31/DeepLine/DeepEquiv.lean dea82e08c1e6e9a2
+-- module Vendor/Whole/Dec31/DeepLine/Perron.lean 48caa1e7e9172797
+-- module Vendor/Whole/Dec31/DeepLine/Quarter.lean ea413401cd75abf4
+-- module Vendor/Whole/Dec31/DeepLine/SmoothedPsi.lean 261c395dda8a8a48
+-- module Vendor/Whole/Dec31/DeepLine/TwistedPsi.lean cc5b31538396fda4
+-- module Vendor/Whole/Dec31/DeepLine/Zeros.lean 5a329eff4b08a831
 -- module Vendor/Whole/Dec31/PrimonGas/Charged.lean ec40de9b7118e4ee
 -- module Vendor/Whole/Dec31/PrimonGas/ChiSum.lean fe1cdd5531dd412a
 -- module Vendor/Whole/Dec31/PrimonGas/Deep.lean 63aadc430c3bddd9
@@ -17,4 +24,13 @@
 'RH.PrimonGas.weilForm_eq_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonGas.box_sets_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonGas.renormalised_energy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 30376 MB, largest Lean process 6213 MB, 8 s compiling, done
+'RH.DeepLine.zeroCount_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.recip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.perron_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.explicitFormulaQuarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.SmoothedPsi.avgPsi_littleO_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.TwistedPsi.avgPsiT_littleO_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.DeepEquiv.sharpEuler_iff_psiLittleO_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.DeepEquiv.deepRH_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepLine.AlmostDeep.deepRH_almost_every_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20215 MB, largest Lean process 11127 MB, 22 s compiling, done

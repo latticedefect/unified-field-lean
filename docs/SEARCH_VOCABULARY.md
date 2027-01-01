@@ -163,6 +163,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `primesBelow` `1 \+ \(p : ℂ\) \^ \(-s\)` `EN N s`
 - where: Dec31/PrimonGas, Oct30/ZetaPoleDoor, Nov21/DrhChallenge, Nov12/PrimonGasLeeYang, Dec24/PrimeErrors, Nov16/BlowupReader
 
+### @deepline: Deep Riemann hypothesis on the critical line; Conrad's condition; truncated explicit formula; sharp truncated Perron formula; almost-everywhere deep RH
+- plain: whether the Euler product still converges on the critical line: it does exactly when the prime sum twisted by `χ` is a logarithm smaller than GRH gives, which holds on average and for almost every `x`
+- names: `DeepLine` `deepRH_iff` `DeepRHPrimitive` `SharpEuler` `sharpEuler_iff_psiLittleO_primitive` `PsiLittleO` `deepRH_almost_every_primitive` `avgPsi_littleO_primitive` `avgPsiT_littleO_primitive` `avgEulerLog_tendsto_primitive` `psi_bound` `explicitFormulaQuarter` `ExplicitFormulaQuarter` `ExplicitFormulaClosed` `perron_sharp` `perronInt` `zeroCount_holds` `ZeroCount` `recip_bound` `zfin` `grhChi` `GRHChi` `Gχ` `psi0` `zsum` `zsumR` `zerosIn` `Conrad`
+- formulas: `psi0 χ u` `zsum χ 0 T` `Real.sqrt u \* Real.log u`
+- where: Dec31/DeepLine, Dec26/PrimesInAP, Dec26/NFExplicit, Dec25/ZetaDirac, Nov21/DrhChallenge, Ports/AlpogeRow0b
+
 ### @weilgap: Spectral gap of the Weil form; bottom of the Weil quadratic form over unit windows; coercivity; zeros as a uniqueness set; distinct zeros on the line
 - plain: the Weil form is a system in a box of size log x/2; it has a gap in every box and goes massless as the box grows
 - names: `WeilGap` `weil_gap` `bottom` `bottom_pos` `bottom_nonneg` `bottom_tendsto_zero` `bottom_antitone` `term_le_weilForm` `Ordinates` `OrdinatesSuperlinear` `ordinatesSuperlinear` `cosEntire` `GroundExists` `minimizingCompact` `thmA0` `N0star` `Ndist` `sum_divisor_le` `bottom_le_exp` `xiTail_weight_le_dexp` `weilBInf_molCut_self_le` `size of the gap` `rate` `Jensen` `uniqueness set` `ground state`

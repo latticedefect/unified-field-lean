@@ -8861,3 +8861,17 @@ they are only averageable. Read with `RH.ChemicalPotential`: the ½ is the numbe
 `(s − ½) log q`; `χ(p)` and `p^{−it}` are imaginary potentials for charge and energy, Ramanujan's bound being that the charge's
 potential is imaginary (`ramanujan_iff_imaginary`). Those are readings; the joins above are theorems, identities and a derivative, whose
 content is in the ends they join.
+
+### 10.540 The 31st: deep RH on the critical line is one condition, and it holds almost everywhere
+
+Tom: "now try deep RH on the line", then "can we prove the explicit formula here too", "Yes, prove it". Join 713, `Vendor/Whole/Dec31/DeepLine/`.
+
+Right of the line the primon gas has a limit once the density of species is subtracted (10.537). On the line RH does not suffice. The November files had reduced
+the question to Conrad's condition and proved it smoothed and almost everywhere, on an explicit formula borrowed from Alpöge's tree. That tree is gone; the chain
+is rebuilt on his definitions and now rests on nothing outside: GRH from the tree, the zero counts from `PrimesInAP` and `NFExplicit`, the sharp Perron formula
+from `ZetaDirac`'s one-term bound, and the explicit formula with its contour stopped at `Re s = ¼`.
+
+For every primitive Dirichlet `χ`: the Euler products converge on the whole line iff `ψ₀(χ, x) = o(√x log x)` (`deepRH_iff`); the exceptions have finite
+logarithmic measure (`deepRH_almost_every_primitive`); averaged over `[x, 2x]` it holds at every height (`avgPsiT_littleO_primitive`). In the gas's words: each
+zero is a wave in the charged energy, of size `√x/|ρ|`; the line converges when their phases save one logarithm; on average and in mean square they do. What is
+open is the pointwise cancellation. The `x^{1/4}` left by the contour at `¼` is below every wave, so the left half-plane does not enter.

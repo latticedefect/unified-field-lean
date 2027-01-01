@@ -18260,6 +18260,42 @@ Tom, 2026-12-31: "see if you can prove the M gap with all our stuff", "the deter
 
 **Not here.** Link 5 did not move. `δ` is not computed (compactness in `Z1_small`) and its dependence on `l` is open.
 
+## 713. Deep RH on the critical line is Conrad's condition, and it holds almost everywhere: the explicit formula proved here, 2026-12-31
+
+Tom, 2026-12-31: "now try deep RH on the line", "can we prove the explicit formula here too", "Yes, prove it".
+
+**Lean.** `Vendor/Whole/Dec31/DeepLine/`, `RH.DeepLine`, 16 files, standard axioms, no hypothesis (`PortAxioms.lean`, 12 theorems). The November chain
+(`intake/raw/plans_2026-11-22/hecke_touch`: ExplicitPull, ZeroSq, ZeroDist, SmoothedPsi, IntegralConv, PsiOne, EulerLog, TwistedPsi, DeepEquiv, AlmostDeep) rested on five
+results of Alpöge's tree no longer on disk; it is rebuilt on his definitions (`GlobalTheory.Mem.An.zerosIn/zmult/zsum/zsumR`, `GlobalTheoryTheory.psi0`, built in
+`Ports/AlpogeRow0b`), and every input is now proved here.
+
+**Used by name.** `RH.FieldLines.Forms.primitiveDirichletLZerosOnLine` (GRH in the strip, `New.grh`); `RH.PrimesInAP.zero_density_L`, `entireOne_L`,
+`good_height_L`, `logDeriv_left_line_L`, `chiLam`, `LSeries_chiLam_eq` (Dec26); `RH.NFExplicit.zerosBox_finite_of`, `zero_density`, `good_height`,
+`logDeriv_left_line` at `K = ℚ`, `fiber_bound_of` (Dec26); `RH.OpenAIERH.dedekindZeta_rat`; `RH.ZetaDirac.perron_one_term` (Dec25); OpenAI's `Rectangle.residues`.
+
+- `Zeros`: `zfin`, `zsumR_eq`, `zeroCount_holds` (Alpöge's `ZeroCount`: `≤ C log(q(|t| + 2))` zeros in a unit window), `recip_bound`, through `Gχ` (`L(χ, ·)`, or
+  `(s − 1) ζ(s)` at `q = 1`), entire with the strip zeros and orders of `L`. With GRH, `|ρ| ≥ ½`, so `Σ_{|γ| ≤ 1} 1/|ρ|` is at most twice a count.
+- `Perron.perron_sharp`: `|Σ_{n ≤ x} a(n) − (1/2π) ∫_{−T}^{T} L(a, c + it) x^{c+it}/(c + it) dt| ≤ C (x log² x/T + log x)`, `|a| ≤ Λ`, `c = 1 + 1/log x`. Near
+  `n = x` no contour: the integral at `log y` differs from the one at `1/T` by at most `2/π` (`|e^{ia} − e^{ib}| ≤ |a − b|`, `|c + it| ≥ |t|`).
+- `Quarter.explicitFormulaQuarter`: `‖ψ₀(χ, x) + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))`, `2 ≤ T ≤ x`, one `C` for every primitive `χ`: the contour
+  `[¼, c] × [−T′, T′]` at a good height (`QuarterEdges.q_rect`), the left edge from `∫ dt/|¼ + it| = 2 arsinh(4T)`; below `x = e`, where `c > 2`, a direct bound uniform in `q`.
+  Alpöge's `explicit_formula_closed` (named as `ExplicitFormulaClosed`, now unused) has `log(qx) + Σ_{|γ| ≤ 1} 1/|ρ|` for the `x^{1/4}` term; it needs `L′/L` left of `0`.
+- `DeepEquiv.deepRH_iff`, `sharpEuler_iff_psiLittleO_primitive`: the Euler product of `L(s, χ)` converges at `½ + it` (where `L ≠ 0`) iff `ψ₀(χ, x) = o(√x log x)`; for every primitive `χ` at once.
+- `SmoothedPsi.avgPsi_littleO_primitive`, `TwistedPsi.avgPsiT_littleO_primitive`, `EulerLog.avgEulerLog_tendsto_primitive`: averaged over `[x, 2x]`, `O(√x)`, at every height.
+- `AlmostDeep.deepRH_almost_every_primitive`: for every `ε > 0`, `∫_{|ψ₀(χ, x)| > ε √x log x, x > 1} dx/x < ∞`.
+- `ExplicitPull.psi_bound`: `ψ₀(χ, x) = O(√x log² x)`, the `q`-dependence written out.
+
+**What it teaches.** Each zero on the line is a wave `√x x^{iγ}/ρ` in the charged energy `ψ₀`; their sizes add to `√x log² T`, and deep RH on the line is the one
+logarithm their phases must cancel. On a window the phases cancel (smoothed deep RH); in mean square against `dx/x` they are nearly orthogonal, because the
+`γ` are distinct and `Σ 1/|ρ|²` converges, so the failures have finite logarithmic measure. Stopping the contour at `¼` costs `x^{1/4}`, below every zero's `√x`:
+the left half-plane plays no part in deep RH. The open statement is one condition, `ψ₀(χ, x) = o(√x log x)` for every `x`, where the phases would have to cancel
+without an average.
+
+**Triviality.** `deepRH_iff` is an equivalence; its content is partial summation with the convergence of `∫ ψ₀ u^{−3/2−it} du` (`IntegralConv.Jint_tendsto`), which uses the
+explicit formula. The almost-everywhere statement is not an equivalence: it bounds the measure of a set defined by `ψ₀` itself.
+
+**Not here.** Conrad's condition for every `x`; Alpöge's form of the explicit formula (the left half-plane).
+
 ## 714. Thesis chapter 7, second pass: the lepton levels' orbit-b factors, `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370`, the Ollivier curvatures certified, `ℤ[φ]` a PID, `B₃ ↠ SL₂(ℤ)`, the lepton potential, 2026-12-31
 
 Tom: "work on those please" (the open items of join 700). Files `Dec31/ThesisCh7/{Levels, Points, Potential, Braid, GoldenPID, Ollivier}.lean`, namespaces `RH.ThesisCh7.{Levels, Points, Potential, Braid, GoldenPID, Ollivier}`; `Axioms.lean` now prints 207 theorems, all standard. Work list `dag/plans/2026-12-31_thesis_ch7_lean_todo.md` (found-table updated).

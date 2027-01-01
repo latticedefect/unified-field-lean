@@ -411,6 +411,13 @@ spectrum, `W_x(g) = (1/π) ∫ ĝ² (k − 2 Re U_x(½ + iτ))` (`RH.PrimonGas.w
 cutoff `log x = 2L` and nothing above it (`box_sets_cutoff`). Right of the line the renormalised energy has its UV limit
 (`renormalised_energy_limit`); on the line only the window-average is controlled, and it is the gapped, massless form.
 
+On the line itself RH is not enough. For every primitive Dirichlet `χ` the Euler products converge on the whole critical line iff
+`ψ₀(χ, x) = Σ_{n ≤ x} χ(n)Λ(n) − [χ = 1] x` is `o(√x log x)` (`RH.DeepLine.DeepEquiv.deepRH_iff`, Conrad's condition, one logarithm below GRH's
+`O(√x log² x)`, `ExplicitPull.psi_bound`). The tree proves it off a set of finite logarithmic measure (`AlmostDeep.deepRH_almost_every_primitive`) and
+averaged over `[x, 2x]` at every height (`TwistedPsi.avgPsiT_littleO_primitive`), with no hypothesis (2026-12-31, `Vendor/Whole/Dec31/DeepLine`). The
+input is a truncated explicit formula proved here, `‖ψ₀(χ, x) + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))` (`explicitFormulaQuarter`),
+from the sharp truncated Perron formula (`perron_sharp`) and the contour at `Re s = ¼`. Conrad's condition for every `x` is open.
+
 ## Twin primes among polynomials over a finite field
 
 Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. Degree 2, `q` odd: `q(q − 2 + χ(−1))/4` (`RH.TwinPrime.card_twin_quadratic`). Degree 3,

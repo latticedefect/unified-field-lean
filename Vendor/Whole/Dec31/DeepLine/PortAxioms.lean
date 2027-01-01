@@ -19,3 +19,7 @@ set_option autoImplicit false
 #print axioms RH.DeepLine.DeepEquiv.sharpEuler_iff_psiLittleO_primitive
 #print axioms RH.DeepLine.DeepEquiv.deepRH_iff
 #print axioms RH.DeepLine.AlmostDeep.deepRH_almost_every_primitive
+#print axioms RH.DeepLine.perron_sharp
+#print axioms RH.DeepLine.explicitFormulaQuarter
+#print axioms RH.DeepLine.recip_bound
+#print axioms RH.DeepLine.zeroCount_holds

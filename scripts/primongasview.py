@@ -23,7 +23,14 @@ CITED = [(G + 'PrimeSum', ['EN_continuousOn', 'primeSum_sub_EN_tendsto']),
          (G + 'Gas', ['deep_limit', 'boson_gas', 'fermion_gas']),
          (G + 'ChiSum', ['thetaChi_bound', 'primeSeriesRight']),
          (G + 'Charged', ['charged_gas']),
-         (G + 'UVIR', ['primeSym_eq_re_energy', 'weilForm_eq_energy', 'box_sets_cutoff', 'renormalised_energy_limit'])]
+         (G + 'UVIR', ['primeSym_eq_re_energy', 'weilForm_eq_energy', 'box_sets_cutoff', 'renormalised_energy_limit']),
+         ('Dec31/DeepLine/Zeros', ['zeroCount_holds', 'recip_bound']),
+         ('Dec31/DeepLine/Perron', ['perron_sharp']),
+         ('Dec31/DeepLine/Quarter', ['explicitFormulaQuarter']),
+         ('Dec31/DeepLine/SmoothedPsi', ['avgPsi_littleO_primitive']),
+         ('Dec31/DeepLine/TwistedPsi', ['avgPsiT_littleO_primitive']),
+         ('Dec31/DeepLine/DeepEquiv', ['sharpEuler_iff_psiLittleO_primitive', 'deepRH_iff']),
+         ('Dec31/DeepLine/AlmostDeep', ['deepRH_almost_every_primitive'])]
 FILES = [W + f + '.lean' for f, _ in CITED]
 
 
@@ -58,7 +65,7 @@ def main():
     out = RL.page('primongas.html', 'The primon gas right of the line', [('sum-s', 'In one page'), ('gas-s', 'The gas'), ('mech-s', 'The mechanism'),
                                                                         ('phase-s', 'The phase diagram'), ('thm1-s', 'Deep RH for ζ'), ('two-s', 'Bosons and fermions'),
                                                                         ('chg-s', 'The charged gas'), ('pic-s', 'The neutral gas, live'), ('pic2-s', 'The charged gas, live'),
-                                                                        ('uvir-s', 'UV and IR'), ('read-s', 'The reading'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')],
+                                                                        ('uvir-s', 'UV and IR'), ('line-s', 'On the line'), ('read-s', 'The reading'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')],
                   body, footer, {}, SCRIPT)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(out)
@@ -93,9 +100,12 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
     <li><b>Fermions follow.</b> The fermionic gas tends to the bosonic limit divided by <span class="mono">ζ(2s)</span> ({{fermion_gas}}).</li>
     <li><b>Charge cancels it.</b> Give the particles the charges of a Dirichlet character and there is nothing to subtract: the bare product converges to <span class="mono">L(s, χ)</span>
       everywhere right of the line ({{charged_gas}}), closing the record’s <span class="mono">PrimeSeriesRight</span>.</li>
+    <li><b>On the line, almost always.</b> At <span class="mono">Re s = ½</span> the convergence of the Euler products is exactly Conrad’s condition
+      <span class="mono">ψ₀(χ, x) = o(√x log x)</span> ({{deepRH_iff}}), and the tree proves it off a set of finite logarithmic measure ({{deepRH_almost_every_primitive}})
+      and on average at every height ({{avgPsiT_littleO_primitive}}), from a truncated explicit formula proved here ({{explicitFormulaQuarter}}).</li>
   </ol>
-  <p class="note" style="margin-bottom:0">The mathematics is a classical consequence of RH and GRH. New here: nine theorems in Lean on the standard axioms, the two open statements of the record closed,
-  and the reading of the critical line as the phase boundary of the renormalised gas.</p>
+  <p class="note" style="margin-bottom:0">The mathematics is a classical consequence of RH and GRH. New here: twenty-two theorems in Lean on the standard axioms, the two open statements of the record
+  right of the line closed, the line reduced to one condition, and the reading of the critical line as the phase boundary of the renormalised gas.</p>
   </div>
 </section>
 
@@ -199,6 +209,23 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
   in the two ends they join.</p>
 </section>
 
+<section id="line-s">
+  <h2>On the line</h2>
+  <p class="lede">At <span class="mono">Re s = ½</span> the counterterm no longer suffices, and RH is not enough. What decides it is how far the charged energy
+  <span class="mono">ψ₀(χ, x) = Σ_{n ≤ x} χ(n) Λ(n)</span> strays: GRH gives <span class="mono">O(√x log² x)</span>, and the Euler products converge on the whole line exactly when
+  it is <span class="mono">o(√x log x)</span>, one logarithm less, for every primitive <span class="mono">χ</span> ({{deepRH_iff}}, {{sharpEuler_iff_psiLittleO_primitive}}).</p>
+  <p>The mechanism is the zeros. By the explicit formula <span class="mono">ψ₀(χ, x) ≈ −Σ_{|γ| ≤ T} x^ρ/ρ</span>, each zero on the line a wave <span class="mono">√x · x^{iγ}/ρ</span>;
+  the sum of their sizes is <span class="mono">√x log² T</span>, and the logarithm that deep RH saves is the one their phases must cancel. Averaged over a window
+  <span class="mono">[x, 2x]</span> the waves cancel and the smoothed energy is <span class="mono">O(√x)</span>, at the centre and at every height
+  ({{avgPsi_littleO_primitive}}, {{avgPsiT_littleO_primitive}}). Squared and integrated against <span class="mono">dx/x</span>, the waves are nearly orthogonal (their frequencies
+  <span class="mono">γ</span> are distinct, with <span class="mono">Σ 1/|ρ|²</span> bounded), so the set of <span class="mono">x</span> with
+  <span class="mono">|ψ₀(χ, x)| &gt; ε √x log x</span> has finite logarithmic measure ({{deepRH_almost_every_primitive}}). What is not proved is that it is bounded.</p>
+  <p>The explicit formula is proved here, not cited: the sharp truncated Perron formula ({{perron_sharp}}), then the contour <span class="mono">[¼, 1 + 1/log x] × [−T′, T′]</span> at a
+  height where <span class="mono">L′/L</span> is small, the residues at the zeros (all on the line, by GRH), and the tree’s bounds on the edges and zero counts
+  ({{zeroCount_holds}}, {{recip_bound}}) give <span class="mono">‖ψ₀ + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))</span> ({{explicitFormulaQuarter}}). Stopping the contour at
+  <span class="mono">¼</span> costs an <span class="mono">x^{1/4}</span> term, below every zero’s <span class="mono">√x</span>, and nothing in any conclusion.</p>
+</section>
+
 <section id="read-s">
   <h2>The reading</h2>
   <p class="lede">One counterterm, the density of species, is the whole of the gas’s divergence right of the critical line. The line is where that stops (a reading, not a theorem
@@ -209,7 +236,8 @@ ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>Deep RH on the line itself</b> (<span class="mono">DeepRHChar</span>), the convergence at <span class="mono">Re s = ½</span>, which is beyond RH.</li>
+    <li><b>Deep RH on the line itself</b> (<span class="mono">DeepRHChar</span>), the convergence at <span class="mono">Re s = ½</span>, which is beyond RH: now exactly Conrad’s
+      <span class="mono">ψ₀(χ, x) = o(√x log x)</span> for every <span class="mono">x</span>, proved off a set of finite logarithmic measure.</li>
     <li><b>The phase boundary as a theorem</b>: that no renormalisation of the products converges to a nonvanishing limit on any open set meeting the line.</li>
   </ul>
 </section>
