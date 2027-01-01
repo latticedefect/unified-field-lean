@@ -2,7 +2,7 @@
 
 Number theory and physics, and the theorems that join them, as one Lean proposition.
 
-[Overview](#overview) · [In pictures](#the-write-up-in-pictures) · [Main results](#main-results) · [Organisation](#how-the-project-is-organised) · [Open problems](#open-problems-and-work-in-progress) · [Verifying](#verifying-a-result) · [Credits](#credits)
+[Overview](#overview) · [Hypothesis](#the-hypothesis) · [In pictures](#the-write-up-in-pictures) · [Main results](#main-results) · [Organisation](#how-the-project-is-organised) · [Open problems](#open-problems-and-work-in-progress) · [Verifying](#verifying-a-result) · [Credits](#credits)
 
 ## Overview
 
@@ -25,6 +25,18 @@ The project starts there and goes in three directions.
 The goal is one theory in the full sense, with each subject derived from the other. The [open problems](#open-problems-and-work-in-progress) list what remains.
 
 Every result below links to its Lean statement, so the exact claim can be read and the proof rebuilt. Proved means checked by Lean's kernel, depending only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+## The hypothesis
+
+*This section is a hypothesis about nature. The theorems cited under it are proved. That nature is built this way is not.*
+
+**Space-time is the four-dimensional shadow of a ten-dimensional lattice of charges, and mass is what light in the ten dimensions looks like in the four.**
+
+1. **The charges of nature form a lattice that is even and self-dual, with one direction of time and a null vector.** Such a lattice cannot have dimension three to nine. In dimension ten there is exactly one, `E₈ ⊕ U` ([`ten_or_more`](Vendor/Whole/Jan01/LightVortex/Forced.lean), [`perfect_ten`](Vendor/Whole/Jan01/LightVortex/Forced.lean)). It is also the lattice of walls of eleven-dimensional gravity near its singularity, with the volume as its time ([`walls_are_charges`](Vendor/Whole/Jan01/LightVortex/Forced.lean), [`volume_is_time`](Vendor/Whole/Jan01/LightVortex/Forced.lean)).
+2. **Space-time is the four-dimensional subspace on which the lattice's Coxeter symmetry acts as a Lorentz transformation.** The subspace carries the Minkowski metric and sits at an irrational slope, so projecting onto it loses nothing: distinct lattice points have distinct shadows, and one null line in it is dense in the ten-torus. A null lattice vector has a timelike shadow: what is massless in ten dimensions is massive in four ([`the_shadow`](Vendor/Whole/Jan01/LightVortex/Shadow.lean)). Among subspaces of this kind, only the four-dimensional one has both gravitational waves and a unique vacuum ([`leaf_dimension`](Vendor/Whole/Jan01/LightVortex/Leaf.lean)).
+3. **The primes act on that space-time.** For an elliptic curve over `𝔽_p`, Frobenius acts on Minkowski space as a boost of rapidity `log p` and a rotation by its angle ([`curve_moves`](Vendor/Whole/Jan01/LightVortex/FourSpace.lean)). All the primes act on the same four dimensions, and different integers act differently ([`carry_injective`](Vendor/Whole/Jan01/LightVortex/FourSpace.lean)). Near a singularity the quantum states of the universe are the Hecke–Maass forms ([`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean)).
+
+**Not proved:** that the charges of nature are such a lattice, that space-time is this subspace, and any measured number. No particle mass or coupling constant is derived. The construction of the subspace is Boyle and Mygdalas's.
 
 ## The write-up in pictures
 
