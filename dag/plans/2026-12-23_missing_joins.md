@@ -21440,3 +21440,25 @@ its counterterm, the density of its species. The mass of the holes and the colou
 **Triviality.** Products of limits; the content is in `neutral_gas`, `charged_gas` and the tree's cyclotomic factorisation.
 
 **Not here.** Fields that are not abelian (Artin's `L`-functions). The line itself.
+
+## 890. Twin primes over `𝔽_q[t]` in every degree at a fixed `q`: the statements, and the main term proved, 2027-01-01
+
+Tom: "degrees above 4, and the twin prime statement over ℤ is what we need to solve", "Fixed-q every degree", "Yes, download it", then "no massive agents swarms", "you do it", "Keep going".
+
+**The route.** J. D. Lichtman, "A short proof of the twin prime and Goldbach conjectures over F_q[T]" (`primitiveprime/TwinGoldFqt` @ `67d6ad6`, sha256 `8e99933b…5ffee96c`, `literature/papers/lichtman_2026-12-12_twin_goldbach_fqt.pdf`, read whole), after Sawin–Shusterman (Ann. of Math. 2022). Plan and state: `dag/plans/2027-01-01_twins_fixed_q_every_degree.md`. The proof is an elementary layer on two inequalities with elementary statements and cohomological proofs: (I) the comparison of two residue classes (core of Prop. 1), (II) Lemma 3, short against complete sums.
+
+**Stated** (`Vendor/Whole/Jan01/TwinEveryDegree/Defs.lean`, `Statements.lean`, `RH.TwinEveryDegree`; nothing assumes them): `TwinCountEveryDegree` (Theorem 1: `|Σ_{deg F = n} Λ(F) Λ(F + h) − 𝔖_q(h) qⁿ| ≤ C q^{(1−c)n}`, `q` odd, `q > (600ep)²`), `ClassComparison` ((I)), `ShortComplete` ((II)), `MainTermBound`, `ShortDivisors` (Prop. 1), `LongDivisors` (Prop. 2). The assembly `ClassComparison F → ShortComplete F → TwinCountEveryDegree F` type-checks against stubs.
+
+**Proved** (standard axioms, no hypothesis; every file built as a module and in `Vendor.lean`):
+- `PrimePoly.lean`: `sum_polyLambda_monicOf`, the prime polynomial theorem `Σ_{F monic, deg n} Λ(F) = qⁿ` (Mathlib and the tree had only bounds on the number of irreducibles).
+- `PrimeCount.lean`: `card_monicIrrDeg_mul_le` (`d π(d) ≤ q^d`), `card_primeDivisors_le_pow` (`ω(h) ≤ q^{K+1} + deg h/(K + 1)`).
+- `Totient.lean`, `TotientMul.lean`: `polyTotient_of_irreducible` (`φ(P) = q^d − 1`), `polyTotient_eq_card_units`, `polyTotient_mul` (the Chinese remainder theorem), `polyTotient_prod`.
+- `ASum.lean`: `aSum_eq_sum_subsets`, `a_j(h)` as a sum over sets of primes. `UFCount.lean`: `card_expVecs`, unique factorisation as a count (`q^i` exponent vectors of total degree `i`).
+- `GenPoly.lean`: `coeff_aPoly`, `coeff_ePoly` (`Π_P Σ_m X^{m deg P}/|P|^m = 1/(1 − X)` in degrees `≤ N`), `coeff_aPoly_mul_ePoly` (`b_i = Σ_{j ≤ i} a_j` are the coefficients of the truncated `H_h`).
+- `Majorant.lean`, `LocalFactor.lean`, `HBound.lean`, `BBound.lean`: coefficient majorants, the telescoping local factors, and **`abs_bSum_le`**: `|b_i(h)| ≤ θ^{−ω(h)} e^{4/θ²} q^{−i/2}`, `θ = 1 − q^{−1/2}` (Lichtman's Cauchy-bound step, in coefficients).
+- `SingSeries.lean`, `SingLimit.lean`: `multipliable_singFactor`, `tendsto_prod_singFactor`, **`singSeries_eq_tsum`** (`𝔖_q(h) = Σ_i b_i(h) = H_h(1)`).
+- `MainTerm.lean`: **`mainTermBound`**: for every `ε > 0`, `|Σ_{1 ≤ j ≤ J} j a_j(h) + 𝔖_q(h)| ≤ C_ε q^{εn − J/2}` for all `h ≠ 0` of degree `< n` and `J ≤ n`, every finite field.
+
+**What it teaches.** Over `𝔽_q[t]` the singular series needs no analysis: it is the value at `1` of a power series whose coefficients are counted by unique factorisation, and the cancellation `A_h = (1 − z) H_h` is the statement that there are exactly `q^i` monic polynomials of degree `i`.
+
+**Not here.** `ShortDivisors` from (I) and `LongDivisors` from (II) and Pellet (elementary, next), the assembly of Section 1, and (I), (II) themselves: for these the AxiomWeil port has Weil II (`LAdicSheaf.weightBound`) and the trace formula in every dimension; missing are the bridge from concrete affine varieties to the port's schemes, Lichtman's Betti bound (Lemma 2) and its Lemma 1, and the geometry of the ordered-root cover. The twin prime statement over `ℤ`.
