@@ -216,9 +216,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @primongas: Primon gas; Julia's gas; deep Riemann hypothesis; renormalised Euler product; Hagedorn counterterm; thermodynamic limit of the Euler product
 - plain: the gas with one species per prime; its partition function is ζ, and right of the critical line it has a limit once the density of species is subtracted
-- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas`
+- names: `PrimonGas` `deepRHZeta` `DeepRHZeta` `deep_limit` `boson_gas` `fermion_gas` `primeSum_sub_EN_tendsto` `EN` `kern` `stages_tendsto_of_primeSum` `PrimonGasLeeYang` `theta_sharp` `prime_sum_abel` `Hagedorn` `charged_gas` `primeSeriesRight` `PrimeSeriesRight` `thetaChi_bound` `thetaChi` `psiChi` `charged gas` `GasCharge` `neutral_gas` `counterterm_closed` `bare` `neutral_at_one` `fermions_named` `pair_gas` `two_gases` `hole_mass_gases` `crystal_gases` `mass_over_time` `spin_over_time` `colour_over_time` `charge_mean` `charge_dies` `golden_charge` `charge_washed_out` `counterterm_at_one` `wave_gas` `every_wave_gas` `wave_gas_HY` `glued_gas` `thetaA_bound` `seriesA_tendsto` `tendsto_primesBelow` `wave's gas` `Maass form Euler product` `Satake charges`
 - formulas: `primesBelow` `1 \+ \(p : ℂ\) \^ \(-s\)` `EN N s`
-- where: Dec31/PrimonGas, Oct30/ZetaPoleDoor, Nov21/DrhChallenge, Nov12/PrimonGasLeeYang, Dec24/PrimeErrors, Nov16/BlowupReader
+- where: Dec31/PrimonGas, Jan01/GasCharge, Oct30/ZetaPoleDoor, Nov21/DrhChallenge, Nov12/PrimonGasLeeYang, Dec24/PrimeErrors, Nov16/BlowupReader
 
 ### @deepline: Deep Riemann hypothesis on the critical line; Conrad's condition; truncated explicit formula; sharp truncated Perron formula; almost-everywhere deep RH
 - plain: whether the Euler product still converges on the critical line: it does exactly when the prime sum twisted by `χ` is a logarithm smaller than GRH gives, which holds on average and for almost every `x`
@@ -522,8 +522,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @chemical: Chemical potential; charged primon gas; Satake angle as an imaginary potential
 - plain: a wave's angle at a prime is the price of its charge
-- names: `ChemicalPotential` `ramanujan_iff_imaginary` `potential_temps` `primon gas` `PotentialJoin` `chemical potential` `flux_triality` `PrimonAverage`
-- where: Dec23/ChemicalPotential, Dec28/PotentialJoin, Dec14/PrimonAverage, Dec14/FrobeniusCouplings, Dec13/PhaseIndependence
+- names: `ChemicalPotential` `ramanujan_iff_imaginary` `potential_temps` `primon gas` `PotentialJoin` `chemical potential` `flux_triality` `PrimonAverage` `potential_imaginary` `wave_potential` `satAngle` `satA` `satB` `charge_mean`
+- where: Dec23/ChemicalPotential, Dec28/PotentialJoin, Dec14/PrimonAverage, Dec14/FrobeniusCouplings, Dec13/PhaseIndependence, Jan01/GasCharge
 
 ### @price: Tensor network cost; mean width; OpenAI's price and Alpöge's flat price
 - plain: what it costs to share information between places, the engine of both proofs of RH

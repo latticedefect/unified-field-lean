@@ -409,6 +409,17 @@ A gas whose species carry the charges `χ(p)` of a nontrivial Dirichlet characte
 `Σ_{p ≤ x} χ(p) p^{−s}` converges locally uniformly on `Re s > ½` (`primeSeriesRight`, the record's `PrimeSeriesRight`), and the bare
 Euler product tends to `L(s, χ)` there (`charged_gas`).
 
+The neutral gas's limit has a name: the counterterm is exactly the pole, `exp ∫₁^∞ t^{−s}(1 − 1/t)/log t dt = s/(s − 1)`, and the
+renormalised gas tends to `(s − 1)ζ(s)/s` at every `Re s > ½` (`RH.GasCharge.neutral_gas`, `counterterm_closed`, 2027-01-01,
+`Vendor/Whole/Jan01/GasCharge`, join 878). Hartnoll and Yang's waves are charged gases: every odd Hecke wave of the billiard, with
+the charges `e^{±iθ_p}` at each prime, has its Euler product tending to its `L`-function at every `Re u > ½` with nothing taken off
+(`wave_gas`, from its prime sum `O(√x log² x)`; `every_wave_gas` for every wave on constantterm/gln), and `λ_p = 2√p cosh(iθ_p)` is an
+imaginary potential (`wave_potential`); the glue's charges `p^{±iε}` need two counterterms (`glued_gas`). Between the walls the mass
+of the Kerr holes over all their times is the neutral gas and the gas charged mod 4, the crystal's colour the same gas and the one
+charged mod 3 (`mass_over_time`, `colour_over_time`). In the warm gas of the primes the mean charge is `L(β, χ)/ζ(β)`; it dies at
+`β = 1` at the rate `L(1, χ)` and for `½ < β ≤ 1` the counterterm `log log x + γ` washes it out (`charge_mean`, `charge_dies`,
+`charge_washed_out`).
+
 The gas and the Weil gap of the section above are one cutoff seen from two sides. The gas's mean energy with cutoff `log x` is
 `U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}`; the Weil form at level `x` is its real part on the critical line averaged against the window's
 spectrum, `W_x(g) = (1/π) ∫ ĝ² (k − 2 Re U_x(½ + iτ))` (`RH.PrimonGas.weilForm_eq_energy`), and a window of the box `[−L, L]` sees the
