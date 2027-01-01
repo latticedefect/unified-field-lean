@@ -30,6 +30,14 @@ B1, B2, B3 in parallel (independent), then B4, B5, then B6. Folder `Vendor/Whole
 - **B4 started** (`CuspBridge/Cusp.lean`): the central character has norm 1 and is common to a representation (`norm_char_eq_one`, `char_common`), translates stay in it (`translate_mem`), OpenAI's split centre maps into gln's centre (`glEquiv_center`). **Blocked on M1**: `Atlas.Sound` does not tie `A.space` to `A.haar`; irreducibility needs it (to smooth an `L²` vector into a continuous cusp form). M1 is true: uniqueness up to a scalar of the invariant finite measure on `G/(Γ·Z)`; Mathlib has the fundamental-domain form for discrete subgroups (`MeasureTheory/Measure/Haar/Quotient.lean`), not for this quotient. Also to write: the twist `t` (characters of ℝ_{>0}), orbit continuity, the transfer of cuspidality (both unipotent measures are Haar on the compact `N(F)\N(𝔸)`), and the push-forward of `A.space` to gln's quotient.
 - **B5 started**: the Cartan decomposition and Gelfand's trick (uniqueness of the spherical vector), in progress. Still to design: gln's roots (local L-factors) against the Hecke eigenvalues of the representation's own spherical vectors.
 
+### B6 route (2027-01-01, afternoon)
+- `GrandRiemannHypothesisStatement` returns its own `S, α` with `SatakeAway`; to read off the wave's Euler product we need
+  `satakeMatch_unique` (two Satake matches of one irreducible unitary cusp at `v` have the same parameters): `SatakeUnique.lean`, in progress.
+- gln gives the symmetric powers only as completed `L`-functions (`SymmetricPowers.lean`, `IsCompletion`), not as `CuspidalRep`s of
+  `GL_{m+1}` with a Sat vector. So B6 targets: `L(s, ψ₁ × ψ₂)` for any two waves, and `L(s, ψ × τ)` for a wave and any OpenAI cusp `τ`.
+  `Sym^m × Sym^n` would need the symmetric-power lift as a cusp with a spherical vector; not in the tree.
+- Inputs: `cusp_of_irred'` + T6 (`Irred.lean`), `SatJoin.lean` (wave Sat vector ⇒ `SatakeMatch`), `SatakeUnique.lean`.
+
 ### Done (2027-01-01, join 867)
 B1–B5 and B6 for the waves: `Irred.globalRep_cusp_of` (every gln cusp of rank `≥ 2` is an OpenAI cusp), `SatJoin.wave_satakeMatch`,
 `SatakeUnique.satakeMatch_unique`, `WaveRS.wave_pair`. Open: `n = 1`; Selberg's ¼ at ∞ from `GeneralizedRamanujanStatement`

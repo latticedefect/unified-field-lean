@@ -1,19 +1,45 @@
+-- module Vendor/Whole/Dec31/FamilyCoupling/OneCoupling.lean 29813b24cc1b2b44
 -- module Vendor/Whole/Jan01/FourColours/FamilyShape.lean cd8fa7733715d071
 -- module Vendor/Whole/Jan01/FourColours/Frame.lean e3a71cca5a76017f
+-- module Vendor/Whole/Jan01/FourColours/Legs.lean c82dfd496bc82e9c
+-- module Vendor/Whole/Jan01/FourColours/Seven.lean 1e8b67bb970cac66
+-- module Vendor/Whole/Jan01/Leptons/Fields.lean b0e86c405d75a1d2
+-- module Vendor/Whole/Jan01/Leptons/Neutral.lean cb1cf8d89672fe65
+-- module Vendor/Whole/Jan01/Leptons/Relation.lean 559c03d5f36bccb5
 'RH.FourColours.matter_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.digits_word' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.card_word' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.card_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.where_states_are' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.colour_never_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.generation_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.charge_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.charge_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.fractional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.charge_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FourColours.where_states_are' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FourColours.generation_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.volume_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.family_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.three_families' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.one_pair_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.one_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.seven_couplings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.symmetric_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.up_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.up_quarks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.down_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.down_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FourColours.down_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 24461 MB, largest Lean process 6019 MB, 12 s compiling, done
+'RH.Leptons.lepton_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.neutral_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.electron_is_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.same_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.neutrino_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.two_massless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.three_massless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.not_colour_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.hand_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.tri_keeps_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 14832 MB, largest Lean process 5868 MB, 4 s compiling, done

@@ -10,22 +10,50 @@
 -- module Vendor/Whole/Jan01/LeadJoins/Across.lean 7b104d7642c94c25
 -- module Vendor/Whole/Jan01/OneConstant/Split.lean 5b1ae6f57dcd6005
 -- module Vendor/Whole/Jan01/OneConstant/Universes.lean 7e984a1c62fcb4f0
-'RH.CascadeBoxes.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- module Vendor/Whole/Jan01/TorsionForms/Cartan.lean 9181b4288b7dd2cf
+-- module Vendor/Whole/Jan01/TorsionForms/Connection.lean bf3391bea9a467f1
+-- module Vendor/Whole/Jan01/TorsionForms/Detect.lean 79057c593e0b6a3c
+-- module Vendor/Whole/Jan01/TorsionForms/Every.lean 263b300d87603b94
+-- module Vendor/Whole/Jan01/TorsionForms/Exists.lean 91b1bbf6b4935bd1
+-- module Vendor/Whole/Jan01/TorsionForms/Laws.lean 94b8a6b491b7b280
+-- module Vendor/Whole/Jan01/TorsionForms/MirrorNeeded.lean af36240af4f9e271
+-- module Vendor/Whole/Jan01/TorsionForms/OnlyFourSym.lean af2f6c67369b119c
+-- module Vendor/Whole/Jan01/TorsionForms/Plane.lean 81580cf5f355ecd7
+-- module Vendor/Whole/Jan01/TorsionForms/Second.lean 8e2807bfa5234e9a
+-- module Vendor/Whole/Jan01/TorsionForms/Turned.lean a309e678c63f692e
 'RH.FromSymmetry.two_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.enough_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.law_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.covariant_three_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.what_keeping_adds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.form_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.reads_own' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.natural_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.natural_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FromSymmetry.bend_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FromSymmetry.what_keeping_adds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.LeadJoins.planes_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.form_resp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CascadeBoxes.resp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CascadeBoxes.only_four_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.lovelock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.lovelock_there' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.mirrors_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.lov2_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CascadeBoxes.second_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.no_waves_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.only_four_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.only_four_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.cartan_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.frame_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.plane_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.plane_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.einstein_cartan_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.cartanPlane_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.cartan_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.vacuum_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.across_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.planes_across' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.constant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.one_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.light_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.universe_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26700 MB, largest Lean process 10357 MB, 35 s compiling, done
+memguard: lowest available 29441 MB, largest Lean process 5193 MB, 4 s compiling, done

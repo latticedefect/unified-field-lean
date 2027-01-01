@@ -1,11 +1,36 @@
 -- module Vendor/Whole/Dec31/RootTriangle/CyclotomicLattice.lean 1c9c2e4d0811e162
+-- module Vendor/Whole/Dec31/RootTriangle/DeuringLow.lean c52ce4fa08bb0f59
+-- module Vendor/Whole/Dec31/RootTriangle/DeuringNodes.lean f0f481335bcc5416
+-- module Vendor/Whole/Dec31/RootTriangle/EightTwentyFour.lean 165bcd2a66ad06ac
 -- module Vendor/Whole/Dec31/RootTriangle/FirstWave.lean 9412033f912cc1b3
 -- module Vendor/Whole/Dec31/RootTriangle/NiemeierSilent.lean 1798f2ec5aa4fd79
+-- module Vendor/Whole/Dec31/RootTriangle/NodeSymmetry.lean a8e7f85794194bde
+-- module Vendor/Whole/Dec31/RootTriangle/NodeUnits.lean eaf2db8801d2f3ad
+-- module Vendor/Whole/Dec31/RootTriangle/NodeUnitsAll.lean b083a5d539b72c6b
 -- module Vendor/Whole/Dec31/RootTriangle/OneNode.lean f4d96b8fb615abbf
 'RH.RootTriangle.waves_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.one_node_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.first_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.silent_iff_eisen_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.fifth_turn_has_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.golden_has_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.first_wave_is_light_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.node_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.node_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.node_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.units_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.units_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.units_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.units_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.all_turns' depends on axioms: [propext]
+'RH.RootTriangle.deuring_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.deuring_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.deuring_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.ss_j_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.ss_j_zero_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.deuring_two_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.deuring_three_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RootTriangle.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.e8_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.e8_fixes_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.node_thirteen_j' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -14,4 +39,4 @@
 'RH.RootTriangle.prime_coxeter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.prime_coxeter_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootTriangle.niemeier_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 23214 MB, largest Lean process 10309 MB, 12 s compiling, done
+memguard: lowest available 27976 MB, largest Lean process 10406 MB, 54 s compiling, done

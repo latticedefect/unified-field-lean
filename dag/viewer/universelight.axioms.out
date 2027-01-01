@@ -32,4 +32,3 @@
 'RH.UniverseMix.superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.not_one_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.rootII_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 17614 MB, largest Lean process 6016 MB, 5 s compiling, done

@@ -1,3 +1,4 @@
+-- module Vendor/Whole/Dec31/DedekindGalois/QbGalois.lean 3aa401ebcb1ec22a
 -- module Vendor/Whole/Dec31/EdgeModes/EveryLevel.lean 0783be336eca36fd
 -- module Vendor/Whole/Dec31/EdgeModes/Flip.lean 7f446887d9f39e4a
 -- module Vendor/Whole/Dec31/EdgeModes/Fricke.lean cc192b14520496ac
@@ -6,36 +7,51 @@
 -- module Vendor/Whole/Dec31/JL167/Bridge.lean b224592a894441a5
 -- module Vendor/Whole/Dec31/JL167/JL.lean 07d495cc4df032d0
 -- module Vendor/Whole/Dec31/JL167/Pair.lean 70629bebc10a4dcb
+-- module Vendor/Whole/Dec31/JLEveryLevel/EveryLevel.lean 882595f31fb2facd
 -- module Vendor/Whole/Dec31/JLEveryLevel/Level334.lean 88a2eb7851a27926
 -- module Vendor/Whole/Dec31/OneLoop/UniverseTransfer.lean 4b13c37a14b03922
 -- module Vendor/Whole/Dec31/OnePrimeDecides/OnePrimeDecides.lean 8e0b05b20663adf7
--- module Vendor/Whole/Dec31/ThesisCh7/H167.lean 8756106a2dac8eaf
-'RH.Propagator.potential_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Propagator.twisted_iff_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Propagator.recollapse_iff_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Propagator.mode_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Propagator.modes_are_twisted_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Propagator.photon_recollapses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh7.H167.h167' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- module Vendor/Whole/Dec31/ThesisCh5/BowenLanford.lean ecd9d119e508101f
+-- module Vendor/Whole/Dec31/ThesisCh7/H167.lean 5e34189a77957799
 'RH.JL167.sj_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.hecke_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.jl167_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.jl167_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.jl167_charpoly_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.lattice_charpoly_of_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.brandt_kill_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.brandt_pair_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JL167.cq_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.cq_eq_dq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.jl167_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JL167.jl167_every_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindGalois.Qb.qb_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindGalois.Qb.galois_S12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.H167.h167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.BowenLanford.pencil_newforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.brandt_kill_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.jl_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.jl_every_level_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OnePrimeDecides.band_or_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OnePrimeDecides.every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EdgeModes.EdgeData.flip_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.edges_are_B167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.flp_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.net167_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.EdgeModes.EdgeData.flip_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.card_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.dim_334' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.split_334' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JLEveryLevel.jl_334' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.ss_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.ss_nonBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.split_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.fricke_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.ssNet_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EdgeModes.fricke_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.OnePrimeDecides.every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.JLEveryLevel.split_334' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16501 MB, largest Lean process 10590 MB, 22 s compiling, done
+'RH.Propagator.potential_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.mode_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.modes_are_twisted_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.twisted_iff_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.recollapse_iff_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.photon_recollapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28678 MB, largest Lean process 10433 MB, 31 s compiling, done

@@ -1,11 +1,24 @@
 -- module Vendor/Whole/Dec31/MeetIntegers/DirichletZeros.lean 7f650c5988fe169f
+-- module Vendor/Whole/Dec31/MeetIntegers/LevelMaps.lean e293fc19abacaed0
 -- module Vendor/Whole/Dec31/MeetIntegers/LevelSpace.lean 5ca45f6629033a49
+-- module Vendor/Whole/Dec31/MeetIntegers/LimitSpace.lean 88b0fb8ccb8fa23c
+'RH.MeetIntegers.DirichletZeros.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.DirichletZeros.eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.DirichletZeros.norm_conjc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.DirichletZeros.conjc_turnc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.DirichletZeros.conjc_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.LevelSpace.norm_act' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.LevelSpace.act_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.LevelSpace.char_eq_of_units' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.LevelSpace.joint_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeetIntegers.DirichletZeros.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeetIntegers.DirichletZeros.eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeetIntegers.DirichletZeros.conjc_turnc' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeetIntegers.DirichletZeros.conjc_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19186 MB, largest Lean process 6600 MB, 11 s compiling, done
+'RH.MeetIntegers.LevelMaps.factor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LevelMaps.zero_changeLevel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LevelMaps.norm_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LevelMaps.act_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LimitSpace.norm_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LimitSpace.incl_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LimitSpace.norm_actAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LimitSpace.actAll_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LimitSpace.actAll_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.LimitSpace.joint_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26743 MB, largest Lean process 6734 MB, 5 s compiling, done

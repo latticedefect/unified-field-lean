@@ -133,6 +133,7 @@ Each line is a theorem: the two are one object, or one statement.
 | Injective projection of a lattice, model set, Kaluza–Klein mass; Epstein zeta function of `E₈`; icosian ring | the shadow: four dimensions keep everything of ten; light casts a mass; the shadow counts the primes | one ray of light reads the whole | `RH.LightVortex.the_shadow`, `ray_knows_all`, `shade_injective`, `light_casts_mass`, `prime_iff_shell`, `shadow_zeta`, `shadow_euler`, `shadow_zeros` |
 | Even unimodular Lorentzian lattice `II_{n,1}`, Milnor's classification; null vectors by height, light-cone quantisation | what forces the shadow; the primes in real time; dawn and dusk; the one time is the volume | each vector of `E₈` is one ray of light | `RH.LightVortex.Perfect`, `perfect_split`, `ten_or_more`, `perfect_ten`, `forced_shadow`, `mordell_two`, `walls_are_charges`, `volume_is_time`, `light_zeta`, `prime_iff_light`, `same_time`, `shadows_count_primes` |
 | Resonance that misses closing, Haldane mass from a loop phase; 429 and 428 | the electron is light one cell short; a mode of the lattice, not a root | the phase closes: no mass; it misses by one: a small mass | `RH.LightVortex.mode_mass`, `light_closes`, `light_is_least`, `electron_misses`, `electron_is_dirac`, `one_colour`, `frobenius_mass`; `RH.TurnCost.mass_of_phase` |
+| Spinor double cover, Möbius closure, 720°; lattice vertex algebra, character θ/ηⁿ, central charge modulo 24, modular T-matrix | the twisted photon; electron, muon and tau at 8, 16, 24; 32 resets the cycle | one turn of light in 8k dimensions is a third of a turn for each 8 | `RH.LightVortex.one_round_flips`, `electron_is_lightest`, `twist_mass`, `light_turn`, `every_lattice_has_a_rung`, `reset`, `rung_is_colour`, `level_reset`; `RH.FamilyCoupling.koide_iff` |
 | Norm of an algebraic integer, product formula; Salem field of Lehmer's number; mass gap at bounded energy | the five shadows of a charge multiply to a whole number; mass costs energy | below any energy there is a least mass | `RH.LightVortex.chargeNorm`, `Planes.five_shadows`, `mass_costs_energy`, `least_mass` |
 | Zamolodchikov's `E₈` masses, affine Toda masses, Coxeter plane, Perron–Frobenius vector, cobalt niobate | a mass is the length of a shadow; the golden mass ratio | eight masses, the second `φ` times the first | `RH.LightVortex.e8_masses`, `golden_mass`, `e8_perron`, `turn_shadow`, `mass_order` |
 | plane gravitational wave, pp-wave, Brinkmann metric; non-uniqueness beyond the domain of dependence | two empty universes with one past | what one observer cannot know | `RH.CascadeBoxes.one_observer`, `wave_vacuum`, `wave_tide`, `past_stays` |
@@ -331,7 +332,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @electronmass: Rest mass of the electron; hierarchy problem; gravitational coupling of the electron; Planck mass
 - plain: how heavy the electron is, and why gravity is so weak on it: 107 golden steps below Planck
-- names: `two_sheets` `two_sheets_plain` `local_answer` `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
+- names: `trio_det` `alpha_kept` `added_const` `alone_det` `host_mass_limit` `twin_mass_limit` `sheet_mass_limit` `kernelMass` `negative twin` `two_sheets` `two_sheets_plain` `local_answer` `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
 - where: Jan01/Pauli (Rung, Electron), Jan01/ThesisCh12 (Numbers, Stiffness, TreeJoins), Dec31/ThesisCh5 (HeckeTable), Dec30/ThesisDirac (ElectronLine, ElectronFlow, RestClock), docs/DERIVATION_CHAIN_CLEAN.md §9.1, docs/thesis_ch7 §7.3.2, docs/thesis_ch12 §12.1.2, intake/raw/thesis_lean_framework/Framework/Brandt/LeptonPhiDepth.lean
 
 ### @torsion: Einstein–Cartan theory; torsion bounce
@@ -341,8 +342,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @ghost: Four-derivative scalar field; Krein space; Ward identity; Lee–Wick ghosts
 - plain: a field with one negative-norm partner per mode, and a probability rule that still adds up
-- names: `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
-- where: Dec28/GhostField
+- names: `trio_det` `pair_form` `pair_is_krein` `negative twin` `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
+- where: Dec28/GhostField, Jan01/Pauli (Twin: the pair is hidden from light), Dec30/TreeStitch (LinksGravity), Nov17 (GhostHost)
 
 ### @lightreach: Conformal time; particle horizons; the periods of a universe's elliptic curve
 - plain: how far light goes from the bang, or toward it; for Boyle and Turok's round universe it is a period of its curve
@@ -396,8 +397,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @glueball: Glueball mass; strong-coupling expansion
 - plain: the lightest lump of pure force: four links round one square
-- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3`
-- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits, Jan01/QuarkFirst
+- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3` `crystal step` `time along the diagonal` `wave_decay` `action_gap`
+- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits, Jan01/QuarkFirst, Jan01/CrystalStep
 
 ### @instanton: Fractional instantons; self-dual fields; topological charge ½
 - plain: a clog in the flux that will not drain; its price tends to π²
@@ -590,8 +591,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @twins: Twin prime conjecture; prime k-tuples conjecture (Dickson, Hardy–Littlewood); Chowla's conjecture at two and more points; parity problem; Selberg integral
 - plain: pairs of primes, and the sign that hides them
-- names: `chowla_quadratic` `chowla_two_point` `chowla_many_point` `chowla_three_point` `tripleQuad` `legendreSum` `PhiMany` `k-tuple|prime tuple|Hardy.Littlewood|Dickson|Bateman.Horn|Bary.Soroker` `three-point|triple|r-point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twinParityZ` `LiouvilleLogSaving` `liouville_log_saving` `affineSum` `two-point Chowla` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
-- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/ChowlaMany, Jan01/BoundedGaps, Jan01/TwinParity
+- names: `twin_conj` `twin_character` `split_circle` `card_compact_circle` `twin_seven_fields` `BisectorPoint` `twin_bisector_points` `twin_golden_point` `e8_twin` `twin middle|vacuum circle|compact circle|split circle` `chowla_quadratic` `chowla_two_point` `chowla_many_point` `chowla_three_point` `tripleQuad` `legendreSum` `PhiMany` `prime_tuples_quadratic` `prime_triples_quadratic` `tupleCount` `nonsqCount` `charSum_linear_prod` `gal_card_shift` `gal_card_generic` `galActionHom_bijective_of_perm` `gal_card_prod` `eq_top_of_signs` `isSquare_prod_discr` `not_isSquare_prod_discr` `linearly disjoint|Goursat` `generic polynomial|general polynomial|monodromy` `k-tuple|prime tuple|Hardy.Littlewood|Dickson|Bateman.Horn|Bary.Soroker` `three-point|triple|r-point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twinParityZ` `LiouvilleLogSaving` `liouville_log_saving` `affineSum` `two-point Chowla` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport` `twinPrimeStatementFq` `TwinPrimeStatementFq` `infinite_isTwinPairFq` `IsTwinPairFq` `tuples_of_odd_prime` `irreducible_X_pow_two_pow_sub_C` `exists_polignac_le_246` `IsPolignac` `Polignac` `twin pairs over a finite field|infinitely many twin` `Hall|Pollack|Kummer tower` `pure_twin_iff_two_twists` `four_card_pure_twin` `twin_step_characters` `tf_zero` `tf_neg_two` `rotation_fixed_iff` `gauss_fibre_fixed` `twin_chain` `two twists|twisting field|node of the twin Frey` `twin_step_frobenius` `twin_frobenius_signs` `twin_pair_walks_fields` `tf_exchange` `tripleQuad_exchange` `three_forms` `splits_and_adds`
+- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/ChowlaMany, Jan01/PrimeTuples, Jan01/BoundedGaps, Jan01/TwinParity, Jan01/TwinFq
 
 ### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
 - plain: the whole-number shadows of zeta: 691, 3617, 1/240

@@ -4,15 +4,16 @@
 -- module Vendor/Whole/Jan01/Barrier/Barrier.lean 8facbca850477880
 -- module Vendor/Whole/Jan01/DeltaUniverse/DeltaUniverse.lean e30c003536663628
 -- module Vendor/Whole/Jan01/DeltaUniverse/Flat.lean 84f86a4529f6a84f
+-- module Vendor/Whole/Jan01/LightVortex/PrimeReturn.lean fd0616a8a5a0988a
+'RH.OneLoop.tm_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLoop.tm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLoop.trace_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLoop.trace_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Barrier.unitarity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Barrier.barrier_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Barrier.tunnel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Barrier.tunnel_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Barrier.barrier_is_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.OneLoop.tm_det' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.OneLoop.tm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.OneLoop.trace_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.OneLoop.trace_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Propagator.potential_det' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Propagator.twisted_iff_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Propagator.recollapse_iff_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,8 +22,11 @@
 'RH.DeltaUniverse.sq_ne_four_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeltaUniverse.K_sq_lt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeltaUniverse.delta_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.delta_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.eisenstein_recollapses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeltaUniverse.delta_universes_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeltaUniverse.lehmer_iff_never_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeltaUniverse.flat_iff_right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeltaUniverse.never_flat_below' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 23898 MB, largest Lean process 11404 MB, 49 s compiling, done
+'RH.LightVortex.lehmer_iff_never_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25015 MB, largest Lean process 11431 MB, 32 s compiling, done

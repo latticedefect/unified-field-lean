@@ -17,6 +17,7 @@ import Vendor.Whole.Jan01.LightVortex.Forced
 import Vendor.Whole.Jan01.LightVortex.Masses
 import Vendor.Whole.Jan01.LightVortex.ChargeNorm
 import Vendor.Whole.Jan01.LightVortex.Resonance
+import Vendor.Whole.Jan01.LightVortex.Twist
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -170,3 +171,18 @@ import Vendor.Whole.Jan01.LightVortex.Resonance
 #print axioms RH.LightVortex.one_colour
 #print axioms RH.LightVortex.half_round_is_lighter
 #print axioms RH.LightVortex.frobenius_mass
+#print axioms RH.LightVortex.twist_mass
+#print axioms RH.LightVortex.spin_round
+#print axioms RH.LightVortex.one_round_flips
+#print axioms RH.LightVortex.twist_closes
+#print axioms RH.LightVortex.electron_is_lightest
+#print axioms RH.LightVortex.twist_top
+#print axioms RH.LightVortex.light_turn
+#print axioms RH.LightVortex.rung_turn
+#print axioms RH.LightVortex.lightZ_ne_zero
+#print axioms RH.LightVortex.rung_phase
+#print axioms RH.LightVortex.every_lattice_has_a_rung
+#print axioms RH.LightVortex.reset
+#print axioms RH.LightVortex.eight_sixteen_twentyfour
+#print axioms RH.LightVortex.rung_is_colour
+#print axioms RH.LightVortex.level_reset

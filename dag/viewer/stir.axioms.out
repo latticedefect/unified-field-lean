@@ -1,9 +1,27 @@
 -- module Vendor/Whole/Dec31/ThesisCh9/CompositeBound.lean 7ce303556abfe524
 -- module Vendor/Whole/Dec31/ThesisCh9/Graphs.lean 4b5e23f381820bb8
+'RH.ThesisCh9Sept.CompositeBound.bound_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.bound_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.keeps_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.selfAdjoint_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.bound_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.tables_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9Sept.CompositeBound.prime_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9Sept.CompositeBound.composite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9Sept.CompositeBound.bounds_are_divisor_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9Sept.CompositeBound.eigen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9Sept.CompositeBound.photon_above_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t12_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t28_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t60_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t210_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.composite_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.degrees_are_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t60_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t210_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.composite_diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t28_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9Sept.Graphs.t28_sq_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 30622 MB, largest Lean process 10453 MB, 23 s compiling, done
+'RH.ThesisCh9Sept.Graphs.t4_golden_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26677 MB, largest Lean process 10452 MB, 16 s compiling, done

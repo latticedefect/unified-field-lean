@@ -20222,7 +20222,7 @@ Tom: "Go on" (G1–G3 of `dag/plans/2027-01-01_level_N_theta_plan.md`, step 5). 
 
 ## 826. Four dimensions: a return is one plane for the scale and one for the turn; one such space carries every prime, and as a shadow it fills ten, 2027-01-01
 
-Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking serach and read". Join 813 had put each prime of a set in two planes of its own, in `4n + 2` dimensions, and called four dimensions missing. They were in the tree. `Vendor/Whole/Jan01/LightVortex/{FourSpace, Leaf, FourJoins, Shadow, TimeCount, Forced, Masses, ChargeNorm, Resonance}.lean`, `RH.LightVortex`, 86 theorems with axioms printed, standard, no `sorry`. **Read whole for it:** `ColourTime`, `OnlyFour`, `OnlyFourAll`, `FourTwice`, `TwoSwings`, `Shadows`, `TwoShadows`, `H4FoldClock`, `HoleQuasicrystal`, `H4Fold` but for its list of 2160 vectors; `Sky`, `Salem` and `TriangleStar` in the parts used; of Boyle and Mygdalas (arXiv:2601.07769) §§IV.A.3, IV.D.2, V.A, and the tree's note on the whole paper.
+Tom: "we have why 4 dimeiosns", "and the shsoa nad projection can you fucking serach and read". Join 813 had put each prime of a set in two planes of its own, in `4n + 2` dimensions, and called four dimensions missing. They were in the tree. `Vendor/Whole/Jan01/LightVortex/{FourSpace, Leaf, FourJoins, Shadow, TimeCount, Forced, Masses, ChargeNorm, Resonance, Twist}.lean`, `RH.LightVortex`, 101 theorems with axioms printed, standard, no `sorry`. **Read whole for it:** `ColourTime`, `OnlyFour`, `OnlyFourAll`, `FourTwice`, `TwoSwings`, `Shadows`, `TwoShadows`, `H4FoldClock`, `HoleQuasicrystal`, `H4Fold` but for its list of 2160 vectors; `Sky`, `Salem` and `TriangleStar` in the parts used; of Boyle and Mygdalas (arXiv:2601.07769) §§IV.A.3, IV.D.2, V.A, and the tree's note on the whole paper.
 
 **1. The return is a motion of four-dimensional space-time.** `RH.PenroseSky.boost (η + iθ)` is a boost by `η` and a turn by `θ` about the same axis: one plane each, two and two. At a prime it is the spin matrix `diag(α, α⁻¹)` of the eigenvalue `α = √p e^(iθ)` of Frobenius, and it moves the events by `log p` and `2θ` (`curve_moves`, no hypothesis). Frobenius is a spinor; the return is what it does to space-time.
 
@@ -20265,7 +20265,7 @@ Not here: the value of `κ` in any unit, and no particle's mass.
 - one colour more, 143 cells, changes no energy and hands each to the neighbouring mode (`one_colour`): in this picture one colour is light with a colour, not a mass;
 - with an eigenvalue of Frobenius for the turn, `M² = ¾(4p − a²) > 0` (`frobenius_mass`), the eigenvalue that is the horizon of a Kerr hole (`curve_kerr`).
 
-`RH.MassRule` has the balanced path at rest and one colour light-like. That is about where paths end, and this about which modes close; the two do not contradict each other. Put in: the phase `2π/143` of a cell, from the document. Not out: the size `m`, so no mass in a unit (part 12). Against the reading: the round of 214 cells, half a round, is lighter still (`half_round_is_lighter`).
+`RH.MassRule` has the balanced path at rest and one colour light-like. That is about where paths end, and this about which modes close; the two do not contradict each other. Put in: the phase `2π/143` of a cell, from the document. Not out: the size `m`, so no mass in a unit (part 12). Against the reading: the round of 214 cells, half a round, is lighter still (`half_round_is_lighter`); part 13 answers it, with the twist.
 
 **12. The electron and the lightest glueball: two partners in the thesis, and no theorem between them** (Tom: "is that the glueball?", "well find it"; read and computed, no Lean).
 - **The mass and the count are one number in the thesis.** Ch. 4 §4.3.4: `428 = 4 · 107 = 429 − 1`, where 107 is the electron's depth below Planck's mass in golden steps. So the number that says by how much the round misses also sets the scale: `m = m_Pl φ^(−107) √(25/27)`, 0.5108 MeV against 0.5110 measured. In Lean 107 is a count of closed walks at 197 (`RH.Pauli.depth_is_197`, join 854); that this mass is the electron's is a reading there. With the measured mass put in, the size `m` of part 11 is 20.14 MeV: solved backwards, so not a check.
@@ -20276,6 +20276,13 @@ Three problems in the documents, found on the way and not corrected there:
 - **The ratios.** They do not depend on `Λ_QCD`. From Athenodorou and Teper (arXiv:2106.00364, SU(3), the numbers in `.lake/ym_gap/scratch_glueball/data.json`) 2⁺⁺/0⁺⁺ is `1.437 ± 0.011`, where `11/8 = 1.375` is 5.7σ off; 0⁻⁺/0⁺⁺ is `1.549 ± 0.016`, where `12/8 = 1.5` is 3.0σ off. Their quoted errors only. Against the older values that the documents quote, both agree.
 - **`Λ_QCD` has four values:** `(ħc/a)(φ/12) = 206.8 MeV` (quoted as 205), `212.6` (the thesis's running), `m_e φ¹⁴/2 = 215.4`, and `217` (that times `145/144` is 216.9). The lightest glueball is then anywhere from 1654 to 1736 MeV.
 - **"All three at `n = 17`"** (§7.6.4c). `m_e φ¹⁷` is 1825 MeV, not 1720 or 1728. The gap's 1728 MeV is at `n = 16.89`, the glueball's 1710 at 16.87, the tau at 16.94.
+
+**13. The twisted photon and its three levels** (Tom: "the electron is a defect photon it can take on multiple energy levels and its twisted", "the higher levels muon, and tau higher energy exicitationg 16, 24 etc.", "32 is when it reset the cycle"; `Twist.lean`, 15 theorems, no hypothesis).
+- **The twist.** Part 11 gave the electron the whole turn of a round, as light has it. A spinor has half: after the 429 cells of light space-time is back and the spin matrix is `−1`, after two rounds both are back (`one_round_flips`, on `RH.PenroseSky.boost`; the document's 720°, §3.0.7). Then the mass of `N` cells is `√3 m sin(πN/429)` (`twist_mass`), light still closes (`twist_closes`), and **428 cells are the lightest round there is**, with the round of one cell (`electron_is_lightest`). The objection of part 11, that half a round is lighter, came from the missing twist: twisted, it is the heaviest. With the twist and the measured mass the size `m` is 40.29 MeV, in place of part 12's 20.14; solved backwards too.
+- **The levels.** Light on an even lattice of `n` dimensions has the partition function `θ/ηⁿ`, and one turn of its time multiplies it by `e^(−2πi n/24)` (`light_turn`, on `RH.ThesisCh6.EtaCharacter.eta_add_one`). Every even self-dual lattice has `n = 8k` and the phase `ω^(2k)` (`every_lattice_has_a_rung`), a third of a turn for each 8, and no other phase (`rung_phase`). So 8, 16, 24 are different, 24 closes, and **32 is 8 again** (`reset`, `eight_sixteen_twentyfour`). The phase is what a third of a turn of the colours does to the colour wave `2k` (`rung_is_colour`), so `RH.TurnCost` has three levels and the fourth is the first (`level_reset`). Known in physics as the central charge modulo 24; new here is the join to the colours.
+- **The masses, in numbers.** (a) The muon is not a round with another number of cells: no twisted round has more than 140 times the electron's mass (`twist_top`; the largest has 136.6), and the muon has 206.8. (b) With the square roots of the masses for the three levels, as in `RH.FamilyCoupling.koide_iff`, and Koide's rule, the electron and the muon give the tau at 1776.97 MeV, against `1776.93 ± 0.09`. The heaviest is then the wave that closes, 24. (c) The thesis's depths `144/13` and `305/18` give 105.53 and 1776.64 MeV, 0.13 % and 0.016 % low.
+
+Put in: that the three leptons are the three rungs, Koide's rule, and one phase, 0.2222 of a radian. Any three numbers are three levels with a common part, so (b) tests Koide's rule and not the rungs; and which lepton stands on which rung is a choice. The repeat at 32 is of the phase, and does not by itself forbid a fourth lepton.
 
 What is left to ask nature, and is not proved: that its charges are such a lattice; that the dimension is the least allowed; that space-time is the leaf of the lattice's step, and which of the four turns.
 
@@ -20451,7 +20458,7 @@ prime-triplet statement anywhere in the tree or in OpenAI's catalogue (`intake/r
 case, `RH.TwinPrime.TwinPrimeStatement`, is stated and nothing proves it. What was there: two-point Chowla over `𝔽_q[t]` (`RH.ChowlaAll`, join 817), bounded gaps
 246 (`RH.BoundedGaps`, join 834), `TwinParityZ` (`RH.TwinParity`, join 838), the triality join (`Dec28/TrialityJoin`, the triple product at one prime).
 
-**Lean.** `Vendor/Whole/Jan01/ChowlaMany/` (`RH.ChowlaMany`, `Many.lean`, `Legendre.lean`, `Hasse.lean`), standard axioms, no `sorry`, built.
+**Lean.** `Vendor/Whole/Jan01/ChowlaMany/` (`RH.ChowlaMany`, `Many.lean`, `Legendre.lean`, `Hasse.lean`, `TwinFrey.lean`), standard axioms, no `sorry`, built.
 
 **Used by name.** `RH.ChowlaAll`: `Dgen`, `fam`, `monicOf`, `sum_monicOf_eq`, `fam_add_C_monic`, `Dgen_eval_point`, `Dgen_zero_separable`, `resultant_ne_zero_generic`,
 `isCoprime_of_resultant_ne_zero`, `not_square_of_separable`, `Dgen_natDegree_le`, `Dgen_coeff_totalDegree_le`, `totalDegree_resultant_le`,
@@ -20473,6 +20480,8 @@ case, `RH.TwinPrime.TwinPrimeStatement`, is stated and nothing proves it. What w
 - **`legendreSum_eq_neg_trace`**, **`legendreSum_sq_le`**, **`tripleQuad_sq_le`**: Legendre's cubic depressed (`legendre_depressed`, `4A³ + 27B² = −m²(m − 1)²`)
   is the tree's short curve, `L(m) = −a_q`, and Hasse gives `L(m)² ≤ 4q`; so for three distinct shifts and `q` prime to 6, `|Σ_f μ(f + β₀)μ(f + β₁)μ(f + β₂)| ≤ 2q^{3/2}`
   in degree 2, the Weil constant.
+- **`tripleQuad_twinFrey`**: at the shifts `0, n/4, −1/2` the degree-2 three-point sum is `q tf(n)`, the tree's twin Frey family
+  `y² = x(x − n)(x + 2)` (`RH.TwinPrime.TwinFrey.tf`, join 542), on which the degree-4 twin count lives.
 
 **What it teaches.** The `r`-point problem costs `r` times the two-point one: only the pairs `(0, hᵢ)` enter the bad set, never `(hᵢ, hⱼ)`, because one simple
 root of `D₀` already stops the product from being a square. Each correlation is the character sum of one curve `y² = D₀ ∏ D_{hᵢ}`, of degree `≤ 2n(r + 1)`. In degree 2
@@ -20509,6 +20518,7 @@ Tom: "Weight-3 thetas" (`dag/plans/2027-01-01_level_N_theta_plan.md` step 7). `V
 **Used by name.** `exists_isoSchwartz`, `isoSpan`, `isoForm`, `norm_isoForm_le` (`Dec25/EichlerTheta/IsoFourier`); `wSeries`, `wTerm`, `summable_wTerm` (`Dec24/ThetaEveryRank/Weighted`); `poissonSummation_lattice`; `theta_level`'s pieces (`coset_exponent`, `cosetEquiv`, `gauss_zero_off`, `gauss_square`), `gauss_reciprocity_dual`, `gauss_prime`, `covolume_sq_gram`, `card_discriminantGroup_eq_covolume_sq` (this folder and `Dec24/WittSixteen/RankEight/SPn`).
 
 **What it is not.** That the eleven are nonzero and independent (from their `q`-expansions; each form has only `±1` as automorphisms, so none vanishes, but this is not written), and the full `dim S₃(Γ₀(167), χ₋₁₆₇)^new = 27` (a dimension or trace formula with character). Holomorphy at the cusps and the packaging as Mathlib `ModularForm`s are not done.
+
 ## 842. No fixed network carries the 4D lattice: the Hecke step equation (`ClassTimeModel`) is false for every `SU(N)`, 2027-01-01
 
 Tom: "Hecke step equation", "Yes, in Lean", "SU3 is the key". `Vendor/Whole/Jan01/FixedNetwork/{Truncate, Loops, Torus, NoFixedNetwork}.lean`, `RH.FixedNetwork`, standard axioms, no hypothesis for `SU(N)`.
@@ -20522,7 +20532,6 @@ Tom: "Hecke step equation", "Yes, in Lean", "SU3 is the key". `Vendor/Whole/Jan0
 **What it closes.** Every door of ym_gap through `ClassTimeModel` (`ClassTimeInput`, and the forms at levels 23 and 167, on the tower and at a zero pair), for `SU(N)`: their level-`0` law at cutoff `0` is Wilson's at the one coupling `bar` (`levelLaw_top`, `reaches`), on sides that increase (`period_strict`). That reading of their history is from the source, not Lean.
 
 **What it is not.** Nothing on the gap. `ClassRicciModel` with `s < 1` is not reached. A network that grows with the volume is not excluded; there the statement is the gap (`RH.PastExtremal.uniformGap_iff_root`).
-
 ## 843. OpenAI's Frobenius law for every elliptic curve over ℚ, and the prime number theorem for its symmetric square; nine theorems given the proofs they waited on, 2027-01-01
 
 Tom, 2027-01-01: "please start going through the project and auditing and wiring this all up the unifed theory please". The audit is `dag/plans/2027-01-01_unified_audit.md`.
@@ -20556,6 +20565,7 @@ Tom, 2027-01-01: "please start going through the project and auditing and wiring
 **What it teaches.** Exclusion is what gives Dirac's world a floor. Matter that excludes pushes as `1/a⁴`, its torsion pulls the other way as `1/a⁶`, and torsion wins.
 
 **Not here.** The spin-statistics theorem for every spin (Fierz, Pauli), which needs fields and the light cone; part 2 is Dirac's argument from the sea, for electrons that do not act on each other. That the universe of part 3 exists; the value of `s` for fast electrons.
+
 
 ## 845. The eleven weight-3 theta series of discriminant `−167` are linearly independent, 2027-01-01
 
@@ -20632,6 +20642,27 @@ and `EchoRay`'s ray are the same geometric series.
 **Not here.** `G = SU(2)` for a curve without complex multiplication, where `curve_wilson` would be `RH.WilsonLoops.wilsonLaw`. The functional
 equation of `χ₅` as a theorem (here both sides are values). `EnergyTime`, `VarietyZeros`, `GoldenTwists` stay unjoined (reasons in the audit file, §C).
 
+## 848. Twin primes: infinitely many twin pairs over every `𝔽_q[t]`, `q ≥ 7`; some even `h ≤ 246` is a difference of primes infinitely often; the whole tree searched for the integer statement, 2027-01-01
+
+Tom, 2027-01-01: "solve the twin primes we should have the material you need to understand where we are with twin prime and what we need and serach the repo (throughly all folders) for math to close it.. don't just use keywords use the math and the concepts".
+
+**Lean.** `Vendor/Whole/Jan01/TwinFq/Infinite.lean` (`RH.TwinFq`), `Vendor/Whole/Jan01/BoundedGaps/Polignac.lean` (`RH.BoundedGaps`), standard axioms, no `sorry`, built.
+
+**Searched first.** Every folder, by the mathematics and not by the word (five readers, and the origin document, thesis chapter 13 and the twin Lean read whole; ledger: `dag/plans/2027-01-01_twin_primes_next.md`). Looked for, under any name: a lower bound for `Σ_{n ≤ x} Λ(n) Λ(n + 2)`; a sum `Σ_m |Σ_d μ(d) Λ(dm + 2)|` with `m` past `√x`, or two-point Chowla uniform in coefficients that grow with the length; a bound for `∫ |S(α)|² e(2α)` on the minor arcs; a level of distribution past `½`; a lower-bound sieve; a two-point explicit formula or the pair correlation of the zeros with its arithmetic terms; an accepted statement of twin primes, k-tuples, Bateman–Horn, Schinzel, Sophie Germain or binary Goldbach. None is in the tree, in the ports (grh-compact, OpenAI, Alpöge, AxiomMath, Prove2me) or among the 372 results of OpenAI's catalogue. The origin document's twin sections (`docs/DERIVATION_CHAIN_CLEAN.md` §§0.2.4, 17.9E) and thesis chapter 13 (§§13.1.7, 13.4b) place twin pairs round `6`, `12` and `138` and state as a conjecture that RH and the twin prime conjecture are dual; they have no argument that the pairs are infinite in number.
+
+**Used by name.** `RH.TwinPrime.IsTwinPairFq`, `twinFq_characters`, `pellet`, `polyMoebius`, `monic_add_one`, `natDegree_add_one'` (Dec30 `TwinPrime/Pellet`); `RH.TwinPrime.TwinPrimeStatement`, `twinPrimeStatement_iff_infinite`; `RH.BoundedGaps.infinite_prime_gap_le_246` (join 834); Mathlib's `X_pow_sub_C_irreducible_of_prime_pow`, `X_pow_mul_sub_C_irreducible`, `X_pow_sub_C_irreducible_of_prime`, `Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly`, `card_nthRoots`, `FiniteField.pow_card_sub_one_eq_one`, `FiniteField.isSquare_neg_one_iff`, `FiniteField.exists_nonsquare`.
+
+**Proved.**
+- **`twinPrimeStatementFq`**: for every finite field `F` with `|F| ≥ 7` and every `c ∈ F`, for every `n` there is a monic `f` of degree `> n` with `f` and `f + c` both irreducible. It is `TwinPrimeStatement` word for word with `𝔽_q[t]` for `ℤ` (Hall 2006; Pollack 2008). **`infinite_isTwinPairFq`**: the tree's twin pairs `IsTwinPairFq` are infinite in number.
+- The route: `X^{ℓ^k} − β` is irreducible for every `k` once `β` is not an `ℓ`-th power. For `ℓ` an odd prime dividing `q − 1` the `ℓ`-th powers number at most `1 + (q − 1)/ℓ` (`card_pow_image_le`), so some `β` has `β` and `β − c` both non-powers (`exists_forall_pow_ne`, `twin_of_odd_prime`). For `q − 1` a power of `2` (`q = 9, 17, 257, 65537`), `−1` is a square and the two non-squares at distance `c` are written down (`exists_nonsquare_pair`); **`irreducible_X_pow_two_pow_sub_C`**: over any field, `X^{2^k} − a` is irreducible for every `k` when neither `a` nor `−a` is a square (Mathlib leaves `p = 2` out).
+- **`tuples_of_odd_prime`**: prime tuples for constant shifts: for `ℓ` an odd prime dividing `q − 1` and a set `S` of constants with `|S|(1 + (q − 1)/ℓ) < q`, monic `f` of every large degree have `f + c` irreducible for all `c ∈ S`.
+- `twin_pair_moebius`: at a twin pair, `q` odd, `μ(f) = μ(f + 1) = −1` and `χ(disc f) = χ(disc(f + 1)) = (−1)^{deg f − 1}` (Pellet).
+- **`exists_polignac_le_246`**: some even `h` with `2 ≤ h ≤ 246` has infinitely many primes `p` with `p + h` prime (the pigeonhole principle on join 834, on `AxiomGap246`). `twinPrimeStatement_iff_polignac_two`: `TwinPrimeStatement` is the case `h = 2`.
+
+**What it teaches.** Over `𝔽_q[t]` infinitely many twin pairs need no estimate: the constants have Kummer towers, and one element `β` decides a whole tower at once. The integers have no tower of that kind, so there the same statement needs a count. The three things proved toward it here each stop for one reason. Gaps `≤ 246` come from a level of distribution, and no level reaches `2`. `TwinParityZ` is an `o(x)` statement about all `n`, while the twin pairs up to `x` number about `x/log² x`, a set of density `0` that an `o(x)` cannot see. Chowla over `𝔽_q[t]` is at a fixed degree with `q` large; the integers are the other limit, `q` fixed and the degree large.
+
+**Not here.** `TwinPrimeStatement`. Writing `Λ = μ * log` and taking the divisors below `√x` with the tree's primes in progressions (`psiAP_bound_uniform`, which gives the Hardy–Littlewood main term `2C₂x`), what is left is one estimate, in any of three forms: (1) `Σ_{m ≤ x^{1/2+ε}} |Σ_{x^{1/2−ε} < d ≤ x/m} μ(d) log d · Λ(dm + 2)| = o(x)`, the Möbius function on shifted primes in progressions to moduli past `√x`; (2) two-point Chowla `Σ_t μ(ft + a) μ(mt + b)` with a bound uniform in `f`, `m` up to powers of the length (OpenAI's `LiouvilleLogSaving` has a constant depending on the forms); (3) `∫_{minor} |S(α)|² e(2α) dα = o(x)` (`hecke_touch` measured it at `0.03` of the main term at `N = 2²¹`, 300 times below Parseval's bound, which is the only bound there is). Two papers of OpenAI's catalogue break parity on shifted primes and are not on disk: "Prime predecessors with an even number of prime factors" (result 011: infinitely many `p` with `μ(p − 1) = 1`) and "Primitive roots for every admissible integer base" (result 029: `≥ c x/log² x` primes, on four analytic and sieve inputs). The twin statement needs the first kind of parity together with Chen's count of factors on one set of primes. Also not here: the number of twin pairs of `𝔽_q[t]` in each degree (Sawin–Shusterman); shifts of positive degree; `q ≤ 5`.
+
 ## 849. Fermi's law from exclusion, and Hawking's radiation of massless spin one half from the metric, 2027-01-01
 
 `Vendor/Whole/Jan01/Pauli/{Warm, Hole}.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "keep mining the cascade repo". On our worlds (join 824) and our Hawking theorem (`RH.GravityLaw.Bogoliubov`). Two things in the tree were put in: `RH.RadiationEntropy.fermi` was a definition, and `RH.HawkingRungs.fermi_of_bogoliubov` took both relations as hypotheses.
@@ -20643,6 +20674,41 @@ equation of `χ₅` as a theorem (here both sides are values). `EnergyTime`, `Va
 **What it teaches.** One transform gives both laws: `−1` with the form of what shares, `+1` with the total of what excludes. Where the hole turns faster than the wave (`ω < mΩ`) light is amplified (`RH.KerrSuperradiance`), and these only fill more than half (`more_than_half`).
 
 **Not here.** The electron: its mass and its charge are not in it (since then: join 854); how the spinor of the whole metric comes down to one null coordinate; the part scattered back. That the number found is the share of the negative frequencies is the definition (the filled sea of `electron_is_anti`), not derived from a field operator.
+
+## 850. The prime k-tuples conjecture for monic quadratics over `𝔽_q`, every k, with Weil's error; prime triples exactly by Legendre's curve, 2027-01-01
+
+Tom, 2027-01-01: "Build it" (the `𝔽_q[t]` prime-tuple count, after "we should have solved Prime k-tuples Conjecture", "tripple").
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/` (`RH.PrimeTuples`, `NonResidues.lean`, `Quadratic.lean`), standard axioms, no `sorry`, built.
+
+**Searched first.** Chebotarev, Lang–Weil, monodromy, Galois group `S_n`, Bary-Soroker, quadratic irreducibility, in every folder. Found: the quadratic criterion
+`RH.TwinPrime.irreducible_quadratic_iff`; Lang–Weil for smooth proper schemes (`RH.WeilRH.langWeil`); Chebotarev over number fields only
+(`ChebotarevOfBundle`); no function-field Chebotarev, no geometric Galois group of a polynomial family. Join 848 (another session, same day) has the other regime:
+fixed `q ≥ 7`, some `f` of every large degree with `f + c` irreducible for all `c ∈ S` (`RH.TwinFq.tuples_of_odd_prime`).
+
+**Used by name.** `RH.TwinPrime.irreducible_quadratic_iff`, `quad_monic_natDegree`, `discr_quad`, `jacobsthal_shift`; `RH.ChowlaAll.not_square_of_separable`;
+Stepanov (`P2MW.S_WeilStepanov_weil_stepanov.solution`, `Salt.Weil.pointCount_sub_card`); `RH.ChowlaMany.cubic_legendre`, `legendreSum`.
+
+**Proved.**
+- **`charSum_linear_prod`**: Weil for a product of distinct linear factors, `|Σ_x χ(∏_{i∈t}(x + uᵢ))| ≤ 8|t|(⌊√q⌋ + 1)` for `16|t|² ≤ q`.
+- **`nonsq_exact`**, **`sum_prod_expand`**, **`nonsqCount_bound`**: `n(u) = #{x : every x + uᵢ a non-square}` satisfies
+  `2ᵏ n(u) = Σ_{t ⊆ [k]} (−1)^{|t|} Σ_x χ(∏_{i∈t}(x + uᵢ)) − Σᵢ ∏ⱼ (1 − χ(uⱼ − uᵢ))` exactly, and `|2ᵏ n(u) − q| ≤ 2ᵏ(8k(⌊√q⌋ + 1) + k)`.
+- **`prime_tuples_quadratic`**: for distinct `(αᵢ, βᵢ)` and odd `q ≥ 16k²`, `N = #{f = X² + bX + c : every f + αᵢX + βᵢ irreducible}` has
+  `|2ᵏ N − q²| ≤ 2ᵏ q (8k(⌊√q⌋ + 1) + k² + k)`; **`prime_tuples_quadratic_limit`**: `N = (1 + o(1)) q²/2ᵏ`, uniformly in the shifts. Bary-Soroker's theorem at `n = 2`.
+  The route: the discriminants are `−4c + uᵢ(b)`, `uᵢ(b) = (b + αᵢ)² − 4βᵢ` (`tupleCount_eq`); for each `b` a count of non-residue tuples; the `uᵢ(b)` collide
+  for at most `k²` values of `b` (`bad_card_le`).
+- **`tupleCount_const`**: constant shifts, `N = q · #{z : every z − βᵢ a non-square}`.
+- **`nonsqCount_three`**, **`prime_triples_quadratic`**: three constant shifts, `8N = q(q − 3 − χ(β₁ − β₀) L(m) − Σᵢ ∏ⱼ (1 − χ(βᵢ − βⱼ)))`,
+  `m = (β₂ − β₀)/(β₁ − β₀)`, with `L(m) = −a_q(y² = x(x − 1)(x − m))` (`RH.ChowlaMany.legendreSum_eq_neg_trace`, `legendreSum_sq_le`).
+
+**What it teaches.** In degree 2 a prime tuple is a tuple of non-residues: the polynomial problem is the classical character-sum problem of consecutive
+non-residues, moved along the line by the shift `b ↦ uᵢ(b)`, and it holds for every `k` with the square-root error of Weil. The triple is where the count stops
+being a constant: twin quadratics are counted by `χ₋₄` (`RH.TwinPrime.card_twin_quadratic_chi4`), triples by the trace of Frobenius of an elliptic curve, the
+same curve that carries the three-point Möbius sum (join 839). In degree `n ≥ 3` the sign of the Frobenius permutation (Chowla) is no longer the whole of it.
+
+**Not here.** Degrees `n ≥ 3`: the Galois group `S_nᵏ` of `∏(f + hᵢ + t)` over `𝔽̄_q(a, t)` and Chebotarev over `𝔽_q(t)` (route and inputs:
+`dag/plans/2027-01-01_prime_tuples_every_degree.md`; the monodromy's inputs are the two-point folder's `Dgen_zero_separable` and `resultant_ne_zero_generic`).
+Over `ℤ`, the conjecture itself.
 ## 851. One theory, as one Lean proposition: number theory, physics and the bridges, proved with no hypothesis, 2027-01-01
 
 Tom, 2027-01-01: "can you keep going please there is way moer to do, golf wire and conntect find the elegance".
@@ -20663,6 +20729,22 @@ Ramanujan's bound and the mass gap are one spectral condition.
 
 **Not here.** A new theorem. The open inputs of the two targets (the gap at weak coupling and its transport; Root II at a fixed `ħ`) stay in
 `RH.FrontPage.Open`. The Weil conjectures are not in `Numbers`: AxiomWeil's cone and grh-compact's still clash at the root (join 375).
+
+## 852. Twin primes: OpenAI's parity papers read; the missing estimate is their marked Type II estimate with no marks, 2027-01-01
+
+Tom, 2027-01-01, on the two leads of join 848: "chase this hard".
+
+**Read.** Four manuscripts of `openai/math` at `a2bbc6fd79ca` (catalogue results 011 and 029; copies in `literature/papers/openai_2026-*.pdf`): *Prime predecessors with an even number of prime factors*, *The Poisson–Dirichlet law for prime predecessors*, *Primitive roots for every admissible integer base*, *Weighted dilation graphs, smooth shifted primes and totient fibers*. None has a Lean proof in the catalogue; nothing here rests on them as proved, and there is no Lean in this join. The reading, with sections and the statements word for word: `dag/plans/2027-01-01_twin_primes_next.md`.
+
+**Found.**
+- All four run on one estimate, Thm 3.1 of the Poisson–Dirichlet paper: for `K` groups of primes `exp(L^{a_i}) ≤ p ≤ exp(2L^{a_i})`, `0.1 < a_i < 0.2`, the weight `𝒲(h)` that vanishes unless every group has a prime dividing `h`, any bounded `F` unchanged by the group primes, `α_m = 1[m prime] − 1[m rough]/(V(W) log m)` and any bounded `β` on rough `n`: `Σ_{m,n} α_m β_n F(mn − 1) 𝒲(mn − 1) ≪ x L^{−D}`, if `K` is large enough in terms of `D`. The proof divides out one prime of each group, applies Cauchy's inequality in the rest `h`, and meets the determinant relation `b·mn − a·rs = b − a` with `a`, `b` products of `K` marks; the number of marks is fixed by `.005K > G + 2` for a saving `L^{−G}`.
+- What it yields: primes `p` with `p − 1 = c r Q`, `Q > x^{0.9}` prime and `r` a product of marks, `≫ x/log² x` of them (primitive-roots paper, Prop 2.1); primes `p` with `Ω(p − 1)` even, where `p − 1` has about `log log p` prime factors (first paper, Thm 1.1); the Poisson–Dirichlet law for the prime factors of `p − 1`.
+- **The missing estimate of join 848 is this theorem at `K = 0`**: with no marks every `F` is allowed, and `F = 1[h prime]` gives `Σ α_m β_n 1[mn − 2 prime] ≪ x L^{−D}`. At `K = 0` the Cauchy step has nothing to sum over.
+- The same as an average: the Poisson–Dirichlet law counts pairs of primes `(Q, mQ + 1)` summed over all multipliers `m < x^ε`, for each fixed `ε > 0`, with the Hardy–Littlewood total `(log(1/(1 − ε)) + o(1)) π(x)`. Sophie Germain's primes are the term `m = 2`; twin primes are one term of the same average for `p + 2 = mQ`. Almost every `m` has marks; `m = 1, 2` have none.
+
+**What it teaches.** Parity is passed by extra small prime factors on the shifted number: they are the variables of the sum that Cauchy's inequality opens. Every shape of `p − 1` that has `K₀` of them is reached, its parity included. A shifted number that is itself prime has none, and that is the whole of what separates the twin statement from a proved theorem.
+
+**Not here.** `TwinPrimeStatement`. The estimate at `K = 0`, or at any `K` below the `K₀` of the proof. Marks on the middle `p + 1` do not serve: two shifted numbers must then be prime, and `F` would depend on the marks.
 ## 853. The fourth instance of the one statement: every elliptic curve, strictly, at every prime; the band is `SU(2)`, 2027-01-01
 
 Tom, 2027-01-01: "golf wire and conntect find the elegance". `RH.PastExtremal.root_instances` had the tree's one statement with three instances.
@@ -20688,6 +20770,7 @@ horizons `p/2` and `½` (`RH.SpinningTop.handle_is_kerr`), and each Frobenius of
 horizon, is never reached by a curve, because `4p` is not a square: the same reason `RH.MatterFlip.matter_never_rests` gives for `τ`.
 
 **Not here.** A transfer of the root from one instance to another: the root is shared, not carried.
+
 ## 854. The electron at the horizon: its mass drops out, its charge does not; and the thesis's electron mass joined, its depth a count at 197, 2027-01-01
 
 `Vendor/Whole/Jan01/Pauli/{Electron, Rung, Vacuum}.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "we shoudl have the electrons mass now", "we derived the mass find and join them", "what about the 197", "look at alpha and g2 in the thesis".
@@ -20703,7 +20786,6 @@ horizon, is never reached by a curve, because `4p` is not a square: the same rea
 A prediction, not a theorem: with `s = α²`, `G = 6.67449 · 10⁻¹¹` from the electron's mass, `α` and the two networks; measured `6.67430(15)`, so `1.2` errors off where without the shift it is `27`. Of the two most precise single measurements (Nature 2018) it agrees with `6.674484(78)` and is `3.9` errors from `6.674184(78)`. That the shift is `α²` is a reading (tried on chapter 10's action since: not forced, join 862). About twenty corrections were tried in all, so a fit this good by chance is perhaps one in five. A better `G` decides it.
 
 **Not here.** The packet is not built from the exact waves; what gets away to infinity; the charge's own pull on the metric; a reason for the depth or the factor.
-
 ## 855. Ramanujan's `Δ` is a strict root of the one statement at every prime, 2027-01-01
 
 Continues join 853. **Lean.** `Vendor/Whole/Jan01/OneTheory/DeltaRoot.lean`, `RH.OneTheory`, standard axioms (`OneTheory/Axioms.lean`).
@@ -20732,6 +20814,36 @@ Tom: "is intersting", "Yes, in Lean". `Vendor/Whole/Jan01/QuarkFirst/{Walk, Aver
 
 **What it is not.** The gap at weak coupling. `Λ` is the value of the empty slice, and at weak coupling the vacuum itself lies below `Λ quarkLink⁴` (numerics, one plaquette: from `β` between 5 and 6). What is owed is a contraction measured from the vacuum (`RH.ColourOrbits.ratio_of_orbits`). `SU(N)`, `N ≥ 4`, above `β = 1/2` is not here.
 
+## 857. Every shifted generic polynomial has Galois group `S_n`, over every field: step 1 of the prime-tuple count in every degree, 2027-01-01
+
+Tom, 2027-01-01: "Start step 1" (`dag/plans/2027-01-01_prime_tuples_every_degree.md`).
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/Monodromy.lean` (`RH.PrimeTuples`), standard axioms, no `sorry`, built.
+
+**Searched first.** Mathlib and the tree: no Galois group of the generic (general) polynomial. Mathlib has the fundamental theorem of symmetric
+polynomials (`MvPolynomial.esymmAlgHom_injective`), Vieta (`MvPolynomial.prod_X_add_C_coeff`), the Galois action on roots
+(`Polynomial.Gal.galActionHom`, `galActionHom_injective`, `Gal.restrict`, `galActionHom_restrict`) and fraction-field transport
+(`IsFractionRing.lift`, `ringEquivOfRingEquiv`).
+
+**Proved.**
+- **`galActionHom_bijective_of_perm`**: if `p` splits over `L` with distinct roots `r : σ → L` and every permutation of `σ` is realised by a `K`-automorphism
+  of `L`, then `Gal(p)` acts on the roots as the full symmetric group.
+- **`coeffMap_injective`**, **`rename_coeffMap`**, **`genMonic_esymm`**: `c_j ↦ e_{n−j}` is injective (the coefficients of `∏(X + xᵢ)` are algebraically
+  independent), its values are symmetric, and it carries `Xⁿ + Σ c_j Xʲ` to `∏ᵢ (X + xᵢ)`.
+- **`gal_card_of_symmetric`**: for a domain `A`, an injective `ψ : A → k[x_σ]` with symmetric values and `P ∈ A[X]` with `ψ(P) = ∏(X + xᵢ)`:
+  `|Gal(P / Frac A)| = |σ|!`.
+- **`gal_card_generic`**, **`gal_card_shift`**, **`gal_card_shift_fin`**: over `k(c₀, …, c_{n−1})`, `k` any field, `Xⁿ + Σ_{j<n} c_j Xʲ` and every shift
+  `Xⁿ + Σ c_j Xʲ + h(X)`, `deg h < n`, have Galois group of order `n!`, so `S_n` (the action on the `n` roots is injective).
+
+**What it teaches.** Bary-Soroker's family `f + h` with free coefficients is the generic polynomial, moved by a constant shift of its coefficients, so each
+factor's monodromy is `S_n` with no ramification theory: the renamings of `k(x₁, …, x_n)` realise every permutation and fix the symmetric functions, which
+are the coefficients. Over `k = 𝔽̄_q` it is the geometric monodromy group the Chebotarev step needs.
+
+**Not here.** The product: the Galois group `S_nᵏ` of `∏ᵢ (f + hᵢ)`, i.e. that the splitting fields of distinct shifts are linearly disjoint. Its sign part is
+the statement that `∏_{i ∈ T} disc(f + hᵢ)` is not a square in `k(c)` for `T ≠ ∅` (in the tree on each generic line: `RH.ChowlaMany.inner_bound_many`'s
+non-square, from `Dgen_zero_separable` and `resultant_ne_zero_generic`); the rest is Goursat for `A_n` (`n ≥ 5`) and the cases `n = 3, 4`. Then Chebotarev
+over `𝔽_q(t)` (step 2).
+
 ## 858. The supersingular Hecke matrix counts neighbours at every level: two November stubs closed, 2027-01-01
 
 Tom 2027-01-01: "so through the solutions folder and see if we have missed anything to close". `Vendor/Whole/Jan01/FibreCount/`, `RH.FibreCount`, standard axioms, no `sorry`.
@@ -20745,6 +20857,48 @@ Tom 2027-01-01: "so through the solutions folder and see if we have missed anyth
 **Used by name.** `exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap`, `moduliPlace_orbitClauses`, `inertiaDegAlong_heckeAlphaC_eq_one` (the Fermat tree); `exists_comp_eq_of_dualPair_vendored` (`HeckeMatch`); `ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_geomFibreCount` (`RH.HeckeMatchLevelOne`).
 
 **Left without a Solution.** `RH.Thesis.CC.Skel.sonin_trace_identity` and `eps_form_bound`, Connes and Consani's Theorems 7 and 11. They lie on an old road to RH, which is proved.
+
+## 859. Twin pairs on the structure already built: two twists decide the whole tower, the two nodes of the twin Frey family carry them, and the three shifts fix its two symmetric fibres, 2027-01-01
+
+Tom, 2027-01-01: "it should be building not on bounds but the cyclootomic fields the two twisting feilds and the triality should lik this to it", "you're missing connetions we have already built".
+
+**Lean.** `Vendor/Whole/Jan01/TwinFq/Cyclotomy.lean` (`RH.TwinFq`), standard axioms, no `sorry`, built.
+
+**What was already built, and joins 848 and 852 passed over** (their search was by estimate). `RH.TwinPrime.twin_quadratic_iff`, `four_card_nonsq_pair` (a quadratic twin pair is two non-squares `d`, `d − 4`); `RH.TwinPrime.TwinFrey.tf`, `tf_two`, `tf_theta_sq`, `degreeFour_twinFrey` (the twin Frey family `y² = x(x − n)(x + 2)`, its Gaussian fibre `n = 2`, its fibre `n = −1 − √2` with the form of `ℚ(√−2)`, the degree-4 count on it, its octic part present exactly when `2` and `−2` are squares); `RH.ChowlaMany.tripleQuad_twinFrey`, `modulus_swap01`, `modulus_swap12`, `shifts_fix_j` (the three-point sum of degree 2 at the shifts `0, n/4, −1/2` is `q tf(n)`; the shifts permute as the anharmonic group); `RH.FreyChain.chi8_mul_chi8'`, `twin_parity_nodes`, `RH.SpinningTop.twin_twist_chi` (over `ℤ` the twin parity is the product of the node signs `−(2/p)`, `−(−2/p)`); `Dec28/TrialityJoin` (the triple product at one prime).
+
+**Used by name.** All of the above that are over `𝔽_q`, with `RH.TwinFq.irreducible_X_pow_two_pow_sub_C`, `twinPrimeStatementFq` (join 848), `RH.TwinPrime.IsTwinPairFq`, `RH.CMCorners.jLegendre`, Mathlib's `X_pow_sub_C_irreducible_iff_of_prime_pow`, `pow_ne_of_irreducible_X_pow_sub_C`, `ZMod.χ₄`, `ZMod.χ₈`, `ZMod.χ₈'`.
+
+**Proved.**
+- **`pure_twin_iff_two_twists`**, `isTwinPairFq_pure_iff`: for `q ≡ 1 (mod 4)` and `k ≥ 1`, `X^{2^k} − β` and `X^{2^k} − β + c` are both irreducible exactly when `β` and `β − c` are both non-squares. The degree does not enter: a quadratic twin pair `X² − β`, `X² − β + 1` is a twin pair in every degree `2^k`. **`pure_twin_iff_of_odd_prime`**: over any field and for `ℓ` an odd prime, the same with `ℓ`-th powers.
+- **`four_card_pure_twin`**: for `q ≡ 1 (mod 4)` and every `k ≥ 1` there are exactly `(q − 1)/4` twin pairs `X^{2^k} − β`, `X^{2^k} − β + 1`. It is `four_card_nonsq_pair` at `d = 4β`.
+- **`tf_zero`**, **`tf_neg_two`**: `tf(0) = −χ(2)`, `tf(−2) = −χ(−2)`: the two nodes of the twin Frey family carry the twists by `2` and `−2`, the signs that `twin_parity_nodes` has over `ℤ`.
+- **`twin_step_characters`**: for odd `n`, `χ₄(n + 2) = −χ₄(n)`, `χ₈(n + 2) = −χ₈′(n)`, `χ₈′(n + 2) = χ₈(n)`: the step `n ↦ n + 2` is a quarter turn on the characters of `ℚ(√2)` and `ℚ(√−2)` and a half turn on that of `ℚ(i)`.
+- `twin_modulus` (the modulus of the shifts `0, n/4, −1/2` is `−2/n`); **`gauss_fibre_fixed`**, `jLegendre_neg_one`: exchanging the two nonzero shifts fixes the fibre `n = 2`, `j = 1728`, the one with the Gaussian trace (`tf_two`); **`rotation_fixed_iff`**, `eisenstein_fibre_j`: turning the three shifts fixes the modulus exactly when `n² + 2n + 4 = 0`, and there `j = 0`. `16(n² + 2n + 4)` is `c₄` of the twin Frey curve (`RH.FreyChain.twinFrey_c₄`).
+- `twin_chain`: these with `tripleQuad_twinFrey`, `tf_two` and `twinPrimeStatementFq`.
+
+**What it teaches.** Over `𝔽_q[t]` the twin pairs of the tower are decided by two twists, `β` and `β − c`, in every degree at once, and counted exactly; there is nothing to estimate. The same two twists are the two nodes of the twin Frey family, which carries the degree-4 count and, over `ℤ`, the twin parity. The three shifts of the three-point sum fix the two fibres with more symmetry: `j = 1728` with `ℚ(i)`, by an exchange, and `j = 0` with `ℚ(√−3)`, by the turn.
+
+**Not here.** `RH.TwinPrime.TwinPrimeStatement`. Over `ℤ` the built chain gives the sign `μ(n) μ(n + 2)` on the two twists and does not say that `n` and `n + 2` are prime: a polynomial `X^{2^k} − β` is prime when one twist is not trivial, and no character of a fixed field says that of a whole number (`RH.TwinPrime.no_polynomial_character`). Also not here: the count of the `ℓ`-tower in Jacobi sums of order `ℓ`; that the trace at the fibre `n² + 2n + 4 = 0` is the cubic Jacobi sum of the degree-3 count (it is up to a cubic twist by `2`); `DegreeFourCount` for `q ≡ 1 (mod 4)`.
+
+## 860. The twin pair on the two twisting fields `ℚ(√2)`, `ℚ(√−2)`: the step in `Gal(ℚ(ζ₈)/ℚ)`, one Frobenius sign, the walk round the three fields, and the exchange that costs `ℚ(i)`, 2027-01-01
+
+Tom, 2027-01-01: the two twisting fields are `ℚ(√2)` and `ℚ(√−2)` ("Yes, those two"); "the triality should lik this to it".
+
+**Lean.** `Vendor/Whole/Jan01/TwinFq/TwoFields.lean` (`RH.TwinFq`), standard axioms, no `sorry`, built.
+
+**Found, already built** (passed over by the searches of joins 848 and 859): `Dec31/RootTriangle` ("the Frobenius splits and lets it add"): `three_forms`, `splits_and_adds` (every odd prime is `x² + y²`, `x² + 2y²` or `x² − 2y²`: it splits over `−1`, `−2` or `2`), `exists_sq_sub_two_sq`, `ChainTwins`, `TrialityPlanes`, `TrialityColours`, `CyclotomicLattice`; `RH.CongruentNumber.exists_sq_add_two_sq`.
+
+**Used by name.** Those, with `RH.TwinFq.twin_step_characters` (join 859), `RH.TwinPrime.TwinFrey.tf`, `RH.ChowlaMany.tripleQuad_twinFrey`, Mathlib's `legendreSym.eq_pow`, `legendreSym.at_two`, `legendreSym.at_neg_two`, `Nat.Prime.sq_add_sq`.
+
+**Proved.**
+- **`twin_step_frobenius`**: `n + 2 ≡ 3n (mod 8)` for `n ≡ 1 (mod 4)` and `n + 2 ≡ −n (mod 8)` for `n ≡ 3 (mod 4)`. In `Gal(ℚ(ζ₈)/ℚ)` the Frobenius of `p + 2` is that of `p` times the Frobenius of `3`, or times complex conjugation. On the characters (`twin_step_characters`) the two twisting fields are exchanged and `ℚ(i)` is kept.
+- **`twin_frobenius_signs`**: for primes `p`, `p + 2`, `p` odd: `2^{(p−1)/2} ≡ χ₈(p) (mod p)` and `(−2)^{(p+1)/2} ≡ χ₈(p) (mod p + 2)`. Frobenius at `p` on `√2` and at `p + 2` on `√−2` are one sign.
+- **`twin_pair_walks_fields`**: for primes `p`, `p + 2`: `p ≡ 3 (mod 8)`: `p = x² + 2y²`, `p + 2 = u² + v²`; `p ≡ 5`: `p = x² + y²`, `p + 2 = u² − 2v²`; `p ≡ 7`: `p = x² − 2y²`, `p + 2 = u² + 2v²`; `p ≡ 1`: `p = x² + y²`, `p + 2 = u² + 2v²`. The field of which the prime is a norm moves in the order `√−2`, `√−1`, `√2`, then all three.
+- **`tf_exchange`**, `tripleQuad_exchange`: over `𝔽_q`, `tf(−2 − n) = χ(−1) tf(n)`. The map `n ↦ −2 − n` sends the pair `(n, n + 2)` to `(−(n + 2), −n)` and the node `n = 0` (twist by `2`) to the node `n = −2` (twist by `−2`); the three-point sum changes by the character of `ℚ(i)`. It is the transposition of the three shifts that fixes the cusp at infinity.
+
+**What it teaches.** The three quadratic fields of `ℚ(ζ₈)` are the three places of a twin pair. Its members are norms from two of them, fixed by `p mod 8`; its Frobenius signs on `√2` and `√−2` agree; exchanging its members exchanges the two twisting fields and is paid for by a twist by the third.
+
+**Not here.** `RH.TwinPrime.TwinPrimeStatement`. Every statement takes the twin prime pair as given or holds for all odd `n`. `x² − 2y²` at `p ≡ 1 (mod 8)`. The identification of the `S₃` on the three shifts with `D₄`'s triality on the centre of `Spin(8)` (in words in `ChowlaMany/Legendre.lean`).
 ## 861. The one statement everywhere it is known, and the open gap as its last instance, 2027-01-01
 
 Tom, 2027-01-01: "keep going, wire and connect more". Continues joins 853 and 855.
@@ -20783,9 +20937,93 @@ would make that instance arithmetic too.
 | a step to the light sheet and back, with a turn | `α²(1 − αB)⁻¹` exactly (`two_sheets`) | 6.67445, +1.0 |
 | the same without the turn | the other sign (`two_sheets_plain`) | 6.66600, −55 |
 
-**The cost.** Only the two sheets fit. But then gravity's determinant depends on `α`, and in the same action it enters the equation for `α`: `1/α` goes from `137.035999` to `137.034737`, which is excluded. Chapter 10 asks of its boson that it not depend on `z`, for this very reason. So the picture holds only if that determinant is kept out of `α`'s equation, and nothing says why.
+**The cost.** Only the two sheets fit. But then gravity's determinant depends on `α`, and in the same action it enters the equation for `α`: `1/α` goes from `137.035999` to `137.034737`, which is excluded. Chapter 10 asks of its boson that it not depend on `z`, for this very reason. So the picture holds only if that determinant is kept out of `α`'s equation, and nothing says why. (Since: a twin with the opposite sign keeps it out exactly, join 865.)
 
 **Verdict.** `α²` is not derived. What has a reason: the order (one hop out, one back) and the sign (a turn done twice is `−1`). What has none: that there are two sheets, and that `α` does not feel them.
+
+## 863. Distinct shifts of the generic polynomial have Galois group `S_nᵐ`: the product, step 1 of the prime-tuple count in every degree, 2027-01-01
+
+Tom, 2027-01-01: "Do the product".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/` (`RH.PrimeTuples`): `SignsForce.lean`, `SignDiscr.lean`, `DiscrNonSquare.lean` (one Opus agent each, fixed
+statements), `Product.lean` (assembly); standard axioms, no `sorry`, built. Paper proof `PRODUCT.md`; found-tables in `notes/`.
+
+**Used by name.** `RH.PrimeTuples.gal_card_shift_fin` (join 857); `RH.TwinPrime.discr_prod_X_sub_C` (disc = Vandermonde², from Stoll's `discr_X_sub_C_mul`)
+and `RH.TwinPrime.discr_map_of_monic` (Dec30 `TwinPrime/Pellet`); `RH.ChowlaAll.Dgen`, `Dgen_zero_separable`, `resultant_ne_zero_generic`,
+`not_square_of_separable`, `isCoprime_of_resultant_ne_zero`; `RH.ChowlaMany.Dgen_ne_zero`; Mathlib's `Equiv.Perm.alternatingGroup_le_of_normal`,
+`eq_sign_of_surjective_hom`, `closure_isSwap`, `closure_three_cycles_eq_alternating`, `Matrix.det_vandermonde`, `Matrix.det_permute`,
+`IsGalois.mem_range_algebraMap_iff_fixed`, `resultant_deriv`, `Gal.restrict_surjective`, `IsGalois.of_separable_splitting_field`.
+
+**Proved.**
+- **`gal_card_prod`**: for a field `k` with `char k ≠ 2`, `n ≥ 2` and distinct `h₁, …, h_m ∈ k[X]` of degree `< n`, the Galois group of
+  `∏ᵢ (Xⁿ + Σ_{j<n} c_j Xʲ + hᵢ)` over `k(c₀, …, c_{n−1})` has order `(n!)ᵐ`: the splitting fields are linearly disjoint and `Gal = S_nᵐ`.
+- **`eq_top_of_signs`** (group theory): a subgroup of `S_nᵐ` onto every factor on which no nonempty product of sign characters is trivial is
+  everything; with `normal_le_alternating` (every proper normal subgroup of `S_n` lies in `A_n`, every `n`: `n ≥ 5` from Mathlib, `n ≤ 4` by a
+  3-cycle or a swap) and `hom_eq_signProd` (every hom `S_nᵐ → ℤˣ` is a product of signs). No Goursat needed.
+- **`isSquare_prod_discr`**: if every `K`-automorphism of a Galois `L` has `∏_{i∈T} sign = 1` on the root sets, then `∏_{i∈T} disc Pᵢ` is a square in `K`
+  (the Vandermondes `δᵢ` go to `sign · δᵢ`, `δ_T` is fixed, `disc = δ²`).
+- **`not_isSquare_prod_discr`**: for nonempty `T` the product of discriminants is not a square in `k(c)`: on the line `c₀ = t` (`toLine`, shifted by
+  `h_{i₀}`) each discriminant is the tree's `Dgen n (hᵢ − h_{i₀})` (`discr_line`), `Dgen n 0` has a simple root over `F̄` that is a root of no other
+  factor, and a square in `F̄(t)` is one in `F̄[t]` (`isSquare_of_isSquare_algebraMap`, integrally closed).
+- Assembly: `rootPerm`, the injective hom `Gal(L/K) → S_nᵐ`; separability from the nonzero discriminants; coprimality of distinct factors (a common root
+  would make all `n` roots of `Pᵢ` roots of `hⱼ − hᵢ`, by transitivity).
+
+**What it teaches.** The product needs no ramification theory and no inertia groups: once each factor is `S_n` (step 1), linear disjointness is
+only the independence of the sign characters, and the signs are the square roots of the discriminants. Their independence is the same non-square the
+two-point Chowla theorem used on each line (join 817, 839): a simple root of `D₀` that no other `D_h` shares. So the Möbius side (signs) and the prime
+side (full Galois group) rest on one generic fact about discriminants.
+
+**Not here.** Step 2, Chebotarev over `𝔽_q(t)` with an explicit error; step 3, the assembly on lines. Characteristic 2.
+
+## 864. The smallest crystal with time on the diagonal, and its `SU(3)` flux: no gluon wave runs free; there are always three lowest states, 2027-01-01
+
+Tom: "its 3d moving through it fwd and back", "Yes, in Lean". `Vendor/Whole/Jan01/CrystalStep/{Periods, Flux, Waves, Vacua, Action}.lean`, `RH.CrystalStep`, 77 theorems, standard axioms, no `sorry`. `ℤ⁴` with time along `(1,1,1,1)`, one point in each layer, four forward moves.
+
+**Proved.**
+- The crystal: every link goes to the next layer (`link_layer`); a layer is the close-packed crystal `RH.ColourStack.Fcc` and the steps `e_i − e_j` are its twelve neighbours (`layer_fcc`, `twelve_steps`).
+- The flux: the links are the clock, the shift and their inverses; every face closes (`plaq_one`, `zz_centre`). Together they do `avg` to a gluon, and `avg² + avg = 2` on matrices without trace (`avg_sq`): `1` on four colours, `−2` on the other four (`avg_gl`, `four_four`).
+- Waves: a bounded solution of `8 f t = avg (f (t+1)) + avg (f (t−1))` falls by `−(2 − √3)` a step on the four slow colours and `4 − √15` on the four fast ones (`wave_decay`, `wave_bound`).
+- The action: curvature and gauge condition of a small field are together at least `4` times its size, on a crystal of any length (`action_gap`, by `RH.TwistedTorus.hodge`).
+- The lowest states: of the `81` turns by the centre `27` are changes of axes, so there are three lowest states (`same_vacuum_iff`, `count_gauge`, `loop_value`), and no flux on four moves gives fewer (`never_one`).
+
+**The join.** The sum of a wave over the nonzero squares of a field with `q` elements, `−1` a square, solves `η² + η = (q − 1)/4` (`period_eq`, Gauss). With `q = 5` it is the golden ratio's `1/φ, −φ` (`period_five`, `RH.GoldenDigamma.period1`); with `q = 9` it is `1, −2`, the fast and slow gluons, since the four fluxes are the nonzero squares `±1, ±i` of `F₉` (`moves_squares`, `period_nine`).
+
+**What it is not.** Not a gap of the quantum crystal. `wave_decay` and `action_gap` are about small classical waves. The gap of the transfer matrix at every weak coupling can only hold in each of the three phases of the centre turns on its own, as `twisted_torus_gap` has it for `SU(2)`; that is not proved for `SU(3)`. It needs Haar measure on `SU(3)` near `1` and Laplace's method there. Nor does one point in a layer say anything about a large volume.
+
+## 865. A field and its negative twin: the electron's mass is shifted by `α²` and `α` feels nothing. Allowed, not derived, 2027-01-01
+
+`Vendor/Whole/Jan01/Pauli/Twin.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "chase it like its right". Join 862 ended on a cost: if gravity's field steps to light and back, its determinant enters the equation for `α` and moves `1/α` to `137.0347`. Here is a way round it, and it is exact.
+
+**Used by name.** `RH.Pauli.two_sheets`, `vacuum_trace`, `vac_det`, `vacMass_slope`, `place_balance`; `RH.GhostField.krein`, `kappa` (Bateman and Turok's host and ghost); `RH.ThesisCh10.Action.gammaEff`, `neg_gammaEff`, `saddle_identity`, `wilson_det` (chapter 10's action); `RH.AlphaNetwork.alpha_from_network`; `RH.DressedLight.steps`.
+
+**Proved.**
+- **`trio_det`**: a field with the kernel `B`, a twin with `−B`, and light with any kernel `K`, both stepping to light by `P` and back by `Q`: the determinant of the three is `det B · det(−B) · det K`. Light meets only the sum of the two fields, and the equation of their difference puts the sum to zero. In the sum and the difference the pair's form is the tree's Krein form (`pair_form`, `vacuum_pair_form`, `pair_is_krein`).
+- **`added_const`, `alpha_kept`**: in chapter 10's action the added fields give `log 729` at every `z`, so the one saddle above the photon is the number of `alpha_from_network`, digit for digit.
+- **`alone_det`**: the field alone, its twin and light integrated out, has the determinant `(det B)²/det(B + P K⁻¹ Q)`: it is shifted.
+- **`host_mass_limit`**: read from the field, with a step that costs `u` and has a turn, the electron's mass is `1 + 6u² + …` times the thesis's; `twin_mass_limit`: read from the twin, `1 − 6u² + …`; `sheet_mass_limit`: the two sheets of join 862 give `1 + 6u² + …` too, so at this order the way `α` is protected does not matter.
+
+**Numbers, not theorems** (`u = α`). `G = 6.67444 · 10⁻¹¹` read from the field, `+0.9` errors; `6.66599`, `−55`, from the twin. `1/α = 137.0359991770` with the twin, `137.0347377` without.
+
+**Put in by hand.** Four fields: gravity's, its twin, and two copies of light. The copies are needed because chapter 10's light anticommutes (§10.1.1b) and gravity's field commutes, so the one cannot step to the other at the price of a number; join 862 did not say this. Also that a step costs `α`, that it carries a turn, and that the mass is read from the field and not from its twin.
+
+**Verdict.** The objection of join 862 is gone. But the protection holds whatever a step costs, so it is no evidence that the cost is `α`. `α²` is allowed and not derived; a better `G` tests it.
+
+## 866. A twin pair is one circle seen twice, compact at `p` and split at `p + 2`; which of the points of `ℤ₂`, `ℤ₃`, `ℤ₅` it shares, 2027-01-01
+
+Tom: "what if the twin primes tell us where the particle and forces are", "what about the sqr3", "OMG can you think".
+
+**Found on both sides.** Twins: `RH.TwinPrime.six_dvd_succ_of_twin`, `kissing_twins` (`K₂ = 6`, `K₃ = 12` are the middles of `(5, 7)`, `(11, 13)`), `RH.TwinLink.twin_chain` (the middle `p + 1` is the vacuum, phase `2π/K`), `RH.TwinFq.twin_step_frobenius`, `twin_frobenius_signs` (join 860). The other side: ym_gap `YangMills.DiagonalBisector.xN`, `xN_two`, `xN_three`, `xN_five` and `BisectorWick.case_two`, `case_three`, `case_five`: on `ℤ_N` the self-dual weight is the bisector of the diagonal `[1, …, 1]/√N` and the axis, half-angle `x_N = (√N − 1)/(√N + 1)`; `x₂ = 3 − 2√2` the cusp, `x₃ = 2 − √3` the gauge field's Hagedorn point on `[111]` with gap `log(2 + √3)`, `x₅ = φ⁻²` the point of `su(1,1|1)`; `RH.PackingJoins.kissingNumber_eight`. ym_gap is not a module of this build: its theorems are read and named, and `bisector_real` proves its formula is a root of the quadratic used here.
+
+**Proved** (`Vendor/Whole/Jan01/TwinFq/VacuumCircle.lean`, `RH.TwinFq`, no hypothesis, standard axioms). Write `K = p + 1`.
+- `twin_neg_mod`, `twin_character`, `twin_conj`: `p + 2 ≡ −p` modulo every divisor of `2K`; a character of conductor dividing `2K` has `χ(p + 2) = χ(−1) χ(p)`; for a root of unity `ζ` of order dividing `2K`, `ζ^{p+2}` is the complex conjugate of `ζ^p`.
+- `split_circle`, `compact_circle`, `card_compact_circle`: `𝔽_{p+2}ˣ` has `K` elements; in characteristic `p` the `K`-th roots of unity are the elements that Frobenius inverts, and a field of `p²` elements has `K` of them.
+- `twin_seven_fields` (twin primes, `p ≥ 5`): `√3` the same symbol at both; `√−3` gives `−1`, `+1`; `i` opposite; `√2`, `√6` the same iff `4 ∣ K`; `√−2`, `√−6` the same iff `4 ∤ K`.
+- `bisectorPoint_iff_jacobi`, `twin_bisector_points`, `twin_golden_point`: `x_N` exists modulo a prime `p > N` iff `N` is a square modulo `p`; a twin pair has `x₃` at both or neither; `x₂` so iff `4 ∣ K`; `x₅` so iff `5 ∣ K` (`p ≥ 7`).
+- `twin_middles`, `e8_twin`: `6, 12, 18, 30, 60, 138, 240` are twin middles; at `240 = kissingNumber 8` the twins `239, 241` have `x₂`, `x₃`, `x₅` at both.
+
+**What it teaches.** A real field `ℚ(√N)` cannot tell the twins apart exactly when it lies in the real part of `ℚ(ζ_{2K})`. Since `6 ∣ K`, that holds for `√3` at every pair; for `√2` it is the condition `4 ∣ K`, which is what the two twisting fields of join 860 record. The pair itself is the circle `ℤ/K` in its two forms.
+
+**Not here.** That a particle or a force sits at a twin middle: the reading of `ℤ_N` as the centre of a gauge group is ym_gap's, and ym_gap says why the gauge field sits at `N = 3` and `su(1,1|1)` at `N = 5` "is not explained". That the origin document's `K_d stable ⇔ (K_d − 1, K_d + 1) twin` holds (`K₄ = 24` has `25`). The infinitude of twin pairs.
 
 ## 867. The cusp bridge: constantterm/gln's cusps are OpenAI's, and the Rankin–Selberg zeros of any two waves, 2027-01-01
 

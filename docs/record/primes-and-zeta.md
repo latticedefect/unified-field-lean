@@ -512,8 +512,51 @@ squares, truncated at `D` with a loss `4K/D + 2(D + 1)√(2K + 1)` (`truncation`
 OpenAI's `affineSum` with forms `(2e², (2r − 1)/d²)`, `(2d², (2r + 1)/e²)` (`S_div_tendsto_zero`). So the twin Frey curves' signed rank parities and the epochs'
 rank parities average to `0` (`frey_ranks_average`, `epoch_ranks_average`, on `TwinFreySign`, `EpochRootSign`).
 
-Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
-here (`six_dvd_succ_of_twin`).
+**Chowla at any number of points; the triple is Legendre's curve** (join 839, `RH.ChowlaMany`, `Vendor/Whole/Jan01/ChowlaMany/`). For `q` odd, `n ≥ 2`,
+distinct shifts `h₀, …, h_r` of degree `< n` and `q ≥ 64(r + 1)²n²`, `|Σ_f μ(f + h₀) ⋯ μ(f + h_r)| ≤ 16(r + 1)n(⌊√q⌋ + 1)q^{n−1} + 10(r + 1)n²q^{n−1}`
+(`chowla_many_point`, `chowla_many_point_limit`, `chowla_three_point`): the two-point proof with more factors, since only the pairs `(0, hᵢ)` enter the bad set.
+In degree 2 the triple is exact: `Σ_f μ(f + β₀)μ(f + β₁)μ(f + β₂) = q χ(β₁ − β₀) L(m)`, `m = (β₂ − β₀)/(β₁ − β₀)`, with `q + L(m)` the points of Legendre's
+curve `y² = x(x − 1)(x − m)` (`tripleQuad_legendre`, `legendre_points`); Hasse gives `|Σ| ≤ 2q^{3/2}` for `q` prime to 6 (`tripleQuad_sq_le`); permuting the
+shifts is the anharmonic group on `m`, which fixes `j` (`shifts_fix_j`); and at the shifts `0, n/4, −1/2` the sum is `q tf(n)` on the twin Frey family
+(`tripleQuad_twinFrey`).
+
+**Infinitely many twin pairs over a fixed field** (join 848, `RH.TwinFq`, `Vendor/Whole/Jan01/TwinFq/`). For every finite field with at least 7 elements and every
+constant `c` there are monic `f` of every large degree with `f` and `f + c` both irreducible (`twinPrimeStatementFq`; the set of twin pairs is infinite,
+`infinite_isTwinPairFq`): Hall's theorem, the twin prime statement word for word with `𝔽_q[t]` for `ℤ`. One `β` with `β` and `β − c` both non-`ℓ`-th powers gives the pairs
+`X^{ℓ^k} − β`, `X^{ℓ^k} − β + c`. For `ℓ` an odd prime dividing `q − 1` the powers are too few to cover the field (`exists_forall_pow_ne`); for `q − 1` a power of 2 the
+two non-squares are written down (`exists_nonsquare_pair`), and `X^{2^k} − a` is irreducible when neither `a` nor `−a` is a square (`irreducible_X_pow_two_pow_sub_C`).
+The same count gives prime tuples for constant shifts (`tuples_of_odd_prime`). At each such pair `μ(f) = μ(f + 1) = −1` (`twin_pair_moebius`, with `pellet`). The pairs lie
+in one tower; the count in each degree is not here.
+
+**Two twists decide the tower** (join 859, `RH.TwinFq`, `Cyclotomy.lean`). For `q ≡ 1 (mod 4)` and every `k ≥ 1`, `X^{2^k} − β` and `X^{2^k} − β + c` are both
+irreducible exactly when `β` and `β − c` are non-squares (`pure_twin_iff_two_twists`), so a quadratic twin pair is a twin pair in every degree `2^k`, and there are
+exactly `(q − 1)/4` such pairs with `c = 1` in each degree (`four_card_pure_twin`, from `four_card_nonsq_pair`). The two nodes of the twin Frey family carry the same
+two twists, `tf(0) = −χ(2)`, `tf(−2) = −χ(−2)` (`tf_zero`, `tf_neg_two`); over the whole numbers they are the node signs of `twin_parity_nodes`, and the step
+`n ↦ n + 2` turns `χ₈`, `χ₈′` a quarter turn (`twin_step_characters`). The three shifts of the three-point sum fix the fibre `n = 2`, `j = 1728`, by an exchange
+(`gauss_fibre_fixed`), and the fibre `n² + 2n + 4 = 0`, `j = 0`, by the turn (`rotation_fixed_iff`, `eisenstein_fibre_j`).
+
+**A twin prime pair is one circle seen twice** (join 866, `RH.TwinFq`, `VacuumCircle.lean`). Write `K = p + 1`. Then `p + 2 ≡ −p` modulo every divisor of `2K` (`twin_neg_mod`), so a character of conductor dividing `2K` has `χ(p + 2) = χ(−1) χ(p)` (`twin_character`) and on `ℚ(ζ_{2K})` the two Frobenius elements are complex conjugates (`twin_conj`). The group `𝔽_{p+2}ˣ` has `K` elements (`split_circle`); in `𝔽_{p²}` the elements that Frobenius inverts are the `K`-th roots of unity, `K` of them (`compact_circle`, `card_compact_circle`). At a twin pair `p ≥ 5` (`twin_seven_fields`): `√3` gives both twins the same symbol; `√−3` gives `−1` then `+1`; `i` gives opposite symbols; `√2`, `√6` give the same exactly when `4 ∣ K`, and `√−2`, `√−6` exactly when `4 ∤ K`. ym_gap's self-dual point of `ℤ_N`, `x_N = (√N − 1)/(√N + 1)` (`x₂ = 3 − 2√2` the cusp, `x₃ = 2 − √3` the gauge field's Hagedorn point on `[111]`, `x₅ = φ⁻²` the point of `su(1,1|1)`), exists modulo `p` exactly when `N` is a square modulo `p` (`bisectorPoint_iff_jacobi`); a twin pair has `x₃` at both twins or at neither, `x₂` so exactly when `4 ∣ K`, `x₅` so exactly when `5 ∣ K` (`twin_bisector_points`, `twin_golden_point`). `6, 12, 18, 30, 60, 138, 240` are twin middles (`twin_middles`); at `240`, the kissing number of dimension 8, the pair `239, 241` has all three points at both twins (`e8_twin`). Not proved: that a particle or a force sits at a twin middle; the infinitude of the pairs.
+
+**A twin prime pair on `ℚ(√2)`, `ℚ(√−2)` and `ℚ(i)`** (join 860, `RH.TwinFq`, `TwoFields.lean`). In `Gal(ℚ(ζ₈)/ℚ)` the step `n ↦ n + 2` is `×3` for `n ≡ 1 (mod 4)` and
+`×(−1)` for `n ≡ 3 (mod 4)` (`twin_step_frobenius`). For primes `p`, `p + 2`: `2^{(p−1)/2} ≡ χ₈(p) (mod p)` and `(−2)^{(p+1)/2} ≡ χ₈(p) (mod p + 2)`, one sign
+(`twin_frobenius_signs`); and the members are norms from two of the three fields, in the order `√−2`, `√−1`, `√2` as `p` runs through `3, 5, 7 (mod 8)`
+(`twin_pair_walks_fields`, from `RH.RootTriangle.exists_sq_sub_two_sq`, `RH.CongruentNumber.exists_sq_add_two_sq`). Over `𝔽_q`, `tf(−2 − n) = χ(−1) tf(n)`
+(`tf_exchange`): exchanging the pair exchanges the two nodes and costs the character of `ℚ(i)`.
+
+**Some even `h ≤ 246` is a difference of primes infinitely often** (join 848, `RH.BoundedGaps.exists_polignac_le_246`): the pigeonhole principle on `prime_gap_le_246`.
+The twin prime statement is the case `h = 2` (`twinPrimeStatement_iff_polignac_two`).
+
+**Prime k-tuples of monic quadratics** (join 850, `RH.PrimeTuples`, `Vendor/Whole/Jan01/PrimeTuples/`). For distinct shifts `αᵢX + βᵢ` and odd `q ≥ 16k²`,
+the monic quadratics `f` with every `f + αᵢX + βᵢ` irreducible number `N` with `|2ᵏ N − q²| ≤ 2ᵏ q (8k(⌊√q⌋ + 1) + k² + k)` (`prime_tuples_quadratic`), so
+`N ~ q²/2ᵏ` (`prime_tuples_quadratic_limit`): the Hardy–Littlewood tuple conjecture over `𝔽_q[t]` in degree 2, Bary-Soroker's theorem at `n = 2`. An irreducible
+quadratic is one whose discriminant is a non-square, so a prime tuple is a tuple of non-residues; Weil's bound for products of distinct linear factors
+(`charSum_linear_prod`) counts those (`nonsqCount_bound`). For constant shifts `N = q · #{z : every z − βᵢ a non-square}` exactly (`tupleCount_const`), and for
+three, `8N = q(q − 3 − χ(β₁ − β₀)L(m) − Σᵢ ∏ⱼ (1 − χ(βᵢ − βⱼ)))` with `L(m) = −a_q` of Legendre's curve (`prime_triples_quadratic`). Degree `≥ 3`:
+`dag/plans/2027-01-01_prime_tuples_every_degree.md`.
+
+Open: degree 4 for `q ≡ 1 mod 4`; twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`) and the prime k-tuples conjecture, whose first case it is, of which only `6 ∣ p + 1` past `(3, 5)` is proved
+here (`six_dvd_succ_of_twin`). The whole numbers lack a lower bound for `Σ Λ(n) Λ(n + 2)`: every folder was searched
+for one by the mathematics on 2027-01-01 and none is there (`dag/plans/2027-01-01_twin_primes_next.md`).
 
 ## The counts of one short step give every zero (join 749, 2026-12-31)
 

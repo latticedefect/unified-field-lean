@@ -7,6 +7,7 @@ import Vendor.Whole.Jan01.Pauli.Electron
 import Vendor.Whole.Jan01.Pauli.Rung
 import Vendor.Whole.Jan01.Pauli.Vacuum
 import Vendor.Whole.Jan01.Pauli.Sheets
+import Vendor.Whole.Jan01.Pauli.Twin
 
 #print axioms RH.Pauli.two_kinds
 #print axioms RH.Pauli.no_two_in_state
@@ -47,3 +48,12 @@ import Vendor.Whole.Jan01.Pauli.Sheets
 #print axioms RH.Pauli.two_sheets
 #print axioms RH.Pauli.two_sheets_plain
 #print axioms RH.Pauli.local_answer
+#print axioms RH.Pauli.trio_det
+#print axioms RH.Pauli.alone_det
+#print axioms RH.Pauli.vacuum_pair_form
+#print axioms RH.Pauli.pair_is_krein
+#print axioms RH.Pauli.added_const
+#print axioms RH.Pauli.alpha_kept
+#print axioms RH.Pauli.sheet_mass_limit
+#print axioms RH.Pauli.host_mass_limit
+#print axioms RH.Pauli.twin_mass_limit
