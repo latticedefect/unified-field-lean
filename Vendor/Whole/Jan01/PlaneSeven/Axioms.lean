@@ -7,6 +7,7 @@ import Vendor.Whole.Jan01.PlaneSeven.Holonomy
 import Vendor.Whole.Jan01.PlaneSeven.TwoFrobenius
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusShtuka
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusTwo
+import Vendor.Whole.Jan01.PlaneSeven.ReductionTwo
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -137,3 +138,11 @@ import Vendor.Whole.Jan01.PlaneSeven.FrobeniusTwo
 #print axioms RH.PlaneSeven.E49_two_trace
 #print axioms RH.PlaneSeven.frobenius_two
 #print axioms RH.PlaneSeven.loop_is_frobenius_at_two
+#print axioms RH.PlaneSeven.formula_map
+#print axioms RH.PlaneSeven.E49_map
+#print axioms RH.PlaneSeven.omega_formula
+#print axioms RH.PlaneSeven.red2_prime
+#print axioms RH.PlaneSeven.toField_root
+#print axioms RH.PlaneSeven.two_eq_zero_k
+#print axioms RH.PlaneSeven.omega_reduces_to_frobenius
+#print axioms RH.PlaneSeven.reduction_is_frobenius

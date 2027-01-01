@@ -25,8 +25,8 @@ multiplication by `(1 + √−7)/2`), `RH.FrobeniusCount.frobenius_charPoly_ap` 
 * **`loop_is_frobenius_at_two`**: the three together.
 
 **What is proved and what is read.** At 167 the loop is the image of the complex multiplication `ω` of the curve, up to its conjugate (proved). At 2 the curve's Frobenius satisfies
-the same equation `X² − X + 2 = 0` (proved). That `ω` reduced modulo a prime over 2 is the Frobenius, or its dual `1 − π`, is Deuring's reduction of complex multiplication, with `2 = λ λ̄`
-split in `ℚ(√−7)`: that step is not in Lean. The two roots `λ`, `λ̄` are the Frobenius at the two primes over 2, and the map `θ` cannot tell them apart, as `frobenius_reverses_loop`
+the same equation `X² − X + 2 = 0` (proved). That `ω` reduced modulo a prime over 2 is the Frobenius, with `2 = λ λ̄`
+split in `ℚ(√−7)`, is proved next (`ReductionTwo.reduction_is_frobenius`: `ω`'s formula on 49a1 has coefficients in `ℤ[α]`, and at the prime `(2, α)` it is `(x², y²)`). The two roots `λ`, `λ̄` are the Frobenius at the two primes over 2, and the map `θ` cannot tell them apart, as `frobenius_reverses_loop`
 swaps them.
 -/
 
