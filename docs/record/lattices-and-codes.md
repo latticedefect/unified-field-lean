@@ -640,7 +640,7 @@ chapter 8 of the thesis counts as 11 of the space's 27, has dimension at least 1
 
 Open: the other 16 (a dimension or trace formula with character), and packaging these series as Mathlib `ModularForm`s. Used from the tree:
 the Poisson summation and `S`-law of `WittSixteen/RankEight/SPn`, the isotropic Fourier transform of `EichlerTheta/IsoFourier`, the
-`q`-expansion `ThetaEveryRank.hasSum_wSeries`, `|L*/L| = covol(L)²`, and Levent Alpöge's `covol_eq_gram`. Lean:
+`q`-expansion `ThetaEveryRank.hasSum_wSeries`, `|L*/L| = covol(L)²`, and Levent Alpöge's `covol_eq_gram`. Drawn on the site: [Theta series of every level](https://latticedefect.github.io/unified-field-lean/leveltheta.html). Lean:
 [LevelTheta](../../Vendor/Whole/Jan01/LevelTheta/); joins 823, 833, 837, 841, 845.
 
 ## Objects the tree had written twice

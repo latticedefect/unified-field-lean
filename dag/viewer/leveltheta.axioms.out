@@ -1,0 +1,33 @@
+-- module Vendor/Whole/Jan01/LevelTheta/Binary.lean f98b14059de84f04
+-- module Vendor/Whole/Jan01/LevelTheta/Collapse.lean 5c35d5718856e5f5
+-- module Vendor/Whole/Jan01/LevelTheta/CosetPoisson.lean 5a82a2ca99a8ae56
+-- module Vendor/Whole/Jan01/LevelTheta/FiniteField.lean 0a6e6459b53f6ac7
+-- module Vendor/Whole/Jan01/LevelTheta/GaussSums.lean 272b2250999c1eae
+-- module Vendor/Whole/Jan01/LevelTheta/Harmonic.lean 26ae32eee9cc6017
+-- module Vendor/Whole/Jan01/LevelTheta/Independence.lean 5276236e31236dbb
+-- module Vendor/Whole/Jan01/LevelTheta/LocalPrime.lean ed83d45d0f486ec8
+-- module Vendor/Whole/Jan01/LevelTheta/Modulus.lean f1c001fee51fec99
+-- module Vendor/Whole/Jan01/LevelTheta/Multiplier.lean c277cbc4f3b54c89
+-- module Vendor/Whole/Jan01/LevelTheta/Reciprocity.lean 0d773dcda0793249
+-- module Vendor/Whole/Jan01/LevelTheta/Scaled.lean 2d1e279cd846aa9b
+'RH.LevelTheta.theta_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.theta_multiplier_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_level_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.theta_multiplierP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.thetaCharP_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.theta_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_zero_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.theta_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_abs_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_reciprocity_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.sum_quadForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.gauss_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.binL_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.binary_weight_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.weight_three_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.coeffs_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.shell_sum_binL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LevelTheta.independent_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 12605 MB, largest Lean process 5419 MB, 10 s compiling, done
