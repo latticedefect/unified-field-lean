@@ -628,8 +628,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @density: Density functional theory; Hohenberg–Kohn and Kohn–Sham; entropy minimisation
 - plain: the primes' densities determine the wave, as electron density determines a molecule
-- names: `hohenberg_kohn` `pair_interaction` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities`
-- where: Dec24/DensityFunctional, Dec28/DensityFabric, Jan01/DensityStitch
+- names: `hohenberg_kohn` `pair_interaction` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities` `wave_density_right` `every_wave_density_right` `curve_density_right` `curveDensity` `curveDensity_centre` `density_eq` `density functional right of the line`
+- where: Dec24/DensityFunctional, Dec28/DensityFabric, Jan01/DensityStitch, Jan01/GasCharge
 
 ### @abc: abc conjecture; Szpiro, Hall and Lang; Vojta's height inequality
 - plain: if A + B = C, the three cannot all be built from few primes

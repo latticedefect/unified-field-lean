@@ -37,6 +37,13 @@ some sequence of densities has this residue; that the sequence is the curve's ow
 many primes, is `exists_presentation`, from which it is proved. `RH.DensityFabric.rank_density_curve_frobenius` states it
 with that clause carried, and `curve_density_product` below carries it too.
 
+The functional has a value right of the line as well, in the order of the primes: each density is the pair of squares `1 − p^{−2σ}` times
+the factor of the charged gas (`RH.GasCharge.density_eq`), so for a wave with Ramanujan's bound and its zeros on the line
+`∏_{p ≤ x} ρ_p(0) → L(ψ, σ)/ζ(2σ)` at every `σ > ½` (`wave_density_right`, every wave on constantterm/gln: `every_wave_density_right`), and for
+every elliptic curve over ℚ the product of its densities tends to `L(E, σ + ½)/ζ(2σ)` times a correction at the bad primes, a nonzero limit
+(`curve_density_right`, 2027-01-01, `Vendor/Whole/Jan01/GasCharge/Density.lean`, join 884). At `σ = ½` the same product is
+`densityCentreProduct` (`curveDensity_centre`), which falls like `(log x)^{−(rank + 1)}` under the deep form at the centre.
+
 **The density, the chemical potential and the fabric's hole are one formula** (`RH.DensityFabric`): the density of a
 prime is the tree's charged gas at the imaginary potential `i(θ − θ_p)` (`density_pairZ`, `density_charge`), and it is
 `S_R/(S_L − 2πJ cos(θ − θ_p))` for the fabric's hole of `p^{σ+½} + p^{½−σ}` (`density_fabric`). The gas's mean charge

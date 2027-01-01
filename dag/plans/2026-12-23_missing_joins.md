@@ -21379,3 +21379,33 @@ P2M's Weil bound for one curve, applied to the twisted model of each class, cont
 
 **Not here.** Characteristic `p ≤ n`, where the cover can be wildly ramified. Over the integers the conjecture, and twin primes
 (`RH.TwinPrime.TwinPrimeStatement`), stay open.
+
+## 884. The density functional right of the line: the product of the primes' densities converges at every `σ > ½`, to `L(σ)/ζ(2σ)`, 2027-01-01
+
+Tom: "now do the density functional right of the line".
+
+**What was there.** Hohenberg–Kohn's functional `∏_p ρ_p(0)`, the product of the primes' densities (Poisson's kernel of radius `p^{−σ}` at the Satake angle),
+`L(ψ, σ) = ζ(2σ) · functional` for `σ > 1` only (`RH.DensityFunctional.wave_functional`, `RH.PrimeLayer.wave_poisson`, `RH.DensityFabric.hasProd_density`);
+`HohenbergKohn.lean`: "Not here: `σ ≤ 1`, where the product does not converge"; `AllPrimes.lean`: the product "converges only for `σ > 1`", the centre reached
+by continuation (`densityL`, order `rank + 1`). At the centre the truncated product `densityCentreProduct` and its `(log x)^{−(rank + 1)}` under the deep form
+(`RH.DensityFabric.density_centre_asymptotic_deep`). The gases of join 878 and 881.
+
+**Proved** (`Vendor/Whole/Jan01/GasCharge/Density.lean`, `RH.GasCharge`, standard axioms, no `sorry`, built through the queue).
+- `pairs_tendsto`: `∏_{p ≤ x} (1 − p^{−2σ}) → 1/ζ(2σ)`, `σ > ½`. **`density_eq`**: `ρ_p(0) = (1 − p^{−2σ})(1 − b(p)p^{−σ} + p^{−2σ})^{−1}`.
+- **`wave_density_right`**: for a wave with Ramanujan's bound and its zeros on the line, at every `σ > ½`, `∏_{p ≤ x} ρ_p(0) → L(ψ, σ)/ζ(2σ)`;
+  `every_wave_density_right`: every wave, on constantterm/gln.
+- `cE_eq`: the centre's coefficient `RH.DeepCentre.cE E p` is `t_p/√p`. `curveDensity`: the curve's density at `σ` with that coefficient;
+  **`curveDensity_centre`**: at `σ = ½` the product is `RH.DensityFabric.densityCentreProduct (cE E)`. `curveDensity_split`, `curveRatio_good`: each density is
+  the pair of squares times the gas's factor times a correction that is `1` at every good prime.
+- **`curve_density_right`**: for every elliptic curve over `ℚ`, at every `σ > ½`, the product of its densities tends to `L(E, σ + ½)/ζ(2σ)` times the
+  correction at the bad primes (all below the `P` of `RH.DeepCentre.Centre.eventually_good`), and the limit is not zero. No hypothesis.
+
+**What it teaches.** "Does not converge" was the unconditional product; in the order of the primes the functional has a value at every `σ` right of the
+line, the charged gas over the pair of squares. For the curve the value is finite and nonzero up to the centre, and at the centre the same product falls like
+`(log x)^{−(rank + 1)}`: the `+1` is the pole of `ζ(2σ)` at `σ = ½`, the rank the zero of `L(E, s)` at `s = 1`. The order `rank + 1` of the continuation
+`densityL` and the decay of the truncated product at the centre are two limits of one product.
+
+**Triviality.** Each density factors by an identity; the content is the convergence of the two gases.
+
+**Not here.** Unconditional convergence for `σ ≤ 1` (false). The centre itself (`RH.DeepCentre`). That the limit on `½ < σ ≤ 1` equals `densityL` there
+(both continue the same product from `σ > 1`; not proved here). Which families of densities come from a wave.

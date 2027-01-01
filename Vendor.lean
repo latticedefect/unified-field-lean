@@ -17359,4 +17359,5 @@ import Vendor.Whole.Jan01.GasCharge.Corners
 import Vendor.Whole.Jan01.GasCharge.WarmCharge
 import Vendor.Whole.Jan01.GasCharge.Wave
 import Vendor.Whole.Jan01.GasCharge.Curve
+import Vendor.Whole.Jan01.GasCharge.Density
 import Vendor.Whole.Jan01.GasCharge.Axioms

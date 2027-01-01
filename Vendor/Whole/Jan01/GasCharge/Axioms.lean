@@ -3,6 +3,7 @@ import Vendor.Whole.Jan01.GasCharge.Corners
 import Vendor.Whole.Jan01.GasCharge.WarmCharge
 import Vendor.Whole.Jan01.GasCharge.Wave
 import Vendor.Whole.Jan01.GasCharge.Curve
+import Vendor.Whole.Jan01.GasCharge.Density
 
 #print axioms RH.GasCharge.counterterm_closed
 #print axioms RH.GasCharge.neutral_gas
@@ -46,3 +47,11 @@ import Vendor.Whole.Jan01.GasCharge.Curve
 #print axioms RH.GasCharge.curve_gas
 #print axioms RH.GasCharge.curve_euler_right
 #print axioms RH.GasCharge.openai_euler_right
+#print axioms RH.GasCharge.pairs_tendsto
+#print axioms RH.GasCharge.density_eq
+#print axioms RH.GasCharge.wave_density_right
+#print axioms RH.GasCharge.every_wave_density_right
+#print axioms RH.GasCharge.cE_eq
+#print axioms RH.GasCharge.curveDensity_centre
+#print axioms RH.GasCharge.curveDensity_split
+#print axioms RH.GasCharge.curve_density_right
