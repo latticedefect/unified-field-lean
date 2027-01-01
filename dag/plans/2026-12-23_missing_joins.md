@@ -21166,6 +21166,36 @@ Tom: "what ever happeend to my density functional theorm clock and codes I feel 
 
 **Verdict.** The order, the sign and the size of the shift follow from one picture of gravity with nothing left to fit. The picture is a postulate, and that `α²` fits was known before it was found, so the fit is not new evidence. A `G` good to one part in a million would decide it.
 
+## 872. Chebotarev over `𝔽_{q²}(t)` in Bombieri's twisted form: every twisted Frobenius count on a Galois cover of the line is `q² + 1 + O(|G| g q)`, 2027-01-01
+
+Tom, 2027-01-01: "Do these steps in order, then stop: 2. Chebotarev over 𝔽_q(t) with an explicit error, bridging to the tree's Weil bound"; "we should
+have this is you look properly", "use the lsp", "#1 rule don't serach too narrowly".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/ChebotarevTwisted.lean` (`RH.PrimeTuples.chebotarev_twisted`), standard axioms, no `sorry`, built; found-table
+`notes/chebotarevtwisted.found.md`.
+
+**Searched (whole disk, `lean_tree_search`, `lean_local_search`).** Chebotarev over a function field is stated nowhere; every hit is over number fields
+(grh-compact, OpenAI, Alpöge). Its ingredients are all in the tree; the table is in `dag/plans/2027-01-01_prime_tuples_every_degree.md`: P2M's
+Bombieri identity and Frobenius-endomorphism bound (function fields), FLT's P2M Riemann–Hurwitz and zeta rationality, AxiomWeil's twisted-Frobenius zeta
+(`Stacks.Zeta.exists_zeta_roots_of_twistedFrobenius`, every `q = p^f`), twisted Bombieri–Stepanov and the trace formula for Galois covers (Stacks 03UG),
+Mathlib's Morse theorem and arithmetic Frobenius, the tree's `RH.DedekindGalois.dedekind_frobenius`.
+
+**Used by name.** `AlgebraicCurve.RationalFunctionField.finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow` (`q² + 1` fixed places of
+`t ↦ t^{q²}`), `AlgebraicCurve.finrank_mul_natCard_fixedPoints_restrictAlong_eq_sum_natCard` (`[M : K(t)] (q² + 1) = Σ_τ N_τ`),
+`AlgebraicCurve.natCard_fixedPoints_restrictAlong_lt_of_isFrobeniusEndo_sq` (`#Fix < q² + 1 + (2g + 1) q`); five helpers restated from P2M's own
+Weil lower bound (`P2MW.S_AlgebraicCurve_exists_sub_le_sum_divisors_mul_card_places.AlgebraicCurve.BombieriLower`).
+
+**Proved.** **`chebotarev_twisted`**: `K` algebraically closed, `M` a Galois extension of `K(t)` that is a curve over `K`, `ψ` a Frobenius-type
+endomorphism of `M` (image `M^{q²}`) over `φ : t ↦ t^{q²}`, `(g_M + 1)² < q`: for every `τ ∈ Gal(M/K(t))`,
+`|#{W : ψ^*W = τW} − (q² + 1)| ≤ [M : K(t)] (2g_M + 1) q`. The twist is a plain fixed-point count of the Frobenius endomorphism `ψ ∘ τ`
+(`fixedPoints_restrictAlong_comp_algEquiv`), so the Weil upper bound holds for every class, and the orbit identity on the line gives the lower bound.
+
+**What it teaches.** On a Galois cover the Weil bound for one curve controls every Frobenius class at once: each class count is the fixed-point count of
+another Frobenius endomorphism, and the `q² + 1` points of the line are shared among the classes.
+
+**Not here.** Fields of odd degree over the prime field (the P2M bound is for `q²`; AxiomWeil's twisted zeta covers every `q`, in scheme form);
+the passage from `{W : ψ^*W = τW}` to the points `t = c` with Frobenius class `τ`; the genus of the family's cover; the lines of step 3.
+
 ## 875. The seven colours of the plane are the seven points of the Fano plane, 2027-01-01
 
 Tom: "we now know the Hadwiger–Nelson problem requires 7 colours we use 7 how can we solve this". `Vendor/Whole/Jan01/PlaneSeven/{Seven, Wheel, Curvature, Closing, Joins, Frustration, Loop, Maximal}.lean`, `RH.PlaneSeven`, standard axioms, no `sorry`, built.
@@ -21309,3 +21339,43 @@ the edge of the primon gas.
 **Triviality.** Classical given RH for `L(E, s)` and Hasse. New are the generic form and the join of the tree's curve, with its own coefficients, to the gas.
 
 **Not here.** The centre itself (`RH.DeepCentre`, `RH.CurveSatoTate`). The densities of the curve right of the centre (`RH.DensityFabric`).
+
+## 883. The prime k-tuples conjecture over `𝔽_q[t]` in every degree (Bary-Soroker): `nᵐ N = qⁿ + O(q^{n−1/2})` for `p > n` and distinct shifts of degree `< n`, 2027-01-01
+
+Tom, 2027-01-01: "Do these steps in order, then stop: 1. 2b+2c: the family's cover, its Frobenius lift, twisted counts as Frobenius classes at
+t = c 2. 2d: genus bound for the tame cover from FLT's P2M Riemann–Hurwitz 3. 2e: every q via AxiomWeil's twisted zeta 4. 3a: a fixed line keeps
+S_n^m; 3b: assemble the count"; "you alwasy mess with me on twin prime and k-tuples and sandbag"; after an out-of-memory crash, "lets get back".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/`: `FamilyCover.lean` (definitions), `FrobeniusLift.lean`, `FrobeniusClasses.lean`, `LineCover.lean`,
+`GenusBound.lean`, `LineMonodromy.lean`, `TwistedWeil.lean`, `Assembly.lean` (3,942 lines). Every file built, standard axioms, no `sorry`; found-tables
+in `notes/`. The statements were fixed first and proved in parallel, one agent per file.
+
+**Proved.** **`RH.PrimeTuples.prime_tuples_every_degree`**: for a finite field `F` with `q` elements and characteristic `p > n ≥ 2`, and distinct
+`h₁, …, h_m ∈ F[X]` of degree `< n`, the number `N` of monic `f` of degree `n` with every `f + hᵢ` irreducible satisfies
+`|nᵐ N − qⁿ| ≤ ((m²n + 1)((n!)ᵐ + nᵐ + 1) + 10m²n^{m+2}) q^{n−1} √q`. No largeness condition on `q`. The parts:
+- `frobenius_lift` (the Frobenius endomorphism `ψ` of the cover `M` of `∏ᵢ(gᵢ + t)` over `t ↦ t^q`, with `ψ(ρ) = ρ^q` on every root, once the
+  group is full), with `familyCover_isGalois`, `familyCover_isCurveOver`, `familyCover_fg`, `exists_roots`;
+- `frobenius_class_count`: `|G| · #{c ∈ 𝔽_q : every gᵢ + c irreducible} ≤ Σ_{τ ∈ C} #{W : ψ^*W = τW} ≤ |G| · (that + #branch points in 𝔽_q + 1)`,
+  `C` the elements that are an `n`-cycle on every block of roots (a `τ` with `ψ^*W = τW` is the inverse Frobenius on the residues of the roots);
+- `closure_stabilizers_eq_top`: a tame Galois cover of the line over `𝔽̄_p` is generated by the stabilizers of places over finite points
+  (Riemann–Hurwitz forces the fixed field of their closure to be `𝔽̄_p(t)`); `genus_familyCover_le`: `2g_M ≤ (m²n + 1)|G|`;
+- `line_full`: on a line where each `gᵢ + c` has at most one collision and at most one factor is inseparable at each `c`, the group is all of `S_nᵐ`
+  (stabilizers are single transpositions inside one block; Gauss gives transitivity on each block);
+- `twisted_weil`: `|#{W : ψ^*W = τW} − (q + 1)| ≤ 2g_M √q` for every `q`, through the twisted model `𝔽_q⟮t⟯(S)` built by Galois descent;
+- the assembly: the lines `f = f_a + t`; good lines from ChowlaMany's `PhiMany` recentred at each shift (squarefree, pairwise coprime discriminants give
+  the Morse conditions); `|G| = (n!)ᵐ`, `#C = ((n−1)!)ᵐ`; at most `10m²n² q^{n−2}` bad lines (Schwartz–Zippel).
+
+**Used by name.** FLT's P2M Riemann–Hurwitz `AlgebraicCurve.two_mul_genus_sub_two_eq_of_degree_canonical` and zeta rationality
+`exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension`; P2M `norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq`,
+`isCurveOver_of_isAlgClosed_of_transcendental`, `isCurveOver_of_transcendental_of_perfectField`, the orbit count
+`finrank_mul_natCard_fixedPoints_restrictAlong_eq_sum_natCard` and its `BombieriCount` lemmas, the line's `q + 1` fixed places; FLT
+`Submodule.span_fixedPoints_semilinear_eq_top` (descent), `Place.exists_algEquiv_smul_eq_of_restrict_eq`; Mathlib's Morse lemma, `ClosureSwap`,
+`card_of_cycleType_singleton`, Schwartz–Zippel; the tree's `RH.ChowlaMany.PhiMany`, `bad_card_le_many`, `RH.ChowlaAll.discr_add_C_eq`,
+`RH.PrimeTuples.chebotarev_twisted` helpers (join 872).
+
+**What it teaches.** The count of prime tuples is a Chebotarev count on one cover of the line, and every input was already in the tree under other names:
+the discriminant conditions that made Chowla work (ChowlaMany's `PhiMany`) are exactly the Morse conditions that make the monodromy `S_nᵐ`, and
+P2M's Weil bound for one curve, applied to the twisted model of each class, controls every Frobenius class at every `q`.
+
+**Not here.** Characteristic `p ≤ n`, where the cover can be wildly ramified. Over the integers the conjecture, and twin primes
+(`RH.TwinPrime.TwinPrimeStatement`), stay open.

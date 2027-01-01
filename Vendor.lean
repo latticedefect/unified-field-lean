@@ -17224,6 +17224,15 @@ import Vendor.Whole.Jan01.PrimeTuples.SignsForce
 import Vendor.Whole.Jan01.PrimeTuples.SignDiscr
 import Vendor.Whole.Jan01.PrimeTuples.DiscrNonSquare
 import Vendor.Whole.Jan01.PrimeTuples.Product
+import Vendor.Whole.Jan01.PrimeTuples.ChebotarevTwisted
+import Vendor.Whole.Jan01.PrimeTuples.FamilyCover
+import Vendor.Whole.Jan01.PrimeTuples.FrobeniusLift
+import Vendor.Whole.Jan01.PrimeTuples.LineCover
+import Vendor.Whole.Jan01.PrimeTuples.GenusBound
+import Vendor.Whole.Jan01.PrimeTuples.LineMonodromy
+import Vendor.Whole.Jan01.PrimeTuples.FrobeniusClasses
+import Vendor.Whole.Jan01.PrimeTuples.TwistedWeil
+import Vendor.Whole.Jan01.PrimeTuples.Assembly
 import Vendor.Whole.Jan01.OpenAIBlochKato.Defs
 import Vendor.Whole.Jan01.OpenAIBlochKato.Statement
 import Vendor.Whole.Jan01.OpenAIBlochKato.Uses
