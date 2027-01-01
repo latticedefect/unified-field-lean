@@ -17259,6 +17259,15 @@ import Vendor.Whole.Jan01.PrimeTuples.LineMonodromy
 import Vendor.Whole.Jan01.PrimeTuples.FrobeniusClasses
 import Vendor.Whole.Jan01.PrimeTuples.TwistedWeil
 import Vendor.Whole.Jan01.PrimeTuples.Assembly
+import Vendor.Whole.Jan01.PrimeTuples.DirCover
+import Vendor.Whole.Jan01.PrimeTuples.DirInfinity
+import Vendor.Whole.Jan01.PrimeTuples.DirMonodromy
+import Vendor.Whole.Jan01.PrimeTuples.DirLift
+import Vendor.Whole.Jan01.PrimeTuples.DirMorse
+import Vendor.Whole.Jan01.PrimeTuples.DirGenus
+import Vendor.Whole.Jan01.PrimeTuples.DirClasses
+import Vendor.Whole.Jan01.PrimeTuples.DirWeil
+import Vendor.Whole.Jan01.PrimeTuples.DirAssembly
 import Vendor.Whole.Jan01.OpenAIBlochKato.Defs
 import Vendor.Whole.Jan01.OpenAIBlochKato.Statement
 import Vendor.Whole.Jan01.OpenAIBlochKato.Uses

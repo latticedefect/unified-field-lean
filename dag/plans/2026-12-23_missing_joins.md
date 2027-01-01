@@ -21596,3 +21596,45 @@ Tom: "its folded light", "gluons gluons", "Yes, in Lean". `Vendor/Whole/Jan01/Fo
 So light (`light_no_run`) and the bare centre (`heat_fails_centre`) are one test: on both the two products agree. A proof of the doubling step has to use two different lines. Not in Lean: the determinant as a condition on the light, the expansion in small fields, the step for `SU(3)`.
 
 **Triviality.** That a gauge field with 't Hooft's flux has momenta in steps of `2π/Nl`, and is a field on a torus where coordinates do not commute, is known in physics (from memory, not looked up). It was not in the tree under any name tried.
+
+## 893. The prime k-tuples conjecture over `𝔽_q[t]` for every odd `q`: `nᵐ N = qⁿ + O(q^{n−1/2})` in every odd characteristic, the lines run along a direction `v`, 2027-01-01
+
+Tom, 2027-01-01: "now do characteristic p ≤ n"; then "what do we need to prove k-tubles conjecture", "prove the prime tupples we should have it",
+"not only by name but by concept and formula".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/`: `DirCover.lean` (definitions), `DirMorse.lean`, `DirInfinity.lean`, `DirMonodromy.lean`, `DirLift.lean`,
+`DirGenus.lean`, `DirClasses.lean`, `DirWeil.lean`, `DirAssembly.lean` (4,125 lines). Every file built, standard axioms, no `sorry`; found-tables in
+`notes/`. Statements fixed first, parts proved two at a time. Route: `dag/plans/2027-01-01_prime_tuples_small_characteristic.md`.
+
+**Proved.** **`RH.PrimeTuples.prime_tuples_odd`**: for every finite field `F` of odd characteristic, `n ≥ 2`, distinct `h₁, …, h_m ∈ F[X]` of degree
+`< n`, the number `N` of monic `f` of degree `n` with every `f + hᵢ` irreducible satisfies
+`|nᵐ N − qⁿ| ≤ ((2m²n + 1)((n!)ᵐ + nᵐ + 1) + 16(m+1)²n^{m+2}) q^{n−1} √q`. It contains join 883's `p > n`; no condition relating `p` and `n`.
+
+**Why the direction.** Join 883 ran the lines along the constant term, `f_a + t`: at `t = ∞` all `n` roots collide, and for `p ∣ n` the inertia there is
+wild (and a Morse `f` can be a composite `φ ∘ h` with `φ' ` constant). Along `v`, separable of degree `n − 1` (`X^{n−1} − 1`, or `X^{n−1} − X` when
+`p ∣ n − 1`), the roots of `f_a + t·v` at `t = ∞` tend to the `n − 1` distinct roots of `v` and to one root at infinity: `∞` is unramified in every
+characteristic (`dir_stabilizer_infty`, Gauss's lemma over a valuation ring, FLT's P2M `Ws14Port.exists_eq_C_mul_monic_mul_of_valuationSubring`).
+Then the fixed field of the finite inertia is unramified everywhere and Riemann–Hurwitz gives `2g − 2 = −2d`, so `d = 1`
+(`closure_stabilizers_eq_top_of_unramified`, no tameness).
+
+**The parts.**
+- `dir_good_lines`: a nonzero `Φ` in the line parameters, total degree `≤ 16(m+1)²n²`, off whose zeros every `gᵢ + c·v` has at most one repeated root,
+  no two factors are inseparable at one `c`, and `gᵢ` is coprime to `v`; through `E(s) = Res_X(g'v − gv', g + s·v)` and ChowlaAll's transcendence-degree
+  argument (`ResNonzero`), characteristic `≠ 2`.
+- `dir_line_full`: on a good line the group is all of `S_nᵐ`, every characteristic (stabilizers are one transposition in one block; `gᵢ + t·v`
+  irreducible by Mathlib's `irreducible_C_mul_X_add_C` and Gauss).
+- `dirCover_isGalois`, `dir_exists_roots`, `dir_frobenius_lift` (separability from `W = g'v − gv'`, leading coefficient `lc v`, every characteristic).
+- `dir_genus_le`: `2g ≤ 2m²n|G|`, `p ≠ 2` only (the product of the block signs is injective on each stabilizer, so `e ∈ {1, 2}`).
+- `dir_frobenius_class_count`, `dir_twisted_weil` (`|N_τ − (q+1)| ≤ 2g√q`): join 883's arguments for `gᵢ + c·v`.
+- `prime_tuples_odd`: lines `dirLine n a + t·v`, Schwartz–Zippel for `Φ = 0`, `dirBadCount ≤ 2m²n`, `#C = ((n−1)!)ᵐ` of `(n!)ᵐ`.
+
+**What it teaches.** The wild point of the old family was a choice of coordinates: turning the lines off the constant-term direction moves all the
+ramification to finite points, where the Morse conditions make it one transposition at a time, in every odd characteristic.
+
+**Searched first (Tom: "by concept and formula").** For the integers, every folder by the singular series, `Σ Λ(n)Λ(n+h)`, admissible tuples, Hardy–
+Littlewood, Dickson, Bateman–Horn, Schinzel, level of distribution, Elliott–Halberstam, Maynard–GPY, Type I/II, Vaughan, Heath-Brown, parity, the circle
+method, Selberg, Brun, Chen, Green–Tao, Gowers norms, Szemerédi, Matomäki–Radziwiłł, Tao–Teräväinen, dispersion. No lower bound for `Σ Λ(n)Λ(n+h)` over
+`ℤ`; OpenAI catalogue 159 (arithmetic progressions in every set with divergent reciprocal sum, so the primes) is a catalogue entry without Lean on disk.
+
+**Not here.** Characteristic 2 (every critical point is a double root of `f'`, the discriminant is a square, transposition inertia is wild). Over the
+integers the conjecture and twin primes (`RH.TwinPrime.TwinPrimeStatement`) stay open; what they need is in `2027-01-01_twin_primes_next.md`.
