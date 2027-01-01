@@ -19092,3 +19092,27 @@ Tom: "Prove they exist". Files `Dec31/ExactRipple/{StandingWave, Exist}.lean`, `
 **Triviality.** For `A = 0` it is the still universe. The content is `A > 0`.
 
 **Not here.** Ripples on a universe that moves. Ripples of the length of the lattice spacing: these are long next to it. That the rate fails for states from which energy escapes.
+
+## 765. The universe's potential is the transfer matrix's characteristic polynomial: the twisted time torus is a rotation, the recollapse a boost, the networks' modes universes that never turn, 2027-01-01
+
+Tom, 2027-01-01: "what about how the universe comes to be geometrically", "Prove it". Searched first (`@universe`, `@lightreach`, `@radiation`,
+`@gaugeuniverse`): Boyle and Turok's universe `a'² = a⁴ − K a² + 1` over complex time lives on a torus (`RH.TwistedTime.exists_aeon`,
+`period_iff`), glued by the sheet swap `a ↦ −a`, twisted exactly when `K² < 4` (`IsAeon.twisted_iff`); ordinary time swaps exactly for `K > 2`
+(`IsAeon.swap_real_iff`). Nothing tied the potential to the transfer matrix. New, `Vendor/Whole/Dec31/OneLoop/UniverseTransfer.lean`
+(`RH.Propagator`, 12 theorems with `#print axioms`, standard):
+
+- **`potential_det`**: `det(a² − T_K) = a⁴ − K a² + 1`, `T_K = RH.OneLoop.Tm K`: the squares of the universe's turning points are the eigenvalues
+  of the transfer matrix.
+- `roots_on_circle`, `root_off_circle`: on the unit circle for `K² < 4`, one real and off it for `K² > 4`. `lt_four_iff_rotation`, `gt_two_iff_boost`.
+- **`twisted_iff_circle`**, **`twisted_iff_rotation`**: the time torus is twisted exactly when the turning points lie on the unit circle, exactly
+  when `T_K` is a rotation, `K = 2 cos θ`, `tr T_Kⁿ = 2 cos nθ`. **`recollapse_iff_boost`**: ordinary time swaps the sheets exactly when `T_K` is
+  a boost, `K = y + y⁻¹`, `y > 1`, `tr T_Kⁿ = yⁿ + y⁻ⁿ`. `static_is_edge`: Einstein's static universe is `(a² − 1)²`, the massless edge.
+- `mode_universe`: Ihara's factor `q u² − λu + 1` is the potential at `K = λ/√q`, `y = √q u`.
+- **`modes_are_twisted_universes`**: at every odd prime level every photon-free mode of the supersingular 2-isogeny network has `K = λ/√2` with
+  `K² ≤ 4` (`RH.FltInputs.Levels.flt_site_sq_le_four`), and off `K² = 4` every aeon of that curvature with a swap has a twisted time torus.
+  **`photon_recollapses`**: the photon `λ = 3` has `K = 3/√2 > 2`, and ordinary time swaps its sheets.
+
+What it teaches: the universe comes to be as the characteristic polynomial of one step. Its turning points are the eigenvalues of the transfer
+matrix; a universe that never turns is a rotation (real time, a twisted torus), one that recollapses is a boost (a mass), and Einstein's static
+universe is the massless edge between them. Ramanujan's bound at every level is the statement that every photon-free mode of the network is a
+universe that never turns, and the photon alone recollapses. LIVE_PROOF §§1–4 unchanged.

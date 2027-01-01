@@ -267,9 +267,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @universe: CPT-symmetric universe (Boyle–Turok); Friedmann equations; Landen transformation; gravitational entropy
 - plain: a universe and its mirror through the bang, glued by a sign change of its size
-- names: `turok_swap` `TwistedTime` `twisted_iff_never_turns` `gravitational entropy` `Friedmann` `LandenJoin` `universe_landen` `two sheets` `Boyle` `einstein_iff`
+- names: `turok_swap` `TwistedTime` `twisted_iff_never_turns` `potential_det` `twisted_iff_rotation` `recollapse_iff_boost` `modes_are_twisted_universes` `photon_recollapses` `gravitational entropy` `Friedmann` `LandenJoin` `universe_landen` `two sheets` `Boyle` `einstein_iff`
 - formulas: `a ↦ −a` `a ↦ 1/a`
-- where: Dec28/TwistedTime, Dec28/LandenJoin, Dec28/RadiationEntropy, Dec18/TurokCmHartnollMp, Dec28/FreeBoundary, Dec30/LightTravel
+- where: Dec28/TwistedTime, Dec28/LandenJoin, Dec28/RadiationEntropy, Dec18/TurokCmHartnollMp, Dec28/FreeBoundary, Dec30/LightTravel, Dec31/OneLoop (UniverseTransfer: the potential is det(a² − T_K))
 
 ### @radiation: Stefan–Boltzmann law; blackbody on the three-sphere; Eisenstein series E₄
 - plain: the warm light filling a closed universe, counted mode by mode
