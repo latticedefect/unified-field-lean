@@ -17,7 +17,7 @@ import racketview as RV, receiptlib as RL, viewer_nav
 
 OUT, AXF = P('dag', 'viewer', 'jl167.html'), P('dag', 'viewer', 'jl167.axioms.out')
 CITED = [('JL167/Bridge', ['sj_mem', 'hecke_entry']), ('JL167/JL', ['jl167_charpoly', 'jl167_charpoly_explicit']), ('JL167/Pair', ['brandt_kill_pair', 'brandt_pair_eigen']), ('JL167/AllPrimes', ['cq_eq_dq', 'jl167_joint', 'jl167_every_prime']),
-         ('EdgeModes/Network167', ['edges_are_B167', 'flp_fixed', 'net167_split']), ('EdgeModes/Flip', ['flip_split']), ('JLEveryLevel/Level334', ['split_334'])]
+         ('EdgeModes/Network167', ['edges_are_B167', 'flp_fixed', 'net167_split']), ('EdgeModes/Flip', ['flip_split']), ('EdgeModes/EveryLevel', ['ss_connected', 'ss_nonBipartite', 'split_every_level']), ('OnePrimeDecides/OnePrimeDecides', ['every_level']), ('JLEveryLevel/Level334', ['split_334'])]
 Y = 'Vendor/Whole/Nov17/YmGapNewer/'
 
 
@@ -133,7 +133,7 @@ BODY = r'''
   <p class="big">Now forget the curves. A modular form is a function on the upper half-plane with a great deal of symmetry, and the forms of level 167 can be worked out without ever meeting a supersingular curve. There are fourteen basic ones. Each comes with one number for every prime.</p>
   <div class="chart"><h4 id="scoreh"></h4><div class="cap"><span class="ax1">Dots</span>: what the step leaves of this pattern, worked out in this page from the network. <span class="ax2">Rings</span>: the numbers of one modular form, worked out elsewhere. Click a prime to step there</div><div id="score"></div></div>
   <p class="say" id="sayscore"></p>
-  <p class="big" style="margin-top:14px">Every dot sits in its ring. That is a theorem, for every prime but 167 itself and not only for the 25 drawn: one form for each pattern, and the same one for all primes at once ({{jl167_joint}}, {{cq_eq_dq}}). Each number is also smaller than <span class="mono">2√q</span>, the edge of the chart, which is Ramanujan’s bound.</p>
+  <p class="big" style="margin-top:14px">Every dot sits in its ring. That is a theorem, for every prime but 167 itself and not only for the 25 drawn: one form for each pattern, and the same one for all primes at once ({{jl167_joint}}, {{cq_eq_dq}}). Each number is also smaller than <span class="mono">2√q</span>, the edge of the chart, which is Ramanujan’s bound. One prime is enough to know: a pattern that stays inside the edge at one prime stays inside at all of them, and the only one that does not is the even coat ({{every_level}}).</p>
 </section>
 
 <section id="why-s">
@@ -169,6 +169,7 @@ BODY = r'''
   <p class="big" style="margin-top:14px"><b>A current</b> runs round a loop and piles up nowhere. Walk a link the other way, and it changes sign. So there is one for each loop of the network that is not put together from others: six. <b>A tension</b> does not care which way you walk. It pushes on some links and pulls on others, and at every curve the two cancel. Seven ({{flip_split}}).</p>
   <p class="big">Six and seven, and not the same, because of two links that are their own reverse: the loop at <span class="mono">j = 58</span>, which is 1728, and the loop at <span class="mono">j = 151</span>, which is 8000 ({{flp_fixed}}). They come from the two curves on which 2 is a square times a unit. Nothing can run round them, since running backwards is the same as running forwards.</p>
   <p class="big">Now look at the modular forms of level <span class="mono">334 = 2 · 167</span>. There are 41 dimensions of them: two copies of the fourteen from level 167, and thirteen new ({{split_334}}). Those thirteen also come in two kinds, by a sign called Atkin and Lehner’s, and a computer says seven and six. The new music of level 334 has exactly the shape of the links of level 167.</p>
+  <p class="big">None of this is special to 167. Take the curves at any prime <span class="mono">p</span> and the steps at any other prime. Every such network hangs together in one piece ({{ss_connected}}), and its curves cannot be sorted into two camps with every link going across ({{ss_nonBipartite}}). Both are Ramanujan’s bound at work: a pattern that broke either rule would be too loud. So the links of every one of them ring in the same two ways, in numbers you can read off by counting ({{split_every_level}}).</p>
 </section>
 
 <section id="open-s">

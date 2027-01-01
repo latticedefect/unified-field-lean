@@ -1,0 +1,12 @@
+-- module Vendor/Whole/Dec31/LateHorizon/LateHorizon.lean 4ba02666f6c1c7b6
+'RH.LateHorizon.turn_is_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.late_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.turns_with_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.last_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.even_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.hole_from_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.prime_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LateHorizon.prime_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8207 MB, largest Lean process 5460 MB, 17 s compiling, done
