@@ -9,6 +9,7 @@ import Vendor.Whole.Dec31.ThesisCh7.Potential
 import Vendor.Whole.Dec31.ThesisCh7.Braid
 import Vendor.Whole.Dec31.ThesisCh7.GoldenPID
 import Vendor.Whole.Dec31.ThesisCh7.Ollivier
+import Vendor.Whole.Dec31.ThesisCh7.Remaining
 
 /-! # Axiom check for `Vendor/Whole/Dec31/ThesisCh7` (thesis chapter 7, September text; the mass readings are speculative)
 
@@ -236,9 +237,39 @@ Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sou
 #print axioms RH.ThesisCh7.GoldenPID.isPrincipalIdealRing
 
 -- Ollivier.lean
+#print axioms RH.ThesisCh7.Ollivier.bellB_spec
 #print axioms RH.ThesisCh7.Ollivier.bellman_unique
 #print axioms RH.ThesisCh7.Ollivier.dual_bound
 #print axioms RH.ThesisCh7.Ollivier.good_spec
+#print axioms RH.ThesisCh7.Ollivier.bellman_2
+#print axioms RH.ThesisCh7.Ollivier.bellman_3
+#print axioms RH.ThesisCh7.Ollivier.bellman_5
+#print axioms RH.ThesisCh7.Ollivier.bellman_7
+#print axioms RH.ThesisCh7.Ollivier.good_2
+#print axioms RH.ThesisCh7.Ollivier.good_3
+#print axioms RH.ThesisCh7.Ollivier.good_5
+#print axioms RH.ThesisCh7.Ollivier.good_7
+#print axioms RH.ThesisCh7.Ollivier.edges_all
 #print axioms RH.ThesisCh7.Ollivier.certified
 #print axioms RH.ThesisCh7.Ollivier.means
 #print axioms RH.ThesisCh7.Ollivier.chapter_edges
+
+-- Remaining.lean
+#print axioms RH.ThesisCh7.Remaining.orbitb_sigma2
+#print axioms RH.ThesisCh7.Remaining.cpCore_cp
+#print axioms RH.ThesisCh7.Remaining.grid_core
+#print axioms RH.ThesisCh7.Remaining.core_signature
+#print axioms RH.ThesisCh7.Remaining.flip_orbits
+#print axioms RH.ThesisCh7.Remaining.orbit_occupation
+#print axioms RH.ThesisCh7.Remaining.hy_zero
+#print axioms RH.ThesisCh7.Remaining.hy_deriv
+#print axioms RH.ThesisCh7.Remaining.hy_first
+#print axioms RH.ThesisCh7.Remaining.mode_deriv
+#print axioms RH.ThesisCh7.Remaining.frac_deriv
+#print axioms RH.ThesisCh7.Remaining.hy_second
+#print axioms RH.ThesisCh7.Remaining.hy_167
+#print axioms RH.ThesisCh7.Remaining.scale_step
+#print axioms RH.ThesisCh7.Remaining.era_limit
+#print axioms RH.ThesisCh7.Remaining.stationarity
+#print axioms RH.ThesisCh7.Remaining.reversal
+#print axioms RH.ThesisCh7.Remaining.atkin_lehner

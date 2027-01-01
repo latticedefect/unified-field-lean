@@ -18404,3 +18404,21 @@ Tom, 2026-12-31: "chase arekelov theory".
 **The argument.** ThetaOrbits found the renormalised Arakelov degree `−log c` of `cℤ[1/p]` is not a function of the point (`c`, `pc`). `degree_mod_period`: it is one modulo `log p`, by the period of the closed orbit. `degree_is_time`: at time `t` on the loop of `p` it is `−t`. One turn is a change of degree by `log p`, the degree of `p` as an Arakelov divisor. Alpöge's project 05 proves, with no hypothesis, the existence of an arithmetic Gaussian geometry with places at every prime, residues over `𝔽̄_P` and a product-formula inequality (`AlpogeP05.w357961.w811547`, `w148654`), the same kind of world gln's `Shtukas` asserts.
 
 **Not here.** Alpöge's geometry as gln's `Preworld`: his places carry no Galois anchor, and he has no height `ht` or Harder–Narasimhan `hn`.
+
+## 723. Thesis chapter 7, third pass: orbit-b's walk count, the core's Krein balance, the flip orbits, the Hartnoll–Yang expansion, the era cylinders, 2026-12-31
+
+Tom: "okay let keep going on 7". File `Dec31/ThesisCh7/Remaining.lean` (`RH.ThesisCh7.Remaining`); `Axioms.lean` now prints 231 theorems, all standard. Work list `dag/plans/2026-12-31_thesis_ch7_lean_todo.md`, items 55, 130, 141, 142, 175, 212, 245.
+
+**Used by name.** `RH.ThesisCh6.Sectors.{spec_sum, gp_add_gm, gp_mul_gm}`, `RH.AlphaDigits.{sum_pow_spec167, sigma_values}`, `RH.ThesisCh4.{core, core_charpoly, cpCoreExp, cpCore_exp, qb}`, `RH.ThesisCh4.Krylov.{cp, cp_monic, cp_natDegree, evq, eval_cp_map, roots_of_grid, signature_of_grid}`, `RH.ThesisCh4.Cascade.Bm`, `RH.FillM8.c263`, `RH.ThesisCh4.c349`; Mathlib's `coe_fib_eq`, `tendsto_pow_atTop_nhds_zero_of_abs_lt_one`, `hasSum_geometric_of_abs_lt_one`.
+
+**Joined.**
+- **`σ₂^(b) = 38`**: the twelve orbit-b eigenvalues' squares sum to `50 − 9 − 3`, by the tree's sector split (`orbitb_sigma2`).
+- **The 12-core is Krein-balanced**: its characteristic polynomial has twelve simple real roots, one per cell of a rational grid through 0, six positive and six negative (`core_signature`, on Signatures' grid method).
+- **The flip orbits**: `π₁…π₅ = 2, 35, 8, 77, 46` at 263 and `3, 43, 6, 97, 42` at 349 are the Möbius inversion of the tree's traces (`flip_orbits`, with `Tr B⁵ = 232, 213`); one orbit's Bose occupation `Σ u^{dm} = u^d/(1 − u^d)` (`orbit_occupation`).
+- **The Hartnoll–Yang expansion**: `g(0) = 0`, `g′(0) = −Σλ/H_c`, `g″(0) = 3 − Σλ²/H_c` for `g = (1/H_c)Σ log(1 − λt + 2t²) + ½ log(1 − t²)` (`hy_deriv`, `hy_first`, `hy_second`); at 167 the `t²` coefficient is `1/28`.
+- **The era cylinders**: `φ^{−2n}F_{n+1}F_{n+2} → φ³/5 = (2 + √5)/5` (`era_limit`).
+- **The g-2 stationarity** `A′ = Σ(−λ)/(1 − qλ) + μ − c/q` and the reversal `∏(1 − qλ) = qᴴ∏(1/q − λ)`; the Atkin–Lehner point `tW(t) = −1/N`, `W(i/√N) = i/√N`.
+
+**Triviality.** The counts and the expansion are finite or first-order facts; the content is that they are the chapter's numbers on the tree's spectra, and the core's balance is an exact root count, not a numerical one.
+
+**Not here.** Kohnen's `g₆` (the maximal orders of `B(167, ∞)` and their ternary lattices are not in the tree); the kernel of `B₃ → PSL₂(ℤ)` (Mathlib has no presentation `ℤ/2 ∗ ℤ/3`); `det(I − B − B²)` at the lepton levels itself (its norm form is built).

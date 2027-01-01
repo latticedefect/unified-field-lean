@@ -12,7 +12,7 @@ After each item: **tree:** the built Lean that proves it (joined), **Tom:** his 
 
 ## Status (12-31)
 
-Of 293 items: **169 done** (built in `Vendor/Whole/Dec31/ThesisCh7/`, ported under Tom's names, or joined by name; 207
+Of 293 items: **190 done** (built in `Vendor/Whole/Dec31/ThesisCh7/`, ported under Tom's names, or joined by name; 231
 `#print axioms`, all standard, build of `Vendor.Whole.Dec31.ThesisCh7.Axioms` passed; joins §700, §714), **17 corrections to the chapter**
 (most built as theorems), about **25 [L]/[D] still missing** (the found-table's "missing" and "in part" rows), the rest [out].
 
@@ -21,6 +21,10 @@ Second pass (12-31, Tom: "work on those please"): built 41 (a fix), 65, 72, 108,
 `B(167, ∞)`), the kernel of `B₃ → PSL₂(ℤ)` (57; needs the presentation `ℤ/2 ∗ ℤ/3`), the flip-orbit regrouping and the
 Hartnoll–Yang expansion (130, 141), the era-cylinder limit (142), the `log`/`1/q` forms of the g-2 stationarity (175),
 `σ₂^(b) = 38` (55), `tW(t) = −1/167` (245).
+
+Third pass (12-31, Tom: "okay let keep going on 7"): built 55, 130 (the counts), 141, 142, 175, 212, 245 (`Remaining.lean`).
+Left: Kohnen's `g₆` (71) and the kernel of `B₃ → PSL₂(ℤ)` (57, needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`); in part: 95 (the norms are built,
+`det(I − B − B²)` itself is not), 139 (per mode only).
 
 ## §7.0 The question
 
@@ -67,7 +71,7 @@ Hartnoll–Yang expansion (130, 141), the era-cylinder limit (142), the `log`/`1
 ## §7.2.4 The backbone selection rule
 
 28. [out] The dimension ↔ walk order table (0D α at k = 6, 1D meson k = 4, 2D baryon k = 3, bulk boson k = 2, lattice Higgs). Identification.
-29. [L] σ₁σ₃ + 1 = 4·34 + 1 = 137. [out]: "the only walk-count product plus one that is prime in [100, 200]" (Sage).
+29. [done] [L] σ₁σ₃ + 1 = 4·34 + 1 = 137. [out]: "the only walk-count product plus one that is prime in [100, 200]" (Sage).
 30. [done] [L] N_B6 = 144 = (1/|Φ(E₈)|) Σ_{α,β} (α·β)⁴.
 31. [out] Forward: 2 f_RR(14) = 144 at k = 14 = dim G₂ (chapter 10); σ_k generic under Erdős–Kac (chapter 13).
 
@@ -171,12 +175,12 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 95. [L] det(I − B − B²) = 0 at 167, −319 = −11·29 at 197, 142351 = 11·12941 at 263, 7684864 = 2⁸·11·2729 at 349; 11 = 3² + 3 − 1 divides it at every level (the photon λ = q + 1 = 3 is an eigenvalue at every level). The census 74/74 is [out].
 96. [done] [L] T² + T − 1 is the minimal polynomial of the fundamental unit of ℤ[φ]; its roots 1/φ, −φ are units of norm −1, swapped by √5 ↦ −√5.
 97. [out] ℤ[φ]-module E₈ (the icosian ring) as "one ring for leptons, quarks and CPT"; "mass is the remainder". Identification.
-98. [L] n_e = Z_A n_c² − 1 = 12·9 − 1 = 107; saturation Z_A + Z_B − 1 = 17; depths n_μ = 144/13, n_τ = 305/18 (the gaps ≈ 11 and 6 are [out]).
+98. [done] [L] n_e = Z_A n_c² − 1 = 12·9 − 1 = 107; saturation Z_A + Z_B − 1 = 17; depths n_μ = 144/13, n_τ = 305/18 (the gaps ≈ 11 and 6 are [out]).
 99. [out] Leptons as the wave-like orbit-a sector next to the photon. Reading.
 100. [out] L(f₆, 1) = 0, L′ = 0.8196, 1.1167 on the two places; A_f(ℚ)/tors = ℤ[φ]·P (Kolyvagin–Logachev, cited). Computation on cited theorems.
 101. [done] [D] A symmetric form on ℤ[φ] self-adjoint under multiplication by φ has Gram matrix [[a, b], [b, a + b]] in (1, φ); the height of φⁿP is a F_{2n−1} + b F_{2n} = h₁φ^{2n} + h₂φ^{−2n}, h_{1,2} = (√5/10)(a(√5 ∓ 1) ± 2b).
 102. [done] [L] The trace form Tr(w x²) = σ₁(w)σ₁(x)² + σ₂(w)σ₂(x)²; the norm form Tr(w x x̄) = N(x)Tr(w) = −Tr(w) at x = φ (N(φ) = −1), so it is not a height.
-103. [L] With r = h₂/h₁ > 0, φⁿ √((1 + rφ^{−4n})/(1 + r)) < φⁿ for every n ≥ 1 (the full height is below the ladder). The muon at 1.0390 φ¹¹, the spacing 5.867 and the rung scan are [out].
+103. [done] [L] With r = h₂/h₁ > 0, φⁿ √((1 + rφ^{−4n})/(1 + r)) < φⁿ for every n ≥ 1 (the full height is below the ladder). The muon at 1.0390 φ¹¹, the spacing 5.867 and the rung scan are [out].
 104. [done] [L] tr(B₂(167)^{2n} on the golden plane) = L_{2n} = φ^{2n} + φ^{−2n}: 3, 7, 18, 47, 123, 322 for n = 1…6.
 105. [done] [L] If c ∈ ℤ[φ] has |σ₁(c)| = |σ₂(c)| = 1 then c = ±1; if (|σ₁(c)|, |σ₂(c)|) = (1/φ, φ) then c = ±φ^{±1} (a unit of norm ±1, the units of ℤ[φ] being ±φ^k).
 106. [out] The Gross–Zagier place heights and their numbers (D = −15, −20, −23, −35; 0.318023, 0.437045; the crossing rung −0.1174; 37a1 control), the Heegner census below 200 and to 5000, Kohnen–Zagier to 10⁻¹⁷. Computation on cited theorems. The Kohnen vanishing at n = 3, 4, 7, 8, 11, 12 is item 70–71.
@@ -191,12 +195,12 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 112. [out] The regulator 0.124824…, L′L′ = 0.915295…, the ratio 7.33267199…, the three normalisations (κ = 1, ½, 2), Ω_{A_f} = 7.3326719902867… to 40 digits, BSD for A_f with Ш trivial and index 1. Computation, conditional on BSD for A_f.
 113. [out] Link 4: the full height forces integer rungs; spacing 5.867. Numerical (the exact part is item 103).
 114. [done] [L] Link 5 / Link 14 table: (D/167) for the fifteen fundamental discriminants −3 ≥ D ≥ −43: −1 at −3, −4, −7, −8, −11, −19, −24, −31; +1 at −15, −20, −23, −35, −39, −40, −43. [Deuring and the definition of a Heegner point, cited.]
-115. [L] Link 7 = item 105.
+115. [done] [L] Link 7 = item 105.
 116. [out] Links 8–9 (Gross–Kohnen–Zagier; Kohnen–Zagier; PARI's `mfkohneneigenbasis` pitfall). Cited theorems on computation.
 117. [out] Link 10 / Link 14: Kohnen's sign condition and ε(f ⊗ χ_D) = ε(f)χ_D(−N) = (D/167). Cited theorems.
 118. [out] Link 11 (Turok's CM universes, the ramified 5 with no cell), Link 12 (i)–(iii) and its (a)–(c) (Planck rung 107.079330, integer-rung masses 0.195…1.338 MeV, log_φ h₁ = −3.59965). Identification and numbers.
 119. [done] [L] Link 12: the minimum of h₁φ^{2n} + h₂φ^{−2n} (h₁, h₂ > 0) is at n₀ = ¼ log_φ(h₂/h₁), where the two ladders cross.
-120. [L] Link 13 (ii): the twist by χ_D(p) = −1 sends a_p = 2√p cos θ_p to −a_p = 2√p cos(π − θ_p). The gas reading and θ₂/π = 0.6939, 0.4299 are [out].
+120. [done] [L] Link 13 (ii): the twist by χ_D(p) = −1 sends a_p = 2√p cos θ_p to −a_p = 2√p cos(π − θ_p). The gas reading and θ₂/π = 0.6939, 0.4299 are [out].
 121. [out] Link 14's central values and the rung squares φ^{∓2} read off them. Computation.
 
 ## §7.3.1c The Banach equation in the gas's variables
@@ -209,7 +213,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 127. [done] [L] x = t⁻¹ + 2t, u = t/(1 + 2t²): 1 − uλ = (1 − λt + 2t²)/(1 + 2t²), so det(I − uB) = det(I − tB + 2t²I)/(1 + 2t²)^H; the Eisenstein factor 1 − 3t + 2t² = (1 − t)(1 − 2t); with λ = 2√2 cos θ and r = √2 t, 1 − λt + 2t² = 1 − 2r cos θ + r².
 128. [done] [L] The occupation form Z_p − H = (Σ_a N_a + 4Ht²/(1 + 2t²))/((1 − 2t²)/(1 + 2t²)), D_a = 1 − λ_a t + 2t², N_a = (λ_a t − 4t²)/D_a (= chapter 6 item 12).
 129. [done] [L] Hartnoll–Yang's occupation: Σ_± re^{±iθ}/(1 − re^{±iθ}) = (2r cos θ − 2r²)/(1 − 2r cos θ + r²), which is N_a at r = √2 t, λ = 2√2 cos θ.
-130. [D] The prime flip-orbit regrouping: with Tr B^k = Σ_{d|k} d π_d (Bowen–Lanford, 1/det(I − uB) = ∏_γ (1 − u^{|γ|})⁻¹), Σ_a λ_a/(x − λ_a) = Σ_d d π_d/(x^d − 1). The π_d values (2, 35, 8, 77, 46 at 263; 3, 43, 6, 97, 42 at 349) and the shares are [out].
+130. [done] [D] The prime flip-orbit regrouping: with Tr B^k = Σ_{d|k} d π_d (Bowen–Lanford, 1/det(I − uB) = ∏_γ (1 − u^{|γ|})⁻¹), Σ_a λ_a/(x − λ_a) = Σ_d d π_d/(x^d − 1). The π_d values (2, 35, 8, 77, 46 at 263; 3, 43, 6, 97, 42 at 349) and the shares are [out].
 131. [done] [L] t = 2^{−s}: x = 2^s + 2^{1−s}, invariant under s ↦ 1 − s, minimum 2√2 at s = ½, x = 3 at s ∈ {0, 1}; for |x| ≤ 2√2, s = ½ + iτ with 2√2 cos(τ log 2) = x; θ_a = τ_a log 2.
 132. [done] [L] The electron anchor x = 1 is on the critical line with cos²(τ log 2) = 1/8.
 133. [out] s_μ = 7.6918, s_τ = 11.7637, τ at the golden points 1.9484, 3.1448, θ₂ = 1.3505, 2.1798. Numbers.
@@ -220,11 +224,11 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 138. [done] [L] The Ward-normalised Ollivier–Ricci tangent Ṫ_ij = B_ij[Σ_k P_ik κ_ik − κ_ij], P = B/3, has zero row sums on a 3-regular B, so the constant mode at 3 is kept; it differs from the flow's tangent by diag(local_i − κ̄_w)B.
 139. [L] 1 − 3u = (1 − t)(1 − 2t)/(1 + 2t²) identically; det(I − φ^{−n}B₂(p)) = (1 + 2t²)^{−H}/Z₂^{(p)}(s) with Z₂^{(p)}(s) = [(1 − t)(1 − 2t)∏_f(1 − a_f(2)t + 2t²)]⁻¹, so V(n) = ½(n − b − δ)² + (c/log φ)[H log(1 + 2t²) + log Z₂^{(p)}(s)]. Values [out].
 140. [done] [L] The Wilson-fermion form I − uB = (1 − 3u)I + u(3I − B), critical hopping 1/3.
-141. [L] The Hartnoll–Yang average: (1/H_c) Σ_cusp log(1 − λ_a t + 2t²) + ½ log(1 − t²) = −(tr B − 3)t/H_c + t²[3/2 − (tr B² − 9)/(2H_c)] + O(t³); at 167 (H_c = 14, tr B = 4, tr B² = 50) the t² coefficient is 1/28 (checked here); tr B₂(349) = 3.
+141. [done] [L] The Hartnoll–Yang average: (1/H_c) Σ_cusp log(1 − λ_a t + 2t²) + ½ log(1 − t²) = −(tr B − 3)t/H_c + t²[3/2 − (tr B² − 9)/(2H_c)] + O(t³); at 167 (H_c = 14, tr B = 4, tr B² = 50) the t² coefficient is 1/28 (checked here); tr B₂(349) = 3.
 142. [done] [L] The Gauss map G(x) = 1/x − ⌊1/x⌋ fixes 1/φ with |G′(1/φ)| = φ² (Lyapunov exponent 2 log φ); the n-golden-era cylinder has measure 1/(F_{n+1}F_{n+2}) and φ^{−2n}F_{n+1}F_{n+2} → φ³/5 = (2 + √5)/5.
 143. [done] [L] M = [[0, 1], [1, 1]], Mⁿ = [[F_{n−1}, F_n], [F_n, F_{n+1}]]; j(Mⁿ, 1/φ) = F_n/φ + F_{n+1} = φⁿ, j(Mⁿ, −φ) = (−1/φ)ⁿ; d(γz)/dz = det γ/(cz + d)².
 144. [done] [L] h₁e^ℓ + h₂e^{−ℓ} = 2√(h₁h₂) cosh(ℓ − ℓ₀), ℓ₀ = ½ log(h₂/h₁); with ℓ = 2n log φ the minimum is at n₀ = ¼ log_φ(h₂/h₁) (item 119).
-145. [L] Stiffness arithmetic: c/b = 3/144 (muon), (33/46)/(305/18) = 297/7015 (tau), k = 6 gives c_τ = 305/432; (H(p) − H(197))/2 = 0, 3, 6 at 197, 263, 349 (H = 17, 23, 29). The "integer rule" and m_τ = 1776.8515 MeV are [out].
+145. [done] [L] Stiffness arithmetic: c/b = 3/144 (muon), (33/46)/(305/18) = 297/7015 (tau), k = 6 gives c_τ = 305/432; (H(p) − H(197))/2 = 0, 3, 6 at 197, 263, 349 (H = 17, 23, 29). The "integer rule" and m_τ = 1776.8515 MeV are [out].
 146. [out] The place/weight/hadron tests, the 74- and 164-prime censuses (263 alone for the muon; ten tau levels), #E₁₉₇(𝔽_p) = 370 singling out 349 and 238 singling out 263. Census. (The point counts themselves are [L], **missing**: item 65.)
 147. [out] The cell-action audit (Grassmann multiplet), the BKL reading. Identification.
 
@@ -236,15 +240,15 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 ## §7.3.3 The saturation cap
 
-151. [L] Z_A + Z_B − 1 = 12 + 6 − 1 = 17 = m₅; the E₈ exponents are {1, 7, 11, 13, 17, 19, 23, 29}, the last 29. "No fourth generation" is [out].
-152. [L] The Jacobian pieces H = 1 + 2 + 12 = 15: N₊ = 15 − 2 = 13, genus 14 = 15 − 1, 3 = 15 − 12 = n_c. The resonance rules R₂ at {191, 263}, R₃ at {349}, R₄ empty (no p with H(p) ∈ {17, 19, 23, 29} and h(ℚ(√−p)) = 3) are [out] (census).
+151. [done] [L] Z_A + Z_B − 1 = 12 + 6 − 1 = 17 = m₅; the E₈ exponents are {1, 7, 11, 13, 17, 19, 23, 29}, the last 29. "No fourth generation" is [out].
+152. [done] [L] The Jacobian pieces H = 1 + 2 + 12 = 15: N₊ = 15 − 2 = 13, genus 14 = 15 − 1, 3 = 15 − 12 = n_c. The resonance rules R₂ at {191, 263}, R₃ at {349}, R₄ empty (no p with H(p) ∈ {17, 19, 23, 29} and h(ℚ(√−p)) = 3) are [out] (census).
 
 ## §7.3.4 Koide
 
 153. [out] K = 2/3 for the computed pole masses to 9 × 10⁻⁶; κ = √(m_e m_μ m_τ)/(Σ√m)³ = 1/486 to 0.28%; the tau four-way test (Koide 1776.9688, Kosinov, Wilson's 5m_n = 3m_p + m_e + m_μ + m_τ); K = 2/3 solved for n_τ = 16.944829 against 16.944702. Speculative.
 154. [done] [L] Brannen: ρ = √(6K − 2) = √2 at K = 2/3; 486 = 2·3⁵.
 155. [done] [L] All 14 cuspidal Hashimoto eigenvalues of B₂(167) lie on |μ| = √2 (the 28 roots of det(I − Bu + 2u²I) on |u| = 1/√2).
-156. [L] cos² of the angle between [111] and [110] is (1 + 1 + 0)²/(3·2) = 2/3. The other "2/3"s (β₀ = 11 − 2n_f/3, the Kerr latitude) are [out].
+156. [done] [L] cos² of the angle between [111] and [110] is (1 + 1 + 0)²/(3·2) = 2/3. The other "2/3"s (β₀ = 11 − 2n_f/3, the Kerr latitude) are [out].
 
 ## §7.3.5 The subtractive family and β₁ = 102
 
@@ -274,11 +278,11 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 ## §7.5.5 The two Banach classes; the g-2 fixed point is algebraic
 
 170. [out] Class A (masses) transcendental: no polynomial of degree ≤ 18 at 500 digits. Negative computation.
-171. [L] Z_p(q) = Σ_i 1/(1 − qλ_i) = H − qP_p′(q)/P_p(q), P_p(q) = det(I − qB₂(p)).
+171. [done] [L] Z_p(q) = Σ_i 1/(1 − qλ_i) = H − qP_p′(q)/P_p(q), P_p(q) = det(I − qB₂(p)).
 172. [done] [D] The g-2 Banach equation a = (α/2π)(1 + (Z_p(a) − H + δ)/144) ⇔ qP_p′(q) + μqP_p(q) − (144 + δ)P_p(q) = 0 at q = a (P_p(a) ≠ 0), μ = 288π/α, a polynomial of degree H(p) + 1 (the three steps).
 173. [done] [L] g-2 digits: electron [−53, 97, 60, 87, 52, 14, −45, 94] (−53 = −σ₂(197)); muon [134, −85, 19, 6, 59, 90, −70, 9] (134 = σ₄ − 144); tau δ = 0.
 174. [out] The g-2 digits as the same Fano-channel objects as α's; the Pfaffian mod p_α giving 143. Identification.
-175. [L] The stationarity form: A(q) = log det(I − qB) + μq − (144 + δ) log q has A′(q) = 0 ⇔ the polynomial of item 172 (q ≠ 0, P ≠ 0); in z = 1/q, A = log det(zI − B) + (144 + δ − H) log z + μ/z.
+175. [done] [L] The stationarity form: A(q) = log det(I − qB) + μq − (144 + δ) log q has A′(q) = 0 ⇔ the polynomial of item 172 (q ≠ 0, P ≠ 0); in z = 1/q, A = log det(zI − B) + (144 + δ − H) log z + μ/z.
 176. [done] [L] μ·(α/2π) = 144 exactly, so F(α/2π) = [qP_p′(q) − δP_p(q)]_{q = α/2π}: the Schwinger point is a root iff δ equals the level's occupation there.
 177. [out] A″ = +1.07 × 10⁸ (minima), det(I − q*B) = 0.99881, 0.99762, 0.99646, the log z coefficients 126.78, 121.56, 115, x = 1/a_ℓ = 862.3, s_g2 = 9.752…; F(α/2π) = +0.2177, −0.5580, −0.0036 (the chapter's own corrected values). Numbers.
 178. [out] The primon-gas reading; "α and α_s two fixed points of one gas at T₂, T₃"; "the four forces are four condensates of one primon gas"; every C_n a coefficient of one root. Identification.
@@ -298,13 +302,13 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 ## §7.6 Mixing angles
 
 185. [done] [L] sin²θ₁₂ = det B₂(349)/det B₂(197) = 48/156 = 4/13, gcd(48, 156) = 12, 4/13 = σ₁/N₊.
-186. [L] The other ratios as arithmetic: 11/20 with 20 = 4·5; 2/91 with 91 = 7·13; Δm²₃₁/Δm²₂₁ = F₇²/F₅ = 169/5. The angles 33.68°, 47.87°, 8.51° and the fits are [out].
-187. [L] sin²θ_W = σ₃/(n_c b²) = 34/147, 147 = 3·7². The corrected 0.23122, the Josephson and Austermann readings are [out].
-188. [L] Tr(B₃(167)²) = 72 = 12·6 = 8·9. α_s = 1/√72 is [out].
-189. [L] CKM arithmetic: sin θ_C = (φ² + 1/12)/12; δ_CP = π/φ²; |V_cb| = 47/1152, 1152 = 144·8; |V_ub| = 11/2880, 2880 = 240·12; |V_td| = 3/377, 377 = 13·29 = F₁₄. The chapter itself supersedes 3/377 by 0.008569 from the four-parameter matrix [the chapter's own fix]; values and PDG comparisons are [out].
+186. [done] [L] The other ratios as arithmetic: 11/20 with 20 = 4·5; 2/91 with 91 = 7·13; Δm²₃₁/Δm²₂₁ = F₇²/F₅ = 169/5. The angles 33.68°, 47.87°, 8.51° and the fits are [out].
+187. [done] [L] sin²θ_W = σ₃/(n_c b²) = 34/147, 147 = 3·7². The corrected 0.23122, the Josephson and Austermann readings are [out].
+188. [done] [L] Tr(B₃(167)²) = 72 = 12·6 = 8·9. α_s = 1/√72 is [out].
+189. [done] [L] CKM arithmetic: sin θ_C = (φ² + 1/12)/12; δ_CP = π/φ²; |V_cb| = 47/1152, 1152 = 144·8; |V_ub| = 11/2880, 2880 = 240·12; |V_td| = 3/377, 377 = 13·29 = F₁₄. The chapter itself supersedes 3/377 by 0.008569 from the four-parameter matrix [the chapter's own fix]; values and PDG comparisons are [out].
 190. [done] [L] |V_cb| = |Q_b(1)₁₆₇|/(σ₂(263)·|cusp(349)|) = 47/(72·16): σ₂(263) = Tr B₂(263)² = 72.
 191. [out] Wolfenstein in φ, first-row unitarity 0.97432, Jarlskog 3.19 × 10⁻⁵, the unitarity triangle (β at 2.6σ), the Arkani-Hamed et al. textures, Singh–Patel. Speculative.
-192. [L] 192 = 4·48 = 2⁶·3 = 12·6·8/3 (muon phase space). Reading [out].
+192. [done] [L] 192 = 4·48 = 2⁶·3 = 12·6·8/3 (muon phase space). Reading [out].
 
 ## §7.7 The quark sector (regimes)
 
@@ -344,7 +348,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 214. [done] [L] The edge census of T_q(167) on the colouring: in-plane 0, 10, 18, 14, 24, 50 and between-plane 32, 26, 38, 64, 92, 80 at q = 2, 3, 5, 7, 11, 13; M₁ trace 1, 15, 24, 25, 34, 64; M₁ det 264, −48, −420, −408, −1101, 1840.
 215. [out] The compression ladder as the quark mass hierarchy (strange at q = 3, charm at 5, bottom at 7, top at 11); in/between ratios; "each heavier quark is more gravitationally compressed". Identification.
 216. [done] [L] At every Hecke place q: u = t/(1 + qt²), x = 1/t + qt, t = q^{−s}: 1 − uλ = (1 − λt + qt²)/(1 + qt²), x = q^s + q^{1−s}, minimum 2√q at s = ½, x = q + 1 at s = 1.
-217. [L] The photon's x = 3 is inside the Deligne disc of q = 3 (3 < 2√3), the gluon's x = 4 outside that of q = 2 (4 > 2√2). The values s = ½ + 0.4766i, 1.7716 are [out].
+217. [done] [L] The photon's x = 3 is inside the Deligne disc of q = 3 (3 < 2√3), the gluon's x = 4 outside that of q = 2 (4 > 2√2). The values s = ½ + 0.4766i, 1.7716 are [out].
 
 ## §7.7.1e The quark is the Hecke transition Δ = B₃ − B₂
 
@@ -396,7 +400,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 ## §7.7.1i The geometric mean and the Atkin–Lehner fixed point
 
-245. [L] For W(t) = −1/(167t): t·W(t) = −1/167 for every t ≠ 0, so √(tW(t)) = ±i/√167; τ₀ = i/√167 is the fixed point of W in the upper half plane (τ₀² = −1/167).
+245. [done] [L] For W(t) = −1/(167t): t·W(t) = −1/167 for every t ≠ 0, so √(tW(t)) = ±i/√167; τ₀ = i/√167 is the fixed point of W in the upper half plane (τ₀² = −1/167).
 246. [fix] "This identity explains why the prime is 167": t·W(t) = −1/N holds for every t and every level N, so it carries no information about t_d = 1/6 + iπ/13 or about 167 (the chapter concedes the algebra holds for any prime two paragraphs later; the remaining claim is the numerical one, [out]).
 247. [done] [L] e^{2 log φ} = φ² = φ + 1.
 248. [out] |Z(4τ₀)|m_e = 4.559 MeV; the light-quark triad around τ₀; "this forces p = 167". Speculative.
@@ -421,7 +425,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 ## §7.7.1k0c Three bidirectional throats and the time cone
 
 257. [done] [L] [110] + [101] + [011] = (2, 2, 2) ∝ [111]; cos²([111], [110]) = 2/3, the angle arccos(1/√3) = 54.74°.
-258. [L] 6 + 4 + 2 = 12; Z_B + σ₁ = 10 = T₄ = h_ss(107) (107 ≡ 11 mod 12: ⌊107/12⌋ + 2 = 10). The fold distribution 107/3 ≈ 35.7 ≈ 35 and the time-cone readings are [out].
+258. [done] [L] 6 + 4 + 2 = 12; Z_B + σ₁ = 10 = T₄ = h_ss(107) (107 ≡ 11 mod 12: ⌊107/12⌋ + 2 = 10). The fold distribution 107/3 ≈ 35.7 ≈ 35 and the time-cone readings are [out].
 
 ## §7.7.1k0d The Dirac spinor
 
@@ -525,7 +529,7 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 44–46, 51, 53–54, 61–62, 76, 79–80, 84, 86–88, 90, 122, 173 | `HadronBackboneGaps.*` (sage) | `ThesisCh7.Particles.*` (every vector `A c` decided on `cornerA`) | built |
 | 48, 89, 159 | — | `Backbones.lucas_fib`, `subtracted_primes` | built |
 | 49 (σ₂(197)) | — | `Particles.sigma2_197` on `HeckeTable.tower_walks` | joined |
-| 55 | — | — | missing (38 = 50 − 9 − 3, not stated) |
+| 55 | — | `ThesisCh7.Remaining.orbitb_sigma2` on `ThesisCh6.Sectors.spec_sum`, `sum_pow_spec167` | built |
 | 57 | — | `ThesisCh7.Braid.{braid_square, braid_central, toSL2, toSL2_surjective, centre_image}` (Mathlib `SL2Z_generators`) | in part (surjection `B₃ → SL₂(ℤ)` with `(σ₁σ₂)³ ↦ −1` built; kernel = centre needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`, not in Mathlib) |
 | 65, 146 | — | `ThesisCh7.Points.{points_263, points_349, traces}` on `CoxeterFrobenius.numPoints` (kernel count, 825 s) | built |
 | 255 | — | `CoxeterFrobenius.trace_59_vendored` (`a₅₉ = 0`) | joined |
@@ -544,18 +548,18 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 119, 144 | — | `Golden.height_cosh` | built |
 | 120, 123, 127–129, 131–132, 139–140, 216 | — | `Golden.twist`, `resolvent_mode`, `partition_mode`, `change_of_variables`, `occupation`, `occupation_form`, `temperature`, `critical_line`, `electron_anchor_cos` | built (128 = chapter 6 item 12) |
 | 124, 137, 150 | — | `ThesisCh7.Potential.{potential_deriv, F_deriv, mode_deriv, phase_deriv, implicit_step, s_deriv, s_deriv_form}` | built |
-| 130, 141 | — | — | missing (the flip-orbit regrouping and the Hartnoll–Yang expansion, series manipulations) |
+| 130, 141 | — | `Remaining.{flip_orbits, orbit_occupation}` (π_d at 263, 349 from the traces); `Remaining.{hy, hy', hy_deriv, hy_first, hy_second, hy_167}` | built (the full rearranged series identity is not stated) |
 | 125, 134 | — | `Spectral.electron_anchor` (det(I − B₂(197)) = −24, P′(1) = −4, −1/6) | built |
 | 135, 291 | — | `Backbones.log_derivative_at_one` (127/94) | built |
 | 138 | — | `ThesisCh7.Potential.ward_tangent_rows` | built |
-| 142, 143 | — | `Golden.gauss_fixed`, `fib_matrix`, `automorphy`, `mobius_jacobian` | built (the cylinder limit φ³/5 missing) |
+| 142, 143 | — | `Golden.gauss_fixed`, `fib_matrix`, `automorphy`, `mobius_jacobian`; `Remaining.era_limit` (φ³/5) | built |
 | 155 | — | `Thesis.Ramanujan167.ihara_root_on_circle_vendored` | joined |
 | 156, 257 | `color_time_cos_sq_two_thirds` | `ThesisCh4.SmallItems.diag_cos_sq`, `diag_sum`; Dec30 `TopPair.colour_time_two_thirds` | joined |
 | 160 | — | `Backbones.subtracted_primes` | built |
 | 163 | `DiracResonance.*` | `RH.Thesis.Framework.Brandt.DiracResonance.*` (ch5 port) | joined |
 | 165, 180 | `LeptonDegreeLadder.*`, `LeptonG2ForcedDegree.*` (sage) | `RH.Thesis.Framework.Brandt.LeptonDegreeLadder.*`, `classnums_grounded`; `Backbones.degree_ladder` | port |
 | 169, 172, 176 | — | `Golden.g2_polynomial` | built |
-| 175 | — | — | in part (the stationarity in `log` form and the `z = 1/q` rewriting not stated) |
+| 175 | — | `Golden.g2_polynomial`; `Remaining.{stationarity, reversal}` | built |
 | 179, 226, 270 | `YangMills.mass_gap_positive_at_q*` (ch5 port) | `Golden.misc` (`(q + 1) − 2√q = (√q − 1)²`); `Ramanujan167.brandt167_ramanujan_vendored` at 167 | fix, built |
 | 181 | — | `Backbones.lepton_fields` | built |
 | 185 | `PMNSAngle.*` (sage) | `RH.Thesis.Framework.Brandt.PMNSAngle.*`, `dets_grounded`, `pmns_ratio_grounded` on `Signatures.dets` | port |
@@ -566,7 +570,7 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 206–208 | — | Dec30 `QuarkDynkin.pair_edges`, `meson_red_blue`, `meson_red_green`, `meson_green_blue`, `core_undirected` | joined |
 | 209 | — | `QuarkDynkin.meson_red_green` ((X − 1)(X³ − 5X² + 6X − 1): 4cos²(kπ/7)) | fix, joined |
 | 210, 211 | — | `QuarkDynkin.baryon_circuit`; `Golden.baryon_roots`, `baryon_ratio_not_sqrt_pi` | fix, joined + built |
-| 212 | — | `ThesisCh4.core_det` (21), `CharPoly.krein_signature` (8⁺, 7⁻), `core_charpoly` | joined (core signature (6, 6) not stated) |
+| 212 | — | `ThesisCh4.core_det` (21), `CharPoly.krein_signature` (8⁺, 7⁻), `core_charpoly`; `Remaining.core_signature` (6⁺, 6⁻, twelve simple real roots) | built |
 | 213 | — | — | out (3¹² colourings) |
 | 214 | — | `Spectral.plane_matrix`, `strong_planes`; `Levels.compression_ladder`, `compression_numbers` (q = 5, 7, 11, 13) | built |
 | 218–221, 223 | — | `Spectral.transition_traces`, `strong_planes` | built |
@@ -580,7 +584,7 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 239, 240 | — | `Spectral.photon_closed`, `kernel_is_photon` (certificate `Ncert`) | built |
 | 241 | — | `Golden.phase_closes_somewhere`, `phase_closes_iff` | fix, built |
 | 243 | — | `Backbones.curvature_periods` on `HeckeLadder.R` | built (R(13) = 136 entered as a number) |
-| 245 | — | — | missing (trivial, not written) |
+| 245 | — | `Remaining.atkin_lehner` | built |
 | 246 | — | — | fix (no Lean) |
 | 259 | — | `Spectral.clifford_blocks` | built |
 | 264 | — | — | fix (no Lean) |
