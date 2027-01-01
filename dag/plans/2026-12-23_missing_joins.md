@@ -17636,3 +17636,29 @@ Tom, 2026-12-31: "how is that related to chemical potentials or the i, j and the
 - `renormalised_energy_limit`: the `s`-derivatives of `Σ_{p<N} p^{−s} − E_N(s)` converge locally uniformly on `Re s > ½` (Mathlib's `TendstoLocallyUniformlyOn.deriv`).
 
 **What it teaches.** One family, the cutoff energies of the primon gas, read at both ends: right of the line it has a UV limit after the Hagedorn counterterm (join 646); on the line it has no limit, and its average against a window's spectrum is the Weil form, whose box size `L` is the cutoff `log x = 2L`, gapped in every box and massless as `L → ∞` (joins 632, 636). The infrared limit of the box is the ultraviolet limit of the gas. The statements are identities and a derivative; the content is in the two ends. The chemical-potential reading (the ½ as the number potential of `RH.ChemicalPotential`, `χ(p)` and `p^{−it}` as imaginary potentials for charge and energy) is a reading, not a theorem here.
+## 679. The factor at `2` at the additive classes, as a readable rule, 2026-12-31
+
+Tom, 2026-12-31: "prove the additive classes at 2"; of three routes he chose "Readable rule, named".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/RootTwoAdd.lean`, 17 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**What can and cannot be proved.** At the additive classes `a₂ = 0`, so the Euler factor carries no sign, and no local root number is defined in Lean. PARI's values there vary inside one valuation pattern: 7 of 19 patterns take both signs across 183,504 pairs. What is done instead: the table is replaced by an explicit rule, and the rule is proved equal to the table.
+
+**Found first (Python on PARI's table).**
+- The additive values are determined by `(v₂(P), v₂(Q), v₂(P + Q))` and the odd parts mod `8`: 232 shapes, none ambiguous.
+- In almost every valuation pattern they are a constant or a product of the Hilbert symbols `(−1, ·)₂`.
+- The rule below agrees with the table on all 826,624 additive pairs with `Q < 1200`, `|P| < 600`.
+
+**The rule `w₂A`** (`χ(n) = (−1/n)`, `n'` the odd part):
+- `P, Q` odd: `−1` at `v₂(P + Q) = 1, 3`; `χ(P)χ((P + Q)')` at `v₂(P + Q) = 2`.
+- `Q` odd, `P` even: `χ(P'Q)` at `v₂(P) = 1`; `1` at `v₂(P) = 2, 3`; `−1` at `16 ∣ P`.
+- `Q` even: `χ(PQ')` for `v₂(Q)` odd; at `v₂(Q) = 2`, `−1` exactly when `PQ' ≡ 5 (mod 8)`; `−1` for even `v₂(Q) ≥ 4` (additive there means `PQ' ≡ 3 mod 4`).
+
+**Proved.**
+- **`w₂E_add`**: at every additive epoch (`¬ MultTwo`, `¬ GoodTwo`), PARI's `w₂E` is `w₂A`. The proof reduces to `P mod 32`, `Q mod 32` and the class of `Q`, and reads the table by `decide +kernel` (`tabA1`–`tabC3'`).
+- **`w₂R`**, **`w₂R_eq`**: the whole factor at `2` in words, `−a₂` where multiplicative, `1` where good, `w₂A` where additive, equals the table at every epoch.
+- **`EpochRootSignRule`**, **`epochRootSignRule_iff`**: `EpochRootSign` restated with `w₂R`. It stays a named statement: Deligne's factorisation, and at the additive classes at `2` the local values as Rizzo's tables give them (Rizzo, Compositio Math. 136, 2003).
+
+**What it teaches.** The additive sign at `2` is almost always `±1` or a product of `(−1/·)` of the odd parts. The two exceptions to a single Hilbert-symbol product are `4 ∥ Q`, where it reads `PQ' (mod 8)`, and `4 ∥ P + Q`, where it is `χ(P)χ((P + Q)')`.
+
+**Not here.** A definition of local root numbers, so a proof of the additive values from one.
