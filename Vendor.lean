@@ -16723,6 +16723,12 @@ import Vendor.Whole.Dec31.ThesisCh7.Backbones
 import Vendor.Whole.Dec31.ThesisCh7.Spectral
 import Vendor.Whole.Dec31.ThesisCh7.Golden
 import Vendor.Whole.Dec31.ThesisCh7.Roots
+import Vendor.Whole.Dec31.ThesisCh7.Levels
+import Vendor.Whole.Dec31.ThesisCh7.Points
+import Vendor.Whole.Dec31.ThesisCh7.Potential
+import Vendor.Whole.Dec31.ThesisCh7.Braid
+import Vendor.Whole.Dec31.ThesisCh7.GoldenPID
+import Vendor.Whole.Dec31.ThesisCh7.Ollivier
 import Vendor.Whole.Dec31.ThesisCh7.Axioms
 import Vendor.Whole.Dec31.VacuumCensorship.Axioms
 import Vendor.Whole.Dec31.SixBodies.SixBodies

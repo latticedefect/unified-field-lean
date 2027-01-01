@@ -18259,3 +18259,25 @@ Tom, 2026-12-31: "see if you can prove the M gap with all our stuff", "the deter
 **What it teaches.** The determinant measures the box exactly and the volume cancels from the purity; but it cannot see the flux: the flux sectors split only by a tunnelling, exponentially small in `β`, against a one-loop weight polynomial in `1/β`. So the open step of the gap (link 5, flux against vacuum as the box grows) is the tunnelling rate `δ` and its dependence on the size, beyond every Gaussian determinant.
 
 **Not here.** Link 5 did not move. `δ` is not computed (compactness in `Z1_small`) and its dependence on `l` is open.
+
+## 714. Thesis chapter 7, second pass: the lepton levels' orbit-b factors, `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370`, the Ollivier curvatures certified, `ℤ[φ]` a PID, `B₃ ↠ SL₂(ℤ)`, the lepton potential, 2026-12-31
+
+Tom: "work on those please" (the open items of join 700). Files `Dec31/ThesisCh7/{Levels, Points, Potential, Braid, GoldenPID, Ollivier}.lean`, namespaces `RH.ThesisCh7.{Levels, Points, Potential, Braid, GoldenPID, Ollivier}`; `Axioms.lean` now prints 207 theorems, all standard. Work list `dag/plans/2026-12-31_thesis_ch7_lean_todo.md` (found-table updated).
+
+**Used by name.** `RH.ThesisCh4.Signatures.{charpoly_197, charpoly_263, charpoly_349, cf197, cf263, cf349}`, `Krylov.cp`, `Cascade.Bm`, `RH.FillM8.{c197, c263}`, `RH.ThesisCh4.c349`, `HeckeLadder.{B5, B7, B11, B13}`, `RH.MeasurementFrobenius.heckePowM`, `RH.ThesisCh7.Spectral.coarse`, `RH.Connect.CoxeterFrobenius.{numPoints, aP}`, `RH.Thesis.Framework.Brandt.{B167, B3_167}`; Mathlib's `QuadraticAlgebra ℤ 1 1` and its norm, `abs_sub_round`, `Nat.Prime.irrational_sqrt`, `SpecialLinearGroup.SL2Z_generators`, `PresentedGroup.toGroup`.
+
+**Joined.**
+- **The lepton levels' factors.** `charpoly B₂(197) = (X − 3)(X + 2)(X⁵ − 5X³ + X² + 3X − 1)Q_b`, `charpoly B₂(263) = (X − 3)Q_aQ_b` (degrees 5, 17), `charpoly B₂(349) = (X − 3)Q_aQ_b` (degrees 11, 17), by `ring` on the tree's characteristic polynomials (`Levels.factorisations`); the chapter's reflection table `Q_b(±1) = −4, −4; 41, −163; −56, 344` (`reflection_table`).
+- **The cavity at the lepton levels, corrected.** `N_B6 = Tr T₆₄ = 85, 84, 115` at 197, 263, 349, so `N_B6 − 11 = 74, 73, 104` (`nb6_levels`); the chapter prints `99, 85, 121`. Only 167 gives 133, as it says.
+- **The compression ladder** `coarse T_q(167)` at `q = 5, 7, 11, 13`, traces `24, 25, 34, 64`, dets `−420, −408, −1101, 1840` (`compression_ladder`), the chapter's table.
+- **`E₁₉₇` at the muon and tau levels**: `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370 = 2·5·37`, `a₂₆₃ = 26`, `a₃₄₉ = −20` (`Points`, kernel counts as the tree's at 167).
+- **The Ollivier–Ricci curvatures, certified.** For `T_q(167)`, `q = 2, 3, 5, 7`, every edge (19, 24, 30, 39) carries an integer optimal transport plan and a matching `1`-Lipschitz dual potential (weak duality `dual_bound`; the distance is the Bellman solution, unique by `bellman_unique`). At `q = 2` the chapter's six curvatures and its mean `−10/57 = −0.175` are exact; at `q = 3` `κ(9, 10) = −3/4`, but the chapter's other five "κ(B₃) = 0" pairs are not `T₃` edges (distances `2, 3, 2, 2, 2`), so "the transition flattens the curvature" has no support; the means are `−10/57, −1/32, −1/45, 1/6` (the chapter: `−0.175, −0.750, 0.233, 0.313`), so the sign changes between `q = 5` and `7`, not between 3 and 5.
+- **`ℤ[φ]` is a principal ideal ring** (`GoldenPID.isPrincipalIdealRing`): norm-Euclidean by rounding, `|N(x − qy)| ≤ |N(y)|/2`; the norm vanishes only at 0 because `√5` is irrational.
+- **`B₃ ↠ SL₂(ℤ)`** (`Braid.toSL2_surjective`): `σ₁ ↦ T`, `σ₂ ↦ [[1, 0], [−1, 1]]`, the central `(σ₁σ₂)³ ↦ −1`; in any group with the braid relation `(aba)² = (ab)³` is central.
+- **The lepton potential** (`Potential`): `V′ = n − F`, `F′ = −cL x Σλ/(x − λ)²`, the phase susceptibility `−2√2 x sin θ/(x − λ)²`, the implicit step `n′ = F_ρ/(1 − F_n)`, `ds/dn = (L/log 2)(1 − 8/x²)^{−1/2}`, and the Ward tangent's zero row sums.
+
+**What it teaches.** The level-exclusivity the chapter claims for 167 is real but rests on different numbers: the lepton levels' cavities are 85, 84, 115. The Ollivier picture of "asymptotic freedom as curvature erasure" came from reading non-edges as flat; on the actual `T₃` graph the curvature is mostly negative and small, and it turns positive only at `q = 7`.
+
+**Triviality.** The factorisations and counts are finite computations on the tree's matrices and curve; the content is that they are the chapter's objects, exactly, with the certificates making each curvature an optimum and not a numerical estimate.
+
+**Not here.** Kohnen's `g₆` (needs the ternary Gross lattices of the maximal orders of `B(167, ∞)`, which the tree lacks); the kernel of `B₃ → PSL₂(ℤ)` being the centre (needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`); the flip-orbit regrouping and the Hartnoll–Yang expansion.

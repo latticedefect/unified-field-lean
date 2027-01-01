@@ -12,16 +12,15 @@ After each item: **tree:** the built Lean that proves it (joined), **Tom:** his 
 
 ## Status (12-31)
 
-Of 293 items: **163 done** (built in `Vendor/Whole/Dec31/ThesisCh7/`, ported under Tom's names, or joined by name; 171
-`#print axioms`, all standard, build of `Vendor.Whole.Dec31.ThesisCh7.Axioms` passed), **14 corrections to the chapter**
+Of 293 items: **169 done** (built in `Vendor/Whole/Dec31/ThesisCh7/`, ported under Tom's names, or joined by name; 207
+`#print axioms`, all standard, build of `Vendor.Whole.Dec31.ThesisCh7.Axioms` passed; joins §700, §714), **17 corrections to the chapter**
 (most built as theorems), about **25 [L]/[D] still missing** (the found-table's "missing" and "in part" rows), the rest [out].
 
-Missing, by what they need: the point counts `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370` (65, 146; a Legendre-sum count, not
-a 122k-pair enumeration); `N_B6 − 11` at the lepton levels (41) and the compression ladder at `q ≥ 5` (214), both single
-`decide`s on tree matrices; the orbit-b factors at 197, 263, 349 (72); Kohnen's `g₆` (71); Ollivier curvature (228, 276);
-`ℤ[φ]` a PID (108); `B₃/Z ≅ PSL₂(ℤ)` (57); the calculus of the lepton potential (124, 137, 150), the flip-orbit regrouping
-(130), the Hartnoll–Yang expansion (141), the Ward tangent's row sums (138), the era-cylinder limit (142), the `log`/`1/q`
-forms of the g-2 stationarity (175), `σ₂^(b) = 38` (55), `tW(t) = −1/167` (245).
+Second pass (12-31, Tom: "work on those please"): built 41 (a fix), 65, 72, 108, 124, 137, 138, 146, 150, 214, 228 and 276
+(fixes), 57 in part. Still missing: Kohnen's `g₆` (71; needs the ternary Gross lattices of the maximal orders of
+`B(167, ∞)`), the kernel of `B₃ → PSL₂(ℤ)` (57; needs the presentation `ℤ/2 ∗ ℤ/3`), the flip-orbit regrouping and the
+Hartnoll–Yang expansion (130, 141), the era-cylinder limit (142), the `log`/`1/q` forms of the g-2 stationarity (175),
+`σ₂^(b) = 38` (55), `tW(t) = −1/167` (245).
 
 ## §7.0 The question
 
@@ -204,7 +203,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 122. [done] [L] The lepton equation n* = F(n*), F(n) = b + δ + c[Z_p(x) − H], Z_p(x) = Tr[x(xI − B)⁻¹], x = φⁿ: muon p = 263, b = 144/13, c = 3/13, digits [0, −1, −22, 35, 9, −85, −53, 116]; tau p = 349, b = 305/18, c = 33/46, digits [0, −21, −34, −49, 89, −103, −116, 86]; δ = Σ_{k=0}^7 d_k/240^{k+1}. The digits are the f-arrays of item 45 plus a·x(1 + x)^k (muon a = −1, k = 0; tau a = −37, k = 2), sums −1 and −148.
 123. [done] [L] Z_p − H = Σ_a λ_a/(x − λ_a) = −u ∂_u log P(u), P(u) = det(I − uB), u = 1/x.
-124. [D] V(n) = ½(n − b − δ)² − (c/log φ) log P(φ^{−n}) has V′(n) = n − F(n); F_n = −c log φ · x Σ_a λ_a/(x − λ_a)², V″ = 1 − F_n; the iteration n ↦ F(n) is the unit gradient step n ↦ n − V′(n).
+124. [done] [D] V(n) = ½(n − b − δ)² − (c/log φ) log P(φ^{−n}) has V′(n) = n − F(n); F_n = −c log φ · x Σ_a λ_a/(x − λ_a)², V″ = 1 − F_n; the iteration n ↦ F(n) is the unit gradient step n ↦ n − V′(n).
 125. [done] [L] On the lepton domain u < 1/3 every factor 1 − uλ_a is positive (|λ_a| ≤ 3); at u = 1 the Ward factor 1 − 3u = −2 and det(I − B₂(197)) = −24 < 0.
 126. [out] n*_μ = 11.07952565046654, n*_τ = 16.94470160162334, the masses 105.6583755, 1776.86 MeV, F_n, the interval-arithmetic contraction on b ± 0.01. Computation conditional on the inputs; speculative.
 127. [done] [L] x = t⁻¹ + 2t, u = t/(1 + 2t²): 1 − uλ = (1 − λt + 2t²)/(1 + 2t²), so det(I − uB) = det(I − tB + 2t²I)/(1 + 2t²)^H; the Eisenstein factor 1 − 3t + 2t² = (1 − t)(1 − 2t); with λ = 2√2 cos θ and r = √2 t, 1 − λt + 2t² = 1 − 2r cos θ + r².
@@ -217,8 +216,8 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 134. [done] [L] At level 197: det(I − B₂(197)) = −24 = −2Z_A, P′(1) = −4 = −σ₁, Z₁₉₇(1) − H(197) = −1/6 = −1/Z_B.
 135. [done] [L] At 167: cp′(1)/cp(1) = −½ + 3 − 54/47 = 127/94 (Eisenstein, Q_a′(1)/Q_a(1) = 3, Q_b′(1)/Q_b(1) = −54/47).
 136. [out] The unit-fraction census (only 23 and 197 among 63 primes). Census.
-137. [D] The Ricci response: dn*/dρ = c x Tr(R Ṫ R)/(1 − F_n), R = (xI − T)⁻¹; per phase ∂n*/∂θ_a = −2√2 c x sin θ_a/((x − λ_a)²(1 − F_n)). The numbers are [out].
-138. [L] The Ward-normalised Ollivier–Ricci tangent Ṫ_ij = B_ij[Σ_k P_ik κ_ik − κ_ij], P = B/3, has zero row sums on a 3-regular B, so the constant mode at 3 is kept; it differs from the flow's tangent by diag(local_i − κ̄_w)B.
+137. [done] [D] The Ricci response: dn*/dρ = c x Tr(R Ṫ R)/(1 − F_n), R = (xI − T)⁻¹; per phase ∂n*/∂θ_a = −2√2 c x sin θ_a/((x − λ_a)²(1 − F_n)). The numbers are [out].
+138. [done] [L] The Ward-normalised Ollivier–Ricci tangent Ṫ_ij = B_ij[Σ_k P_ik κ_ik − κ_ij], P = B/3, has zero row sums on a 3-regular B, so the constant mode at 3 is kept; it differs from the flow's tangent by diag(local_i − κ̄_w)B.
 139. [L] 1 − 3u = (1 − t)(1 − 2t)/(1 + 2t²) identically; det(I − φ^{−n}B₂(p)) = (1 + 2t²)^{−H}/Z₂^{(p)}(s) with Z₂^{(p)}(s) = [(1 − t)(1 − 2t)∏_f(1 − a_f(2)t + 2t²)]⁻¹, so V(n) = ½(n − b − δ)² + (c/log φ)[H log(1 + 2t²) + log Z₂^{(p)}(s)]. Values [out].
 140. [done] [L] The Wilson-fermion form I − uB = (1 − 3u)I + u(3I − B), critical hopping 1/3.
 141. [L] The Hartnoll–Yang average: (1/H_c) Σ_cusp log(1 − λ_a t + 2t²) + ½ log(1 − t²) = −(tr B − 3)t/H_c + t²[3/2 − (tr B² − 9)/(2H_c)] + O(t³); at 167 (H_c = 14, tr B = 4, tr B² = 50) the t² coefficient is 1/28 (checked here); tr B₂(349) = 3.
@@ -233,7 +232,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 148. [done] [L] n_e = 107 three ways: 12·9 − 1 = 144 − 37 = 2F₁₀ − F₄ = 110 − 3; 107 is prime.
 149. [out] n_μ − n_e ≈ 11, n_τ − n_μ ≈ 6. Approximate.
-150. [L] In the temperature coordinate 2^s = (x + √(x² − 8))/2, so with x = φⁿ, ds/dn = (log φ/log 2)(1 − 8/x²)^{−1/2}; the gas's correction to s is log₂[(x* + √(x*² − 8))/(x_b + √(x_b² − 8))]. The numbers (1.807 × 10⁻³, 1.785 × 10⁻⁴, 9.357 × 10⁻⁵) are [out].
+150. [done] [L] In the temperature coordinate 2^s = (x + √(x² − 8))/2, so with x = φⁿ, ds/dn = (log φ/log 2)(1 − 8/x²)^{−1/2}; the gas's correction to s is log₂[(x* + √(x*² − 8))/(x_b + √(x_b² − 8))]. The numbers (1.807 × 10⁻³, 1.785 × 10⁻⁴, 9.357 × 10⁻⁵) are [out].
 
 ## §7.3.3 The saturation cap
 
@@ -342,7 +341,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 ## §7.7.1d The compression ladder
 
-214. [L] The edge census of T_q(167) on the colouring: in-plane 0, 10, 18, 14, 24, 50 and between-plane 32, 26, 38, 64, 92, 80 at q = 2, 3, 5, 7, 11, 13; M₁ trace 1, 15, 24, 25, 34, 64; M₁ det 264, −48, −420, −408, −1101, 1840.
+214. [done] [L] The edge census of T_q(167) on the colouring: in-plane 0, 10, 18, 14, 24, 50 and between-plane 32, 26, 38, 64, 92, 80 at q = 2, 3, 5, 7, 11, 13; M₁ trace 1, 15, 24, 25, 34, 64; M₁ det 264, −48, −420, −408, −1101, 1840.
 215. [out] The compression ladder as the quark mass hierarchy (strange at q = 3, charm at 5, bottom at 7, top at 11); in/between ratios; "each heavier quark is more gravitationally compressed". Identification.
 216. [done] [L] At every Hecke place q: u = t/(1 + qt²), x = 1/t + qt, t = q^{−s}: 1 − uλ = (1 − λt + qt²)/(1 + qt²), x = q^s + q^{1−s}, minimum 2√q at s = ½, x = q + 1 at s = 1.
 217. [L] The photon's x = 3 is inside the Deligne disc of q = 3 (3 < 2√3), the gluon's x = 4 outside that of q = 2 (4 > 2√2). The values s = ½ + 0.4766i, 1.7716 are [out].
@@ -362,7 +361,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 226. [done] [fix] The gap column is headed (√q − 1)², with values 0.361, 0.635, 1.793, 3.194; (√q − 1)² is 0.172, 0.536, 1.528, 2.708 at q = 2, 3, 5, 7. The printed numbers are presumably the actual gaps (q + 1) − λ₂(T_q(167)); the formula label is wrong (see item 179).
 227. [out] The heat-kernel entropies (2.00, 1.25, … bits), ΔS ≈ −0.74 bits at t ≈ 2, the transition probabilities from vertex 6. Computation.
-228. [L] The Ollivier–Ricci curvatures on B₂(167) and B₃(167): (1,2), (1,3): −2/3 → 0; (6,7): −1/3 → 0; (7,8): 1/3 → 0; (4,5): 0 → 0; (9,10): −2/3 → −3/4. **missing** (needs the Ollivier curvature, optimal transport; chapter 4 item 98).
+228. [done] [L] The Ollivier–Ricci curvatures on B₂(167) and B₃(167): (1,2), (1,3): −2/3 → 0; (6,7): −1/3 → 0; (7,8): 1/3 → 0; (4,5): 0 → 0; (9,10): −2/3 → −3/4. **missing** (needs the Ollivier curvature, optimal transport; chapter 4 item 98).
 229. [done] [L] −1/((q₁ + 1)(q₂ + 1)) at 2 → 3, 3 → 5, 5 → 7, 7 → 11 is −1/12, −1/24, −1/48, −1/96, summing to −5/32; ζ(−1) = −1/12.
 230. [out] "Δκ(9, 10) = −1/12 is ζ(−1), the Casimir curvature"; the curvature-value table (−3/4 … 5/6) as Bekenstein, critical line, α_s/α; curvature as entropy density; the Münch W-entropy as the second law; per-level entropies 2 + 6 + 5 + 11 = 24. Identification.
 
@@ -458,7 +457,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 
 274. [done] [L] h_ss(p) at the cascade primes 23, 67, 107, 167 is 3, 6, 10, 15, the triangular numbers T₂…T₅ (steps 3, 4, 5).
 275. [out] r₀ = 1/√p, √(167/23) = 2.695 ≈ φ² (2.7%), the BPT radii as quark depths (log_φ 4 = 2.881, log_φ 9 = 4.566), the spiral table, φ^{23.5} ≈ m_t/m_u; the chapter's own correction that the ISCO does not define a plunging regime. Speculative.
-276. [L] Mean Ollivier–Ricci curvature of T_q(167): −0.175, −0.750, 0.233, 0.313 at q = 2, 3, 5, 7. **missing** (Ollivier). [fix?] §7.7.1f has most edges flat at q = 3 (κ(B₃) = 0 on five of six listed edges, "the transition flattens the curvature"), which does not sit with a mean of −0.750 at q = 3; one of the two tables is wrong or the six edges are unrepresentative. To decide with the computation.
+276. [done] [L] Mean Ollivier–Ricci curvature of T_q(167): −0.175, −0.750, 0.233, 0.313 at q = 2, 3, 5, 7. **missing** (Ollivier). [fix?] §7.7.1f has most edges flat at q = 3 (κ(B₃) = 0 on five of six listed edges, "the transition flattens the curvature"), which does not sit with a mean of −0.750 at q = 3; one of the two tables is wrong or the six edges are unrepresentative. To decide with the computation.
 277. [out] The entropy-cost ladder (−0.74, −0.83, −0.39, −0.04 bits). Computation.
 
 ## §7.7.2 The light quarks
@@ -521,19 +520,19 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 35 | — | `Backbones.pentagonal` | built |
 | 36, 49, 152, 183, 274, 287 | `LeptonPhiDepth`, genus (ch5 ports) | `Backbones.genera_and_counts` on `Brandt.genusX0`, `supersingularCount` | joined |
 | 37 → 91 | — | `Particles.alpha_re_gi` (`Re g_α(i) = −145`) | fix, built |
-| 41 | — | — | missing (one `decide` of `heckePowM 2 (Bm c…) 6` at 197, 263, 349) |
+| 41 | — | `ThesisCh7.Levels.nb6_levels` (`Tr T₆₄ = 85, 84, 115`, so `N_B6 − 11 = 74, 73, 104`) | fix, built |
 | 42 | `Chapter6.D4_167_eq_roots_E8` | `ThesisCh6.FrameworkAlpha.D4_167_eq_roots_E8` | joined |
 | 44–46, 51, 53–54, 61–62, 76, 79–80, 84, 86–88, 90, 122, 173 | `HadronBackboneGaps.*` (sage) | `ThesisCh7.Particles.*` (every vector `A c` decided on `cornerA`) | built |
 | 48, 89, 159 | — | `Backbones.lucas_fib`, `subtracted_primes` | built |
 | 49 (σ₂(197)) | — | `Particles.sigma2_197` on `HeckeTable.tower_walks` | joined |
 | 55 | — | — | missing (38 = 50 − 9 − 3, not stated) |
-| 57 | — | — | missing (B₃/Z ≅ PSL₂(ℤ); chapter 4 item 96 too) |
-| 65, 146 | — | `CoxeterFrobenius.numPoints` (the count function) | missing (238 at 263, 370 at 349: kernel count of 69k/122k pairs, not run) |
+| 57 | — | `ThesisCh7.Braid.{braid_square, braid_central, toSL2, toSL2_surjective, centre_image}` (Mathlib `SL2Z_generators`) | in part (surjection `B₃ → SL₂(ℤ)` with `(σ₁σ₂)³ ↦ −1` built; kernel = centre needs `PSL₂(ℤ) = ℤ/2 ∗ ℤ/3`, not in Mathlib) |
+| 65, 146 | — | `ThesisCh7.Points.{points_263, points_349, traces}` on `CoxeterFrobenius.numPoints` (kernel count, 825 s) | built |
 | 255 | — | `CoxeterFrobenius.trace_59_vendored` (`a₅₉ = 0`) | joined |
 | 67, 69, 77 | `HadronSpectrum.*` (sage) | `RH.Thesis.Framework.Brandt.HadronSpectrum.*` | port |
 | 70, 114 | — | `ThesisCh7.Spectral.heegner_symbols` on `CMCorners.legendre167_eq` | built |
-| 71 | — | — | missing (no Kohnen form in the tree) |
-| 72 | — | `Backbones.orbit_b_values` (167 only) | in part (the orbit-b factor at 197, 263, 349 is not in the tree) |
+| 71 | — | — | missing (needs the ternary Gross lattices of the maximal orders of `B(167, ∞)`, not in the tree) |
+| 72 | — | `ThesisCh7.Levels.{factorisations, reflection_table}` on `Signatures.charpoly_197/263/349` | built |
 | 75, 271 | — | `ThesisCh5.DiracKernel.ker_dE`, `ThesisCh4.eigenvalue_bound` | joined |
 | 82 | `ElectroweakBosons.higgs_base_conversion` | `Backbones.za_from_roots` | built + port |
 | 93–95 | — | `Spectral.golden_remainders`, `rem_of_aeval`, `remainder_norms` | built |
@@ -541,13 +540,14 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 98, 145, 148, 151, 154 | `LeptonPhiDepth.*` (ch5 ports) | `Backbones.lepton_integers` | joined + built |
 | 101, 109, 110 | — | `Golden.gram_shape`, `trace_form_gram` | built |
 | 103, 105, 111 | — | `Golden.full_height_below`, `abs_one`, `product_second_derivative` | built |
-| 108 | — | — | missing (ℤ[φ] a PID) |
+| 108 | — | `ThesisCh7.GoldenPID.isPrincipalIdealRing` (Mathlib `QuadraticAlgebra ℤ 1 1`, norm-Euclidean) | built |
 | 119, 144 | — | `Golden.height_cosh` | built |
 | 120, 123, 127–129, 131–132, 139–140, 216 | — | `Golden.twist`, `resolvent_mode`, `partition_mode`, `change_of_variables`, `occupation`, `occupation_form`, `temperature`, `critical_line`, `electron_anchor_cos` | built (128 = chapter 6 item 12) |
-| 124, 130, 137, 141, 150 | — | — | missing (V′ = n − F, the flip-orbit regrouping, the Ricci response, the Hartnoll–Yang expansion, ds/dn) |
+| 124, 137, 150 | — | `ThesisCh7.Potential.{potential_deriv, F_deriv, mode_deriv, phase_deriv, implicit_step, s_deriv, s_deriv_form}` | built |
+| 130, 141 | — | — | missing (the flip-orbit regrouping and the Hartnoll–Yang expansion, series manipulations) |
 | 125, 134 | — | `Spectral.electron_anchor` (det(I − B₂(197)) = −24, P′(1) = −4, −1/6) | built |
 | 135, 291 | — | `Backbones.log_derivative_at_one` (127/94) | built |
-| 138 | — | — | missing (row sums of the Ward tangent; general, short) |
+| 138 | — | `ThesisCh7.Potential.ward_tangent_rows` | built |
 | 142, 143 | — | `Golden.gauss_fixed`, `fib_matrix`, `automorphy`, `mobius_jacobian` | built (the cylinder limit φ³/5 missing) |
 | 155 | — | `Thesis.Ramanujan167.ihara_root_on_circle_vendored` | joined |
 | 156, 257 | `color_time_cos_sq_two_thirds` | `ThesisCh4.SmallItems.diag_cos_sq`, `diag_sum`; Dec30 `TopPair.colour_time_two_thirds` | joined |
@@ -568,11 +568,11 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 210, 211 | — | `QuarkDynkin.baryon_circuit`; `Golden.baryon_roots`, `baryon_ratio_not_sqrt_pi` | fix, joined + built |
 | 212 | — | `ThesisCh4.core_det` (21), `CharPoly.krein_signature` (8⁺, 7⁻), `core_charpoly` | joined (core signature (6, 6) not stated) |
 | 213 | — | — | out (3¹² colourings) |
-| 214 | — | `Spectral.plane_matrix` (q = 2), `strong_planes` (q = 3) | in part (q = 5, 7, 11, 13 missing; the matrices are `HeckeLadder.B5 … B13`) |
+| 214 | — | `Spectral.plane_matrix`, `strong_planes`; `Levels.compression_ladder`, `compression_numbers` (q = 5, 7, 11, 13) | built |
 | 218–221, 223 | — | `Spectral.transition_traces`, `strong_planes` | built |
 | 222 | — | `Spectral.transition_planes` | fix, built |
 | 224 | — | `Spectral.transition_golden`, `two_phi_sub_one` on `GoldenAngles.golden_values` | built |
-| 228, 276 | — | — | missing (Ollivier curvature) |
+| 228, 276 | — | `ThesisCh7.Ollivier.{certified, means, chapter_edges}` (112 integer plan + dual certificates, Bellman metric, `bellman_unique`, `dual_bound`) | fix, built |
 | 229 | — | `Golden.zeta_neg_one` (Mathlib Bernoulli) | built |
 | 231, 233, 247, 249 | — | `Golden.misc` | built |
 | 235, 251, 253–254, 258, 260, 263 | — | `Backbones.misc` (Tr B₇² = 192 from `HeckeTable.hecke_traces`) | built |
@@ -591,7 +591,7 @@ under his name there; "joined" = the tree had it. Tom's files: `Framework/Brandt
 | 286 | `QuarkSector.leptoquark_count`, `leptoquark_gram` | `ThesisCh7.Roots.leptoquark_count_gram` on `e8RootsDbl` | built + port |
 | [out] | 1, 3, 4, 9, 15, 16, 19–21, 25–26, 28, 31, 34, 38–39, 43, 50, 52, 56, 58, 60, 66, 68, 73, 78, 81, 83, 85, 92, 97, 99–100, 106–107, 112–113, 116–118, 121, 126, 133, 136, 147, 149, 153, 158, 162, 164, 166–168, 170, 174, 177–178, 182, 184, 193, 196, 200, 202, 204–205, 215, 225, 227, 230, 232, 234, 238, 242, 244, 248, 250, 252, 256, 262, 266, 268–269, 272–273, 275, 277, 281–282, 284–285, 288, 290, 292–293 | Tom's numerology arithmetic where it exists | no Lean |
 
-**The chapter's corrections** (each built as a theorem or checked against the tree): 91 (`Re g_α(i) = −145`), 179/226/270
+**The chapter's corrections** (each built as a theorem or checked against the tree): 41 (`N_B6` at the lepton levels is `85, 84, 115`, not `110, 96, 132`), 228 (at `q = 3` the listed pairs are not edges of the `T₃` graph; no flattening), 276 (the mean curvatures are `−10/57, −1/32, −1/45, 1/6`, the sign flips between 5 and 7), 91 (`Re g_α(i) = −145`), 179/226/270
 (`(√q − 1)²` is the floor, not the printed gaps), 197 (the loop at 14), 199 (the plane matrix needs the loop for `11, −4, −6`),
 203 (the plane eigenvalues lie outside the band), 209 (`(2cos π/7)²`, not `φ² + φ⁻²`), 211 (`(1 + √13)/2`; the ratio is not
 `√π`), 222 (blue's in-plane `Δ` carries a `1`), 237 (`2cos π/7` is not a square root of an integer), 241 (phases close at

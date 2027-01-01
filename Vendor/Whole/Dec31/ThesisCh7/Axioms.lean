@@ -3,6 +3,12 @@ import Vendor.Whole.Dec31.ThesisCh7.Backbones
 import Vendor.Whole.Dec31.ThesisCh7.Spectral
 import Vendor.Whole.Dec31.ThesisCh7.Golden
 import Vendor.Whole.Dec31.ThesisCh7.Roots
+import Vendor.Whole.Dec31.ThesisCh7.Levels
+import Vendor.Whole.Dec31.ThesisCh7.Points
+import Vendor.Whole.Dec31.ThesisCh7.Potential
+import Vendor.Whole.Dec31.ThesisCh7.Braid
+import Vendor.Whole.Dec31.ThesisCh7.GoldenPID
+import Vendor.Whole.Dec31.ThesisCh7.Ollivier
 
 /-! # Axiom check for `Vendor/Whole/Dec31/ThesisCh7` (thesis chapter 7, September text; the mass readings are speculative)
 
@@ -188,3 +194,51 @@ Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sou
 -- Roots.lean
 #print axioms RH.ThesisCh7.Roots.bridge_formula
 #print axioms RH.ThesisCh7.Roots.leptoquark_count_gram
+
+-- Levels.lean
+#print axioms RH.ThesisCh7.Levels.nb6_levels
+#print axioms RH.ThesisCh7.Levels.factorisations
+#print axioms RH.ThesisCh7.Levels.reflection_table
+#print axioms RH.ThesisCh7.Levels.compression_ladder
+#print axioms RH.ThesisCh7.Levels.compression_numbers
+
+-- Points.lean
+#print axioms RH.ThesisCh7.Points.points_263
+#print axioms RH.ThesisCh7.Points.points_349
+#print axioms RH.ThesisCh7.Points.traces
+
+-- Potential.lean
+#print axioms RH.ThesisCh7.Potential.x_pos
+#print axioms RH.ThesisCh7.Potential.log_term_deriv
+#print axioms RH.ThesisCh7.Potential.potential_deriv
+#print axioms RH.ThesisCh7.Potential.mode_deriv
+#print axioms RH.ThesisCh7.Potential.F_deriv
+#print axioms RH.ThesisCh7.Potential.phase_deriv
+#print axioms RH.ThesisCh7.Potential.implicit_step
+#print axioms RH.ThesisCh7.Potential.ward_tangent_rows
+#print axioms RH.ThesisCh7.Potential.s_deriv
+#print axioms RH.ThesisCh7.Potential.s_deriv_form
+
+-- Braid.lean
+#print axioms RH.ThesisCh7.Braid.braid_square
+#print axioms RH.ThesisCh7.Braid.braid_central
+#print axioms RH.ThesisCh7.Braid.images_braid
+#print axioms RH.ThesisCh7.Braid.images_S
+#print axioms RH.ThesisCh7.Braid.toSL2_surjective
+#print axioms RH.ThesisCh7.Braid.centre_image
+#print axioms RH.ThesisCh7.Braid.B3_braid
+
+-- GoldenPID.lean
+#print axioms RH.ThesisCh7.GoldenPID.norm_apply
+#print axioms RH.ThesisCh7.GoldenPID.norm_eq_zero
+#print axioms RH.ThesisCh7.GoldenPID.round_bound
+#print axioms RH.ThesisCh7.GoldenPID.exists_small_remainder
+#print axioms RH.ThesisCh7.GoldenPID.isPrincipalIdealRing
+
+-- Ollivier.lean
+#print axioms RH.ThesisCh7.Ollivier.bellman_unique
+#print axioms RH.ThesisCh7.Ollivier.dual_bound
+#print axioms RH.ThesisCh7.Ollivier.good_spec
+#print axioms RH.ThesisCh7.Ollivier.certified
+#print axioms RH.ThesisCh7.Ollivier.means
+#print axioms RH.ThesisCh7.Ollivier.chapter_edges
