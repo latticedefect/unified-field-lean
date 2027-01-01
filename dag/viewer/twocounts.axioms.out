@@ -1,0 +1,24 @@
+-- module Vendor/Whole/Dec29/DeuringCount/PZCore.lean ce3c2ba431886cf0
+-- module Vendor/Whole/Jan01/EichlerTrace/Assembly.lean 13ce391a5aefde85
+-- module Vendor/Whole/Jan01/EichlerTrace/PartA.lean c0f70095ffb49a2b
+-- module Vendor/Whole/Jan01/EichlerTrace/PartB.lean 23a048c6376abfa3
+-- module Vendor/Whole/Jan01/EichlerTrace/PartC.lean 9b31db53b9552641
+-- module Vendor/Whole/Jan01/EichlerTrace/PartD2.lean 85e955ba272f8ae8
+-- module Vendor/Whole/Jan01/EichlerTrace/PartD3s.lean 339f0f674dbf79e2
+-- module Vendor/Whole/Jan01/EichlerTrace/PartD4.lean d67105869f3cb759
+-- module Vendor/Whole/Jan01/EichlerTrace/PartE.lean 16eb4f30ba5e60bc
+'RH.EichlerTrace.brandt_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.eichler_trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.sum_trace_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.sum_condEmbeddingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.card_classSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.brandt_trace_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.heckeKernel_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.normCount_eq_sum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.card_classGroup_quadOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.hurwitzP_eq_sum_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.D3.false_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.card_doubleCoset_ramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTrace.mass_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeuringCount.khPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 27871 MB, largest Lean process 8261 MB, 19 s compiling, done

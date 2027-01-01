@@ -114,9 +114,9 @@ BODY = r'''
     <a href="thesis6.html"><i>6</i><b>Why 137?</b><span>The strength of light, out of one table of fifteen rows, and right to nine figures.</span></a>
     <a href="chapter7.html"><i>7</i><b>What makes things heavy?</b><span>Light comes back as it was. Mass is what does not. And a test for luck.</span></a>
     <a href="chapter8.html"><i>8</i><b>Why these forces?</b><span>Hold one of seven directions still, and what is left is the strong force.</span></a>
-    <a href="thesis9.html"><i>9</i><b>How strong is strong?</b><span>The floor under all the nets, and a black hole that has the same one.</span></a>
+    <a href="chapter9.html"><i>9</i><b>How strong is strong?</b><span>The floor under all the nets, and a black hole that has the same one.</span></a>
     <a href="chapter10.html"><i>10</i><b>Where does the line on the mug come from?</b><span>All of particle physics in one line, and how much of it a crystal writes by itself.</span></a>
-    <a href="thesis11.html"><i>11</i><b>What happens when you look?</b><span>A measurement is a flip, and a flip is what swaps the two answers.</span></a>
+    <a href="chapter11.html"><i>11</i><b>What happens when you look?</b><span>Asking one question flips the answers to another, and nobody keeps count.</span></a>
     <a href="thesis12.html"><i>12</i><b>What is gravity?</b><span>The cell is soft to a twist and stiff to a squeeze, and a universe can turn back.</span></a>
   </div>
   <p class="big">One number to take away. The strength of light is measured as one part in 137.035999. From the table of this net comes 137.035999083999997850… ({{alpha_from_network}}). Every step from the table to that number is proved. Why its parts stand where they do is not known yet.</p>

@@ -1,0 +1,26 @@
+-- module Vendor/Whole/Dec31/PrimePlaquette/PrimePlaquette.lean 4ff82ed8fc1d428c
+-- module Vendor/Whole/Jan01/ClosedSums/Closed.lean 3e35d3810a5ae23c
+-- module Vendor/Whole/Jan01/ClosedSums/Colour.lean b1b77524ae5f0691
+-- module Vendor/Whole/Jan01/ClosedSums/Momentum.lean fb925d9b184b7a90
+-- module Vendor/Whole/Jan01/SphereWaves/EulerLight.lean 1fb85fc14eb998a0
+-- module Vendor/Whole/Jan01/SphereWaves/LightGraviton.lean 0f647a15d7a5a8d8
+-- module Vendor/Whole/Jan01/SphereWaves/SpinCount.lean 10c85a5325040eb8
+'RH.SphereWaves.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClosedSums.field_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClosedSums.no_lone_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClosedSums.momentum_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClosedSums.su_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.spin_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.spin_count_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.light_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.graviton_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.ripple_graviton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.graviton_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.hasSum_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.charge_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.euler_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.critical_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.kelvin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.pole_is_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25956 MB, largest Lean process 10414 MB, 32 s compiling, done

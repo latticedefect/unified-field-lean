@@ -1,0 +1,9 @@
+-- module Vendor/Whole/Dec31/ThesisCh9/CompositeBound.lean 7ce303556abfe524
+-- module Vendor/Whole/Dec31/ThesisCh9/Graphs.lean 4b5e23f381820bb8
+'RH.ThesisCh9Sept.CompositeBound.prime_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.composite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.bounds_are_divisor_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.eigen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.CompositeBound.photon_above_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t28_sq_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 30622 MB, largest Lean process 10453 MB, 23 s compiling, done

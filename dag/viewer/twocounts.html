@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can you count a walk without walking it?</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>How can you count a walk without walking it?</h1>
+  <nav class="sec"><a href="#ask-s">The question</a><a href="#race-s">Two ways to count</a><a href="#ball-s">Where it stops</a><a href="#book-s">What is in the table</a><a href="#row-s">Yes or no</a><a href="#far-s">Too big to walk</a><a href="#end-s">Where this stands</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="story.html">The whole story</a><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Nine questions</strong><a href="thesis4.html">4. What is space made of?</a><a href="chapter5.html">5. Why does anything move?</a><a href="thesis6.html">6. Why 137?</a><a href="chapter7.html">7. What makes things heavy?</a><a href="chapter8.html">8. Why these forces?</a><a href="chapter9.html">9. How strong is strong?</a><a href="chapter10.html">10. Where does the line on the mug come from?</a><a href="chapter11.html">11. What happens when you look?</a><a href="thesis12.html">12. What is gravity?</a></div><div><strong>Numbers</strong><a href="themap.html">The map between two geometries</a><a href="integers.html">Meet the integers</a><a href="surfacewave.html">The wave on the modular surface</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="turntable.html">Every L-function on one turntable</a><a href="balance.html">The balance that never goes negative</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="shtuka.html">The shtuka over ℚ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="tau.html">Ramanujan’s τ</a><a href="density.html">Density functionals</a><a href="hodge.html">Hodge classes</a><a href="stir.html">Numbers that stir</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="collatz.html">The Collatz map</a></div><div><strong>Gravity</strong><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="einsteinlaw.html">Could gravity have been different?</a><a href="universelight.html">The light a universe needs</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="relabel.html">Forget the axes</a><a href="onepast.html">Two universes, one past</a><a href="lastlight.html">The last light of a black hole</a><a href="carter.html">Carter’s constant</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="roundspace.html">What does a closed universe sound like?</a><a href="limits.html">Where the equations give out</a><a href="flip.html">The flip and the two hands of light</a><a href="flux.html">The flux and the golden ladder</a><a href="heat.html">Time fixes heat</a><a href="timearrow.html">Why does time only go one way?</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="turok.html">Boyle and Turok</a><a href="tunnel.html">How do you get through a wall?</a><a href="penrose.html">Penrose</a></div><div><strong>The forces</strong><a href="yangmills.html">The Yang–Mills gap</a><a href="plaquette.html">A prime is a plaquette</a><a href="thirds.html">Why do quarks have a third of a charge?</a><a href="strings.html">Strings and M-theory</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a></div><div><strong>The chapters in full</strong><a href="runaway.html">Fifteen prisoners and a runaway</a><a href="quarks.html">The quarks of chapter 7</a><a href="thesis5.html">Chapter 5 in full: the Brandt Hamiltonian</a><a href="thesis7.html">Chapter 7 in full: the mass spectrum</a><a href="thesis8.html">Chapter 8 in full: the gauge group</a><a href="thesis9.html">Chapter 9 in full: the strong force, Yang–Mills and QED</a><a href="thesis10.html">Chapter 10 in full: the Lagrangian</a><a href="thesis11.html">Chapter 11 in full: quantum mechanics from the flip</a><a href="chain.html">The derivation chain, in Lean</a><a href="icosian.html">The icosians and ABC stacking</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Numbers</p><p><span class="vk vk-now">Current</span>Eichler’s trace formula as one story. <b>Proved:</b> at every prime from 5 on, the steps of prime size that come home number Σ H(4ℓ − s²) over s² ≤ 4ℓ, and they match slice by slice. <b>Long known:</b> Eichler, Gross. Live: race the walk against the table, slice the ball, twist a grid, switch the rows, type a prime.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px}
+.num{font-family:var(--mono);font-size:clamp(17px,2.6vw,26px);text-align:center;margin:12px 0} .say{font-size:15.5px;min-height:3.1em;margin-bottom:14px} .stage{margin-bottom:4px} .stage>.chart{min-width:0} .stage.even{grid-template-columns:1fr 1fr} @media (max-width:820px){.stage,.stage.even{grid-template-columns:minmax(0,1fr)}}
+.pk{display:flex;flex-flow:row wrap;gap:8px 14px;align-items:center;margin:12px 0} .pk .sz{display:inline-flex;gap:6px;align-items:center} .pk .sz button{min-width:34px;padding:6px 8px} .pk input[type=range]{width:min(300px,46vw)} .tap{cursor:pointer;touch-action:manipulation} .grab{cursor:grab;touch-action:none}
+table.look{display:table;border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums} table.look th{font-weight:500;color:var(--muted);font-size:13px;text-align:right;padding:2px 8px 6px;vertical-align:bottom} table.look td{text-align:right;padding:5px 8px;border-top:1px solid var(--line);font-size:16px} table.look tr>:first-child{text-align:left;padding-left:0} table.look tr>:last-child{padding-right:0} table.look tr.wait td,table.look tr.wait.off td:nth-child(3){opacity:.18} table.look tr.off td:nth-child(3){text-decoration:line-through;color:var(--muted)}
+.big span.mono{font-family:var(--sans);font-size:1em;white-space:nowrap} .tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0} .tot div{border-top:3px solid var(--line);padding-top:8px} .tot b{display:block;font-size:44px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums} .tot span{color:var(--muted);font-size:13.5px} .tot .w{border-color:var(--s2)} .tot .l{border-color:var(--s1)}
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0} .ask input{font:20px var(--mono);width:min(260px,60vw);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)} .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0} .three .chart b{display:block;font:600 clamp(20px,3.4vw,34px)/1.2 var(--sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere} .three span{color:var(--muted);font-size:13.5px} @media (max-width:640px){.three{grid-template-columns:1fr}} canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style>
+<section id="ask-s">
+  <h2>How can you count a walk without walking it?</h2>
+  <p class="lead">You are in a strange town. Every house has three doors, and behind each door a road begins. Most roads lead to another house. A few wind about and come back to the house they left. How many of those are there in the whole town?</p>
+  <p class="big">You could walk all the roads and keep count. That works in any town. In some towns there is another way. You stay in your chair, open a table of numbers that was begun two hundred years ago, add up three or four of them, and you have the answer. The table does not mention your town.</p>
+  <p class="big">The towns are the networks from <a href="story.html#net-s">the whole story</a>. There is one for every prime number <span class="mono">p</span>. Its houses are curves, and its roads are the steps of one size that lead from curve to curve. This page is about the steps that lead home.</p>
+</section>
+
+<section id="race-s">
+  <p class="step">One. Two ways to count</p>
+  <h2>Walk it, or look it up</h2>
+  <p class="big">On the left somebody goes from house to house and tries every road. A road that comes back is drawn as a petal. On the right somebody sits with the table. Choose a town and the size of a step, and watch them both.</p>
+  <div class="pk"></div>
+  <div class="stage"><div class="chart"><h4>Walking</h4><div class="cap" id="r-cap"></div><canvas id="net" role="img" aria-label="the network of curves, with the steps that come home drawn as petals"></canvas></div>
+    <div class="chart"><h4>Looking it up</h4><div class="cap">For every whole <span class="mono">s</span> whose square is not more than <span class="mono" id="r-4l"></span></div><table class="look"><thead><tr><th>s</th><th id="r-hd"></th><th>in the table</th><th>taken</th></tr></thead><tbody id="r-tb"></tbody></table>
+      <div class="tot"><div class="w"><b id="r-w">0</b><span id="r-ws"></span></div><div class="l"><b id="r-l">0</b><span id="r-ls"></span></div></div></div></div>
+  <div class="ctl"><button id="r-go">Once more</button></div>
+  <p class="say" id="r-say"></p>
+  <p class="big">They always agree. For every prime from 5 on, and every size of step that is a prime, the number of steps that come home is the sum on the right (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">brandt_trace</a>). Martin Eichler found this in the 1950s. It can now be checked by machine, down to the last line.</p>
+  <p class="big">Look at what the chair needed. It used the size of the step. It used <span class="mono">p</span> only to cross out a row here and there. (Move the prime and you will see it. At 167, with steps of 2, all the rows stay.) Nobody told it how many houses there are, or how they are joined. So how does it know? Begin with the rows. Why these <span class="mono">s</span>, and why does the list stop?</p>
+</section>
+
+<section id="ball-s">
+  <p class="step">Two. Where it stops</p>
+  <h2>A step that comes home is a number</h2>
+  <p class="big">Steps that come home to the same curve can be done one after the other. They can also be added. So they behave like numbers, and they turn out to be numbers of the kind that Hamilton found in 1843. Each has four parts. One is an ordinary number, and the other three point along three directions in space. He called them quaternions.</p>
+  <p class="big">Two things about such a number matter here. Its size is the sum of the squares of its parts, and for a step of size <span class="mono" id="b-l1"></span> that is exactly <span class="mono" id="b-l2"></span>. So they all lie on a ball. And twice its ordinary part is always a whole number. Call it <span class="mono">s</span>. Here are all the steps that come home in the whole town. Drag the slice through the ball.</p>
+  <div class="pk"></div>
+  <div class="ctl"><label>slice at s = <input id="b-s" type="range" step="0.02" style="width:min(460px,56vw)"><span id="b-v" class="mono"></span></label></div>
+  <div class="stage"><div class="chart"><h4>The ball of steps</h4><div class="cap">The ordinary part runs from left to right. The other three directions are drawn as one circle</div><canvas id="ball" class="grab" role="img" aria-label="a ball cut by slices, with the returning steps as points on the slices"></canvas></div>
+    <div class="chart"><h4>What is left of the slice</h4><div class="cap">Four times the square of its radius</div><canvas id="left" role="img" aria-label="the size of the slice against s"></canvas></div></div>
+  <p class="say" id="b-say"></p>
+  <p class="big">The points sit only on whole slices, so the walk can be sorted by <span class="mono">s</span> (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartB.lean">normCount_eq_sum_trace</a>). Change the sign of such a number and it still leads home by the same road. So each road is there with both signs, which is why <span class="mono">s</span> and <span class="mono">−s</span> go together. A ball ends. The last slice is where <span class="mono">s²</span> reaches <span class="mono">4ℓ</span>, with <span class="mono">ℓ</span> for the size of the step, and past that there is nothing to sort. It is the line on the dial in <a href="story.html#dial-s">the story</a>, where the two answers of <span class="mono">x² − λx + q = 0</span> part company. Every step that comes home solves an equation like that, with <span class="mono">s</span> in the place of <span class="mono">λ</span>, and it can never be past the line.</p>
+  <p class="big">And now you know which number the chair looks up. It is what is left of the slice, <span class="mono">4ℓ − s²</span>. What does the table say about it?</p>
+</section>
+
+<section id="book-s">
+  <p class="step">Three. What is in the table</p>
+  <h2>Grids that survive a twist</h2>
+  <p class="big">Take a grid of points in the plane. Turn it about one of its points, and stretch it. Nearly always the new points fall between the old ones. But if the turn and the stretch are right for the grid, every new point falls on an old one, and the grid has come back inside itself.</p>
+  <p class="big">A slice gives a turn and a stretch. Take the equation <span class="mono">x² − sx + ℓ = 0</span>. Past the line its answers would be ordinary numbers. Here they are points of the plane, and multiplying by one of them is a twist. So ask: which grids survive it? On the right is every shape that a grid can have. Drag the dot, or let the page find the good ones.</p>
+  <div class="pk sonly"></div>
+  <div class="ctl"><span class="muted" style="font-size:13.5px">slice</span><span id="g-s" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span></div>
+  <div class="stage even"><div class="chart"><h4>A grid, and the grid twisted</h4><div class="cap">Dots: the grid. Rings: the same grid after the twist</div><canvas id="grid" role="img" aria-label="a grid of points and its twisted copy"></canvas></div>
+    <div class="chart"><h4>All the shapes</h4><div class="cap">One point for each shape. The square is at <span class="mono">i</span>, and the grid of equal triangles at the corner</div><canvas id="arch" class="grab" role="img" aria-label="the modular table with the shapes that survive the twist"></canvas></div></div>
+  <div class="ctl"><button id="g-next">Find the next one</button><button id="g-bad">Try a wrong one</button></div>
+  <p class="say" id="g-say"></p>
+  <p class="big">There are only a few, and that is the number in the table. It was Gauss who began to count such things, in a book of 1801, as sums like <span class="mono">ax² + bxy + cy²</span>, and it is called the class number (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartD4.lean">card_classGroup_quadOrder</a>, <a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartE.lean">hurwitzP_eq_sum_orders</a>). The square grid can be turned by a quarter and nothing changes, so it has twice the symmetry of an ordinary grid, and it counts as a half. The grid of triangles counts as a third.</p>
+  <p class="big">So both of them are counting one thing. A step that comes home is a twist that puts a curve back inside itself. A number in the table is how many grids a twist puts back inside themselves. And over the ordinary complex numbers, a curve is a grid.</p>
+  <p class="big">But our town has a prime in it, and its curves are not grids. Which of these shapes belong to it?</p>
+</section>
+
+<section id="row-s">
+  <p class="step">Four. Yes or no</p>
+  <h2>The prime only works the switches</h2>
+  <p class="big">A grid that survives a twist can be taken to any prime. There it becomes a curve on a clock with <span class="mono">p</span> hours, and it takes its twist along. Sometimes it lands in our town. Sometimes it lands on some other curve, one that is in no town at all. A whole row goes the same way, and the rule is short: is <span class="mono">−(4ℓ − s²)</span> a square on that clock? If it is, the row is dark. Move the prime. Press a row.</p>
+  <div class="pk"></div>
+  <div class="chart" style="max-width:860px"><canvas id="rows" class="tap" tabindex="0" role="img" aria-label="for each s, the returning steps on the left and the grids on the right"></canvas></div>
+  <p class="say" id="w-say"></p>
+  <p class="big">On the left are the roads that came home, sorted by their slice. On the right are the shapes. They match row by row, not only in the sum (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">sum_trace_term</a>). (A piece of a dot is a road from a house with more symmetry. It has several numbers, and they can lie in different rows.) Each shape stands there twice, for the step and for the same step taken backwards, except at <span class="mono">s = 0</span>, where the two are one. In a dark row no step in the town can have that <span class="mono">s</span>, not one (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartD3s.lean">false_of_split</a>). In a lit row every shape finds its place (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">sum_condEmbeddingCount</a>). Now and then <span class="mono">p</span> divides the number itself. Then the two ways round fall together, and the row counts half (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartD2.lean">card_doubleCoset_ramified</a>).</p>
+  <p class="big">So that is all a prime can do. The shapes on the right are the same for every town in the world. The prime works the switches.</p>
+  <p class="big">If every switch were on, the rows would add up to exactly <span class="mono">2ℓ</span>. Kronecker knew that in 1860 (<a class="mono" href="../../Vendor/Whole/Dec29/DeuringCount/PZCore.lean">khPrime</a> has it for steps of 5 and up; for 2 and 3, add the rows). So a town can never have more than <span class="mono">2ℓ</span> roads that come home, however large it is.</p>
+</section>
+
+<section id="far-s">
+  <p class="step">Five. Too big to walk</p>
+  <h2>Towns that nobody will ever cross</h2>
+  <p class="big">Type a prime, as long as twelve digits. The chair does not mind.</p>
+  <div class="ask ctl"><input id="f-p" inputmode="numeric" autocomplete="off" aria-label="a prime number" value="1000003"><button id="f-go">Count</button><button id="f-big">Twelve digits</button><button id="f-nx">The next prime</button></div>
+  <div class="pk lonly"></div>
+  <div class="three"><div class="chart"><span>houses</span><b id="f-h"></b></div><div class="chart"><span>roads to try</span><b id="f-r"></b></div><div class="chart"><span>roads that come home</span><b id="f-t"></b></div></div>
+  <div class="chart"><h4>This town and the next ones</h4><div class="cap">One dot for each prime from yours on. Its height is how many roads come home. The line is at 2ℓ</div><canvas id="far" role="img" aria-label="returning steps for consecutive primes"></canvas></div>
+  <p class="say" id="f-say"></p>
+  <p class="big">The number of houses comes out of the same sum. Ask for steps of size one. Such a step goes nowhere, so each house has just one and it always comes home, and what you have counted is the houses (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">card_classSet</a>). There are about <span class="mono">p/12</span>. Give a house that has more symmetry less weight, and it is exactly <span class="mono">(p − 1)/12</span> (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartC.lean">mass_formula</a>).</p>
+  <p class="big">Longer walks can be counted from the chair too. Put <span class="mono">ℓ²</span> in place of <span class="mono">ℓ</span> in the sum, add <span class="mono">ℓ</span> for every house, and you have all the ways to take two steps and be home again (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">brandt_trace_sq</a>). Nearly all of them go out along a road and straight back.</p>
+  <p class="big">In the story, each of these networks has as many notes as it has houses, and few of them are numbers you could write down. But add all the notes of one size of step together, and you get a whole number: how many roads come home. That you can now find in your chair.</p>
+</section>
+
+<section id="end-s">
+  <h2>Where this stands</h2>
+  <p class="big">Proved, and with nothing assumed: the two counts agree, for every prime <span class="mono">p</span> from 5 on and every step whose size is a prime. Counted with the symmetry of each house, they agree for every whole size (<a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">eichler_trace_formula</a>). The sum for two steps is proved when <span class="mono">ℓ</span> is not <span class="mono">p</span>. The pictures here stay with <span class="mono">p</span> from 17 up, so that the town has at least two houses.</p>
+  <p class="big">None of it is new mathematics, except that a machine has now checked it. The formula is Eichler’s, in the form that Benedict Gross gave it in 1987. The class numbers go back to Gauss, and the sum to <span class="mono">2ℓ</span> to Kronecker and Hurwitz. In Lean it stands on the quaternions and the networks that were built there for Fermat’s last theorem, and so does the fact that <a href="../../Vendor/Whole/Dec23/FltInputs/FromFlt.lean">the houses are curves</a>.</p>
+  <p class="big">The tale of grids taken to a prime is Max Deuring’s. It is true and it is the quickest way to see why the two counts meet, but the proof in Lean goes another way. It stays with the quaternions of the houses, and counts in how many ways the twists of one slice fit inside them. What is not done: towns that belong to a number with more than one prime in it.</p>
+  <p class="big">From here: <a href="chapter5.html">the notes of the town at 167</a>, or back to <a href="story.html">the whole story</a>.</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">brandt_trace</a></td><td>The trace of the Brandt matrix: for every prime ℓ ≠ p, Tr B(ℓ) = Σ_{s² ≤ 4ℓ} H_p(4ℓ − s²), on the FLT tree&#x27;s classSetHeckeMatrix.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">eichler_trace_formula</a></td><td>Eichler&#x27;s trace formula at prime level (Gross, *Heights and the special values of L-series*, Prop. 1.9): Σ_{[x]} #{γ ∈ O_x : nrd γ = m}/|O_x^×| = Σ_{s² ≤ 4m} H_p(4m − s²) for every m ≥ 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">sum_trace_term</a></td><td>One trace s: Σ_i #{γ ∈ O_i : trd γ = s, nrd γ = m}/|O_i^×| = H_p(4m − s²).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">sum_condEmbeddingCount</a></td><td>Part D. Eichler&#x27;s embedding theorem with the class numbers of forms (D3 and D4).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">card_classSet</a></td><td>h = Tr B(1) = Σ_{s² ≤ 4} H_p(4 − s²): the class number formula.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/Assembly.lean">brandt_trace_sq</a></td><td>The trace of the square: Tr B(ℓ)² = Σ_{s² ≤ 4ℓ²} H_p(4ℓ² − s²) + ℓ h for every prime ℓ ≠ p. At p = 167, ℓ = 5: Tr B₅² = 61 + 75 = 136.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartA.lean">heckeKernel_diag</a></td><td>Part A. The diagonal entry of the FLT Brandt kernel at ℓ is #{γ ∈ O_x : nrd γ = ℓ} / |O_x^×|.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartB.lean">normCount_eq_sum_trace</a></td><td>B1. Norm m sorted by trace.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartD4.lean">card_classGroup_quadOrder</a></td><td>Part D4.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartE.lean">hurwitzP_eq_sum_orders</a></td><td>E2. H_p(N) regrouped by orders: for N &gt; 0, H_p(N) = Σ_{−N = f²(−e)} h(−e)/u(−e) · (1 − {O_{−e}/p})/2, the sum over RH.CMCorners.ordersOf N. A reduced form of discriminant −N with content g is g times a primitive reduced form of discriminant −N/g², and u depends only on the primitive form.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartD3s.lean">false_of_split</a></td><td>V2. When p splits in ℚ(√−e) nothing embeds in B.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartD2.lean">card_doubleCoset_ramified</a></td><td>D2b. The local embedding number at p is 1 − {O/p}. For α a root of X² − tX + n, e = 4n − t² &gt; 0, p² ∤ e: the double cosets ℚ_p(α)^× \ B_v^× / Λ_v^× number 2 if (−e/p) = −1 and 1 if p ∣ e.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/EichlerTrace/PartC.lean">mass_formula</a></td><td>Part C. Eichler&#x27;s mass formula at the maximal order of the definite algebra ramified exactly at p ≥ 5.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/DeuringCount/PZCore.lean">khPrime</a></td><td>The Kronecker–Hurwitz class number relation at every prime p ≥ 5: Σ_{t² &lt; 4p} H(4p − t²) = 2p.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="jl167.html">Fifteen curves, fourteen waves</a></span><span><small>Next</small><a href="turntable.html">Every L-function on one turntable</a></span></nav>
+<footer>Generated by <span class="mono">scripts/twocountsview.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/twocounts.axioms.out</span>. The pictures are computed in this page, in whole numbers, from the definitions in the Lean.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// ---------- the definite quaternion algebra ramified at p (i² = −p, j² = −q), its maximal order in Ibukiyama's basis, and its ideal classes: the curves. All in whole numbers ----------
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }, isP = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }, powm = (a, e, n) => { let r = 1; a = ((a % n) + n) % n; for (; e; e = Math.floor(e / 2), a = a * a % n) if (e & 1) r = r * a % n; return r; }, leg = (a, p) => { const r = powm(a, (p - 1) / 2, p); return r === p - 1 ? -1 : r; };
+function algebra(p){ let q = 3; while (!(isP(q) && q !== p && leg(-q, p) === -1)) q += 8; let r = 0; while ((r * r + p) % q) r++; const Q = 2 * q, X = [[Q, 0, 0, 0], [q, 0, q, 0], [0, q, 0, q], [0, 0, 2 * r, 2]];   // over the common denominator 2q
+  const mul = (x, y) => [x[0] * y[0] - p * x[1] * y[1] - q * x[2] * y[2] - p * q * x[3] * y[3], x[0] * y[1] + x[1] * y[0] + q * (x[2] * y[3] - x[3] * y[2]), x[0] * y[2] + x[2] * y[0] - p * (x[1] * y[3] - x[3] * y[1]), x[0] * y[3] + x[3] * y[0] + x[1] * y[2] - x[2] * y[1]], back = z => { const c = z[1] / q, d = (z[3] - q * c) / 2, b = (z[2] - 2 * r * d) / q; return [(z[0] - q * b) / Q, b, c, d]; };
+  const T = X.map(x => X.map(y => back(mul(x, y).map(v => v / Q)))), m4 = (x, y) => { const o = [0, 0, 0, 0]; for (let i = 0; i < 4; i++) if (x[i]) for (let j = 0; j < 4; j++) if (y[j]){ const c = x[i] * y[j], t = T[i][j]; o[0] += c * t[0]; o[1] += c * t[1]; o[2] += c * t[2]; o[3] += c * t[3]; } return o; }, tr = x => 2 * x[0] + x[1], conj = x => [tr(x) - x[0], -x[1], -x[2], -x[3]], bil = (x, y) => tr(m4(x, conj(y))); return {p, q, r, X, T, m4, tr, conj, bil, nrd: x => bil(x, x) / 2}; }
+// a lattice from its generators, M times everything among them: Hermite form, rows
+function herm(G, M){ const md = (x, k, c) => k > c ? x - M * Math.round(x / M) : x; G = [...G.map(v => v.map(x => x - M * Math.round(x / M))), ...[0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => i === j ? M : 0))]; const H = []; for (let c = 0; c < 4; c++){ for (;;){ let b = -1, k = 0; for (let i = 0; i < G.length; i++) if (G[i][c]){ k++; if (b < 0 || Math.abs(G[i][c]) < Math.abs(G[b][c])) b = i; } if (k <= 1){ if (b >= 0){ const v = G.splice(b, 1)[0]; H.push(v[c] < 0 ? v.map(x => -x) : v); } break; } for (let i = 0; i < G.length; i++) if (i !== b && G[i][c]){ const f = Math.round(G[i][c] / G[b][c]); for (let j = c; j < 4; j++) G[i][j] = md(G[i][j] - f * G[b][j], j, c); } } } for (let i = 1; i < 4; i++) for (let k = 0; k < i; k++){ const f = Math.floor(H[k][i] / H[i][i]); if (f) for (let j = 0; j < 4; j++) H[k][j] -= f * H[i][j]; } return H; }
+// pairwise (Gauss) reduction of a basis for the form, until nothing gets shorter
+function reduce(A, B, s){ B = B.map(v => v.slice()); const G = B.map(x => B.map(y => A.bil(x, y) / s)); for (let go = true; go;){ go = false; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j){ const f = Math.round(G[i][j] / G[j][j]); if (f && G[i][i] - 2 * f * G[i][j] + f * f * G[j][j] < G[i][i]){ for (let k = 0; k < 4; k++) B[i][k] -= f * B[j][k]; for (let k = 0; k < 4; k++) G[i][k] -= f * G[j][k]; for (let k = 0; k < 4; k++) G[k][i] -= f * G[k][j]; go = true; } } } return [B, G]; }
+// every x in the lattice with 0 < x·G·x/2 ≤ m: Fincke and Pohst to find them, whole numbers to keep them
+function short(G, m){ const q = G.map(r => r.map(v => v / 2)), out = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++){ const u = q[i][j]; q[i][j] = u / q[i][i]; for (let k = j; k < 4; k++){ q[j][k] -= (k === j ? u : q[i][k]) * q[i][j]; } }
+  const x = [0, 0, 0, 0], go = (i, left) => { if (i < 0){ let s = 0; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) s += x[a] * G[a][b] * x[b]; s = Math.round(s) / 2; if (s > 0 && s <= m) out.push([x.slice(), s]); return; } let c = 0; for (let j = i + 1; j < 4; j++) c += q[i][j] * x[j]; const r = Math.sqrt(Math.max(0, left) / q[i][i]) + 1e-7; for (let v = Math.ceil(-c - r); v <= -c + r; v++){ x[i] = v; go(i - 1, left - q[i][i] * (v + c) ** 2); } x[i] = 0; }; go(3, m + 1e-6); return out; }
+// the classes of right ideals I, each with its left order O_I; the curves of the network. MM is the largest size of step that is counted
+const MM = 13, prod = (A, I, J) => herm(I.L.flatMap(x => J.L.map(y => A.m4(x, A.conj(y)))), I.n * J.n);
+function curves(p){ const A = algebra(p), one = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], C = [], count = (I, J, m) => { const s = I.n * J.n, [, G] = reduce(A, prod(A, I, J), s); return short(G.map(r => r.map(Math.round)), m); };
+  const own = I => { const s = I.n * I.n, [B, G] = reduce(A, prod(A, I, I), s), v = short(G.map(r => r.map(Math.round)), MM), th = Array(MM + 1).fill(0); v.forEach(([, m]) => th[m]++); I.v = v.map(([x, m]) => { const g = [0, 1, 2, 3].map(k => x.reduce((t, c, i) => t + c * B[i][k], 0) / I.n); return {m, s: A.tr(g), g}; }); I.u = th[1]; I.key = th.join(); return I; };
+  C.push(own({L: one, n: 1})); let mass = 1 / C[0].u; const full = (p - 1) / 24;
+  for (let h = 0; h < C.length && mass < full - 1e-9; h++){ const I = C[h], seen = new Set(); for (let w = 1; w < 16 && mass < full - 1e-9; w++){ const x = [0, 0, 0, 0]; for (let b = 0; b < 4; b++) if (w >> b & 1) for (let k = 0; k < 4; k++) x[k] += I.L[b][k]; if (Math.round(A.nrd(x) / I.n) % 2) continue; const L = herm([...one.map((_, i) => A.m4(x, one[i])), ...I.L.map(v => v.map(c => 2 * c))], 2 * I.n), k = L.join(); if (seen.has(k)) continue; seen.add(k); const J = own({L, n: 2 * I.n}); if (C.some(K => K.key === J.key && count(J, K, 1).length)) continue; C.push(J); mass += 1 / J.u; } }
+  return {p, A, C, count, mass}; }
+// the brandt matrix at ℓ, row i: the ℓ + 1 roads out of i (`classSetHeckeMatrix`); the roads home from i, and every γ behind them (`heckeKernel_diag`)
+const town = (() => { const M = new Map(); return p => { if (!M.has(p)){ const N = curves(p), h = N.C.length; N.h = h; N.pair = N.C.map((I, i) => N.C.map((J, j) => j < i ? null : N.count(I, J, MM).reduce((t, [, m]) => { t[m]++; return t; }, Array(MM + 1).fill(0)))); N.B = (i, j, l) => Math.round((i <= j ? N.pair[i][j] : N.pair[j][i])[l] / N.C[j].u); N.home = (i, l) => N.C[i].v.filter(v => v.m === l); N.xy = places(N); M.set(p, N); } return M.get(p); }; })();
+// ---------- the other side: reduced forms of discriminant −N (`IsRedAt`), 1/u (`invUnitAt`), Gross's symbol at p (`eichlerSym`) ----------
+function forms(N){ const F = []; for (let a = 1; a * a <= N; a++) for (let b = 1 - a; b <= a; b++){ const t = b * b + N; if (t % (4 * a)) continue; const c = t / (4 * a); if (c < a || (c === a && b < 0)) continue; F.push({a, b, c, g: gcd(a, gcd(b, c)), w: b === 0 && a === c ? 1 / 2 : b === a && a === c ? 1 / 3 : 1}); } return F; }
+const FM = new Map(), formsOf = N => { if (!FM.has(N)) FM.set(N, forms(N)); return FM.get(N); }, powB = (a, e, n) => { let r = 1n; a = ((a % n) + n) % n; for (; e; e >>= 1n, a = a * a % n) if (e & 1n) r = r * a % n; return r; }, sym = (p, e) => { if (e % (p * p) === 0) return 1; if (e % p === 0) return 0; return powB(BigInt(-e), BigInt((p - 1) / 2), BigInt(p)) === 1n ? 1 : -1; };
+const H = (p, N) => N === 0 ? (p - 1) / 24 : formsOf(N).reduce((t, f) => t + f.w * (1 - sym(p, N / (f.g * f.g))) / 2, 0), HK = N => formsOf(N).reduce((t, f) => t + f.w, 0), smax = m => Math.floor(Math.sqrt(4 * m) + 1e-9), eichler = (p, m) => { let t = 0; for (let s = -smax(m); s <= smax(m); s++) t += H(p, 4 * m - s * s); return Math.round(t * 12) / 12; };
+// ---------- places for the houses: distances along the smallest roads, made as true as the plane allows ----------
+function places(N){ const h = N.h, R = [...Array(h).keys()], d = R.map(i => { const e = Array(h).fill(-1), q = [i]; e[i] = 0; for (let k = 0; k < q.length; k++) for (const j of R) if (e[j] < 0 && N.B(q[k], j, 2)){ e[j] = e[q[k]] + 1; q.push(j); } return e; }); N.bfs = R.slice().sort((a, b) => d[0][a] - d[0][b]); let X = R.map(i => [Math.cos(2.4 * i) * (1 + d[0][i]), Math.sin(2.4 * i) * (1 + d[0][i])]);
+  for (let it = 0; it < 260; it++) X = R.map(i => { let x = 0, y = 0, w = 0; for (const j of R) if (j !== i){ const dx = X[i][0] - X[j][0], dy = X[i][1] - X[j][1], l = Math.hypot(dx, dy) || 1e-6, D0 = d[i][j], k = 1 / (D0 * D0); x += k * (X[j][0] + D0 * dx / l); y += k * (X[j][1] + D0 * dy / l); w += k; } return [x / w, y / w]; });
+  let a = 0, b = 0, c = 0; const mx = X.reduce((t, v) => t + v[0], 0) / h, my = X.reduce((t, v) => t + v[1], 0) / h; X.forEach(v => { v[0] -= mx; v[1] -= my; a += v[0] * v[0]; b += v[0] * v[1]; c += v[1] * v[1]; }); const th = .5 * Math.atan2(2 * b, a - c), C = Math.cos(th), Z = Math.sin(th); X = X.map(([x, y]) => [C * x + Z * y, -Z * x + C * y]); const lo = k => Math.min(...X.map(v => v[k])), hi = k => Math.max(...X.map(v => v[k])), L = [lo(0), lo(1)], U = [hi(0), hi(1)]; return X.map(v => [0, 1].map(k => U[k] - L[k] < .2 ? .5 : (v[k] - L[k]) / (U[k] - L[k]))); }
+// ---------- drawing ----------
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = 2 * Math.PI, neg = s => String(s).replace(/-/g, '−'), big = n => n.toLocaleString('en-US');
+const fr = x => { const n = Math.floor(x + 1e-9), f = Math.round((x - n) * 12), t = {0: '', 3: '¼', 4: '⅓', 6: '½', 8: '⅔', 2: '⅙', 10: '⅚'}[f] ?? '+' + f + '/12'; return n || !f ? n + t : t; };
+const dark = () => parseInt(css('--panel').slice(1, 3), 16) < 128, hue = (s, l) => `hsl(${(212 + 170 * Math.abs(s) / (2 * Math.sqrt(l))) % 360} 72% ${dark() ? 66 : 46}%)`;
+const fit = (id, hh) => { const c = $(id), w = Math.max(220, c.clientWidth || 600), h = Math.round(hh(w)), k = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)){ c.width = Math.round(w * k); c.height = Math.round(h * k); c.style.height = h + 'px'; } const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = g.lineJoin = 'round'; return [g, w, h]; };
+const word = (g, t, x, y, a = 'center', c = css('--muted'), f = 13) => { g.fillStyle = c; g.font = f + 'px ' + css('--sans'); g.textAlign = a; g.fillText(t, x, y); }, seg = (g, x, y, X, Y, c, w = 1.5) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); }, disc = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+const SEEN = id => { const s = {on: false}; new IntersectionObserver(e => { s.on = e[0].isIntersecting; }).observe($(id)); return s; }, at = (id, e) => { const r = $(id).getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const PR = [...Array(484).keys()].map(k => k + 16).filter(isP), SZ = [2, 3, 5, 7, 11, 13], G = {k: PR.indexOf(167), l: 2, s: 1}; const P0 = () => PR[G.k];
+// one prime and one size for the whole page, with a handle beside every picture
+document.querySelectorAll('.pk').forEach((e, i) => { const so = e.classList.contains('sonly') || e.classList.contains('lonly'); e.innerHTML = (so ? '' : `<label style="white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center">prime <input type="range" min="0" max="${PR.length - 1}" step="1" aria-label="prime"><span class="mono pv" style="min-width:2.2em"></span></label>`) + `<span class="sz"><span class="muted" style="font-size:13.5px">size of step</span>${SZ.map(l => `<button data-l="${l}">${l}</button>`).join('')}</span>`; e.classList.add('ctl'); const r = e.querySelector('input'); if (r) r.oninput = () => { G.k = +r.value; change(); }; e.onclick = v => { const b = v.target.closest('button'); if (b){ G.l = +b.dataset.l; change(); } }; });
+// ---------- one: the race ----------
+const rc = {t: 0, run: true}, ROW = .55, EACH = h => Math.max(.16, Math.min(.5, 9 / h));
+function petal(g, x, y, th, len, wd, c, lw){ g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + len * 1.25 * Math.cos(th - wd), y + len * 1.25 * Math.sin(th - wd), x + len * 1.25 * Math.cos(th + wd), y + len * 1.25 * Math.sin(th + wd), x, y); g.stroke(); }
+const homes = (N, l) => N.C.map((c, i) => N.home(i, l).length / c.u);
+function net(){ const N = town(P0()), l = G.l, [g, w, h] = fit('net', w => Math.max(300, Math.min(480, w * .68))), HM = homes(N, l), pad = Math.min(62, w * .13), Q = N.xy.map(([x, y]) => [pad + (w - 2 * pad) * x, pad + (h - 2 * pad) * y]), E = EACH(N.h), done = Math.min(N.h, rc.t / E), cur = done < N.h ? N.bfs[Math.floor(done)] : -1, seen = new Set(N.bfs.slice(0, Math.floor(done))), r0 = Math.max(4.5, Math.min(10, 52 / Math.sqrt(N.h) * .8)), ink = css('--ink'), mut = css('--muted'), org = css('--s2');
+  for (let i = 0; i < N.h; i++) for (let j = i + 1; j < N.h; j++){ const b = Math.max(N.B(i, j, l), N.B(j, i, l)); if (!b) continue; const hot = i === cur || j === cur; g.globalAlpha = hot ? .95 : Math.min(.55, 1.6 / l + .05); seg(g, ...Q[i], ...Q[j], hot ? org : mut, hot ? 1.8 : Math.min(3, .8 + .4 * b)); } g.globalAlpha = 1;
+  let n = 0; N.C.forEach((_, i) => { const k = HM[i], on = seen.has(i) || i === cur, fresh = i === cur ? done % 1 : 1; if (on && k){ const m = i === cur ? Math.round(k * Math.min(1, fresh * 1.6)) : k; n += m; const th = Math.atan2(Q[i][1] - h / 2, (Q[i][0] - w / 2) * .8), st = Math.min(.62, TAU / Math.max(1, k)), len = Math.min(pad * .8, 40); for (let q = 0; q < m; q++) petal(g, ...Q[i], th + (q - (k - 1) / 2) * st, len, st * .55, org, 2.2); } });
+  N.C.forEach((c, i) => { disc(g, ...Q[i], r0, seen.has(i) || i === cur ? ink : css('--panel')); g.strokeStyle = ink; g.lineWidth = 1.4; g.beginPath(); g.arc(...Q[i], r0, 0, TAU); g.stroke(); if (c.u > 2){ g.strokeStyle = css('--s1'); g.lineWidth = 2; g.beginPath(); g.arc(...Q[i], r0 + 4, 0, TAU); g.stroke(); } });
+  const all = HM.reduce((a, b) => a + b, 0), roads = (l + 1) * N.h, tried = Math.min(roads, Math.floor(done * (l + 1))), S = smax(l), rows = Math.min(S + 1, Math.floor(rc.t / ROW) + (rc.t > 0 ? 1 : 0)), tot = [...Array(rows).keys()].reduce((t, s) => t + (s ? 2 : 1) * H(N.p, 4 * l - s * s), 0), fin = done >= N.h; $('r-w').textContent = fin ? Math.round(all) : n; $('r-ws').textContent = `${fin ? 'came home' : 'so far'}: ${big(tried)} of ${big(roads)} roads tried`; $('r-l').textContent = fr(tot); $('r-ls').textContent = `${rows > S ? 'the sum' : 'so far'}: ${rows} of ${S + 1} rows`; [...$('r-tb').children].forEach((e, s) => { e.classList.toggle('wait', s >= rows); });
+  $('r-say').textContent = !fin ? (rows > S ? `The chair has finished. It says ${fr(tot)}. Somebody is still walking.` : 'Off they go.') : `${N.h} houses, ${roads} roads, and ${Math.round(all)} of them come${Math.round(all) === 1 ? 's' : ''} home. The chair added ${S + 1} rows and says ${fr(tot)}.`; $('net').dataset.r = [N.p, l, all, tot, fin].join(); if (fin && rows > S) rc.run = false; }
+function table(){ const l = G.l, p = P0(); $('r-4l').textContent = 4 * l; $('r-hd').textContent = `${4 * l} − s²`; $('r-cap').textContent = `The town at ${p}. From each house ${l + 1} roads, steps of size ${l}.` + (town(p).C.some(c => c.u > 2) ? ' A blue ring marks a house with more symmetry than the others' : ''); $('r-tb').innerHTML = [...Array(smax(l) + 1).keys()].map(s => { const N = 4 * l - s * s, a = HK(N), b = H(p, N), two = v => s ? `${fr(v)} + ${fr(v)}` : fr(v); return `<tr class="${b ? '' : 'off'}"><td>${s ? '±' + s : 0}</td><td>${N}</td><td>${two(a)}</td><td>${b ? two(b) : '0'}</td></tr>`; }).join(''); }
+$('r-go').onclick = () => { rc.t = 0; rc.run = true; if (still) rc.t = 1e4; net(); };
+// ---------- two: the ball of radius √ℓ. γ at s/2 along the axis, and its pure part, of length √(4ℓ − s²)/2 ----------
+const bl = {s: -5, auto: !still}; function pure(N, v){ const A = N.A, t = [0, 1, 2, 3].map(k => v.g.reduce((a, c, i) => a + c * A.X[i][k], 0) / (2 * A.q)); return [t[1] * Math.sqrt(A.p), t[2] * Math.sqrt(A.q), t[3] * Math.sqrt(A.p * A.q)]; }
+function ball(){ const N = town(P0()), l = G.l, R = Math.sqrt(l), [g, w, h] = fit('ball', w => Math.max(270, Math.min(440, w * .66))), k = Math.min(h * .42, w * .4), cx = w / 2, cy = h * .47, e = .2, ink = css('--ink'), mut = css('--muted'), lin = css('--line'), S = smax(l), slice = (s, c, lw, a) => { const x = s / 2 / R, r = Math.sqrt(Math.max(0, 1 - x * x)); g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.ellipse(cx + k * x, cy, k * r * e, k * r, 0, 0, TAU); g.stroke(); g.globalAlpha = 1; return [cx + k * x, k * r]; };
+  disc(g, cx, cy, k, css('--soft')); g.strokeStyle = mut; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, k, 0, TAU); g.stroke(); for (let s = -S; s <= S; s++) slice(s, mut, 1, .55);
+  const s = bl.s, inn = s * s <= 4 * l, near = Math.round(s), on = Math.abs(s - near) < .06 && inn; if (inn){ const x = s / 2 / R, r = Math.sqrt(Math.max(0, 1 - x * x)); g.fillStyle = hue(s, l); g.globalAlpha = .28; g.beginPath(); g.ellipse(cx + k * x, cy, k * r * e, k * r, 0, 0, TAU); g.fill(); slice(s, hue(s, l), 2.6, 1); } else { seg(g, cx + k * s / 2 / R, cy - k * .25, cx + k * s / 2 / R, cy + k * .25, ink, 2.4); }
+  let cnt = 0, tot = 0; N.C.forEach((c, i) => N.home(i, l).forEach(v => { tot++; const q = pure(N, v), th = Math.atan2(q[1], q[0]) + .7 * i, x = v.s / 2 / R, r = Math.sqrt(Math.max(0, 1 - x * x)), hot = on && v.s === near; if (hot) cnt++; const X = cx + k * x + k * r * e * Math.cos(th), Y = cy + k * r * Math.sin(th); disc(g, X, Y, hot ? 6 : 4.2, hue(v.s, l)); g.strokeStyle = css('--panel'); g.lineWidth = 1; g.stroke(); }));
+  const st = S > 5 && w < 480 ? 2 : 1; for (let s = -S; s <= S; s++) if (s % st === 0) word(g, neg(s), cx + k * s / 2 / R, cy + k + 20, 'center', on && s === near ? ink : mut, on && s === near ? 15 : 12.5); word(g, 's', cx + k + 22, cy + k + 20);
+  const D0 = 4 * l - s * s; { const [z, W, HH] = fit('left', w => Math.max(210, Math.min(330, w * .82))), m = 2 * R * 1.22, X = s => W / 2 + (W / 2 - 14) * s / m, top = 24, bot = HH - 28, lo = 4 * l - m * m, Y = v => bot - (bot - top) * (v - lo) / (4 * l - lo); seg(z, 8, Y(0), W - 8, Y(0), mut, 1); z.strokeStyle = mut; z.lineWidth = 1.6; z.beginPath(); for (let q = -m; q <= m; q += m / 90) z.lineTo(X(q), Y(4 * l - q * q)); z.stroke(); for (let q = -S; q <= S; q++){ disc(z, X(q), Y(4 * l - q * q), 5, hue(q, l)); if (q >= 0 || S < 5) word(z, 4 * l - q * q, X(q) + (q > 0 ? 9 : q < 0 ? -9 : 0), Y(4 * l - q * q) - (q ? 4 : 10), q > 0 ? 'left' : q < 0 ? 'right' : 'center', css('--ink')); } seg(z, X(s), Y(D0), X(s), Y(0), inn ? hue(s, l) : ink, 2.5); disc(z, X(s), Y(D0), 7, inn ? hue(s, l) : ink); word(z, 'below this line nothing is left', W / 2, Y(0) + 18, 'center', mut, 12); word(z, 's →', W - 10, Y(0) + 18, 'right', mut, 12); }
+  $('b-v').textContent = neg(s.toFixed(Math.abs(s - near) < .011 ? 0 : 1)); $('b-s').value = s; $('ball').dataset.r = [tot, cnt, near, on].join(); $('b-say').textContent = !inn ? `Here s² is more than ${4 * l}. The slice has missed the ball, and no step can be there.` : on ? `At s = ${neg(near)} there is ${4 * l} − ${near * near} = ${4 * l - near * near} left of the slice, and ${cnt ? cnt + (cnt === 1 ? ' point is on it' : ' points are on it') : 'nobody is on it. Step four says why'}. There are ${tot} points in all.` : `Between two whole numbers. What is left is ${neg(D0.toFixed(1))}, and no step is ever here.`; }
+const bset = s => { const m = +$('b-s').max; bl.auto = false; s = Math.max(-m, Math.min(m, s)); if (Math.abs(s - Math.round(s)) < .1) s = Math.round(s); bl.s = s; ball(); }; $('b-s').oninput = () => bset(+$('b-s').value); { let dr = false; const mv = e => { const w = $('ball').clientWidth, h = parseFloat($('ball').style.height), k = Math.min(h * .42, w * .4); bset((at('ball', e)[0] - w / 2) / k * 2 * Math.sqrt(G.l)); }; $('ball').onpointerdown = e => { dr = true; $('ball').setPointerCapture(e.pointerId); mv(e); }; $('ball').onpointermove = e => { if (dr) mv(e); }; $('ball').onpointerup = $('ball').onpointercancel = () => { dr = false; }; }
+// ---------- three: the grid ⟨1, τ⟩ and its image under γ = (s + √−D)/2; τ = (−b + √−D)/2a for a form (a, b, c) of discriminant −D ----------
+const gr = {tau: [.18, 1.31], got: new Set(), t: 0, i: -1}, DD = () => 4 * G.l - G.s * G.s, root = f => [-f.b / (2 * f.a), Math.sqrt(DD()) / (2 * f.a)], same = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-9, hit = () => formsOf(DD()).findIndex(f => same(root(f), gr.tau));
+// whether γ·1 and γ·τ are whole combinations of 1 and τ, to 1e−9
+const lands = () => { const [x, y] = gr.tau, s = G.s / 2, d = Math.sqrt(DD()) / 2, co = (u, v) => [u - v / y * x, v / y], W = z => Math.abs(z - Math.round(z)) < 1e-9; return [...co(s, d), ...co(s * x - d * y, s * y + d * x)].every(W); };
+function grid(){ const [g, w, h] = fit('grid', w => Math.max(270, Math.min(370, w * .84))), [x, y] = gr.tau, sc = Math.min(w, h) * .15 * Math.min(1, (3 / G.l) ** .3) / Math.sqrt(y), ok = lands(), e = gr.t < .5 ? 0 : gr.t < 2.5 ? (1 - Math.cos(Math.PI * (gr.t - .5) / 2)) / 2 : 1, l = G.l, th = Math.acos(G.s / (2 * Math.sqrt(l))) * e, m = Math.pow(l, e / 2), C = m * Math.cos(th), Z = m * Math.sin(th), ox = w / 2, oy = h / 2, P = (u, v) => [ox + sc * u, oy - sc * v], c = css(ok ? '--s3' : '--s2'), fd = gr.t > 4.6 ? Math.max(0, 1 - (gr.t - 4.6) / .5) : 1, lim = Math.hypot(w, h) / 2 / sc; let n = 0, good = 0;
+  const A = P(0, 0), cell = (q, col, a) => { g.globalAlpha = a; g.fillStyle = col; g.beginPath(); q.forEach(z => g.lineTo(...z)); g.fill(); g.globalAlpha = 1; }; cell([A, P(1, 0), P(1 + x, y), P(x, y)], css('--muted'), .2); cell([A, P(C, Z), P(C * (1 + x) - Z * y, Z * (1 + x) + C * y), P(C * x - Z * y, Z * x + C * y)], c, .22 * fd);
+  const rw = Math.ceil(lim / y) + 1; for (let b = -rw; b <= rw; b++) for (let a = Math.floor(-lim - b * x) - 1; a <= lim - b * x + 1; a++){ const u = a + b * x, v = b * y, q = P(u, v); if (q[0] > -5 && q[0] < w + 5 && q[1] > -5 && q[1] < h + 5) disc(g, ...q, 3.2, css('--ink')); }
+  g.lineWidth = 2; g.strokeStyle = c; g.globalAlpha = fd; for (let b = -rw; b <= rw; b++) for (let a = Math.floor(-lim - b * x) - 1; a <= lim - b * x + 1; a++){ const u = a + b * x, v = b * y, U = C * u - Z * v, V = Z * u + C * v, q = P(U, V); if (q[0] < 4 || q[0] > w - 4 || q[1] < 4 || q[1] > h - 4) continue; g.beginPath(); g.arc(...q, 7, 0, TAU); g.stroke(); const bb = V / y, aa = U - Math.round(bb) * x; n++; if (Math.hypot(aa - Math.round(aa), (bb - Math.round(bb)) * y) < 1e-6) good++; } g.globalAlpha = 1; disc(g, ...A, 5, css('--ink'));
+  const F = formsOf(DD()), i = hit(), cls = fr(HK(DD())), f = F[i], nm = z => z === 1 ? '' : z === -1 ? '−' : neg(z), sq = f ? `${nm(f.a)}x²${f.b ? (f.b > 0 ? ' + ' : ' − ') + nm(Math.abs(f.b)) + 'xy' : ''} + ${nm(f.c)}y²` : ''; $('grid').dataset.r = [ok, n, good, i].join(); const deg = (Math.acos(G.s / (2 * Math.sqrt(l))) * 180 / Math.PI).toFixed(0); const s1 = gr.got.size === F.length ? `That makes all ${F.length === 1 ? 'of them: one' : F.length}${cls === String(F.length) ? '' : ', and with the halves and thirds the table says ' + cls}.` : `Found ${gr.got.size} of ${F.length}.`; $('g-say').textContent = `Turn by ${deg}°, stretch by √${l}. ` + (ok ? `Every ring has a point in it. This is the shape of ${sq}. ${s1}` : `The rings miss. ${gr.got.size ? s1 : 'Drag the dot.'}`); }
+const YT = () => Math.max(1.7, Math.sqrt(DD()) / 2 * 1.06), mapA = (w, h) => { const top = YT(), k = Math.min(w * .84, (h - 40) / (top - .55)), lg = top > 2.4, f = lg ? y => (h - 30) * (1 - Math.log(y / .7) / Math.log(top / .7)) + 12 : y => h - 24 - k * (y - .62), fi = lg ? Y => .7 * Math.exp((1 - (Y - 12) / (h - 30)) * Math.log(top / .7)) : Y => .62 + (h - 24 - Y) / k; return {X: x => w / 2 + (lg ? w * .84 : k) * x, Y: f, x: X => (X - w / 2) / (lg ? w * .84 : k), y: fi}; };
+function arch(){ const [g, w, h] = fit('arch', w => Math.max(270, Math.min(370, w * .84))), m = mapA(w, h), mut = css('--muted'), F = formsOf(DD()); g.fillStyle = css('--soft'); g.beginPath(); g.moveTo(m.X(-.5), 0); for (let t = -.5; t <= .5001; t += .02) g.lineTo(m.X(t), m.Y(Math.sqrt(1 - t * t))); g.lineTo(m.X(.5), 0); g.fill(); g.strokeStyle = mut; g.lineWidth = 1.6; g.beginPath(); g.moveTo(m.X(-.5), 0); for (let t = -.5; t <= .5001; t += .02) g.lineTo(m.X(t), m.Y(Math.sqrt(1 - t * t))); g.lineTo(m.X(.5), 0); g.stroke(); [[0, 1, 'i'], [.5, Math.sqrt(3) / 2, '']].forEach(([a, b, t]) => { disc(g, m.X(a), m.Y(b), 2.5, mut); if (t) word(g, t, m.X(a), m.Y(b) + 17); });
+  F.forEach((f, i) => { const [a, b] = root(f), X = m.X(a), Y = m.Y(b), got = gr.got.has(i); if (got){ disc(g, X, Y, 7, css('--s3')); if (f.w < 1) word(g, f.w === .5 ? '½' : '⅓', X + 12, Y + 5, 'left', css('--s3'), 15); } }); const on = hit() >= 0; g.strokeStyle = css(on ? '--s3' : '--s2'); g.lineWidth = 3; g.beginPath(); g.arc(m.X(gr.tau[0]), m.Y(gr.tau[1]), 11, 0, TAU); g.stroke(); disc(g, m.X(gr.tau[0]), m.Y(gr.tau[1]), 4, css(on ? '--s3' : '--s2')); word(g, 'tall and thin', m.X(.5) - 6, 16, 'right', mut, 12); }
+const gset = (t, auto) => { gr.tau = t; const i = hit(); if (i >= 0) gr.got.add(i); if (auto) gr.t = still ? 3 : 0; else gr.t = 3; grid(); arch(); }, WRONG = [[.18, 1.31], [-.31, 1.12], [.42, 1.55], [-.12, 1.43]]; let wi = 0; $('g-next').onclick = () => { const F = formsOf(DD()); gr.i = (gr.i + 1) % F.length; gset(root(F[gr.i]), true); }; $('g-bad').onclick = () => gset(WRONG[++wi % 4], true);
+{ let dr = false; const mv = e => { const w = $('arch').clientWidth, h = parseFloat($('arch').style.height), m = mapA(w, h), [X, Y] = at('arch', e); let t = [Math.max(-.5, Math.min(.5, m.x(X))), Math.max(.7, Math.min(YT(), m.y(Y)))]; if (t[0] ** 2 + t[1] ** 2 < 1) t[1] = Math.sqrt(1 - t[0] ** 2); const F = formsOf(DD()).map(root).filter(r => Math.hypot(m.X(r[0]) - m.X(t[0]), m.Y(r[1]) - m.Y(t[1])) < 11); gset(F.length ? F[0] : t); }; $('arch').onpointerdown = e => { dr = true; $('arch').setPointerCapture(e.pointerId); mv(e); }; $('arch').onpointermove = e => { if (dr) mv(e); }; $('arch').onpointerup = $('arch').onpointercancel = () => { dr = false; }; }
+$('g-s').onclick = e => { const b = e.target.closest('button'); if (b){ G.s = +b.dataset.s; slices(); rows(); } };
+function slices(){ G.s = Math.min(G.s, smax(G.l)); $('g-s').innerHTML = [...Array(smax(G.l) + 1).keys()].map(s => `<button data-s="${s}" aria-pressed="${s === G.s}">${s ? 's = ' + s : 's = 0'}</button>`).join(''); gr.got.clear(); gr.i = -1; const r = formsOf(DD()).map(root); gr.tau = WRONG.find(t => r.every(q => !same(q, t))); gr.t = still ? 3 : 0; grid(); arch(); }
+// ---------- four: row by row ----------
+const pie = (g, x, y, r, f, c) => { g.strokeStyle = c; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.fillStyle = c; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * f); g.fill(); }, cellOf = (g, x, y, r, f, D, c, on) => { const t = [-f.b / (2 * f.a), Math.sqrt(D) / (2 * f.a)], k = 1.15 * r / Math.sqrt(t[1]) / Math.max(1, Math.sqrt(t[1]) * .62), q = [[-(1 + t[0]) / 2, t[1] / 2], [(1 - t[0]) / 2, t[1] / 2], [(1 + t[0]) / 2, -t[1] / 2], [(t[0] - 1) / 2, -t[1] / 2]].map(([a, b]) => [x - a * k, y + b * k]); g.beginPath(); q.forEach(z => g.lineTo(...z)); g.closePath(); g.strokeStyle = c; g.lineWidth = 1.5; if (on){ g.fillStyle = c; g.globalAlpha = on; g.fill(); g.globalAlpha = 1; } g.stroke(); };
+const rowD = (N, l, s) => { const D0 = 4 * l - s * s, w = N.C.reduce((t, c, i) => t + N.home(i, l).filter(v => Math.abs(v.s) === s).length / c.u, 0); return {s, D0, w, F: formsOf(D0), H: (s ? 2 : 1) * H(N.p, D0), K: (s ? 2 : 1) * HK(D0), q: H(N.p, D0) / HK(D0)}; };
+function rows(){ const N = town(P0()), l = G.l, S = smax(l), T = [...Array(S + 1).keys()].map(s => rowD(N, l, s)), rh = 44, [g, w, h] = fit('rows', () => 40 + rh * (S + 1) + 40), ink = css('--ink'), mut = css('--muted'), small = w < 560, a = w * (small ? .36 : .37), b = w * (small ? .55 : .56); word(g, 'from the walk', a - 8, 20, 'right'); word(g, `${4 * l} − s²`, (a + b) / 2, 20); word(g, small ? 'from the table' : 'grids that survive the twist', b + 8, 20, 'left');
+  T.forEach((t, k) => { const y = 34 + rh * (k + .5), c = hue(t.s, l); if (t.s === G.s){ g.fillStyle = css('--soft'); g.fillRect(0, y - rh / 2 + 2, w, rh - 4); } word(g, t.D0, (a + b) / 2, y + 2, 'center', t.q ? ink : mut, 18); word(g, t.s ? 's = ±' + t.s : 's = 0', (a + b) / 2, y + 16, 'center', mut, 10.5);
+    const full = Math.floor(t.w + 1e-9), rest = t.w - full, nn = full + (rest > .01 ? 1 : 0), gap = Math.min(22, (a - 46) / Math.max(nn, 1)), r = Math.min(8, gap * .42); for (let i = 0; i < nn; i++) pie(g, a - 14 - gap * i, y, r, i < full ? 1 : rest, c); word(g, fr(t.w), 4, y + 5, 'left', t.w ? ink : mut, 15);
+    const cp = t.F.flatMap(f => t.s ? [f, f] : [f]), g2 = Math.min(26, (w - b - 52) / Math.max(cp.length, 1)), r2 = Math.min(10, g2 * .42); cp.forEach((f, i) => { cellOf(g, b + 16 + g2 * i, y, r2, f, t.D0, t.q ? c : mut, t.q === 1 ? .85 : t.q ? .35 : 0); if (f.w < 1 && g2 > 15) word(g, f.w === .5 ? '½' : '⅓', b + 16 + g2 * i, y + 21, 'center', mut, 10); }); word(g, fr(t.H), w - 4, y + 5, 'right', t.q ? ink : mut, 15); });
+  const y = 34 + rh * (S + 1), W = T.reduce((s, t) => s + t.w, 0), L = T.reduce((s, t) => s + t.H, 0); seg(g, 0, y + 2, w, y + 2, css('--line')); word(g, fr(W), 4, y + 27, 'left', css('--s2'), 21); word(g, fr(L), w - 4, y + 27, 'right', css('--s1'), 21); word(g, `every switch on: ${2 * l}`, (a + b) / 2, y + 25, 'center', mut, 13); $('rows').dataset.r = JSON.stringify([N.p, l, ...T.map(t => [+t.w.toFixed(6), +t.H.toFixed(6)])]);
+  const t = T[Math.min(G.s, S)], p = N.p, m = ((-t.D0 % p) + p) % p; let q = -1; for (let i = 0; i <= p / 2; i++) if (i * i % p === m){ q = i; break; } const f0 = `On a clock of ${p}, −${t.D0} is ${m}`; $('w-say').textContent = m === 0 ? `${p} divides ${t.D0}. The row counts half.` : q >= 0 ? `${f0}, and that is a square: ${q}². So the row at ${t.D0} is dark.` : `${f0}, and nothing squared gives that. So the row at ${t.D0} is lit${t.w ? `: ${fr(t.w)} on the left, ${fr(t.H)} on the right` : ''}.`; }
+const pick = s => { G.s = Math.max(0, Math.min(smax(G.l), s)); rows(); slices(); }; $('rows').onclick = e => pick(Math.floor((at('rows', e)[1] - 34) / 44)); $('rows').onkeydown = e => { const d = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (d){ e.preventDefault(); pick(G.s + d); } };
+// ---------- five: any prime. Miller and Rabin with the first twelve primes as witnesses decide every number here ----------
+const prime = n => { const b = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]; if (n < 2) return false; for (const q of b) if (n % q === 0) return n === q; const N = BigInt(n); let d = N - 1n, r = 0; while (!(d & 1n)){ d >>= 1n; r++; } return b.every(q => { let x = powB(BigInt(q), d, N); if (x === 1n || x === N - 1n) return true; for (let i = 1; i < r; i++){ x = x * x % N; if (x === N - 1n) return true; } return false; }); }, nextP = n => { do n++; while (!prime(n)); return n; }, fa = {p: 1000003};
+function far(){ const l = G.l, p = fa.p, [g, w, h] = fit('far', w => w < 500 ? 190 : 220), top = 2 * l, X = i => 34 + (w - 46) * (i + .5) / 60, Y = v => h - 30 - (h - 54) * v / top, mut = css('--muted'), h1 = eichler(p, 1), t = eichler(p, l); seg(g, 30, Y(top), w - 6, Y(top), css('--s2'), 2); seg(g, 30, Y(0), w - 6, Y(0), css('--line'), 1); word(g, top, 24, Y(top) + 5, 'right', css('--s2')); word(g, 0, 24, Y(0) + 5, 'right'); word(g, big(p), X(0) - 4, h - 8, 'left'); let q = p; const ts = []; for (let i = 0; i < 60; i++){ const v = q === l ? null : eichler(q, l); if (v !== null){ ts.push(v); seg(g, X(i), Y(0), X(i), Y(v), css('--line'), 1); disc(g, X(i), Y(v), i ? 4 : 7, css(i ? '--s1' : '--ink')); } if (i < 59) q = nextP(q); } word(g, big(q), w - 6, h - 8, 'right'); $('f-h').textContent = big(h1); $('f-r').textContent = big(h1 * (l + 1)); $('f-t').textContent = t; const yr = h1 * (l + 1) / 31556952, two = eichler(p, l * l) + l * h1; $('far').dataset.r = [p, l, h1, t, two, Math.max(...ts)].join(); $('f-say').textContent = `${yr > 1 ? `At one road a second the walk would take ${big(Math.round(yr)) === '1' ? 'a year' : big(Math.round(yr)) + ' years'}` : `At one road a second the walk would take ${Math.max(1, Math.round(h1 * (l + 1) / 3600))} hours`}. From the chair it is ${smax(l) + 1} rows: ${t} come${t === 1 ? 's' : ''} home, and no town can have more than ${top}. Two steps at a time, ${big(two)} walks end where they began, ${big(h1 * (l + 1))} of them out along a road and straight back. That leaves ${big(two - h1 * (l + 1))}.`; }
+const ask = n => { if (Number.isInteger(n) && n >= 17 && n < 1e12 && prime(n)){ fa.p = n; $('f-p').value = n; far(); } else $('f-say').textContent = !Number.isInteger(n) || n < 17 ? 'Type a prime number, 17 or more.' : n >= 1e12 ? 'Twelve digits at most, please.' : `${big(n)} is not prime. The next prime is ${big(nextP(n))}.`; }, typed = () => Number($('f-p').value.replace(/[\s,]/g, '') || NaN); $('f-go').onclick = () => ask(typed()); $('f-p').onkeydown = e => { if (e.key === 'Enter') ask(typed()); }; $('f-nx').onclick = () => ask(nextP(fa.p)); $('f-big').onclick = () => ask(nextP(1e11 + Math.floor(Math.random() * 8.9e11)));
+// ---------- everything hangs on p and ℓ ----------
+function change(first){ const l = G.l; document.querySelectorAll('.pk').forEach(e => { const r = e.querySelector('input'); if (r){ r.value = G.k; e.querySelector('.pv').textContent = P0(); } e.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === l)); }); rc.t = still ? 1e4 : 0; rc.run = true; const m = Math.ceil(2 * Math.sqrt(l) * 1.18 * 50) / 50; $('b-s').min = -m; $('b-s').max = m; bl.s = first && !still ? -m : Math.max(-m, Math.min(m, Math.round(bl.s))); $('b-l1').textContent = $('b-l2').textContent = l; table(); net(); ball(); slices(); rows(); far(); }
+change(true); const V1 = SEEN('net'), V2 = SEEN('ball'), V3 = SEEN('grid'); let last = 0;
+const tick = now => { const d = Math.min(.05, (now - last) / 1000); last = now; if (V1.on && rc.run){ rc.t += d; net(); } if (V2.on && bl.auto){ bl.s += d * .9; if (bl.s > +$('b-s').max){ bl.auto = false; bl.s = 1; } ball(); } if (V3.on && !still){ const o = gr.t; gr.t += d; if (gr.t > 5.3) gr.t = 0; if (o < 2.6 || o > 4.5) grid(); } requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+let rz = 0; const again = () => { table(); net(); ball(); grid(); arch(); rows(); far(); }; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(again, 120); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', again);
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

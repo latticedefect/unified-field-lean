@@ -1,0 +1,29 @@
+-- module Vendor/Whole/Dec14/HorizonFreeEnergy/HorizonFreeEnergy.lean 642917dfeb3307aa
+-- module Vendor/Whole/Dec14/HorizonHecke/HorizonHecke.lean 75ea6c4ff34382fc
+-- module Vendor/Whole/Dec18/SethWilsonNotes/WilsonLoops.lean 000fe3d6d402b9e5
+-- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
+-- module Vendor/Whole/Dec29/YMLight/PatchEnds.lean c8dcbb85b870f90d
+-- module Vendor/Whole/Dec30/ThesisCh9/Checks.lean 8a3eab324805c88b
+-- module Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean 32d26f3d5c53b07a
+-- module Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean ba14c8f5fd0afa03
+-- module Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean f16b99641a360222
+-- module Vendor/Whole/Dec31/CurvatureGap/Gap.lean c671aba9b198ce87
+-- module Vendor/Whole/Dec31/CurvatureGap/Loop.lean 6e51ace59d058748
+'RH.ThesisCh9.fractions_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WilsonLoops.wilson_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.wilson_loop_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PatchWide.endLoss_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.endForget_of_endLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.gap_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.gap_every_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.gap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.gap_floor_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.floor_is_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.tower_ratio_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.surface_gap_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonFreeEnergy.deriv_offShell_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonFreeEnergy.offShell_monotoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.freeEnergy_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.matter_le_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.degree_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28502 MB, largest Lean process 10458 MB, 28 s compiling, done

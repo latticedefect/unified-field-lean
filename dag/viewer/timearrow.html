@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does time only go one way?</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Why does time only go one way?</h1>
+  <nav class="sec"><a href="#ask-s">The question</a><a href="#back-s">Everything comes back</a><a href="#cups-s">Two cups</a><a href="#see-s">Hidden or lost</a><a href="#thick-s">Thick and thin</a><a href="#end-s">Where this stands</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="story.html">The whole story</a><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Nine questions</strong><a href="thesis4.html">4. What is space made of?</a><a href="chapter5.html">5. Why does anything move?</a><a href="thesis6.html">6. Why 137?</a><a href="chapter7.html">7. What makes things heavy?</a><a href="chapter8.html">8. Why these forces?</a><a href="chapter9.html">9. How strong is strong?</a><a href="chapter10.html">10. Where does the line on the mug come from?</a><a href="chapter11.html">11. What happens when you look?</a><a href="thesis12.html">12. What is gravity?</a></div><div><strong>Numbers</strong><a href="themap.html">The map between two geometries</a><a href="integers.html">Meet the integers</a><a href="surfacewave.html">The wave on the modular surface</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="twocounts.html">How can you count a walk without walking it?</a><a href="turntable.html">Every L-function on one turntable</a><a href="balance.html">The balance that never goes negative</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="shtuka.html">The shtuka over ℚ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="tau.html">Ramanujan’s τ</a><a href="density.html">Density functionals</a><a href="hodge.html">Hodge classes</a><a href="stir.html">Numbers that stir</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="collatz.html">The Collatz map</a></div><div><strong>Gravity</strong><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="einsteinlaw.html">Could gravity have been different?</a><a href="universelight.html">The light a universe needs</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="relabel.html">Forget the axes</a><a href="onepast.html">Two universes, one past</a><a href="lastlight.html">The last light of a black hole</a><a href="carter.html">Carter’s constant</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="roundspace.html">What does a closed universe sound like?</a><a href="limits.html">Where the equations give out</a><a href="flip.html">The flip and the two hands of light</a><a href="flux.html">The flux and the golden ladder</a><a href="heat.html">Time fixes heat</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="turok.html">Boyle and Turok</a><a href="tunnel.html">How do you get through a wall?</a><a href="penrose.html">Penrose</a></div><div><strong>The forces</strong><a href="yangmills.html">The Yang–Mills gap</a><a href="plaquette.html">A prime is a plaquette</a><a href="thirds.html">Why do quarks have a third of a charge?</a><a href="strings.html">Strings and M-theory</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a></div><div><strong>The chapters in full</strong><a href="runaway.html">Fifteen prisoners and a runaway</a><a href="quarks.html">The quarks of chapter 7</a><a href="thesis5.html">Chapter 5 in full: the Brandt Hamiltonian</a><a href="thesis7.html">Chapter 7 in full: the mass spectrum</a><a href="thesis8.html">Chapter 8 in full: the gauge group</a><a href="thesis9.html">Chapter 9 in full: the strong force, Yang–Mills and QED</a><a href="thesis10.html">Chapter 10 in full: the Lagrangian</a><a href="thesis11.html">Chapter 11 in full: quantum mechanics from the flip</a><a href="chain.html">The derivation chain, in Lean</a><a href="icosian.html">The icosians and ABC stacking</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Gravity</p><p><span class="vk vk-now">Current</span><b>Proved:</b> a closed world with its energies one by one comes back and never settles, however carelessly you look; quanta that forget at every hop settle, and their viscosity lies between Ramanujan’s walls at every prime level. <b>A reading:</b> that milk in a cup forgets like that. Live: clock hands, two cups, what is hidden and what is lost, fifteen tracks.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>:root{--cof:#4a2c1d;--pit:#63402c;--road:#8a6248;--milk:#fff1dc;--rim:#d9d3c7} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--rim:#5b564e}} :root[data-theme="dark"]{--rim:#5b564e}
+.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px} .say{font-size:15.5px;min-height:3.1em;margin-bottom:14px}
+.stage{margin-bottom:12px} .stage>.chart{min-width:0} @media (min-width:821px){.stage.even{grid-template-columns:1fr 1fr}} @media (max-width:820px){.stage,.stage.even{grid-template-columns:minmax(0,1fr)}} .cups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px} .cups .chart{min-width:0} @media (max-width:520px){.cups{gap:8px} .cups .chart{padding:8px}}
+.tap{cursor:pointer;touch-action:manipulation} .ctl label input[type=range]{width:min(300px,48vw)} #back-s .ctl input[type=range]{width:min(200px,48vw)} .num{font-family:var(--mono);font-size:clamp(17px,2.6vw,24px);text-align:center;margin:12px 0}</style>
+<section id="ask-s">
+  <h2>Milk in coffee</h2>
+  <p class="lead">Pour milk into coffee. It curls, it spreads, and soon the whole cup is one brown. Now get it out again.</p>
+  <p class="big">You can wait, or you can stir the other way. It will not come. Yet look closely enough and there is only one speck bumping into another, and if somebody showed you a film of that, you could not tell whether it was running forwards or backwards. The laws for specks work equally well both ways. So where does the one way come from?</p>
+  <p class="big">In <a href="story.html#net-s">the whole story</a> there is a net on which everything you put in goes grey, and it says there that the start is forgotten. This page is about that one word. Who forgets, and when? It turns out that you have to be careful about when.</p>
+</section>
+
+<section id="back-s">
+  <p class="step">One. Nothing forgets</p>
+  <h2>Everything comes back</h2>
+  <p class="big">Begin with a world that is shut off from everything else, and in which nothing is lost. In quantum mechanics, if its energies can be listed one by one, such a world is a set of clock hands. There is one hand for each energy. Each goes round at its own speed for ever, and that is all that ever happens.</p>
+  <p class="big">These hands start upright together. Their speeds have no beat in common, so they will never all be exactly upright again. Ask how nearly, and then ask when.</p>
+  <div class="ctl"><label>hands <input id="c-n" type="range" min="2" max="6" step="1" value="5"><span id="c-nv" class="mono"></span></label><label>how near <input id="c-d" type="range" min="5" max="30" step="1" value="12"><span id="c-dv" class="mono"></span></label><button id="c-j">Jump to the next time</button><button id="c-0">Back to the start</button></div>
+  <div class="stage"><div class="chart"><h4>The hands</h4><div class="cap">They count as upright inside the wedge</div><canvas id="c1" role="img" aria-label="clock hands turning at different speeds"></canvas></div>
+    <div class="chart"><h4>Something you can measure</h4><div class="cap">The average height of the tips. <span class="ax1">From the start</span>, and <span class="ax2">from the time you jumped to</span></div><canvas id="c2" role="img" aria-label="a reading against time, at the start and after the jump"></canvas><p class="say" id="cs"></p></div></div>
+  <p class="big">There is always a next time, however near you ask for and however late you begin to look (<a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">phases_return</a>). And when the hands are back, so is everything that follows from them. The second curve lies on the first, not for a moment but all along. Whatever you can measure in such a world plays its whole film again (<a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">mean_returns</a>).</p>
+  <p class="big">So it can never settle down. If everything in it came to rest in the end, then nothing in it was moving to begin with (<a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">settles_iff</a>).</p>
+  <p class="big">The speeds here are the logarithms of the first primes. Riemann’s function is a sum over hands like these, one for every whole number. To the right of 1, where the sum adds up (<a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">sum_returns</a>), it does the same: it comes back again and again, and never settles (<a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Worlds.lean">zeta_returns</a>, <a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Worlds.lean">zeta_no_limit</a>).</p>
+  <p class="big">Coffee settles. What is different about coffee?</p>
+</section>
+
+<section id="cups-s">
+  <p class="step">Two. Who forgets</p>
+  <h2>Two cups that look the same</h2>
+  <p class="big">Here are two cups of coffee, seen from above, with 240 drops of milk in each. The milk can be in fifteen places. They are the fifteen curves of the prime 167, and three roads lead out of each. Every road has many lanes. At each beat every drop takes one road.</p>
+  <p class="big">In one cup a drop remembers the lane it came in by. A fixed table sends it on: in by this lane, out by that one, and never two drops into the same lane. In the other cup a drop forgets how it came, and leaves by any lane at all. A coin has been tossed for which cup is which. Watch them, and decide.</p>
+  <div class="ctl"><button id="k-go">Hold</button><button id="k-turn">Turn every drop round</button><button id="k-jump" disabled>Wait for the milk</button><button id="k-new">Pour again</button></div>
+  <div class="cups"><div class="chart"><h4 id="kh0">Cup A</h4><canvas id="k0" class="tap" role="img" aria-label="a cup with drops of milk hopping between fifteen places"></canvas></div><div class="chart"><h4 id="kh1">Cup B</h4><canvas id="k1" class="tap" role="img" aria-label="a second cup with drops of milk hopping between fifteen places"></canvas></div></div>
+  <p class="say" id="ks"></p>
+  <p class="big">You could look all day. Both go brown in the same way and at the same pace. In the cup that forgets, the milk is sure to come out even, every place with its fair share, and the two small ones with less (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Arrow.lean">hops_settle</a>). In the cup that remembers, it only looks even.</p>
+  <p class="big">To tell them apart, turn every drop round where it stands and send it back down the lane it came by. The drops that remember walk home, all of them, and the milk gathers itself out of the coffee. The others would do the same if they could. But to go back through a door you have to know which door it was.</p>
+  <p class="big">This is done with real things. The nuclei of atoms in a magnet can be set pointing one way, and then left to drift apart until nothing of it can be seen. One pulse turns them round, and a little later they all point the same way once more. Erwin Hahn found it in 1950. Hospital scanners use it every day.</p>
+  <p class="big">And if nobody turns them? The cup that remembers has only so many lanes, so it has to come round again by itself. Press “Wait for the milk”.</p>
+</section>
+
+<section id="see-s">
+  <p class="step">Three. When to forget</p>
+  <h2>Hidden is not lost</h2>
+  <p class="big">But nobody sees lanes. When you look into a cup you see roughly where the milk is, and the rest passes you by. Is that not forgetting too, and is it not enough?</p>
+  <p class="big">It can be measured. Think of one drop, and count the yes-or-no questions it takes to find it. At the start it is in one of 240 lanes of a single curve, and that takes 7.9 questions. Some of them are about what you can see, and the others about what you cannot. The two parts always add up to the whole (<a class="mono" href="../../Vendor/Whole/Jan01/CompressionJoin/Fold.lean">shannon_eq_kept_add_lost</a>).</p>
+  <div class="ctl"><label>you can see <select id="l-f"><option value="c">which curve it is on</option><option value="h">only which half of the cup</option><option value="n">nothing</option><option value="l">every lane</option></select></label><label>beat <input id="l-n" type="range" min="0" max="60" step="1" value="0"><span id="l-v" class="mono"></span></label><button id="l-j">Go to where the milk comes back</button></div>
+  <div class="stage even"><div class="chart"><h4>The cup that remembers</h4><div class="cap">Questions about <span class="ax1">what you can see</span>, and about <span class="ax2">what you cannot</span></div><canvas id="l1" role="img" aria-label="questions needed to find a drop, against time, when the lanes are remembered"></canvas></div>
+    <div class="chart"><h4>The cup that forgets</h4><div class="cap">The same two parts</div><canvas id="l2" role="img" aria-label="questions needed to find a drop, against time, when the lanes are forgotten"></canvas></div></div>
+  <p class="say" id="ls"></p>
+  <p class="big">Look at the blue part alone, and the cups agree: it goes up as the milk spreads. That is the disorder people speak of. Now look at the whole. In the cup that remembers it does not move at all. The blue has only been taken out of the orange. Nothing has been lost, it has gone where you do not look, and one day the blue will drop back to nothing.</p>
+  <p class="big">It makes no difference how badly you look. Take any world of hands, ask it any finite list of questions, and throw away as much of the answers as you please. If the disorder of what is left never falls, then it never rose (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Arrow.lean">fold_no_arrow</a>). The project’s quantum lattice of gravity is such a world, as long as the strength of its coupling stays the same (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Arrow.lean">gravity_no_arrow</a>). A poor memory in the one who looks does not make time go one way.</p>
+  <p class="big">In the other cup the whole goes up, and it stays up. There every drop forgets, at every beat. That does it.</p>
+  <p class="big">There is one more way to lose things, which is to let them out. The bell of the primes in <a href="story.html#zeta-s">the story</a> has a horn that runs off for ever, and every one of its notes dies away (<a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Worlds.lean">surface_forgets</a>).</p>
+</section>
+
+<section id="thick-s">
+  <p class="step">Four. How fast</p>
+  <h2>A long memory makes it thick</h2>
+  <p class="big">You know forgetting by its feel. It is why honey stops as soon as you stop stirring. Stir any liquid into bands, one fast and the next slow, and the bands fade. How quickly they fade is what we call its thickness, and the proper word is viscosity. Now make a liquid out of the net, and see what the thickness is.</p>
+  <p class="big">Each of the fifteen curves gets a track and a wind of its own. A drop runs along its track with the wind, and every so often it hops to another curve, by a road of the net, and takes the wind it finds there. The milk starts in stripes.</p>
+  <div class="ctl"><label>choose the winds <input id="t-k" type="range" min="1" max="14" step="1" value="1"><span id="t-kv" class="mono"></span></label><span class="muted">roads of size</span><span id="t-q" class="ctl" style="margin:0"></span><button id="t-go">Stripes again</button></div>
+  <div class="stage"><div class="chart"><h4>Fifteen tracks</h4><div class="cap">The arrows are the winds. Below: how much milk is where, and the curve that the theorem gives</div><canvas id="t1" role="img" aria-label="drops of milk running along fifteen tracks and hopping between them"></canvas></div>
+    <div class="chart"><h4>How much of the wind is left</h4><div class="cap">After no hop, one hop, two hops and so on, on the average. All the bars together are the thickness</div><canvas id="t2" role="img" aria-label="bars for the memory of the wind after each hop"></canvas><h4 style="margin-top:12px">The thickness of all fourteen</h4><div class="cap">And the two walls</div><canvas id="t3" class="tap" role="img" aria-label="fourteen thicknesses between two walls"></canvas><h4 style="margin-top:12px">How strong the stripes are</h4><div class="cap">Against the number of hops. Dashed: the theorem, which is for hops very many and very short. Earlier tries stay, faint</div><canvas id="t4" role="img" aria-label="strength of the stripes against the number of hops"></canvas></div></div>
+  <p class="say" id="ts"></p>
+  <p class="big">The stripes fade as they would in a real liquid. When the hops are many and short, that is a theorem, and the thickness comes out of the net and nobody puts it in (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">kinetic_limit</a>, <a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">shear_flow</a>). It is the memory of the hops. Ask how much of its wind a drop still has after one hop, after two, after three, and add it all up. If each hop leaves the share <span class="mono">μ</span>, the sum is</p>
+  <p class="num">1 + μ + μ² + … = 1/(1 − μ)</p>
+  <p class="big">(<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">viscosity_eigen</a>). Where the neighbours have nearly the same wind, a hop changes little. The drop keeps going the same way for a long time, and the stripes are soon run together: that is thick. Where each hop turns the wind round, the drop goes to and fro and gets nowhere: that is thin. Nothing that hops like this is thinner than a half (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">viscosity_least</a>).</p>
+  <p class="big">On a net of this kind it cannot be too thick either. Both walls in the picture are Ramanujan’s bound, the one that holds the notes of the net in <a href="story.html#net-s">the story</a>, read as a bound on the thickness of a liquid. It holds for the net of every prime, with roads of every prime size but that one (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/EveryLevel.lean">viscosity_every_level_free</a>). Take longer roads, and the walls close in. In the end every net is the same liquid (<a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Networks.lean">family_large</a>).</p>
+</section>
+
+<section id="end-s">
+  <h2>Where this stands</h2>
+  <p class="big">Proved: a world of hands comes back and never settles; looking badly does not change that; drops that forget at every hop do settle; and how fast they run together is the memory of their hops, held between two walls by Ramanujan’s bound. The cup that remembers is a toy, and that it comes back is plain counting. The theorems do it for worlds where nothing ever fits exactly.</p>
+  <p class="big">Much of this is old. That such worlds return is Poincaré’s idea, and Bocchieri and Loinger’s for quantum mechanics in 1957. The sum of what you see and what you do not is Shannon’s. The way from hops to a thickness is Hilbert’s, Chapman and Enskog’s, Green and Kubo’s. The question whether a closed world can settle, for a world that repeats exactly, and the case of two streams, are in <a href="https://github.com/emad-ii/physics">Emad Mostaque’s physics</a>, also in Lean. New here are the nets with their two walls, and gravity’s lattice.</p>
+  <p class="big">What is a reading: that milk in a real cup is like the second of ours. Nothing on this page says that nature forgets at every step. It says that a world of hands has no one way in it. Something has to forget, or to get out, or the world has to be of another kind. On the tracks the speed of the wind and the pace of the hops were put in by hand.</p>
+  <p class="big">What is open: no theorem here says how long the wait is. The drops do not bump into each other yet, so this liquid has no pressure and no eddies. And a universe that grows is not a world of hands, because its strength of coupling changes all the time. Whether things come back in one of those is not known here. Ours grows.</p>
+  <p class="big">From here: <a href="heat.html">how a clock fixes what warm means</a>, or <a href="stir.html">which numbers stir best</a>.</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">phases_return</a></td><td>Finitely many phases come back to 1 together, however late, whatever the energies are.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">sum_returns</a></td><td>Every absolutely convergent sum of phases returns.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">mean_returns</a></td><td>Every two-time correlation returns, in every state on the levels.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Returns.lean">settles_iff</a></td><td>Every observable settles exactly when nothing moves.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Worlds.lean">zeta_returns</a></td><td>The primes come back: ζ on every vertical line right of 1 returns.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Worlds.lean">zeta_no_limit</a></td><td>ζ has no limit up a vertical line right of 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CascadeScout/Worlds.lean">surface_forgets</a></td><td>Every tone of the modular surface dies, at the rate 1/4.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/CompressionJoin/Fold.lean">shannon_eq_kept_add_lost</a></td><td>What there was is what the map keeps and what it loses.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Arrow.lean">fold_no_arrow</a></td><td>Forgetting part of the answers gives no arrow of time: if the entropy of the names that are kept never falls, it is constant.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Arrow.lean">gravity_no_arrow</a></td><td>The quantum lattice of gravity has no arrow of time at a fixed coupling, whatever finite list of questions is asked and whatever part of the answers is forgotten.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Arrow.lean">hops_settle</a></td><td>On a network with Ramanujan&#x27;s bound everything settles: after many hops every function of the room is its mean.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">kinetic_limit</a></td><td>The kinetic limit on any network. For every ε ≠ 0 there is a solution of the gas that starts as cos ky in every room, and it is within C |ε| (1 + t) of the shear wave whose viscosity is the walk&#x27;s memory of the speed.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">shear_flow</a></td><td>The shear wave solves the equation of a shear flow: ∂_t u = ν ∂_y² u.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">viscosity_eigen</a></td><td>For an eigenfunction the walk&#x27;s eigenvalue is the viscosity.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Streams.lean">viscosity_least</a></td><td>No reversible walk has less than half of c²/r.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/Networks.lean">family_large</a></td><td>For a large prime every network is the same fluid.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Jan01/FrictionJoin/EveryLevel.lean">viscosity_every_level_free</a></td><td>Ramanujan&#x27;s bound is a bound on a viscosity, at every prime level and every prime ℓ ≠ p. No hypothesis.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="heat.html">Time fixes heat</a></span><span><small>Next</small><a href="hysteresis.html">Hysteresis and condensation</a></span></nav>
+<footer>Generated by <span class="mono">scripts/timearrowview.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/timearrow.axioms.out</span>. The pictures are computed in this page from the definitions in the Lean.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {"B":{"2":[[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,1,0,1,0,0,0],[0,1,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,1,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,1,0,0,0,1,0,0,0,0],[0,0,0,1,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,1,0,0,0,0,1,0],[0,0,0,0,1,0,0,1,0,0,0,0,0,1,0],[0,0,1,0,0,0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,0,1,0,0,0,0,1],[0,0,3,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,2,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,0,0,1,1]],"3":[[0,0,0,0,0,2,0,0,0,0,2,0,0,0,0],[0,0,0,0,1,0,1,0,0,1,0,0,0,0,1],[0,0,1,0,0,0,0,1,1,0,0,0,0,0,1],[0,0,0,2,0,0,0,0,0,0,0,0,1,1,0],[0,1,0,0,0,0,1,1,0,0,0,0,1,0,0],[1,0,0,0,0,0,0,1,1,0,0,0,1,0,0],[0,1,0,0,1,0,0,0,1,0,0,0,1,0,0],[0,0,1,0,1,1,0,0,0,1,0,0,0,0,0],[0,0,1,0,0,1,1,0,0,1,0,0,0,0,0],[0,1,0,0,0,0,0,1,1,0,1,0,0,0,0],[1,0,0,0,0,0,0,0,0,1,0,0,0,2,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,3,0],[0,0,0,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,2,1,0,0,0],[0,1,1,0,0,0,0,0,0,0,0,0,0,0,2]],"5":[[2,0,0,0,0,0,0,2,2,0,0,0,0,0,0],[0,2,0,0,1,0,1,0,0,0,0,0,0,2,0],[0,0,0,2,0,2,0,1,1,0,0,0,0,0,0],[0,0,2,2,0,0,0,0,0,0,0,0,0,0,2],[0,1,0,0,0,0,1,0,0,1,1,1,0,0,1],[0,0,2,0,0,2,0,0,0,0,2,0,0,0,0],[0,1,0,0,1,0,0,0,0,1,1,1,0,0,1],[1,0,1,0,0,0,0,0,1,1,0,0,1,1,0],[1,0,1,0,0,0,0,1,0,1,0,0,1,1,0],[0,0,0,0,1,0,1,1,1,0,2,0,0,0,0],[0,0,0,0,1,2,1,0,0,2,0,0,0,0,0],[0,0,0,0,3,0,3,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0,2,2],[0,2,0,0,0,0,0,1,1,0,0,0,2,0,0],[0,0,0,2,1,0,1,0,0,0,0,0,2,0,0]],"7":[[0,0,0,0,0,0,0,0,0,0,0,0,4,2,2],[0,0,0,0,0,0,0,1,1,2,1,0,2,0,1],[0,0,2,0,1,0,1,0,0,1,1,0,2,0,0],[0,0,0,0,0,1,0,1,1,2,2,0,0,1,0],[0,0,1,0,0,1,2,0,1,0,1,0,0,1,1],[0,0,0,1,1,2,1,0,0,0,0,1,0,0,2],[0,0,1,0,2,1,0,1,0,0,1,0,0,1,1],[0,1,0,1,0,0,1,0,3,0,0,0,0,1,1],[0,1,0,1,1,0,0,3,0,0,0,0,0,1,1],[0,2,1,2,0,0,0,0,0,3,0,0,0,0,0],[0,1,1,2,1,0,1,0,0,0,2,0,0,0,0],[0,0,0,0,0,3,0,0,0,0,0,2,3,0,0],[2,2,2,0,0,0,0,0,0,0,0,1,1,0,0],[1,0,0,1,1,0,1,1,1,0,0,0,0,2,0],[1,1,0,0,1,2,1,1,1,0,0,0,0,0,0]],"11":[[0,0,2,0,2,0,2,2,2,0,0,2,0,0,0],[0,1,2,2,0,2,0,1,1,1,0,0,0,2,0],[1,2,0,0,1,0,1,0,0,0,3,0,0,2,2],[0,2,0,1,2,0,2,1,1,2,0,0,1,0,0],[1,0,1,2,1,1,1,1,1,0,1,0,2,0,0],[0,2,0,0,1,2,1,1,1,0,0,1,2,1,0],[1,0,1,2,1,1,1,1,1,0,1,0,2,0,0],[1,1,0,1,1,1,1,0,0,2,1,0,1,1,1],[1,1,0,1,1,1,1,0,0,2,1,0,1,1,1],[0,1,0,2,0,0,0,2,2,2,2,0,0,0,1],[0,0,3,0,1,0,1,1,1,2,0,0,0,2,1],[3,0,0,0,0,3,0,0,0,0,0,0,0,0,6],[0,0,0,1,2,2,2,1,1,0,0,0,2,1,0],[0,2,2,0,0,1,0,1,1,0,2,0,1,0,2],[0,0,2,0,0,0,0,1,1,1,1,2,0,2,2]]},"xy":[[0.201,1.0],[0.3193,0.7694],[0.22,0.4968],[0.5489,0.8463],[0.7801,0.8105],[0.6552,0.4433],[0.6746,0.649],[0.9033,0.5298],[1.0,0.6995],[0.3426,0.241],[0.5796,0.2185],[0.0,0.481],[0.2401,0.0],[0.984,0.348],[0.8075,0.1384]]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+(() => {
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = 2 * Math.PI, n = 15, R = [...Array(n).keys()], B = D.B, sum = a => a.reduce((x, y) => x + y, 0), big = x => x.toLocaleString('en-US');
+// a canvas drawn in the page's own pixels, so its words keep their size on a phone
+const fit = (id, ratio, lo = 0, hi = 9999) => { const c = $(id), w = Math.max(120, c.clientWidth), h = Math.round(Math.min(hi, Math.max(lo, w * ratio))), d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)){ c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = g.lineJoin = 'round'; return [g, w, h]; };
+const word = (g, s, x, y, c = '--muted', al = 'left', f = 13) => { g.fillStyle = css(c); g.font = f + 'px ' + css('--sans'); g.textAlign = al; g.fillText(s, x, y); }, line = (g, a, b, c, d, k = '--line', w = 1) => { g.strokeStyle = css(k); g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }, disc = (g, x, y, r, c) => { g.fillStyle = css(c); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }, SEEN = id => { const s = {on: false}; new IntersectionObserver(e => { s.on = e[0].isIntersecting; }).observe($(id)); return s; };
+// ---------- one: hands e^{itE}, E = log p ----------
+const PR = [2, 3, 5, 7, 11, 13], E = PR.map(Math.log), wrap = x => x - TAU * Math.round(x / TAU), HC = ['--s1', '--s2', '--s3', '--ink', '--accent', '--muted'], ck = {t: 0, T: 0, run: !still, busy: false, none: false};
+// the next time after t0 at which the first N hands are all within d of upright: go through the turns of the fastest hand, and cut down the stretch of time in which the others agree
+function search(N, d, t0, done){ const F = E[N - 1]; let k = Math.floor((t0 + d / F) * F / TAU) + 1; const end = k + 3e8, part = () => { const stop = performance.now() + 30; while (performance.now() < stop) for (let j = 0; j < 20000; j++, k++){ const t = TAU * k / F; let lo = -d / F, hi = d / F, i = N - 2; for (; i >= 0; i--){ const p = wrap(E[i] * t); lo = Math.max(lo, (-d - p) / E[i]); hi = Math.min(hi, (d - p) / E[i]); if (lo > hi) break; } if (i < 0){ let a = lo, b = hi; const m = s => Math.max(...E.slice(0, N).map(e => Math.abs(wrap(e * (t + s))))); for (let q = 0; q < 60; q++){ const u = a + (b - a) / 3, v = b - (b - a) / 3; m(u) < m(v) ? b = v : a = u; } return done(t + (a + b) / 2); } } k < end ? setTimeout(part, 0) : done(null); }; part(); }
+const N1 = () => +$('c-n').value, D1 = () => +$('c-d').value, read = t => sum(E.slice(0, N1()).map(e => Math.cos(e * t))) / N1(), apart = () => sum(E.slice(0, N1()).map(e => 2 * Math.abs(Math.sin(e * ck.T / 2)))) / N1();
+function c1(){ const [g, w, h] = fit('c1', .82, 260, 480), r = Math.min(w, h) * .43, x = w / 2, y = h * .52, d = D1() * Math.PI / 180, N = N1(); g.strokeStyle = css('--line'); g.lineWidth = 2; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.fillStyle = css('--s3'); g.globalAlpha = .18; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, -Math.PI / 2 - d, -Math.PI / 2 + d); g.fill(); g.globalAlpha = 1; let in_ = 0; for (let i = N - 1; i >= 0; i--){ const a = wrap(E[i] * ck.t), ok = Math.abs(a) <= d + 1e-9, l = r * (.97 - .1 * i), px = x + l * Math.sin(a), py = y - l * Math.cos(a); in_ += ok; line(g, x, y, px, py, HC[i], ok ? 4.5 : 2.6); disc(g, px, py, 11, HC[i]); g.fillStyle = css('--panel'); g.font = '600 12px ' + css('--sans'); g.textAlign = 'center'; g.fillText(PR[i], px, py + 4); } disc(g, x, y, 5, '--ink'); ck.in = in_; $('c1').dataset.t = ck.t; }
+function c2(){ const [g, w, h] = fit('c2', .5, 200, 300), s0 = ck.t - ck.T, span = 24, y = v => h * .48 - h * .42 * v, X = s => w / 2 + (s - s0) * w / span; line(g, 0, y(0), w, y(0)); const tr = (T, c, lw, al) => { g.strokeStyle = css(c); g.lineWidth = lw; g.globalAlpha = al; g.beginPath(); for (let px = 0; px <= w; px += 1.5) g.lineTo(px, y(read(T + s0 + (px - w / 2) * span / w))); g.stroke(); g.globalAlpha = 1; }; tr(0, '--s1', ck.T ? 7 : 3, ck.T ? .4 : 1); if (ck.T) tr(ck.T, '--s2', 2.2, 1); line(g, w / 2, 8, w / 2, h - 22, '--muted', 1); disc(g, w / 2, y(read(ck.t)), 5.5, ck.T ? '--s2' : '--s1'); if (Math.abs(X(0) - w / 2) < w / 2 - 30){ line(g, X(0), 8, X(0), h - 22, '--s3', 1); word(g, 'all upright', X(0), h - 6, '--s3', 'center'); } }
+function csay(){ $('c-nv').textContent = N1(); $('c-dv').textContent = 'within ' + D1() + '°'; $('cs').textContent = ck.busy ? 'Looking…' : ck.none ? 'Not in the first hundred million turns of the fastest hand. Allow a little more.' : ck.T ? `At time ${big(+ck.T.toFixed(2))} all ${N1()} hands stand within ${(Math.max(...E.slice(0, N1()).map(e => Math.abs(wrap(e * ck.T)))) * 180 / Math.PI).toFixed(1)}° of upright. By then the fastest has gone round ${big(Math.round(E[N1() - 1] * ck.T / TAU))} times. From here on the two curves are never more than ${apart().toFixed(2)} apart.` : (ck.in === N1() ? 'All the hands are upright, and setting off.' : `The hands have drifted apart. ${ck.in} of ${N1()} ${ck.in === 1 ? 'is' : 'are'} upright just now.`); $('cs').dataset.t = ck.T; }
+const c0 = () => { ck.t = 0; ck.T = 0; ck.none = false; c1(); c2(); csay(); }; $('c-n').oninput = $('c-d').oninput = c0; $('c-0').onclick = c0;
+$('c-j').onclick = () => { if (ck.busy) return; ck.busy = true; ck.none = false; csay(); search(N1(), D1() * Math.PI / 180, ck.T + 1, T => { ck.busy = false; if (T === null) ck.none = true; else { ck.T = T; ck.t = still ? T : T - 3.5; } c1(); c2(); csay(); }); };
+// ---------- two: the net at 167. 80 mᵢBᵢₖ lanes on the road i → k, as many back; a drop's lane is the one it came by ----------
+const m = Array(n).fill(0), B2 = B[2]; m[1] = 1; for (let go = true; go;){ go = false; for (const i of R) for (const k of R) if (m[i] && !m[k] && B2[i][k]){ m[k] = m[i] * B2[i][k] / B2[k][i]; go = true; } } const MT = sum(m);
+const from = [], to = []; for (const i of R) for (const k of R) for (let s = 0, c = Math.round(80 * m[i] * B2[i][k]); s < c; s++){ from.push(i); to.push(k); } const LN = from.length, IN = R.map(k => [...Array(LN).keys()].filter(e => to[e] === k)), OUTL = R.map(k => [...Array(LN).keys()].filter(e => from[e] === k)), slot = new Int32Array(LN); IN.forEach(a => a.forEach((e, i) => { slot[e] = i; }));
+// the table of the cup that remembers: at each curve one shuffle of its lanes, fixed once and for all
+const W = new Int32Array(LN), V = new Int32Array(LN); { let s = 11; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; for (const k of R){ const o = OUTL[k].slice(); for (let i = o.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } IN[k].forEach((e, i) => { W[e] = o[i]; V[o[i]] = e; }); } }
+const CY = [], wh = new Int32Array(LN).fill(-1), ps = new Int32Array(LN); for (let e = 0; e < LN; e++) if (wh[e] < 0){ const c = []; let x = e; while (wh[x] < 0){ wh[x] = CY.length; ps[x] = c.length; c.push(x); x = W[x]; } CY.push(c); } const gcd = (a, b) => b ? gcd(b, a % b) : a, after = (e, N) => { const c = CY[wh[e]]; return c[(((ps[e] + N) % c.length) + c.length) % c.length]; }, period = c => [...new Set(IN[c].map(e => CY[wh[e]].length))].reduce((a, b) => a / gcd(a, b) * b, 1), pick = a => a[Math.floor(Math.random() * a.length)];
+const kp = {c: 2, hop: 0, q: 1, dir: 1, run: !still, rem: +(Math.random() < .5), known: false, L: 0, hold: 0, top: 0, goal: null, seen: false}, X = [[], []], O = [[], []];
+const pour = c => { kp.c = c; kp.hop = 0; kp.q = 1; kp.dir = 1; kp.run = !still; kp.top = 0; kp.goal = null; kp.hold = 0; kp.seen = false; kp.L = period(c); for (const j of [0, 1]){ X[j] = IN[c].slice(); O[j] = X[j].slice(); } drawK(); ksay(); };
+const home = j => X[j].filter(e => to[e] === kp.c).length;
+// one beat. Forwards: out by the table's lane, or by any lane. Turned round: back down the lane it came by, or, if that is forgotten, down any lane that leads in
+function beat(){ for (const j of [0, 1]){ O[j] = X[j].slice(); X[j] = j === kp.rem ? X[j].map(e => kp.dir > 0 ? W[e] : V[e]) : X[j].map(e => kp.dir > 0 ? pick(OUTL[to[e]]) : pick(IN[from[pick(IN[to[e]])]])); } kp.hop += kp.dir; kp.q = 0; }
+const PL = D.xy.map(([x, y]) => [.5 + .74 * (x - .5), .5 + .74 * (y - .5)]), ROADS = R.flatMap(i => R.filter(k => k > i && B2[i][k]).map(k => [i, k]));
+function cup(j){ const [g, w] = fit('k' + j, 1), Q = PL.map(([x, y]) => [x * w, y * w]), pr = w * .052, big_ = i => pr * Math.sqrt(m[i]) ** .6; disc(g, w / 2, w / 2, w * .5, '--rim'); disc(g, w / 2, w / 2, w * .475, '--cof'); for (const [i, k] of ROADS) line(g, ...Q[i], ...Q[k], '--road', Math.max(1, w * .006) * Math.max(B2[i][k], B2[k][i])); R.forEach(i => { disc(g, ...Q[i], big_(i), '--pit'); if (i === kp.c){ g.strokeStyle = css('--milk'); g.globalAlpha = .55; g.lineWidth = 1.5; g.beginPath(); g.arc(...Q[i], big_(i) + 3, 0, TAU); g.stroke(); g.globalAlpha = 1; } });
+  const place = e => { const k = to[e], s = slot[e], r = big_(k) * .92 * Math.sqrt((s + .5) / IN[k].length), a = s * 2.39996; return [Q[k][0] + r * Math.cos(a), Q[k][1] + r * Math.sin(a)]; }, q = kp.q * kp.q * (3 - 2 * kp.q), rd = Math.max(1.2, w * .0062); g.fillStyle = css('--milk'); X[j].forEach((e, i) => { const a = place(O[j][i]), b = place(e); let x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q; if (to[O[j][i]] === to[e] && kp.q < 1){ const z = Q[to[e]], dx = z[0] - w / 2, dy = z[1] - w / 2, l = Math.hypot(dx, dy) || 1, u = Math.sin(Math.PI * q) * pr * 1.5; x += dx / l * u; y += dy / l * u; } g.beginPath(); g.arc(x, y, rd, 0, TAU); g.fill(); }); $('k' + j).dataset.home = home(j); }
+const drawK = () => { cup(0); cup(1); };
+function ksay(){ const a = home(kp.rem), b = home(1 - kp.rem), nm = j => 'AB'[j]; for (const j of [0, 1]) $('kh' + j).textContent = 'Cup ' + nm(j) + (kp.known ? j === kp.rem ? ', which remembers' : ', which forgets' : ''); $('k-go').textContent = kp.run ? 'Hold' : 'Run'; $('k-jump').disabled = !kp.known; $('k-turn').disabled = kp.hop > 1e6 || kp.dir < 0 && kp.hop > 0 || kp.hop === 0; const yrs = Math.round(kp.L / 31557600);
+  $('ks').textContent = kp.goal !== null && kp.hop < kp.goal ? `Nobody has turned anything. It is beat ${big(kp.hop)}, and both cups are running forwards, as they always have.` : kp.goal !== null && kp.hop === kp.goal ? `Beat ${big(kp.goal)}. In cup ${nm(kp.rem)} all ${a} drops are back where they were poured, by themselves. At a beat a second you would have waited ${big(yrs)} years. In cup ${nm(1 - kp.rem)} there are ${b}, and it is not waiting for anything.` : kp.dir < 0 && kp.hop > 0 ? `Going back. ${kp.hop} ${kp.hop === 1 ? 'beat' : 'beats'} to go.` : kp.dir < 0 ? `Back at the beginning. In cup ${nm(kp.rem)} ${a} of 240 drops are home. In cup ${nm(1 - kp.rem)}, ${b}. That one forgets.` : kp.hop === 0 ? 'All the milk is in one place. Press another place to pour it there.' : kp.hop > 1e6 ? `Beat ${big(kp.hop)}. The milk has gone off again.` : `${kp.hop} ${kp.hop === 1 ? 'beat' : 'beats'}. At the place where it was poured there are still ${home(0)} drops in cup A and ${home(1)} in cup B. ${kp.hop > 7 && !kp.known ? 'Which one remembers?' : ''}`; $('ks').dataset.hop = kp.hop; }
+$('k-go').onclick = () => { if (still){ if (kp.hop > 1e6 || kp.dir < 0) pour(kp.c); for (let j = 0; j < 12; j++) beat(); kp.q = 1; drawK(); return ksay(); } if (!kp.run && (kp.dir < 0 && kp.hop === 0)) pour(kp.c); kp.run = !kp.run || kp.hop === 0; kp.hold = 0; ksay(); }; $('k-turn').onclick = () => { kp.dir = -1; kp.run = true; kp.hold = 0; ksay(); if (still){ while (kp.hop > 0) beat(); kp.q = 1; kp.run = false; kp.known = true; drawK(); ksay(); } }; $('k-new').onclick = () => { kp.rem = +(Math.random() < .5); kp.known = false; pour(kp.c); };
+$('k-jump').onclick = () => { const c = kp.c; pour(c); kp.goal = kp.L; kp.hop = kp.L - 9; X[kp.rem] = IN[c].map(e => after(e, kp.hop)); X[1 - kp.rem] = IN[c].map(() => Math.floor(Math.random() * LN)); O[0] = X[0].slice(); O[1] = X[1].slice(); kp.hold = .8; if (still){ while (kp.hop < kp.goal) beat(); kp.q = 1; } else kp.run = true; drawK(); ksay(); };
+for (const j of [0, 1]) $('k' + j).onclick = e => { const r = $('k' + j).getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, i = R.reduce((b, i) => Math.hypot(PL[i][0] - x, PL[i][1] - y) < Math.hypot(PL[b][0] - x, PL[b][1] - y) ? i : b, 0); if (m[i] === 1 && Math.hypot(PL[i][0] - x, PL[i][1] - y) < .1){ pour(i); ledger(); } };
+function stepK(d){ if (!kp.run) return; if (kp.hold > 0){ kp.hold -= d; return; } if (kp.q < 1){ kp.q = Math.min(1, kp.q + d / (kp.dir < 0 ? .42 : .6)); if (kp.q === 1){ if (kp.dir < 0 && kp.hop === 0){ kp.run = false; kp.known = true; } else if (kp.hop === kp.goal) kp.run = false; else kp.hold = .1; ksay(); } drawK(); return; } beat(); }
+// ---------- three: entropy in questions (log₂). p the law of the drop's lane, f what is seen: kept f p and lost f p ----------
+const h2 = p => p > 0 ? -p * Math.log2(p) : 0, half = PL.map(([x]) => +(x > .5)), led = {far: false, n: 0}; let LA = [], LB = [];
+const names = {c: i => i, h: i => half[i], n: () => 0}, keep = (law, f) => { if (f === 'l') return null; const o = {}; R.forEach(i => { const k = names[f](i); o[k] = (o[k] || 0) + law[i]; }); return sum(Object.values(o).map(h2)); };
+// the law on the curves: counted for the table, P = B/3 for the walk. Forgotten lanes are equally likely within a curve
+function ledger(){ const f = $('l-f').value, N0 = led.far ? kp.L - 30 : 0; LA = []; LB = []; let p = R.map(i => +(i === kp.c)); if (led.far) for (let s = 0; s < 400; s++) p = R.map(k => sum(R.map(i => p[i] * B2[i][k] / 3))); for (let s = 0; s <= 60; s++){ const law = Array(n).fill(0); IN[kp.c].forEach(e => { law[to[after(e, N0 + s)]] += 1 / 240; }); const ta = Math.log2(240), a = keep(law, f); LA.push([a === null ? ta : a, ta]); const tb = sum(p.map((x, i) => h2(x) + x * Math.log2(IN[i].length))), b = keep(p, f); LB.push([b === null ? tb : b, tb]); p = R.map(k => sum(R.map(i => p[i] * B2[i][k] / 3))); } drawL(); }
+function area(id, L){ const [g, w, h] = fit(id, .62, 220, 340), x0 = 34, X = s => x0 + (w - x0 - 8) * s / 60, Y = v => h - 24 - (h - 40) * v / 12.6; for (const v of [0, 4, 8, 12]){ line(g, x0, Y(v), w - 8, Y(v)); word(g, v, x0 - 8, Y(v) + 4, '--muted', 'right'); } const fillA = (lo, hi, c) => { g.fillStyle = css(c); g.globalAlpha = .6; g.beginPath(); L.forEach((q, s) => g.lineTo(X(s), Y(hi(q)))); for (let s = 60; s >= 0; s--) g.lineTo(X(s), Y(lo(L[s]))); g.fill(); g.globalAlpha = 1; }; fillA(() => 0, q => q[0], '--s1'); fillA(q => q[0], q => q[1], '--s2'); g.strokeStyle = css('--ink'); g.lineWidth = 2.5; g.beginPath(); L.forEach((q, s) => g.lineTo(X(s), Y(q[1]))); g.stroke(); const s = led.n; line(g, X(s), 10, X(s), h - 24, '--ink', 1.5); disc(g, X(s), Y(L[s][0]), 5, '--s1'); disc(g, X(s), Y(L[s][1]), 5, '--ink'); [0, 20, 40, 60].forEach(s => word(g, led.far ? s === 0 ? '−30' : s === 60 ? '+30' : s === 20 ? '−10' : '+10' : s, X(s), h - 6, '--muted', s === 60 ? 'right' : 'center')); $(id).dataset.v = L[s].join(); }
+function drawL(){ area('l1', LA); area('l2', LB); const s = led.n, [a, t] = LA[s], [b, u] = LB[s], f1 = x => Math.abs(x).toFixed(1), at = led.far ? kp.L - 30 + s : s; $('l-v').textContent = led.far ? big(at) : s; $('ls').textContent = `${led.far && s === 30 ? 'The milk is back. ' : ''}At beat ${big(at)}, remembering: ${f1(a)} questions about what you can see and ${f1(t - a)} about what you cannot, ${f1(t)} in all. Forgetting: ${f1(b)} and ${f1(u - b)}, ${f1(u)} in all.`; $('l-j').textContent = led.far ? 'Back to the start' : 'Go to where the milk comes back'; }
+$('l-f').onchange = ledger; $('l-n').oninput = () => { led.auto = false; led.n = +$('l-n').value; drawL(); }; $('l-j').onclick = () => { led.auto = false; led.far = !led.far; led.n = led.far ? 30 : 0; $('l-n').value = led.n; ledger(); }; led.auto = !still;
+// ---------- four: the gas. a′ = −(a − Pa) − κ v b, b′ = −(b − Pb) + κ v a (`Amp` with r = c = 1, κ = εk), against e^{−νκ²t} ----------
+const NOTE = {}; for (const q of Object.keys(B)){ const A = R.map(i => R.map(k => Math.sqrt(m[i] / m[k]) * B[q][i][k])), Z = R.map(i => R.map(k => +(i === k))); for (let s = 0; s < 60; s++) for (let p = 0; p < n; p++) for (let r = p + 1; r < n; r++){ if (Math.abs(A[p][r]) < 1e-15) continue; const h = (A[r][r] - A[p][p]) / (2 * A[p][r]), t = Math.sign(h || 1) / (Math.abs(h) + Math.sqrt(1 + h * h)), c = 1 / Math.sqrt(1 + t * t), z = t * c; for (const Y of [A, Z]) for (let k = 0; k < n; k++){ const a = Y[k][p], b = Y[k][r]; Y[k][p] = c * a - z * b; Y[k][r] = z * a + c * b; } for (let k = 0; k < n; k++){ const a = A[p][k], b = A[r][k]; A[p][k] = c * a - z * b; A[r][k] = z * a + c * b; } } NOTE[q] = R.slice().sort((a, b) => A[b][b] - A[a][a]).map(j => ({lam: A[j][j], v: R.map(i => Z[i][j] / Math.sqrt(m[i]) * Math.sqrt(MT))})); }
+const gs = {q: 2, k: 1, t: 0, dots: [], a: [], b: [], run: !still}, KAP = .045, ST = 3, PER = ST * TAU / KAP, nu = () => (gs.q + 1) / (gs.q + 1 - NOTE[gs.q][gs.k].lam), mu = () => NOTE[gs.q][gs.k].lam / (gs.q + 1); let PC = [];
+const choose = (w, T) => { let x = Math.random() * T, i = 0; while (i < n - 1 && (x -= w[i]) > 0) i++; return i; };
+function stripes(){ if (gs.tr && gs.tr.length > 20) gs.old = [...(gs.old || []), gs.tr].slice(-6); gs.tr = [[0, 1]]; gs.t = 0; gs.a = Array(n).fill(1); gs.b = Array(n).fill(0); gs.dots = []; while (gs.dots.length < 1700){ const x = Math.random() * PER; if (Math.random() < (1 + Math.cos(KAP * x)) / 2) gs.dots.push({i: choose(m, MT), x, y: Math.random()}); } gs.rank = R.slice().sort((a, b) => NOTE[gs.q][gs.k].v[b] - NOTE[gs.q][gs.k].v[a]); gs.row = R.map(i => gs.rank.indexOf(i)); }
+function flow(T){ const v = NOTE[gs.q][gs.k].v, M = B[gs.q], q1 = gs.q + 1, P = u => R.map(i => sum(R.map(k => M[i][k] * u[k])) / q1), F = (a, b) => { const pa = P(a), pb = P(b); return [R.map(i => pa[i] - a[i] - KAP * v[i] * b[i]), R.map(i => pb[i] - b[i] + KAP * v[i] * a[i])]; }, ad = (u, w, s) => u.map((x, i) => x + s * w[i]); let N = Math.max(1, Math.ceil(T / .2)), d = T / N; while (N--){ const {a, b} = gs, [a1, b1] = F(a, b), [a2, b2] = F(ad(a, a1, d / 2), ad(b, b1, d / 2)), [a3, b3] = F(ad(a, a2, d / 2), ad(b, b2, d / 2)), [a4, b4] = F(ad(a, a3, d), ad(b, b3, d)); gs.a = a.map((x, i) => x + d / 6 * (a1[i] + 2 * a2[i] + 2 * a3[i] + a4[i])); gs.b = b.map((x, i) => x + d / 6 * (b1[i] + 2 * b2[i] + 2 * b3[i] + b4[i])); gs.t += d; for (const o of gs.dots){ o.x = (o.x + v[o.i] * d + PER) % PER; if (Math.random() < 1 - Math.exp(-d)) o.i = choose(M[o.i], q1); } } }
+const strength = () => sum(R.map(i => m[i] * gs.a[i])) / MT, shear = () => Math.exp(-nu() * KAP * KAP * gs.t);
+function t1(){ const [g, w, h] = fit('t1', .93, 330, 660), x0 = 46, bw = w - x0 - 4, hh = h * .2, rh = (h - hh - 14) / n, v = NOTE[gs.q][gs.k].v, vm = Math.max(...v.map(Math.abs)); g.fillStyle = css('--cof'); g.fillRect(x0, 0, bw, rh * n); R.forEach(i => { const r = gs.row[i], y = rh * (r + .5); if (r) line(g, x0, rh * r, x0 + bw, rh * r, '--pit', 1); const l = 17 * v[i] / vm, c = v[i] > 0 ? '--s1' : '--s2'; if (Math.abs(l) > .6){ line(g, 22 - l, y, 22 + l, y, c, 2.4); const s = Math.sign(l), z = Math.min(5, Math.abs(l)); line(g, 22 + l, y, 22 + l - s * z, y - z * .8, c, 2.4); line(g, 22 + l, y, 22 + l - s * z, y + z * .8, c, 2.4); } else disc(g, 22, y, 2, '--muted'); }); g.fillStyle = css('--milk'); const rd = Math.max(1.2, Math.min(2.3, w / 330)); for (const o of gs.dots){ g.beginPath(); g.arc(x0 + bw * o.x / PER, rh * (gs.row[o.i] + .12 + .76 * o.y), rd, 0, TAU); g.fill(); }
+  const top = rh * n + 14, Y = z => h - 2 - (hh - 4) * z / 2.3, NB = 36, H = Array(NB).fill(0); gs.dots.forEach(o => { H[Math.min(NB - 1, Math.floor(NB * o.x / PER))] += NB / gs.dots.length; }); g.fillStyle = css('--s1'); g.globalAlpha = .35; H.forEach((z, i) => g.fillRect(x0 + bw * i / NB + .5, Y(z), bw / NB - 1, h - 2 - Y(z))); g.globalAlpha = 1; line(g, x0, h - 2, x0 + bw, h - 2); g.strokeStyle = css('--ink'); g.lineWidth = 2.2; g.beginPath(); const S = shear(); for (let p = 0; p <= bw; p += 2) g.lineTo(x0 + p, Y(1 + S * Math.cos(KAP * PER * p / bw))); g.stroke(); word(g, 'milk', 2, top + hh / 2, '--muted'); $('t1').dataset.s = [strength(), S, gs.t, nu()].join(); }
+function t2(){ const [g, w, h] = fit('t2', .44, 150, 220), M = mu(), y0 = h * (M < 0 ? .5 : .84), up = h * (M < 0 ? .4 : .76), bw = Math.min(30, (w - 10) / 16); line(g, 0, y0, w, y0); for (let j = 0; j < 16; j++){ const z = M ** j, H = z * up; g.fillStyle = css(z > 0 ? '--s1' : '--s2'); g.fillRect(4 + bw * j + 1, Math.min(y0, y0 - H), bw - 3, Math.max(1, Math.abs(H))); } word(g, 'hops: 0, 1, 2, …', 4, h - 4); word(g, 'sum ' + nu().toFixed(2), w - 4, 18, '--ink', 'right', 16); $('t2').dataset.nu = nu(); }
+const X3 = w => v => 12 + (w - 24) * Math.log(v / .47) / Math.log(20 / .47);
+function t3(){ const [g, w, h] = fit('t3', .24, 96, 120), X = X3(w), q = gs.q, a = (q + 1) / (Math.sqrt(q) + 1) ** 2, b = (q + 1) / (Math.sqrt(q) - 1) ** 2, y = h * .5; g.fillStyle = css('--s3'); g.globalAlpha = .13; g.fillRect(X(a), 14, X(b) - X(a), h - 40); g.globalAlpha = 1; for (const z of [a, b]){ line(g, X(z), 10, X(z), h - 24, '--s3', 2.5); } [.5, 1, 2, 5, 10, 20].forEach(z => { line(g, X(z), h - 26, X(z), h - 21, '--muted'); word(g, z, X(z), h - 6, '--muted', z === 20 ? 'right' : 'center', 12); }); line(g, 4, h - 26, w - 4, h - 26); for (let k = 1; k < n; k++) if (k !== gs.k){ g.globalAlpha = .55; disc(g, X((q + 1) / (q + 1 - NOTE[q][k].lam)), y, 5, '--s1'); g.globalAlpha = 1; } disc(g, X(nu()), y, 9, '--s2'); $('t3').dataset.v = [a, nu(), b].join(); }
+function tsay(){ const k = gs.k, M = mu(), v = nu(), half_ = Math.log(2) / (v * KAP * KAP); $('t-kv').textContent = k + ' of 14'; [...$('t-q').children].forEach(b => b.setAttribute('aria-pressed', +b.textContent === gs.q)); const pc = Math.round(Math.abs(M) * 100); $('ts').textContent = `One hop leaves ${pc < 1 ? 'nothing' : pc + '%'} of the wind${M < 0 && pc >= 1 ? ', turned round' : ''}. Thickness ${v.toFixed(2)}, between the walls at ${((gs.q + 1) / (Math.sqrt(gs.q) + 1) ** 2).toFixed(2)} and ${((gs.q + 1) / (Math.sqrt(gs.q) - 1) ** 2).toFixed(2)}. The stripes should be half gone after ${Math.round(half_)} hops. So far: ${Math.round(gs.t)} hops, and ${Math.round(100 * strength())}% of the stripes are left.`; }
+function t4(){ const [g, w, h] = fit('t4', .36, 130, 180), x0 = 40, X = s => x0 + (w - x0 - 6) * s / 700, Y = z => h - 22 - (h - 32) * z; for (const z of [0, .5, 1]){ line(g, x0, Y(z), w - 6, Y(z)); word(g, z * 100 + '%', x0 - 4, Y(z) + 4, '--muted', 'right', 11); } [0, 200, 400, 600].forEach(s => word(g, s, X(s), h - 5, '--muted', 'center', 12)); const tr = (L, c, lw, al) => { g.strokeStyle = css(c); g.lineWidth = lw; g.globalAlpha = al; g.beginPath(); for (const [s, z] of L) if (s <= 700) g.lineTo(X(s), Y(z)); g.stroke(); g.globalAlpha = 1; }; (gs.old || []).forEach(L => tr(L, '--s1', 2, .35)); g.setLineDash([5, 5]); tr([...Array(141).keys()].map(s => [5 * s, Math.exp(-nu() * KAP * KAP * 5 * s)]), '--ink', 1.5, .8); g.setLineDash([]); tr(gs.tr, '--s2', 3, 1); }
+const again = () => { stripes(); t4(); t1(); t2(); t3(); tsay(); }; $('t-k').oninput = () => { gs.k = +$('t-k').value; again(); }; $('t-go').onclick = () => { again(); if (still){ { const T = Math.log(2) / (nu() * KAP * KAP) / 40; for (let j = 0; j < 40; j++){ flow(T); gs.tr.push([gs.t, strength()]); } } t1(); t4(); tsay(); } }; $('t-q').innerHTML = Object.keys(B).map(q => `<button>${q}</button>`).join(''); $('t-q').onclick = e => { const b = e.target.closest('button'); if (b){ gs.q = +b.textContent; again(); } }; $('t3').onclick = e => { const r = $('t3').getBoundingClientRect(), x = e.clientX - r.left, Xx = X3(r.width), f = k => Math.abs(Xx((gs.q + 1) / (gs.q + 1 - NOTE[gs.q][k].lam)) - x); let b = 1; for (let k = 2; k < n; k++) if (f(k) < f(b)) b = k; gs.k = b; $('t-k').value = b; again(); };
+// ---------- the clock ----------
+const all = () => { c1(); c2(); csay(); drawK(); drawL(); t1(); t2(); t3(); t4(); tsay(); }; pour(2); ledger(); stripes(); all(); const S1 = SEEN('c1'), S2 = SEEN('c2'), S3 = SEEN('k0'), S4 = SEEN('k1'), S5 = SEEN('l1'), S6 = SEEN('t1'); let last = 0, said = 0, slow = 0;
+const tick = now => { const d = Math.min(.05, (now - last) / 1000); last = now; if ((S1.on || S2.on) && ck.run){ ck.t += 1.1 * d; c1(); c2(); if (now - said > 400 && !ck.busy && !ck.T && !ck.none){ said = now; csay(); } } if (S3.on || S4.on) stepK(d); if (S5.on && led.auto && led.n < 60){ led.w = (led.w || 0) + d; if (led.w > .12){ led.w = 0; led.n++; $('l-n').value = led.n; drawL(); } } if (S6.on && gs.run && shear() > .01){ flow(24 * d); gs.tr.push([gs.t, strength()]); t1(); t4(); if (now - slow > 300){ slow = now; tsay(); } } requestAnimationFrame(tick); }; if (!still) requestAnimationFrame(tick);
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(all, 120); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', all);
+})();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

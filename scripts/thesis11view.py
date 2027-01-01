@@ -2,7 +2,7 @@
 """scripts/thesis11view.py — write dag/viewer/thesis11.html: thesis chapter 11, quantum mechanics from the flip, told as one story.
 
 Tom 2026-12-30: "read chapter 11 of the thesis final", "explain the physics in the math", "you want to update the viewer maybe make a page chapter 11 thesis".
-The chapter is latticedefect/new-physics thesis_final/11_qm_brandt_arithmetic/chapter.md; the reading of it with its Lean is
+The chapter is private; the reading of it with its Lean is
 dag/plans/2026-12-30_thesis_ch11_math.md, and the joins are 425 (the measurement is Frobenius), 434 (one power of 2 up is the Galois swap, the uncertainty
 principle) and 437 (the half-boost threshold).
 
@@ -31,6 +31,7 @@ CITED = [
 BODY = N.STORY + r'''
 <section class="story" id="flip">
   <h2>The flip is the Hamiltonian</h2>
+  <p class="lede"><b>New to this chapter? Read its story first: <a href="chapter11.html">What happens when you look?</a></b> This page follows more of the chapter.</p>
   <p>Take the elliptic curves in characteristic 167 that have no points of order 167. Up to isomorphism there are fifteen of them, the supersingular curves, and from each one three maps of degree 2 lead to others. Chapter 11 of the thesis reads the matrix that counts those maps as a Hamiltonian: a particle hops from curve to curve, three ways out of each.</p>
   <p>Every such map can be walked back: an isogeny has a dual, and going there and back is multiplication by 2. Counted with the weights of the curves, which are 2 at j = 1728 and 3 at j = 0, the matrix is therefore symmetric ({{massForm167_symm}}). So the evolution it generates is unitary, and the total probability is kept. Its notes, the eigenvalues, are waves that travel: each is λ = 2<sup>s</sup> + 2<sup>1−s</sup> with s on the line Re s = ½, apart from the light at λ = 3 ({{re_half_iff_confined}}). None of them is bound.</p>
 </section>

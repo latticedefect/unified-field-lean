@@ -1,0 +1,31 @@
+-- module Vendor/Whole/Dec31/CascadeBoxes/OnlyFour.lean d35204e741de614e
+-- module Vendor/Whole/Dec31/CascadeBoxes/OnlyFourAll.lean f96b34613b88ef3b
+-- module Vendor/Whole/Dec31/CascadeBoxes/TwentyNumbers.lean b6f297bd980b5e4d
+-- module Vendor/Whole/Jan01/FromSymmetry/Bend.lean a414ca1219be5d5c
+-- module Vendor/Whole/Jan01/FromSymmetry/Covariant.lean 12e9288beaced0dd
+-- module Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean 6475866375022939
+-- module Vendor/Whole/Jan01/FromSymmetry/Groups.lean 7e71ea0ab89fcf14
+-- module Vendor/Whole/Jan01/FromSymmetry/Natural.lean b57b3af5765bacf7
+-- module Vendor/Whole/Jan01/FromSymmetry/TwoNumbers.lean e87cdae87e4e0bf0
+-- module Vendor/Whole/Jan01/LeadJoins/Across.lean 7b104d7642c94c25
+-- module Vendor/Whole/Jan01/OneConstant/Split.lean 5b1ae6f57dcd6005
+-- module Vendor/Whole/Jan01/OneConstant/Universes.lean 7e984a1c62fcb4f0
+'RH.CascadeBoxes.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.two_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.enough_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.law_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.form_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.reads_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.natural_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.natural_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.bend_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.what_keeping_adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.planes_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.resp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.only_four_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.second_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.constant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.one_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.light_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.universe_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26700 MB, largest Lean process 10357 MB, 35 s compiling, done

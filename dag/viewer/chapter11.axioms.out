@@ -1,0 +1,35 @@
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean 625773b532daaa01
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Readout.lean 24e685f9bafeeeb3
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
+-- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 0da1aad4f5a6d91e
+-- module Vendor/Whole/Dec31/ThesisCh4/CharPoly.lean e5016a415f93d76b
+-- module Vendor/Whole/Jan01/OneConstant/Record.lean 8db5ccdabb58b0e6
+-- module Vendor/Whole/Jan01/ThesisCh11/Bell.lean 895489b646a625cc
+-- module Vendor/Whole/Jan01/ThesisCh11/QM.lean 0116a494f4a83182
+'RH.MeasurementFrobenius.golden_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.definite_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.uncertainty_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.galois_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.local_chsh' depends on axioms: [propext, Quot.sound]
+'RH.ThesisCh11.Bell.local_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.chsh_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.no_signalling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Z_anticomm_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_of_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.H_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.record_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.record_is_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.many_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Tp_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_trivial_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.golden_is_frobenius_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.born_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.QuantumMechanics.born_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.detailed_balance' depends on axioms: [propext, Quot.sound]
+'RH.ThesisCh4.charpoly_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 27733 MB, largest Lean process 10362 MB, 24 s compiling, done

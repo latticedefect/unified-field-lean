@@ -1,0 +1,19 @@
+-- module Vendor/Whole/Jan01/FourColours/FamilyShape.lean cd8fa7733715d071
+-- module Vendor/Whole/Jan01/FourColours/Frame.lean e3a71cca5a76017f
+'RH.FourColours.matter_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.card_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.card_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.fractional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.where_states_are' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.generation_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.volume_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.one_pair_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.up_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.up_quarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.down_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.down_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.down_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 24461 MB, largest Lean process 6019 MB, 12 s compiling, done

@@ -142,7 +142,7 @@ BODY = r'''
   <p class="big">Proved: the four rings of the packing; the octonions’ table, its fourteen turns, and that the eight which keep one direction are those of <span class="mono">SU(3)</span>; the three rich lines and where they meet; the three copies of one family among the 240, with its charges, and the four sums that hold a family together.</p>
   <p class="big">The chapter’s readings: that the direction held still is time and the three pairs are colours; that the packing’s diagonal and <span class="mono">e₇</span> are one and the same; that the three corners are the three families.</p>
   <p class="big">What it owes: colour has turned up twice, as what is left when <span class="mono">e₇</span> is held and as what turns inside a family, and the map that makes the two one is still to be given. So is the reason why one direction among all the whole octonions should be the one that is held.</p>
-  <p class="big">The chapter has much more in it, and <a href="thesis8.html">another page</a> goes through it section by section. Next: <a href="thesis9.html">chapter 9</a>, where the strong force is set to work.</p>
+  <p class="big">The chapter has much more in it, and <a href="thesis8.html">another page</a> goes through it section by section. Next: <a href="chapter9.html">chapter 9</a>, where the strong force is set to work.</p>
 </section>
 <section id="thm-s">
   <h2>The theorems on this page</h2>

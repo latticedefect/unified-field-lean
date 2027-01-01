@@ -1,0 +1,25 @@
+-- module Vendor/Whole/Jan01/CascadeScout/Returns.lean 8638291f6c5b3cf9
+-- module Vendor/Whole/Jan01/CascadeScout/Worlds.lean 339e6b5700d2f849
+-- module Vendor/Whole/Jan01/CompressionJoin/Fold.lean f6a99884e0ec2957
+-- module Vendor/Whole/Jan01/FrictionJoin/Arrow.lean 005f1e026edba422
+-- module Vendor/Whole/Jan01/FrictionJoin/EveryLevel.lean 35e2a17aa6be01f9
+-- module Vendor/Whole/Jan01/FrictionJoin/Networks.lean 3c47bc1d6dca56a2
+-- module Vendor/Whole/Jan01/FrictionJoin/Streams.lean 1b141d7843b866fd
+'RH.CascadeScout.phases_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeScout.sum_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeScout.mean_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeScout.settles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeScout.zeta_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeScout.zeta_no_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeScout.surface_forgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CompressionJoin.shannon_eq_kept_add_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.fold_no_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.gravity_no_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.hops_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.kinetic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.shear_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.viscosity_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.viscosity_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.family_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.viscosity_every_level_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28804 MB, largest Lean process 10565 MB, 30 s compiling, done
