@@ -319,6 +319,14 @@ For the Schwarzschild hole of anti-de Sitter space in any dimension the horizon 
 energy is the Einstein action of the solution (`tendsto_action_sub`, `entropy_of_action` in
 [AdsHole](../../Vendor/Whole/Dec24/GravityLaw/AdsHole/)).
 
+## The flow fixes the thermal state, 2026-12-31
+
+`RH.ThermalFlow.kms_iff`, no hypothesis ([ThermalFlow](../../Vendor/Whole/Dec31/ThermalFlow/), join 750). A system with energies `E` that is in heat balance with its own motion at the temperature `1/β` is in the state `e^{−βE}/Z`, and in no other; there is such a state exactly when `Z` is finite.
+The quantum lattice of gravity has one at every temperature (`gravity_kms`). The gas with the energies `log n`, whose clock is that of gravity's light cone (`RH.LatticeWork.one_clock`), has one exactly for `β > 1`, and there `Z = ζ(β)` (`primes_kms`).
+
+Beside it, in [CascadeBoxes](../../Vendor/Whole/Dec31/CascadeBoxes/), in the order of Emad Mostaque's CASCADE: no finite number of contacts reaches zero temperature (`third_law`); the curvature at a point is twenty numbers, ten of them in empty space (`twenty`, `vacuum_ten`); the vacuum of an expanding universe is warm at `H/2π`, whatever the mass, and at no other temperature (`balanced_iff`);
+the free field on the sphere is reflection positive in every dimension (`sphere_positive`); and from three dimensions on, gravity has both waves in empty space and a single empty space only in four, for the equations made of Lovelock's first two tensors (`only_four`).
+
 ## Hysteresis: the spectral gap is the width of the loop
 
 The free energy of the anti-de Sitter hole held at the temperature `λ` has one well (thermal AdS) for `λ ≤ 2√q` and

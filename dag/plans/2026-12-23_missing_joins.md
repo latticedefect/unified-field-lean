@@ -18667,6 +18667,25 @@ Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRi
 
 **Not here.** Metrics on a wall over an open piece of space and time, the polarised ones (`P' = 0`) among them. The equations for `λ` and the momentum constraint: the analogue of `rootIIVacuum`. A fixed `ħ`. In the first half the bound on the energy is for the evolution that the tree constructs: that `IsUnfoldedFlow` has one solution is not proved.
 
+## 750. The flow fixes the thermal state, for the primes and for gravity; and seven more boxes of CASCADE closed, 2026-12-31
+
+`Vendor/Whole/Dec31/ThermalFlow/{Kms, Thermal, Levels}.lean` (`RH.ThermalFlow`), `Vendor/Whole/Dec31/CascadeBoxes/` (9 files, `RH.CascadeBoxes`), standard axioms, no `sorry`, no hypothesis. Tom: "can we get back to mining cascase", "do all of it". The boxes are those of Emad Mostaque's `CASCADE.md` in which he had more than the tree (`2026-12-31_emad_structure_map.md`); work list `2026-12-31_cascade_eight_boxes_lean_todo.md`. His order, our statements and proofs.
+
+**Used by name.** `RH.BostConnes.bcZ_summable_iff`, `bcZ_eq_zeta`; `levels_lattice`, `thermW`, `eigB`. Read beside them: `gibbs_eq_iff`, `one_clock`, `deSitter_temperature`, `unruh`, `minimal_coupling`, `riemann_three_determined`, `krein_index`.
+
+1. **The flow fixes the thermal state** (`kms_iff`, `exists_kms_iff`, `kms_unique`): for any energies on any Hilbert basis, a state in heat balance with its own motion at `1/β` (Kubo, Martin, Schwinger) is `e^{−βE}/Z`, and there is one iff `Z` is finite. **`primes_kms`**: for the energies `log n` there is one iff `β > 1`, and `Z = ζ(β)`. **`gravity_kms`**: the quantum lattice of gravity has exactly one at every temperature, with the tree's thermal weights.
+2. **Third law** (`third_law`, `never_cold`): no finite list of contacts with warm bodies, each any unitary evolution of the two, empties a level; each contact lowers the least weight at most by a factor fixed by the body.
+3. **Lorentz force** (`hamilton_iff_lorentz`, `work`, `magnetic_keeps_speed`, `mass_kept`).
+4. **Gauge group** (`commutes_iff`, `smMap_surj`, `smMap_ker`, `six`): the matrices of `SU(5)` that commute with hypercharge are `S(U(3) × U(2))`; `SU(3) × SU(2) × U(1)` covers it, and six elements are forgotten.
+5. **Twenty numbers** (`twenty`, `ten`, `vacuum_ten`, `tides`): curvatures at a point of four dimensions have dimension 20, those with Ricci zero 10, for any signs of the metric; in empty space the tides and twists of one observer tell all.
+6. **Free field on the sphere** (`mirror_positive`, `sphere_mirror`, `sphere_positive`): reflection positive in every dimension and for every mass, by the mirror alone and not by harmonics. `second_pole_breaks`: on a line a second pole makes a ghost.
+7. **De Sitter vacuum** (`vacuum_balanced`, `balanced_iff`, `temperature`): a two-point function that depends on the two moments through `cosh H(s − t)` and is analytic off `[1, ∞)` is in heat balance at `H/2π`, and, if it grows without bound when they meet, at no other temperature; any mass. The same theorem is that of the accelerated observer (`rindler_dot`).
+8. **Only four** (`lov2_zero`, `second_vacuum`, `only_four`, `lov1_eq`): from three dimensions on, waves in empty space and one empty space happen together exactly in four. Lovelock's second tensor needs five different directions.
+
+**What it teaches.** Heat is the motion of a system seen at an imaginary time: the primes, gravity and an expanding universe are warm for one reason. The primes stop having a warm state at `β = 1`; gravity never does.
+
+**Not here.** For 1: states that do not live on the basis, and continuous energies. For 6: a second pole on the sphere itself. For 7: that a given field has such a vacuum function. For 8: all of Lovelock's tensors, and his wider class of equations, given by axioms; the one empty space is among constant curvatures. For 4: nothing says why these five directions.
+
 ## 737. constantterm/gln's `Degrees` on the tree's lattices; the shtuka's `degChange` is the change of Arakelov degree; Riemann–Roch along the flow, 2026-12-31
 
 Tom, 2026-12-31: "keep chasing arakelov".
