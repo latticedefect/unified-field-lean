@@ -17709,3 +17709,59 @@ Tom, 2026-12-31: "Build it" (triality's four planes carried onto the colour plan
 **What it teaches.** `ColourTime`'s colour charge, turned by `120°`, is two of the four hexagonal planes of `ColourGlue`, turned by `ω`, and its time is the other two, fixed. `ω` acts trivially on a plane's charge (`A₂*/A₂ = ℤ/3`), so triality on the colours moves no charge: it turns the states within each colour class. Computed: it fixes the 24 uncharged roots' 12 in planes `0, 1` and no charged root.
 
 **Not here.** Which two colour planes are time is the choice of `W`. That `triC` lies in `W(E₈)` (not used). That these are physics' colours and time.
+
+## 676. Cosmic censorship: OpenAI's theorem named, its curvature proved to be the tree's, and the two ways censorship fails compared, 2026-12-31
+
+Tom: "look at my work around gravity cosmic censorship and 7", then "Cosmic censorship". Folder `Dec31/VacuumCensorship/` (`Statement`, `Tensors`, `TwoFailures`), `RH.VacuumCensorship`.
+
+**Found first.** `RH.ColeyProblems.kerr_censorship`, `no_overspin` (censorship on Kerr), `kerr_kretschmann_weyl`, `RH.GravityLaw.KerrGeodesic.principal_complete`. Nothing in the tree had a Cauchy development.
+
+**Named.** `RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails`: OpenAI's `cosmicCensorship` (family 390, `openai/math` at `a2bbc6fd79ca`, `ComparatorChallenges/CosmicCensorship.lean`), copied word for word with its definitions of manifold, metric, vacuum data and maximal development. Proved in their Lean; not built here.
+
+**Joined, no hypothesis.** `ricci_eq`, `riemannUp_eq`, `k_eq_kretschmann`: for a `C²` metric their Ricci and Riemann tensors and their curvature scalar are `RH.GravityLaw.ricci`, `riemann`, `kretschmann`. **`kerr_in_their_language`**: Kerr is one of their Ricci-flat metrics and their scalar on it is `48 Re Ψ₂²`.
+
+**On the named statement.** `strong_fails`, `weak_fails`: both forms of censorship fail generically, at every high enough order. **`two_failures`**: overspun Kerr lets out a null ray that lasts for ever with bounded curvature (`overspun_bounded`, `overspun_ray_not_singular`); in their collapse a null ray ends and the curvature on it outgrows `1/t²`.
+
+**What it teaches.** On Kerr censorship is `J ≤ M²`, and no wave carries the extremal hole past it. Their data fail without going near the bound: every event is seen from infinity, so there is no hole to overspin. The Kerr bound protects holes; it does not protect collapse.
+
+**Triviality.** The tensor equalities are between definitions written independently. `strong_fails` and `weak_fails` are their statement read as the negation of density.
+
+**Not here.** Their proof. Whether overspun Kerr arises from their kind of data. Any role of 7: at 7 the one node is the Schwarzschild epoch's curve `y² = x³ − x` (`RH.RootTriangle.node_seven`, `schwarzschild_epoch_eq_cn_one`), which is also the curve OpenAI's tensor curve builds its Hilbert space from; that is a shared curve and not a statement about censorship.
+
+## 680. Six bodies: Coley's BS1 is settled, both halves, on OpenAI's theorem, 2026-12-31
+
+Tom: "okay great keep going do all of them". File `Dec31/SixBodies/SixBodies.lean`, `RH.SixBodies`.
+
+**Found first.** `RH.ColeyProblems.BS1A` (almost every state of gravitating particles moves for ever) and `BS1B` (some singularity is not a collision), stated on 25 December and decided by nothing.
+
+**Named.** `AlmostEverywhereComplete` (two to five bodies), `PositiveVolumeEscape` (six or more fly apart in finite time on a set of positive volume): OpenAI's theorems, family 391, `openai/math` at `a2bbc6fd79ca`, copied word for word. Their proofs are not built here.
+
+**Joined.** **`not_bs1A`**: (A) is false. `bs1A_fails_from_six`: for every choice of masses from six bodies on. `bs1A_to_five`: it holds for two to five. **`bs1B`**: (B) holds. Proved here, no hypothesis: `unique`, Newton's equations have one solution from each start while it lasts, so a state that flies apart has no other motion that lasts (`no_global`).
+
+**What it teaches.** The threshold is a number of bodies and nothing else: not the masses.
+
+**Not here.** Their proofs; their theorems on halting, on the semiclassical limit and on entanglement.
+
+## 681. Navier–Stokes: the tree's named hypothesis follows from OpenAI's theorem, at every viscosity, 2026-12-31
+
+Tom: "didn't we do this", then "do all of them". The join itself is 30 December's (`RH.FiveProved.not_navierStokesA`, on the named `AlpogeBuckmaster`). File `Dec31/FluidBreakdown/FluidBreakdown.lean`, `RH.FluidBreakdown`.
+
+**Named.** `Millennium.UnforcedBreakdown`: OpenAI's negation of Fefferman's (A), family 388, `openai/math` at `a2bbc6fd79ca`, word for word.
+
+**Joined.** **`alpogeBuckmaster_of_openai`**: it gives the tree's hypothesis, so `navierStokesC_unforced` and `not_navierStokesA` rest on a theorem with no certificate outstanding (`not_navierStokesA_openai`). **`breakdown_every_viscosity`**: at every `ν > 0`, where the hypothesis had one. `theirs_of_ours`: a solution in the tree's sense is one in theirs; the equation is carried to `t = 0` by continuity (`momentum_closed`).
+
+**Not here.** Their proof; stable blow-up on open balls; the torus.
+
+## 682. Every unitary Hecke character, infinite order included, named and tested at the trivial one, 2026-12-31
+
+Tom: "do all of them". File `Dec31/HeckeLine/HeckeLine.lean`, `RH.HeckeLine`.
+
+**Found first.** The tree has the line for Hecke characters of finite order (`RH.OpenAIERH.heckeCriticalStrip_of_criticalLine`; its `HeckeCharacter` has the field `finite_order`), and for `GL_n` from constantterm/gln. One space for the zeros and the primes is §675, and the zeros as eigenvalues §678.
+
+**Named.** `HeckeRiemannHypothesis`: OpenAI's theorem for every unitary character of the idèle classes of every number field, family 389 (the arithmetic tensor curve), `openai/math` at `a2bbc6fd79ca`, word for word.
+
+**Joined.** `trivial_character`, **`dedekind_line`**, **`zeta_line`**: at the trivial character it is the Riemann hypothesis for the zeta function of every number field. That is known here already; it tests the statement and adds nothing to it. `eq_of_meromorphic`: a meromorphic function is determined by its Euler product.
+
+**What is new.** Characters of infinite order, which carry the curves with complex multiplication.
+
+**Not here.** Their proof; the curve; the passage from a curve with complex multiplication to its character. Their other ten headline statements (Ramanujan and the grand Riemann hypothesis for `GL_n`, the Langlands group, Hasse–Weil, Bloch–Kato and the rest) are not copied: constantterm/gln covers the `GL_n` ones, and nothing in the tree asks for the others yet.

@@ -180,7 +180,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 - *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
 - *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`, `EinsteinLimit` · Dec31: `LatticeWork`
 - *the billiard, Hartnoll and Yang.* Dec21: `BilliardBound` · Dec22: `HartnollAdelic` · Dec25: `ColeyProblems`, `HalphenFlow` · Dec28: `VeiledTable`, `HopfLink` · Dec29: `EraKnot`, `GhysLink`, `DedekindSum` · Dec31: `SpinningTop`
-- *holes.* Dec14: `FabricEntropy`, `HorizonFreeEnergy`, `HorizonHecke`, `KerrCFT` · Dec22: `HolePlacement` · Dec23: `QueensKerr` · Dec24: `PenroseProcess`, `RapidityFreeze` · Dec25: `HoleComplexTime`, `HoleQuasicrystal`, `TorusJoins` · Dec27: `HoleDirections` · Dec28: `Hysteresis` · Dec29: `JacobiThroat`, `KerrPhase`, `TrappedLight` · Dec30: `ConfinedPeak`, `HalfBoost`, `HoleStretch`, `HotHole`, `ShannonGravity` · Dec31: `DeSitterHole` (Λ of either sign)
+- *holes.* Dec14: `FabricEntropy`, `HorizonFreeEnergy`, `HorizonHecke`, `KerrCFT` · Dec22: `HolePlacement` · Dec23: `QueensKerr` · Dec24: `PenroseProcess`, `RapidityFreeze` · Dec25: `HoleComplexTime`, `HoleQuasicrystal`, `TorusJoins` · Dec27: `HoleDirections` · Dec28: `Hysteresis` · Dec29: `JacobiThroat`, `KerrPhase`, `TrappedLight` · Dec30: `ConfinedPeak`, `HalfBoost`, `HoleStretch`, `HotHole`, `ShannonGravity` · Dec31: `DeSitterHole` (Λ of either sign), `VacuumCensorship` (weak and strong cosmic censorship fail in vacuum: OpenAI's theorem, named, its curvature proved to be ours, against Kerr's `J ≤ M²`), `SixBodies` (Newtonian gravity: Simon's problem settled at six bodies)
 - *Penrose, Turok, universes.* Dec18: `TurokCmHartnollMp` · Dec21: `FrontierDeSitter` · Dec25: `AeonCurve`, `PenroseCollapse`, `PenroseFigures`, `PenroseFocusing`, `PenroseSky`, `PenroseTiles`, `PenroseTwistor` · Dec26: `HalfTurns` · Dec28: `FreeBoundary`, `GhostField`, `LandenJoin`, `RadiationEntropy`, `TwistedTime` · Dec29: `TorsionBounce` · Dec30: `LightTravel`
 
 ### Gauge theory and the mass gap
@@ -201,7 +201,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 
 **Folders**
 - *the lattice, its transfer operator, ym_gap.* Nov17: `YmGapNewer` · Dec23: `TransferOperator` · Dec24: `OSFields`, `OpenaiLawBridge`, `TransferCluster` · Dec25: `YmGapSupplied`
-- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved` · Dec31: `CurvatureGap`
+- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved` · Dec31: `CurvatureGap`, `FluidBreakdown` (Navier–Stokes (A) is false at every viscosity)
 - *towards weak coupling.* Dec25: `FixedBox`, `MagneticPath`, `WeakCoupling`, `YmChainJoins` · Dec27: `Condensation`, `DefectClimb`, `OwnTorus`, `PurityStep`, `SameTable`, `WallDrop` · Dec28: `BoundedExcess`, `CarriedColour`, `CurvatureBite`, `FreeTurns`, `OneTorusChain` · Dec29: `ActionBound`, `GapStrip`, `GapToStrip`, `StateAction`, `TwistedTorus`, `TwoEnds`, `YMLight`, `ZeroFree` · Dec30: `SwapGrowth`, `ThesisCh9` · Dec31: `BetterGauge`
 - *flux, colour, confinement, the glueball's mass.* Dec23: `CubeGlue` · Dec24: `CentreFlux`, `ColourLattice`, `FluxSpectrum` · Dec25: `IndexFlow`, `ToricCode`, `TwinObjects`, `VortexJoins` · Dec27: `ClosedLine`, `ColourClimb`, `ColourOrbits`, `PrimeOrbits` · Dec29: `CentreDuality`, `DiracHands`, `FabricDuality`, `FractalFabric`, `KerrClog`
 - *two dimensions, rotors, Lee–Yang.* Dec14: `HeckeLeeYang` · Dec22: `YangMillsTheta` · Dec23: `RotorGap`, `RotorLeeYang` · Dec24: `FlatConnections`, `OneLinkSphere`, `TorusContinuum`, `TwoDTransfer`
@@ -320,7 +320,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`, `HeckeLine` (every unitary Hecke character, named)
 
 ### The step and the shtuka over ℚ
 

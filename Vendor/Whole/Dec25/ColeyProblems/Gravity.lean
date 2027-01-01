@@ -34,7 +34,8 @@ This file takes the problems of Coley's §3 and §5 for which the tree has the o
 
 What is not here: P1, P2, P3, P5 as stated by Coley (weak and strong cosmic censorship, the Penrose inequality for general data,
 nonlinear stability of Kerr) are statements about the maximal Cauchy development of arbitrary data, and the tree has no Lorentzian
-manifold beyond one chart of `ℝⁿ`, no Cauchy development and no ADM mass. They are not stated here.
+manifold beyond one chart of `ℝⁿ`, no Cauchy development and no ADM mass. They are not stated here. (Since 2026-12-31 both forms of censorship are in
+`Vendor/Whole/Dec31/VacuumCensorship/`, with OpenAI's definitions of a development: they fail, `RH.VacuumCensorship.strong_fails`, `weak_fails`.)
 -/
 
 set_option autoImplicit false

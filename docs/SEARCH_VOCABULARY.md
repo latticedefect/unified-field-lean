@@ -175,6 +175,16 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas, the twist over the boost: `1 ?/ ?(Real\.)?sinh` `potential_over_temperature` `prime_ratio` `omega_div_kappa` `conjRap` (also the averaged light of an era, `era_average`, and the kernel `KA` of the trace formula)
 - where: Dec24/GravityLaw, Dec14/HorizonHecke, Dec23/QueensKerr, Dec22/HolePlacement, Dec25/HoleComplexTime, Dec25/TorusJoins, Dec27/HoleDirections, Dec29/KerrPhase, Dec30/HoleStretch, Dec30/HalfBoost, Dec31/DeSitterHole
 
+### @censorship: weak and strong cosmic censorship; naked singularity; maximal globally hyperbolic development
+- plain: whether what happens at a singularity can be seen from far away, and whether the data decide the whole future
+- names: `CosmicCensorshipFails` `kerr_censorship` `no_overspin` `two_failures` `strong_fails` `weak_fails` `StrongCensorship` `WeakCensorship` `kerr_in_their_language` `Cauchy development` `Cauchy horizon` `cosmic censorship` `naked singularit` `HasDev`
+- where: Dec31/VacuumCensorship, Dec25/ColeyProblems
+
+### @nbody: Newtonian N-body problem; non-collision singularities; Painlevé's conjecture; Simon's problem BS1
+- plain: whether stars that only pull on each other can fly apart in finite time
+- names: `BS1A` `BS1B` `not_bs1A` `bs1B` `bs1A_to_five` `HasGlobalSolution` `PositiveVolumeEscape` `AlmostEverywhereComplete` `N-body` `Painlev`
+- where: Dec31/SixBodies, Dec25/ColeyProblems
+
 ### @penroseprocess: Penrose process; superradiance; Christodoulou's irreducible mass
 - plain: how much of a hole's energy its spin lets you mine
 - names: `Penrose process` `superradian` `mined_eq_stiffness` `christodoulou` `irreducible mass` `extractable_le` `pairStiff` `penrose_kerr`
@@ -456,8 +466,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @grh: Generalised and extended Riemann hypotheses; Dirichlet, Hecke, Artin and Dedekind L-functions
 - plain: the same for every character, every number field, every Galois representation
-- names: `generalized_riemann_hypothesis` `AlpogePortErh` `artinHolomorphy` `dedekindConjecture` `completedDedekind` `Artin` `Dedekind zeta` `Dirichlet character` `CyclotomicStitch` `Hecke character`
-- where: Dec24/AlpogePortErh, Dec24/AlpogePortTargets, Dec24/CyclotomicStitch, Dec24/HeckeEulerStitch, Dec24/RankCircuitsRH, Dec16/DedekindLine, Dec24/FieldWeilLevels, Dec25/InputJoins, Dec24/FieldLines
+- names: `generalized_riemann_hypothesis` `AlpogePortErh` `artinHolomorphy` `dedekindConjecture` `completedDedekind` `Artin` `Dedekind zeta` `Dirichlet character` `CyclotomicStitch` `Hecke character` `HeckeRiemannHypothesis` `dedekind_line` `infinite order` `tensor curve`
+- where: Dec31/HeckeLine, Dec24/AlpogePortErh, Dec24/AlpogePortTargets, Dec24/CyclotomicStitch, Dec24/HeckeEulerStitch, Dec24/RankCircuitsRH, Dec16/DedekindLine, Dec24/FieldWeilLevels, Dec25/InputJoins, Dec24/FieldLines
 
 ### @weil: Weil's explicit formula; Weil positivity; Connes's trace formula
 - plain: primes on one side, zeros on the other, and a form that must never go negative
@@ -677,5 +687,5 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @navierstokes: Navier–Stokes equations; vortex stretching; blow-up
 - plain: how a fluid's whirls feed themselves
-- names: `NavierStokesA` `NavierStokesC` `stretch_mean_bound` `stretching` `vorticity|vortex` `Navier.Stokes` `VortexStretch` `not_navierStokesA`
-- where: Dec30/FiveProved, Dec25/IndexFlow, Dec25/PatchGap, Dec25/VortexJoins, Dec25/ColeyProblems
+- names: `NavierStokesA` `NavierStokesC` `stretch_mean_bound` `stretching` `vorticity|vortex` `Navier.Stokes` `VortexStretch` `not_navierStokesA` `UnforcedBreakdown` `breakdown_every_viscosity`
+- where: Dec31/FluidBreakdown, Dec30/FiveProved, Dec25/IndexFlow, Dec25/PatchGap, Dec25/VortexJoins, Dec25/ColeyProblems

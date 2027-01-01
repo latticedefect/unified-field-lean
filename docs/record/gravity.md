@@ -914,8 +914,12 @@ the other inclusion (`p13_iff`). The Penrose inequality on the Kerr family, `8π
 overspinning at first order, real-axis mode stability, the Newtonian limit to first order (`no_overspin`,
 `kerr_mode_stability`, `newtonian_limit`). Coley's M2 is the tree's `JointExistenceWithGap`, and OpenAI's existence
 theorem gives Simon's BS14(B) (`bs14B_of_jointExistence`, OpenAI's proof entering as a hypothesis because it is not
-compiled in this build). Navier–Stokes (A), the N-body problems, P versus NP and Y117 are stated without proof ((A) is false if Alpöge and Buckmaster's unforced blow-up holds, a named statement here, whose numerical certificate was not public when the tree last read it: `RH.FiveProved.not_navierStokesA`); cosmic
-censorship needs Cauchy developments the tree does not have.
+compiled in this build). P versus NP and Y117 are stated without proof. Navier–Stokes (A) is false, on Alpöge and Buckmaster's theorem or on
+OpenAI's, which gives it at every viscosity (`RH.FiveProved.not_navierStokesA`, `RH.FluidBreakdown.breakdown_every_viscosity`). Simon's N-body problem is settled on OpenAI's theorem: almost every state
+lasts for ever with two to five bodies and not with six or more, whatever the masses, and the singularities are not all collisions (`RH.SixBodies.bs1A_to_five`, `not_bs1A`, `bs1B`); cosmic
+censorship for general data is decided: it fails. OpenAI proved in Lean (December 30, 2026) that weak and strong censorship fail together on an open set of smooth vacuum data;
+it is a named statement here (`RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails`, not built). Their curvature is proved to be the tree's (`RH.VacuumCensorship.ricci_eq`, `k_eq_kretschmann`),
+Kerr is one of their metrics (`kerr_in_their_language`), and the failure is not Kerr's (`two_failures`, join 676): an overspun hole lets out a ray that lasts for ever with bounded curvature, their ray ends and its curvature is unbounded.
 
 Searched again problem by problem with the DAG as map: Kerr's one metric now gives its Kretschmann invariant, its Weyl
 scalar (`K = 48 Re Ψ₂²`), its Komar mass and its integrated horizon area, and the Penrose inequality holds between the
