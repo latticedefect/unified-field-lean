@@ -30,6 +30,7 @@ import Vendor.Whole.Jan01.LightVortex.WaveMasses
 import Vendor.Whole.Jan01.LightVortex.Confinement
 import Vendor.Whole.Jan01.LightVortex.Slip
 import Vendor.Whole.Jan01.LightVortex.Twelve
+import Vendor.Whole.Jan01.LightVortex.FlipTurn
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -304,3 +305,14 @@ import Vendor.Whole.Jan01.LightVortex.Twelve
 #print axioms RH.LightVortex.pairs_are_one_colour
 #print axioms RH.LightVortex.three_clocks
 #print axioms RH.LightVortex.who_is_open
+#print axioms RH.LightVortex.both_pass
+#print axioms RH.LightVortex.pass_exchanges
+#print axioms RH.LightVortex.exchange_shape
+#print axioms RH.LightVortex.exchange_squares
+#print axioms RH.LightVortex.exchange_is_half_turn
+#print axioms RH.LightVortex.four_passes
+#print axioms RH.LightVortex.sign_forced_iff
+#print axioms RH.LightVortex.roundTurn_pow
+#print axioms RH.LightVortex.electron_forced
+#print axioms RH.LightVortex.round_of_two_passes
+#print axioms RH.LightVortex.scaled_flip

@@ -18,7 +18,7 @@ Tom, 2027-01-01: "429 is 143 × 3, we should have something", "look for it".
 
 **What it teaches.** The 143 is not a number beside the 12: it is the 12 with the rule that two passes are the identity. That is a flip, like the spinor's: once through turns a part of the phase over, twice brings it back.
 
-**What does not come out.** The rule itself. That a pass through the contacts takes a phase twelvefold, and that two of them are the identity, is put in where 143 was put in before. The gain is that what is put in is now the number of contacts and a flip. The rule asks for `M` to divide 143, and the smallest cell is taken. That this flip is the electron's half turn is not proved.
+**What does not come out.** The rule itself. That a pass through the contacts takes a phase twelvefold, and that two of them are the identity, is put in where 143 was put in before. The gain is that what is put in is now the number of contacts and a flip. The rule asks for `M` to divide 143, and the smallest cell is taken. That this flip is the electron's half turn is `FlipTurn.lean`.
 
 **Triviality check.** `z^144 = z` and `z^143 = 1` are one equation, and the rest is the Chinese remainder theorem. The content is the join to the count of contacts and to the cells of the electron's round.
 -/

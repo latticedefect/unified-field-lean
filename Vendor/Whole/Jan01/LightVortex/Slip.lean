@@ -19,7 +19,7 @@ Tom, 2027-01-01: "the electron solves its tiny colour defect by twisting, why it
 
 **What it teaches.** A phase that does not close has two ways out. A whole third can be closed by others, two more quarks, or be held by a string. A smaller one can only be closed by its own repetition. Both are one rule, that the number of pieces is the denominator. The electron has the longest period that 429 cells allow.
 
-**What does not come out.** That a cell is `1/429` of light's round is the document's and is put in, so 429 is not a prediction of a number. No period of 429 rounds is known in nature. The electron's turn of 720° is a twist of a half (`mobius_two_turns`) and is another twist than this one: that the missing cell causes the half is not proved. Part 4 has one period for 8 and for 16, so it does not tell the electron from the muon.
+**What does not come out.** That a cell is `1/429` of light's round is the document's and is put in, so 429 is not a prediction of a number. No period of 429 rounds is known in nature. The electron's turn of 720° is a twist of a half (`mobius_two_turns`) and is another twist than this one: how the missing cell forces the half is `FlipTurn.lean`. Part 4 has one period for 8 and for 16, so it does not tell the electron from the muon.
 
 **Triviality check.** `periods` is the order of 428 modulo 429, and any number of cells prime to 429 has the same. `period_is_denominator` is a fraction in lowest terms. The content is `only_thirds_are_held` beside them: which phases can be held, and which have to go round.
 -/
