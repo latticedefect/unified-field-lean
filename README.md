@@ -278,6 +278,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - From every
      coupling the blocked SU(2) theory has a gap, an area law for the flux and an area law between two static charges (`RH.WeakCoupling.mk_uniformGapW`,
      `blocked_flux_area`, `blocked_charges`); the comparison with the fine lattice is open.
+   - **At weak coupling, what tells the two flux states of a twisted box apart is tunnelling.** On a fixed twisted box of SU(2) the states with and without electric flux weigh the same at one loop, and their difference is at most `e^{−βδ}`, `δ > 0`
+     (`RH.OneLoop.sectors_one_loop`, `tunnelling`). So no determinant can see it: the step still missing at weak coupling is how `δ` changes as the box grows.
    - On a self-similar fabric of SU(2) links, sixteen plaquettes
      to a doubling, the Migdal–Kadanoff step is exact, and at every coupling the partition function forgets its edge, with an area law
      (`RH.FractalFabric.cell_exact`, `forgets_all`, `area_law`). Light may be turned by any angle, the gluons of SU(2) only by a half turn
@@ -332,6 +334,26 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`).
    - Twin primes on the waves: with `p = m − h` and `q = m + h` prime, every odd Hecke wave has `b(p) b(q) = b(m² − h²)`, so a twin pair is read one below
      the square of the number between (`RH.TwinLink.wave_rung_link`, `wave_twin_link`).
+- **Light, heat and the horizon.**
+   - **How far light gets in the first moments of a closed universe is set by a spinning hole.** Near the singularity a universe passes through eras, in each of which two of its three sides are nearly equal, and light runs round the third.
+     Add up the angle it covers over the directions in which the universe can come in, against twice the rate at which the third side shrinks. For a deep era, with the third wall far away, that tends to `π / sinh |x|`, `x` the logarithm of the ratio of the two sides (`RH.LightTravel.era_average`). That is `π Ω/κ` of the Kerr hole
+     whose horizons have the square of that ratio: how fast the hole turns, over how hot it is (`era_average_hole`). In the table's own distance its sine transform is `π² tanh(πr)`, the function that counts the modular table's waves (`mean_light_sine`). The
+     table's classical light and its quantum notes give one function; why is not known.
+   - There is no bound on that light: for every angle some closed vacuum universe with three different sides lets light cover more (`RH.LightTravel.exists_generic_far`). Whether in one such universe it covers infinitely much is Brehm's question, and open.
+   - **Spin turns heat into time.** Light leaving a Kerr horizon runs along a spiral, and in complex time it comes back after one period, `4πr₊ (sin θ + i cos θ)` with `sin θ = a/M`: imaginary for a hole at rest, which is its temperature, and
+     real at full spin, where the hole is cold (`RH.HoleComplexTime.kerr_complex_period`). In any number of planes of spin one imaginary step gives Boltzmann's factor, the rates of turning as chemical potentials (`one_shift_all_planes`).
+   - **The shell where space is dragged at the speed of light remembers the gap between the horizons.** The curvature of Kerr's ergosurface, read off the metric, adds up to `4π √(1 − (a/M)²)`: `4π` times the difference of the two horizons over their
+     sum, nothing at full spin. The horizon's own adds up to `4π` at every spin (`RH.QueensKerr.ergo_totalCurvature`, `horizon_totalCurvature`).
+   - **Penrose's collapse of the wave function has a distance in it.** He proposes that a body in two places at once settles after `ħ/E`, `E` the gravitational energy of the difference. For bodies with a size, `E` is positive
+     for any two different arrangements of masses, and `√E` obeys the triangle inequality, so the rate is the square of a distance (`RH.PenroseCollapse.energy_pos`, `energy_triangle`). A body no smaller than its Schwarzschild radius takes longer than `ħ/mc²`
+     (`slower_than_compton`). That nature does this is his proposal, and not a theorem.
+- **Lattices that grow by one rule.**
+   - **Scattering particles and the ladder from `E₈` to Leech.** The cluster algebra of the Grassmannian `Gr(3, 8)` is of type `E₈`: six mutations carry its seed to `E₈`'s diagram, with the lattice's 240 roots (`RH.GrassmannCluster.gr38_typeE8`, `gr38_lattice`).
+     Six more particles always add the same piece, `E₈` and two hyperbolic planes, to the lattice read off the seed (`penta_split`, `ladder_step`). So `Gr(3, 14)` carries the lattice of an elliptic K3 surface (`frame_chi2`), and `Gr(3, 20)` the
+     Leech lattice with four planes (`rung_chi3_leech`).
+   - **At rank 32, no roots means one count.** Even unimodular lattices of rank 32 with no roots are far too many to list, and all have the same number of vectors of every length: 146,880 of the shortest (`RH.ThetaEveryRank.rootless32`).
+   - **Eichler's link, for every spin and every norm.** Let the Hurwitz quaternions of norm `m` turn a particle of spin `n/2`, `n ≥ 1`, and add up the traces: the sum is 24 times the sum of the `m`-th coefficients of Hecke eigenforms of weight `n + 2` and level 2, one
+     form for each state that the 24 units leave alone (`RH.EichlerLink.eichler_link`).
 - **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI in Lean and stated here word for word, so
   every theorem below is proved; building their 11,978 modules here, every source on disk, is a deferred build step, not an open input.
    - The order of Ш is read off the `L`-function: the leading coefficient of `L(E, s)` at `s = 1`, times the torsion squared, over the period, the
@@ -372,13 +394,22 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      Eichler–Selberg for `τ` at every prime, from the periods of `Δ`, with `τ`'s first floor, the `Sym¹⁰` Lefschetz sum over the curves over `𝔽_p`,
      equal to `(p − 1)(−1 − τ(p))` at every `p ≥ 5` (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`,
      `classRelation_four_proved`, `RH.EichlerSelberg.eichlerSelberg12`, `RH.EichlerSelberg.towerOne`).
+   - **Frobenius is one object, however it is measured.** For an elliptic curve over `𝔽_p` the trace from degrees, the trace on the `ℓ`-adic Tate module and the count of points are one number, `a_p` (`RH.FrobeniusCount.frobeniusTrace_eq_traceOfFrobenius`,
+     `trace_frobenius_tateModule`); and over every finite field the Frobenius roots on `H¹`, in AxiomMath's Weil conjectures, are those of `x² − ax + q` from the point count (`RH.WeilModel.weil_H1_curveRoots`).
+   - The supersingular curves over `𝔽_{pⁿ}`, `n` even and `p ≥ 5`: every supersingular `j` is already there, and the trace satisfies `a² = 0`, `q` or `4q` (`RH.SupersingularQ.card_ssJ_of_even`, `trace_sq_of_even`).
+   - Weil's explicit formula on windows for the `L`-functions of real primitive characters, and with GRH proved, Weil's positivity at every level for `ℚ(i)`, `ℚ(√−3)` and the golden field `ℚ(√5)`
+     (`RH.FieldWeilLevels.explicit_formula_chi`, `pfLevelK`, `pfLevelE`, `pfLevelG`).
+   - `τ` counts on the Leech lattice's pieces: at every odd `n`, `τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹`, where `C(n)` counts the vectors of `ℤ²⁴` of norm `4n` that are odd and positive on eight fixed places and even elsewhere
+     (`RH.ShellTwoAdic.tau_octad_mod2048`).
+   - The two classes in Tunnell's count for congruent numbers differ by a Hecke eigenvector at every odd prime up to 17, with nothing assumed (`RH.TwoClassGenus.genusHeckeEigen_le_seventeen`).
    - Steiner's and Simons's theorems: no Collatz loop with one or two runs of odd steps (`RH.Collatz.steiner`, `RH.Collatz.tworun_simons`); a cycle with
      `r` runs has fewer than `(8·10¹³ · 3^r (r + 1))²` steps (`RH.Collatz.runs_cycle_bound`); the Collatz steps are Lorentz boosts of Penrose's sky
      sharing the light ray of the cusp (`RH.CollatzWindow.evenLorentz_sky`, `oddLorentz_sky`); and the
      kernel checks that every number up to a million reaches 1, so no nontrivial cycle has fewer than 2966 odd steps (`RH.CollatzWindow.verified_million`,
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
-     lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
+     lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`). Along the same orbit, a cycle of a universe's bounces, the discriminant `Δ` goes round zero by that number: the
+     epochs of the eras, added and subtracted in turn (`RH.EraKnot.era_knot`).
    - An explicit lower bound for a linear form in two logarithms: `|b₁ log 2 − b₂ log 3| ≥ exp(−3·10⁶ L⁴)` with `L = max(41, ⌈log max(b₁, b₂)⌉)`, for
      all `b₁, b₂ ≥ 1`, by Laurent's interpolation determinants (`RH.TwoLogs.twoLog_lower`).
    - The Collatz conjecture is exactly two statements: no cycle but `1 → 2 → 1`, and no divergent orbit (`RH.Collatz.collatz_iff`). Every cycle of `K`
@@ -494,7 +525,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`RH.SpinningTop.frobenius_reads_stability`). Every vacuum Bianchi II bounce is such a flip (`bounce_is_flip`); in the limit at its singularity a closed vacuum universe with growing volume and no two sides equal keeps one
      root, three numbers of sum zero, and each bounce reverses one of them (`einstein_row`). The body with moments `1, 2, 3` started at `(1, 8, 2)` passes through infinitely many rational spins (`top_123_motion`).
      The racket is also a qubit: its three half-turns act on the Bloch sphere as the Pauli matrices do, and the curve's three points of order 2 add by the same table (`RH.SpinningTop.Qubit.pauli_conj_bloch`, `twoTors_add`). With the cycle of the axes they make
-     exactly the 24 Hurwitz units (`hurwitz_from_racket`).
+     exactly the 24 Hurwitz units (`hurwitz_from_racket`). And the same turns act inside OpenAI's proof of the rank: its circuits are filled by sums of four squares, a sum of four squares is the norm of a quaternion, and every whole-number turn of the racket
+     carries a circuit to a circuit (`racket_turns_circuits`). The proof uses one circuit; what the others are good for is not known.
      [Its page](https://latticedefect.github.io/unified-field-lean/racket.html).
    - The radiation of a closed universe can be an `SU(2)` field: near every moment of every closed universe with radiation, at every nonzero coupling, there is a classical field that solves Yang–Mills on
      the moving metric and whose stress is that radiation, and the field obeys Friedmann's own equation (`RH.GaugeUniverse.every_universe_has_a_field`, `field_is_universe`). The order of the steps is that of
@@ -739,6 +771,19 @@ degree with infinity as a place, with a Frobenius equation.
 
 **One table.** Near a singularity a universe moves as a ball on the modular table `PGL₂(ℤ)\ℍ`. Its quantum states are the Hecke waves of number theory,
 and the Hecke operator at `p` is a sum over the covers of degree `p` of a solution of Einstein's equations.
+
+**Twist saves from collapse.** Light that has begun to converge must focus, and sooner if there is matter in the way. Give the rays a little rotation and in empty space, without shear, they never meet: the focus has left the
+real line, as the two roots do when `λ² < 4q`. The same law is what ends a round space under the Ricci flow (`RH.PenroseFocusing.penrose_focusing`, `twist_never_focuses`, `einstein_flow_is_ray`).
+
+**What the film asked, and what has happened since.** [The film](https://latticedefect.github.io/unified-field-lean/film.html) tells this story in pictures, and its third part, made on 26 December, closes on five open questions.
+
+| the question | on 31 December |
+| --- | --- |
+| Is every note of the billiard inside the edge? | **Yes**, by constantterm/gln's Lean proof, accepted on 30 December; named here, not built (`RH.GLnWaves.ramanujan_of_gln`) |
+| Does the gap survive at the strength of the real world? | **Open.** The proved range has grown: at strong coupling every SU(N), with the area law further still (`RH.CurvatureGap.gap_ranges`, `wilson_loop_area`) |
+| Can gravity be made quantum at every point of space at once? | **Along one direction of space, as `ħ → 0`, yes**: a quantum lattice follows Einstein's solutions, and what it follows solves Einstein's equations (`RH.GravityLaw.EinsteinLimit.rootIIVacuum`, `RH.RipplesLight.rootII_light`). With no symmetry, or at a fixed `ħ`, open |
+| What is the law of the steps beyond eight dimensions? | **At rank 16, known up to Lehmer's question**: the count is Chenevier and Lannes's published theorem (`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`). Beyond, open |
+| Will the claim about fluids stand? | **The breakdown is proved**, by OpenAI in Lean, with no force and at every viscosity; named here, not built (`RH.FluidBreakdown.breakdown_every_viscosity`) |
 
 [The dictionary](docs/record/dictionary.md) sets the three languages side by side, one row to an identity, and [the claims](docs/record/claims.md) say
 what we think it means, each kept apart from what is proved under it.

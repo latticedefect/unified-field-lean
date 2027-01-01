@@ -436,7 +436,7 @@ details.more{border:1px solid var(--line);border-radius:12px;background:var(--pa
 <body>
 <header>
   <h1>Overview</h1>
-  <nav class="sec"><a href="#milestones">Milestones</a><a href="#stands">Where it stands</a><a href="#new">Newest</a><a href="#pages">Every page</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
+  <nav class="sec"><a href="#milestones">Milestones</a><a href="#stands">Where it stands</a><a href="#asked">What the film asked</a><a href="#new">Newest</a><a href="#pages">Every page</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="notebook.html">Notebook</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="graph.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="tip"></div>
@@ -462,6 +462,26 @@ __MILESTONES__
 <p class="pr">Everything called proved rests on Lean's three standard axioms and nothing else.</p>
 __STANDS__
 </section>
+
+<section id="asked"><h2>What the film asked, and what has happened since</h2>
+<div class="card">
+  <p style="margin-top:0"><a href="film.html">The film</a> tells this project as one story. So many proofs came at once: is there one mechanism under them, and why does it look like physics? Three ideas keep coming back. The places have to balance. A flip swaps two sides, and its mirror is one half. And twist saves from collapse. Its third part, made on 26 December, closes on five open questions.</p>
+  <ul>
+    <li><b>Is every note of the billiard inside the edge? Yes.</b> Ramanujan's bound for the waves of a universe near its singularity follows from constantterm/gln's Lean proof, accepted on 30 December; named here, not built (<code>RH.GLnWaves.ramanujan_of_gln</code>).</li>
+    <li><b>Does the gap survive at the strength of the real world? Open.</b> The proved range has grown, and now covers every SU(N) at strong coupling (<code>RH.CurvatureGap.gap_ranges</code>). <a href="yangmills.html">The page.</a></li>
+    <li><b>Can gravity be made quantum at every point of space at once? Along one direction of space, as <code>ħ → 0</code>, yes.</b> A quantum lattice follows Einstein's solutions, and what it follows solves his equations (<code>RH.GravityLaw.EinsteinLimit.rootIIVacuum</code>). With no symmetry, or at a fixed <code>ħ</code>, it is open. <a href="roots.html">The page.</a></li>
+    <li><b>What is the law of the steps beyond eight dimensions? At rank 16 it is known, up to Lehmer's question</b>, by Chenevier and Lannes's published theorem (<code>RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published</code>). Beyond that it is open.</li>
+    <li><b>Will the claim about fluids stand? The breakdown is proved</b>, by OpenAI in Lean, with no force and at every viscosity; named here, not built (<code>RH.FluidBreakdown.breakdown_every_viscosity</code>). <a href="limits.html">The page.</a></li>
+  </ul>
+  <p><b>Theorems behind the film's pictures</b>, each with no hypothesis:</p>
+  <ul>
+    <li><b>Twist saves from collapse.</b> Converging light must focus; give the rays a little rotation in empty space, without shear, and they never meet. A round space under the Ricci flow ends by the same law (<code>RH.PenroseFocusing.penrose_focusing</code>, <code>twist_never_focuses</code>, <code>einstein_flow_is_ray</code>).</li>
+    <li><b>Spin turns heat into time.</b> Light leaving a spinning hole comes back after one period in complex time. At rest it is imaginary, and is the hole's temperature; at full spin it is real, and the hole is cold (<code>RH.HoleComplexTime.kerr_complex_period</code>).</li>
+    <li><b>A universe's first light is measured by a hole.</b> How far light runs in one deep era of a closed universe, added up over the ways the universe can come in, is <code>π</code> times how fast a Kerr hole turns over how hot it is (<code>RH.LightTravel.era_average_hole</code>). Its sine transform is the function that counts the same table's quantum notes (<code>mean_light_sine</code>). Why is not known.</li>
+    <li><b>From scattering particles to the Leech lattice.</b> Eight particles in the Grassmannian give <code>E₈</code>, and six more always add the same piece; at twenty the Leech lattice appears, with four planes (<code>RH.GrassmannCluster.gr38_typeE8</code>, <code>ladder_step</code>, <code>rung_chi3_leech</code>).</li>
+    <li><b>Quaternions count modular forms.</b> Let the Hurwitz quaternions of one norm turn a particle of any spin above zero. The traces add up to 24 times the Hecke eigenvalues at level 2 (<code>RH.EichlerLink.eichler_link</code>).</li>
+  </ul>
+</div></section>
 
 <section id="new"><h2>Newest: 30 and 31 December</h2>
 <div class="card">
