@@ -146,7 +146,8 @@ large `η`.
 - **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Classical and with one symmetric field it is proved: the radiation of
   every closed universe is an `SU(2)` field (`RH.GaugeUniverse.isGaugeUniverse_iff`, `every_universe_has_a_field`, join 642). The quantum theory is untouched.
 - **The heat of the lattice and the thermodynamics of the holes.** Joined since 2026-12-25 by Gibbs's inequality on
-  the lattice itself (`flipEntropy_le`). Open: that the evolved state is thermal, and any statement uniform in the
+  the lattice itself (`flipEntropy_le`). For levels thermal at one time and carried by the evolution, the thermal entropy at the
+  energy they then have does not fall, in either direction of time (`RH.LatticeWork.gowdy_entropy_rises`, join 671). Open: that the evolved state is thermal, and any statement uniform in the
   number of points. The free lattice says which one to ask for: the flips and their entropy are uniform and the heat
   is not (`flips_not_heat`), and on the table a bound on the entropy does not bound the heat (`entropy_not_heat`).
 

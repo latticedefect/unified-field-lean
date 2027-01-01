@@ -76,6 +76,9 @@ Each line is a theorem: the two are one object, or one statement.
 | splitting of a gravitational wave on the rung of norm `m` | coefficient of `η(2z)¹²`, the newform 4.6.a.a; trace of Frobenius at a prime | the split is Frobenius round its circle, seen from the side | `RH.WaysJoins.rung_split`, `rung_theta`, `rung_eigenform`, `split_is_frobenius` |
 | every linear wave that strains a cell is `e^(−at)` times a turn, `a` real and not 0 | turn in space, boost in time; growing and decaying pair | it spins but either grows or decays; the wave is the medium | `RH.WaysJoins.spins_and_grows`, `grows_and_decays`, `boost_and_turn`; the rule itself `RH.OneRule.turn`, `boost` |
 | product of Jacobi's three theta functions to the fourth power | the numbers of the rungs; its square is Ramanujan's `Δ` | the rungs two by two are Ramanujan's numbers | `RH.WaysJoins.rung_tau` |
+| exact gravitational wave: pp-wave, Brinkmann metric, plane-fronted wave; Gowdy space-times | wave map into the half plane; Kerr–Schild metric with a constant null direction (`□H = 0`) | empty space rippling, not only weakly | `RH.GravityLaw.Gowdy.wavy_isVacuum`, `RH.GravityLaw.EinsteinLimit.everyVacuum_rate`, `RH.GravityLaw.MyersPerryVacuum.ricci_ks_eq_zero`; weak: `planeWave_vacuum_iff` |
+| work identity (Jarzynski equality), second law for a driven system, Bogoliubov's inequality for the free energy | mean of `e^{−W/ϑ}` `=` ratio of partition functions, from the sum rule of a unitary | what the evolution really does, averaged once, gives the free energy of a state it never reaches | `RH.LatticeWork.work_identity`, `gowdy_work_identity`, `gowdy_second_law`; entropy does not fall: `gowdy_entropy_rises`; lowest state: `RH.GravityLaw.RootIILimit.heat_ceiling` |
+| time crystal; discrete self-similarity of a Gowdy space-time; light cone of the Gowdy metric; primon gas as the closing of the cone | the cover of degree `N` is the same metric `log N` later; `cone(τ + log N) = cone/N`; weight `N^{−β}` of the state `N` | one clock: crystal, gravity's cone, primes and work | `RH.LatticeWork.one_clock`, `gas_is_cone`, `work_follows_cone`; `RH.GravityLaw.HoleLattice.cone_touch`, `coupling_touch`; spinning hole: `RH.AbcStacking.time_crystal`, `generator_null_iff` |
 | dispersion relation of gravitational waves on the lattice | Cayley's nodal cubic `1 − v² − s² − c² + 2vsc = 0` in the characters of `8_v, 8_s, 8_c` | when a wave can run | `RH.WaysJoins.wave_iff_cubic` |
 | one-loop running of the SU(2) coupling | Ricci flow of the three-sphere | the coupling runs because the sphere is curved | `RH.FiveProved.coupling_ricciFlow_iff` |
 | Migdal–Kadanoff step keeps the box pure (`Purer`) | Perelman's W-functional is monotone | a doubling loses nothing | `RH.FiveProved.purer_iff_mono` |
@@ -164,10 +167,10 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @horizon: Kerr, Myers–Perry and Schwarzschild black holes; event horizon, ergosphere, extremality
 - plain: a spinning hole; its two horizons are the two roots of one quadratic
-- names: `kerr_isVacuum` `surfaceGravity` `kerrBL` `horizon_radius` `mpMetric` `kp M a` `omp M a` `rp M a` `ergo_` `Kerr` `Myers.Perry` `ergosurface` `extremal` `BTZ`
+- names: `kerr_isVacuum` `surfaceGravity` `kerrBL` `horizon_radius` `mpMetric` `kp M a` `omp M a` `rp M a` `ergo_` `Kerr` `Myers.Perry` `ergosurface` `extremal` `BTZ` `Kottler` `Schwarzschild–de Sitter` `cosmological horizon` `deSitter_temperature` `isEinstein_hole` `AdsHole`
 - formulas: `M ?\^ ?2 - a ?\^ ?2` `√\(M² − a²\)`
 - formulas, the twist over the boost: `1 ?/ ?(Real\.)?sinh` `potential_over_temperature` `prime_ratio` `omega_div_kappa` `conjRap` (also the averaged light of an era, `era_average`, and the kernel `KA` of the trace formula)
-- where: Dec24/GravityLaw, Dec14/HorizonHecke, Dec23/QueensKerr, Dec22/HolePlacement, Dec25/HoleComplexTime, Dec25/TorusJoins, Dec27/HoleDirections, Dec29/KerrPhase, Dec30/HoleStretch, Dec30/HalfBoost
+- where: Dec24/GravityLaw, Dec14/HorizonHecke, Dec23/QueensKerr, Dec22/HolePlacement, Dec25/HoleComplexTime, Dec25/TorusJoins, Dec27/HoleDirections, Dec29/KerrPhase, Dec30/HoleStretch, Dec30/HalfBoost, Dec31/DeSitterHole
 
 ### @penroseprocess: Penrose process; superradiance; Christodoulou's irreducible mass
 - plain: how much of a hole's energy its spin lets you mine
@@ -183,7 +186,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 ### @thermo: Black-hole thermodynamics; first law; Bekenstein–Hawking and Cardy entropy
 - plain: heat, temperature and disorder of holes, universes and lattices, with one bookkeeping law
 - names: `first_law` `smarr` `cardy` `komar_mass` `komar_spin` `entropy_of_action` `three_bodies` `hole_entropy` `FabricEntropy` `KerrCFT` `Bekenstein` `zeroth_law`
-- where: Dec14/FabricEntropy, Dec14/KerrCFT, Dec14/HorizonFreeEnergy, Dec25/RootIILimit, Dec30/HotHole
+- where: Dec14/FabricEntropy, Dec14/KerrCFT, Dec14/HorizonFreeEnergy, Dec25/RootIILimit, Dec30/HotHole, Dec31/LatticeWork
 
 ### @heat: Gibbs states; relative entropy; detailed balance; Bogoliubov quanta
 - plain: the flip is the energy; heat is what the flips cost
@@ -660,7 +663,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @mass: Fermion masses; mass generation; three generations; quark model
 - plain: mass is what comes home turned
-- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs` `FamilyCoupling` `one_coupling` `Yukawa` `cubic form of E₆` `27·27·27` `family symmetry` `Kept` `massMatrix` `Koide` `koide_iff` `koide_of_contacts` `Brannen` `circulant` `cross product` `Levi-Civita` `vol_is_spin` `fair part` `three_masses_iff` `family breaking`
+- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs` `FamilyCoupling` `one_coupling` `Yukawa` `cubic form of E₆` `27·27·27` `family symmetry` `Kept` `massMatrix` `Koide` `koide_iff` `koide_of_contacts` `Brannen` `circulant` `cross product` `Levi-Civita` `vol_is_spin` `fair part` `three_masses_iff` `family breaking` `phase` `phase_is_j` `second Koide relation` `kappa_iff` `hand_cost` `fair_cost_two_equal` `flow_moves` `lepton phase 2/9` `hand_is_spin` `size of the hand` `every_hole` `weak mixing angle` `Weinberg angle` `3/13`
 - where: Dec30/MassRule, Dec30/ThesisCh7, Dec30/ThesisCh8, Dec30/ThesisDirac, Dec31/FamilyCoupling
 
 ### @alpha: Fine-structure constant; anomalous magnetic moment; vacuum polarisation; Landau levels (speculative)

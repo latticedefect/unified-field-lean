@@ -16665,3 +16665,7 @@ import Vendor.Whole.Dec31.MeetIntegers.Notes
 import Vendor.Whole.Dec31.SU3Form.Full
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Dec31.FamilyCoupling.Axioms
+import Vendor.Whole.Dec31.DeSitterHole.Axioms
+import Vendor.Whole.Dec31.LatticeWork.Work
+import Vendor.Whole.Dec31.LatticeWork.Wires
+import Vendor.Whole.Dec31.LatticeWork.Clock

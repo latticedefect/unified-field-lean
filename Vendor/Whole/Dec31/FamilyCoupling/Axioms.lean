@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec31.FamilyCoupling.Broken
+import Vendor.Whole.Dec31.FamilyCoupling.Hole
 
 #print axioms RH.FamilyCoupling.root_iff
 #print axioms RH.FamilyCoupling.form_dvd
@@ -25,3 +25,28 @@ import Vendor.Whole.Dec31.FamilyCoupling.Broken
 #print axioms RH.FamilyCoupling.vol_cross
 #print axioms RH.FamilyCoupling.vol_makes_cyc
 #print axioms RH.FamilyCoupling.koide_of_contacts
+#print axioms RH.FamilyCoupling.phase_is_ratio
+#print axioms RH.FamilyCoupling.cube_polar
+#print axioms RH.FamilyCoupling.levels_are_stack
+#print axioms RH.FamilyCoupling.hand_of_levels
+#print axioms RH.FamilyCoupling.levels_roots
+#print axioms RH.FamilyCoupling.phase_is_j
+#print axioms RH.FamilyCoupling.fair_quantity
+#print axioms RH.FamilyCoupling.fair_cost_two_equal
+#print axioms RH.FamilyCoupling.flow_moves
+#print axioms RH.FamilyCoupling.hand_cost
+#print axioms RH.FamilyCoupling.product_of_roots
+#print axioms RH.FamilyCoupling.kappa_of_phase
+#print axioms RH.FamilyCoupling.kappa_iff
+#print axioms RH.FamilyCoupling.massless_iff
+#print axioms RH.FamilyCoupling.gaps
+#print axioms RH.FamilyCoupling.hole_is_kerr
+#print axioms RH.FamilyCoupling.hand_is_spin
+#print axioms RH.FamilyCoupling.spin_is_hand
+#print axioms RH.FamilyCoupling.roots_give_spin
+#print axioms RH.FamilyCoupling.hole_time_j
+#print axioms RH.FamilyCoupling.size_is_crystals
+#print axioms RH.FamilyCoupling.three_thirteenths
+#print axioms RH.FamilyCoupling.e8_hand_is_spin
+#print axioms RH.FamilyCoupling.every_hole
+#print axioms RH.FamilyCoupling.no_hand_extremal

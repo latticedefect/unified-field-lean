@@ -514,7 +514,11 @@ not proved).
   at that heat (`exists_temperature`). With the coupling of the Gowdy lattice running, `d(ρQ) = Θ dS − 2ρε(⟨V⟩ − ⟨V⟩_lowest)dτ`
   for thermal states (`gowdy_thermal_first_law'`), the work term in the form of `gowdy_first_law`. The flips, the entropy and
   the heat of any state: `h(flipProb) ≤ entropy ≤ heat/T + log Z` and `gap·flipProb ≤ heat` (`flip_heat_entropy`). This
-  entropy is that of a measurement of the level, not von Neumann's; nothing says the evolution thermalises; no bound on
+  entropy is that of a measurement of the level, not von Neumann's; nothing says the evolution thermalises. For a mixture of
+  levels thermal at one time and carried by the evolution, the mean of `e^{−W/ϑ}` is the ratio of the partition functions, and
+  the mean work is at least the change of the free energy (`RH.LatticeWork.gowdy_work_identity`, `gowdy_second_law`, join 670); its heat later has
+  exactly one temperature, and the thermal entropy there is at least that of the start, in either direction of time
+  (`gowdy_entropy_rises`, join 671). No bound on
   `log Z` uniform in the number of points is proved.
 - **One pair of equations, three bodies** (`Gibbs*`, `ActionHeat*`, checked): the lattice's thermal states, the anti-de Sitter
   hole (the tree's `entropy_of_action`) and the rotating hole (from its Gowdy readings) each satisfy

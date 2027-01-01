@@ -17294,6 +17294,30 @@ Tom, 2026-12-31: "chase this hard", of join 652 (`11` is both the first wave and
 
 **Not here.** Mazur's theorem at every prime. At `p ≡ 4 mod 5`, `φ ∈ 𝔽_p` but `5 ∤ n(p)` (`19`: `3`): the congruence mod `5` follows `ζ₅`, not `φ`. The node's symmetries at `5, 7, 13` (`j = 0`, `1728`, and a curve with only `±1`): `RH.OggShtuka`'s Deuring criteria are the route, not joined.
 
+## 658. The phase of a turn is the invariant of a curve, and only a hand can set it, 2026-12-31
+
+Tom, 2026-12-31: "search the tree for what sets the phase", "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/FamilyCoupling/Phase.lean` (`RH.FamilyCoupling`), 14 theorems with `#print axioms`, standard, no hypothesis. Joins 654 (`Broken.lean`) to `RH.AbcStacking` and to chapter 7's second Koide relation.
+
+**What was there, used by name.** `loop_product`, `closes_iff`, `re_cube` (`TurnCost`); `factor`, `hand`, `factor_flow` (`AbcStacking`). `1/486` is `SpectrumConnections` and `07_lepton_tower.sage`. The phase `2/9` with a proposed reason, the size 2 of an octonion associator over `dim U(3) = 9`, is in the note `Refs/notes/reddit/seth.tex`; the note says itself that the 9 is identified and not computed.
+
+**Proved.**
+- **`phase_is_ratio`**: the tangent of the phase is `E₈`'s part over the fair part.
+- **`levels_are_stack`**, `hand_of_levels`: the stacking peak of the three levels is `3 μ̄`, their handedness `6√3 Im μ³`.
+- **`phase_is_j`**: the curve through the three levels has `c₄³ sin²(3 arg μ) = 1728 Δ`, so `j = 1728/sin²` of the round. Two equal masses are the cusp.
+- **`fair_cost_two_equal`**: a cost in `Re μ³` is least or greatest in the phase only where two levels agree or the cost stands still in `Re μ³`. **`flow_moves`**: the flow of a closed universe's faces holds no phase either.
+- **`hand_cost`**: `A Re μ³ + B Im μ³` sets the round at the tangent `B/A`.
+- **`kappa_of_phase`**, `kappa_iff`, `massless_iff`: with Koide's rule the product of the roots is the phase; `1/486` is `cos = 5√2/9`, a massless lightest one `cos = √2/2`.
+
+**In numbers, not in Lean.** For e, μ, τ with Koide's rule exact the round is 0.6666661 radians, `tan(arg μ) = 0.2260`. `2/3` misses `m_μ/m_e` by 1 part in 100,000, `5√2/9` by 0.65%. With the lightest root taken negative the quarks have the phases 0.167 (down) and 0.081 (up) at the masses' usual mixed scales; the down one is about 0.152 at one common scale.
+
+**What it teaches.** The phase is the shape of the triple of masses, as `j` is of a curve. Fair costs end at two equal masses; three different ones are the mark of a hand.
+
+**Triviality.** `phase_is_j` is a cubic's discriminant by its trigonometric roots; the fair cost is `cos` standing still where `sin` is zero.
+
+**Not here.** The value of the phase; a cost of nature with a hand in it.
+
 ## 659. The map between the two geometries, on the closed orbits: a leg of the shtuka is one turn, 2026-12-31
 
 Tom, 2026-12-31: "start on the map between the geometries", "you should write up a page specifically for this and the connections".
@@ -17330,6 +17354,30 @@ Tom, 2026-12-31: "Prove them" (the node's symmetries left open in join 656).
 **What it teaches.** The three silent levels above `3` are the three kinds of point on the `j`-line: the sixfold corner (`5`, inert in `ℚ(√−3)`), the fourfold corner (`7`, inert in `ℚ(i)`), and a plain point (`13`, split in both).
 
 **Not here.** That the turn groups have exactly `6, 4, 2` elements. The node's `j` at `13` is `5` (computed; Hasse coefficient `2b² + 7a³` of `y² = x³ + ax + b`), not in Lean. The levels `2` and `3` (`24` and `12` turns, `j = 0 = 1728`).
+
+## 661. The size of the hand is the spin of a hole, 2026-12-31
+
+Tom, 2026-12-31: "search the tree for what sets the size of the hand", "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/FamilyCoupling/Hole.lean` (`RH.FamilyCoupling`), 11 theorems with `#print axioms`, standard, no hypothesis. Joins 658 (`Phase.lean`) to `RH.HoleComplexTime` and `RH.ColourStack.hole_is_four_crystals`.
+
+**What was there, used by name.** The hole of three faces (`universe_gap`), its one time (`hole_time`, `hasTime_iff`), `jLegendre`, the sum over four crystals. The faces are now the three levels of a turn `μ = f + it`: `M² = 3f + √3 t`, `a² = 3f − √3 t`.
+
+**Proved.**
+- **`hand_is_spin`**: `t/f = √3 (M² − a²)/(M² + a²)`; `spin_is_hand` the other way; `e8_hand_is_spin` for `E₈`'s coupling. **`every_hole`**: every hole `0 < a < M` is the hole of exactly one turn.
+- **`roots_give_spin`**: `(middle − least)/(greatest − least)` of the roots of three masses is `1 − (a/M)²`, whatever their common part.
+- **`hole_time_j`**: the `j` of the phase is Legendre's `j` at the time of the hole. **`size_is_crystals`**: `9|μ|² = c⁴ · fourSum y`.
+- **`no_hand_extremal`**: no hand is the greatest spin. `three_thirteenths`: the gap ratio `3/13` is the hand `3√3/23`.
+
+**In numbers, not in Lean.** e, μ, τ: gap ratio `0.230803 ± 0.000006`, `a/M = 0.877`. The origin document's weak angle `3/13 = F₄/(Z_A + 1)`, which it ties to the handedness of `[111]`, misses it by 5.6 times the error; with Koide's rule it misses `m_μ/m_e` by 0.18%. A round of `2/3` misses by 0.001%.
+
+**Searched, and sets no size.** The Sakaguchi lag of exactly `2π/3` of the letters (it renames the colours, `fair_quantity`); the document's nut and bolt (§8.1.2: which way, not how much); the flow of the universe (`universe_hole_flow`: the spin always rises); the holes at equal heat and spin, at the time 2, and the golden one.
+
+**What it teaches.** The fair part and the hand are the sum and the difference of `M²` and `a²`. How big the hand is, is how far the hole is below the greatest spin.
+
+**Triviality.** Algebra on the gaps of three numbers; the map from three numbers to a hole is a definition.
+
+**Not here.** A reason for the spin. An extremal node (`RH.TurnHand.node_rate`) has a hand as its rate; in this reading an extremal hole has none, so the two are different uses of a hole.
 
 ## 662. The primes at 8 are E₈'s cyclotomic structures; one number `24/(p − 1)` at the silent primes, 2026-12-31
 
@@ -17382,6 +17430,26 @@ Tom, 2026-12-31: "join it to the triality and spectral triple".
 **Computed, no Lean.** Triality fixes exactly 12 roots (`A₂ ⊕ A₂`) and has 76 orbits of size 3 on the other 228. It does not keep the charges of the tree's colour `A₂⁴` (`RH.ColourGlue.slot`): a different copy.
 
 **Not here.** `C¹⁰` on these same planes (other coordinates); the map carrying triality's `A₂⁴` onto the colour `A₂⁴`. The spectral triple: Connes' triple of the Standard Model is not in the tree; `RH.Horn.SpectralTriple` is a Laplacian spectrum on a compact orbifold, and no join to it was found.
+## 665. The hole with Λ > 0, its two horizons, and the temperature of de Sitter space, 2026-12-31
+
+Tom, 2026-12-31: "I like his structure of breaking down physics so its good to go through his stuff and link", "Hole with Λ > 0".
+
+**Lean.** `Vendor/Whole/Dec31/DeSitterHole/` (`Metric`, `Horizons`; `RH.DeSitterHole`), 17 theorems with `#print axioms`, standard, no hypothesis. The first two boxes of `2026-12-31_emad_structure_map.md` where emad-ii/physics had more.
+
+**What was there, used by name.** `RH.GravityLaw.AdsHole`: the static metric `stat` and its Ricci tensor for any function, the anti-de Sitter hole, `isTemperature_iff`.
+
+**Proved.**
+- **`isEinstein_hole`**: `F = k − μ/rⁿ − c r²` solves Einstein's equations in every dimension `n + 3`, for a horizon of any curvature and either sign of `c`; `einsteinEquation_hole`; `isEinstein_four`: `R_ab = 3H² g_ab`. `ads_is_case`: `c = −1/L²` is the tree's hole. **`lapse_forced`**: no other function.
+- **`static_iff`**: in four dimensions there is room between two horizons exactly when `27 M² H² < 1`. **`two_horizons`**: then `2M < r₁ < 3M < r₂ < 1/H`; `factor`, `pos_iff`: no others.
+- **`hole_is_hotter`**: the hole's horizon is hotter than the universe's.
+- **`outer_temperature`**, **`deSitter_temperature`**: a horizon seen from inside closes without a tip at `T = −F'/4π`, for de Sitter space `H/2π`.
+
+**What it teaches.** A positive `Λ` puts a ceiling on the mass of a hole, and at the ceiling both horizons reach the radius `3M`.
+
+**Triviality.** The metric is the anti-de Sitter file with a sign set free; `static_iff` is `(x − 1)²(x + 2) ≥ 0`; the temperature is the tree's theorem in a mirror.
+
+**Not here.** A quantised field in de Sitter space, so no count of particles at `H/2π`; the case `27 M² H² = 1`; spin.
+
 ## 666. The epoch curve at `2`, every remaining case: `16 ∣ P`, and `Q` even, 2026-12-31
 
 Tom, 2026-12-31: "Yes, prove them".
@@ -17443,6 +17511,34 @@ Tom, 2026-12-31: "anything else in derivation chain clean we should look at", th
 **What it teaches.** The chain's coordination numbers `6` and `12` enter as divisors of the mass denominator, the `12` of `ζ(−1) = −1/12`. Its "7 blocked modes" and `13 = Z_A + 1` are the last two silent levels, and its twin-prime Structure 3 reads: round `6` both twins silent, round `12` the upper silent and the lower carrying the first wave.
 
 **Not here.** That `12` is the kissing number in this role. The pair `(137, 139)`: both networks have 12 nodes and 11 waves, and so does `131` (computed), so `137` is not singled out.
+## 670. The gravity lattice's work identity: what the evolution does to a thermal start gives the free energy, 2026-12-31
+
+Tom: "so anything we should mine and use", "did you check what we have", "Write it". Source of the idea: Mostaque's `Statistics.jarzynski_iff` (finite lists of levels); the identity is Jarzynski's (1997), for quantum levels Kurchan's and Tasaki's (2000).
+
+**What was there**, used by name. `hasSum_circleZ`, `circleZ_mul_thermW`, `energy_other`, `hasSum_thermV` (`GibbsWork.lean`); `hasSum_norm_sq`, `eigSpec` (`FlipHeat.lean`); `hasSum_levW`, `hasSum_heat` (`GibbsLattice.lean`); `gowdy_path` (`FlipLaw.lean`); `energy_two_sided` (`HeatDrop.lean`). For the lowest state the answer was there: `heat_ceiling`, `sudden_heat`.
+
+**What is here** (`Dec31/LatticeWork/Work.lean`). `hasSum_jump_from`: every level is reached with total probability one. **`work_identity`**: for every unitary, at any two couplings and inverse temperatures, the mean of `e^{−(t'λ' − tλ)}` is `Z(ε', t')/Z(ε, t)`. `second_law`; `sudden_law`: `log Z` lies above its tangent in the coupling. **`gowdy_work_identity`**, **`gowdy_second_law`**, `gowdy_second_law_back`: on the Gowdy lattice at the temperature `ϑ` the mean work exists, is at least the change of the free energy, and is `≤ 0` toward the singularity, `≥ 0` away from it, each with an explicit bound.
+
+**What it teaches.** The first law of the thermal states follows states that stay thermal. The evolution need not keep them so. One average over what it really does gives the free energy of a thermal state it never has to reach.
+
+**Triviality.** The identity is a double sum in the other order; of the evolution it uses only that it is unitary. What the lattice gives is that the partition functions are finite and the mean work exists.
+
+**Not here.** One vector with thermal probabilities (`exists_thermal_state`) as the start; `n → ∞`; any metric; anything on the gap of Yang–Mills.
+
+## 671. The work identity wired to the lattice's entropy, temperature, heat and flips: the thermal entropy at the lattice's energy does not fall, either way in time, 2026-12-31
+
+Tom: "so wire it up". File `Dec31/LatticeWork/Wires.lean`, `RH.LatticeWork`.
+
+**Joined, by name.** `second_law` (670) with `thermal_dQ` (`S = tQ + log thermZ`), `existsUnique_thermQ` (one temperature for each heat), `gapN_pos`, `flipProb` and the statement of `heat_ceiling`.
+
+**What is here.** `start_entropy_le`: the entropy of the start is at most `t'` times the later heat plus `log thermZ` there, at every `t'`. `heat_pos`: no unitary cools all the levels to the lowest one. **`entropy_rises`**, **`gowdy_entropy_rises`**: the later heat has exactly one temperature, and the thermal entropy there is at least that of the start, between any two times of the Gowdy lattice. `mean_flips`, **`gowdy_warm_ceiling`**: toward the singularity the later heat is at most the heat of the start plus the drop of the lowest energy, and bounds the gap times the mean flips.
+
+**What it teaches.** The entropy does not pick a direction of time: thermal at one moment, the lattice has room for at least as much entropy on both sides of it. The light cone and the work do pick one, the same one (Tom: "the time crystal light cone is aligned with gravity though"): toward the singularity the cone closes (`cone_lt`), the coupling is the square of the cone's speed over `(ħZ)²` (`gRen_eps`), and the mean work is `≤ 0` (`gowdy_second_law`). Joined in 673.
+
+**Triviality.** `second_law` at two temperatures, and that the second one exists. It holds for any two operators with discrete spectrum, simple lowest level and finite partition functions.
+
+**Not here.** That the lattice settles to thermal probabilities; anything uniform in the number of points (`UniformFlips`, `UniformFlipEntropy` stay named propositions); the holes' entropy.
+
 ## 672. The factor at `2` of the root number: PARI's table is `−a₂` where multiplicative and `1` where good, 2026-12-31
 
 Tom, 2026-12-31: "prove the root number at 2"; of three options he chose "Tie the table to a₂".
@@ -17464,3 +17560,17 @@ Tom, 2026-12-31: "prove the root number at 2"; of three options he chose "Tie th
 **What it teaches.** At `2`, as at the odd nodes, the local sign is `−a₂` wherever the curve is multiplicative, the sign of Tate's curve. At a good prime it is `1`. What is left of PARI is exactly the additive classes, where the sign depends on more than the reduction.
 
 **Not here.** A definition of local root numbers (Deligne's `ε`-factors) and their values at the additive classes at `2` (Rizzo's tables). The factorisation of the global sign (Deligne) stays named, as before.
+
+## 673. One clock: the crystal's step, gravity's light cone, the primon gas, the coupling and the work, 2026-12-31
+
+Tom: "the time crystal light cone is aligned with gravity though", "and also the primoon gas", "Prove it". File `Dec31/LatticeWork/Clock.lean`, `RH.LatticeWork`.
+
+**Joined, by name.** `HoleLattice.deg_isGowdySolution` (a cover of degree `N` is the same fields `log N` later), the cone and the coupling of `HoleLattice.cone_touch`, `coupling_touch` (at a prime; here at every `N` and with the renormalised coupling), `RH.BostConnes.bcZ`, `bcZ_eq_zeta`, `bcZ_summable_iff` (the primon gas), `gowdy_second_law` and its companion (670).
+
+**What is here.** **`one_clock`**: for every `N ≥ 1` the step `log N` carries every Gowdy solution to one, narrows every light cone by `N`, is the energy of the gas's state `N`, divides the coupling by `N²` and lets work only out, at most `1 − 1/N²` of the mean energy. **`gas_weight_is_cone`**, **`gas_is_cone`**: the gas's weights are the narrowings of the cone to the power `β`; their sum converges exactly for `β > 1` and is `ζ(β)`. `coupling_is_speed_sq`. **`work_follows_cone`**: between any two times the mean work has the sign of the change of the speed of light.
+
+**What it teaches.** The energy of a state of the primon gas is the time in which gravity's cone closes by that number, and `ζ` adds up the ways in which it can close. The direction of this clock is the one in which the lattice gives up energy.
+
+**Triviality.** `cone_step` is `e^{−log N} = 1/N`; the gas follows by a power. The content of the work clauses is 670's.
+
+**Not here.** That the gas's heat is the lattice's heat: two systems with one clock. That the step carries a solution to itself. The spinning hole's clock (`time_crystal`, `generator_null_iff`), which is aligned with its own cone, is a second example and not this theorem.
