@@ -8895,3 +8895,13 @@ on the line included, and follows from the moments (`deepRHChar_of_subGaussian`)
 `√x`, whose sum tends to `½ log 2` for real characters at the centre: Conrad's `√2`, in Lean. At a zero on the line the products go to `0` because the
 zero's wave, integrated against the kernel it sits on, is exactly `m log log x`. With `RH.PrimonGas.deepRHZeta` for `ζ` right of the line, both of the
 comparator's deep statements are placed: one proved, one reduced to the moments.
+
+### 10.543 The 1st: Birch and Swinnerton-Dyer's product at the centre, and Goldfeld's exponent
+
+Tom: "now the DeepCentre join for elliptic curves". Join 787, `Vendor/Whole/Jan01/DeepCentre/`.
+
+For every elliptic curve over `ℚ` the tree now has the sharp truncated explicit formula, with the central zero of order the rank among its zeros. From it,
+with no hypothesis, Goldfeld's theorem: if `∏_{p≤x} N_p/p ~ C (log x)^r`, then `r` is the rank, because the central zero contributes exactly `rank · log log x`
+to the logarithm of the product, as a zero on the line does for characters. The asymptotic itself is Kuo–Murty's `Σ Λ_E(n)/√n = o(√x log x)`, given the
+prime number theorem for the symmetric square (named), and follows from the curve's moments. OpenAI's proof already has the smoothed form, the rank as the
+`T²/2` coefficient of the triangular count (`RampLaw`, `cor:counts`).

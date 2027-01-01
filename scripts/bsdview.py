@@ -18,7 +18,8 @@ CITED = [('Dec24/DensityFunctional/WeakBSDProof', ['weakBSD_rat', 'order_curveL_
          ('Dec25/CongruentNumbers/Triangle', ['isCongruent_of_eq', 'not_isCongruent_one']), ('Dec25/CongruentNumbers/Genocchi', ['not_isCongruent_prime', 'not_isCongruent_two_mul_prime', 'not_isCongruent_mul_primes']),
          ('Dec25/CongruentNumbers/TunnellGenus', ['isCongruent_iff_tunnellCondition_of_genusRatio']),
          ('Dec29/StrongBSD/Curve', ['sha_eq']), ('Dec29/StrongBSD/ShaDensities', ['sha_from_lseries']), ('Dec29/StrongBSD/CasselsTate', ['sha_card_eq_sq']),
-         ('Dec20/BsdRank/FrobeniusGraphs', ['graphPositive_iff']), ('Dec20/BsdRank/QuotientShtuka', ['quotInf_balancedInf_iff'])]
+         ('Dec20/BsdRank/FrobeniusGraphs', ['graphPositive_iff']), ('Dec20/BsdRank/QuotientShtuka', ['quotInf_balancedInf_iff']),
+         ('Jan01/DeepCentre/InputQuarter', ['explicitFormula_curve']), ('Jan01/DeepCentre/CentreJoin', ['deepRHCentre_exponent', 'deepRHCentre_iff', 'deepRHCentre_of_subGaussian'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894;--s4:#f2a600} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888;--s4:#d28e05}} :root[data-theme="dark"]{--s3:#00a888;--s4:#d28e05}
@@ -67,6 +68,12 @@ BODY = r'''
   <div class="two"><div class="card" id="congf"></div><div class="chart"><div id="tri"></div></div></div>
   <p class="lede">For the other remainders there are both kinds. The tree proves that 1 is not congruent, which is Fermat's theorem ({{not_isCongruent_one}}), and three infinite families: primes p, numbers 2p and products pq in certain classes ({{not_isCongruent_prime}}, {{not_isCongruent_two_mul_prime}}, {{not_isCongruent_mul_primes}}). Tunnell found a test by counting that
   should settle every n. In the tree it rests on one named hypothesis ({{isCongruent_iff_tunnellCondition_of_vanishing}}).</p>
+</section>
+
+<section id="centre-s">
+  <h2>The product at the centre</h2>
+  <p class="lede">Birch and Swinnerton-Dyer first saw the rank in a product: multiply <span class="mono">N<sub>p</sub>/p</span>, the number of points modulo <span class="mono">p</span> over <span class="mono">p</span>, over the primes up to <span class="mono">x</span>, and it grows like <span class="mono">C (log x)<sup>r</sup></span> with <span class="mono">r</span> the rank. The tree now has the sharp explicit formula for every curve ({{explicitFormula_curve}}), and with it: if the product grows like a power of <span class="mono">log x</span>, the power is the rank ({{deepRHCentre_exponent}}, Goldfeld). The reason is the zero at the centre: its wave, summed against the weight it sits on, is exactly <span class="mono">rank · log log x</span> in the logarithm of the product.</p>
+  <p>That the product does grow like that is one condition, the same as for characters on the critical line: the curve’s prime sum <span class="mono">Σ Λ<sub>E</sub>(n)/√n</span> is <span class="mono">o(√x log x)</span> ({{deepRHCentre_iff}}), given the prime number theorem for the symmetric square, which is named here. It follows from sub-Gaussian moments of the curve’s sum ({{deepRHCentre_of_subGaussian}}). OpenAI’s proof has the averaged form: the triangular count has the rank as its <span class="mono">T²/2</span> coefficient.</p>
 </section>
 
 <section id="more-s">
@@ -151,7 +158,7 @@ def main():
     need(CN + 'Two.lean', 'theorem not_isCongruent_two : ¬ IsCongruent 2')
     need(W + 'Dec19/MordellWeil/HeightDoor.lean', 'Tendsto (fun m : ℕ => ((2 ^ m) • P).naiveHeight / 4 ^ m) atTop (𝓝 (canon P))')
     code = {'__CONT__': N.block(RE, 'def HasMeromorphicContinuation'), '__WEAK__': N.block(RE, 'def WeakBSD'), '__THM__': N.statement(W + 'Dec24/DensityFunctional/WeakBSDProof.lean', 'theorem weakBSD_rat')}
-    N.build('bsd', 'Birch and Swinnerton-Dyer', CITED, BODY, SCRIPT, [('def-s', 'The statement'), ('four-s', 'Four curves'), ('height-s', 'Heights'), ('cong-s', 'Triangles'), ('more-s', 'What follows'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('bsd', 'Birch and Swinnerton-Dyer', CITED, BODY, SCRIPT, [('def-s', 'The statement'), ('four-s', 'Four curves'), ('height-s', 'Heights'), ('cong-s', 'Triangles'), ('centre-s', 'At the centre'), ('more-s', 'What follows'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

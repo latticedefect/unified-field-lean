@@ -185,6 +185,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `psi0 χ u` `zsum χ 0 T` `Real.sqrt u \* Real.log u`
 - where: Dec31/DeepLine, Dec26/PrimesInAP, Dec26/NFExplicit, Dec25/ZetaDirac, Nov21/DrhChallenge, Ports/AlpogeRow0b
 
+### @deepcentre: Birch and Swinnerton-Dyer's product at the centre; Goldfeld's theorem; Kuo–Murty; deep RH at the centre of L(E, s); N_p/p ~ C (log x)^r
+- plain: how the number of points of a curve modulo each prime, multiplied up, grows with the primes, and why its power of log x is the rank
+- names: `DeepCentre` `deepRHCentre_iff` `deepRHCentre_exponent` `deepRHCentre_of_subGaussian` `explicitFormula_curve` `explicitFormula_input` `SymSquarePNT` `CurvePsiLittleO` `CurveSubGaussian` `cE` `SE` `DeepRHCentre` `centreProduct` `RampLaw` `cor:counts` `Goldfeld` `Kuo–Murty` `Mestre`
+- formulas: `centreProduct` `curveC E n` `N_p/p`
+- where: Jan01/DeepCentre, Dec28/DensityFabric, Dec26/CurveExplicit, Dec24/DensityFunctional, Ports/OpenaiErh/OAI/NumberTheory/BSD/RADCOM/C09/Energy
+
 ### @weilgap: Spectral gap of the Weil form; bottom of the Weil quadratic form over unit windows; coercivity; zeros as a uniqueness set; distinct zeros on the line
 - plain: the Weil form is a system in a box of size log x/2; it has a gap in every box and goes massless as the box grows
 - names: `WeilGap` `weil_gap` `bottom` `bottom_pos` `bottom_nonneg` `bottom_tendsto_zero` `bottom_antitone` `term_le_weilForm` `Ordinates` `OrdinatesSuperlinear` `ordinatesSuperlinear` `cosEntire` `GroundExists` `minimizingCompact` `thmA0` `N0star` `Ndist` `sum_divisor_le` `bottom_le_exp` `xiTail_weight_le_dexp` `weilBInf_molCut_self_le` `size of the gap` `rate` `Jensen` `uniqueness set` `ground state`

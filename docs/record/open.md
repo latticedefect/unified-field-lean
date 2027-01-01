@@ -125,7 +125,9 @@ large `η`.
   `∏_{p ≤ x} N_p/p ~ C (log x)^r`. The Riemann hypothesis for `L(E, s)` is proved (`curveL_zero_re_eq_one`); with it this
   is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x` is proved
   (`RH.MertensProd.mertens_product`, `RH.DensityFabric.mertensProduct_holds`), so with the deep form alone the truncated
-  product of a curve's densities at the centre falls like `(log x)^{−(rank + 1)}` (`curve_density_centre_deep`).
+  product of a curve's densities at the centre falls like `(log x)^{−(rank + 1)}` (`curve_density_centre_deep`). Since 2027-01-01: if the asymptotic
+  holds, its exponent is the rank (`RH.DeepCentre.deepRHCentre_exponent`, Goldfeld, proved), and it is Kuo–Murty's condition given the prime number
+  theorem for the symmetric square (`deepRHCentre_iff`, `SymSquarePNT` named).
 
 **3. Where the two targets meet.**
 

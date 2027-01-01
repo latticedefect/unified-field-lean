@@ -1,6 +1,21 @@
+-- module Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean c239e5e48d1f0a03
+-- module Vendor/Whole/Dec19/MordellWeil/RankDoor.lean c0a333ebcebe0703
+-- module Vendor/Whole/Dec20/BsdRank/FrobeniusGraphs.lean 38183e1d9c7e5d92
+-- module Vendor/Whole/Dec20/BsdRank/QuotientShtuka.lean 6d7c96664d737a6c
+-- module Vendor/Whole/Dec20/BsdRank/RankEquality.lean 5fa00e277a797b81
+-- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean 0cbf5bebe1f56381
+-- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 7136a813e5023b5a
+-- module Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean 881c072b915df6df
+-- module Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean 2147fa29048bcdb5
+-- module Vendor/Whole/Dec25/CongruentNumbers/Triangle.lean 78e4f30196aeca24
+-- module Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean 3b2179098f71ef5b
+-- module Vendor/Whole/Dec25/CongruentNumbers/TunnellGenus.lean 7eb10ee388110176
+-- module Vendor/Whole/Dec25/InputJoins/MordellWeilInputOrder.lean 7e756ea2fed7d0b1
 -- module Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean 74a34776c350719d
 -- module Vendor/Whole/Dec29/StrongBSD/Curve.lean 067372da4f3bf5e8
 -- module Vendor/Whole/Dec29/StrongBSD/ShaDensities.lean dcd676b00c7648fb
+-- module Vendor/Whole/Jan01/DeepCentre/CentreJoin.lean af07ea3c28ddbf01
+-- module Vendor/Whole/Jan01/DeepCentre/InputQuarter.lean 6bea37956be6581f
 'RH.DensityFunctional.weakBSD_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.order_curveL_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BsdRank.order_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -27,9 +42,13 @@
 'RH.CongruentNumber.isCongruent_iff_tunnellCondition_of_genusRatio' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'RH.StrongBSD.sha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.sha_from_lseries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.sha_card_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BsdRank.graphPositive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BsdRank.quotInf_balancedInf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9989 MB, largest Lean process 12001 MB, 248 s compiling, done
-'RH.StrongBSD.sha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.StrongBSD.sha_card_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.StrongBSD.sha_from_lseries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepCentre.explicitFormula_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepCentre.deepRHCentre_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepCentre.deepRHCentre_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeepCentre.deepRHCentre_of_subGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 12800 MB, largest Lean process 16147 MB, 212 s compiling, done

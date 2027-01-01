@@ -285,6 +285,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | proved | Lean |
 |---|---|
 | the order of `L(E, s)` at 1 is the rank, every curve over ℚ | `RH.DensityFunctional.weakBSD_rat` |
+| the sharp explicit formula for every elliptic curve over ℚ; if `∏_{p≤x} N_p/p ~ C (log x)^r` then `r` is the rank (Goldfeld); the asymptotic is Kuo–Murty's `Σ Λ_E(n)/√n = o(√x log x)` given the prime number theorem for `Sym² E` | `RH.DeepCentre.explicitFormula_curve`, `deepRHCentre_exponent`, `deepRHCentre_iff` |
 | every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number | `RH.CongruentNumber.isCongruent_of_mod_eight` |
 | abc; over imaginary quadratic fields a second proof (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`) | `RH.AbcRow.conjecture` |
 | Ogg's theorem | `RH.OggTheorem.ogg` |
@@ -307,7 +308,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
 
 **Folders**
-- *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD`
+- *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD` · Jan01: `DeepCentre`
 - *congruent numbers.* Dec25: `CongruentNumbers`, `GaussianFrobenius`, `TwoClassGenus`
 - *abc, Beal, Frey curves.* Dec14: `AbcEffective`, `AbcFormalConjectures`, `AbcRow`, `AbcSubspace`, `BealBridge`, `FreyCollapse`, `FreyStitch` · Dec24: `FourRows` · Dec25: `AlpogeP05Bridge`, `InputJoins`, `NumberFieldAbc` · Dec29: `FormalConjectures` · Dec30: `FreyChain` · Dec31: `SpinningTop` (the tennis racket; the Bianchi II bounce; Myers–Perry)
 - *Ogg, Deuring, supersingular curves.* Dec14: `CMCorners`, `OggShtuka` · Dec23: `DeuringBridge` · Dec24: `EisensteinTorus`, `IcosianStitch`, `OggTheorem`, `TwistHasse` · Dec28: `SqrtNegSeven` · Dec29: `DeuringCount`, `DeuringQ`, `SupersingularQ`

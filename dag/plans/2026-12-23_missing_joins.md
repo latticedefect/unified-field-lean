@@ -19428,3 +19428,34 @@ LIVE_PROOF §§1–4 unchanged.
 is `φ^{−214}`, the chapter's gravitational backbone, with `25/27` of it the chapter's `α_G` (the value speculative); `proper_equal`:
 in proper length both moduli are `2`. The factor 2 of `214 = 2·107` is the square of the metric `(dx² + dy²)/y²`: one answer, on this
 route, to the chapter's "one or two factors of two".
+
+## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
+
+Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".
+
+**Lean.** `Vendor/Whole/Jan01/DeepCentre/` (`InputQuarter`, `CentreIntegral`, `CentreEuler`, `CentreMoments`, `CentreJoin`), `RH.DeepCentre`, standard
+axioms (`Axioms.lean`, 8 theorems).
+
+**Used by name.** `RH.CurveExplicit.ExplicitInput`, `explicitInput_curve`, `curveF`, `curveC`, `norm_curveC_le`, `curveVM_prime_pow`, `zero_density`,
+`good_height`, `disc_data` (Dec26); `RH.DensityFunctional.order_curveL_eq_finrank` (weakBSD: the order at the centre is the rank); `RH.DensityFabric.DeepRHCentre`,
+`centreProduct` (Dec28); DeepLine's `QuarterEdges` (`q_rect`, `q_right_edge`, `q_horizontal`, `q_left_edge`, `box_diff`), `perron_sharp`, `ZeroAtLine`,
+`CharJoin.primeSum_diff_tendsto`, `Moments`; `RH.PrimesInAP.recip_sq_bound`. Read and recorded, not used: OpenAI's `RampLaw` (`AnalyticInput`, proved,
+`Join/Part15.lean`; `cor:counts` of their paper: the triangular-weighted count has the rank as its `T²/2` coefficient, no exceptional set), `Radiance`,
+`RankinService`, `logDensity_pWeight`.
+
+- `explicitFormula_input`, `explicitFormula_curve`: for every `ExplicitInput` with `|a| ≤ 2Λ`, and so for every elliptic curve over `ℚ`,
+  `‖Σ_{n≤x} Λ_E(n)/√n + Σ_{|γ|≤T} m_ρ x^ρ/ρ‖ ≤ C (x log²x/T + x^{1/4} log²x)`; the central zero, of order the rank, among the `ρ`. The extension
+  `L(a, ·) = −g′/g` from `Re u > 3/2` to `Re u > 1` is the identity theorem; the contour stops at `Re u = ¼`, where the disc gives `g′/g`.
+- `deepRHCentre_exponent` (Goldfeld), no hypothesis: if `∏_{p≤x} N_p/p ~ C (log x)^r`, then `r` is the rank. Otherwise the boundary term
+  `S(x)/(√x log x)` would carry `(rank − r) log log x`; its averages over `[x, 2x]` tend to `0`.
+- `deepRHCentre_iff`: under `SymSquarePNT E` (named: `Σ_{√x<p≤x} (c_p² − 1)/p → 0`, the prime number theorem for `Sym² L(E, s)`), the product with
+  exponent the rank ⟺ `Σ_{n≤x} Λ_E(n)/√n = o(√x log x)`. The central zero gives exactly `rank · log log x` (`CentreIntegral.zI_centre`, as `ZeroAtLine`);
+  the prime squares past `√x` give `−½ log 2`, Conrad's `√2` (`CentreEuler.tail_tendsto`).
+- `curvePsiLittleO_of_subGaussian`, `deepRHCentre_of_subGaussian`: from the curve's sub-Gaussian moments, as join 730.
+
+**What it teaches.** The exponent in Birch and Swinnerton-Dyer's product is the order of the central zero for the same reason the Euler products vanish at a
+zero on the line (join 753): the zero's wave, integrated against the kernel it sits on, is `m log log x`. Goldfeld's theorem needs nothing more. The rest
+of the asymptotic is the same one condition as for characters, Conrad's, with the prime squares of the symmetric square supplying the constant.
+
+**Not here.** `SymSquarePNT` (the tree's Sato–Tate, `GLnSatoTate.Law`, copied from the accepted gln proof, would give it once joined to `E`'s Tate module);
+`CurveSubGaussian`; OpenAI's `Curve`/`HasOrder` wired to `curveC`.

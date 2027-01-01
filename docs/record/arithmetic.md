@@ -163,6 +163,13 @@ Mertens' product (`MertensProduct`, classical, not yet in the tree), `∏_{p ≤
 is `−(r + 1)` (`density_centre_asymptotic`, `density_centre_exponent`); for every curve over ℚ, with its own coefficients and the
 rank as exponent, the truncated product sees the same `rank + 1` as the continuation (`curve_density_centre`).
 
+The sharp truncated explicit formula holds for every elliptic curve over ℚ (`RH.DeepCentre.explicitFormula_curve`, 2027-01-01,
+`Vendor/Whole/Jan01/DeepCentre`), with the central zero of order the rank among its zeros. That zero contributes exactly `rank · log log x` to the
+logarithm of `∏ N_p/p`, so if the product is `~ C (log x)^r` then `r` is the rank (`deepRHCentre_exponent`, Goldfeld, no hypothesis). The asymptotic
+with the rank as exponent is `Σ_{n ≤ x} Λ_E(n)/√n = o(√x log x)` (`deepRHCentre_iff`, Kuo–Murty), given the prime number theorem for `Sym² L(E, s)`
+(`SymSquarePNT`, named), which gives the prime squares' `−½ log 2`; it follows from the curve's moments (`deepRHCentre_of_subGaussian`). OpenAI's proof
+has the smoothed form: the triangular count has the rank as its `T²/2` coefficient (`RampLaw`, their Corollary `cor:counts`).
+
 **Mertens' theorems.** The PrimeNumberTheorem+ port gave Mertens' first theorem in von Mangoldt form (`Mertens.E1Lambda.ge`, `le`).
 From it: the prime form `|Σ_{p ≤ t} log p/p − log t| ≤ C` (`RH.MertensProd.S_sub_log_le`, the prime powers bounded through
 `vonMangoldt_regroup_vendored`), Abel's summation `Σ_{p ≤ x} 1/p = S(x)/log x + ∫ S(t)/(t log² t) dt` (`recipSum_eq`), the second
