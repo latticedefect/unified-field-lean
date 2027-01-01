@@ -1,0 +1,28 @@
+-- module Vendor/Whole/Jan01/ThesisCh12/Bounce.lean 16f43cab6daf8a12
+-- module Vendor/Whole/Jan01/ThesisCh12/FieldEq.lean 827d79ca8f78afe6
+-- module Vendor/Whole/Jan01/ThesisCh12/FreeFloor.lean 71de92cafe0a83a7
+-- module Vendor/Whole/Jan01/ThesisCh12/KreinGas.lean 06fae77228e56379
+-- module Vendor/Whole/Jan01/ThesisCh12/Stiffness.lean 4b0a517467ab0596
+-- module Vendor/Whole/Jan01/ThesisCh12/TimeMirror.lean 2e85d7ecf7982d49
+'RH.ThesisCh12.Stiffness.rung_stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Stiffness.electron_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Stiffness.proper_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.TimeMirror.odd_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.TimeMirror.sector_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.TimeMirror.photon_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.TimeMirror.cross_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.FieldEq.conj_reverses_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.KreinGas.first_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.KreinGas.never_condense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.KreinGas.occupation_sign_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.KreinGas.golden_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.dust_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.dust_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.dust_hdot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.turning_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.bounce_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.curvature_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.bianchi_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.bianchi_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.FreeFloor.bounce_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 27868 MB, largest Lean process 7925 MB, 19 s compiling, done
