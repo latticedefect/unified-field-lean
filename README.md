@@ -12,7 +12,7 @@ Toward one theory of number theory and physics, in kernel-checked Lean 4.
 - The surface those states live on has its resonances at the nontrivial zeros of `ζ`, under the change of variable `ρ ↦ (ρ − 1)/2`.
 - The Hecke operator `T_p` is the sum over the degree-`p` covers of a solution of Einstein's equations.
 
-The reason is classical. Near a spacelike singularity, Einstein's vacuum equations for a homogeneous universe reduce to a billiard in the hyperbolic plane, inside a fundamental domain of `PGL₂(ℤ)`: the billiard of Belinski, Khalatnikov and Lifshitz. That domain is the modular surface of number theory, so quantising the billiard gives the Hecke–Maass forms. This repository proves the whole chain, from Einstein's equations to a complete basis of quantum states, as one Lean theorem.
+The reason is classical. Near a spacelike singularity, Einstein's vacuum equations for a homogeneous universe reduce to a billiard in the hyperbolic plane, inside a fundamental domain of `PGL₂(ℤ)`: the billiard of Belinski, Khalatnikov and Lifshitz. That domain is half of the modular surface `PSL₂(ℤ)\ℍ` of number theory, and quantising the billiard gives the Hecke–Maass forms that vanish on its walls. This repository proves the whole chain, from Einstein's equations to a complete basis of quantum states, as one Lean theorem.
 
 The project starts there and goes in three directions.
 
