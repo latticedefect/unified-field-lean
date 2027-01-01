@@ -1,0 +1,15 @@
+-- module Vendor/Whole/Dec31/MeetIntegers/Arakelov.lean 93efb0919e1c366b
+-- module Vendor/Whole/Dec31/MeetIntegers/Both.lean 28a3016a6fbe6e0e
+-- module Vendor/Whole/Dec31/MeetIntegers/Degrees.lean 36c5bdea1aaffe64
+-- module Vendor/Whole/Dec31/MeetIntegers/GeoSide.lean 26e92186e4f06a86
+-- module Vendor/Whole/Dec31/MeetIntegers/PrimeNumbers.lean 046a5ee530d4db19
+-- module Vendor/Whole/Dec31/MeetIntegers/Translate.lean 7b1dee68d5e1e8ec
+'RH.MeetIntegers.zero_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.one_space_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.geometric_side_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.norm_toF_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.translates_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.ArakelovDegrees.rr_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.ArakelovTime.degree_is_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.GLnPrimes.primeNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26683 MB, largest Lean process 12074 MB, 38 s compiling, done
