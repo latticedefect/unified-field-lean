@@ -18924,3 +18924,29 @@ character form on the line is exactly Conrad's condition, one statement about `�
 line the product is not stuck: its logarithm falls like `−m log log x`, the zero's own wave integrated against the kernel it sits on.
 
 **Not here.** `SubGaussianMoments`; the `ζ` case on the line.
+
+## 754. `W_ℓ` on the supersingular points of `X₀(ℓ)` mod `p`, and the edge modes split by it at every pair of primes, 2026-12-31
+
+Tom, 2026-12-31: "build the W_ℓ automorphism", "search for stuff". Continues joins 731 and 740.
+
+**Lean.** `Vendor/Whole/Dec31/EdgeModes/Fricke.lean`, `RH.EdgeModes`, standard axioms (`EdgeModes/Axioms.lean`), no hypothesis named.
+
+**Found in the tree and joined.** FLT's `ModularCurve.exists_algEquiv_modularFunctionFieldC_swap_and_charLDegeneracyRoof_swap` (third
+clause: for `ℓ ∤ N` an automorphism of the roof `κ(j, j_ℓ)` exchanging the degeneracy maps `α`, `β`; no file used it);
+`RH.PastExtremal.EntryMult.top_le_adjoin`; FLT's `Place.congrEquiv`, `Place.fiberAlong`, `ssPlaces_nonempty`;
+`RH.FltInputs.modularCurve_hasPrincipalDivisors_charLDegeneracyRoof`; Mathlib's `IntermediateField.algHom_ext_of_eq_adjoin`;
+`split_every_level` (join 740).
+
+- `fricke`, `fricke_sq`: `W_ℓ` on the roof, `W_ℓ² = 1` (it fixes `κ(j)` and `j_ℓ`, which generate).
+- `frickePlace`, `restrict_beta_frickePlace`, `restrict_alpha_frickePlace`, `frickePlace_invol`: `W_ℓ` on the places of `X₀(ℓ)`,
+  exchanging the two ends, an involution.
+- `ssPt`, `ssNet`, `ssNet_edge`: the supersingular points of `X₀(ℓ)` mod `p` (places of the roof over two supersingular curves, a
+  finite set) as an edge model of the network, carrying every step of `ssHeckeMatrixC p κ 1 ℓ`.
+- **`fricke_split`**: at every prime `p` and prime `ℓ ≠ p`: `dim old + 1 = 2V`, `dim old + dim new = P`,
+  `2 dim(new, W_ℓ = +1) + 2V = P + f`, `2 dim(new, W_ℓ = −1) + 2V + f = P + 2` (`P` points, `V` curves, `f` fixed by `W_ℓ`).
+
+**What it teaches.** The sign of `W_ℓ` on the edge modes of every supersingular network is fixed by its fixed points alone:
+`dim(+1) − dim(−1) = f − 1` at every `(p, ℓ)`. At `(167, 2)` this is join 731's `7 − 6 = 2 − 1`.
+
+**Not here.** `f` by class numbers, `f = ν(ℓ)·[(−ℓ/p) = −1]` (Sage-checked, join 740); the new modes as the newforms of level `ℓp`
+(the forms-to-Brandt direction of Jacquet–Langlands).

@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec31.EdgeModes.Network167
 import Vendor.Whole.Dec31.EdgeModes.EveryLevel
+import Vendor.Whole.Dec31.EdgeModes.Fricke
 
 /-! Axioms of the edge-mode theorems: only `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -14,3 +15,8 @@ import Vendor.Whole.Dec31.EdgeModes.EveryLevel
 #print axioms RH.EdgeModes.ss_connected
 #print axioms RH.EdgeModes.ss_nonBipartite
 #print axioms RH.EdgeModes.split_every_level
+#print axioms RH.EdgeModes.fricke_sq
+#print axioms RH.EdgeModes.restrict_beta_frickePlace
+#print axioms RH.EdgeModes.frickePlace_invol
+#print axioms RH.EdgeModes.ssNet_edge
+#print axioms RH.EdgeModes.fricke_split

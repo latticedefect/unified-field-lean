@@ -353,9 +353,15 @@ every network splits the same way (`split_every_level`): old `2V − 1`, new `P 
 `tr(W_ℓ | new) = f − 1`, `f = ν(ℓ)` (the fixed points of `W_ℓ` on `X₀(ℓ)`, a class number) when `(−ℓ/p) = −1` and `0` otherwise:
 Sage finds no exception for `ℓ ≤ 13`, `p < 120`.
 
-Not here: that edge model built from FLT's places with `W_ℓ` (FLT defines the Atkin–Lehner automorphism of places but proves none
-exists; the one swapping `j` and `j_ℓ` on `κ(j, j_ℓ)` is the next piece), which would make the count a theorem about the forms; at
-167 the edge model is built by hand (`Network167.lean`).
+**`W_ℓ` built** (join 754, `Vendor/Whole/Dec31/EdgeModes/Fricke.lean`). The FLT tree already proves that the function field of
+`X₀(ℓ)`, the roof `κ(j, j_ℓ)`, has an automorphism exchanging its two maps from `κ(j)`; nothing had used it. It squares to one,
+since it fixes `κ(j)` and `j_ℓ`, which generate. On the places of `X₀(ℓ)` it exchanges the two ends of every point, so the
+supersingular points of `X₀(ℓ)` mod `p` are an edge model of the network with `W_ℓ` as its flip (`ssNet`, `ssNet_edge`). So at
+every pair of primes, on the new modes, `dim(W_ℓ = +1) − dim(W_ℓ = −1) = f − 1`, with `f` the supersingular points fixed by `W_ℓ`
+(`fricke_split`).
+
+Not here: `f` counted by class numbers (`f = ν(ℓ)` when `(−ℓ/p) = −1`, else 0: Sage), and the new modes as the newforms of level
+`ℓp`, which needs the forms-to-Brandt direction of Jacquet–Langlands.
 
 ## One prime decides, and the mass as one turn (joins 742, 743, 2026-12-31)
 
