@@ -191,7 +191,7 @@
 
 32. **The shadow: four dimensions keep everything of ten, and their points count the primes.** Space-time of four dimensions lies in the ten of the lattice `E₈ ⊕ U` with its own metric; one ray of light in it fixes every continuous function of the ten,
    different lattice points have different shadows, and what is light in the ten has a mass in the four (`RH.LightVortex.the_shadow`, no hypothesis). In the four-dimensional shadow of `E₈`, `n` is prime exactly if `240(n³ + 1)` points have the number `2n`, and
-   the zeta function is `240 · 2^(−s) ζ(s) ζ(s − 3)` (`prime_iff_shell`, `shadow_zeta`). At every prime Frobenius moves the four dimensions as the horizon of a Kerr hole does (`curve_kerr`). The leaf is Boyle and Mygdalas's construction; that nature is this shadow is proposed, not proved.
+   the zeta function is `240 · 2^(−s) ζ(s) ζ(s − 3)` (`prime_iff_shell`, `shadow_zeta`). At every prime Frobenius moves the four dimensions as the horizon of a Kerr hole does (`curve_kerr`). In real time the light of energy `n` casts `240(n³ + 1)` massive shadows, all one way in time, exactly if `n` is prime (`shadows_count_primes`). And a lattice of charges that is even, self-dual, with one time and some light is this one in ten dimensions, the least allowed past two (`forced_shadow`, `ten_or_more`). The leaf is Boyle and Mygdalas's construction; that nature is this shadow is for experiment, not proved.
 
 ### Minor milestones
 

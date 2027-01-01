@@ -8,7 +8,7 @@ import Vendor.Whole.Jan01.ClosedSums.Axioms
 import Vendor.Whole.Jan01.CompressionJoin.Fold
 import Vendor.Whole.Jan01.FromSymmetry.Axioms
 import Vendor.Whole.Jan01.TurningLambda.Hole
-import Vendor.Whole.Jan01.LightVortex.Shadow
+import Vendor.Whole.Jan01.LightVortex.Forced
 import Vendor.Whole.Jan01.UnfoldedMomentum.JointVac
 import Vendor.Whole.Jan01.OnTheWall.AllWalls
 import Vendor.Whole.Dec24.GravityLaw.Root.Path
@@ -102,6 +102,8 @@ structure Physics : Prop where
   hole_of_prime : type_of% @LightVortex.curve_kerr
   /-- Space-time of four dimensions lies in the ten of the lattice `E₈ ⊕ U`, with its own metric, so that nothing is lost: what one ray of light in the four meets fixes every continuous function of the ten, different lattice points have different shadows, and what is light in the ten has a mass in the four. That nature is this shadow is not proved. -/
   shadow : type_of% @LightVortex.the_shadow
+  /-- It is forced by what is asked of the charges: whole and even, self-dual, one time, some light, and ten dimensions, the least that is allowed past two (`LightVortex.ten_or_more`). Every such lattice has this shadow. Whether the charges of nature are such a lattice is not proved. -/
+  shadow_forced : type_of% @LightVortex.forced_shadow
   /-- And with a cosmological constant `3k` of either sign the hole of Kerr is still an exact solution. -/
   hole_with_lambda : ∀ M a k : ℝ, IsEinstein (TurningLambda.turning M a k) (3 * k) (TurningLambda.holeDomain M a k)
   /-- Without `Λ` it radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
@@ -130,6 +132,8 @@ structure Physics : Prop where
   -- The primes
   /-- The four-dimensional shadow of `E₈` counts them: `n` is prime exactly if `240 (n³ + 1)` of its points have the number `2n`, and its zeta function is `ζ(s) ζ(s − 3)` up to a factor. -/
   shadow_primes : type_of% @LightVortex.prime_iff_shell ∧ type_of% @LightVortex.shadow_zeta
+  /-- And in real time: in space-time of four dimensions the shadows of the light of energy `n` are massive, all go one way in time, and `n` is prime exactly if they are `240 (n³ + 1)`. -/
+  primes_in_time : type_of% @LightVortex.shadows_count_primes
   /-- The zeros of `ζ` are on their line. -/
   zeros : RiemannHypothesis
   /-- They are the tones of the modular surface, halved. -/
@@ -187,6 +191,7 @@ theorem physics : Physics where
   hole := KerrVacuum.kerr_isVacuum
   hole_of_prime := @LightVortex.curve_kerr
   shadow := @LightVortex.the_shadow
+  shadow_forced := @LightVortex.forced_shadow
   hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
   space_is_warm := @SphereField.observer_warm
@@ -198,6 +203,7 @@ theorem physics : Physics where
   confinement := @CurvatureGap.wilson_loop_area
   colour := @ClosedSums.su_colour
   shadow_primes := ⟨@LightVortex.prime_iff_shell, @LightVortex.shadow_zeta⟩
+  primes_in_time := @LightVortex.shadows_count_primes
   zeros := RH.riemann_hypothesis
   tones := WaveSystem.surface_isEigen_iff_zeta
 

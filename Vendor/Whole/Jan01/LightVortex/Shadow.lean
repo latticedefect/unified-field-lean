@@ -23,9 +23,9 @@ Tom, 2027-01-01: "wire it and the impact the shadow proof is central and improta
 
 **What it teaches.** A projection usually forgets. This one does not, because it is irrational: that is the whole use of the degree ten and of `ψ ∉ ℚ`. Four dimensions are enough to hold the ten, one ray of light is enough to read them, and the price of the projection is mass.
 
-**Triviality check.** `ray_knows_all` is Kronecker's theorem and continuity. `light_casts_mass` is the sign of `E₈ ⊕ U` across the leaf, with the fact that the leaf holds no lattice point. Part 3 is the tree's count of `E₈` carried by the tree's fold; the sum is over points of four-dimensional space, but the number `weigh` needs both conjugates of a point, and the point alone fixes it. The golden leaf has no time: it is Euclidean.
+**Triviality check.** `ray_knows_all` is Kronecker's theorem and continuity. `light_casts_mass` is the sign of `E₈ ⊕ U` across the leaf, with the fact that the leaf holds no lattice point. Part 3 is the tree's count of `E₈` carried by the tree's fold; the sum is over points of four-dimensional space, but the number `weigh` needs both conjugates of a point, and the point alone fixes it. The golden leaf has no time; the same count in real time, by the light of `E₈ ⊕ U` and its shadows in `3 + 1`, is in `TimeCount.lean`.
 
-**Not here.** That `shadow_mass` gives the mass of any particle. Primes in the shadow of `E₈ ⊕ U` itself: the count is that of `E₈`.
+**Not here.** That `shadow_mass` gives the mass of any particle. What forces the shadow: `Forced.lean`.
 -/
 
 set_option autoImplicit false

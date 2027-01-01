@@ -12,6 +12,8 @@ import Vendor.Whole.Jan01.LightVortex.FourSpace
 import Vendor.Whole.Jan01.LightVortex.Leaf
 import Vendor.Whole.Jan01.LightVortex.FourJoins
 import Vendor.Whole.Jan01.LightVortex.Shadow
+import Vendor.Whole.Jan01.LightVortex.TimeCount
+import Vendor.Whole.Jan01.LightVortex.Forced
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -127,3 +129,18 @@ import Vendor.Whole.Jan01.LightVortex.Shadow
 #print axioms RH.LightVortex.shadow_zeta
 #print axioms RH.LightVortex.shadow_euler
 #print axioms RH.LightVortex.shadow_zeros
+#print axioms RH.LightVortex.light_shell
+#print axioms RH.LightVortex.prime_iff_light
+#print axioms RH.LightVortex.light_zeta
+#print axioms RH.LightVortex.across_time
+#print axioms RH.LightVortex.same_time
+#print axioms RH.LightVortex.shadows_count_primes
+#print axioms RH.LightVortex.mordell_two
+#print axioms RH.LightVortex.perfect_split
+#print axioms RH.LightVortex.perfect_dimension
+#print axioms RH.LightVortex.ten_or_more
+#print axioms RH.LightVortex.star_perfect
+#print axioms RH.LightVortex.walls_are_charges
+#print axioms RH.LightVortex.volume_is_time
+#print axioms RH.LightVortex.perfect_ten
+#print axioms RH.LightVortex.forced_shadow
