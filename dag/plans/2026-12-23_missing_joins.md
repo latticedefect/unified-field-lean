@@ -18879,3 +18879,21 @@ What it teaches: the Euclidean propagator, the real-time propagator, the trees' 
 resolvent `(a − A)⁻¹` of one transfer matrix; the mass is the rapidity of `T_a`, the Wick rotation is boost to rotation, and the photon is the
 edge `a = 2` where boost and rotation meet. On the tree at `q ≥ 2` the photon point `q + 1` has gap `log q`: branching is what gives the
 tree's light a gap the line does not have. LIVE_PROOF §§1–4 unchanged.
+## 752. Two coupled rackets, all moments different: each can stop the other's flip, 2026-12-31
+
+Tom, 2026-12-31: "do the two coupled rackets with all moments different".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/CoupledRackets.lean`, 11 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `CoupledU`, `const_of_deriv_zero` (§727, §738); `half_period` (read: the flip off the middle axis).
+
+**The argument.** `CoupledU` with all inverse moments different (§738); the coupled axis is the third.
+- **Steady rotations.** `L = (0, 0, s)`, `M = (0, 0, s')` is a motion (`steady_rotations`).
+- **The gyrostat.** With the second racket held in its steady spin, any solution of the gyrostat `L̇ = L × ∇(½ Σ p L² + λ s' L₃)` is a motion with it (`partner_on_axis`). The gyrostat keeps its energy with the rotor term and the size of its spin (`gyrostat_energy`, `gyrostat_casimir`): two integrals in three variables, so the first racket is solvable in the field of the second.
+- **Linearization.** At the steady rotations the equations are exactly `α u₂ + (quadratic)`, `β u₁ + (quadratic)`, `α = (r − q) s + λ s'`, `β = (p − r) s − λ s'`, and the same for the second racket (`linearize`).
+- **Ellipse or growth.** For `u̇ = α v`, `v̇ = β u`, `β u² − α v²` is conserved (`lin_conserved`). When `αβ < 0` the motion stays on an ellipse, bounded by its start (`lin_bounded`). When `αβ > 0`, `(cosh κt, (κ/α) sinh κt)` with `κ = √(αβ)` is a solution, unbounded (`lin_grows`).
+- **The flip and its stop.** A racket spinning about its middle axis (`q < r < p`) alone has `αβ > 0` (`free_flip_unstable`), the linear instability behind the flip. Past the threshold `λ s' > (p − r) s`, `αβ < 0` (`partner_stops_flip`). With both thresholds passed, each racket stops the other's flip (`mutual_stop`).
+
+**What it teaches.** The second racket acts on the first as a rotor along the coupled axis, the gyrostat's term `λ s' L₃`, and shifts its stability. Past `λ s' > (p − r) s` the middle axis, the one the racket flips off, becomes linearly stable. Two rackets coupled strongly enough spin steadily about the axis neither can keep alone.
+
+**Not here.** Nonlinear stability (energy–Casimir: `F = H − (μ/2)|L|²`, `μ = r + λ s'/s`, definite exactly when `αβ < 0`); only the linear motion is proved. The general motion of two coupled rackets, not claimed integrable. The timing of the flip against the coupling.
