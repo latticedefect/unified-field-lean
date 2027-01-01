@@ -488,8 +488,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @measurement: Projective measurement; Galois action on a qubit; uncertainty relation; Bell state
 - plain: Frobenius as the thing that looks
-- names: `MeasurementFrobenius` `Readout` `Uncertainty` `GoldenBell` `golden qubit` `uncertainty` `entangle` `EnergyTime` `half_quantum` `lowest_tone` `Wirtinger` `energy-time uncertainty` `lifetime`
-- where: Dec30/MeasurementFrobenius, Dec30/OneRule, Dec31/EnergyTime
+- names: `MeasurementFrobenius` `Readout` `snap` `snapCoeff` `snap_idem_iff` `snap_of_int` `dirac_snap` `collapse` `snapping` `Uncertainty` `GoldenBell` `golden qubit` `uncertainty` `entangle` `EnergyTime` `half_quantum` `lowest_tone` `Wirtinger` `energy-time uncertainty` `lifetime`
+- where: Dec30/MeasurementFrobenius, Dec30/OneRule, Dec31/EnergyTime, Jan01/Snap (measurement as snapping to integer windings)
 
 ## Primes and zeta
 

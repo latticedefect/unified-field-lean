@@ -19222,3 +19222,27 @@ Files `Dec31/ExactRipple/{Short, ShortExist}.lean`. **What was there**: `grad_fs
 **What it teaches.** The lattice has no length below which ripples stop being light in this sense: at its own spacing the energy still falls as light's. Short ripples go round the circle more slowly than light; the rate does not see that, because motion and bonds are equal in the mean at every length.
 
 **Triviality, all three.** For `A = 0` they say nothing new; the content is `A > 0`.
+
+## 770. Measurement is snapping to integers: the snap is a measurement exactly when the windings are whole numbers, 2027-01-01
+
+Tom, 2027-01-01: "whats next entanglement quantum measurment", "yeah we thought mesasurement was lattice snapping, dirac maxewell", "Prove it".
+Searched first: the derivation chain's §3 ("Measurement = snapping to integers", `docs/DERIVATION_CHAIN_CLEAN.md`); the tree's measurement as
+Frobenius and its readout (`RH.MeasurementFrobenius.readout`, `readout_trivial_iff_flipTrivial`, the golden Bell pair and Tsirelson in `GoldenBell`),
+the vortex that no gauge removes (`RH.ThesisDirac.vortex_felt`), Maxwell from the triangles (`triangles_are_maxwell`), Dirac in the field
+(`minimal_coupling`), the massless spin one as Maxwell's (`RH.DiracTwistor.maxwell_iff`). No theorem said that snapping to integers is a measurement.
+New, `Vendor/Whole/Jan01/Snap/Snap.lean` (`RH.Snap`, 13 theorems with `#print axioms` in `Axioms.lean`, standard). **Speculative as physics**: that
+the snap is the collapse is the chain's reading; the algebra of the channel is proved.
+
+- The snap coefficient `c(k) = (1/2π)∫₀^{2π} e^{ikθ} dθ`: `snapCoeff_zero` (`1`), `snapCoeff_int` (`0` at every other integer), `snapCoeff_closed`
+  (`(e^{2πik} − 1)/(2πik)`), **`snapCoeff_norm_lt`** (`|c(k)| = |sin πk|/|πk| < 1` off `0`), **`snapCoeff_mem_iff`** (`c(k) ∈ {0, 1}` exactly at the integers).
+- `snap w ρ = c(wᵢ − wⱼ) ρᵢⱼ`: `snap_diag` (the Born weights are kept); **`snap_idem_iff`** (reading out twice is reading out once, for every state,
+  exactly when every difference of windings is an integer); **`snap_of_int`** (then it keeps each winding's block and erases the coherence between
+  windings: it commits); **`snap_blurs`** (at a non-integer difference the coherence is damped, `0 < |c| < 1`, never erased).
+- **`readout_z2`**: the tree's readout with `W = diag(±1)` is the snap over `θ ∈ {0, π}`: blocks of equal sign kept, the rest erased.
+- **`dirac_snap`**: `e^{iΦ} = 1` exactly when `c(Φ/2π) ∈ {0, 1}`: a flux snaps exactly when it is a whole number of turns, Dirac's condition.
+  **`vortex_of_unsnapped`**: a flux through a triangle of ways that does not snap cannot be gauged away (`vortex_felt`).
+
+What it teaches: the chain's "quantisation is topology" is a theorem about one channel. Averaging the phase over the circle is a measurement,
+idempotent, committing to one sector, exactly when the windings are integers; with a single-valued phase it keeps the Born weights and erases
+every coherence between windings, and with a fractional winding it only blurs. The same condition, `e^{iΦ} = 1`, is Dirac's for the flux, and a
+flux that fails it is the vortex of the ways. The Frobenius readout is its `ℤ/2` case. LIVE_PROOF §§1–4 unchanged.
