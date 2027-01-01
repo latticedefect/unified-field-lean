@@ -15,7 +15,7 @@ import Vendor.Whole.Dec24.GravityLaw.Root.Path
 import Vendor.Whole.Dec24.GravityLaw.Bogoliubov
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
-import Vendor.Whole.Dec31.CascadeBoxes.OnlyFourAll
+import Vendor.Whole.Jan01.TorsionForms.Axioms
 import Theorems.Thm_RH_riemann_hypothesis
 
 /-!
@@ -76,9 +76,16 @@ structure Physics : Prop where
     ∃ c : ℝ, ∀ (g : MetricField 4) (V : Set (Coord 4)) (hV : IsOpen V) (hg : IsMetricOn g V), (∀ p ∈ V, IsLorentzianAt g p) →
       ((∀ p, ∀ hp : p ∈ V, ∀ P : Matrix (Fin 4) (Fin 4) ℝ, IsUnit P.det → Pᵀ * g p * P = diagonal (lz i₀) →
         ∀ a (r : Fin 3 → Fin 4), Φ a (fun i => ax (r i)) (cu (lz i₀) (pull P (curv hV hg hp)).1 r) = 0) ↔ IsEinstein g c V)
-  /-- Only in four dimensions can empty space carry a wave while every law made of such responses, of any order, has one empty space among those of constant curvature. -/
-  four : ∀ {n : ℕ}, 3 ≤ n → ∀ {ε : Fin n → ℝ}, (∀ a, ε a * ε a = 1) →
-    ((Waves ε ∧ ∀ N : ℕ, 1 ≤ N → ∀ r : ∀ k, Resp n k, (∃ a b, (r 1).val (con 1) a b ≠ 0) → ∀ K : ℝ, (∀ a b, ∑ k ∈ Finset.Icc 1 N, (r k).val (con K) a b = 0) → K = 0) ↔ n = 4)
+  /-- Only in four dimensions can empty space carry a wave while every law that is a form, turns with the frame and reads the curvature has one empty space among those of constant curvature. -/
+  four : type_of% @TorsionForms.only_four_lorentz
+  /-- Space-time has no torsion where there is no spin: two such laws, one for the directions and one for the planes of the frame, both vanish exactly for Christoffel's connection with `Ric = c g`. -/
+  no_torsion : type_of% @TorsionForms.cartan_empty
+  /-- And spin turns a universe round: for dust with a spin there is one connection with that torsion, its curvature has a ceiling, and the universe never reaches zero size. -/
+  spin_turns : type_of% @TorsionForms.spin_turns
+  /-- Dirac's electron has that spin, `½` in every state, so electrons as separate bodies turn the universe round, with a curvature of at most `48 m²`. -/
+  electron_turns : type_of% @TorsionForms.electron_turns
+  /-- But one wave of them does not: Dirac's field, the same at every place and held by its own torsion, never stops a universe. -/
+  one_wave : type_of% @TorsionForms.field_no_turn
   /-- The turning hole of Kerr is empty space. -/
   hole : ∀ M a : ℝ, IsVacuum (KerrVacuum.kerrCos M a) (KerrVacuum.ansatzDomain a (KerrVacuum.kerrH M))
   /-- At every prime `p`, for every elliptic curve over `𝔽_p`, Frobenius is the horizon of such a hole: in the time `log p/κ` it moves the four dimensions by the spin matrix of an eigenvalue of Frobenius. -/
@@ -154,7 +161,11 @@ theorem physics : Physics where
   closed_space _ _ _ hc s := ClosedSums.field_iff hc s
   information f _ hp := CompressionJoin.shannon_eq_kept_add_lost f hp
   law_of_gravity := natural_empty
-  four := only_four_all
+  four := @TorsionForms.only_four_lorentz
+  no_torsion := @TorsionForms.cartan_empty
+  spin_turns := @TorsionForms.spin_turns
+  electron_turns := @TorsionForms.electron_turns
+  one_wave := @TorsionForms.field_no_turn
   hole := KerrVacuum.kerr_isVacuum
   hole_of_prime := @LightVortex.curve_kerr
   hole_with_lambda := TurningLambda.isEinstein_turning

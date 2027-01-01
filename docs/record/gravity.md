@@ -179,6 +179,7 @@ The points of space compress in another way. Each point folded by itself forgets
 **Where the mass and the spin sit.** Ricci is zero round a hole, and the rest of its curvature, at one place outside and off the equator, gives both: `Ψ₂ = −M/(r − i a cos θ)³` (`reads_weyl`, `same_hole`). The mass is the strength and the spin is the place.
 
 **Einstein's equation from symmetry** ([FromSymmetry](../../Vendor/Whole/Jan01/FromSymmetry/), join 803). In four dimensions let a law give a number for each direction of the frame and each three directions of space-time. If it is a form and turns with the Lorentz frame, it is `α (Ric − ½ R g) + λ g` (`RH.FromSymmetry.natural_einstein`), and if it reads the curvature it is zero exactly if `Ric = c g` (`natural_empty`). Linearity, the `−½` and conservation are results.
+In `n` dimensions a law that is a form is a sum of responses of orders up to `(n − 1)/2`, with mirrors exactly Lovelock's list (`RH.TorsionForms.form_resp`, `lovelock`, join 836), and only four dimensions let empty space carry a wave while every such law has one empty space (`only_four_lorentz`).
 
 **Light reads `Λ`** ([OneConstant](../../Vendor/Whole/Jan01/OneConstant/), join 808). In Einstein's equation `Λ` is constant exactly if matter is conserved (`RH.OneConstant.constant_iff`), and the same metric leaves one number free between the two (`one_constant`). Light has no trace, which fixes it: `Λ = R/4` (`light_reads`), in our universes of radiation and of an SU(2) field too (`universe_curvature`, `gauge_curvature`).
 
@@ -961,6 +962,12 @@ free boundary condition; with shear it does not (`sheared_free_iff`).
 The torsion term is put in, not derived. With Popławski's coefficient and cold dust of mass `m` the cell is `Δ = 3/(32 m²)` (`cell_spinFluid`), but cold dust is
 not a good description of the turn unless the particles are well above Planck's mass. The names are in [TorsionBounce](../../Vendor/Whole/Dec29/TorsionBounce/).
 
+**The torsion comes from the spin of the dust** ([TorsionForms](../../Vendor/Whole/Jan01/TorsionForms/), join 836). The term `−S/a⁶` is not put in by hand any more. Give plain dust a spin, let the torsion be `8πG` times the spin, and ask that Einstein's tensor of that connection be the dust's: this is the universe above, with `S = 2πG|w|²` (`RH.TorsionForms.torsion_is_fluid`), and the connection is the only one (`spin_bounce`). Its curvature is never more than `12 M²/|w|²`, without Newton's constant (`spin_turns`).
+Where there is no spin there is no torsion, and the geometry is Einstein's: of two laws that are forms, turn with the frame and read the curvature and the torsion, both vanish exactly for Christoffel's connection with `Ric = c g` (`cartan_empty`).
+
+**The spin is the electron's** (join 840). An electron at rest in Dirac's equation has the spin `½` in every state (`RH.TorsionForms.rest_spin`), and so does the slow packet of Schrödinger's equation at every place and time (`slow_spin`). Electrons as separate bodies turn the universe round, with a curvature of at most `48 m²` (`electron_turns`).
+One wave does the opposite. Dirac's field, the same at every place, has a positive energy in the torsion that it makes, and the rate is never zero: `3H² = 8πG (m|ψ|² + 6πG|w|²/a⁶)` (`field_no_turn`; Kerlick 1975). The bounce belongs to matter as many separate spins.
+
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 
 Turok's four-derivative scalar has the action `−½(□φ + λ(∂φ)²)²`. Behind it stands a field with two components and a φ⁴
@@ -1181,6 +1188,8 @@ Readings: that the golden pair is the electron's two chiralities, and that a lin
 **The hop is Schrödinger's equation from far away** ([SchrodingerJoin](../../Vendor/Whole/Jan01/SchrodingerJoin/), join 819). A particle that hops between the twelve neighbours of this lattice, in any real potential, follows every smooth solution of Schrödinger's equation in a box within `C t/n²` (`RH.SchrodingerJoin.lattice_follows`), and every packet in all of space with the error `|t| a²/(16 m) ∫ |k|⁴|φ|` (`hop_to_schrodinger`). The electron of Dirac's equation at low speed obeys the same equation with the same mass, up to `C (1 + |t|)/c` (`dirac_to_schrodinger`). `|ψ|²` changes only by what flows in and out (`current`). The mass is the slowness of the hop, and a fast clock that no one sees.
 
 **Every path at once, and what takes the fringes away** ([Interference](../../Vendor/Whole/Jan01/SchrodingerJoin/Interference.lean), [Washes](../../Vendor/Whole/Jan01/SchrodingerJoin/Washes.lean), join 835). The hopping particle's amplitude is the sum over all its paths (`RH.SchrodingerJoin.all_paths`), and its fringes are Schrödinger's (`pattern_follows`). If something else knows the way, the fringes are multiplied by the overlap of its records (`seen`, `no_fringes`). If one looks for a long time they are gone too, in every world, and that mean over time is the tree's snap to whole numbers (`time_reads`, `time_is_snap`). Superposed universes have none as `ħ → 0` (`universes_do_not`).
+
+The electron's spin, read off Dirac's matrices, is the source of the torsion that turns a universe round: [A universe that torsion turns round](#a-universe-that-torsion-turns-round) (`RH.TorsionForms.electron_turns`, join 840).
 
 ## The row of bounces near the bang, 2026-12-31
 

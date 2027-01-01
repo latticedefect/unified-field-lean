@@ -18,7 +18,7 @@ import Vendor.Whole.Dec24.GravityLaw.Friedmann.Equation
 * `exists_shear`: every traceless `s` has such `βᵢ`. `static_solves`: the constant volume `S/M` solves the first-order equation too, so `vol` is a solution of
   it, the one that turns, and not the only one.
 
-**Not here.** That the fluid of negative density is the spin of the dust: it is put in. With Popławski's coefficient the number density at the turn is
+**Not here.** That the fluid of negative density is the spin of the dust: here it is put in, and in `Jan01/TorsionForms` it is proved (`RH.TorsionForms.torsion_is_fluid`, `spin_bounce`). With Popławski's coefficient the number density at the turn is
 `4m/(πG)`, and there the Fermi momentum of spin-½ particles is `(12π)^{1/3} (m_P/m)^{2/3}` times `m` (a hand estimate), about `7` at `0.31` Planck masses and
 more below: cold dust is not a good description of the turn unless `m` is well above Planck's mass.
 -/

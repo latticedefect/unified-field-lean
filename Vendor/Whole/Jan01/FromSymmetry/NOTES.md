@@ -47,4 +47,4 @@ The hypotheses do not name Ricci or any coefficient. `bend` satisfies all of the
 `Physics/Cartan` (github.com/emad-ii/physics): the question, and restriction to fewer directions in place of a formula. The proofs here are different: no complex frames, no polynomials.
 
 ## Left
-A form in `n` dimensions should be a sum of `Resp` of orders up to `(n−1)/2`, which would put `only_four_all` on the same footing. Torsion.
+A form in `n` dimensions should be a sum of `Resp` of orders up to `(n−1)/2`, which would put `only_four_all` on the same footing. Torsion. **Both done in `Jan01/TorsionForms/`** (`form_resp`, `only_four_lorentz`, `cartan_empty`).

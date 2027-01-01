@@ -103,6 +103,7 @@ Each line is a theorem: the two are one object, or one statement.
 | Poincaré recurrence, almost periodic functions, no equilibration for discrete spectrum | a closed world never settles; forgetting is leaking | everything measured comes back; only an open surface forgets | `RH.CascadeScout.mean_returns`, `settles_iff`, `gravity_never_warms`, `gravity_no_second_law`, `zeta_returns`, `zeta_no_limit`, `surface_forgets` |
 | Fredholm alternative for a graph Laplacian, Gauss's law on a compact space, N-ality, neutrality of a closed universe | what a closed space cannot hold | charge, colour and momentum round the circle sum to zero, one law | `RH.ClosedSums.current_iff`, `field_iff`, `no_lone_source`, `source_167`, `su_colour`, `no_electron_alone`, `momentum_closes`, `lambda_unique` |
 | Lovelock's theorem in four dimensions, natural tensors, O(p,q)-equivariant maps, Weyl's invariant theory | Einstein's equation from symmetry | a law that is a form and turns with the frame | `RH.FromSymmetry.natural_einstein`, `natural_empty`, `two_numbers`, `covariant_three_numbers`, `empty_is_einstein`, `form_affine`, `flux_across`; also `RH.GravityLaw` `only_four_all` |
+| Lovelock's theorem in every dimension, Gauss–Bonnet, parity-odd Chern–Simons-like currents | every law that is a form and turns | why four, from symmetry alone | `RH.TorsionForms.form_resp`, `lovelock`, `mirrors_needed`, `only_four_lorentz`; `RH.CascadeBoxes.only_four_all` |
 | Kerr–de Sitter and Kerr–anti-de Sitter metrics, Carter's metric, cosmological horizon, area product formula | the turning hole with `Λ` | four horizons share one fixed entropy | `RH.TurningLambda.isEinstein_turning`, `turning_kerr`, `three_horizons_iff`, `first_law`, `sum_entropies`, `product_entropies`, `reads_both`; without spin `RH.DeSitterHole.isEinstein_hole`, `RH.OneConstant.two_entropies` |
 | Osterwalder–Schrader reconstruction on the sphere, Gibbons–Hawking effect for a free field, Widder's theorem, geodesic observer | what one observer sees of the field on the sphere | the mirror and the closed circle make the heat | `RH.SphereField.observer_sees`, `observer_warm`, `observer_is_horizon`, `energies`, `one_temperature`, `closed_universe`, `not_a_world`; also `RH.CascadeBoxes.sphere_positive`, `temperature` |
 | Product state, tensor product of systems, independence, second quantisation, modular Hamiltonian | worlds side by side; tied or not; many quanta | the warm state knows the clock | `RH.TwoWorlds.part_each`, `heat_fixes_clock`, `apart_iff`, `gravity_apart_iff`, `gas_part`, `primes_are_a_gas`, `divides_apart_iff`; the space: `prodBasis`, `tensorU`, `manyFlow` (`Dec24/GravityLaw/ManyPoints`) |
@@ -309,8 +310,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @torsion: Einstein–Cartan theory; torsion bounce
 - plain: a universe that spin turns round before it can collapse
-- names: `TorsionBounce` `sheared_einstein` `torsion` `Cartan` `christoffel_unique` `christoffel_frame` `spinConn` `gamma_parallel` `t_torsion` `contorsion` `spin density` `ECKS`
-- where: Dec29/TorsionBounce, Dec24/GravityLaw/BianchiNine (Frame), Dec26/DiracTwistor, docs/thesis_ch12 §12.1.6
+- names: `electron_turns` `field_no_turn` `rest_spin` `every_direction` `axial torsion` `Kerlick` `Hehl–Datta` `Popławski` `spin fluid` `spin_bounce` `spin_turns` `torsion_is_fluid` `cartan_second` `cartan_empty` `TorsionForms` `TorsionBounce` `sheared_einstein` `torsion` `Cartan` `christoffel_unique` `christoffel_frame` `spinConn` `gamma_parallel` `t_torsion` `contorsion` `spin density` `ECKS`
+- where: Jan01/TorsionForms, Dec29/TorsionBounce, Dec24/GravityLaw/BianchiNine (Frame), Dec26/DiracTwistor, docs/thesis_ch12 §12.1.6
 
 ### @ghost: Four-derivative scalar field; Krein space; Ward identity; Lee–Wick ghosts
 - plain: a field with one negative-norm partner per mode, and a probability rule that still adds up
@@ -341,8 +342,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @schrodinger: Schrödinger's equation; unitary evolution; Foldy–Wouthuysen; paraxial wave equation
 - plain: how a quantum state moves in time: `i` times its rate is its energy
-- names: `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `current` `two_pictures` `Noether current` `schrodinger` `schrodinger_iff` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `Schrödinger` `hopping`
-- where: Jan01/SchrodingerJoin, Dec24/GravityLaw (Evolution, UnfoldedLattice, Root), Dec25/RootIILimit (HeatWave), Dec25/PenroseFocusing (Lens), Dec30/ThesisDirac (RestClock), Jan01/ThesisCh11
+- names: `slow_spin` `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `current` `two_pictures` `Noether current` `schrodinger` `schrodinger_iff` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `Schrödinger` `hopping`
+- where: Jan01/TorsionForms (Electron), Jan01/SchrodingerJoin, Dec24/GravityLaw (Evolution, UnfoldedLattice, Root), Dec25/RootIILimit (HeatWave), Dec25/PenroseFocusing (Lens), Dec30/ThesisDirac (RestClock), Jan01/ThesisCh11
 
 ### @lattice: Wilson lattice gauge theory; transfer matrix; reflection positivity; Osterwalder–Schrader axioms
 - plain: the strong force on a grid, and the operator that moves it one tick in time
@@ -757,8 +758,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @dirac: Dirac operator; Wilson and staggered fermions; Weyl spinors; chirality
 - plain: the electron as a hop between twelve neighbours, with a hand
-- names: `hop_is_dirac` `dirac_iff` `minimal_coupling` `QuarkPair` `twistor` `WilsonGap` `GoldenDirac` `goldenDirac` `spinor` `chirality` `Dirac` `Wilson term` `zitterbewegung` `Weyl spinor`
-- where: Dec30/ThesisDirac, Dec26/DiracTwistor, Dec27/DefectClimb, Dec29/DiracHands
+- names: `rest_spin` `slow_spin` `spinG_fits` `field_energy` `spin of the electron` `spin ½` `hop_is_dirac` `dirac_iff` `minimal_coupling` `QuarkPair` `twistor` `WilsonGap` `GoldenDirac` `goldenDirac` `spinor` `chirality` `Dirac` `Wilson term` `zitterbewegung` `Weyl spinor`
+- where: Jan01/TorsionForms (Electron, Field), Dec30/ThesisDirac, Dec26/DiracTwistor, Dec27/DefectClimb, Dec29/DiracHands
 
 ### @mass: Fermion masses; mass generation; three generations; quark model
 - plain: mass is what comes home turned

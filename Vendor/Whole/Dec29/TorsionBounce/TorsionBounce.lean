@@ -35,7 +35,7 @@ mass `m` the cell is `√Δ = √(3/32)/m`, about `0.31` of the particle's reduc
 
 **Not here.** The torsion term is put in, as in the chapter; nothing derives it from the seven negative modes of `B₂(167)`. Dust only: with radiation
 the torsion term is not `ρ²`, and the row is not this one. Popławski's own universe is closed, with an ultrarelativistic fluid; flat dust is the chapter's.
-The torsion term is a fluid in Einstein's equations here, not derived from the Einstein–Cartan action.
+The torsion term is a fluid in Einstein's equations here. Since 2027-01-01 it is derived from the spin of the dust, by the two equations of Einstein and Cartan: `RH.TorsionForms.spin_bounce`, `spin_turns` (`Jan01/TorsionForms`).
 
 **Where it was.** `intake/raw/plans_2026-11-16/turok_letter/claims_3.md`, rows 3.34 (the solution), 3.35 (the free boundary), 3.37 (`R(0) = 24πG M²/S`, which
 is `9/Δ`), 3.40 (the spin fluid) and 3.41 (`S_eff = S − Σ²/(3C)`), checked symbolically there; no Lean before this folder.

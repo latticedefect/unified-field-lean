@@ -12665,7 +12665,7 @@ about `0.31` Planck masses. And the thesis's count, "on all 76 prime levels belo
 of them, follows at every `p ≥ 5` from the integer coefficients of `Φ_ℓ`, once one piece is larger than every other, as it is at all 76 levels in receipt 123
 (computed: it holds more than half of the cells).
 
-**Triviality, and what it does not say.** The torsion term is put in, not derived from the seven negative modes nor from the Einstein–Cartan action; dust only, and
+**Triviality, and what it does not say.** The torsion term is put in, not derived from the seven negative modes nor from the Einstein–Cartan action (since 2027-01-01 derived from the spin of the dust by the two equations of that theory, join 836); dust only, and
 cold dust is not a good description of the turn unless its particles are well above Planck's mass (a hand estimate). The mirror theorem is empty where every
 supersingular `j` is in `𝔽_p`; at 167 it moves four cells. It does not say which cells are shed (that they have complex multiplication is computed), nor that the
 flow converges, nor what happens when two largest pieces have one size.
@@ -18704,7 +18704,7 @@ Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRi
 
 **What it teaches.** A second pole is a ghost because the two fields agree on everything but the correlation across the mirror, and there the heavier one is the excess. Four dimensions are singled out by counting directions alone: the quadratic response needs five.
 
-**Not here.** For 3: poles that are not real or more than two. For 4: his response that detects torsion, and the empty space at a constant `H ≠ 0`.
+**Not here.** For 3: poles that are not real or more than two. For 4: his response that detects torsion (since then: `cartan_empty`, join 836), and the empty space at a constant `H ≠ 0`.
 
 ## 750. The flow fixes the thermal state, for the primes and for gravity; and seven more boxes of CASCADE closed, 2026-12-31
 
@@ -19767,7 +19767,7 @@ So gln's `h0`, `h1` and Harder–Narasimhan step are defined on the tree's latti
 
 **What it teaches.** In four dimensions three directions have room for only one curvature, so a law that is a form must be linear in it; turning with the frame then leaves Einstein's tensor and `Λ`. Conservation is a result.
 
-**Not here.** Torsion (zero throughout). That a form in `n` dimensions is a sum of `Resp` of orders up to `(n − 1)/2`, which would put `only_four_all` on symmetry alone.
+**Not here.** Torsion (zero throughout). That a form in `n` dimensions is a sum of `Resp` of orders up to `(n − 1)/2`, which would put `only_four_all` on symmetry alone. (Both since then: join 836.)
 
 ## 804. Δ at every prime is a universe that never turns; the Eisenstein series recollapses at the mass of its poles, 2027-01-01
 
@@ -20223,6 +20223,22 @@ Maynard–Tao's sieve turns level ½ into two primes among 50 admissible shifts,
 
 **Not here.** The choice of one outcome. A screen with two slits as walls in the lattice. Levels of one energy keep their links, as gravity's twins do.
 
+## 836. Torsion from spin: the bounce derived; empty space has no torsion; why four, from symmetry alone, 2027-01-01
+
+`Vendor/Whole/Jan01/TorsionForms/` (19 files, `NOTES.md`), `RH.TorsionForms`, standard axioms, no `sorry`. Tom: "we have torsion". It closes what `RH.TorsionBounce` (join 413) said was missing, the "not here" of `RH.FromSymmetry` (join 803) and the torsion of box 4 in join 757's list. The question of parts 2 and 3 is from emad-ii/physics `Physics/Cartan`, `Derivations/FourDimensions.lean`; the proofs are ours.
+
+**1. The spin of the dust turns the universe round.** In a flat universe with any scale, plain dust on a connection whose torsion is `8πG` times the spin is Einstein's equation for the metric with the extra fluid `−S/a⁶`, `S = 2πG|w|²`, `w` the spin in the volume 1 (`torsion_is_fluid`). The universe of `TorsionBounce` has exactly one such connection, and its Einstein tensor is that of the dust and nothing else (`spin_bounce`).
+- **What the spin decides** (`spin_turns`, `cell_of_spin`): the curvature is never more than `12 M²/|w|²`, and is that at the turn; Newton's constant is not in it; the turn is free in Turok's sense. For spin `½` all one way it is `48 m²` (`aligned_floor`). Chapter 12 has `96 m²` (`RH.ThesisCh12` `floor_from_spin`) because Popławski's coefficient is `|w|² = n²/8`, half of the aligned value (`poplawski`); his half is not derived here, and it does not come from averaging over directions (`every_direction`, join 840).
+- The spin fixes the torsion at the point, in every dimension but two (`cartan_second`).
+
+**2. No spin, no torsion** (`cartan_empty`, `einstein_cartan_empty`). Take two laws that are forms and turn with the Lorentz frame, one for each direction of the frame and one for each plane, which read the curvature and the torsion at all. On any space-time and for any connection that keeps the metric both are zero exactly if the connection is Christoffel's and `Ric = c g`. The law of the directions cannot see torsion (`frame_blind`); that the law of the planes sees all of it is proved and not assumed (`plane_detects`).
+
+**3. Every dimension.** A law that is a form is a sum of the tree's `Resp`, of orders up to `(n − 1)/2` (`form_resp`). If it turns with the frame, mirrors included, it is Lovelock's list (`lovelock`); without mirrors that is false, in six dimensions first (`mirrors_needed`). And only in four dimensions can empty space carry a wave while every law that is a form, turns with the Lorentz frame and reads the curvature has one empty space among those of constant curvature (`only_four_lorentz`): `only_four_all` on symmetry alone.
+
+**What it teaches.** Torsion is where spin sits in the geometry. Where there is none the geometry is Einstein's, with nothing chosen; where there is some, space pushes back, and a universe of spinning dust cannot reach zero size. Nothing negative is put in.
+
+**Not here.** Dirac's field as the source (since then: join 840); shear together with spin; a closed universe; both equations from one action. The spin is that of a classical fluid at rest.
+
 ## 838. `TwinParityZ` is proved: the twin parity averages to zero, from OpenAI's two-point Chowla, 2027-01-01
 
 Tom, 2027-01-01: "now close TwinParityZ".
@@ -20249,3 +20265,16 @@ exactly what the twin level needs; the tree's readings of the twin parity as Fre
 
 **Not here.** `TwinPrimeStatement`: the vanishing of the mean twin parity is a cancellation statement and carries no lower bound for `Σ Λ(n) Λ(n + 2)`; the
 sieve at level ½ (join 834) stops at gap 246. `TwinFreySign` and `EpochRootSign` stay named.
+
+## 840. The spin is the electron's: Dirac, Schrödinger and the universe that turns; one Dirac wave does not turn it, 2027-01-01
+
+`Vendor/Whole/Jan01/TorsionForms/{Electron, Field}.lean`, `RH.TorsionForms`, standard axioms, no `sorry`. Tom: "Link it". It joins Dirac's matrices (`RH.DiracTwistor.gam`, `gam_clifford`), the slow electron (`RH.SchrodingerJoin.dirac_to_schrodinger`, join 819) and the bounce from spin (`spin_turns`, join 836).
+
+**1. Many electrons.** An electron at rest (`γ⁰u = u`, the condition of `dirac_to_schrodinger`) has the spin `½` in every state (`rest_spin`), and the slow packet of Schrödinger's equation has it at every place and time (`slow_spin`). Dust of such electrons, one way, turns the universe round; its curvature is at most `48 m²`, and is that at the turn (`electron_turns`).
+For electrons in any states, in any shares, the mean square of the spin density is `n²/4` (`every_direction`). So Popławski's `n²/8`, and with it chapter 12's `96 m²`, does not come from averaging over directions.
+
+**2. One wave.** Dirac's field, the same at every place and at rest, makes a torsion that is antisymmetric in all three places (`axConn`, `ax_skew`). The spinor's connection is the one that keeps Dirac's matrices still (`spinG_fits`). By Dirac's equation the field's energy has, besides `m|ψ|²`, a positive term from its own torsion (`field_energy`). With the `tt` part of Einstein's equation, `3H² = 8πG (m|ψ|² + 6πG|w|²/a⁶)`: the rate is never zero and there is no turn (`field_no_turn`).
+
+**What it teaches.** The bounce belongs to matter as many separate spins. The same spin in one wave pulls instead of pushing.
+
+**Not here.** Which of the two describes dense matter; only the `tt` equation is used in 2, and that a solution of all the equations exists is not proved. Electrons at rest at that density are against Pauli's rule. That the Dirac field goes this way is Kerlick's (1975).
