@@ -8,6 +8,7 @@ import Vendor.Whole.Dec31.RootTriangle.CyclotomicLattice
 import Vendor.Whole.Dec31.RootTriangle.TrialityPlanes
 import Vendor.Whole.Dec31.RootTriangle.ChainTwins
 import Vendor.Whole.Dec31.RootTriangle.TrialityColours
+import Vendor.Whole.Dec31.RootTriangle.NiemeierSilent
 
 #print axioms RH.RootTriangle.triangle
 #print axioms RH.RootTriangle.smallest_gap
@@ -77,3 +78,6 @@ import Vendor.Whole.Dec31.RootTriangle.TrialityColours
 #print axioms RH.RootTriangle.triC_norm
 #print axioms RH.RootTriangle.triC_keeps_charge
 #print axioms RH.RootTriangle.charged_moves
+#print axioms RH.RootTriangle.prime_coxeter
+#print axioms RH.RootTriangle.prime_coxeter_classes
+#print axioms RH.RootTriangle.niemeier_silent

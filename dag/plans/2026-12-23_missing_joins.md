@@ -17798,3 +17798,19 @@ Continues join 669 (same sources). Lean: `Vendor/Whole/Dec31/ThesisCh5/{DiracKer
 **What it teaches.** The genus condition of Theorem 1.6.L and the `p ≡ 11 (mod 12)` condition are one fact: the elliptic points of `X₀(p)` are the roots of `x² + 1` and `x² + x + 1` mod p, which are absent exactly when `j = 1728` and `j = 0` are supersingular, so at `p ≡ 11` the genus is `(p + 1)/12` with no correction. 163 loses the genus by its two elliptic points of order 3. The network is connected, so the Hamiltonian's only zero mode is the photon, and every other zero mode of the Dirac operator lives on the edges.
 
 **Not here.** `Gal(Q_b) = S₁₂`: Mathlib has Jordan's theorem for primitive groups (`GroupAction.Jordan`), but neither it nor the tree has Dedekind's theorem (Frobenius mod p acts with the factorisation pattern), so the corrected argument of item 85 cannot be joined yet. The golden abelian surface (no Lean modular abelian variety); the pencil's product over the 14 newforms; `det Q = 9`; the Connes distance; C4 at 163.
+
+## 688. The silent primes are the prime Coxeter numbers of the Niemeier lattices, 2026-12-31
+
+Tom, 2026-12-31: "anything else you see search", then "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/NiemeierSilent.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Rank24Ladder.niemeier` (the 24 classes with root systems and glue orders, Dec14; each lattice built in `Dec24/NiemeierClasses`, `all_classes_rootSystem`); `one_node_tfae` (join 652).
+
+- `prime_coxeter`: the prime Coxeter numbers among the 24 classes are exactly `2, 3, 5, 7, 13`.
+- `prime_coxeter_classes`: each belongs to one class, made of `24/(h − 1)` copies of `A_{h−1}`: `A₁²⁴`, `A₂¹²`, `A₄⁶`, `A₆⁴`, `A₁₂²`, glue orders `|M₂₄|`, `190080`, `240`, `24`, `4`.
+- `niemeier_silent`: for a prime `p`, the network at `p` has no wave exactly when `p` is the Coxeter number of a Niemeier lattice.
+
+**What it teaches.** The silent levels are the rank-24 lattices built from blocks `A_{p−1}` (the ring `ℤ[ζ_p]`), `24/(p − 1)` of them: the node's turns, Leech's rank over `ℤ[ζ_p]`. At `3` it is twelve hexagonal planes glued by the ternary Golay code, E₈'s four planes and the tetracode one size up (joins 664, 685).
+
+**Not here.** `A_{p−1} ≅ ℤ[ζ_p]` with its trace form; Leech's turns of orders `7` and `13`. Why the two lists agree is stated as their agreement, not derived.
