@@ -420,6 +420,12 @@ charged mod 3 (`mass_over_time`, `colour_over_time`). In the warm gas of the pri
 `β = 1` at the rate `L(1, χ)` and for `½ < β ≤ 1` the counterterm `log log x + γ` washes it out (`charge_mean`, `charge_dies`,
 `charge_washed_out`).
 
+Every cyclotomic field is one neutral gas and `φ(N) − 1` charged gases. At every `Re s > ½`, `s ≠ 1`, `s/(s − 1)` times the renormalised
+primon gas and the charged gases of the non-principal characters mod `N` tend to `ζ(s) ∏_{χ ≠ 1} L(χ, s)` (`RH.GasCharge.cyclotomic_gases`,
+join 886); with the primes of `N` put back they tend to `∏_χ L(χ, s)`, which is every continuation of `ζ_{ℚ(ζ_N)}` times its factors at the
+places over `N` (`cyclotomic_dedekind_gases`, with `RH.CyclotomicStitch.eqOn_continuation`). Only the neutral gas needs its counterterm; the
+mass of the holes (`N = 4`) and the colour of the crystal (`N = 3`) are the two cases with one charged gas.
+
 The gas and the Weil gap of the section above are one cutoff seen from two sides. The gas's mean energy with cutoff `log x` is
 `U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}`; the Weil form at level `x` is its real part on the critical line averaged against the window's
 spectrum, `W_x(g) = (1/π) ∫ ĝ² (k − 2 Re U_x(½ + iτ))` (`RH.PrimonGas.weilForm_eq_energy`), and a window of the box `[−L, L]` sees the

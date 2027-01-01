@@ -21417,3 +21417,26 @@ line, the charged gas over the pair of squares. For the curve the value is finit
 
 **Not here.** Unconditional convergence for `σ ≤ 1` (false). The centre itself (`RH.DeepCentre`). That the limit on `½ < σ ≤ 1` equals `densityL` there
 (both continue the same product from `σ > 1`; not proved here). Which families of densities come from a wave.
+
+## 886. Every cyclotomic field is one neutral gas and `φ(N) − 1` charged gases, right of the line, 2027-01-01
+
+Tom: "now do every cyclotomic field as gases".
+
+**What was there.** `RH.CyclotomicStitch.dedekindZeta_mul_omitDen` (Dec24): for `Re s > 1`, `ζ_{ℚ(ζ_N)}(s) ∏_{v | N}(1 − Nv^{−s}) = ∏_{χ mod N} L(χ, s)`, and
+`eqOn_continuation`: every continuation of `ζ_{ℚ(ζ_N)}` to `ℂ ∖ {1}` keeps that identity. The neutral gas named (`RH.GasCharge.neutral_gas`, join 878), the
+charged gas (`RH.PrimonGas.charged_gas`, join 651), and the two corners `N = 4`, `N = 3` as one neutral and one charged gas (`hole_mass_gases`, `crystal_gases`).
+
+**Proved** (`Vendor/Whole/Jan01/GasCharge/Cyclotomic.lean`, `RH.GasCharge`, standard axioms, no `sorry`, built through the queue).
+- **`cyclotomic_gases`**: for every `N` and every `Re s > ½`, `s ≠ 1`: `s/(s − 1) · neutral · ∏_{χ ≠ 1} charged_χ → ζ(s) ∏_{χ ≠ 1} L(χ, s)`.
+- `all_characters_gases`: times `∏_{p | N}(1 − p^{−s})` (the principal character is `ζ` with the primes of `N` off, Mathlib's
+  `LFunctionTrivChar_eq_mul_riemannZeta`), the gases tend to `∏_{χ mod N} L(χ, s)`.
+- **`cyclotomic_dedekind_gases`**: for every continuation `Z` of `ζ_{ℚ(ζ_N)}`, they tend to `Z(s) ∏_{v | N}(1 − Nv^{−s})`; `cyclotomic_dedekind_far`: for
+  `Re s > 1`, to Mathlib's `ζ_{ℚ(ζ_N)}(s)` times the same factors.
+- `charged_count`: there are `φ(N) − 1` charged gases (Mathlib's `card_eq_totient_of_hasEnoughRootsOfUnity`).
+
+**What it teaches.** Every cyclotomic field is the same neutral gas with one charged gas for each character that is not principal; only the neutral gas needs
+its counterterm, the density of its species. The mass of the holes and the colour of the crystal are the cases `N = 4` and `N = 3`, with one charged gas each.
+
+**Triviality.** Products of limits; the content is in `neutral_gas`, `charged_gas` and the tree's cyclotomic factorisation.
+
+**Not here.** Fields that are not abelian (Artin's `L`-functions). The line itself.

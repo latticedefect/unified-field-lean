@@ -4,6 +4,7 @@ import Vendor.Whole.Jan01.GasCharge.WarmCharge
 import Vendor.Whole.Jan01.GasCharge.Wave
 import Vendor.Whole.Jan01.GasCharge.Curve
 import Vendor.Whole.Jan01.GasCharge.Density
+import Vendor.Whole.Jan01.GasCharge.Cyclotomic
 
 #print axioms RH.GasCharge.counterterm_closed
 #print axioms RH.GasCharge.neutral_gas
@@ -55,3 +56,8 @@ import Vendor.Whole.Jan01.GasCharge.Density
 #print axioms RH.GasCharge.curveDensity_centre
 #print axioms RH.GasCharge.curveDensity_split
 #print axioms RH.GasCharge.curve_density_right
+#print axioms RH.GasCharge.cyclotomic_gases
+#print axioms RH.GasCharge.all_characters_gases
+#print axioms RH.GasCharge.cyclotomic_dedekind_gases
+#print axioms RH.GasCharge.cyclotomic_dedekind_far
+#print axioms RH.GasCharge.charged_count
