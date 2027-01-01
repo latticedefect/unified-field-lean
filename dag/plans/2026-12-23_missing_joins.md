@@ -19493,6 +19493,15 @@ is `φ^{−214}`, the chapter's gravitational backbone, with `25/27` of it the c
 in proper length both moduli are `2`. The factor 2 of `214 = 2·107` is the square of the metric `(dx² + dy²)/y²`: one answer, on this
 route, to the chapter's "one or two factors of two".
 
+**Open items closed (Tom 2027-01-01, "close the open items of chapter 12").** `Closing.lean`: `Q_b` is irreducible over `ℚ(√5)`
+(`qb_golden`, from the tree's mod-5 Rabin certificates and `RH.GoldenResidue.red`, 5 ramified, then Gauss), so the static
+obstruction's factor degrees `1, 1, 1, 12` hold; `N_{B₂} = σ₂ − qH = 20, 27, 61, 87` (Ihara's count is `5`); the rank-four Gram
+`det 167²` with four minimal vectors; `tr H⁻² = 27/121` from `(4 − φ)(3 + φ) = 11`. `Moments.lean`: the E₈ moments over every field
+of characteristic 0 (`MvPolynomial.funext`), every projection `Σ(y·u)⁴ = 36(uᵀQQᵀu)²`, both Elser–Sloane maps, the Wick rotation to
+`η`, the five radius classes, and the affine stencil remainder `−λ³|g|⁴/20`. `Maxwell.lean`: the Maxwell and scalar stress identities
+at the jet level. Still open: the Brandt-derived stiff source, the spin-sector square, the windowed operator, the perfect-square
+divergence (receipt 194), the Hessian terms of the general stencil remainder.
+
 ## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
 
 Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".

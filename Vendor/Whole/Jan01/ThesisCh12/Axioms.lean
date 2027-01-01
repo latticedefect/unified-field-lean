@@ -6,6 +6,9 @@ import Vendor.Whole.Jan01.ThesisCh12.Numbers
 import Vendor.Whole.Jan01.ThesisCh12.Joins
 import Vendor.Whole.Jan01.ThesisCh12.FreeFloor
 import Vendor.Whole.Jan01.ThesisCh12.Stiffness
+import Vendor.Whole.Jan01.ThesisCh12.Maxwell
+import Vendor.Whole.Jan01.ThesisCh12.Moments
+import Vendor.Whole.Jan01.ThesisCh12.Closing
 
 /-! Thesis chapter 12 (September text): the axioms of every theorem in `Vendor/Whole/Jan01/ThesisCh12`. -/
 
@@ -132,3 +135,30 @@ import Vendor.Whole.Jan01.ThesisCh12.Stiffness
 #print axioms RH.ThesisCh12.Stiffness.rung_stiffness
 #print axioms RH.ThesisCh12.Stiffness.electron_rung
 #print axioms RH.ThesisCh12.Stiffness.proper_equal
+#print axioms RH.ThesisCh12.Closing.qb_mod5
+#print axioms RH.ThesisCh12.Closing.three_rel
+#print axioms RH.ThesisCh12.Closing.qb_golden
+#print axioms RH.ThesisCh12.Closing.golden_split
+#print axioms RH.ThesisCh12.Closing.nb2_table
+#print axioms RH.ThesisCh12.Closing.ihara_two
+#print axioms RH.ThesisCh12.Closing.block_min
+#print axioms RH.ThesisCh12.Closing.gram_four
+#print axioms RH.ThesisCh12.Closing.golden_covariance
+#print axioms RH.ThesisCh12.Moments.lift_moment
+#print axioms RH.ThesisCh12.Moments.moments_field
+#print axioms RH.ThesisCh12.Moments.proj_dot
+#print axioms RH.ThesisCh12.Moments.proj_norm
+#print axioms RH.ThesisCh12.Moments.proj_moments
+#print axioms RH.ThesisCh12.Moments.frame_moments
+#print axioms RH.ThesisCh12.Moments.spar_gram
+#print axioms RH.ThesisCh12.Moments.rpar_gram
+#print axioms RH.ThesisCh12.Moments.spar_moments
+#print axioms RH.ThesisCh12.Moments.wick_moments
+#print axioms RH.ThesisCh12.Moments.radius_classes
+#print axioms RH.ThesisCh12.Moments.radius_norm
+#print axioms RH.ThesisCh12.Moments.central_equal
+#print axioms RH.ThesisCh12.Moments.affine_remainder
+#print axioms RH.ThesisCh12.Maxwell.bianchi_holds
+#print axioms RH.ThesisCh12.Maxwell.maxwell_div
+#print axioms RH.ThesisCh12.Maxwell.scalar_div
+#print axioms RH.ThesisCh12.Maxwell.fields_div

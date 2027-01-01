@@ -9,7 +9,7 @@ Tom's Lean for it: `intake/raw/thesis_lean_framework/Framework/Cascade/{GoldenSp
 
 Marks: **[done]** proved in `Vendor/Whole/Jan01/ThesisCh12/` or joined to the tree's theorem by name · **[join]** the tree already has it, named here · **[L]** exact statement · **[D]** derivation · **[P]** physics logic · **[spec]** speculative numeric reading · **[out]** framing, citation or identification with no mathematical content to prove · **[corr]** a correction to the chapter · **[open]**.
 
-Files (built, `Vendor/Whole/Jan01/ThesisCh12/`): `Stiffness.lean` (St), `TimeMirror.lean` (TM), `KreinGas.lean` (KG), `Bounce.lean` (Bo), `FreeFloor.lean` (FF), `FieldEq.lean` (FE), `Numbers.lean` (Nu), `Joins.lean` (Jo), `Axioms.lean`.
+Files (built, `Vendor/Whole/Jan01/ThesisCh12/`): `Closing.lean` (Cl), `Moments.lean` (Mo), `Maxwell.lean` (Mx), `Stiffness.lean` (St), `TimeMirror.lean` (TM), `KreinGas.lean` (KG), `Bounce.lean` (Bo), `FreeFloor.lean` (FF), `FieldEq.lean` (FE), `Numbers.lean` (Nu), `Joins.lean` (Jo), `Axioms.lean`.
 
 ## Status (2027-01-01)
 
@@ -26,7 +26,7 @@ record §785; `docs/ARCHITECTURE.md` Gravity folders line. Not committed.
 - item 119: the §12.1.6 table's `H²` row is `100(x⁻³ − x⁻⁶)`; the unit is not stated.
 - item 106: the §12.1.5 summary numbers two items "7.".
 
-**Open:** the Brandt-derived stiff source (123), the spin-sector square (68), irreducibility of `Q_b` over `ℚ(√5)` (149), the
+**Open after 01-01** (closed the same day: 16, 30, 149, 158, 159, 170 affine, 171, 173, 235; 150 theorems in `Axioms.lean`): the Brandt-derived stiff source (123), the spin-sector square (68), irreducibility of `Q_b` over `ℚ(√5)` (149), the
 projected fourth moments and the five radius classes (171, 173), the covariance trace `27/121` (235), the tensor identities of
 receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed operator (177), the rank-four Gram `167²` (30),
 `N_{B₂} = 20` (16). Tom's Lean for the chapter (`Framework/Cascade/…`, `by sage` = sorry) is superseded item by item above.
@@ -51,7 +51,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 13. [done] `α_G = (m_e/m_Pl)²` inverts to `m_Pl = m_e·φ^{107}·√(27/25)` (exact algebra, positive reals). Nu `planck_from_alphaG`. **Built:** Nu `planck_from_alphaG`.
 14. [out] Three routes to one scale (double copy, Sakharov, BTV running). Identification.
 15. [done] `8π = 4π·2`; cutoff moments `1/(2n)`: `f(0)/f₂ = (1/4)/(1/2) = 1/2 = Z_B/Z_A`. Nu `eight_pi_split`, `moment_ratio`. **Built:** Nu `photon_cost`.
-16. [L] `a₂ = N_{B₂} = 20` (Ch11 §11.6.8c). join: tree `N_B2`? (FrameworkJoins: `nb2`) — search; Nu `nb2_is_20` from `B₂²` trace: `tr B² = 3·15 + ...`. See item 16 status.
+16. [done] `a₂ = N_{B₂} = 20` (Ch11 §11.6.8c). join: tree `N_B2`? (FrameworkJoins: `nb2`) — search; Nu `nb2_is_20` from `B₂²` trace: `tr B² = 3·15 + ...`. See item 16 status. **Closed 01-01:** Cl `nb2_table`: `N_{B₂}(B_q) = σ₂ − qH = 20, 27, 61, 87` on the tree's `B_q(167)`; [corr] Ihara's count is `σ₂ − (q+1)H = 5` (`ihara_two`).
 17. [join] Thermal rung `−L₈ = −47`; `L₈ = 47`. join `RH.ThesisCh4.FrameworkJoins2.lucas_8_eq_47`, `Thm_Thermo47_lucas_values`.
 18. [done] `L₈ = (1/φ)⁸ + (−φ)⁸` (the orbit-a Galois power sum). Nu `lucas_eight_golden`. **Built:** Nu `sigma4_and_L8`.
 19. [spec] `η_B = [σ₁ + n_c/(4Z_A)]φ^{−47}` (0.09 %), `k_B = m_e c²(19/17)φ^{−47}` (0.25 %).
@@ -65,7 +65,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 27. [done] `65/16 = σ₁ + n_c/(σ₁ Z_A) = S·N₊/σ₁² = 5·13/2⁴`; `4 + 3/48 = 65/16`. Nu `eta_prefactor`. **Built:** Nu `budget`.
 28. [done] `19 = H(167) + σ₁ = 15 + 4`, `17 = H(197)`. Nu `kB_prefactor`; join `RH.FillM8.good197_vendored` (17 cells). **Built:** Nu `budget`.
 29. [done] `214 − 47 = 167`, `214 + 47 + 1 = 262 = 263 − 1`; signed span `214 − (−47) = 261`. Nu `mirror_identities`. **Built:** Nu `depths`.
-30. [done] Corner Gram `G = [[2,1],[1,84]]`, `84 = n_e − (L₈ − 1)/2`, `det G = 2n_e − L₈ = 167`; rank-four determinant `167²`; a unimodular change takes `G` to `[[84,167],[167,334]]`. Nu `corner_gram`. **Built:** Nu `corner_gram` (the rank-four `167²` not built).
+30. [done] Corner Gram `G = [[2,1],[1,84]]`, `84 = n_e − (L₈ − 1)/2`, `det G = 2n_e − L₈ = 167`; rank-four determinant `167²`; a unimodular change takes `G` to `[[84,167],[167,334]]`. Nu `corner_gram`. **Built:** Nu `corner_gram` (the rank-four `167²` not built). **Closed 01-01:** Cl `gram_four`, `block_min`: `det = 167²`, minimum 2 at `±e₁, ±e₂` only.
 31. [done] `c₅ = −(σ₂ + L₈)`, `c₈ = −26 = 2n_e − 240`. Nu `c8_value` (σ₂ value from the tree's trace of B²: see 16). **Built:** Nu `depths`.
 32. [out] Cost per flip `−log u = n log φ`, `x_q(s) = q^s + q^{1−s}`; cell extremal, Hawking temperature zero, no bath. Wording note.
 33. [done] `196883 = 47·59·71`. Nu `monster_47`. **Built:** Nu `counts`.
@@ -214,7 +214,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 
 ## §12.2.1a Static obstruction and dynamics
 
-149. [done] Invariant `K`-subspaces of an operator whose charpoly is squarefree with factor degrees `1,1,1,12` have dimensions in `{0,1,2,3,12,13,14,15}`: no 8 or 4 (and no 7 or 11 kernels). Nu `invariant_dims` (subset sums); the factor degrees over ℚ(√5): join `RH.ThesisCh4.CharPoly` (`(T − 3)(T² + T − 1)Q_b`, `Q_b` of degree 12). [join in part]: irreducibility of `Q_b` over ℚ(√5) not in the tree. **Built:** Nu `invariant_dims`.
+149. [done] Invariant `K`-subspaces of an operator whose charpoly is squarefree with factor degrees `1,1,1,12` have dimensions in `{0,1,2,3,12,13,14,15}`: no 8 or 4 (and no 7 or 11 kernels). Nu `invariant_dims` (subset sums); the factor degrees over ℚ(√5): join `RH.ThesisCh4.CharPoly` (`(T − 3)(T² + T − 1)Q_b`, `Q_b` of degree 12). [join in part]: irreducibility of `Q_b` over ℚ(√5) not in the tree. **Built:** Nu `invariant_dims`. **Closed 01-01:** Cl `qb_golden`: `Q_b` irreducible over `𝓞_{ℚ(√5)}` and `ℚ(√5)` (mod 5 by Rabin, 5 ramified, Gauss), `golden_split`; with `invariant_dims` the obstruction's dimension list.
 150. [done] `q = 7` channel covariance `T = C₇C₇ᵀ ⪰ 0`, rank 2, trace 1. join `RH.ThesisCh4.channel_stress`; KG `channel_rank` (the two channel vectors independent). **Built:** KG `channel_rank`.
 151. [join] `L₇ = 8I − B₇`, `L₂ = 3I − B₂` (row sums 8, 3). join `RH.ThesisCh9` condensates (`condensate_perron_eigenvalues`).
 152. [done] Weighted Laplacian `L(W)1 = 0`. FE `laplacian_const`. **Built:** FE `laplacian_const`.
@@ -223,8 +223,8 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 155. [done] Work identity: `Σ ζ_r ṗ_r = −M_p Var_p(ζ)` and `Var ≥ 0`. FE `relax_work`, `var_nonneg`. **Built:** FE `relax_work`, `var_nonneg`.
 156. [done] Pressure/vorticity: `ω × ... ` and `∇ζ × ∇Φ` source vanishes iff gradients aligned. FE `misaligned_source` (cross product zero iff parallel, for nonzero vectors). **Built:** FE `misaligned_source`.
 157. [open] Transport coefficients from the Brandt graph. Open.
-158. [L] `∇^μ T^Φ = −W_{,u}∇u` if `u` is prescribed. [out] tensor-calculus identity, not formalised (receipt 191). Logic: conservation needs `u` dynamical.
-159. [out] Maxwell–phase Bianchi closure (receipt 192): tensor identities, not formalised.
+158. [done] `∇^μ T^Φ = −W_{,u}∇u` if `u` is prescribed. [out] tensor-calculus identity, not formalised (receipt 191). Logic: conservation needs `u` dynamical. **Closed 01-01:** Mx `scalar_div`, `fields_div`: `∂^μT^Φ_{μν} = Σ_a (K_a□Φ_a − W_{,a})∂_νΦ_a` at the jet level; a prescribed `u` leaves `E_u∂_νu`.
+159. [done] Maxwell–phase Bianchi closure (receipt 192): tensor identities, not formalised. **Closed 01-01:** Mx `maxwell_div`, `bianchi_holds`: `∂^μT^{EM}_{μν} = F_{νρ}∂_μ(ZF^{μρ}) − ¼F²∂_νZ` with `dF = 0` solved, flat jets.
 160. [done] Killing current: `T` symmetric, `∇k` antisymmetric ⇒ `Σ T^{μν}∇_μ k_ν = 0`. FE `sym_antisym`. **Built:** FE `sym_antisym`.
 161. [done] `k = ξ + Ωψ` Killing for constant Ω (Killing vectors form a vector space). FE `killing_combo` (antisymmetric parts add). **Built:** FE `killing_combo`.
 162. [L] Varying Ω leaves `ℓ^μ∇_μΩ`. FE `varying_omega` (product rule: `∇_μ(T^μ_ν Ωψ^ν) = Ω·div + ℓ·∇Ω`).
@@ -235,13 +235,13 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 167. [out] Off-shell PS divergence identity (receipt 194). Not formalised.
 168. [done] E₈ second and fourth moments: `Σ r_ir_j = 60δ`, `Σ(r·u)⁴ = 36|u|⁴` (equivalent by polarisation to `12(δδ + δδ + δδ)`). join `RH.ThesisCh8.E8Moments.frame`, `design_moments`, `second_bilinear`. **Built:** Jo `stencil_norm`.
 169. [done] Normalisation `1/(30a²)` and `1/(60a²)`: from the moment 60 (`Σ(r·∇f)²/2 = 30|∇f|²`). Nu `stencil_norm`. **Built:** Jo `stencil_norm`.
-170. [L] Remainder coefficients `−1/10`, `−1/20`: from the fourth moment 12 with the normalisation (`12/(5!·…)`). [out] (series remainder, not formalised).
-171. [L] Projected moments for `R_∥` and `S_∥ = [I | φI]`: `60`, `12`. join `RH.ThesisCh4.FoldShells` (`rows_orthogonal`, `chapter_normalisation`); the projected fourth moment not in the tree. [join in part]
+170. [done] Remainder coefficients `−1/10`, `−1/20`: from the fourth moment 12 with the normalisation (`12/(5!·…)`). [out] (series remainder, not formalised). **Closed 01-01:** Mo `affine_remainder`: `(E_a + λ|g|²)/a² → −λ³|g|⁴/20` for affine fields (the receipt's control); the Hessian terms for general fields not built.
+171. [done] Projected moments for `R_∥` and `S_∥ = [I | φI]`: `60`, `12`. join `RH.ThesisCh4.FoldShells` (`rows_orthogonal`, `chapter_normalisation`); the projected fourth moment not in the tree. [join in part] **Closed 01-01:** Mo `lift_moment`, `moments_field`, `proj_moments`, `frame_moments`, `spar_gram`, `rpar_gram`, `spar_moments`: both maps give `60` and `36 = 3·12`.
 172. [done] `S_∥` conformal factor `(5 + √5)/2`; `S_∥S_∥ᵀ = (1 + φ²)I`, `1 + φ² = (5 + √5)/2`. Nu `s_par_conformal`. **Built:** Nu `s_par_conformal`.
-173. [done] Five radius classes `24, 24, 144, 24, 24` (sum 240). Nu `radius_classes_sum`; the classes themselves [open] (not in tree). **Built:** Nu `folds` (the sum; the classes themselves open).
+173. [done] Five radius classes `24, 24, 144, 24, 24` (sum 240). Nu `radius_classes_sum`; the classes themselves [open] (not in tree). **Built:** Nu `folds` (the sum; the classes themselves open). **Closed 01-01:** Mo `radius_classes`, `radius_norm`, `central_equal`: `k ∈ {−4,0,4,8,12}` on `24,24,144,24,24`, central equality.
 174. [done] `144 = 12² = F₁₂`; `F_n = n²` only at `n = 12` (n ≥ 2). join `RH.OpenEnd.FractalInvariance.modulus`. **Built:** Jo `fib_square`.
 175. [join] `15 = 12 + 3` (Ricci core and shed). join `RH.ThesisCh4.FlowLemmas` (shed three CM cells).
-176. [done] `W = diag(1,1,1,i)`, `WWᵀ = η = diag(1,1,1,−1)`. FE `wick_metric`. **Built:** FE `wick_metric`.
+176. [done] `W = diag(1,1,1,i)`, `WWᵀ = η = diag(1,1,1,−1)`. FE `wick_metric`. **Built:** FE `wick_metric`. **Closed 01-01:** Mo `wick_moments`: `Σ(z·u)² = 60c·uᵀηu`, `Σ(z·u)⁴ = 36c²(uᵀηu)²`.
 177. [out] Windowed quasicrystal operator. Open (chapter).
 
 ## §12.2.2–12.2.4
@@ -321,7 +321,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 232. [spec] `n_s = 27/28` (0.14σ), `r = 25/729`.
 233. [done] `28 = dim SO(8) = C(8,2) = σ₁·b`; `1 − n_s = 1/28`. Nu `ns_arith`. **Built:** Nu `inflation`.
 234. [done] Orbit-a perfect-square energy `Σ(q + 1 − λ)² = (3 − 1/φ)² + (3 + φ)² = 27`. join `RH.ThesisCh4.Cascade.norm_sum_27`; Nu `ps_energy_27`. **Built:** Jo `ps_energy_27`.
-235. [corr] The golden covariance trace is `27/121`, not `27` (chapter 09-08 note). [open] (receipt 170; not in the tree's Lean).
+235. [done] The golden covariance trace is `27/121`, not `27` (chapter 09-08 note). [open] (receipt 170; not in the tree's Lean). **Closed 01-01:** Cl `golden_covariance`: `(4 − φ)(3 + φ) = 11`, so `tr H⁻² = 27/121` on the golden plane.
 236. [spec] Hubble `13/12`; DESI `H₀`.
 237. [out] BFT convergences (sterile DM, neutrino structure, arrow). Identification.
 238. [done] [spec] `m_dm/m_e = 3φ^{55}`, `55 = F₁₀`. Nu `fib_ten` (`F₁₀ = 55`). **Built:** Nu `inflation` (`F₁₀ = 55`; the mass [spec]).

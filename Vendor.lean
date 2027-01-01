@@ -16961,6 +16961,9 @@ import Vendor.Whole.Jan01.ThesisCh12.FieldEq
 import Vendor.Whole.Jan01.ThesisCh12.Numbers
 import Vendor.Whole.Jan01.ThesisCh12.Joins
 import Vendor.Whole.Jan01.ThesisCh12.Stiffness
+import Vendor.Whole.Jan01.ThesisCh12.Maxwell
+import Vendor.Whole.Jan01.ThesisCh12.Moments
+import Vendor.Whole.Jan01.ThesisCh12.Closing
 import Vendor.Whole.Jan01.ThesisCh12.Axioms
 import Vendor.Whole.Jan01.ThesisCh11.Paths
 import Vendor.Whole.Jan01.ThesisCh11.QM
