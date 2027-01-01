@@ -11,6 +11,7 @@ import Vendor.Whole.Dec31.RootTriangle.TrialityColours
 import Vendor.Whole.Dec31.RootTriangle.NiemeierSilent
 import Vendor.Whole.Dec31.RootTriangle.NodeUnits
 import Vendor.Whole.Dec31.RootTriangle.NodeUnitsAll
+import Vendor.Whole.Dec31.RootTriangle.DeuringNodes
 
 #print axioms RH.RootTriangle.triangle
 #print axioms RH.RootTriangle.smallest_gap
@@ -95,3 +96,9 @@ import Vendor.Whole.Dec31.RootTriangle.NodeUnitsAll
 #print axioms RH.RootTriangle.nrd_o13
 #print axioms RH.RootTriangle.units_thirteen
 #print axioms RH.RootTriangle.all_turns
+#print axioms RH.RootTriangle.deuring
+#print axioms RH.RootTriangle.deuring_two
+#print axioms RH.RootTriangle.deuring_three
+#print axioms RH.RootTriangle.deuring_five
+#print axioms RH.RootTriangle.deuring_seven
+#print axioms RH.RootTriangle.deuring_thirteen

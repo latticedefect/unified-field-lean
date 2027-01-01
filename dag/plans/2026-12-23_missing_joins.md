@@ -17995,3 +17995,19 @@ Tom, 2026-12-31: "Prove it" (the unit counts at `5` and `13`).
 **What it teaches.** At all five silent levels the node's turns are counted by its quaternions, and the count is the number of blocks of the Niemeier lattice with Coxeter number `p` (join 688). The five class-number-one algebras, the five one-node networks, the five prime Niemeier Coxeter numbers and the five primes of rank 24 are one list.
 
 **Not here.** That each order is the node's endomorphism ring (Deuring; `DeuringEvery` a named input).
+
+## 702. Deuring wired: the five orders are the one node's endomorphism rings, 2026-12-31
+
+Tom, 2026-12-31: "durieng is here wire it".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/DeuringNodes.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.FltInputs.weierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` (Deuring, the FLT tree's theorem with no hypothesis; `RH.OggShtuka.DeuringEvery`); `RH.CdData.isDefiniteRamifiedExactlyAt_two`, …, `_thirteen`; `isMaximalOrder_hurwitzOrder`, `gamma_three`, `gamma_five`, `gamma_seven`, `isMaximalOrder_O13`; `RH.OggShtuka.noTorsion_of_j_eq`; `the_node`, `one_node_tfae`; `units_three`, `units_five`, `units_seven`, `units_thirteen` (joins 695, 701).
+
+- `deuring_two`: at `2` a supersingular curve with endomorphism ring the Hurwitz order.
+- `deuring_three`: at `3` a supersingular curve with endomorphism ring `Lam1 0`, whose norm-one endomorphisms are exactly twelve.
+- `deuring_five`, `deuring_seven`, `deuring_thirteen`: at `5, 7, 13` the one node of the network is a curve with endomorphism ring `Lam0 1`, `Lam1 1`, `O13`, whose norm-one endomorphisms are exactly six, four, two.
+
+**What it teaches.** The turn counts `24, 12, 6, 4, 2` are counts of the node's own endomorphisms of norm `1`, with Deuring proved, not named: the input `DeuringEvery` of joins 660, 695, 701 is discharged.
+
+**Not here.** That norm `1` under `θ` is degree `1` (an automorphism); the FLT theorem gives the ring map, not the degree. The node identification at `2, 3` (`exists_ssPlace` needs `p ≥ 5`).

@@ -374,6 +374,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | the silent primes `2, 3, 5, 7, 13` are exactly the prime Coxeter numbers of the Niemeier lattices, each the lattice `A_{p−1}^{24/(p−1)}` | `RH.RootTriangle.prime_coxeter`, `prime_coxeter_classes`, `niemeier_silent` |
 | the one node's turns are counted by quaternion units: `24` (Hurwitz), `12` (`Lam1 0`), `4` (`Lam1 1`) at `2, 3, 7`, each `24/(p − 1)` | `RH.RootTriangle.units_three`, `units_seven`, `turns_match` |
 | at all five silent levels the node's turns are `24, 12, 6, 4, 2 = 24/(p − 1)` quaternion units, in the tree's maximal orders of the five class-number-one algebras | `RH.RootTriangle.units_five`, `units_thirteen`, `all_turns` |
+| with Deuring proved (the FLT tree's theorem), the five orders are endomorphism rings of supersingular curves, at `5, 7, 13` of the one node itself, with `6, 4, 2` endomorphisms of norm `1` | `RH.RootTriangle.deuring_five`, `deuring_seven`, `deuring_thirteen` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
 
 **Folders**
