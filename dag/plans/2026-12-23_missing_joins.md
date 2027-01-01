@@ -22197,3 +22197,41 @@ Tom: "so why don't you look don't serach narrowly for a solution", "the wave int
 **Triviality.** One such beam is Bonnor's, one such point Aichelburg and Sexl's, and that they add is known. `holonomy` is Cauchy's formula. The ring is Maxwell's. New in the tree: the "only if" of `empty_iff_holomorphic`, and that the three facts of join 870 are one integral.
 
 **Not here.** Bodies slower than light, or going different ways: there the equations are not linear, and no exact field of two is in the tree. For slow bodies the holomorphic function is that of their places seen from above, not of their field. The quadrupole formula is put in, as in join 870. Nothing joins this to the interference of the primes (`RH.InterferenceStitch`).
+
+## 915. The hole, the crystal and the `ℤ²` shtuka rung are number-field gases: the charge is `χ` when `ζ_K = ζ · L(χ)`, 2027-01-01
+
+Tom: "Build 1–3" (`dag/plans/2027-01-01_gas_charge_number_field_latches_todo.md`, items 1–3).
+
+**What was there.** Every number field as a gas (join 906): the charge `d₁(p) − 1`, the charged quotient `H` on `Re s > ½`, `H(1)` the residue. Three
+factorisations `ζ_K = ζ · L(χ)`: `ℚ(i)` with `χ₄` (`RH.ShtukaRH.dedekindZeta_eq_gaussLFun`), `ℚ(ω)` with `χ₋₃` (`RH.EisensteinCount.dedekindZeta_eq_leta0`),
+`ℚ(√5)` with `χ₅` (`RH.GoldenResidue.dedekindZeta_eq`). The hole and the crystal as one neutral and one charged gas (`hole_mass_gases`, `mass_over_time`,
+`crystal_gases`, `crystal_over_time`, join 878); `Res ζ_{ℚ(ω)} = π/(3√3)` and the hexagonal shells' mean `2π/√3` (`RH.TwinObjects.residue_three`,
+`hex_mean`); the warm golden charge (`golden_charge`); the `ℤ²` rung `1 ⊕ χ₄` with trace `1 + χ₄(Frob_p)` (`RH.GaussianShtuka.trace_gaussRep`,
+`chi4Gal_frob`) and the rungs `⊕ⱼ ε^{e j}` with Frobenius determinant `∏ⱼ(1 − p^{e j}X)` (`RH.ShtukaRH.charpolyRev_diagCyc_frob`, `eval_cycEulerPoly`).
+
+**Proved** (`Vendor/Whole/Jan01/GasCharge/Fields.lean`, `RH.GasCharge`, standard axioms, no `sorry`, built through the queue).
+- **`d1_eq_idealCount`**: the places of degree one over `p` are the ideals of norm `p`. `idealCount_eq_convolution`: if `ζ_K = ζ · L(χ)` right of `1`,
+  the ideal counts are `1 ⋆ χ` (Mathlib's `LSeries.eq_of_LSeries_eventually_eq`). **`charge_eq_char`**: `chargeK K p = χ(p)` at every prime.
+- **`field_charge_char`**: the charged quotient tends to `L(χ, u)` at every `Re u > ½`, and `Res_{s=1} ζ_K = L(1, χ)`; `field_gas_char`: the gas tends to
+  `bare(u)/u · L(χ, u)`.
+- **`hole_is_gaussian_field`**: `4π^{−u}Γ(u) u/(u − 1)` times the gas of `ℚ(i)` tends to `2E*(i, u)`; **`mass_is_gaussian_field`**: between the walls, to the
+  hole's mass over all its times. `gauss_charge`: the charge is `χ₄`.
+- **`crystal_is_eisenstein_field`**, `crystal_over_time_field`: the same for `ℚ(ω)` and the crystal; **`crystal_at_one`**: at `s = 1` the gas tends to
+  `π/(3√3)`; **`LFunction_chiNeg3_one`**: `L(1, χ₋₃) = π/(3√3)`; **`hexagonal_shells_are_the_crystal_gas`**: six times it and the shells' mean both tend to `2π/√3`.
+- **`golden_charge_is_chi5`**, `golden_quotient`: the golden charge is `χ₅`, the charged quotient tends to `L(χ₅, u)`; `golden_gas_is_warm_charge`: the gas at
+  `s = 1` and the warm charge's rate are both `2 log φ/√5`.
+- **`d1_gauss`**: for `ℚ(i)`, `d₁(p) = gaussCount p = 1 + χ₄(p)`; **`d1_is_frobenius_trace`**: `tr (1 ⊕ χ₄)(σ) = d₁(p)` for `σ` a Frobenius at odd `p`.
+- **`rung_gas`**: for `⊕ⱼ ε^{e j}`, `∏_{p ≤ x} det(1 − p^{−s} Frob_p)^{−1} · ∏ⱼ e^{−E_{x+1}(s − e j)} → ∏ⱼ bare(s − e j)/(s − e j)` right of the shifted lines;
+  `rung_gas_value`: right of the poles this is `cycL e s · ∏ⱼ (s − e j − 1)/(s − e j)`.
+
+**What it teaches.** A field whose zeta is `ζ · L(χ)` carries exactly the charge `χ`; the number of its degree-one primes over `p` is read off the
+character. The Kerr hole and the crystal, which join 878 wrote as a neutral and a charged gas, are the gases of `ℚ(i)` and `ℚ(ω)`: their pole at the
+photon's point is the class number formula, `π/(3√3)` for the crystal, which is the packing of the hexagonal lattice read at `s = 1`. On the shtuka side
+the field's charge is the trace of Frobenius on the rung less its trivial part, so the rung `1 ⊕ χ₄` and the field `ℚ(i)` are one gas; the rungs made of
+powers of the cyclotomic character are neutral gases at shifted points, each with its own counterterm.
+
+**Triviality.** Coefficient comparison and the identity theorem; the content is in the field gas (join 906), the three factorisations of `ζ_K` and the
+corners' gases.
+
+**Not here.** `Res ζ_{ℚ(i)} = π/4` (the computation of `residue_three` with `h = 1`, `w = 4`, `D = −4`); the Artin representation `Ind 1 − 1` of a
+non-abelian field as a rung.

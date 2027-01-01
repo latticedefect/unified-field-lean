@@ -7,6 +7,7 @@ import Vendor.Whole.Jan01.GasCharge.Density
 import Vendor.Whole.Jan01.GasCharge.Cyclotomic
 import Vendor.Whole.Jan01.GasCharge.Photon
 import Vendor.Whole.Jan01.GasCharge.NumberField
+import Vendor.Whole.Jan01.GasCharge.Fields
 
 #print axioms RH.GasCharge.counterterm_closed
 #print axioms RH.GasCharge.neutral_gas
@@ -82,3 +83,24 @@ import Vendor.Whole.Jan01.GasCharge.NumberField
 #print axioms RH.GasCharge.field_gas_right
 #print axioms RH.GasCharge.field_gas_at_one
 #print axioms RH.GasCharge.golden_field_gas
+#print axioms RH.GasCharge.d1_eq_idealCount
+#print axioms RH.GasCharge.idealCount_eq_convolution
+#print axioms RH.GasCharge.charge_eq_char
+#print axioms RH.GasCharge.field_charge_char
+#print axioms RH.GasCharge.field_gas_char
+#print axioms RH.GasCharge.gauss_charge
+#print axioms RH.GasCharge.hole_is_gaussian_field
+#print axioms RH.GasCharge.mass_is_gaussian_field
+#print axioms RH.GasCharge.eis_charge
+#print axioms RH.GasCharge.crystal_is_eisenstein_field
+#print axioms RH.GasCharge.crystal_over_time_field
+#print axioms RH.GasCharge.crystal_at_one
+#print axioms RH.GasCharge.LFunction_chiNeg3_one
+#print axioms RH.GasCharge.hexagonal_shells_are_the_crystal_gas
+#print axioms RH.GasCharge.golden_charge_is_chi5
+#print axioms RH.GasCharge.golden_quotient
+#print axioms RH.GasCharge.golden_gas_is_warm_charge
+#print axioms RH.GasCharge.d1_gauss
+#print axioms RH.GasCharge.d1_is_frobenius_trace
+#print axioms RH.GasCharge.rung_gas
+#print axioms RH.GasCharge.rung_gas_value

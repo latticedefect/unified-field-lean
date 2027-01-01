@@ -436,6 +436,17 @@ primes are: `|Σ_{p ≤ x}(d₁(p) − 1) log p| ≤ C √x log² x` (`RH.GasCha
 `2^{r₁}(2π)^{r₂} R h/(w √|D|)`, the class number formula (`field_gas_at_one`); for `ℚ(√5)`, `2 log φ/√5` (`golden_field_gas`;
 `Vendor/Whole/Jan01/GasCharge/NumberField.lean`, 2027-01-01, join 906).
 
+The places of degree one over `p` are the ideals of norm `p` (`RH.GasCharge.d1_eq_idealCount`), so when `ζ_K = ζ · L(χ)` right of `1` the
+coefficients give `d₁(p) = 1 + χ(p)`: the field's charge is `χ` at every prime (`charge_eq_char`), its charged quotient tends to `L(χ, u)` at
+every `Re u > ½`, and the class number formula reads `Res_{s=1} ζ_K = L(1, χ)` (`field_charge_char`). The tree has three such fields, and each
+is a gas it already had. The Kerr hole's mass `2E*(i, s)` is `4π^{−s}Γ(s) s/(s − 1)` times the gas of `ℚ(i)`, over all its times between the
+walls too (`hole_is_gaussian_field`, `mass_is_gaussian_field`); the crystal at `ρ` is the gas of `ℚ(ω)` (`crystal_is_eisenstein_field`), which at
+the photon's point tends to `π/(3√3)` (`crystal_at_one`, with `RH.TwinObjects.residue_three`), so `L(1, χ₋₃) = π/(3√3)`, and six times it is
+the mean number of points on the hexagonal shells (`hexagonal_shells_are_the_crystal_gas`); the golden field's charge is `χ₅`, and its gas
+at `s = 1` is the rate at which the warm golden charge dies (`golden_gas_is_warm_charge`). For `ℚ(i)`, `d₁(p)` is the trace of Frobenius on
+the `ℤ²` shtuka rung `1 ⊕ χ₄` (`d1_is_frobenius_trace`), and the rungs `⊕ⱼ ε^{e j}` are shifted neutral gases, one counterterm for each
+shift (`rung_gas`; `Vendor/Whole/Jan01/GasCharge/Fields.lean`, join 915).
+
 The gas and the Weil gap of the section above are one cutoff seen from two sides. The gas's mean energy with cutoff `log x` is
 `U_x(s) = Σ_{n ≤ x} Λ(n) n^{−s}`; the Weil form at level `x` is its real part on the critical line averaged against the window's
 spectrum, `W_x(g) = (1/π) ∫ ĝ² (k − 2 Re U_x(½ + iτ))` (`RH.PrimonGas.weilForm_eq_energy`), and a window of the box `[−L, L]` sees the
