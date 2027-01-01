@@ -17323,3 +17323,8 @@ import Vendor.Whole.Jan01.DensityStitch.PairInteraction
 import Vendor.Whole.Jan01.DensityStitch.WarmClock
 import Vendor.Whole.Jan01.DensityStitch.FaceStabilizer
 import Vendor.Whole.Jan01.DensityStitch.Axioms
+import Vendor.Whole.Jan01.PlaneSeven.Seven
+import Vendor.Whole.Jan01.PlaneSeven.Wheel
+import Vendor.Whole.Jan01.PlaneSeven.Curvature
+import Vendor.Whole.Jan01.PlaneSeven.Closing
+import Vendor.Whole.Jan01.PlaneSeven.Axioms

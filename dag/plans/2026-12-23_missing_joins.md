@@ -21123,6 +21123,25 @@ Tom: "what ever happeend to my density functional theorm clock and codes I feel 
 
 **Verdict.** The order, the sign and the size of the shift follow from one picture of gravity with nothing left to fit. The picture is a postulate, and that `α²` fits was known before it was found, so the fit is not new evidence. A `G` good to one part in a million would decide it.
 
+## 875. The seven colours of the plane are the seven points of the Fano plane, 2027-01-01
+
+Tom: "we now know the Hadwiger–Nelson problem requires 7 colours we use 7 how can we solve this". `Vendor/Whole/Jan01/PlaneSeven/{Seven, Wheel, Curvature, Closing}.lean`, `RH.PlaneSeven`, standard axioms, no `sorry`, built.
+
+**What was there.** The Eisenstein integers with their norm and six units (`RH.JitterbugStates.Hex`), the Fano plane of the octonions (`RH.Connect.Octavians.fanoLines`), the signs of `groupArea 2 3 n` (`RH.CollatzTable.two_three_signs`). Nothing on colourings of the plane.
+
+**Proved.**
+- `colour : ℤ[ω] →+* 𝔽₇`, `ω ↦ 2`; `same_colour_far`: two points of one colour are at squared distance at least 7; `neighbours`: the six units are the six other colours, once each. **`seven_suffice`, `plane_le_seven`**: seven colours suffice for the plane.
+- **`corner_colours`, `corners_are_fano`**: the three colours at a corner of the tiling are `c + {1, 2, 4}` or `c − {1, 2, 4}`, the squares modulo 7 or their negatives, and each of the two families is the tree's Fano plane after a relabelling.
+- **`flat_wheel`, `orbit_infinite`, `five_six`**: turning and crossing satisfy the relations of `(2, 3, 6)`, and the orbit does not close.
+- **`Curvature.finite_orbit`**: OpenAI's lemma, ported (`lean/OAI/Geometry/DiscreteCurvature.lean` at `c2ab1aac`): with ten or five round each corner, and five at one end of every edge, every orbit is finite.
+- **`five_closes`, `six_open`, `sign_law`**: the two as one statement, `Closes n`, true at five where `groupArea 2 3 5 < 0` and false at six where `groupArea 2 3 6 = 0`. **`group_five_finite`**: two elements of any group with `R⁵ = S² = (RS)³ = 1` generate a finite group; the tree had one, `PSL₂(𝔽₅)`. `group_six_infinite`.
+
+**Cited, not built here.** `HadwigerNelson`: OpenAI's `Erdos508.HadwigerNelsonProblem` (2026-12-09, Lean v4.34.1, 610 modules in `OAI/Geometry/PlaneColoring` and generated certificates). From it `six_fail` and `all_seven_used`. Its wheel case ends in `finite_orbit`; the way from a six-colouring to its hypotheses (the skeleton, the voices) is theirs and is not here.
+
+**Triviality.** The seven-colouring is Isbell's, and the upper half is in OpenAI's Lean too (`a + 3b` modulo 7). New here is the Fano plane at the corners, joined to the octonions' lines.
+
+**Not here.** The lower half from the tree's own theorems. Their second case, six colours with no cell of five different neighbours, is a winding argument that nothing in the tree replaces.
+
 ## 876. The number of twin prime pairs of degree 4 over `𝔽_q[t]`, `q ≡ 1 (mod 4)`: `DegreeFourCount` is a theorem, 2027-01-01
 
 Tom: "Close it".
