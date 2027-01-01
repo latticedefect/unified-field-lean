@@ -18474,3 +18474,13 @@ Tom, 2026-12-31: "do the coupling of two tops", "why as a reading?", "okay well 
 **What it teaches.** The controlled half-turn comes out of mechanics: coupling two tops spin to spin along one axis makes each turn at a rate set by the other, and after a quarter period the second top is half-turned exactly when the first top's spin is reversed. The operator of that coupling, `e^{βJ Z ⊗ Z}`, is at real `β` Lee–Yang's two-spin Ising model, with its zeros on the circle, and at imaginary `β` the entangling gate that costs one wire. Heat and the gate are one operator at real and complex time.
 
 **Not here.** Tops with unequal moments, where the free flip (`half_period`) runs with the coupling. The quantisation of the classical coupling (the quantum gate is stated alongside, not derived from it). Lee–Yang for more than two coupled tops (the tree's `leeYang_circle` holds for every `n`; here only `n = 2` is written as the coupling's operator).
+
+## 725. The leg at `∞` is the scaling flow; the product formula keeps the seat in place, 2026-12-31
+
+Tom, 2026-12-31: "keep chasing arakelov".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Arakelov.lean` (`RH.MeetIntegers.ArakelovTime`), standard axioms, no hypothesis.
+
+**Used by name.** `RH.CdBalance.InfModification`, `scaleLattice`, `covolume_scaleLattice`, `degChangeInf`, `BalancedInf`, `balancedInf_iff` (Dec14/CdBalance); `RH.AbsoluteShtuka.LegModification.up`, `degChange`; `seat`, `seat_eq`, `common`, `log_covolume_common` (Map).
+
+**The argument.** `seat_scale`: scaling a lattice by `s` moves its seat by the time `n log |s|`, so the leg at `∞` is the flow. `seat_inf`: the seat of `√c·L'` is the seat of `L` moved by `−degChangeInf`, on every loop. `balancedInf_seat`: balanced with `∞` (the product formula), the seat stays in place. The finite legs' turns are undone at `∞`. This widens `balanced_seat` (scale 1) to every scale.

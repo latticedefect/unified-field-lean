@@ -31,6 +31,15 @@ And for lattices, whose Arakelov degree is `−log covol` (the degree of `L ⊂ 
 * **`rung_degree`**: the tree's shtuka with legs at the loops `V` (`rungAll`) lowers the Arakelov degree by `Σ_{v ∈ V} ℓ(v)`, the total
   length of its loops: each leg lowers it by the degree `log p` of its prime, one turn.
 
+And the leg at `∞`. The tree's shtuka with `∞` as a leg (`RH.CdBalance.InfModification`) scales the form on `L'` by `c > 0`, which
+multiplies its covolume by `c^{n/2}`. Its change of degree with `∞` as a leg is `degChangeInf = log [L' : M] − log [L : M] − (n/2) log c`.
+
+* **`seat_scale`**: scaling a lattice by `s` moves its seat by the time `n log |s|` on every loop. The leg at `∞` *is* the scaling flow.
+* **`seat_inf`**: the seat of `√c·L'` is the seat of `L` moved by the time `−degChangeInf`. **The change of Arakelov degree, with `∞` as a
+  leg, is minus the time the seat is moved**, on every loop at once.
+* **`balancedInf_seat`**: so a modification balanced with `∞` (`BalancedInf`, the product formula) leaves the seat where it was: the
+  turns of the finite legs are undone by the flow at `∞`.
+
 **Triviality check.** `renormalized_moves` says the degree is *not* a function on the point; `degree_mod_period` says it is one modulo
 `log p` and no finer, which needs `closed_iff`'s period, not only the chain.
 -/
@@ -41,7 +50,7 @@ noncomputable section
 
 namespace RH.MeetIntegers.ArakelovTime
 
-open Filter Topology RH.MeetIntegers RH.MeetIntegers.OrbitSystem RH.JacobianSpecZ RH.RiemannRochAttack RH.EveryLeg
+open Filter Topology RH.MeetIntegers RH.MeetIntegers.OrbitSystem RH.JacobianSpecZ RH.RiemannRochAttack RH.EveryLeg RH.CdBalance
 
 /-- **The renormalised degree is a function of the point modulo `log p`.** Two positive representatives of one point `cℤ[1/p]` of the
 scaling flow differ in `log` by a whole multiple of `log p`. -/
@@ -93,5 +102,49 @@ Arakelov degree that of `L` less the total length of the loops, `Σ_{v ∈ V} �
 theorem rung_degree (O : OrbitSystem) (V : Finset O.Orbit) (k : ℕ) :
     arDeg (common (rungAll k (O.legs V) (O.legs_prime V))) = arDeg (rungAll k (O.legs V) (O.legs_prime V)).Lz - ∑ v ∈ V, O.len v := by
   rw [arDeg, arDeg, log_covolume_common, degree_eq_length]; ring
+
+section
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- **The leg at `∞` is the flow.** Scaling `L` by `s ≠ 0` moves its seat on the loop of `p` by the time `n log |s|`. -/
+theorem seat_scale {p : ℕ} (hp : p.Prime) (L : Submodule ℤ (ι → ℝ)) [DiscreteTopology L] [IsZLattice ℝ L] {s : ℝ} (hs : s ≠ 0) :
+    seat p hp (scaleLattice L s hs) = flow (Fintype.card ι * Real.log |s|) (seat p hp L) := by
+  have h0 : ZLattice.covolume L ≠ 0 := ZLattice.covolume_ne_zero L _
+  rw [seat_eq, seat_eq, ← flow_add, covolume_scaleLattice L s hs,
+    Real.log_mul (pow_ne_zero _ (abs_ne_zero.2 hs)) h0, Real.log_pow]
+
+variable (E : InfModification ι)
+
+theorem up_eq_relIndex : (common E).toAddSubgroup.relIndex E.L'z.toAddSubgroup = E.up := by
+  show (E.Lz.toAddSubgroup ⊓ E.L'z.toAddSubgroup).relIndex E.L'z.toAddSubgroup = E.up
+  rw [RH.AbsoluteShtuka.LegModification.up, E.L_eq, E.L'_eq]
+
+theorem up_pos : (0 : ℝ) < E.up := by exact_mod_cast Nat.pos_of_ne_zero E.up_ne_zero
+
+theorem covolume_common' : ZLattice.covolume (common E) = E.up * ZLattice.covolume E.L'z := by
+  have h := ZLattice.covolume_div_covolume_eq_relIndex (common E) E.L'z inf_le_right
+  have h0 : ZLattice.covolume E.L'z ≠ 0 := ZLattice.covolume_ne_zero _ _
+  rw [up_eq_relIndex, div_eq_iff h0] at h
+  exact h
+
+/-- **The degree with `∞` as a leg is minus the time of the seat.** On every loop, the seat of `√c·L'` is the seat of `L` moved by
+`−degChangeInf`. -/
+theorem seat_inf {p : ℕ} (hp : p.Prime) :
+    seat p hp (scaleLattice E.L'z (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne') =
+      flow (-degChangeInf E.toLegModification (Fintype.card ι) E.scale) (seat p hp E.Lz) := by
+  have hs := (Real.sqrt_pos.mpr E.scale_pos).ne'
+  have h1 : Real.log (ZLattice.covolume E.L'z) = Real.log (ZLattice.covolume (common E)) - Real.log E.up := by
+    rw [covolume_common', Real.log_mul (up_pos E).ne' (ZLattice.covolume_ne_zero _ _)]; ring
+  rw [seat_scale hp E.L'z hs, seat_eq, seat_eq, ← flow_add, ← flow_add, abs_of_pos (Real.sqrt_pos.mpr E.scale_pos),
+    Real.log_sqrt E.scale_pos.le, h1, log_covolume_common, degChangeInf, RH.AbsoluteShtuka.LegModification.degChange]
+  congr 1; ring
+
+/-- **The product formula leaves the seat in place.** A modification balanced with `∞` as a leg has the seat of `√c·L'` equal to the
+seat of `L` on every loop: the finite legs' turns are undone by the flow at `∞`. -/
+theorem balancedInf_seat (h : E.BalancedInf) {p : ℕ} (hp : p.Prime) :
+    seat p hp (scaleLattice E.L'z (Real.sqrt E.scale) (Real.sqrt_pos.mpr E.scale_pos).ne') = seat p hp E.Lz := by
+  rw [seat_inf, (E.balancedInf_iff).1 h, neg_zero, flow_zero]
+
+end
 
 end RH.MeetIntegers.ArakelovTime

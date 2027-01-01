@@ -260,6 +260,12 @@ gln's world is Arakelov geometry done with lattices, and the tree already has tw
   - `seat_degree`: the seat of `L` on the loop of `p`, `covol(L) ℤ[1/p]`, has renormalised degree `arDeg L` modulo `log p`.
   - `rung_degree`: the tree's shtuka with legs at the loops `V` has `arDeg (L ∩ L') = arDeg L − Σ_{v ∈ V} ℓ(v)`.
   So the map from lattices to the loops keeps the Arakelov degree, and a leg at `p` lowers it by `log p`, the degree of `p`.
+- **The leg at `∞` is the scaling flow, and the product formula keeps the seat in place** (same file). The tree's shtuka with `∞` as a leg (`RH.CdBalance.InfModification`) scales the form on `L'` by `c`, and `degChangeInf = log [L' : M] − log [L : M] − (n/2) log c`.
+  - `seat_scale`: scaling a lattice by `s` moves its seat by the time `n log |s|`.
+  - `seat_inf`: the seat of `√c·L'` is the seat of `L` moved by the time `−degChangeInf`, on every loop at once. The change of Arakelov degree with `∞` as a leg is minus the time the seat moves.
+  - `balancedInf_seat`: a modification balanced with `∞`, which is the product formula, leaves the seat where it was. The finite legs' turns are undone by the flow at `∞`. This widens `balanced_seat`, which needed `c = 1`, to every scale.
+
+  Connes's scaling action belongs to the archimedean place. Here that is a theorem about the tree's own shtuka.
 - **gln's degrees are the Arakelov theory of hermitian bundles** (`Degrees`, line 10603):
   - `deg D X = vol D X − ht X`;
   - `vol_add`: twisting by `E` adds `rk · deg E`;
