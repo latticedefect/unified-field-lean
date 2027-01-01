@@ -12,8 +12,7 @@ States follow a solution `w` of the field equations (`Fw`: the smeared fields te
 * **`Fw.ripple_between`**: if it has limits `A` at `s` and `B` at `t ≥ s`, then `e^(−2(t − s)) A ≤ B ≤ A`. Light, `e^(−(t − s)) A`, is the geometric mean of the two ends.
 * **`Fw.no_ripple_iff`**: so states without ripples at one time have none at any time, earlier or later. `Fw.later` is the half for later times.
 
-**Not here: the rate of light itself.** It needs as much motion as bonds in the ripples, in the mean over the time. For states of bounded energy that is not to be expected: a part of the state of vanishing weight can carry a finite energy far from `w`, all of it motion, and no field sees it. So a condition that the energy stays near `w` has to enter
-(for instance `H` of bounded norm on the states), and then the virial law of the field `z − w(t, θ_j)`, which is not the field of a motion of the half plane.
+**The rate of light itself is in `Light.lean`** (`Fw.ripple_light`), for states from which no energy escapes. It needs as much motion as bonds in the ripples, in the mean over the time. For states of bounded energy alone that is not to be expected: a part of the state of vanishing weight can carry a finite energy far from `w`, all of it motion, and no field sees it.
 -/
 
 set_option autoImplicit false

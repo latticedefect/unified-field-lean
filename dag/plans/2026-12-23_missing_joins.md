@@ -18950,3 +18950,17 @@ clause: for `ℓ ∤ N` an automorphism of the roof `κ(j, j_ℓ)` exchanging th
 
 **Not here.** `f` by class numbers, `f = ν(ℓ)·[(−ℓ/p) = −1]` (Sage-checked, join 740); the new modes as the newforms of level `ℓp`
 (the forms-to-Brandt direction of Jacquet–Langlands).
+
+## 755. The ripples of the quantum lattice lose their energy as light does, 2026-12-31
+
+Tom: "Prove the rate", and before it "the geometry might force it". Files `Dec31/ExactRipple/{Radial, Virial, Light}.lean`, `RH.GravityLaw.EinsteinLimit`. It closes the rate left open in 735.
+
+**What was there**, used by name: `XF`, `XF_bonds`, `XF_kinetic`, `XF_norm_le`, `kin_off`, `integral_kin_one`, `bond_all`, `steps_near`, `Snap.far_energy`, `Slow`, `exists_slow`, `bonds_lower`, `field_term`, `errQ_bounds`, `Fw.current`, `diagonal_nat` (`EinsteinLimit`); `gowdy_first_law` (`RootIILimit`); `exE`, `Fw.rates` (735).
+
+**Joined.** The states follow a solution `w` (`Fw`), and **no energy escapes** at the first time (`Tight`: up to any `δ` of the energy the state is a function of the core on which the Hamiltonian is bounded as `ħ → 0`; `tight_of_bounded`). **`Fw.ripple_light`**: `e^t exE(t) − e^σ exE(σ) → 0`. **`Fw.ripple_light_limit`**: if the energy of the ripples tends to `A` at `σ`, it tends to `e^(−(t − σ)) A` at every later time. On the way: `vtc_split`, the vertical field is a combination of two fields of motions with other cut-offs, so the tree's operators cover it; **`virial_law`**: the current of the field `z − w(t, θ_j)` is small, and its derivative is twice the motion less twice the bonds, each less its part in `w`; `Slow.energy_law`.
+
+**What it teaches.** `forced_le` holds for the interacting quantum lattice on the curved table. The points are near the path, so the current that points away from it is small, so motion and bonds of the ripples are equal in the mean over the time; the first law takes twice the bonds; so the energy falls at its own size. Neither the curvature of the table nor the length of the ripples enters the rate.
+
+**Triviality.** For states without ripples both sides are zero (`Fw.no_ripple_iff`). The content is for `A > 0`.
+
+**Not here.** That there are states with `A > 0` that satisfy the condition: not shown in Lean. That the rate fails without the condition: an argument on paper only. The energy at each place. A fixed `ħ`.
