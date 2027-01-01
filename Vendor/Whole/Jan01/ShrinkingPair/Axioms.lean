@@ -4,6 +4,9 @@ import Vendor.Whole.Jan01.ShrinkingPair.Einstein
 import Vendor.Whole.Jan01.ShrinkingPair.VacuumPush
 import Vendor.Whole.Jan01.ShrinkingPair.Halting
 import Vendor.Whole.Jan01.ShrinkingPair.LightLimit
+import Vendor.Whole.Jan01.ShrinkingPair.FlightWaves
+import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
+import Vendor.Whole.Jan01.ShrinkingPair.Ring
 import OAI.PortShim2
 import OAI.LinearAlgebra.SpectralBooks.Increment
 
@@ -41,3 +44,32 @@ Also the test that OpenAI's Newtonian modules can be imported beside the rest of
 #print axioms RH.ShrinkingPair.LightLimit.flight_iff_no_limit
 #print axioms RH.ShrinkingPair.LightLimit.slower_than_light
 #print axioms RH.ShrinkingPair.LightLimit.starts_with_limit
+#print axioms RH.ShrinkingPair.FlightWaves.first_silent
+#print axioms RH.ShrinkingPair.FlightWaves.trace_is_energy
+#print axioms RH.ShrinkingPair.FlightWaves.source_diverges
+#print axioms RH.ShrinkingPair.FlightWaves.six_bodies_source
+#print axioms RH.ShrinkingPair.FlightWaves.strain_is_the_well
+#print axioms RH.ShrinkingPair.FlightWaves.face_on_speeds
+#print axioms RH.ShrinkingPair.FlightWaves.strain_capped
+#print axioms RH.ShrinkingPair.FlightWaves.strain_outside_horizon
+#print axioms RH.ShrinkingPair.LimitEnds.longest
+#print axioms RH.ShrinkingPair.LimitEnds.limit_every_start
+#print axioms RH.ShrinkingPair.LimitEnds.limit_ends_iff
+#print axioms RH.ShrinkingPair.LimitEnds.limit_lasts
+#print axioms RH.ShrinkingPair.SideBySide.empty_iff_holomorphic
+#print axioms RH.ShrinkingPair.SideBySide.bodies_force
+#print axioms RH.ShrinkingPair.SideBySide.bodies_empty
+#print axioms RH.ShrinkingPair.SideBySide.push
+#print axioms RH.ShrinkingPair.SideBySide.push_zero_iff
+#print axioms RH.ShrinkingPair.SideBySide.side_by_side
+#print axioms RH.ShrinkingPair.Holonomy.holonomy
+#print axioms RH.ShrinkingPair.Holonomy.loop_reads_energy
+#print axioms RH.ShrinkingPair.Holonomy.strain_is_holonomy
+#print axioms RH.ShrinkingPair.Holonomy.pair_turns
+#print axioms RH.ShrinkingPair.Holonomy.ring_turn
+#print axioms RH.ShrinkingPair.Holonomy.ring_silent
+#print axioms RH.ShrinkingPair.Holonomy.dark_inside
+#print axioms RH.ShrinkingPair.Holonomy.dark_count
+#print axioms RH.ShrinkingPair.Holonomy.rest_iff_dark
+#print axioms RH.ShrinkingPair.Ring.ring_moves
+#print axioms RH.ShrinkingPair.Ring.silent_ring

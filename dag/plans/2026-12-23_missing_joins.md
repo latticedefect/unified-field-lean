@@ -22177,3 +22177,23 @@ folders, `PairWaves` and `ShrinkingPair`, hold uncommitted work of another sessi
 **What it teaches.** At a prime power the one statement and the Riemann hypothesis are one condition read two ways: a state is in the band
 `l² ≤ 4q` exactly when its local factor has its zeros on the line. Every curve over `ℚ` satisfies it at every prime, as the supersingular
 networks do at every level (`RH.SpectralShtuka.brandt_local_rh`); for `Δ` at every prime it is Deligne's bound.
+
+## 874. Several bodies in Einstein's exact equations: empty space exactly where the force is holomorphic; its holonomy is the energy, what cancels, and the gravitational wave, 2027-01-01
+
+Tom: "so why don't you look don't serach narrowly for a solution", "the wave interfence we have that directed from the body and it holomoprhic holomony". `Vendor/Whole/Jan01/ShrinkingPair/{SideBySide, Holonomy, Ring}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 846 had said that nothing in the tree is about several bodies in general relativity.
+
+**What was there.** The Kerr–Schild form, in which Einstein's equations are linear, used for one hole at a time (`RH.GravityLaw.MyersPerryVacuum.ricci_ks_eq_zero`, 24 December); each hole as the residue of one holomorphic function, along its own light (`RH.DiracTwistor.hole_only_middle`, `hole_strength`, 26 December); the waves of two bodies and what cancels in them (`RH.PairWaves`, join 870). Looked for and not found, under any name: an exact field of two or more bodies.
+
+**Proved, no hypothesis.**
+- **`empty_iff_holomorphic`**: for a field `H = Φ(t − z, x + iy)` along one direction of light the whole Ricci tensor is `−½ ΔΦ k k` (`ricci_const`, `ricci_beam`), so the space is empty exactly where the force `∂_x Φ − i ∂_y Φ` is a holomorphic function of `x + iy`.
+- **`bodies_empty`**, `bodies_force`: any number of bodies side by side at the speed of light, each with an energy of any shape in time, is an exact solution everywhere off them, with the force `−8 Σ μ_j/(ζ − a_j)`. The waves of the bodies add, exactly.
+- **`push`**, `push_zero_iff`, `clock_constant`: who falls in it is pushed across by half the force times the square of the speed against the light; who goes with the light feels nothing. **`side_by_side`**: so each body falls freely in the field of the others and keeps its place for ever.
+- **`holonomy`**: `∮ ζⁿ Σ m_j/(ζ − a_j) dζ = 2πi Σ m_j a_jⁿ` over the bodies inside. **`loop_reads_energy`**: order `0` is the energy inside the loop. **`pair_turns`**: order `1` is `first_cancels`, order `2` is `second_adds`. **`strain_is_holonomy`**: for any number of bodies on any smooth paths both polarisations of `RH.PairWaves.sourceWave`, seen from above, are the second change of the order `2`, over the distance. This is the part of the source with its trace taken out, which `FlightWaves` had left open.
+- `dark_inside`, `dark_count`, `dark_two`, **`rest_iff_dark`**: the places where the force is zero lie inside the hull of the bodies, at most `N − 1` of them, and a body at rest beside steady beams stays at rest exactly there.
+- **`ring_turn`**, **`silent_ring`**: in a ring of `N` equal bodies the orders `1` to `N − 1` cancel and the order `N` turns `N` times as fast as the ring. The ring is a motion under Newton's pull that lasts for ever (`ring_moves`), and from three bodies on it sends no quadrupole wave in any direction.
+
+**What it teaches.** The energy, the cancelling at the orbit's rate and the wave at twice the rate are the orders `0`, `1`, `2` of one holonomy of one holomorphic function.
+
+**Triviality.** One such beam is Bonnor's, one such point Aichelburg and Sexl's, and that they add is known. `holonomy` is Cauchy's formula. The ring is Maxwell's. New in the tree: the "only if" of `empty_iff_holomorphic`, and that the three facts of join 870 are one integral.
+
+**Not here.** Bodies slower than light, or going different ways: there the equations are not linear, and no exact field of two is in the tree. For slow bodies the holomorphic function is that of their places seen from above, not of their field. The quadrupole formula is put in, as in join 870. Nothing joins this to the interference of the primes (`RH.InterferenceStitch`).

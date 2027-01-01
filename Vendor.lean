@@ -17390,6 +17390,11 @@ import Vendor.Whole.Jan01.DegreeFour.Count
 import Vendor.Whole.Jan01.ShrinkingPair.VacuumPush
 import Vendor.Whole.Jan01.ShrinkingPair.Halting
 import Vendor.Whole.Jan01.ShrinkingPair.LightLimit
+import Vendor.Whole.Jan01.ShrinkingPair.FlightWaves
+import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
+import Vendor.Whole.Jan01.ShrinkingPair.SideBySide
+import Vendor.Whole.Jan01.ShrinkingPair.Holonomy
+import Vendor.Whole.Jan01.ShrinkingPair.Ring
 import Vendor.Whole.Jan01.PairWaves.Source
 import Vendor.Whole.Jan01.PairWaves.Interference
 import Vendor.Whole.Jan01.PairWaves.Fringes

@@ -22,6 +22,8 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 8c. **[done] The vacuum's push.** `kepler_exact`, `rest_iff`, `light_circles`, `balance_in_the_open` in the exact hole with `Λ`; `kepler_push`, `push_needs_the_pair` for the bodies (`VacuumPush.lean`).
 8d. **[done] The chance to last is a halting probability.** OpenAI's last module of Paper IV, compiled with no repair (`Halting.gaussian_halting_probability`). Joined to Mathlib's halting problem: the chance is not computable and not a fraction, and for two or more bodies it is computable exactly up to five (`survival_not_computable`, `survival_irrational`, `computable_iff_five`). With positive chance the time of the flight cannot be worked out even from the exact start (`end_not_computable_from_start`).
 8e. **[done] A speed limit ends the flight.** `LightLimit.lean`: special relativity's velocity from momentum, no force gets anybody to infinity in a finite time (`no_force_gets_to_infinity`), and with Newton's force the flight exists exactly when there is no limit (`flight_iff_no_limit`).
+8f. **[done] The waves of the flight.** `FlightWaves.lean`, with join 870: no first-order wave for any number of bodies (`first_silent`), a source at the second order whose trace passes every bound (`source_diverges`), and a Kepler pair's strain as the depth of the well, capped by a speed limit (`strain_is_the_well`, `strain_capped`).
+8g. **[done] Several bodies in Einstein's exact equations.** `SideBySide.lean`, `Holonomy.lean`, `Ring.lean` (join 874).
 
 ## B. Left, in the order to do it
 
@@ -33,7 +35,9 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 14. **[new] The virial identity for the other systems.** `(Σ m|q|²)'' = K + U + 3E` gave item 5 in one page. Gowdy's fields and the billiard have a second moment too. To look at before the walls.
 15. **[leave]** Symplectic maps by three bodies (II), the one result file of the family that is not in the tree. True, and no use seen here.
 16. **[new] Deciding one given start.** Item 8d has the chance over all starts, and the time of the flight from one start. Whether a program can decide, from six given starts, if those six last was not looked for in Paper IV.
-17. **[new] With a speed limit, every motion lasts for ever or ends in a collision.** The third ending of `every_start` is gone (`no_flight_below_light`), and the limits exist (`has_limit`). Missing: `extends_past` for the field with the limit, by the same proof.
+17. **[done] With a speed limit, every motion lasts for ever or ends in a collision.** `LimitEnds.lean`: `limit_every_start`, `limit_ends_iff`, with the longest motion for any smooth law (`longest`).
+18. **[done in part] What a detector feels.** `Holonomy.strain_is_holonomy` (join 874): for any number of bodies both polarisations seen from above are the second change of `Σ m (x + iy)²`, a contour integral of their force. Left: whether that part passes every bound in the flight, as the trace does (`source_diverges`).
+19. **[new] An exact field of two slow bodies.** The linear form of Einstein's equations (`ksMetric`) needs one direction of light for the whole space; two slow bodies have two. Not found in the tree: Majumdar and Papapetrou's charged holes at rest, where the charge holds them apart, would be the next case, and needs Einstein's equations with light as source (`RH.GaugeUniverse`, Root II with light).
 
 ## C. What it teaches
 
