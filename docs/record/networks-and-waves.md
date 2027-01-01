@@ -307,6 +307,8 @@ Open: that the number field is the classical Hecke field of a newform; an operat
 
 ## The network at 167 and the forms of level 167: one list of tones, at every prime
 
+In full, with every Lean name: [Jacquet–Langlands on the network](jacquet-langlands.md).
+
 At every prime level each tone of the network is a tone of the forms (`RH.Physics.brandt_hecke_exact_every_level`). At 167 the two lists are equal, and matched once for all primes (`Vendor/Whole/Dec31/JL167/`, joins 705 and 715, no
 hypothesis). The step at 2 has fourteen different tones on the patterns other than the even one, and so has `T₂` on `S₂(Γ₀(167))` (`jl167_charpoly`). A relation of `T_q + k T₂` on the forms holds for the same mixture of steps
 (`brandt_kill_pair`), so `c_q(r) + k r` is a number of the forms for every whole `k` (`brandt_pair_eigen`). Two lines with different slopes meet once, so for all but finitely many `k` only the right partner fits: `c_q(r) = d_q(r)`
@@ -315,6 +317,8 @@ hypothesis). The step at 2 has fourteen different tones on the patterns other th
 Not here: the same with multiplicities at other levels, where the step at 2 may have a tone twice. [The page](https://latticedefect.github.io/unified-field-lean/jl167.html) sets the network's numbers against PARI's forms at the 25 primes below 100.
 
 ## The forms of level 334 are the modes of the network's edges
+
+The whole line of work, from the bridge at 167 to `W_ℓ` at every pair of primes, is on [its own page](jacquet-langlands.md).
 
 Thesis chapter 5, item 236: the Brandt module of the Eichler order of level 2 at 167 has dimension `42 = 1 + 28 + 13`, with the
 operator at 2 equal to `±1` on the thirteen new forms with multiplicities `(6, 7)` (joins 724 and 731, 2026-12-31; Lean in `Vendor/Whole/Dec31/EdgeModes/`).
