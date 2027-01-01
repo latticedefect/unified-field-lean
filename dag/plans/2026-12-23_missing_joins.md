@@ -20674,3 +20674,15 @@ Continues join 853. **Lean.** `Vendor/Whole/Jan01/OneTheory/DeltaRoot.lean`, `RH
 **What it teaches.** Curves (weight 2) and `Δ` (weight 12) sit in the one statement the same way: the vacuum is the Eisenstein series, the state is
 the Frobenius, the band is `SU(2)`, and the edge is never reached because an odd power of a prime is not a square. `RH.MatterFlip.matter_never_rests`
 was this strictness read as an energy.
+
+## 856. On an `SU(3)` link the quark is the slowest colour at every coupling, 2027-01-01
+
+Tom: "is intersting", "Yes, in Lean". `Vendor/Whole/Jan01/QuarkFirst/{Walk, Averages, Steps, Scalar, ClassTrace, QuarkFirst, EveryCoupling}.lean`, `RH.QuarkFirst`, 115 theorems, standard axioms, no hypothesis beyond `β ≥ 0`. `RH.ColourOrbits.one_quark` had it for `β ≤ 1/2`, every `N ≥ 3`; `RH.PrimeOrbits.one_su2` is `SU(2)` at every coupling.
+
+**Proved.** `one_quark_su3`: on functions of mean zero one link step contracts by `quarkLink 3 β = ⟨Re tr U/3⟩`, every `β ≥ 0`; the quark attains it (`letter_quark`). `quarkLink_mem`: that number is in `[0, 1)`. `first_orbit_su3`: on every slice of side `L ≥ 4` a gauge invariant state of mean zero falls by at least `quarkLink⁴` a step of the links, and one plaquette by exactly that. `excited_le_su3`: with the plaquettes in, every state above the vacuum is at most `Λ quarkLink⁴`.
+
+**Why.** The mean of the colour `(p, q)` under Wilson's weight is a positive sum over the steps of a walk on the colours with six neighbours (`trace_step`, from the derivatives of Haar measure, unitarity and `det = 1`). One step of the walk, lazy enough, keeps a function that decreases in `p` and in `q` decreasing (`anti_st`), and the walk starts at the empty colour (`walk_le_quark`). A class function on `SU(3)` depends only on the trace (`conj_of_trace`), so one with no colour is zero (`zero_of_L`, Stone and Weierstrass), and an eigenfunction above the quark's value has no colour (`eigen_zero`).
+
+**Used by name.** `one_iff`, `one_floor`, `letter_quark`, `letter_class`, `integral_cv`, `excited_le` (`RH.ColourOrbits`); `orbit_floor`, `plaq_loop` (`RH.PrimeOrbits`); `exists_eigenbasis`, `exists_continuous_eigen`, `kerOp_compact` (`RH.TransferOperator`); `exp_rem` (`RH.FixedNetwork`).
+
+**What it is not.** The gap at weak coupling. `Λ` is the value of the empty slice, and at weak coupling the vacuum itself lies below `Λ quarkLink⁴` (numerics, one plaquette: from `β` between 5 and 6). What is owed is a contraction measured from the vacuum (`RH.ColourOrbits.ratio_of_orbits`). `SU(N)`, `N ≥ 4`, above `β = 1/2` is not here.

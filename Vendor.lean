@@ -16966,6 +16966,13 @@ import Vendor.Whole.Jan01.FixedNetwork.Truncate
 import Vendor.Whole.Jan01.FixedNetwork.Loops
 import Vendor.Whole.Jan01.FixedNetwork.Torus
 import Vendor.Whole.Jan01.FixedNetwork.NoFixedNetwork
+import Vendor.Whole.Jan01.QuarkFirst.Walk
+import Vendor.Whole.Jan01.QuarkFirst.Averages
+import Vendor.Whole.Jan01.QuarkFirst.Steps
+import Vendor.Whole.Jan01.QuarkFirst.Scalar
+import Vendor.Whole.Jan01.QuarkFirst.ClassTrace
+import Vendor.Whole.Jan01.QuarkFirst.QuarkFirst
+import Vendor.Whole.Jan01.QuarkFirst.EveryCoupling
 import Vendor.Whole.Jan01.FourColours.Frame
 import Vendor.Whole.Jan01.FourColours.Legs
 import Vendor.Whole.Jan01.FourColours.FamilyShape

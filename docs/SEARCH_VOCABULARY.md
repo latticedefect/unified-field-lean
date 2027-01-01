@@ -388,8 +388,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @glueball: Glueball mass; strong-coupling expansion
 - plain: the lightest lump of pure force: four links round one square
-- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links`
-- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits
+- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3`
+- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits, Jan01/QuarkFirst
 
 ### @instanton: Fractional instantons; self-dual fields; topological charge ½
 - plain: a clog in the flux that will not drain; its price tends to π²
