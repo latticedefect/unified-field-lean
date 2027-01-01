@@ -249,8 +249,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @nbody: Newtonian N-body problem; non-collision singularities; Painlevé's conjecture; Simon's problem BS1
 - plain: whether stars that only pull on each other can fly apart in finite time
-- names: `BS1A` `BS1B` `not_bs1A` `bs1B` `bs1A_to_five` `HasGlobalSolution` `PositiveVolumeEscape` `AlmostEverywhereComplete` `N-body` `Painlev` `FliesOff` `pair_closes` `floor_stops_it` `every_start` `energy_conserved` `virial` `any_lifetime` `leaves_newton` `quantum_floor` `bs1A_through_five` `six_fly_off` `simon_is_false` `painleve` `lasts_iff` `semiclassical_escape` `six_entangle` (also: Newtonian gravity, three-body problem, binary, Kepler's similarity, Lagrange–Jacobi identity, von Zeipel, escape in finite time, hydrogen's lowest level)
-- where: Jan01/ShrinkingPair, Dec31/SixBodies, Dec25/ColeyProblems, Ports/OpenaiErh/OAI/MathematicalPhysics/NewtonianGravity
+- names: `BS1A` `BS1B` `not_bs1A` `bs1B` `bs1A_to_five` `HasGlobalSolution` `PositiveVolumeEscape` `AlmostEverywhereComplete` `N-body` `Painlev` `FliesOff` `pair_closes` `floor_stops_it` `every_start` `energy_conserved` `virial` `any_lifetime` `leaves_newton` `einstein_gives_the_pull` `pull_is_gradient` `kepler_third` `inverse_square_law` `newton_acceleration` `pointMass` `quantum_floor` `bs1A_through_five` `six_fly_off` `simon_is_false` `painleve` `lasts_iff` `semiclassical_escape` `six_entangle` (also: Newton's law, inverse-square law, Kepler's third law, orbits, Poisson's equation, Newtonian gravity, three-body problem, binary, Kepler's similarity, Lagrange–Jacobi identity, von Zeipel, escape in finite time, hydrogen's lowest level)
+- where: Jan01/ShrinkingPair, Dec24/GravityLaw (`Linearised/Newton.lean`), Dec31/ThesisCh4 (`kepler_4`, `kepler_9`), Dec31/SixBodies, Dec25/ColeyProblems, Ports/OpenaiErh/OAI/MathematicalPhysics/NewtonianGravity
 
 ### @penroseprocess: Penrose process; superradiance; Christodoulou's irreducible mass
 - plain: how much of a hole's energy its spin lets you mine

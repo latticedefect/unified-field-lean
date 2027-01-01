@@ -17235,3 +17235,4 @@ import Vendor.Whole.Jan01.ShrinkingPair.EveryStart
 import Vendor.Whole.Jan01.ShrinkingPair.SixFly
 import Vendor.Whole.Jan01.ShrinkingPair.QuantumProved
 import Vendor.Whole.Jan01.ShrinkingPair.Axioms
+import Vendor.Whole.Jan01.ShrinkingPair.Einstein

@@ -20562,7 +20562,7 @@ On the way: `coeffs_zero` (uniqueness of `q`-expansions: a power series with `�
 
 ## 846. Six bodies, mined: the closest pair pays for the flight, any floor stops it, every motion ends in one of three ways, and OpenAI's whole proof is compiled here, 2027-01-01
 
-Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinitely far in less than a second), then "wire it all up and prove it". `Vendor/Whole/Jan01/ShrinkingPair/{Energy, EveryEnd, EveryStart, Horizon, Thresholds, Quantum, FiveBodies, SixFly, QuantumProved}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`. The theorem was named in join 680. The list, with what is left: `dag/plans/2027-01-01_six_bodies_mining.md`.
+Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinitely far in less than a second), then "wire it all up and prove it". `Vendor/Whole/Jan01/ShrinkingPair/{Energy, EveryEnd, EveryStart, Horizon, Thresholds, Quantum, FiveBodies, SixFly, QuantumProved, Einstein}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`. The theorem was named in join 680. The list, with what is left: `dag/plans/2027-01-01_six_bodies_mining.md`.
 
 **Proved, no hypothesis, any number of bodies of any positive masses.**
 - `energy_conserved`, `virial` (Lagrange–Jacobi), `rescale`, `any_lifetime`: one flight to infinity gives one in every time, so "less than a second" is Newton's similarity.
@@ -20577,6 +20577,8 @@ Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinit
 **The quantum pair, compiled here too.** `Quantum.semiclassical_escape` and `Quantum.six_entangle` (Paper V, 97 modules more), so `orders_agree_iff_five` (the limits `ħ → 0` and large detector commute exactly up to five bodies), `share_lost` and `no_product_again` have no hypothesis.
 
 **The port.** 1,425 modules from Lean 4.34.1 to ours. Nothing was weakened: the final statements are the ones copied word for word, and Lean checks the match. Most repairs are one rename; where a pushed-forward probability carries its measurability proof on our pin, the proof is supplied. `OAI.PortShim3` is not used: it clashes with `OAI.PortShim2`, which the ERH port reaches (`Axioms.lean` tests that both import together).
+
+**The force is the tree's own** (Tom: "we have the newtons power laws and stuff"; missed by the first search). `Einstein.lean`: the acceleration `RH.ColeyProblems.accel` of the N-body problem is minus the gradient of the sum of the tree's `pointMass` potentials (`pull_is_gradient`), that field solves Einstein's vacuum equations to first order between the bodies (`others_vacuum`), and a slow free fall in it has this acceleration (`einstein_gives_the_pull`, from `RH.GravityLaw.Linearised.newton_acceleration`, 24 December). `kepler_third`: two bodies circle each other for ever exactly when `Ω² r³ = m₀ + m₁`; thesis chapter 4's `kepler_4`, `kepler_9` are the circles at `4` and `9` (`kepler_four_nine`).
 
 **What it teaches.** The flight is paid for by two points that fall towards each other for ever. A horizon or `ħ` puts a floor under them, and the flight is gone.
 

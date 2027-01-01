@@ -18,6 +18,8 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 7. **[done] Why four, five, six.** One exponent, `3k − f = d(2N − 10 − d) + 4`: `1` for six bodies in space, `0` for five in the plane, `−5` for five in space (`margin`, `explosive_iff`, `outrun_iff`), and its sign decides (`count_decides_escape`).
 8. **[done] The quantum theorems, proved here.** `semiclassical_escape`, `six_entangle`, with `orders_agree_iff_five`, `share_lost`, `no_product_again`.
 
+8b. **[done] The force is the tree's own.** `einstein_gives_the_pull`, `others_vacuum`, `pull_is_gradient` (from `Dec24/GravityLaw/Linearised/Newton.lean`), `kepler_third`, `kepler_four_nine` (thesis chapter 4's `4³ = 8²`, `9³ = 27²`).
+
 ## B. Left, in the order to do it
 
 9. **[done] The six-body construction itself.** 1,328 modules with item 6, 34 MB of source, compiled on our pin the same day: `six_fly_off`, `five_outrun`, `simon_is_false`, `painleve`, `lasts_iff`, no hypothesis (`SixFly.lean`). The two quantum theorems as well, 97 more modules (`QuantumProved.lean`: `semiclassical_escape`, `six_entangle`).
