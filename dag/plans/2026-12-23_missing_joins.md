@@ -19490,3 +19490,124 @@ Tom, 2027-01-01: "Limit over all levels", "glued".
 - `joint_eigen_iff`: for any `χ₀` at any level, `u ↦ χ₀(res N₀ u) e^{ilt}` is a joint eigencharacter iff `L(χ₀, ½ + il) = 0`. `Ẑ^×` separates the characters (`res_surjective` at a common level, `MulChar.ext`), time separates the zeros, and no primitive characters are needed.
 
 **Not here.** Multiplicities (one coordinate per zero).
+
+## 786. Thesis chapter 11 (September text): the golden sector of `B₂(167)` carries the Bell algebra, the path integral's two traces, the Born square, 2027-01-01
+
+Tom, 2026-12-31: chapter 11 mined like chapters 4–10 ("join and not just build", "not by name, by related field concept"). Source `new-physics@df9e46f0c`, `thesis_final/11_qm_brandt_arithmetic/chapter.md` (committed 2026-09-25, before Astra's rewrite), read whole; not saved in the repo (writing `.git/info/exclude` was refused in this session, as for ch. 9 and 10). Work list `dag/plans/2027-01-01_thesis_ch11_lean_todo.md` (228 items: 113 proved here, 57 joined by name alone, 6 corrections). New: `Vendor/Whole/Jan01/ThesisCh11/{Paths, QM, Bell, Frames, Gaussian, Tables, Axioms}.lean`, 130 `#print axioms`, all standard, no `sorry`; every module under 6.2 GB.
+
+Searched first, and joined by name: the golden vectors and block `RH.Connect.BrandtGolden.{gold1, gold2, goldBlock, mass167}` with `brandt_on_golden_vendored`, ch. 4's `charpoly_eq`, `cpZ_factor`, `qbZ`, `eigenvalue_bound`, `gp_pos`, `gm_neg`, `coreIdx`, `Pcol`, `fricke_minus`, `Cascade.fricke_fixed`, the tree's `fccShell` (copied definition; `RH.Thesis.Framework.Substrate.fcc_tight_frame` is its `4I`), ch. 7's `Golden.golden_traces`, `automorphy`, ch. 10's `Ihara.bass_change`, `ramanujan_circle_167`, ch. 5's `BowenLanford.prime_orbits_*`, ch. 9's `massGap_eq`, Tom's `born_conservation` (ported with his proof).
+
+- **`Bell`**: the chapter's chain `B₂(167) → G → {Z_g, X_g} → P_Ω → 2√2` on the tree's matrix. `BR_eq_RA`, `golden_gram` (`RᵀR = 2I`); `golden_pauli` (`√5Z_g = 2A + I`, `√5X_g = J√5Z_g`, squares `5I`, anticommuting), `galois_exchange` (`X_gAX_g = −I − A`), `golden_pauli_basis`; `two_copy` in `ℚ²²⁵`; `coev_pairing` (`⟨ω|C⊗D|ω⟩ = tr CᵀD`), `residual_coev`, `vec_identity`, `commutant`; `pair_projector` (`P_Ω = (I + C_pair)/4 = ωωᵀ/2`), `pair_spectrum` (`3, −1, −1, −1`), `ward_square`, `sync_spectrum` (`0, 2, 2, 4`, kernel `ℚω`), `sync_family` (`0, 2β, 2α, 2(α + β)` for all `α, β`), `zero_mismatch`; `chsh_golden` (`E = 1/√2, 1/√2, 1/√2, −1/√2`, `S = 2√2`, the real expectation on `Ω = ω/√2`), `local_chsh`, `local_mixture`, `no_signalling`, `bell_circuit`.
+- **`Paths`**: `pencil_traces` (the Ihara histories `N_m = Tr s_m = 4, −10, 10, −2, 24, 68, 144, 158`), `chebyshev_traces` (`Tr p_m = 15, 4, 20, 18, 38, 60, 144, 264`), **`tailless_split`**: `A_{m+2} = s_{m+2} + p_m` in any ring, so the chapter's `Tr A_m = N_m + H[m = 2] + Tr p_{m−2}` double-counts at `m = 2` (`tailless_two`); `pencil_pi_two`, `out_degree_sum` (45), `det_one_sub` (`det(I − B) = 94 = (−2)·1·(−47)`), `factors_pos`, `change_of_variable`.
+- **`QM`**: `born_conservation`, `round_trip`, `born_exponent` (`2(1/√2)^α = 1 ⇒ α = 2`), `stochastic`, `not_symmetric`, `detailed_balance` (`wᵢBᵢⱼ = wⱼBⱼᵢ`), `stationary_total` (83), `gram_posSemidef`, `magic_angle`, `golden_odd_traces` (`tr A^k = (−1)^kL_k`), `lucas_values`, `lucas_gf_rec`, `round_trip_factor`, `golden_ihara_quartic`, `golden_factor_eq_one_iff`, `fib_square`, `lambda_gt_of_one_lt`, `line_dispersion`, `weight_norm_one_iff`, `krein_norm`, `occupation_sign`, `probe_is_self_loops`, `position_not_commute`.
+- **`Frames`**: `transverse_frame`, `delta_linear`, `frame_generates` (a tight frame generates both Ward channels), `s3_coupling` (`κI + η𝟏𝟏ᵀ`), `polar_factor`, `polar_columns`, `hexagon_frame`, `colour_laplacian`, `hexagon_energies`, `fcc_first_moment`, `fcc_transverse` (`∑(I − n̂n̂ᵀ) = 8I`), `cancellation`, `clifford_grades`.
+- **`Gaussian`**: `boundary_penalty` (`2|1⟩⟨1| + 3|2⟩⟨2| + |9⟩⟨9|`), `golden_protected`, `local_walks` (`σ₂(v) ∈ {3, 4, 5}`), `shifted_minpoly`, `golden_shifted`, `golden_covariance` (`→ 27/121`, listed open in §785), `fold_minpoly`, `cut_inverse`, `pin_inverse`, `cut_variance` (`1278781/279936`), `pin_variance` (`1538903/599887`).
+- **`Tables`**: `a2_box`, `a2_shells`, `frobenius_winding`, `level_residues`, `depth_three_routes`, `tower_entropy` (`N₋ = 2, 6, 5, 11`, with §785's `TimeMirror.sector_dims`), `profile_is_definition`, `gap_values`, `walk_budget`, `time_dilation`, `crystallographic`, `deficits`, `wick_cos_sq`, `pillar_three`, `gram_167`, `btz_phases`, `lipschitz_5808`, `hawking_rewrite`, `planck_extremal`, `weak_field_product`, `stelle_integers`, `orbit_dims`.
+
+Corrections: Fricke is `−1` on orbit-a (`fricke_minus`), not `+1` as §11.5.2's "Sage convention" says; the 4 non-rational cells are 2 conjugate pairs, not 4; `Tr A_m = N_m + Tr p_{m−2}`, without `H[m = 2]`; the Schwarzschild profile `g₀₀ = 1 − r_s/r` is its own definition; Tom's `tight_frame_is_4I` proves `4 = 4` and `bass_ihara_poles` is `by sage`, the statements are the tree's `fcc_tight_frame` and `ramanujan_circle_167`; the Bell value comes from the anticommuting golden pair, not from Deligne (as the chapter itself says).
+
+**What it teaches.** The chapter's quantum apparatus sits on one two-dimensional piece of `B₂(167)`: the golden plane `ker(B² + B − I)`. Its block `A` already contains a full `M₂`: `2A + I` squares to `5`, and conjugating by `J(2A + I)` swaps the two roots of `x² + x − 1`, so the Galois involution is an operator on the plane. Two copies glued by any positive two-channel mismatch have one ground ray, the coevaluation, and its correlations reach `2√2`; the Born square is the closed path `conj(U)·U`, and the probabilities it normalises are the Ward row sums. On the path-integral side there are two traces of one operator (`s_m` for Ihara's histories, `p_m` for the spectral action), and they differ by exactly the inverse pencil's coefficients. The α and mass readings of the chapter stay speculative and are marked so. LIVE_PROOF §§1–4 unchanged.
+
+Open: the unitary `e^{−iBt}` itself, Gleason, the physical tensor composition of cells and the prism transporter, the continuum gravity and `G_{μν} = 8πGT_{μν}`, the graviton amplitude, the Blacker–Hartnoll dictionary, the `ℓ = 3` Bell bound; the marginal Schur variance `31100/3267` and the edge-`(3,4)` control stay Sage.
+
+## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
+
+Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".
+
+**Lean.** `Vendor/Whole/Jan01/DeepCentre/` (`InputQuarter`, `CentreIntegral`, `CentreEuler`, `CentreMoments`, `CentreJoin`), `RH.DeepCentre`, standard
+axioms (`Axioms.lean`, 8 theorems).
+
+**Used by name.** `RH.CurveExplicit.ExplicitInput`, `explicitInput_curve`, `curveF`, `curveC`, `norm_curveC_le`, `curveVM_prime_pow`, `zero_density`,
+`good_height`, `disc_data` (Dec26); `RH.DensityFunctional.order_curveL_eq_finrank` (weakBSD: the order at the centre is the rank); `RH.DensityFabric.DeepRHCentre`,
+`centreProduct` (Dec28); DeepLine's `QuarterEdges` (`q_rect`, `q_right_edge`, `q_horizontal`, `q_left_edge`, `box_diff`), `perron_sharp`, `ZeroAtLine`,
+`CharJoin.primeSum_diff_tendsto`, `Moments`; `RH.PrimesInAP.recip_sq_bound`. Read and recorded, not used: OpenAI's `RampLaw` (`AnalyticInput`, proved,
+`Join/Part15.lean`; `cor:counts` of their paper: the triangular-weighted count has the rank as its `T²/2` coefficient, no exceptional set), `Radiance`,
+`RankinService`, `logDensity_pWeight`.
+
+- `explicitFormula_input`, `explicitFormula_curve`: for every `ExplicitInput` with `|a| ≤ 2Λ`, and so for every elliptic curve over `ℚ`,
+  `‖Σ_{n≤x} Λ_E(n)/√n + Σ_{|γ|≤T} m_ρ x^ρ/ρ‖ ≤ C (x log²x/T + x^{1/4} log²x)`; the central zero, of order the rank, among the `ρ`. The extension
+  `L(a, ·) = −g′/g` from `Re u > 3/2` to `Re u > 1` is the identity theorem; the contour stops at `Re u = ¼`, where the disc gives `g′/g`.
+- `deepRHCentre_exponent` (Goldfeld), no hypothesis: if `∏_{p≤x} N_p/p ~ C (log x)^r`, then `r` is the rank. Otherwise the boundary term
+  `S(x)/(√x log x)` would carry `(rank − r) log log x`; its averages over `[x, 2x]` tend to `0`.
+- `deepRHCentre_iff`: under `SymSquarePNT E` (named: `Σ_{√x<p≤x} (c_p² − 1)/p → 0`, the prime number theorem for `Sym² L(E, s)`), the product with
+  exponent the rank ⟺ `Σ_{n≤x} Λ_E(n)/√n = o(√x log x)`. The central zero gives exactly `rank · log log x` (`CentreIntegral.zI_centre`, as `ZeroAtLine`);
+  the prime squares past `√x` give `−½ log 2`, Conrad's `√2` (`CentreEuler.tail_tendsto`).
+- `curvePsiLittleO_of_subGaussian`, `deepRHCentre_of_subGaussian`: from the curve's sub-Gaussian moments, as join 730.
+
+**What it teaches.** The exponent in Birch and Swinnerton-Dyer's product is the order of the central zero for the same reason the Euler products vanish at a
+zero on the line (join 753): the zero's wave, integrated against the kernel it sits on, is `m log log x`. Goldfeld's theorem needs nothing more. The rest
+of the asymptotic is the same one condition as for characters, Conrad's, with the prime squares of the symmetric square supplying the constant.
+
+**Not here.** `SymSquarePNT` (the tree's Sato–Tate, `GLnSatoTate.Law`, copied from the accepted gln proof, would give it once joined to `E`'s Tate module);
+`CurveSubGaussian`; OpenAI's `Curve`/`HasOrder` wired to `curveC`.
+
+## 788. Squeezing a hole squeezes its information by the same factor; and what the points of space forget, 2027-01-01
+
+`Vendor/Whole/Jan01/CompressionJoin/` (`Fold`, `Squeeze`, `Points`, `Axioms`), `RH.CompressionJoin`, standard axioms, no `sorry`, no hypothesis. Tom: "the points that compression gravity, but also information compression shannon entropy".
+
+1. **The hole** (`squeeze_bounds`, `squeeze_nats`): give all the counted states of a hole (`holeCount`) the same weight. For two holes of one spin whose rapidities differ by `s` the ratio of their Shannon entropies is `e^(−s)` up to `ε`, for all large `M`, uniformly in the spin and in `s`: the code shortens as the area does. No hole of spin `J` has fewer counted states than the closed one (`closed_floor`), whose entropy tends to `2πJ` (`closed_bounds`).
+   Every map from the states of the larger hole to those of the smaller loses at least `(1 − e^(−s) − ε) A'/4`, and some map no more than `(1 − e^(−s) + ε) A'/4` (`squeeze_loses`): what is lost is, to leading order, the quarter of the area taken away.
+2. **What a map loses** (`shannon_eq_kept_add_lost`): Shannon's chain rule for any finite law; nothing is lost iff the map is injective on what occurs (`lost_eq_zero_iff`). For the uniform law what is kept is OpenAI's `info`.
+3. **The points of space** (`uniform_labels`, `gravity_labels`): `n + 1` points, each with a label from a finite group `G`, all equally likely. Folded each by itself they lose `(n + 1) log|G|`; with one label for all of space only `log|G|`; the links between neighbours carry the other `n log|G|`, and points and links give back the coupling (`coupling_read`).
+
+**What it teaches.** Gravity's compression and information's are one on the hole: the same factor on area and on code. The points of space forget in another way, by a fixed amount and not by a factor, and one common label is all they can forget for free.
+
+**Not here.** No process that squeezes a hole, nor where the lost entropy goes; the two levels behind `holeCount` are put in. The labels are finite lists, not the states of the unfolded lattice. 1 and 3 share the chain rule only.
+
+## 789. Thesis chapter 7, last items: the Ihara determinant at 167, three corrections, the Heegner rows, `GoldenSurface.kohnen` in ℤ[φ], 2027-01-01
+
+`Vendor/Whole/Dec31/ThesisCh7/Closing.lean`, `RH.ThesisCh7.Closing`; `Vendor/Whole/Dec31/ThesisCh5/GoldenSurface.lean` (`kohnen : ℤ → Zφ`, `kohnen_table`, `kohnen_values`). Standard axioms. Tom: "do all four".
+
+**Used by name.** `RH.ThesisCh4.charpoly_real`, `BR`, `qb`; `Matrix.eval_charpoly`; `RH.ThesisCh7.Spectral.plane_spectrum`; `RH.ThesisCh7.Remaining.atkin_lehner`; `RH.ThesisCh7.Kohnen.{c, cP, chapter_values, c67_correction}` (758).
+
+**Joined.** `ihara_det`: det(I − uB) = (1 + 2t²)^(−n) tⁿ χ_B((1 + 2t²)/t), u = t/(1 + 2t²), for every square matrix; at B₂(167) the photon gives (1 − t)(1 − 2t) and the 14 cusp modes t¹⁴((x² + x − 1)q_b)(x), the chapter's (1 + 2t²)^(−H)/Z₂ with H = 15 (`ihara_167`). Receipt 359's four Heegner forms [1, b, 167c] with b² ≡ D (mod 668) and their coefficients −φ, 1, φ, −1 in Tom's table, c(15)c(20) = −φ. `GoldenSurface.Surface.kohnen` now takes values in ℤ[φ] and equals Tom's table to n = 1000.
+
+**Corrections.** 203: 11, −4, −6 lie outside [−2√2, 2√2] (`poles_outside`). 246: t·W(t) = −1/N at every level (`tW_every_level`). 264: the 16 of SO(10) by its weights (±½)⁵, even minus signs, is Q_L + u_R^c + e_R^c + d_R^c + L + ν_R^c = 6 + 3 + 1 + 3 + 2 + 1; the chapter's list has 12 (`sixteen`).
+
+**Not here.** That the Heegner rows' theta divisor classes are the signed Kohnen projections (receipt 359's own "remains to be shown").
+
+## 790. Thesis chapter 8, remaining items: `Stab_{G₂}(e₇) = su(3)` as matrix Lie algebras, `T₁₃`'s Hashimoto values, Euler's pentagonal theorem, 2027-01-01
+
+Tom, 2027-01-01: "work on the remaining open items". Files `Vendor/Whole/Dec31/ThesisCh8/{Su3Stab, Hecke13, Pentagon}.lean`; `Axioms.lean` now prints 113 theorems, standard only. Follows join 760.
+
+**Searched first** (`search_tree.sh`, grep on Vendor/Definitions/Theorems/Ports/ym_gap): no `su(3)` Lie algebra or complex structure on `{1, e₇}^⊥` beyond `RH.ThesisCh8.colour_complex_structure`; the pentagonal numbers only as integers (`ThesisCh7.Backbones`, `ThesisCh9.QED`), Mathlib has the theorem; the `E₈` theta series as a modular form (`Dec18/TurokCmHartnollMp/E8ThetaModular`), no general lattice theta; no weight-3 or weight-4 spaces at level 167; no Albert algebra or `F₄ × G₂ ⊂ E₈` embedding.
+
+**Proved.**
+- **`stab_eq_su3`**: the derivations of the tree's `𝕆` killing `e₇` (`DerOct.stab`, dimension 8) are exactly `su3Q`, the rational matrices killing `1` and `e₇`, skew, commuting with `Jm = L_{e₇}` (`Jm_sq`: `Jm² = −1`), with `tr(Jm A) = 0`: the traceless anti-Hermitian maps of the complex 3-space `({1, e₇}^⊥, Jm)`. So `Stab_{G₂}(e₇)` has Lie algebra `su(3)`, acting on the colour pairs of `colour_frame`. The inclusion is checked on the eight basis derivations over `ℤ`; the upper bound by explicit linear combinations of the 56 conditions.
+- **`factor13`, `hashimoto_T13`**: `charpoly B₁₃(167) = (X − 14)(X² + 5X + 5)Q₁₃`, `Q₁₃(1) = 37423`, `Q₁₃(2) = −1024 = −2¹⁰` (Krylov, `charpoly_of_krylov`).
+- **`euler_pentagonal`**: `∏(1 − xⁿ) = ∑(−1)^k x^{k(3k−1)/2}` (Mathlib), with `7, 12, 15, 22, 57` as `GP(−2), GP(3), GP(−3), GP(4), GP(−6)`.
+
+**What it teaches.** Colour's `SU(3)` is now the stabiliser of the time unit as a theorem about the octonion table, with its complex structure the multiplication by time itself: the three colours are the three complex directions that multiplication by `e₇` turns.
+
+**Still open.** `rank ≡ 0 (mod 8)` for even unimodular lattices (needs theta series of a general lattice); the weight-3 (`χ₁₆₇`) and weight-4 spaces at level 167 (the 27 and the matter bridge; no modular symbols beyond weight 2 in the tree); `E₈ ⊃ F₄ × G₂` as representations (the Tits construction `e₈ = der 𝕆 ⊕ der J₃(𝕆) ⊕ Im 𝕆 ⊗ J₃(𝕆)₀` is not in the tree).
+
+## 791. The mirror of the average is a root of `E₈`: it trades time for the centre of the star, on the sign `+` only; and two counts that both give four, 2027-01-01
+
+`Vendor/Whole/Jan01/EightReflection/` (`Mirror`, `FourTwice`), `RH.EightReflection`, standard axioms, no `sorry`, no hypothesis. Tom: "I feel there is more to explore in the cascade repo". The question, why two routes give four, and the map are from emad-ii/physics (`Reflection/Return.lean`); the answer is on `RH.ColourTime.eight`.
+
+1. **The mirror** `x ↦ x − (2/n)(∑ x)(1, …, 1)` keeps the whole-number lattice (one parity, sum divisible by four) exactly when `n` divides `8` (`keeps_iff`). The vector of halves has length² `n/4`, a root only at `n = 8` (`halves_root_iff`, `ones_root`), and there the mirror is the reflection in that root of `E₈` (`mirror_eq`).
+2. **Three colours and time, each with a sign.** An isometry of `E₈` over `ℤ` (`split`, `split_ip`) reads the eight numbers as four rows of two, time and the three colours: the sum of a row is its `+`, the difference its `−` (`split_frame`). There the mirror is the reflection in `½(time₊ + the three colours₊)` (`split_mirror`). It exchanges `time₊` with the centre of the star (`mirror_time`), sends each colour₊ to half of itself less time and the other two (`mirror_colour`), leaves everything of sign `−` (`mirror_minus`), and commutes with triality (`mirror_tri`). Which row is called time is a choice.
+3. **The two fours.** They are two counts: `8/2` and `2 + 2`. For `D ≥ 3` directions with `m` entries each the mirror allows `(4, 1)`, `(4, 2)` and `(8, 1)` (`mirror_leaves`), and `only_four_all` is what removes the eight; neither test implies the other (`independent`). With two entries for each direction they agree (`two_signs`). One structure has both: the even sets of directions are eight exactly in four dimensions, and there they are four pairs, a set and what is left of it (`even_eight_iff`, `same_four`, `rows_even`). Those four rows are not the four directions (`rows_eq_directions`), so it is no derivation.
+
+**What it teaches.** Eight is three colours and time, each with a sign, and the mirror of the average lives on one sign: it is the mirror of four.
+
+**Not here.** A map from a field with two entries and its first derivatives to the even sets that commutes with the turns of space; it would make the coincidence a cause.
+
+## 792. The level spaces glued into one, with the flow of `ℝ × Ẑ^×`: every Dirichlet `L`-function at once, constantterm/gln's compact part on the zeros' side, 2027-01-01
+
+Tom, 2027-01-01: "Limit over all levels", "glued".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LimitSpace.lean` (`RH.MeetIntegers.LimitSpace`), 289 lines, standard axioms, no hypothesis.
+
+**Used by name.**
+- OpenAI's `Ẑ^×`: `OAI.NumberTheory.RankCircuits.XL.Auto.UnitHat`, `UnitHat.res`, `UnitHat.cast_res`, `UnitHat.res_surjective` (`Ports/OpenaiErh`, `RankCircuits/XL/Auto/Hat.lean`).
+- `up`, `up_injective`, `emb`, `phase_up`, `zero_changeLevel_iff` (LevelMaps); `HN`, `act`, `phase` (LevelSpace); `phase_eq` (Eigen).
+- Mathlib's `changeLevel_trans`, `MulChar.ext`.
+
+**The argument.** gln's compact part `Flow.ker` (line 10700) is `Ẑ^×` for `ℚ`, and `H1` splits over its characters with a height (`Irrep`, line 18904).
+- The pairs `(N, x)` of a level and a point of it are glued when they meet at a common level (`rel`, `rel_equivalence`, via `up_trans`, `up_congr`). `HAll` is `ℓ²` over the glued points.
+- `incl N` is an isometry (`norm_incl`), and the level maps are the gluing (`incl_emb`: `incl N ∘ emb = incl M`).
+- The flow of `ℝ × Ẑ^×` acts by `χ (res N u) e^{iγt}` (`phaseAll`, well defined by `cast_res`), unitary and an action (`norm_actAll`, `actAll_mul`). It is each level's flow through `res N` (`actAll_incl`).
+- `joint_eigen_iff`: for any `χ₀` at any level, `u ↦ χ₀(res N₀ u) e^{ilt}` is a joint eigencharacter iff `L(χ₀, ½ + il) = 0`. `Ẑ^×` separates the characters (`res_surjective` at a common level, `MulChar.ext`), time separates the zeros, and no primitive characters are needed.
+
+**Not here.** Multiplicities (one coordinate per zero).

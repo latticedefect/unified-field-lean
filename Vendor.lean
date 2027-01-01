@@ -16900,3 +16900,10 @@ import Vendor.Whole.Jan01.ThesisCh12.Numbers
 import Vendor.Whole.Jan01.ThesisCh12.Joins
 import Vendor.Whole.Jan01.ThesisCh12.Stiffness
 import Vendor.Whole.Jan01.ThesisCh12.Axioms
+import Vendor.Whole.Jan01.ThesisCh11.Paths
+import Vendor.Whole.Jan01.ThesisCh11.QM
+import Vendor.Whole.Jan01.ThesisCh11.Bell
+import Vendor.Whole.Jan01.ThesisCh11.Frames
+import Vendor.Whole.Jan01.ThesisCh11.Gaussian
+import Vendor.Whole.Jan01.ThesisCh11.Tables
+import Vendor.Whole.Jan01.ThesisCh11.Axioms
