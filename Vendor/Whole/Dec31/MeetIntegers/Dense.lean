@@ -321,21 +321,21 @@ theorem not_dense : Win.topologicalClosure ≠ ⊤ := by
 /-! ## 6. With the flow, dense in everything -/
 
 /-- The flow as a continuous linear map. -/
-def flowL (t : ℝ) : H →L[ℂ] H :=
-  LinearMap.mkContinuous { toFun := flow t, map_add' := fun a b => by ext ρ; simp [flow_apply, lp.coeFn_add, mul_add], map_smul' := fun c a => by ext ρ; simp [flow_apply, lp.coeFn_smul]; ring } 1 fun a => by
-    simp [norm_flow]
+def turnL (t : ℝ) : H →L[ℂ] H :=
+  LinearMap.mkContinuous { toFun := turn t, map_add' := fun a b => by ext ρ; simp [turn_apply, lp.coeFn_add, mul_add], map_smul' := fun c a => by ext ρ; simp [turn_apply, lp.coeFn_smul]; ring } 1 fun a => by
+    simp [norm_turn]
 
-theorem flowL_apply (t : ℝ) (a : H) : flowL t a = flow t a := rfl
+theorem turnL_apply (t : ℝ) (a : H) : turnL t a = turn t a := rfl
 
 /-- The windows and their images under the flow. -/
-def WinFlow : Submodule ℂ H := Submodule.span ℂ {v : H | ∃ (t : ℝ) (w : H), w ∈ Win ∧ flow t w = v}
+def WinFlow : Submodule ℂ H := Submodule.span ℂ {v : H | ∃ (t : ℝ) (w : H), w ∈ Win ∧ turn t w = v}
 
-theorem flow_closure_mem (t : ℝ) {a : H} (ha : a ∈ Win.topologicalClosure) : flow t a ∈ WinFlow.topologicalClosure := by
-  have h1 : flowL t '' (Win : Set H) ⊆ (WinFlow : Set H) := by
+theorem turn_closure_mem (t : ℝ) {a : H} (ha : a ∈ Win.topologicalClosure) : turn t a ∈ WinFlow.topologicalClosure := by
+  have h1 : turnL t '' (Win : Set H) ⊆ (WinFlow : Set H) := by
     rintro _ ⟨w, hw, rfl⟩; exact Submodule.subset_span ⟨t, w, hw, rfl⟩
-  have h2 := image_closure_subset_closure_image (f := flowL t) (s := (Win : Set H)) (flowL t).continuous
+  have h2 := image_closure_subset_closure_image (f := turnL t) (s := (Win : Set H)) (turnL t).continuous
   rw [← Win.topologicalClosure_coe] at h2
-  have h3 : flowL t a ∈ closure (WinFlow : Set H) := closure_mono h1 (h2 ⟨a, ha, rfl⟩)
+  have h3 : turnL t a ∈ closure (WinFlow : Set H) := closure_mono h1 (h2 ⟨a, ha, rfl⟩)
   rw [← WinFlow.topologicalClosure_coe] at h3; exact h3
 
 /-- **The windows and their images under the flow are dense in the whole space.** -/
@@ -345,11 +345,11 @@ theorem cyclic : WinFlow.topologicalClosure = ⊤ := by
     set γ := ord ρ
     set t := Real.pi / (2 * γ)
     have hγ : γ ≠ 0 := ord_ne_zero ρ
-    have hp0 := flow_closure_mem 0 (pair_mem ρ)
-    have hpt := flow_closure_mem t (pair_mem ρ)
-    have e : flow t (pair ρ) - Complex.exp ((-γ * t : ℝ) * Complex.I) • flow 0 (pair ρ) =
+    have hp0 := turn_closure_mem 0 (pair_mem ρ)
+    have hpt := turn_closure_mem t (pair_mem ρ)
+    have e : turn t (pair ρ) - Complex.exp ((-γ * t : ℝ) * Complex.I) • turn 0 (pair ρ) =
         (Complex.exp ((γ * t : ℝ) * Complex.I) - Complex.exp ((-γ * t : ℝ) * Complex.I)) • basis ρ := by
-      rw [flow_zero, pair, ← flowL_apply, map_add, flowL_apply, flowL_apply, eigen_single, eigen_single, ord_reflect, smul_add, sub_smul]
+      rw [turn_zero, pair, ← turnL_apply, map_add, turnL_apply, turnL_apply, eigen_single, eigen_single, ord_reflect, smul_add, sub_smul]
       abel
     have hmem := WinFlow.topologicalClosure.sub_mem hpt (WinFlow.topologicalClosure.smul_mem (Complex.exp ((-γ * t : ℝ) * Complex.I)) hp0)
     rw [e] at hmem

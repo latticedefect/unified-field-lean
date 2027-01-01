@@ -17,10 +17,11 @@ CITED = [(M + 'Scaling', ['mem_per', 'closed_away', 'closed_iff']),
          (M + 'Winding', ['line_equidistributed', 'two_loops', 'all_loops', 'returns_are', 'primeMeasure_eq_returns', 'zeros_from_returns']),
          (M + 'Notes', ['flowLine_mul', 'note_on_line', 'count_eq', 'notes_are_zeros', 'flow_trace']),
          (M + 'OneSpace', ['mem_line_pos', 'note_flow', 'note_lineSum', 'lineSum_poisson', 'lineSum_small', 'note_lineSum_all', 'notes_kill_iff', 'one_space']),
-         (M + 'Eigen', ['norm_sq_toH', 'weilForm_definite', 'norm_flow', 'flow_add', 'eigen_single', 'eigen_iff']),
+         (M + 'Eigen', ['norm_sq_toH', 'weilForm_definite', 'norm_turn', 'turn_add', 'eigen_single', 'eigen_iff']),
          (M + 'Dense', ['toH_reflect', 'cos_wide', 'pair_mem', 'dense_even', 'not_dense', 'cyclic']),
          (M + 'Translate', ['fr_translate', 'fr_decay', 'toF_translate', 'fr_even', 'toF_window', 'norm_sq_toF_window', 'norm_toF_translate', 'translates_dense']),
          (M + 'GeoSide', ['mult_eq_zeroMult', 'overlap_eq', 'overlap_translate', 'geometric_side', 'geometric_side_explicit']),
+         (M + 'Both', ['primeSum_eq_returns', 'zero_side', 'returns_side', 'one_space_both']),
          (M + 'Orbits', ['orbits_and_tones']), (M + 'Legs', ['degree_eq_length', 'primeMeasure_at_prime']), (M + 'Crossing', ['turn_weight', 'meetLen_eq_polar_unconditional']),
          ('Dec31/DistinctWaves/Waves', ['distinct_waves_independent'])]
 
@@ -40,6 +41,7 @@ BODY = N.STORY + r'''
   <b>The windows:</b> dense in the mirror-symmetric part of that space, not in all of it, and with the flow dense in all of it.
   <b>The flow:</b> it is the translation of the line, acting on all test functions.
   <b>The geometric side:</b> for any test function, its squared length is the Weil distribution of its overlap with itself.
+  <b>One space:</b> on the test functions of the line of ℤ, one length is the sum over the notes of its translation and the poles less the returns of the line to its loops plus the infinite place.
   <b>Not here:</b> the rest of their curve beyond its loops; anything about the mass gap.</p>
 </section>
 
@@ -142,7 +144,7 @@ BODY = N.STORY + r'''
   <div class="fig"><div class="controls"><label>width of the window <input type="range" id="ew" min="0.05" max="0.6" step="0.005" value="0.2"></label><label>time <input type="range" id="et" min="0" max="1" step="0.002" value="0"></label></div><div class="chart"><div id="eig"></div></div>
   <p class="cap2">Left: the window g. Right: its coordinates ĝ(γ) at the first thirty zeros, one bar each, turned by the flow at the rate γ as the time moves: the bars keep their lengths and change their phase. The sum of the squares is the zero side of the Weil form. Drawn with multiplicity one.</p><div class="card"><div class="kv" id="eigf"></div></div></div>
   <div class="story">
-  <p>Now let time act by turning the coordinate of each zero <span class="mono">½ + iγ</span> by <span class="mono">e^{iγt}</span>. Lengths are kept ({{norm_flow}}), and doing it twice is doing it once for the sum of the times ({{flow_add}}). The coordinate of a zero is turned and nothing else happens to it ({{eigen_single}}). There are no other eigenvectors: <b>the eigenvalues of the flow are exactly the zeros</b> ({{eigen_iff}}).</p>
+  <p>Now let time act by turning the coordinate of each zero <span class="mono">½ + iγ</span> by <span class="mono">e^{iγt}</span>. Lengths are kept ({{norm_turn}}), and doing it twice is doing it once for the sum of the times ({{turn_add}}). The coordinate of a zero is turned and nothing else happens to it ({{eigen_single}}). There are no other eigenvectors: <b>the eigenvalues of the flow are exactly the zeros</b> ({{eigen_iff}}).</p>
   </div>
   <p class="note"><b>Where RH enters:</b> every zero is ½ + iγ with γ real, so each term of the Weil form is a square, so the form is a length. Weil’s criterion goes the other way, from the length to RH. <b>How much of the space the windows fill</b> is the next section, and <b>that the flow is the line’s translation</b> the one after.</p>
 </section>
@@ -178,6 +180,17 @@ BODY = N.STORY + r'''
   <div class="fig"><div class="controls"><label>skew of f <input type="range" id="gs" min="0" max="1" step="0.01" value="0.7"></label><label>width <input type="range" id="gw" min="0.3" max="1.6" step="0.01" value="0.9"></label></div><div class="chart"><div id="geo"></div></div>
   <p class="cap2">Above: f, not even. Below: its overlap g(t), which is even, with the places ±log n where the prime powers read it, each marked with the weight Λ(n)/√n times g there.</p></div>
   <p class="note">The multiplicities agree: the divisor of ξ used by the Hilbert space is the order of the zero of ζ ({{mult_eq_zeroMult}}). From the tree’s two-sided explicit formula (ConnesRZ.explicit_formula, accepted on Prove2me, proved in the tree) and the proved Riemann hypothesis.</p>
+</section>
+
+<section id="both-s">
+  <h2>One space carrying both sides</h2>
+  <div class="story">
+  <p>Put it together. The space is the functions on the line of <span class="mono">ℤ</span>, the line that lies over every loop, with one length. Its flow is the line’s translation, and the notes of that flow are exactly the zeros. The length of a function is then computed twice.</p>
+  <p><b>From the notes</b>: the sum over the zeros of <span class="mono">m |f̂(γ)|²</span> ({{zero_side}}).</p>
+  <p><b>From the returns</b>: the two poles, less a sum over every return of the line to every loop, plus the infinite place ({{returns_side}}). The loop of <span class="mono">p</span> is <span class="mono">log p</span> long, the line comes back to it at <span class="mono">τ = k log p</span>, and the return weighs the loop’s length times <span class="mono">e^{−τ/2}</span>, reading how much <span class="mono">f</span> overlaps itself moved by <span class="mono">τ</span>. That is exactly the prime sum ({{primeSum_eq_returns}}).</p>
+  <p>The two are the same number ({{one_space_both}}). Earlier, on the one space, the zeros were the notes its functions lacked. Here they are the notes it has, and the returns are the closed orbits of the same flow.</p>
+  </div>
+  <p class="note">The space is built with the Riemann hypothesis, which the tree proves; Connes’ adèle class space carries both sides without it. The returns enter through the overlap, read at the return times; the loops ℤ[1/p] are not given functions of their own.</p>
 </section>
 
 <section id="con-s">
@@ -314,7 +327,7 @@ drawComb(); drawLeg(); drawDials(); drawHub(); drawOver(); drawZer(); drawNotes(
 def main():
     B = lambda f, h: N.block(N.path_of(M + f), h)
     code = {'__FLOW__': B('Scaling', 'def flow'), '__GEN__': B('Scaling', 'def gen'), '__CL__': B('Scaling', 'def Closed'), '__CI__': N.statement(N.path_of(M + 'Scaling'), 'theorem closed_iff'), '__MAP__': B('Map', 'def map')}
-    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('eig-s', 'Eigenvalues'), ('den-s', 'Dense'), ('tr-s', 'Translation'), ('geo-s', 'Geometric side'), ('con-s', 'What it connects'),
+    N.build('themap', 'The map between two geometries', CITED, BODY, SCRIPT, [('q-s', 'The question'), ('flow-s', 'The flow'), ('map-s', 'The map'), ('leg-s', 'A leg is one turn'), ('line-s', 'The line'), ('zero-s', 'The zeros'), ('note-s', 'The notes'), ('one-s', 'One space'), ('eig-s', 'Eigenvalues'), ('den-s', 'Dense'), ('tr-s', 'Translation'), ('geo-s', 'Geometric side'), ('both-s', 'Both sides'), ('con-s', 'What it connects'),
             ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 

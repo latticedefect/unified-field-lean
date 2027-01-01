@@ -89,30 +89,30 @@ theorem weilForm_definite {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindo
 theorem norm_phase (γ t : ℝ) : ‖Complex.exp ((γ * t : ℝ) * I)‖ = 1 := Complex.norm_exp_ofReal_mul_I _
 
 /-- **The flow**: it turns the coordinate of the zero `½ + iγ` by `e^{iγt}`. -/
-def flow (t : ℝ) (a : H) : H :=
+def turn (t : ℝ) (a : H) : H :=
   ⟨fun ρ => Complex.exp ((ord ρ * t : ℝ) * I) * a ρ, (memℓp_gen_iff (by rw [two_toReal]; norm_num)).2 (by
     have h := (memℓp_gen_iff (p := 2) (by rw [two_toReal]; norm_num)).1 a.2
     simpa only [norm_mul, norm_phase, one_mul] using h)⟩
 
-theorem flow_apply (t : ℝ) (a : H) (ρ : Z) : flow t a ρ = Complex.exp ((ord ρ * t : ℝ) * I) * a ρ := rfl
+theorem turn_apply (t : ℝ) (a : H) (ρ : Z) : turn t a ρ = Complex.exp ((ord ρ * t : ℝ) * I) * a ρ := rfl
 
 /-- **It is unitary.** -/
-theorem norm_flow (t : ℝ) (a : H) : ‖flow t a‖ = ‖a‖ := by
-  have h1 := lp.norm_rpow_eq_tsum (p := 2) (by rw [two_toReal]; norm_num) (flow t a)
+theorem norm_turn (t : ℝ) (a : H) : ‖turn t a‖ = ‖a‖ := by
+  have h1 := lp.norm_rpow_eq_tsum (p := 2) (by rw [two_toReal]; norm_num) (turn t a)
   have h2 := lp.norm_rpow_eq_tsum (p := 2) (by rw [two_toReal]; norm_num) a
-  have e : ‖flow t a‖ ^ (2 : ENNReal).toReal = ‖a‖ ^ (2 : ENNReal).toReal := by
-    rw [h1, h2]; exact tsum_congr fun ρ => by rw [flow_apply, norm_mul, norm_phase, one_mul]
+  have e : ‖turn t a‖ ^ (2 : ENNReal).toReal = ‖a‖ ^ (2 : ENNReal).toReal := by
+    rw [h1, h2]; exact tsum_congr fun ρ => by rw [turn_apply, norm_mul, norm_phase, one_mul]
   rw [two_toReal] at e
   exact (Real.rpow_left_injOn (by norm_num : (2 : ℝ) ≠ 0) |>.eq_iff (norm_nonneg _) (norm_nonneg _)).1 e
 
 /-- **It is a group in `t`.** -/
-theorem flow_add (s t : ℝ) (a : H) : flow (s + t) a = flow s (flow t a) := by
+theorem turn_add (s t : ℝ) (a : H) : turn (s + t) a = turn s (turn t a) := by
   ext ρ
-  simp only [flow_apply, ← mul_assoc, ← Complex.exp_add]
+  simp only [turn_apply, ← mul_assoc, ← Complex.exp_add]
   congr 2; push_cast; ring
 
-theorem flow_zero (a : H) : flow 0 a = a := by
-  ext ρ; simp [flow_apply]
+theorem turn_zero (a : H) : turn 0 a = a := by
+  ext ρ; simp [turn_apply]
 
 /-! ## Its eigenvalues are the zeros -/
 
@@ -122,9 +122,9 @@ noncomputable instance : DecidableEq Z := Classical.decEq _
 def basis (ρ : Z) : H := lp.single 2 ρ (1 : ℂ)
 
 /-- **The coordinate of a zero is an eigenvector.** -/
-theorem eigen_single (ρ : Z) (t : ℝ) : flow t (basis ρ) = Complex.exp ((ord ρ * t : ℝ) * I) • basis ρ := by
+theorem eigen_single (ρ : Z) (t : ℝ) : turn t (basis ρ) = Complex.exp ((ord ρ * t : ℝ) * I) • basis ρ := by
   ext σ
-  rw [flow_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, basis, lp.single_apply]
+  rw [turn_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, basis, lp.single_apply]
   by_cases h : σ = ρ
   · subst h; simp
   · simp [Pi.single_apply, h]
@@ -140,14 +140,14 @@ theorem phase_eq {γ l : ℝ} (h : ∀ t : ℝ, Complex.exp ((γ * t : ℝ) * I)
   norm_num at h2
 
 /-- **The eigenvalues of the flow are exactly the zeros**: `flow t v = e^{iλt} v` for every `t`, with `v ≠ 0`, exactly when `½ + iλ` is a zero of `ξ`. -/
-theorem eigen_iff (l : ℝ) : (∃ v : H, v ≠ 0 ∧ ∀ t, flow t v = Complex.exp ((l * t : ℝ) * I) • v) ↔ RiemannHypothesis.Xi.xi (1 / 2 + (l : ℂ) * I) = 0 := by
+theorem eigen_iff (l : ℝ) : (∃ v : H, v ≠ 0 ∧ ∀ t, turn t v = Complex.exp ((l * t : ℝ) * I) • v) ↔ RiemannHypothesis.Xi.xi (1 / 2 + (l : ℂ) * I) = 0 := by
   constructor
   · rintro ⟨v, hv, h⟩
     obtain ⟨ρ, hρ⟩ : ∃ ρ, v ρ ≠ 0 := by
       by_contra hc; push Not at hc; exact hv (lp.ext (funext hc))
     have hγ : ord ρ = l := phase_eq fun t => by
       have h1 := congrArg (fun w : H => w ρ) (h t)
-      simp only [flow_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul] at h1
+      simp only [turn_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul] at h1
       exact mul_right_cancel₀ hρ h1
     have e := RH.SorryFill.TowerLimitClosed.eq_half_add ρ
     rw [show ρ.val.im = l from hγ] at e
@@ -165,7 +165,7 @@ end
 
 #print axioms RH.MeetIntegers.norm_sq_toH
 #print axioms RH.MeetIntegers.weilForm_definite
-#print axioms RH.MeetIntegers.norm_flow
-#print axioms RH.MeetIntegers.flow_add
+#print axioms RH.MeetIntegers.norm_turn
+#print axioms RH.MeetIntegers.turn_add
 #print axioms RH.MeetIntegers.eigen_single
 #print axioms RH.MeetIntegers.eigen_iff

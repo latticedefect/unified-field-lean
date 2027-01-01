@@ -96,9 +96,9 @@ def toF {f : ℝ → ℝ} (hf : IsTest f) : H := ⟨toFFun f, (memℓp_gen_iff (
 theorem toF_apply {f : ℝ → ℝ} (hf : IsTest f) (ρ : Z) : toF hf ρ = (Real.sqrt (mult ρ) : ℂ) * fr f (ord ρ) := rfl
 
 /-- **Translating a test function along the line is the flow.** -/
-theorem toF_translate {f : ℝ → ℝ} (hf : IsTest f) (t : ℝ) : toF (hf.translate t) = flow t (toF hf) := by
+theorem toF_translate {f : ℝ → ℝ} (hf : IsTest f) (t : ℝ) : toF (hf.translate t) = turn t (toF hf) := by
   ext ρ
-  rw [toF_apply, flow_apply, toF_apply, fr_translate]; ring
+  rw [toF_apply, turn_apply, toF_apply, fr_translate]; ring
 
 /-- On an even function the Fourier value is the cosine transform. -/
 theorem fr_even {f : ℝ → ℝ} (hf : IsTest f) (he : ∀ w, f (-w) = f w) (γ : ℝ) : fr f γ = (cosTransform f γ : ℂ) := by
@@ -124,7 +124,7 @@ theorem norm_sq_toF_window {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWind
 
 /-- **The form does not see where on the line a function sits.** -/
 theorem norm_toF_translate {f : ℝ → ℝ} (hf : IsTest f) (t : ℝ) : ‖toF (hf.translate t)‖ = ‖toF hf‖ := by
-  rw [toF_translate, norm_flow]
+  rw [toF_translate, norm_turn]
 
 /-- The span of the translates of the windows. -/
 def WinTrans : Submodule ℂ H := Submodule.span ℂ {v : H | ∃ (x : ℝ) (hx : 1 < x) (g : ℝ → ℝ) (hg : IsWindow x g) (t : ℝ), toF ((isTest_of_window hg).translate t) = v}
@@ -133,10 +133,10 @@ def WinTrans : Submodule ℂ H := Submodule.span ℂ {v : H | ∃ (x : ℝ) (hx 
 theorem translates_dense : WinTrans.topologicalClosure = ⊤ := by
   refine eq_top_iff.2 (le_trans (le_of_eq cyclic.symm) (Submodule.topologicalClosure_mono ?_))
   refine Submodule.span_le.2 fun v ⟨t, w, hw, hv⟩ => hv ▸ ?_
-  have hmap : ∀ u ∈ Win, flowL t u ∈ WinTrans := fun u hu => by
-    refine Submodule.span_induction (p := fun u _ => flowL t u ∈ WinTrans) ?_ ?_ ?_ ?_ hu
+  have hmap : ∀ u ∈ Win, turnL t u ∈ WinTrans := fun u hu => by
+    refine Submodule.span_induction (p := fun u _ => turnL t u ∈ WinTrans) ?_ ?_ ?_ ?_ hu
     · rintro _ ⟨x, hx, g, hg, rfl⟩
-      rw [flowL_apply, ← toF_window hx hg, ← toF_translate]
+      rw [turnL_apply, ← toF_window hx hg, ← toF_translate]
       exact Submodule.subset_span ⟨x, hx, g, hg, t, rfl⟩
     · rw [map_zero]; exact WinTrans.zero_mem
     · intro a b _ _ ha hb; rw [map_add]; exact WinTrans.add_mem ha hb

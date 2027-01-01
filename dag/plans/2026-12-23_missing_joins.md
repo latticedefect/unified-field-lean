@@ -18106,6 +18106,22 @@ Tom: chapter 7 mined as chapters 4–6 were ("the agent who read it does it"; "w
 
 **Not here.** The mass and mixing readings (speculative); Kohnen's weight-3/2 form; the Ollivier curvatures; the point counts `#E₁₉₇(𝔽₂₆₃) = 238`, `#E₁₉₇(𝔽₃₄₉) = 370`; `N_B6 − 11` at the lepton levels; the orbit-b factors at 197, 263, 349; the flip-orbit regrouping and the Ricci response; `B₃/Z ≅ PSL₂(ℤ)`.
 
+## 706. One space carrying both sides: the notes of the line's translation and the returns of the line to its loops give one length, 2026-12-31
+
+Tom, 2026-12-31: "build one space carrying both sides or mine ln more" (the space built; gln not mined this pass).
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Both.lean`, standard axioms. The Hilbert-space flow of §§678–703 is renamed `turn` (`turn_apply`, `norm_turn`, `turn_add`, `turnL`) in `Eigen`, `Dense`, `Translate`: its name clashed with the scaling flow of §659, so the two chains could not be imported together, and `Vendor.lean` imports both.
+
+**Used by name.** `geometric_side_explicit`, `overlap` (§703); `toF_translate`, `translates_dense` (§698); `eigen_iff` (§678); `lattices`, `orbitsEquiv`, `line_flow` (§§659, 663).
+
+**The statement.** `primeSum_eq_returns`: `Σ Λ(n) n^{−½} (g(log n) + g(−log n)) = Σ_{(v, k)} ℓ_v e^{−(k+1)ℓ_v/2} (g((k+1)ℓ_v) + g(−(k+1)ℓ_v))`, over the closed orbits `v` of the scaling flow and their returns. `zero_side`, `returns_side`. `one_space_both`: the line's time is the scaling flow's; translation is `turn`; its eigenvalues are the zeros; the translates of the windows are dense; the length is both sides.
+
+**What it teaches.** The trace formula of the scaling flow holds on one space in the form the tree can prove: spectrum = notes of the translation of the line of `ℤ`; geometric side = the returns of that line to the loops `ℤ[1/p]`.
+
+**Triviality.** `primeSum_eq_returns` is von Mangoldt's function reindexed by the closed orbits; the rest assembles §§659–703.
+
+**Not here.** The space without RH (Connes' adèle class space); functions on the loops themselves. The gap does not move.
+
 ## 708. The derivation chain's Casimir `240` is E₈'s, 2026-12-31
 
 Tom, 2026-12-31: "anything else you see search its a big document", then "Prove it".

@@ -21,6 +21,7 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [The windows are dense](#the-windows-are-dense)
 - [The flow is the translation](#the-flow-is-the-translation)
 - [The geometric side for every test function](#the-geometric-side-for-every-test-function)
+- [One space carrying both sides](#one-space-carrying-both-sides)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -129,7 +130,7 @@ So both sides are on one space. The returns are the closed orbits of the flow, a
 
 - **The space.** `ℓ²` over the zeros of `ξ`. A window `g` of the Weil form goes to the family of its values at the zeros, `√m_ρ ĝ(γ_ρ)` (`toH`).
 - **The inner product is the Weil form.** The squared norm of `toH g` is `W_x(g)`, the geometric side of the explicit formula: poles, less the infinite place, less the primes (**`norm_sq_toH`**). It is positive definite on windows: `W_x(g) = 0` only when `∫ g² = 0` (**`weilForm_definite`**), from the tree's count of distinct ordinates and the injectivity of the cosine transform.
-- **The flow.** It turns the coordinate of the zero `½ + iγ` by `e^{iγt}`. It is unitary and a group in `t` (`norm_flow`, `flow_add`).
+- **The flow.** It turns the coordinate of the zero `½ + iγ` by `e^{iγt}`. It is unitary and a group in `t` (`norm_turn`, `turn_add`).
 - **Its eigenvalues are exactly the zeros** (**`eigen_iff`**): `flow t v = e^{iλt} v` for every `t`, with `v ≠ 0`, if and only if `½ + iλ` is a zero of `ξ`. The eigenvector is the coordinate of the zero (`eigen_single`), and a window's weight on it is `√m_ρ` times its value there.
 
 **Where RH enters.** Every zero is `½ + iγ` with `γ` real. That makes each term of the Weil form a square, so the form positive, so `toH` an isometry. Weil's criterion runs the other way, from positivity to RH; here RH is proved, and the Hilbert space is its consequence.
@@ -170,6 +171,20 @@ For a test function `f`, even or not, let `g(t) = ∫ f(s) f(s − t) ds`: how m
 - **`mult_eq_zeroMult`**: the multiplicity of the Hilbert space, the divisor of `ξ`, is the order of the zero of `ζ` in the strip; `ξ(s) = s(s − 1)/2 · Λ(s)`.
 
 For windows this is the old Weil form. For any `f` it says the Hilbert space's length is a count of how `f` overlaps itself at the returns of the line, corrected by the poles and the infinite place.
+
+## One space carrying both sides
+
+**Proved** (`Both.lean`), from the proved RH, the tree's explicit formula and the closed orbits of the scaling flow.
+
+- **The space**: the test functions on the line of `ℤ`, the orbit of `ℤ` under the scaling flow, completed for one length `‖toF f‖`. The translates of the windows are dense in it (`translates_dense`).
+- **The flow** is the translation of the line (`toF_translate`), and its eigenvalues are exactly the zeros (`eigen_iff`).
+- **The zero side** (`zero_side`): `‖toF f‖² = Σ_ρ m_ρ |f̂(γ_ρ)|²`.
+- **The returns side** (`returns_side`): `‖toF f‖² = ĝ(0) + ĝ(1) − Σ_{returns} ℓ e^{−τ/2} (g(τ) + g(−τ)) + arch(g)`, with `g` the overlap of `f` with itself. The sum runs over every return of the line to every loop: the loop of `p` has length `ℓ = log p`, and the line is back on it at `τ = kℓ`. The prime sum is exactly this (**`primeSum_eq_returns`**).
+- **`one_space_both`**: all of it in one statement.
+
+So one length on one space is computed from the notes of the translation and from the times the line comes back to its loops. It is the trace formula of the scaling flow, in the form the tree can prove. In `OneSpace.lean` the zeros were notes the space lacked; here they are notes it has.
+
+**Where it stops.** The space is built with RH, which the tree proves; Connes' adèle class space carries both sides without it. The returns enter through the overlap evaluated at the return times; the loops `ℤ[1/p]` are not given functions of their own.
 
 ## What it connects
 
