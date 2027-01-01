@@ -416,7 +416,10 @@ On the line itself RH is not enough. For every primitive Dirichlet `χ` the Eule
 `O(√x log² x)`, `ExplicitPull.psi_bound`). The tree proves it off a set of finite logarithmic measure (`AlmostDeep.deepRH_almost_every_primitive`) and
 averaged over `[x, 2x]` at every height (`TwistedPsi.avgPsiT_littleO_primitive`), with no hypothesis (2026-12-31, `Vendor/Whole/Dec31/DeepLine`). The
 input is a truncated explicit formula proved here, `‖ψ₀(χ, x) + Σ_{|γ| ≤ T} x^ρ/ρ‖ ≤ C (x log²(qxT)/T + x^{1/4} log²(qxT))` (`explicitFormulaQuarter`),
-from the sharp truncated Perron formula (`perron_sharp`) and the contour at `Re s = ¼`. Conrad's condition for every `x` is open.
+from the sharp truncated Perron formula (`perron_sharp`) and the contour at `Re s = ¼`. Conrad's condition for every `x` follows from sub-Gaussian
+moments of `ψ₀(χ, u)/√u` over `[X, X²]` at order `k = ⌊log X⌋` (`RH.DeepLine.Moments.psiLittleO_of_subGaussian`; the named `SubGaussianMoments`, proved at
+`k = 1` by Cramér's mean square): one exception would put `(εk)^{2k}/√x` into them. That the zeros' pairs fix all their moments (the GUE, free-fermion
+picture) is open.
 
 ## Twin primes among polynomials over a finite field
 

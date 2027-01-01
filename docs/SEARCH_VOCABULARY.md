@@ -167,7 +167,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @deepline: Deep Riemann hypothesis on the critical line; Conrad's condition; truncated explicit formula; sharp truncated Perron formula; almost-everywhere deep RH
 - plain: whether the Euler product still converges on the critical line: it does exactly when the prime sum twisted by `χ` is a logarithm smaller than GRH gives, which holds on average and for almost every `x`
-- names: `DeepLine` `deepRH_iff` `DeepRHPrimitive` `SharpEuler` `sharpEuler_iff_psiLittleO_primitive` `PsiLittleO` `deepRH_almost_every_primitive` `avgPsi_littleO_primitive` `avgPsiT_littleO_primitive` `avgEulerLog_tendsto_primitive` `psi_bound` `explicitFormulaQuarter` `ExplicitFormulaQuarter` `ExplicitFormulaClosed` `perron_sharp` `perronInt` `zeroCount_holds` `ZeroCount` `recip_bound` `zfin` `grhChi` `GRHChi` `Gχ` `psi0` `zsum` `zsumR` `zerosIn` `Conrad`
+- names: `DeepLine` `deepRH_iff` `DeepRHPrimitive` `SharpEuler` `sharpEuler_iff_psiLittleO_primitive` `PsiLittleO` `deepRH_almost_every_primitive` `avgPsi_littleO_primitive` `avgPsiT_littleO_primitive` `avgEulerLog_tendsto_primitive` `psi_bound` `explicitFormulaQuarter` `ExplicitFormulaQuarter` `ExplicitFormulaClosed` `perron_sharp` `perronInt` `zeroCount_holds` `ZeroCount` `recip_bound` `zfin` `grhChi` `GRHChi` `Gχ` `psi0` `zsum` `zsumR` `zerosIn` `Conrad` `SubGaussianMoments` `moment` `slow_variation` `moment_one_le` `psiLittleO_of_subGaussian` `deepRH_of_subGaussian` `sub-Gaussian` `Wick` `moments of the zeros`
 - formulas: `psi0 χ u` `zsum χ 0 T` `Real.sqrt u \* Real.log u`
 - where: Dec31/DeepLine, Dec26/PrimesInAP, Dec26/NFExplicit, Dec25/ZetaDirac, Nov21/DrhChallenge, Ports/AlpogeRow0b
 

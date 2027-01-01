@@ -8875,3 +8875,13 @@ For every primitive Dirichlet `χ`: the Euler products converge on the whole lin
 logarithmic measure (`deepRH_almost_every_primitive`); averaged over `[x, 2x]` it holds at every height (`avgPsiT_littleO_primitive`). In the gas's words: each
 zero is a wave in the charged energy, of size `√x/|ρ|`; the line converges when their phases save one logarithm; on average and in mean square they do. What is
 open is the pointwise cancellation. The `x^{1/4}` left by the contour at `¼` is below every wave, so the left half-plane does not enter.
+
+### 10.541 The 31st: Conrad's condition at every x is one statement about the zeros' moments
+
+Tom: "now try Conrad's condition for every x", "search what we have for conrads very very well", "Moments route". Join 730, `DeepLine/Moments.lean`.
+
+The search found the same gap four ways (the stopped hole's flow, Cramér's measure, the squashed heights, the single Frobenius at every level): between
+`1/log x` and `1/√x`. Moments of order `2k`, `k = ⌊log X⌋`, over `[X, X²]` close it: if they are sub-Gaussian, `(Ck)^k`, then one exception would put
+`(εk)^{2k}/√x` into them, too much, so Conrad's condition holds at every `x` and deep RH holds on the whole line (`psiLittleO_of_subGaussian`,
+`deepRH_of_subGaussian`, standard axioms). At `k = 1` the moment bound is proved (Cramér). The rest is that pairs of zeros determine all their moments, as for
+free fermions: the GUE picture, and CASCADE's thermal `allMoments` in Mostaque's repository, whose statement is the same shape for a thermal state. Open.

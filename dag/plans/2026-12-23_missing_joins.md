@@ -18545,6 +18545,31 @@ Tom, 2026-12-31: "Prove both".
 
 **Not here.** Link 5 did not move. `κ(2l) > κ(l)/4`; the rate `δ` in terms of `l`.
 
+## 730. Conrad's condition at every `x` from sub-Gaussian moments: deep RH on the whole line rests on one statement about the zeros, 2026-12-31
+
+Tom, 2026-12-31: "now try Conrad's condition for every x", "search what we have for conrads very very well before taking the moments", "Moments route".
+
+**Lean.** `Vendor/Whole/Dec31/DeepLine/Moments.lean`, `RH.DeepLine.Moments`, standard axioms (`PortAxioms.lean`). The search first:
+`dag/plans/2026-12-31_conrad_found.md` (twelve items; no pair correlation, no linear independence of ordinates, no higher moment in the tree).
+
+- `moment χ k X = ∫_X^{X²} (|ψ₀(χ, u)|/√u)^{2k} du/u`, a window of length `log X` in `log u`, which resolves the ordinates at their spacing.
+- `SubGaussianMoments χ` (named, open): `moment χ k X ≤ log X · (C k)^k` at `k = ⌊log X⌋`, `X` large.
+- `slow_variation`: `‖ψ₀(u) − ψ₀(x)‖ ≤ (u − x + 1) log u + (u − x)`.
+- `moment_one_le`: at `k = 1` the bound holds, `≤ C log X`, from Cramér's mean square on dyadic blocks (`AlmostDeep.block_sq_le`).
+- `psiLittleO_of_subGaussian`: `SubGaussianMoments χ → ψ₀(χ, x) = o(√x log x)`. One exception `|ψ₀(x)| > ε √x log x` keeps `|ψ₀(v)|/√v ≥ ε k` on
+  `[x − ε√x/8, x]`, so it puts `(εk)^{2k} ε/(8√x)` into the moment at `X = √x`; `(ε²k/C)^k` outgrows `e^k ≈ √x` (`growth`).
+- `deepRH_of_subGaussian`: for every primitive `χ`, the Euler products converge on the whole critical line.
+
+**What it teaches.** The four forms of the gap (the flow's `1/log x` against `1/√x`, the mean square's `1/log² X` against one exception's `1/√X`, the
+heights between `e^{√log x}` and `√x`, one Frobenius against many) are closed together by moments of order `log x`: the pointwise condition is the
+statement that the zeros' phases `x^{iγ}` have Gaussian moments uniformly on `[X, X²]`, that is, that pairs determine all moments (Wick). That is the free-fermion
+(GUE) picture of the zeros; Rudnick–Sarnak prove its `n`-level correlations for restricted Fourier support, which does not reach `k ≈ log X` at the zeros' spacing.
+CASCADE's `allMoments` (github.com/emad-ii/physics, `Derivations/FlowSymmetry.lean`) is the same identification for a fermionic thermal state; it bounds nothing about `ζ`.
+
+**Triviality.** Not vacuous: the bound holds at `k = 1` (`moment_one_le`), and any `χ` failing Conrad's condition breaks it at `k = ⌊log X⌋`.
+
+**Not here.** `SubGaussianMoments` itself.
+
 ## 731. The forms of level 334 are the modes of the 167 network's edges: `42 = 1 + 28 + 13`, and `W₂` splits the 13 as `7 + 6`, 2026-12-31
 
 Tom, 2026-12-31: "prove the level-2 multiplicities 1 + 28 + 13 and see if there is a discovery and write it up". Thesis chapter 5,

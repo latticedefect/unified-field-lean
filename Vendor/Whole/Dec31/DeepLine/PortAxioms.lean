@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec31.DeepLine.DeepEquiv
 import Vendor.Whole.Dec31.DeepLine.AlmostDeep
+import Vendor.Whole.Dec31.DeepLine.Moments
 
 /-!
 # DeepLine: the axioms of the November chain's headline theorems
@@ -23,3 +24,7 @@ set_option autoImplicit false
 #print axioms RH.DeepLine.explicitFormulaQuarter
 #print axioms RH.DeepLine.recip_bound
 #print axioms RH.DeepLine.zeroCount_holds
+#print axioms RH.DeepLine.Moments.slow_variation
+#print axioms RH.DeepLine.Moments.moment_one_le
+#print axioms RH.DeepLine.Moments.psiLittleO_of_subGaussian
+#print axioms RH.DeepLine.Moments.deepRH_of_subGaussian
