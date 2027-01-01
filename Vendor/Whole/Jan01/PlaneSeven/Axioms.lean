@@ -1,4 +1,4 @@
-import Vendor.Whole.Jan01.PlaneSeven.Joins
+import Vendor.Whole.Jan01.PlaneSeven.Frustration
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -30,3 +30,11 @@ import Vendor.Whole.Jan01.PlaneSeven.Joins
 #print axioms RH.PlaneSeven.colour_lay
 #print axioms RH.PlaneSeven.four_keeps_three
 #print axioms RH.PlaneSeven.corner_wave
+#print axioms RH.PlaneSeven.sum_prod
+#print axioms RH.PlaneSeven.golden_is_corner
+#print axioms RH.PlaneSeven.frustration_is_hands
+#print axioms RH.PlaneSeven.backbone
+#print axioms RH.PlaneSeven.exists_turned
+#print axioms RH.PlaneSeven.turned_colours
+#print axioms RH.PlaneSeven.corner_sum
+#print axioms RH.PlaneSeven.loop_turns_corner

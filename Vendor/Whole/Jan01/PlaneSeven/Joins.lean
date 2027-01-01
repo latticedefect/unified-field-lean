@@ -23,7 +23,10 @@ Tom, 2027-01-01: "where does it join on into the tree".
 **Triviality.** Each is a short step from a theorem that was there; the content is in the theorems named. That the squares modulo 7 are the lines of
 the Fano plane, and that they give the Hamming code and `E₈`, is classical.
 
-**Not here.** A link to the mass gap: none is known. That the equal equation for `η` and `ω` comes from one map between them is not shown.
+**Next.** `Frustration.lean`: `ω` acts on seven points of `cm7` and goes round a corner (`loop_turns_corner`), and `η` is a root of the polynomial whose
+discriminant is the 7 of chapter 6's `144 − 7`.
+
+**Not here.** A link to the mass gap: none is known.
 -/
 
 set_option autoImplicit false
