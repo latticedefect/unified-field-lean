@@ -1,4 +1,4 @@
-import Vendor.Whole.Jan01.PlaneSeven.Closing
+import Vendor.Whole.Jan01.PlaneSeven.Joins
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -19,3 +19,14 @@ import Vendor.Whole.Jan01.PlaneSeven.Closing
 #print axioms RH.PlaneSeven.sign_law
 #print axioms RH.PlaneSeven.group_five_finite
 #print axioms RH.PlaneSeven.group_six_infinite
+#print axioms RH.PlaneSeven.squares_eq_qr
+#print axioms RH.PlaneSeven.row_is_corner
+#print axioms RH.PlaneSeven.corners_give_e8
+#print axioms RH.PlaneSeven.meet_once
+#print axioms RH.PlaneSeven.paley_seven
+#print axioms RH.PlaneSeven.colour_turn
+#print axioms RH.PlaneSeven.seven_closes_iff
+#print axioms RH.PlaneSeven.lay_rot
+#print axioms RH.PlaneSeven.colour_lay
+#print axioms RH.PlaneSeven.four_keeps_three
+#print axioms RH.PlaneSeven.corner_wave

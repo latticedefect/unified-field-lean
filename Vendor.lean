@@ -17327,6 +17327,7 @@ import Vendor.Whole.Jan01.PlaneSeven.Seven
 import Vendor.Whole.Jan01.PlaneSeven.Wheel
 import Vendor.Whole.Jan01.PlaneSeven.Curvature
 import Vendor.Whole.Jan01.PlaneSeven.Closing
+import Vendor.Whole.Jan01.PlaneSeven.Joins
 import Vendor.Whole.Jan01.PlaneSeven.Axioms
 import Vendor.Whole.Jan01.GasCharge.Neutral
 import Vendor.Whole.Jan01.GasCharge.Pair
