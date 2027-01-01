@@ -11,7 +11,7 @@ are joined into one.
 * `loc L p`: the lattice at `p`. `mem_of_loc`: a vector that is in `L` at every prime is in `L`.
 * **`many L A S`**: the vectors that are in `A p` at each `p ∈ S` and in `L` at every other prime. **`loc_many`**: so its lattice at `p ∈ S` is that of `A p`, and elsewhere that of `L`.
 * **`down_many`**, **`up_many`**: its two indices are the products of the indices at the legs. `everyLeg`: a `LegModification` with `legs = S`.
-* `many_empty`, `many_singleton`, **`many_union`**: no leg gives `L`, one leg gives `A p`, and the legs can be put on in any order, all at once or one after the other.
+* `many_empty`, `many_singleton`: no leg gives `L`, one leg gives `A p`. **`step_down`**, **`step_up`**: a leg `q` put on a configuration `S` is a step at `q` alone, with the indices of the one leg `A q`. **`many_union`**: so the legs can be put on in any order, all at once or one after the other.
 * `integral_many`, `even_many`: it is integral and even if each `A p` is.
 -/
 
@@ -296,11 +296,83 @@ def everyLeg (h : Fam L A S) : LegModification V where
   down_legs := by rw [down_many h]; exact (primeFactors_prod_pow h.prime h.down).2
   up_legs := by rw [up_many h]; exact (primeFactors_prod_pow h.prime h.up).2
 
-/-- **The legs can be put on one after the other, in any order**: more legs on `many L A S` give `many L A (S ∪ T)`. -/
-theorem many_union [DecidableEq ℕ] (h : Fam L A (S ∪ T)) (h' : Fam (many L A S) A T) : many (many L A S) A T = many L A (S ∪ T) := by
+/-! ## One leg after the other -/
+
+/-- The index of a lattice over `loc J' p` sees only its lattice at `p`. -/
+theorem relIndex_of_loc {J' M M' : AddSubgroup V} {p a : ℕ} (h1 : loc M p = loc M' p) (h2 : ∀ y ∈ loc M p, p ^ a • y ∈ loc J' p) : (loc J' p).relIndex M = (loc J' p).relIndex M' := by
+  have key : ∀ N : AddSubgroup V, loc N p = loc M p → N ⊔ loc J' p = loc M p ⊔ loc J' p := fun N hN => by
+    refine le_antisymm (sup_le_sup_right (hN ▸ le_loc N p) _) (sup_le (fun y hy => ?_) le_sup_right)
+    obtain ⟨m, hm, h3⟩ := (hN ▸ hy : y ∈ loc N p)
+    have h5 := gcd_smul_mem (L := N ⊔ loc J' p) (m := p ^ a) (k := m) (x := y) (AddSubgroup.mem_sup_right (h2 y hy)) (AddSubgroup.mem_sup_left h3)
+    rwa [show (p ^ a).gcd m = 1 from (Nat.Coprime.pow_right a hm).symm, one_smul] at h5
+  rw [← AddSubgroup.relIndex_sup_right, key M rfl, ← key M' h1.symm, AddSubgroup.relIndex_sup_right]
+
+/-- Between the legs `S` and `S ∪ {q}` only the place `q` changes. -/
+theorem mem_insert_iff [DecidableEq ℕ] {q : ℕ} (hq : q.Prime) {x : V} (hx : x ∈ many L A S) : x ∈ many L A (insert q S) ↔ x ∈ loc (A q) q := by
+  classical
+  refine ⟨fun h => by have := mem_many.1 h q hq; rwa [if_pos (mem_insert_self q S)] at this, fun h => mem_many.2 fun p hp => ?_⟩
+  by_cases e : p = q
+  · subst e; rwa [if_pos (mem_insert_self p S)]
+  · have := mem_many.1 hx p hp
+    by_cases hS : p ∈ S
+    · rw [if_pos (mem_insert_of_mem hS)]; rwa [if_pos hS] at this
+    · rw [if_neg fun h1 => (mem_insert.1 h1).elim e hS]; rwa [if_neg hS] at this
+
+theorem mem_insert_iff' [DecidableEq ℕ] {q : ℕ} (hq : q.Prime) (hqS : q ∉ S) {x : V} (hx : x ∈ many L A (insert q S)) : x ∈ many L A S ↔ x ∈ loc L q := by
+  classical
+  refine ⟨fun h => by have := mem_many.1 h q hq; rwa [if_neg hqS] at this, fun h => mem_many.2 fun p hp => ?_⟩
+  by_cases e : p = q
+  · subst e; rwa [if_neg hqS]
+  · have := mem_many.1 hx p hp
+    by_cases hS : p ∈ S
+    · rw [if_pos hS]; rwa [if_pos (mem_insert_of_mem hS)] at this
+    · rw [if_neg hS]; rwa [if_neg fun h1 => (mem_insert.1 h1).elim e hS] at this
+
+/-- **Putting the leg `q` on a configuration `S` is a step at `q` alone**, down by the index of the one leg `A q`. -/
+theorem step_down [DecidableEq ℕ] {q : ℕ} (h : Fam L A (insert q S)) (hqS : q ∉ S) : (many L A S ⊓ many L A (insert q S)).relIndex (many L A S) = (L ⊓ A q).relIndex L := by
+  have hqi := mem_insert_self q S
+  have hq := h.prime q hqi
+  have hS := h.sub (subset_insert q S)
+  obtain ⟨a, ha⟩ := h.pow_down hqi
+  have e1 : many L A S ⊓ many L A (insert q S) = loc (A q) q ⊓ many L A S := by
+    ext x; rw [AddSubgroup.mem_inf, AddSubgroup.mem_inf, and_comm]; exact and_congr_left fun hx => mem_insert_iff hq hx
+  have e2 : L ⊓ A q = loc (A q) q ⊓ L := by
+    ext x; rw [AddSubgroup.mem_inf, AddSubgroup.mem_inf, and_comm]; exact and_congr_left fun hx => (h.mem_iff hqi hx).symm
+  rw [e1, e2, AddSubgroup.inf_relIndex_right, AddSubgroup.inf_relIndex_right]
+  refine relIndex_of_loc (a := a) (loc_many_off hS hq hqS) fun y hy => ?_
+  rw [loc_many_off hS hq hqS] at hy
+  obtain ⟨m, hm, hy⟩ := hy
+  exact ⟨m, hm, by rw [smul_comm]; exact ha _ hy⟩
+
+/-- Up by the index of the one leg `A q`. -/
+theorem step_up [DecidableEq ℕ] {q : ℕ} (h : Fam L A (insert q S)) (hqS : q ∉ S) : (many L A S ⊓ many L A (insert q S)).relIndex (many L A (insert q S)) = (L ⊓ A q).relIndex (A q) := by
+  have hqi := mem_insert_self q S
+  have hq := h.prime q hqi
+  obtain ⟨b, hb⟩ := h.pow_up hqi
+  have e1 : many L A S ⊓ many L A (insert q S) = loc L q ⊓ many L A (insert q S) := by
+    ext x; rw [AddSubgroup.mem_inf, AddSubgroup.mem_inf]; exact and_congr_left fun hx => mem_insert_iff' hq hqS hx
+  have e2 : L ⊓ A q = loc L q ⊓ A q := by
+    ext x; rw [AddSubgroup.mem_inf, AddSubgroup.mem_inf]; exact and_congr_left fun hx => (h.mem_iff' hqi hx).symm
+  rw [e1, e2, AddSubgroup.inf_relIndex_right, AddSubgroup.inf_relIndex_right]
+  refine relIndex_of_loc (a := b) (loc_many_leg h hqi) fun y hy => ?_
+  rw [loc_many_leg h hqi] at hy
+  obtain ⟨m, hm, hy⟩ := hy
+  exact ⟨m, hm, by rw [smul_comm]; exact hb _ hy⟩
+
+/-- The further legs, as one-leg modifications of the configuration `S`. -/
+theorem fam_step [DecidableEq ℕ] (h : Fam L A (S ∪ T)) (hd : Disjoint S T) : Fam (many L A S) (fun q => many L A (insert q S)) T := by
+  have key : ∀ q ∈ T, Fam L A (insert q S) ∧ q ∉ S := fun q hq =>
+    ⟨h.sub (insert_subset (mem_union_right S hq) subset_union_left), fun h1 => disjoint_left.1 hd h1 hq⟩
+  exact ⟨fun q hq => h.prime q (mem_union_right S hq), fun q hq => by rw [step_down (key q hq).1 (key q hq).2]; exact h.down q (mem_union_right S hq),
+    fun q hq => by rw [step_up (key q hq).1 (key q hq).2]; exact h.up q (mem_union_right S hq)⟩
+
+/-- **The legs can be put on in any order**: the legs `T` put on the configuration `S` give the configuration `S ∪ T`. -/
+theorem many_union [DecidableEq ℕ] (h : Fam L A (S ∪ T)) (hd : Disjoint S T) : many (many L A S) (fun q => many L A (insert q S)) T = many L A (S ∪ T) := by
+  have h' := fam_step h hd
   refine ext_loc fun p hp => ?_
   by_cases hT : p ∈ T
   · rw [loc_many_leg h' hT, loc_many_leg h (mem_union_right S hT)]
+    exact loc_many_leg (h.sub (insert_subset (mem_union_right S hT) subset_union_left)) (mem_insert_self p S)
   · rw [loc_many_off h' hp hT]
     by_cases hS : p ∈ S
     · rw [loc_many_leg (h.sub subset_union_left) hS, loc_many_leg h (mem_union_left T hS)]
@@ -347,6 +419,8 @@ end
 #print axioms RH.EveryLeg.loc_many
 #print axioms RH.EveryLeg.down_many
 #print axioms RH.EveryLeg.up_many
+#print axioms RH.EveryLeg.step_down
+#print axioms RH.EveryLeg.step_up
 #print axioms RH.EveryLeg.many_union
 #print axioms RH.EveryLeg.integral_many
 #print axioms RH.EveryLeg.even_many

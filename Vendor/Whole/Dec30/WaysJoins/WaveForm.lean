@@ -127,7 +127,7 @@ def rightT : Quad 10 10 10 23 := ((List.finRange 4).flatMap fun a => (List.finRa
 /-- The number at which the forms are tried. -/
 def beta : ℕ := 2 ^ 44
 
-/-- A fourPhases at that point. -/
+/-- A phase at that point. -/
 def alongZ (v : V4) : ℤ := out (v 0 * place beta 1 (1 : Fin 23) + v 1 * place beta 1 (4 : Fin 23) + v 2 * place beta 1 (9 : Fin 23) + v 3 * place beta 1 (11 : Fin 23))
 
 /-- `fourPhases` for the kernel. -/

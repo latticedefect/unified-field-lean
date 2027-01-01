@@ -18424,6 +18424,26 @@ Tom, 2026-12-31: "chase arekelov theory".
 **Lattices** (same file). `arDeg L = −log covol L`. `seat_degree`: the seat of `L` on the loop of `p` has renormalised degree `arDeg L` mod `log p`. `rung_degree`: the rung with legs `V` has `arDeg (L ∩ L') = arDeg L − Σ_{v ∈ V} ℓ(v)`, from `log_covolume_common` (Map) and `degree_eq_length` (Legs). gln's `Degrees` (line 10603) is the same degree for hermitian bundles, `deg = vol − ht`, with slopes; the tree has no slope filtration of its own.
 
 
+## 721. Thesis chapter 8 (September text): the gauge group's exact content on the tree's cell, octonions, `E₈` roots and Hecke matrices, 2026-12-31
+
+Files `Vendor/Whole/Dec31/ThesisCh8/{Cell, Lie, Fano, E8Moments, Hecke, Counts, FrameworkGauge, Axioms}.lean`, namespace `RH.ThesisCh8.Sept` and Tom's `RH.Thesis.Framework.{Substrate.GaugeGroupFCC, GaugeGroupPhyslib, G2AsOctonionAutomorphism, StabilizerDimensionChain, SU3Convergence, MagicSquareColumn, F4AsMatter, FanoOctonion, Brandt.E8ColorDecomposition, RootSectorDecomposition, MatterBridgeHecke, YangMills.BetaZeroFactorization}`. Work list `dag/plans/2026-12-31_thesis_ch8_lean_todo.md` (139 items, found-table). On top of the 12-30 chapter-8 work `Dec30/ThesisCh8/{Roots, Octonion, Generations, F4}`.
+
+**Used by name.** `RH.PackingJoins.e8_isDesign_seven`, `RH.GluedGenus.{e8RootsDbl, e8Roots, e8Roots_card_vendored, e8_inner_counts_vendored}`, `RH.ThesisCh8.{fourth_moment, confinement_split, neutral, colourA2, matter, f4, hurw, cards, fano_three_four, assoc_counts}`, `RH.Connect.Octavians.fanoLines`, `RH.ThesisCh4.{charpoly_eq, qbZ, cpZ_factor}`, `RH.ThesisCh4.HeckeLadder.{golden_hecke_table, B3 … B29}`, `RH.ThesisCh5.HeckeTable.tower_walks`, `RH.Thesis.Framework.Constants.{σ_values, NB₆_eq}`, `RH.ThesisCh7.Golden.zeta_neg_one`, `RH.Connect.E8Arithmetic.e8Exponents_sum_vendored`; Mathlib's `Matrix.card_GL_field`, rank–nullity.
+
+**Joined.**
+- **`dim su(n) = n² − 1`** for every `n` (`finrank_traceless`), the Gell-Mann matrices a trace-orthonormal basis, `∑(λ_a/2)² = (4/3)I`; `u(n) = su(n) ⊕ ℂI` with the scalar central (`trace_split`): the chapter's "ninth gluon" is the trace, colourless as a theorem.
+- **The twelve FCC neighbours under the `[111]` rotation**: four free orbits, so `ℂ¹² = 8 ⊕ 4` (non-trivial ⊕ trivial), correcting `8 + 3 + 1`; `|O_h| = 48 = |Φ(F₄)|` with `−I`, 24 rotations `= |2T|`; `cos²([111],[110]) = 2/3`; the contact shell's squares and hexagons; BPT radii `M`, `9M`; `D = 26` from the tree's `ζ(−1)`.
+- **Fano.** `|GL(3, 𝔽₂)| = 168`; the tree's `fanoLines` is `PG(2, 2)` (`e₇ = 111`); each non-time unit on one colour line and two matter lines; the Hamming code's weight-3 words are exactly the tree's lines, and they span it (so the incidence matrix generates the code; it is not its parity check).
+- **`E₈` from the 7-design**: `∑(x·u)^{2,4,6} = 60, 36, 30 |u|^{2,4,6}` in every direction, the structure factor `240 + 30|q|² + (3/2)|q|⁴ + |q|⁶/24 + O(|q|⁸)`, the tight frame `∑α_iα_j = 60δ_ij`, the Gram `G² = 60G`, `tr G = 480` (spectrum `60⁸0²³²`); axis cross moments `12, 6, 2`; `248 = N_B₆ + 104`, `288 = 240 + 48` on the tree's objects.
+- **The colour split counted** (`Counts`): `240 = 72 + 6 + 162`, `72 = 40 + 32`, the four sectors `40, 96, 66, 38`.
+- **§8.5.4 on the tree's Hecke matrices**: `Q_b(2) = 13`, `Q_b(1) = −47`; every orbit-b power sum of the chapter's tables (`T₂: 2, 11`; `T₃: 3, 12`; `T₇: 11, 194`; `T₁₁: 0, 36`; `T₁₃: 9, 72`; `T₁₇: 192`; `T₂₉: −168`) as `tr B_q^k − (q + 1)^k − golden`; `137 = 53 + 50 + 47 − 13` across 197 and 167.
+
+**Corrections.** `12 = 8 + 4`, not `8 + 3 + 1`; the Fano incidence matrix is a generator of the Hamming code, not its parity check; `√(2/3)` is a projected axis, not the horizon's shadow; the `32` of `144 = 32 + 112` is the pair `±α`, not four in-plane roots; the golden pair collapses (`(μ₁ − μ₂)² = 5b_q²`) at `q = 5, 11, 47`, so "`T₅` is excluded by ramification" is not the mechanism.
+
+**What it teaches.** What the chapter calls the gauge group's geometric origin has an exact core and a reading: the core is `su(3)` (dimension, basis, Casimir, centre, trace), the `E₈` design and the Fano plane as `PG(2, 2)`; the reading is which of these is colour. The lattice route gives the `8` and nothing of `SU(2) × U(1)`; the tree's `Generations` gives `SU(2)_L` as a root of the neutral `E₆` and hypercharge inside `SO(10)`.
+
+**Not here.** `Stab_{G₂}(e) = SU(3)` and `Der 𝕆` (no `G₂` in Lean); the sector-resolved interaction tables and Gram spectra (double passes over the roots); the weight-3 and weight-4 level-167 spaces (the 27, the matter bridge); `Q_b^{(T₃, T₅, T₇)}(2)`; the photon eigenvalue at every level; Euler's pentagonal theorem. (All but the weight-3/4 spaces were closed in joins 760, 790, 798.)
+
 ## 722. Thesis chapter 9 (September text) joined: the floor `(√q − 1)²` on the tree's four level-167 certificates, the composite Hecke steps as graphs, `T₂₈ = 1 + 2T₂` on the golden plane, 2026-12-31
 
 Tom, 2026-12-31: chapter 9 mined as chapters 4–7 ("the agent who read it does it", "join in Lean before certificates").
@@ -19030,6 +19050,23 @@ Tom: "write it up no energy escapes because its perfect transmission with light"
 
 **Not here.** That the states begin with nothing escaped: it stays a condition on the states at one time. That such states with ripples exist.
 
+## 760. Thesis chapter 8, open items: `dim Der(𝕆) = 14` and its `e₇`-stabiliser `8`, the charpolys of `B₃, B₅, B₇`, the sector tables, the photon at every level, 2027-01-01
+
+Tom, 2027-01-01: "work on the open items of chapter 8", "can we not prove this in lean", "did you sreach what we have". Files `Vendor/Whole/Dec31/ThesisCh8/{Closures, Casimir, Photon, Tables, FanoAut, HeckeCharpoly, DerOct}.lean`, `RH.ThesisCh8.Sept`; `Axioms.lean` extended. Work list `dag/plans/2026-12-31_thesis_ch8_lean_todo.md` (items marked 2027-01-01). Follows join 721.
+
+**Searched first.** `Der 𝕆` and any `G₂` Lie algebra: none in the tree. Found and joined: `RH.LisiTriality.adQ_mul` (an order-3 automorphism of `𝕆`), `RH.ColourTime.tri_lift`, `tri_time` (`E₈`'s triality fixing time and shifting the lifted FCC colours), `RH.SorryFill.sum_ssHeckeMatrixC_one_col` / `RH.BrandtCommute.B_col` (column sums `ℓ + 1` at every level), Mathlib's `ModularForm.levelOne_odd_weight_eq_zero`. No explicit characteristic polynomial of `B_q(167)`, `q ≥ 3` (join 715 relates it to `T_q` without writing it).
+
+**Joined and proved.**
+- **`G₂` and `SU(3)` in dimension.** `finrank_der`: the derivations of the tree's octonion product have dimension 14; `finrank_stab`: those killing `e₇` have dimension 8; `e7_images`: `De₇` takes 6 independent directions (`S⁶ = G₂/SU(3)`). Lower bounds by 14 explicit integer derivations, upper bound by a Sage certificate checked in the kernel over `ℤ`. `adQ_in_G2`: the tree's `adQ` is an element of `Aut(𝕆)` fixing `e₁ + e₃ + e₅`, of order 3 on the unit octavians.
+- **The Hashimoto values of §8.5.4.** `charpoly_B3`, `charpoly_B7` by the Krylov method (made general, `charpoly_of_krylov`); `factor5`: `B₅` has no cyclic vector (golden pair collapsed), so the golden plane is split off by a determinant-1 integer basis change, then Krylov on the `13 × 13` rest: `charpoly B₅ = (X + 1)²(X − 6)Q₅`. So `Q₃(2) = −53`, `Q₅(2) = 7168`, `Q₇(2) = 137`, `Q₃(1) = 7`, `Q₅(1) = −2612`, `Q₇(1) = −2639`.
+- **The sector tables** (`Tables`): 240 roots written out and proved equal to `e8RootsDbl`; every entry of Tables I and II for each of the six root types; the uniform 72 from every neutral root to the coloured 168; the axis swap sends exactly 60 of the 72 neutral roots out; chirality `16 + 16`; the four sector Gram spectra with an explicit eigenbasis.
+- **The photon at every level** (`Photon`): `1ᵀB(ℓ) = (ℓ + 1)1ᵀ` and `det((ℓ + 1)I − B(ℓ)) = 0` for every prime `p` and good `ℓ`.
+- **Smaller closures.** `C₂(adj) = 3` via the Fierz identity (`Casimir`); `h^∨(F₄) = 9` from the tight frame of the tree's `F₄`; the FCC Voronoi cell's 14 vertices; `O`'s rotation classes, axes `3 + 4 + 6 = 13`; `D₈` and the spinor roots are 3- but not 4-designs; the twelve neighbours in `E₈` split `6 + 6` in the coloured 168; `|Aut(Fano)| = 168` as permutations; `M₁₃(SL₂(ℤ)) = 0`.
+
+**What it teaches.** The chapter's `G₂ = Aut(𝕆)` and `SU(3) = Stab(e₇)` now rest on the octonion table itself: 14 and 8 are dimensions, and the 6 is the sphere that `e₇` can move on. The "three forces" values `13, −53, 137` are eigenvalue products of the tree's Hecke matrices, and `T₅`'s large value comes with its collapsed golden pair, which is what breaks the cyclic-vector method.
+
+**Not here.** The isomorphism of the 8-dimensional stabiliser with `su(3)` as a Lie algebra (closed in 790); the weight-3 and weight-4 spaces at level 167; the representation-level `F₄ × G₂` branching (characters in 798); Euler's pentagonal theorem (790); `T₁₃` (790); dimension 26 (798).
+
 ## 751. The space of the zeros is quaternionic, and the quaternion commutes with the flow: constantterm/gln's `J` on the zeros' side, 2026-12-31
 
 Tom, 2026-12-31: "keep going on gln".
@@ -19200,114 +19237,6 @@ Tom: "aren't you supposed to be mining". From OpenAI's release of 31 December 20
 
 **Not here.** That the vacuum metric with an echo exists (their Theorem 3.7); beams and the threshold for waves.
 
-## 769. One space at level `N` for all its characters: the flow of `ℝ × (ℤ/N)ˣ` whose joint eigenvalues are the zeros of every `L(χ)`, constantterm/gln's `H1` shape on the zeros' side, 2027-01-01
-
-Tom, 2027-01-01: "keep going on gln".
-
-**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LevelSpace.lean` (`RH.MeetIntegers.LevelSpace`), standard axioms, no hypothesis.
-
-**Used by name.** `Zc`, `ordc`, `on_line` (DirichletZeros, from `New.grh`); `phase_eq`, `norm_phase` (Eigen); Mathlib's `DirichletCharacter.unit_norm_eq_one`, `MulChar.ext`.
-
-**The argument.** gln's `H1` splits over the irreps `(π, t)` of their flow, with `π` a representation of its compact part (`Flow.ker`) and `t` a height (`Irrep.matrix`), and with multiplicity given by the order of `L(π)` (`HasOrder`, `TheoremB`). In the idèle class group the compact part is `Ẑ^×`. At level `N`:
-- `HN N` is `ℓ²` over the pairs `(χ, ρ)`, a character mod `N` and a zero of `L(χ)`;
-- `act t u` multiplies the coordinate of `(χ, ½ + iγ)` by `χ(u) e^{iγt}`, and is a unitary action of `ℝ × (ℤ/N)ˣ` (`norm_act`, `act_mul`);
-- `joint_eigen_iff`: there is `v ≠ 0` with `act t u v = χ₀(u) e^{ilt} v` for all `t, u` iff `L(χ₀, ½ + il) = 0`. The compact part separates the characters (`MulChar.ext`) and time separates the zeros.
-
-**Not here.** Multiplicities (one coordinate per zero), and the maps from level `N` to level `NM`.
-
-## 771. Energy that has escaped does not fade: the condition of the rate of light is needed, 2027-01-01
-
-Tom: "okay close the opened"; earlier, "it either kicks into a mass particle, or decays as heat". Files `Dec31/ExactRipple/{Polarized, Escape}.lean`, `RH.GravityLaw.EinsteinLimit`. It closes what 755 and 766 left open.
-
-**What was there**, used by name: `energyN_form`, `coupOp_symm`, `gRen_rate`, `Fw.form_limit`, `wave_states`, `follow_family` (766), `totE_deriv`, `Fw.ripple_light_limit` (755, 759), `isWave_const`.
-
-**Joined.** No hypothesis. **`Pol.wave`**: with `P' = 1/4` everywhere a Gowdy universe is `P_tt = e^(−2t) P_θθ`; `steadyU_energy`: the one that expands at the steady speed `R` has the energy `L R²/2` at every time. `totE_comb`: the energy of a sum of two states, up to the product of the roots. **`escape_exists`**: for every `A > 0` there are unit states of bounded energy that follow the universe standing still, whose energy beyond it tends to `A` at every time of the interval, and energy has escaped from them (`¬Tight`). They are the still universe with a part of norm `ε` that expands at the speed `√(2A/L)/ε`.
-
-**What it teaches.** Escaped energy is all motion and no bonds, and the bonds are what the first law takes from. So it stands still while light falls as `e^(−t)`: the two ends of `Fw.ripple_between`, between no fall and `e^(−2t)`, are not both idle, for the upper one is reached.
-
-**Not here.** That escaped energy is a mass: nothing says it rests at a place.
-
-## 772. Ripples on a universe that moves, 2027-01-01
-
-File `Dec31/ExactRipple/Moving.lean`. **What was there**: as in 766, with Mathlib's Riemann–Lebesgue lemma.
-
-**Joined.** **`moving_wave`**: on every universe with `P' = 1/4`, whatever `P` does in place and time, there are exact ripples of any energy, as low as we like; the energies add because the overlap of a fixed speed with a fast wave tends to zero (`overlap`). `stiff_motion`, `stiff_bonds`: what has little norm has little energy, also when the universe moves. **`ripples_exist_moving`**: for every such solution with `P > 0` on the interval, states that follow it with the energy `A` beyond it, none escaped, and it falls as `e^(−(t − a)) A`.
-
-**What it teaches.** Ripples need no quiet background. They ride on a universe that expands and has waves of its own, they redshift as light does, and it is not changed by them.
-
-**Not here.** Universes with both fields `P`, `P'` moving: the tree has no theorem that gives their solutions from their start.
-
-## 773. The shortest ripples, each point against its neighbours, fade as light does, 2027-01-01
-
-Files `Dec31/ExactRipple/{Short, ShortExist}.lean`. **What was there**: `grad_fst_x`, `grad_fst_y`, `lattice_growth`, the packets of `fol_sharp` with their bounds (`dataBound_of`, `relE_small`, `comp_pkF_sub_le`), `siteF`, `Fw.ripple_light_limit`.
-
-**Joined.** No hypothesis. **`exists_short_lattice`**: on the line of a still universe the classical lattice is linear, so the wave `cos(2π⌊(n+1)/2⌋ j/(n+1))`, which is `(−1)^j` for an even number of points, is an exact solution of the lattice, with any energy. **`fol_short`**: packets that carry it. **`short_stiff`**: near them nothing with little norm has more than a little energy. **`ripples_exist_short`**: states that follow the still universe and carry this wave (`ShortAt`) with the energy `A`; none has escaped; it falls as `e^(−(t − a)) A`.
-
-**What it teaches.** The lattice has no length below which ripples stop being light in this sense: at its own spacing the energy still falls as light's. Short ripples go round the circle more slowly than light; the rate does not see that, because motion and bonds are equal in the mean at every length.
-
-**Triviality, all three.** For `A = 0` they say nothing new; the content is `A > 0`.
-
-## 770. Measurement is snapping to integers: the snap is a measurement exactly when the windings are whole numbers, 2027-01-01
-
-Tom, 2027-01-01: "whats next entanglement quantum measurment", "yeah we thought mesasurement was lattice snapping, dirac maxewell", "Prove it".
-Searched first: the derivation chain's §3 ("Measurement = snapping to integers", `docs/DERIVATION_CHAIN_CLEAN.md`); the tree's measurement as
-Frobenius and its readout (`RH.MeasurementFrobenius.readout`, `readout_trivial_iff_flipTrivial`, the golden Bell pair and Tsirelson in `GoldenBell`),
-the vortex that no gauge removes (`RH.ThesisDirac.vortex_felt`), Maxwell from the triangles (`triangles_are_maxwell`), Dirac in the field
-(`minimal_coupling`), the massless spin one as Maxwell's (`RH.DiracTwistor.maxwell_iff`). No theorem said that snapping to integers is a measurement.
-New, `Vendor/Whole/Jan01/Snap/Snap.lean` (`RH.Snap`, 13 theorems with `#print axioms` in `Axioms.lean`, standard). **Speculative as physics**: that
-the snap is the collapse is the chain's reading; the algebra of the channel is proved.
-
-- The snap coefficient `c(k) = (1/2π)∫₀^{2π} e^{ikθ} dθ`: `snapCoeff_zero` (`1`), `snapCoeff_int` (`0` at every other integer), `snapCoeff_closed`
-  (`(e^{2πik} − 1)/(2πik)`), **`snapCoeff_norm_lt`** (`|c(k)| = |sin πk|/|πk| < 1` off `0`), **`snapCoeff_mem_iff`** (`c(k) ∈ {0, 1}` exactly at the integers).
-- `snap w ρ = c(wᵢ − wⱼ) ρᵢⱼ`: `snap_diag` (the Born weights are kept); **`snap_idem_iff`** (reading out twice is reading out once, for every state,
-  exactly when every difference of windings is an integer); **`snap_of_int`** (then it keeps each winding's block and erases the coherence between
-  windings: it commits); **`snap_blurs`** (at a non-integer difference the coherence is damped, `0 < |c| < 1`, never erased).
-- **`readout_z2`**: the tree's readout with `W = diag(±1)` is the snap over `θ ∈ {0, π}`: blocks of equal sign kept, the rest erased.
-- **`dirac_snap`**: `e^{iΦ} = 1` exactly when `c(Φ/2π) ∈ {0, 1}`: a flux snaps exactly when it is a whole number of turns, Dirac's condition.
-  **`vortex_of_unsnapped`**: a flux through a triangle of ways that does not snap cannot be gauged away (`vortex_felt`).
-
-What it teaches: the chain's "quantisation is topology" is a theorem about one channel. Averaging the phase over the circle is a measurement,
-idempotent, committing to one sector, exactly when the windings are integers; with a single-valued phase it keeps the Born weights and erases
-every coherence between windings, and with a fractional winding it only blurs. The same condition, `e^{iΦ} = 1`, is Dirac's for the flux, and a
-flux that fails it is the vortex of the ways. The Frobenius readout is its `ℤ/2` case. LIVE_PROOF §§1–4 unchanged.
-
-## 780. From level `M` to level `N`: the zeros in the strip do not change, and the level spaces embed with their flows, toward `Ẑ^× = lim (ℤ/N)ˣ`, 2027-01-01
-
-Tom, 2027-01-01: "keep going on gln".
-
-**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LevelMaps.lean` (`RH.MeetIntegers.LevelMaps`), standard axioms, no hypothesis.
-
-**Used by name.** `HN`, `Pt`, `act`, `phase` (LevelSpace); `Zc`, `ordc` (DirichletZeros); Mathlib's `LFunction_changeLevel`, `changeLevel_injective`, `changeLevel_eq_cast_of_dvd`, `ZMod.unitsMap`, `norm_natCast_cpow_of_pos`.
-
-**The argument.** gln's compact part `Flow.ker` is `Ẑ^×` for the idèle class group of `ℚ`, a limit of the `(ℤ/N)ˣ`:
-- `factor_ne_zero`: for `Re s > 0`, `1 − χ(p) p^{−s} ≠ 0`, because `|χ(p) p^{−s}| ≤ p^{−Re s} < 1`;
-- `zero_changeLevel_iff`: so in the strip the lift of `χ` to level `N` has the same zeros;
-- `emb`: the level-`M` space is isometric to part of the level-`N` space (`norm_emb`), and the flow of `ℝ × (ℤ/N)ˣ` there is the flow of `ℝ × (ℤ/M)ˣ` through `(ℤ/N)ˣ → (ℤ/M)ˣ` (`act_emb`).
-
-So the level spaces form a directed system of unitary flows.
-
-**Not here.** The limit space itself over `Ẑ^×`, and multiplicities.
-
-## 781. Thesis chapter 10 (September text): the effective action's saddle is unique, its Gamma integral exact, the colours of `B₂(167)` found, 2027-01-01
-
-Tom, 2026-12-31: chapter 10 mined like chapters 4–9 ("join and not just build", "not by name, by related field concept"). Source `new-physics@df9e46f0c`, `thesis_final/10_sm_lagrangian/chapter.md` (the 09-09 text; later rewrites start 09-26), read whole; not saved in the repo (the `.git/info/exclude` line was refused, as for ch. 9). Work list `dag/plans/2027-01-01_thesis_ch10_lean_todo.md` (161 items, 94 done, 14 corrections). New: `Vendor/Whole/Dec31/ThesisCh10/{Colour, Clifford, Ihara, Action, Axioms}.lean`, 64 `#print axioms`, all standard.
-
-Searched first, and joined by name: the real spectrum `RH.GapSurvival.spec167` with `B167_diag`, ch. 6's fixed point `alpha_fixed_point_167` and `RH.DressedLight.steps`, Deligne at 167 `RH.OpenEnd.Resonances.cusp_ramanujan`, join 761's `RH.Propagator.network_det` and `mode_mass_every_level` (the same Bass identity and circle), ch. 4's `charpoly_eq`, ch. 5's `Chirality.fRR_*` and `HeckeTable.phonon_product`, ch. 7's `Spectral.plane_matrix`, `walk_matrices`, `clifford_blocks`, Tom's gammas as `RH.DiracTwistor.gam`, ThesisDirac's FCC hop and `green`, the level certificates `RH.FillM8.c197`, `c263`, `RH.ThesisCh4.c349`.
-
-- **`Action.saddle_identity`, `saddle_iff`**: `zΓ'(z) = −z + 137 + Σλ/(z − λ)` for `Γ_eff = −z + log det(zI − B) + 122 log z` (`gammaEff_eq_det`, `hasDerivAt_gammaEff`): the saddle equation is ch. 6's Banach equation, so `122 = 137 − H(167)` is forced (`resolvent_shift` for every matrix). `link_V`: `−zΓ' = V_α'`.
-- **`Action.saddle_exists_unique`**: `Γ'` is strictly decreasing on `(3, ∞)` (`gammaD_strictAnti`), so exactly one `z > 3` is a critical point, a maximum, in `[137.0315, 137.0322]` (ch. 6's fixed point). The chapter's "unique fixed point" is a theorem.
-- **`Action.gamma_integral`**: `∫₀^∞ z^{122} e^{−z} det(zI − B) dz = 122! · 49236337454724545874032077556403`; `exp_gammaEff`, `neg_gammaEff`.
-- **`Ihara.ramanujan_circle`**: `|λ| ≤ 2√q` puts both roots of `1 − λt + qt²` on `|t|² = 1/q` (every `q > 0`); at 167 (`ramanujan_circle_167`) 28 of 30 pencil roots, `circle_to_segment` maps the circle to `[−2√2, 2√2]`. `bass_change`, `log_bass` (the chapter's corrected sign), `fugacity`.
-- **`Ihara.two_counts`**: `Tr p_k(B)` and Ihara's `Tr s_k(B) + (15/2)(1 + (−1)^k)` agree only at `k = 1` (k ≤ 9); `N_{B_6} = 144`, `N_6 = 83`, `N_7 = 144`. `s_eq_p`, `bass_resolvent`, `nb6_chebyshev`.
-- **`Colour`**: the chapter's `R/G/B_c` is `{0,2,3,5,7,12,14}`, `{1,4,6,9,11,13}`, `{8,10}` (`proper`); with the non-backtracking `p_k(B)`: `M₃ = [[36,56,13],[59,19,12],[13,10,7]]`, `det M₁ = 225`, `Tr M₂ = 64`, `Tr M₄ = 216`, `det M₆ = 25273` (`coarsened_invariants`), commutator norms `178, 20, 20` (`commutator_norms`), only `B_G` commutes with Fricke (`only_green_commutes`), the golden plane has sector sums `(x, 0, −x)` (`golden_sector_sums`).
-- **`Continuum` (the FCC continuum limit of §10.1.3a)**: `symbol_rate`: `0 ≤ |k|² − σ_a(k) ≤ a²|k|⁴/8` for the FCC symbol `σ_a(k) = (1/4a²)Σ_v(1 − cos(a k·v))`; `cubic_rate`: the cubic vertex `A(σ_a p, σ_a q, σ_a(p+q))` is the Gram numerator `2(p²q² − (p·q)²)` up to `9Rε`, `ε = O(a²)`; `symbol_limit`, `cubic_limit`. With ThesisDirac's `hop_is_dirac`, `light_cone` (the kinetic term) this is the scalar sector's spatial continuum limit; no time direction.
-- **`Spacetime` (the lattice Lagrangian in four dimensions)**: on ThesisDirac's 24 ways (time first), `fcc_is_space`: the ways with no time step are the 12 FCC neighbours; `ways_four`: `Σ(k·v)⁴ = 12|k|⁴` exactly, so the first lattice artifact `a²|k|⁴/12` is rotation invariant in four dimensions (`symbol4_rate`), where on the FCC it is not (`fcc_not_design`); `cubic4_rate`, `cubic4_limit`; **`lattice_lagrangian`**: symbol, cubic vertex and Maxwell's energy `RH.ThesisDirac.triangles_are_maxwell` on one lattice. Joined beside it: `RH.ThesisDirac.oneWilson`, `only_light`, `rest_is_zeta` (Dirac with the network at each site; its pencil is `Ihara.bass_change`), `RH.DiracTwistor.maxwell_iff`. Euclidean; the Lorentzian continuation is not proved.
-- **`Clifford`**: `antisym_sq` (the 15 × 15 `A²`), `block1_pauli`, `block2_pauli`, `gam_squares`, `g5_rel`, `field_strengths`, `quaternion_cl03`, `correlator` (`(B^k)₀₀ = 1,1,3,5,15,29,91,189`), `asym_levels` (4 at 263, 2 at 197, 0 at 349).
-
-Corrections: the saddle's Taylor coefficients are not the walk counts (those are the coefficients of `Tr(1 − tB + 2t²)⁻¹`); the chirality quantum is `½` (ch. 5); `|λ| ≤ 3`, not `2√2`, for all fifteen; the Banach rate is `3/β`; `K = 1/5808` is arithmetic, the map's bound is `5/1936`; eigenvalue sign ≠ Fricke sign; the signature is chosen by `γ⁰`, not the block determinants; `A²`'s vertices 1, 2 are not enhanced; `F₁₂B^kF₁₂` is not defined as written.
-
-**What it teaches.** The chapter's action is a concave function of the coupling on the whole range `z > 3` the spectrum allows, because every eigenvalue is at most 3; so its one maximum is fixed by the spectrum alone and the Banach iteration of ch. 6 is the way to find it, not an extra principle. What the 122 does is change `det(zI − B)` into `det(I − B/z)`, i.e. the Lagrangian's variable into Ihara's fugacity. LIVE_PROOF §§1–4 unchanged.
-
 ## 774. Dedekind's theorem in Lean, `Gal(Q_b) = S₁₂`, and the geometry-only `α` value of degree exactly 16, 2026-12-31
 
 Tom, 2026-12-31: the open items of thesis chapters 4–6 (September text), most important first. Searched first: Mathlib has the Frobenius
@@ -19403,6 +19332,114 @@ of closed flip-paths, whose zeta is the pencil, which factors over the fourteen 
 
 **Still open.** Item 4 (the quaternion-order Brandt entry), 35 at `j = 0`, 88/90 (the Elser–Sloane matrix), 153 (the R/G/B partition is not
 stated), the rest of 169, 194, 259 (the Hochschild cycle), 260 (seminorm = operator norm), `Stab = SU(3)`, the braid kernel = centre (named).
+
+## 769. One space at level `N` for all its characters: the flow of `ℝ × (ℤ/N)ˣ` whose joint eigenvalues are the zeros of every `L(χ)`, constantterm/gln's `H1` shape on the zeros' side, 2027-01-01
+
+Tom, 2027-01-01: "keep going on gln".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LevelSpace.lean` (`RH.MeetIntegers.LevelSpace`), standard axioms, no hypothesis.
+
+**Used by name.** `Zc`, `ordc`, `on_line` (DirichletZeros, from `New.grh`); `phase_eq`, `norm_phase` (Eigen); Mathlib's `DirichletCharacter.unit_norm_eq_one`, `MulChar.ext`.
+
+**The argument.** gln's `H1` splits over the irreps `(π, t)` of their flow, with `π` a representation of its compact part (`Flow.ker`) and `t` a height (`Irrep.matrix`), and with multiplicity given by the order of `L(π)` (`HasOrder`, `TheoremB`). In the idèle class group the compact part is `Ẑ^×`. At level `N`:
+- `HN N` is `ℓ²` over the pairs `(χ, ρ)`, a character mod `N` and a zero of `L(χ)`;
+- `act t u` multiplies the coordinate of `(χ, ½ + iγ)` by `χ(u) e^{iγt}`, and is a unitary action of `ℝ × (ℤ/N)ˣ` (`norm_act`, `act_mul`);
+- `joint_eigen_iff`: there is `v ≠ 0` with `act t u v = χ₀(u) e^{ilt} v` for all `t, u` iff `L(χ₀, ½ + il) = 0`. The compact part separates the characters (`MulChar.ext`) and time separates the zeros.
+
+**Not here.** Multiplicities (one coordinate per zero), and the maps from level `N` to level `NM`.
+
+## 770. Measurement is snapping to integers: the snap is a measurement exactly when the windings are whole numbers, 2027-01-01
+
+Tom, 2027-01-01: "whats next entanglement quantum measurment", "yeah we thought mesasurement was lattice snapping, dirac maxewell", "Prove it".
+Searched first: the derivation chain's §3 ("Measurement = snapping to integers", `docs/DERIVATION_CHAIN_CLEAN.md`); the tree's measurement as
+Frobenius and its readout (`RH.MeasurementFrobenius.readout`, `readout_trivial_iff_flipTrivial`, the golden Bell pair and Tsirelson in `GoldenBell`),
+the vortex that no gauge removes (`RH.ThesisDirac.vortex_felt`), Maxwell from the triangles (`triangles_are_maxwell`), Dirac in the field
+(`minimal_coupling`), the massless spin one as Maxwell's (`RH.DiracTwistor.maxwell_iff`). No theorem said that snapping to integers is a measurement.
+New, `Vendor/Whole/Jan01/Snap/Snap.lean` (`RH.Snap`, 13 theorems with `#print axioms` in `Axioms.lean`, standard). **Speculative as physics**: that
+the snap is the collapse is the chain's reading; the algebra of the channel is proved.
+
+- The snap coefficient `c(k) = (1/2π)∫₀^{2π} e^{ikθ} dθ`: `snapCoeff_zero` (`1`), `snapCoeff_int` (`0` at every other integer), `snapCoeff_closed`
+  (`(e^{2πik} − 1)/(2πik)`), **`snapCoeff_norm_lt`** (`|c(k)| = |sin πk|/|πk| < 1` off `0`), **`snapCoeff_mem_iff`** (`c(k) ∈ {0, 1}` exactly at the integers).
+- `snap w ρ = c(wᵢ − wⱼ) ρᵢⱼ`: `snap_diag` (the Born weights are kept); **`snap_idem_iff`** (reading out twice is reading out once, for every state,
+  exactly when every difference of windings is an integer); **`snap_of_int`** (then it keeps each winding's block and erases the coherence between
+  windings: it commits); **`snap_blurs`** (at a non-integer difference the coherence is damped, `0 < |c| < 1`, never erased).
+- **`readout_z2`**: the tree's readout with `W = diag(±1)` is the snap over `θ ∈ {0, π}`: blocks of equal sign kept, the rest erased.
+- **`dirac_snap`**: `e^{iΦ} = 1` exactly when `c(Φ/2π) ∈ {0, 1}`: a flux snaps exactly when it is a whole number of turns, Dirac's condition.
+  **`vortex_of_unsnapped`**: a flux through a triangle of ways that does not snap cannot be gauged away (`vortex_felt`).
+
+What it teaches: the chain's "quantisation is topology" is a theorem about one channel. Averaging the phase over the circle is a measurement,
+idempotent, committing to one sector, exactly when the windings are integers; with a single-valued phase it keeps the Born weights and erases
+every coherence between windings, and with a fractional winding it only blurs. The same condition, `e^{iΦ} = 1`, is Dirac's for the flux, and a
+flux that fails it is the vortex of the ways. The Frobenius readout is its `ℤ/2` case. LIVE_PROOF §§1–4 unchanged.
+
+## 771. Energy that has escaped does not fade: the condition of the rate of light is needed, 2027-01-01
+
+Tom: "okay close the opened"; earlier, "it either kicks into a mass particle, or decays as heat". Files `Dec31/ExactRipple/{Polarized, Escape}.lean`, `RH.GravityLaw.EinsteinLimit`. It closes what 755 and 766 left open.
+
+**What was there**, used by name: `energyN_form`, `coupOp_symm`, `gRen_rate`, `Fw.form_limit`, `wave_states`, `follow_family` (766), `totE_deriv`, `Fw.ripple_light_limit` (755, 759), `isWave_const`.
+
+**Joined.** No hypothesis. **`Pol.wave`**: with `P' = 1/4` everywhere a Gowdy universe is `P_tt = e^(−2t) P_θθ`; `steadyU_energy`: the one that expands at the steady speed `R` has the energy `L R²/2` at every time. `totE_comb`: the energy of a sum of two states, up to the product of the roots. **`escape_exists`**: for every `A > 0` there are unit states of bounded energy that follow the universe standing still, whose energy beyond it tends to `A` at every time of the interval, and energy has escaped from them (`¬Tight`). They are the still universe with a part of norm `ε` that expands at the speed `√(2A/L)/ε`.
+
+**What it teaches.** Escaped energy is all motion and no bonds, and the bonds are what the first law takes from. So it stands still while light falls as `e^(−t)`: the two ends of `Fw.ripple_between`, between no fall and `e^(−2t)`, are not both idle, for the upper one is reached.
+
+**Not here.** That escaped energy is a mass: nothing says it rests at a place.
+
+## 772. Ripples on a universe that moves, 2027-01-01
+
+File `Dec31/ExactRipple/Moving.lean`. **What was there**: as in 766, with Mathlib's Riemann–Lebesgue lemma.
+
+**Joined.** **`moving_wave`**: on every universe with `P' = 1/4`, whatever `P` does in place and time, there are exact ripples of any energy, as low as we like; the energies add because the overlap of a fixed speed with a fast wave tends to zero (`overlap`). `stiff_motion`, `stiff_bonds`: what has little norm has little energy, also when the universe moves. **`ripples_exist_moving`**: for every such solution with `P > 0` on the interval, states that follow it with the energy `A` beyond it, none escaped, and it falls as `e^(−(t − a)) A`.
+
+**What it teaches.** Ripples need no quiet background. They ride on a universe that expands and has waves of its own, they redshift as light does, and it is not changed by them.
+
+**Not here.** Universes with both fields `P`, `P'` moving: the tree has no theorem that gives their solutions from their start.
+
+## 773. The shortest ripples, each point against its neighbours, fade as light does, 2027-01-01
+
+Files `Dec31/ExactRipple/{Short, ShortExist}.lean`. **What was there**: `grad_fst_x`, `grad_fst_y`, `lattice_growth`, the packets of `fol_sharp` with their bounds (`dataBound_of`, `relE_small`, `comp_pkF_sub_le`), `siteF`, `Fw.ripple_light_limit`.
+
+**Joined.** No hypothesis. **`exists_short_lattice`**: on the line of a still universe the classical lattice is linear, so the wave `cos(2π⌊(n+1)/2⌋ j/(n+1))`, which is `(−1)^j` for an even number of points, is an exact solution of the lattice, with any energy. **`fol_short`**: packets that carry it. **`short_stiff`**: near them nothing with little norm has more than a little energy. **`ripples_exist_short`**: states that follow the still universe and carry this wave (`ShortAt`) with the energy `A`; none has escaped; it falls as `e^(−(t − a)) A`.
+
+**What it teaches.** The lattice has no length below which ripples stop being light in this sense: at its own spacing the energy still falls as light's. Short ripples go round the circle more slowly than light; the rate does not see that, because motion and bonds are equal in the mean at every length.
+
+**Triviality, all three.** For `A = 0` they say nothing new; the content is `A > 0`.
+
+## 780. From level `M` to level `N`: the zeros in the strip do not change, and the level spaces embed with their flows, toward `Ẑ^× = lim (ℤ/N)ˣ`, 2027-01-01
+
+Tom, 2027-01-01: "keep going on gln".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/LevelMaps.lean` (`RH.MeetIntegers.LevelMaps`), standard axioms, no hypothesis.
+
+**Used by name.** `HN`, `Pt`, `act`, `phase` (LevelSpace); `Zc`, `ordc` (DirichletZeros); Mathlib's `LFunction_changeLevel`, `changeLevel_injective`, `changeLevel_eq_cast_of_dvd`, `ZMod.unitsMap`, `norm_natCast_cpow_of_pos`.
+
+**The argument.** gln's compact part `Flow.ker` is `Ẑ^×` for the idèle class group of `ℚ`, a limit of the `(ℤ/N)ˣ`:
+- `factor_ne_zero`: for `Re s > 0`, `1 − χ(p) p^{−s} ≠ 0`, because `|χ(p) p^{−s}| ≤ p^{−Re s} < 1`;
+- `zero_changeLevel_iff`: so in the strip the lift of `χ` to level `N` has the same zeros;
+- `emb`: the level-`M` space is isometric to part of the level-`N` space (`norm_emb`), and the flow of `ℝ × (ℤ/N)ˣ` there is the flow of `ℝ × (ℤ/M)ˣ` through `(ℤ/N)ˣ → (ℤ/M)ˣ` (`act_emb`).
+
+So the level spaces form a directed system of unitary flows.
+
+**Not here.** The limit space itself over `Ẑ^×`, and multiplicities.
+
+## 781. Thesis chapter 10 (September text): the effective action's saddle is unique, its Gamma integral exact, the colours of `B₂(167)` found, 2027-01-01
+
+Tom, 2026-12-31: chapter 10 mined like chapters 4–9 ("join and not just build", "not by name, by related field concept"). Source `new-physics@df9e46f0c`, `thesis_final/10_sm_lagrangian/chapter.md` (the 09-09 text; later rewrites start 09-26), read whole; not saved in the repo (the `.git/info/exclude` line was refused, as for ch. 9). Work list `dag/plans/2027-01-01_thesis_ch10_lean_todo.md` (161 items, 94 done, 14 corrections). New: `Vendor/Whole/Dec31/ThesisCh10/{Colour, Clifford, Ihara, Action, Axioms}.lean`, 64 `#print axioms`, all standard.
+
+Searched first, and joined by name: the real spectrum `RH.GapSurvival.spec167` with `B167_diag`, ch. 6's fixed point `alpha_fixed_point_167` and `RH.DressedLight.steps`, Deligne at 167 `RH.OpenEnd.Resonances.cusp_ramanujan`, join 761's `RH.Propagator.network_det` and `mode_mass_every_level` (the same Bass identity and circle), ch. 4's `charpoly_eq`, ch. 5's `Chirality.fRR_*` and `HeckeTable.phonon_product`, ch. 7's `Spectral.plane_matrix`, `walk_matrices`, `clifford_blocks`, Tom's gammas as `RH.DiracTwistor.gam`, ThesisDirac's FCC hop and `green`, the level certificates `RH.FillM8.c197`, `c263`, `RH.ThesisCh4.c349`.
+
+- **`Action.saddle_identity`, `saddle_iff`**: `zΓ'(z) = −z + 137 + Σλ/(z − λ)` for `Γ_eff = −z + log det(zI − B) + 122 log z` (`gammaEff_eq_det`, `hasDerivAt_gammaEff`): the saddle equation is ch. 6's Banach equation, so `122 = 137 − H(167)` is forced (`resolvent_shift` for every matrix). `link_V`: `−zΓ' = V_α'`.
+- **`Action.saddle_exists_unique`**: `Γ'` is strictly decreasing on `(3, ∞)` (`gammaD_strictAnti`), so exactly one `z > 3` is a critical point, a maximum, in `[137.0315, 137.0322]` (ch. 6's fixed point). The chapter's "unique fixed point" is a theorem.
+- **`Action.gamma_integral`**: `∫₀^∞ z^{122} e^{−z} det(zI − B) dz = 122! · 49236337454724545874032077556403`; `exp_gammaEff`, `neg_gammaEff`.
+- **`Ihara.ramanujan_circle`**: `|λ| ≤ 2√q` puts both roots of `1 − λt + qt²` on `|t|² = 1/q` (every `q > 0`); at 167 (`ramanujan_circle_167`) 28 of 30 pencil roots, `circle_to_segment` maps the circle to `[−2√2, 2√2]`. `bass_change`, `log_bass` (the chapter's corrected sign), `fugacity`.
+- **`Ihara.two_counts`**: `Tr p_k(B)` and Ihara's `Tr s_k(B) + (15/2)(1 + (−1)^k)` agree only at `k = 1` (k ≤ 9); `N_{B_6} = 144`, `N_6 = 83`, `N_7 = 144`. `s_eq_p`, `bass_resolvent`, `nb6_chebyshev`.
+- **`Colour`**: the chapter's `R/G/B_c` is `{0,2,3,5,7,12,14}`, `{1,4,6,9,11,13}`, `{8,10}` (`proper`); with the non-backtracking `p_k(B)`: `M₃ = [[36,56,13],[59,19,12],[13,10,7]]`, `det M₁ = 225`, `Tr M₂ = 64`, `Tr M₄ = 216`, `det M₆ = 25273` (`coarsened_invariants`), commutator norms `178, 20, 20` (`commutator_norms`), only `B_G` commutes with Fricke (`only_green_commutes`), the golden plane has sector sums `(x, 0, −x)` (`golden_sector_sums`).
+- **`Continuum` (the FCC continuum limit of §10.1.3a)**: `symbol_rate`: `0 ≤ |k|² − σ_a(k) ≤ a²|k|⁴/8` for the FCC symbol `σ_a(k) = (1/4a²)Σ_v(1 − cos(a k·v))`; `cubic_rate`: the cubic vertex `A(σ_a p, σ_a q, σ_a(p+q))` is the Gram numerator `2(p²q² − (p·q)²)` up to `9Rε`, `ε = O(a²)`; `symbol_limit`, `cubic_limit`. With ThesisDirac's `hop_is_dirac`, `light_cone` (the kinetic term) this is the scalar sector's spatial continuum limit; no time direction.
+- **`Spacetime` (the lattice Lagrangian in four dimensions)**: on ThesisDirac's 24 ways (time first), `fcc_is_space`: the ways with no time step are the 12 FCC neighbours; `ways_four`: `Σ(k·v)⁴ = 12|k|⁴` exactly, so the first lattice artifact `a²|k|⁴/12` is rotation invariant in four dimensions (`symbol4_rate`), where on the FCC it is not (`fcc_not_design`); `cubic4_rate`, `cubic4_limit`; **`lattice_lagrangian`**: symbol, cubic vertex and Maxwell's energy `RH.ThesisDirac.triangles_are_maxwell` on one lattice. Joined beside it: `RH.ThesisDirac.oneWilson`, `only_light`, `rest_is_zeta` (Dirac with the network at each site; its pencil is `Ihara.bass_change`), `RH.DiracTwistor.maxwell_iff`. Euclidean; the Lorentzian continuation is not proved.
+- **`Clifford`**: `antisym_sq` (the 15 × 15 `A²`), `block1_pauli`, `block2_pauli`, `gam_squares`, `g5_rel`, `field_strengths`, `quaternion_cl03`, `correlator` (`(B^k)₀₀ = 1,1,3,5,15,29,91,189`), `asym_levels` (4 at 263, 2 at 197, 0 at 349).
+
+Corrections: the saddle's Taylor coefficients are not the walk counts (those are the coefficients of `Tr(1 − tB + 2t²)⁻¹`); the chirality quantum is `½` (ch. 5); `|λ| ≤ 3`, not `2√2`, for all fifteen; the Banach rate is `3/β`; `K = 1/5808` is arithmetic, the map's bound is `5/1936`; eigenvalue sign ≠ Fricke sign; the signature is chosen by `γ⁰`, not the block determinants; `A²`'s vertices 1, 2 are not enhanced; `F₁₂B^kF₁₂` is not defined as written.
+
+**What it teaches.** The chapter's action is a concave function of the coupling on the whole range `z > 3` the spectrum allows, because every eigenvalue is at most 3; so its one maximum is fixed by the spectrum alone and the Banach iteration of ch. 6 is the way to find it, not an extra principle. What the 122 does is change `det(zI − B)` into `det(I − B/z)`, i.e. the Lagrangian's variable into Ihara's fugacity. LIVE_PROOF §§1–4 unchanged.
 
 ## 782. The momentum constraint across the walls: Root II with all of Einstein's vacuum equations on the lattice relabelled together, 2027-01-01
 
@@ -19524,6 +19561,31 @@ E₈→H₄ windowed moments.
 `planck_cell_mass` (`m² = (3/32)m_Pl²`, speculative as a value). Not in the tree after search: a mass from the seven negative
 modes; the isotropy of one 120-root shell.
 
+## 786. Thesis chapter 11 (September text): the golden sector of `B₂(167)` carries the Bell algebra, the path integral's two traces, the Born square, 2027-01-01
+
+Tom, 2026-12-31: chapter 11 mined like chapters 4–10 ("join and not just build", "not by name, by related field concept"). Source `new-physics@df9e46f0c`, `thesis_final/11_qm_brandt_arithmetic/chapter.md` (committed 2026-09-25, before Astra's rewrite), read whole; not saved in the repo (writing `.git/info/exclude` was refused in this session, as for ch. 9 and 10). Work list `dag/plans/2027-01-01_thesis_ch11_lean_todo.md` (228 items: 113 proved here, 57 joined by name alone, 6 corrections). New: `Vendor/Whole/Jan01/ThesisCh11/{Paths, QM, Bell, Frames, Gaussian, Tables, Axioms}.lean`, 130 `#print axioms`, all standard, no `sorry`; every module under 6.2 GB.
+
+Searched first, and joined by name: the golden vectors and block `RH.Connect.BrandtGolden.{gold1, gold2, goldBlock, mass167}` with `brandt_on_golden_vendored`, ch. 4's `charpoly_eq`, `cpZ_factor`, `qbZ`, `eigenvalue_bound`, `gp_pos`, `gm_neg`, `coreIdx`, `Pcol`, `fricke_minus`, `Cascade.fricke_fixed`, the tree's `fccShell` (copied definition; `RH.Thesis.Framework.Substrate.fcc_tight_frame` is its `4I`), ch. 7's `Golden.golden_traces`, `automorphy`, ch. 10's `Ihara.bass_change`, `ramanujan_circle_167`, ch. 5's `BowenLanford.prime_orbits_*`, ch. 9's `massGap_eq`, Tom's `born_conservation` (ported with his proof).
+
+- **`Bell`**: the chapter's chain `B₂(167) → G → {Z_g, X_g} → P_Ω → 2√2` on the tree's matrix. `BR_eq_RA`, `golden_gram` (`RᵀR = 2I`); `golden_pauli` (`√5Z_g = 2A + I`, `√5X_g = J√5Z_g`, squares `5I`, anticommuting), `galois_exchange` (`X_gAX_g = −I − A`), `golden_pauli_basis`; `two_copy` in `ℚ²²⁵`; `coev_pairing` (`⟨ω|C⊗D|ω⟩ = tr CᵀD`), `residual_coev`, `vec_identity`, `commutant`; `pair_projector` (`P_Ω = (I + C_pair)/4 = ωωᵀ/2`), `pair_spectrum` (`3, −1, −1, −1`), `ward_square`, `sync_spectrum` (`0, 2, 2, 4`, kernel `ℚω`), `sync_family` (`0, 2β, 2α, 2(α + β)` for all `α, β`), `zero_mismatch`; `chsh_golden` (`E = 1/√2, 1/√2, 1/√2, −1/√2`, `S = 2√2`, the real expectation on `Ω = ω/√2`), `local_chsh`, `local_mixture`, `no_signalling`, `bell_circuit`.
+- **`Paths`**: `pencil_traces` (the Ihara histories `N_m = Tr s_m = 4, −10, 10, −2, 24, 68, 144, 158`), `chebyshev_traces` (`Tr p_m = 15, 4, 20, 18, 38, 60, 144, 264`), **`tailless_split`**: `A_{m+2} = s_{m+2} + p_m` in any ring, so the chapter's `Tr A_m = N_m + H[m = 2] + Tr p_{m−2}` double-counts at `m = 2` (`tailless_two`); `pencil_pi_two`, `out_degree_sum` (45), `det_one_sub` (`det(I − B) = 94 = (−2)·1·(−47)`), `factors_pos`, `change_of_variable`.
+- **`QM`**: `born_conservation`, `round_trip`, `born_exponent` (`2(1/√2)^α = 1 ⇒ α = 2`), `stochastic`, `not_symmetric`, `detailed_balance` (`wᵢBᵢⱼ = wⱼBⱼᵢ`), `stationary_total` (83), `gram_posSemidef`, `magic_angle`, `golden_odd_traces` (`tr A^k = (−1)^kL_k`), `lucas_values`, `lucas_gf_rec`, `round_trip_factor`, `golden_ihara_quartic`, `golden_factor_eq_one_iff`, `fib_square`, `lambda_gt_of_one_lt`, `line_dispersion`, `weight_norm_one_iff`, `krein_norm`, `occupation_sign`, `probe_is_self_loops`, `position_not_commute`.
+- **`Frames`**: `transverse_frame`, `delta_linear`, `frame_generates` (a tight frame generates both Ward channels), `s3_coupling` (`κI + η𝟏𝟏ᵀ`), `polar_factor`, `polar_columns`, `hexagon_frame`, `colour_laplacian`, `hexagon_energies`, `fcc_first_moment`, `fcc_transverse` (`∑(I − n̂n̂ᵀ) = 8I`), `cancellation`, `clifford_grades`.
+- **`Gaussian`**: `boundary_penalty` (`2|1⟩⟨1| + 3|2⟩⟨2| + |9⟩⟨9|`), `golden_protected`, `local_walks` (`σ₂(v) ∈ {3, 4, 5}`), `shifted_minpoly`, `golden_shifted`, `golden_covariance` (`→ 27/121`, listed open in §785), `fold_minpoly`, `cut_inverse`, `pin_inverse`, `cut_variance` (`1278781/279936`), `pin_variance` (`1538903/599887`).
+- **`Tables`**: `a2_box`, `a2_shells`, `frobenius_winding`, `level_residues`, `depth_three_routes`, `tower_entropy` (`N₋ = 2, 6, 5, 11`, with §785's `TimeMirror.sector_dims`), `profile_is_definition`, `gap_values`, `walk_budget`, `time_dilation`, `crystallographic`, `deficits`, `wick_cos_sq`, `pillar_three`, `gram_167`, `btz_phases`, `lipschitz_5808`, `hawking_rewrite`, `planck_extremal`, `weak_field_product`, `stelle_integers`, `orbit_dims`.
+
+Corrections: Fricke is `−1` on orbit-a (`fricke_minus`), not `+1` as §11.5.2's "Sage convention" says; the 4 non-rational cells are 2 conjugate pairs, not 4; `Tr A_m = N_m + Tr p_{m−2}`, without `H[m = 2]`; the Schwarzschild profile `g₀₀ = 1 − r_s/r` is its own definition; Tom's `tight_frame_is_4I` proves `4 = 4` and `bass_ihara_poles` is `by sage`, the statements are the tree's `fcc_tight_frame` and `ramanujan_circle_167`; the Bell value comes from the anticommuting golden pair, not from Deligne (as the chapter itself says).
+
+**What it teaches.** The chapter's quantum apparatus sits on one two-dimensional piece of `B₂(167)`: the golden plane `ker(B² + B − I)`. Its block `A` already contains a full `M₂`: `2A + I` squares to `5`, and conjugating by `J(2A + I)` swaps the two roots of `x² + x − 1`, so the Galois involution is an operator on the plane. Two copies glued by any positive two-channel mismatch have one ground ray, the coevaluation, and its correlations reach `2√2`; the Born square is the closed path `conj(U)·U`, and the probabilities it normalises are the Ward row sums. On the path-integral side there are two traces of one operator (`s_m` for Ihara's histories, `p_m` for the spectral action), and they differ by exactly the inverse pencil's coefficients. The α and mass readings of the chapter stay speculative and are marked so. LIVE_PROOF §§1–4 unchanged.
+
+- **`Closes`** (second pass, same day): `flip_unitary` (`U(t) = exp(−itB₂(167))` has `U†WU = W` in the mass weights for every `t`, from detailed balance and `Matrix.exp_conj`; `weighted_unitary` for any real `B` with `WB = BᵀW`), `flip_born` (`∑ⱼ wⱼ|U_{ji}|² = wᵢ`); `sq_add_invertible` (`H² + ε` invertible for `ε > 0`), `response_eq`, **`marginal_variance`** (`(83/6)oᵀ(H² + ε)⁻¹o → 31100/3267` as `ε → 0⁺`); `control_keeps`, `control_invertible`, `control_no_golden` (moving a tenth of edge `(3,4)` to the diagonal keeps Ward, positivity and detailed balance but no eigenvalue is a root of `x² + x − 1`). 146 `#print axioms`, all standard.
+
+- **`Gravity`** (Tom 2027-01-01, "have to proven quantum gravity"): the chapter's open field equations and continuum limit are proved in the tree: `quantum_gravity` collects `rootIIJoint`, `rootIIVacuum`, `rootIIUnfolded`, `rootIIVacuumUnfolded`, `rootIIAllWalls`; `chapter_eleven_gravity` puts them with `Closes.flip_unitary`; Root I is `RH.GravityLaw.Root.RootI`. Standard axioms; the module loads 8.3 GB, so it prints its own axioms and stays out of `Axioms`. The tree's route (the circle of Planck points) is not the chapter's (the walk count `a₂ = 20`, the Ollivier flow).
+
+- **`Bounds`**: `tsirelson_matrix` (Mathlib's `tsirelson_inequality` on `Matrix n n ℂ`), `chsh_expectation_le`, **`ell_not_chsh`**: for `ℓ > 2` no two-party quantum CHSH value reaches `2√ℓ`, and `2√ℓ = 2√2` only at `ℓ = 2` (`ramanujan_eq_tsirelson_iff`), which settles the chapter's `ℓ = 3` question; `trace_form`, `born_quadratic`, `born_pure` (a linear measure is `tr(ρ·)`, `|⟨m|ψ⟩|²` on a pure preparation; Gleason's additivity-to-linearity step cited). The golden Bell pair was already the tree's, `RH.MeasurementFrobenius.chsh_golden`, `H_ker` (2026-12-30): `golden_same`, `sync_same` join this chapter's `Bell` to it. `Gravity.points_compose`: the tree composes points of space by `⊗` (`ManyPoints.inner_prodVec`, `tensorU_unique`, `prodBasis_apply`). 155 `#print axioms` in `Axioms`, all standard.
+
+Open: Gleason's step (cited), deriving the projector measure and the prism transporter from `B₂(167)`, the graviton amplitude, the Blacker–Hartnoll dictionary.
+
 ## 787. Birch and Swinnerton-Dyer's product at the centre is Kuo–Murty's condition, the exponent is the rank, and it follows from the moments, 2027-01-01
 
 Tom, 2027-01-01: "now the DeepCentre join for elliptic curves", "I think the lean has more".
@@ -19580,6 +19642,21 @@ of the asymptotic is the same one condition as for characters, Conrad's, with th
 
 **Not here.** That the Heegner rows' theta divisor classes are the signed Kohnen projections (receipt 359's own "remains to be shown").
 
+## 790. Thesis chapter 8, remaining items: `Stab_{G₂}(e₇) = su(3)` as matrix Lie algebras, `T₁₃`'s Hashimoto values, Euler's pentagonal theorem, 2027-01-01
+
+Tom, 2027-01-01: "work on the remaining open items". Files `Vendor/Whole/Dec31/ThesisCh8/{Su3Stab, Hecke13, Pentagon}.lean`; `Axioms.lean` now prints 113 theorems, standard only. Follows join 760.
+
+**Searched first** (`search_tree.sh`, grep on Vendor/Definitions/Theorems/Ports/ym_gap): no `su(3)` Lie algebra or complex structure on `{1, e₇}^⊥` beyond `RH.ThesisCh8.colour_complex_structure`; the pentagonal numbers only as integers (`ThesisCh7.Backbones`, `ThesisCh9.QED`), Mathlib has the theorem; the `E₈` theta series as a modular form (`Dec18/TurokCmHartnollMp/E8ThetaModular`), no general lattice theta; no weight-3 or weight-4 spaces at level 167; no Albert algebra or `F₄ × G₂ ⊂ E₈` embedding.
+
+**Proved.**
+- **`stab_eq_su3`**: the derivations of the tree's `𝕆` killing `e₇` (`DerOct.stab`, dimension 8) are exactly `su3Q`, the rational matrices killing `1` and `e₇`, skew, commuting with `Jm = L_{e₇}` (`Jm_sq`: `Jm² = −1`), with `tr(Jm A) = 0`: the traceless anti-Hermitian maps of the complex 3-space `({1, e₇}^⊥, Jm)`. So `Stab_{G₂}(e₇)` has Lie algebra `su(3)`, acting on the colour pairs of `colour_frame`. The inclusion is checked on the eight basis derivations over `ℤ`; the upper bound by explicit linear combinations of the 56 conditions.
+- **`factor13`, `hashimoto_T13`**: `charpoly B₁₃(167) = (X − 14)(X² + 5X + 5)Q₁₃`, `Q₁₃(1) = 37423`, `Q₁₃(2) = −1024 = −2¹⁰` (Krylov, `charpoly_of_krylov`).
+- **`euler_pentagonal`**: `∏(1 − xⁿ) = ∑(−1)^k x^{k(3k−1)/2}` (Mathlib), with `7, 12, 15, 22, 57` as `GP(−2), GP(3), GP(−3), GP(4), GP(−6)`.
+
+**What it teaches.** Colour's `SU(3)` is now the stabiliser of the time unit as a theorem about the octonion table, with its complex structure the multiplication by time itself: the three colours are the three complex directions that multiplication by `e₇` turns.
+
+**Still open.** `rank ≡ 0 (mod 8)` for even unimodular lattices (needs theta series of a general lattice); the weight-3 (`χ₁₆₇`) and weight-4 spaces at level 167 (the 27 and the matter bridge; no modular symbols beyond weight 2 in the tree); `E₈ ⊃ F₄ × G₂` as representations (the Tits construction `e₈ = der 𝕆 ⊕ der J₃(𝕆) ⊕ Im 𝕆 ⊗ J₃(𝕆)₀` is not in the tree).
+
 ## 791. The mirror of the average is a root of `E₈`: it trades time for the centre of the star, on the sign `+` only; and two counts that both give four, 2027-01-01
 
 `Vendor/Whole/Jan01/EightReflection/` (`Mirror`, `FourTwice`), `RH.EightReflection`, standard axioms, no `sorry`, no hypothesis. Tom: "I feel there is more to explore in the cascade repo". The question, why two routes give four, and the map are from emad-ii/physics (`Reflection/Return.lean`); the answer is on `RH.ColourTime.eight`.
@@ -19610,31 +19687,6 @@ Tom, 2027-01-01: "Limit over all levels", "glued".
 - `joint_eigen_iff`: for any `χ₀` at any level, `u ↦ χ₀(res N₀ u) e^{ilt}` is a joint eigencharacter iff `L(χ₀, ½ + il) = 0`. `Ẑ^×` separates the characters (`res_surjective` at a common level, `MulChar.ext`), time separates the zeros, and no primitive characters are needed.
 
 **Not here.** Multiplicities (one coordinate per zero).
-
-## 786. Thesis chapter 11 (September text): the golden sector of `B₂(167)` carries the Bell algebra, the path integral's two traces, the Born square, 2027-01-01
-
-Tom, 2026-12-31: chapter 11 mined like chapters 4–10 ("join and not just build", "not by name, by related field concept"). Source `new-physics@df9e46f0c`, `thesis_final/11_qm_brandt_arithmetic/chapter.md` (committed 2026-09-25, before Astra's rewrite), read whole; not saved in the repo (writing `.git/info/exclude` was refused in this session, as for ch. 9 and 10). Work list `dag/plans/2027-01-01_thesis_ch11_lean_todo.md` (228 items: 113 proved here, 57 joined by name alone, 6 corrections). New: `Vendor/Whole/Jan01/ThesisCh11/{Paths, QM, Bell, Frames, Gaussian, Tables, Axioms}.lean`, 130 `#print axioms`, all standard, no `sorry`; every module under 6.2 GB.
-
-Searched first, and joined by name: the golden vectors and block `RH.Connect.BrandtGolden.{gold1, gold2, goldBlock, mass167}` with `brandt_on_golden_vendored`, ch. 4's `charpoly_eq`, `cpZ_factor`, `qbZ`, `eigenvalue_bound`, `gp_pos`, `gm_neg`, `coreIdx`, `Pcol`, `fricke_minus`, `Cascade.fricke_fixed`, the tree's `fccShell` (copied definition; `RH.Thesis.Framework.Substrate.fcc_tight_frame` is its `4I`), ch. 7's `Golden.golden_traces`, `automorphy`, ch. 10's `Ihara.bass_change`, `ramanujan_circle_167`, ch. 5's `BowenLanford.prime_orbits_*`, ch. 9's `massGap_eq`, Tom's `born_conservation` (ported with his proof).
-
-- **`Bell`**: the chapter's chain `B₂(167) → G → {Z_g, X_g} → P_Ω → 2√2` on the tree's matrix. `BR_eq_RA`, `golden_gram` (`RᵀR = 2I`); `golden_pauli` (`√5Z_g = 2A + I`, `√5X_g = J√5Z_g`, squares `5I`, anticommuting), `galois_exchange` (`X_gAX_g = −I − A`), `golden_pauli_basis`; `two_copy` in `ℚ²²⁵`; `coev_pairing` (`⟨ω|C⊗D|ω⟩ = tr CᵀD`), `residual_coev`, `vec_identity`, `commutant`; `pair_projector` (`P_Ω = (I + C_pair)/4 = ωωᵀ/2`), `pair_spectrum` (`3, −1, −1, −1`), `ward_square`, `sync_spectrum` (`0, 2, 2, 4`, kernel `ℚω`), `sync_family` (`0, 2β, 2α, 2(α + β)` for all `α, β`), `zero_mismatch`; `chsh_golden` (`E = 1/√2, 1/√2, 1/√2, −1/√2`, `S = 2√2`, the real expectation on `Ω = ω/√2`), `local_chsh`, `local_mixture`, `no_signalling`, `bell_circuit`.
-- **`Paths`**: `pencil_traces` (the Ihara histories `N_m = Tr s_m = 4, −10, 10, −2, 24, 68, 144, 158`), `chebyshev_traces` (`Tr p_m = 15, 4, 20, 18, 38, 60, 144, 264`), **`tailless_split`**: `A_{m+2} = s_{m+2} + p_m` in any ring, so the chapter's `Tr A_m = N_m + H[m = 2] + Tr p_{m−2}` double-counts at `m = 2` (`tailless_two`); `pencil_pi_two`, `out_degree_sum` (45), `det_one_sub` (`det(I − B) = 94 = (−2)·1·(−47)`), `factors_pos`, `change_of_variable`.
-- **`QM`**: `born_conservation`, `round_trip`, `born_exponent` (`2(1/√2)^α = 1 ⇒ α = 2`), `stochastic`, `not_symmetric`, `detailed_balance` (`wᵢBᵢⱼ = wⱼBⱼᵢ`), `stationary_total` (83), `gram_posSemidef`, `magic_angle`, `golden_odd_traces` (`tr A^k = (−1)^kL_k`), `lucas_values`, `lucas_gf_rec`, `round_trip_factor`, `golden_ihara_quartic`, `golden_factor_eq_one_iff`, `fib_square`, `lambda_gt_of_one_lt`, `line_dispersion`, `weight_norm_one_iff`, `krein_norm`, `occupation_sign`, `probe_is_self_loops`, `position_not_commute`.
-- **`Frames`**: `transverse_frame`, `delta_linear`, `frame_generates` (a tight frame generates both Ward channels), `s3_coupling` (`κI + η𝟏𝟏ᵀ`), `polar_factor`, `polar_columns`, `hexagon_frame`, `colour_laplacian`, `hexagon_energies`, `fcc_first_moment`, `fcc_transverse` (`∑(I − n̂n̂ᵀ) = 8I`), `cancellation`, `clifford_grades`.
-- **`Gaussian`**: `boundary_penalty` (`2|1⟩⟨1| + 3|2⟩⟨2| + |9⟩⟨9|`), `golden_protected`, `local_walks` (`σ₂(v) ∈ {3, 4, 5}`), `shifted_minpoly`, `golden_shifted`, `golden_covariance` (`→ 27/121`, listed open in §785), `fold_minpoly`, `cut_inverse`, `pin_inverse`, `cut_variance` (`1278781/279936`), `pin_variance` (`1538903/599887`).
-- **`Tables`**: `a2_box`, `a2_shells`, `frobenius_winding`, `level_residues`, `depth_three_routes`, `tower_entropy` (`N₋ = 2, 6, 5, 11`, with §785's `TimeMirror.sector_dims`), `profile_is_definition`, `gap_values`, `walk_budget`, `time_dilation`, `crystallographic`, `deficits`, `wick_cos_sq`, `pillar_three`, `gram_167`, `btz_phases`, `lipschitz_5808`, `hawking_rewrite`, `planck_extremal`, `weak_field_product`, `stelle_integers`, `orbit_dims`.
-
-Corrections: Fricke is `−1` on orbit-a (`fricke_minus`), not `+1` as §11.5.2's "Sage convention" says; the 4 non-rational cells are 2 conjugate pairs, not 4; `Tr A_m = N_m + Tr p_{m−2}`, without `H[m = 2]`; the Schwarzschild profile `g₀₀ = 1 − r_s/r` is its own definition; Tom's `tight_frame_is_4I` proves `4 = 4` and `bass_ihara_poles` is `by sage`, the statements are the tree's `fcc_tight_frame` and `ramanujan_circle_167`; the Bell value comes from the anticommuting golden pair, not from Deligne (as the chapter itself says).
-
-**What it teaches.** The chapter's quantum apparatus sits on one two-dimensional piece of `B₂(167)`: the golden plane `ker(B² + B − I)`. Its block `A` already contains a full `M₂`: `2A + I` squares to `5`, and conjugating by `J(2A + I)` swaps the two roots of `x² + x − 1`, so the Galois involution is an operator on the plane. Two copies glued by any positive two-channel mismatch have one ground ray, the coevaluation, and its correlations reach `2√2`; the Born square is the closed path `conj(U)·U`, and the probabilities it normalises are the Ward row sums. On the path-integral side there are two traces of one operator (`s_m` for Ihara's histories, `p_m` for the spectral action), and they differ by exactly the inverse pencil's coefficients. The α and mass readings of the chapter stay speculative and are marked so. LIVE_PROOF §§1–4 unchanged.
-
-- **`Closes`** (second pass, same day): `flip_unitary` (`U(t) = exp(−itB₂(167))` has `U†WU = W` in the mass weights for every `t`, from detailed balance and `Matrix.exp_conj`; `weighted_unitary` for any real `B` with `WB = BᵀW`), `flip_born` (`∑ⱼ wⱼ|U_{ji}|² = wᵢ`); `sq_add_invertible` (`H² + ε` invertible for `ε > 0`), `response_eq`, **`marginal_variance`** (`(83/6)oᵀ(H² + ε)⁻¹o → 31100/3267` as `ε → 0⁺`); `control_keeps`, `control_invertible`, `control_no_golden` (moving a tenth of edge `(3,4)` to the diagonal keeps Ward, positivity and detailed balance but no eigenvalue is a root of `x² + x − 1`). 146 `#print axioms`, all standard.
-
-- **`Gravity`** (Tom 2027-01-01, "have to proven quantum gravity"): the chapter's open field equations and continuum limit are proved in the tree: `quantum_gravity` collects `rootIIJoint`, `rootIIVacuum`, `rootIIUnfolded`, `rootIIVacuumUnfolded`, `rootIIAllWalls`; `chapter_eleven_gravity` puts them with `Closes.flip_unitary`; Root I is `RH.GravityLaw.Root.RootI`. Standard axioms; the module loads 8.3 GB, so it prints its own axioms and stays out of `Axioms`. The tree's route (the circle of Planck points) is not the chapter's (the walk count `a₂ = 20`, the Ollivier flow).
-
-- **`Bounds`**: `tsirelson_matrix` (Mathlib's `tsirelson_inequality` on `Matrix n n ℂ`), `chsh_expectation_le`, **`ell_not_chsh`**: for `ℓ > 2` no two-party quantum CHSH value reaches `2√ℓ`, and `2√ℓ = 2√2` only at `ℓ = 2` (`ramanujan_eq_tsirelson_iff`), which settles the chapter's `ℓ = 3` question; `trace_form`, `born_quadratic`, `born_pure` (a linear measure is `tr(ρ·)`, `|⟨m|ψ⟩|²` on a pure preparation; Gleason's additivity-to-linearity step cited). The golden Bell pair was already the tree's, `RH.MeasurementFrobenius.chsh_golden`, `H_ker` (2026-12-30): `golden_same`, `sync_same` join this chapter's `Bell` to it. `Gravity.points_compose`: the tree composes points of space by `⊗` (`ManyPoints.inner_prodVec`, `tensorU_unique`, `prodBasis_apply`). 155 `#print axioms` in `Axioms`, all standard.
-
-Open: Gleason's step (cited), deriving the projector measure and the prism transporter from `B₂(167)`, the graviton amplitude, the Blacker–Hartnoll dictionary.
 
 ## 793. Gross–Kohnen–Zagier on the golden surface; receipt 109's multipliers hold only below 200, 2027-01-01
 
@@ -19702,6 +19754,44 @@ Inside there is a place where a hole reads as one at rest with the mass `−M/8`
 
 **Not here.** A source on the three-sphere itself; the continuous circle is the same statement proved by calculus and not from the lattice; `no_net_flux` and `current_kept` are laws at one place and not cases; in `Colour` only the centre of the group is used. That only two of the ten numbers are not zero in the real hole's own frame.
 
+## 797. constantterm/gln's Harder–Narasimhan lattice in every rank, from Alpöge's slope theory, 2027-01-01
+
+Tom, 2027-01-01: "akelov".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HNAllRanks.lean` (`RH.MeetIntegers.HNAllRanks`), 138 lines, standard axioms, no hypothesis.
+
+**Used by name.**
+- gln's `HarderNarasimhanLattice`, as copied in `HNLattice.lean` (join 756).
+- Alpöge's row0b `Formalism.HN`: `degree_supermodular`, `saturation_basic_properties`, `slope_characterization`, `covol_eq_relIndex_mul_covol`, `Formalism.F.covol_pos`, `Formalism.F.covolEqCovolume`.
+- `arDeg` (Arakelov).
+- Mathlib's `ZLattice.covolume_comap`, `PiLp.volume_preserving_ofLp`.
+
+**The argument.** Join 756 had only sublattices of full rank, and named the obstacle for lower rank: a Gram-determinant covolume, and supermodularity there. Both are proved in Alpöge's port: `Formalism.F.covol` through the Gram determinant, and `degree_supermodular`.
+- `allSubHN`: for any lattice `L` in a Euclidean space, all its sublattices, with rank and `deg = −log covol`, form gln's `HarderNarasimhanLattice`:
+  - `modular` and `supermodular` come from `degree_supermodular`;
+  - `torsion` is strict (`deg_lt_of_lt`: equal rank and `x < y` give an index of at least 2);
+  - `bounded` comes from `μ_max` (`deg_bounded`).
+- `allSubHN_full`: on `ℝⁿ` with the Euclidean metric, Alpöge's degree is the tree's `arDeg`.
+
+So gln's `h0`, `h1` and Harder–Narasimhan step are defined on the tree's lattices in every rank.
+
+**Not here.** gln proves nothing about `h0` and `h1`, beyond Riemann–Roch by definition.
+
+## 798. Thesis chapter 8, last items: no even unimodular lattice in ℝ²⁶ (joined), `E₈ ⊃ F₄ × G₂` at the level of characters, `p₃(T₆) = −168`, 2027-01-01
+
+Tom, 2027-01-01: "work on the remaining open items", "search well". Files `Vendor/Whole/Dec31/ThesisCh8/{Lattice26, F4G2, HeckeT6}.lean`; `Axioms.lean` prints 122, standard only. Follows join 790.
+
+**Found by searching** (`search_tree.sh find unimodular` → `@unimodular`): Tom's `Dec24/WittSixteen/RankEight`, `RH.WittSixteen.rank_dvd_eight` and `RankN.gram_rank_dvd_eight` (`8 ∣ n` for even unimodular lattices, from the theta series). Join 790 recorded this as absent: that search used the words "theta", "Poisson", not the vocabulary entry. Also found and read: `Jan01/BoundaryPoisson/F4Reflections` (`W(F₄)` on the three eights), `Nov07/GrossLattice`, `MaximalLam0` (two of the fifteen maximal orders at 167), `Dec29/DimensionVelocity/HarmonicTheta` (harmonic theta of `E₈`, level 1). Not in the tree or Mathlib: a Tits construction or Albert algebra; weight-3 forms with character; a weight-4 space at level 167.
+
+**Proved.**
+- **`no_even_unimodular_26`**, **`no_even_gram_26`**: no even unimodular lattice in `ℝ²⁶`, no positive definite even Gram matrix of determinant 1 in rank 26 (`8 ∤ 26`, by Tom's `rank_dvd_eight`).
+- **`branching`**, **`phiF_root_system`**, **`phiG_root_system`**: on the torus of `F₄ × G₂` (the fixed part of `E₆`'s torus under its diagram automorphism `σ`, and the colour plane of `SU(3) ⊂ G₂`), the 240 roots of `E₈` and 8 zero weights are, up to order, exactly the weights of `(52, 1) ⊕ (1, 14) ⊕ (26, 7)`; the images form an `F₄` (48 roots, norms in ratio 2) and a `G₂` (12 roots, norms in ratio 3), each closed under reflections with integer Cartan numbers. So the branching rule holds at the level of characters.
+- **`p3_T6`**: `tr((B₂B₃)³) − 12³ − 2(−1)³ = −168`, with `T₆ = −1` on the golden plane (`t6_golden`).
+
+**What it teaches.** The chapter's two splits, `E₈ ⊃ SU(3) × E₆` (the colour split of §8.3) and `E₈ ⊃ F₄ × G₂` (§8.2), are one: `F₄` is what `E₆`'s diagram symmetry fixes, `G₂` is colour's `SU(3)` with the matter weights `3 ⊕ 3̄` added as short roots, and `27 → 26 + 1`.
+
+**Still open.** The subgroup `F₄ × G₂ ⊂ E₈` itself (Tits construction); `dim S₃(Γ₀(167), χ₁₆₇)^new = 27`; the weight-4 matter bridge (all fifteen ideal lattices at 167 are needed; the tree has two).
+
 ## 799. The Hecke polynomial is one area form with its legs moved one at a time, 2027-01-01
 
 From OpenAI's release of 31 December 2026, the arithmetic tensor curve series, read in full on 1 January (Tom: "you barely touched its global langlands"); four readers, one per cluster, each searched the tree by object first and wrote the Lean for what it read. `Jan01/HeckeLegs/{Legs, PrimeReadings, VacuumCells, KleinHalf, CurveAtThree}.lean`, `RH.HeckeLegs`, no hypothesis. Papers VII §1.6, III §1.4, I Example 24.4, the guide §§1.3, 2.2, 2.4; their `GrandRiemannHypothesis.lean` (`Hecke.eigen`).
@@ -19733,29 +19823,6 @@ From OpenAI's release of 31 December 2026, the arithmetic tensor curve series, r
 **Proved.** Mathlib's `ζ(1) = (γ − log 4π)/2` is half XIX's boundary term (`boundary_value_is_zeta_one`). The FLT file's `eisensteinScattering (½) = 1` is the value assigned at the poles; the function tends to `−1` there (`scattering_limit_half`, `assigned_ne_limit`; the limit itself was in the tree as `RH.Paths.Scattering.tendsto_phi_half_vendored`). One prime's dilations and the functional equation force the boundary term (**`boundary_unique`**). The primitive pairs of height `m` number `8φ(m)` (**`edge_card`**), `Σ φ(m)m^(−s) = ζ(s − 1)/ζ(s)` (the quotient form of the tree's `zeta_mul_totientSeries`), `ζ(s − 1) ≠ 0` in the strip, so the poles in the strip are the zeros of `ζ`, on the line under RH (`poles_on_line`, RH as a hypothesis, which is the tree's `RH.AlpogePortErh.riemann_hypothesis`). Long reflections of `F4` fix `8_v, 8_s, 8_c`; a short one fixes its own coset and swaps the other two (`long_fix`, `short_swap`). `U₂` at 2 satisfies `U² + 24U + 2¹¹ = 0`, with 2-adic roots of valuations 3 and 8 (`uTwo_cayley`, `two_adic_roots`, Hensel).
 
 **What it teaches.** A value at a pole is a boundary evaluation, not a limit. Counting rational points by height reads off every zero of `ζ`. `F4`'s short reflections are triality. **Not here.** Koshliakov's formula; the continuation of the height zeta; `F4`'s `26` as a representation; the Hecke recurrence that makes `U₂` this matrix.
-
-## 797. constantterm/gln's Harder–Narasimhan lattice in every rank, from Alpöge's slope theory, 2027-01-01
-
-Tom, 2027-01-01: "akelov".
-
-**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HNAllRanks.lean` (`RH.MeetIntegers.HNAllRanks`), 138 lines, standard axioms, no hypothesis.
-
-**Used by name.**
-- gln's `HarderNarasimhanLattice`, as copied in `HNLattice.lean` (join 756).
-- Alpöge's row0b `Formalism.HN`: `degree_supermodular`, `saturation_basic_properties`, `slope_characterization`, `covol_eq_relIndex_mul_covol`, `Formalism.F.covol_pos`, `Formalism.F.covolEqCovolume`.
-- `arDeg` (Arakelov).
-- Mathlib's `ZLattice.covolume_comap`, `PiLp.volume_preserving_ofLp`.
-
-**The argument.** Join 756 had only sublattices of full rank, and named the obstacle for lower rank: a Gram-determinant covolume, and supermodularity there. Both are proved in Alpöge's port: `Formalism.F.covol` through the Gram determinant, and `degree_supermodular`.
-- `allSubHN`: for any lattice `L` in a Euclidean space, all its sublattices, with rank and `deg = −log covol`, form gln's `HarderNarasimhanLattice`:
-  - `modular` and `supermodular` come from `degree_supermodular`;
-  - `torsion` is strict (`deg_lt_of_lt`: equal rank and `x < y` give an index of at least 2);
-  - `bounded` comes from `μ_max` (`deg_bounded`).
-- `allSubHN_full`: on `ℝⁿ` with the Euclidean metric, Alpöge's degree is the tree's `arDeg`.
-
-So gln's `h0`, `h1` and Harder–Narasimhan step are defined on the tree's lattices in every rank.
-
-**Not here.** gln proves nothing about `h0` and `h1`, beyond Riemann–Roch by definition.
 
 ## 803. Einstein's equation from symmetry: a law that is a form and turns with the frame, 2027-01-01
 
@@ -19790,6 +19857,27 @@ in `Axioms.lean`, standard):
 What it teaches: `Δ` and `E₁₂` are the matter and the light of one step of degree `p¹¹ + 1` at every prime. The cusp form is a universe that never turns, strictly,
 because `p¹¹` is not a square; the Eisenstein series is the one that recollapses, at the rapidity that is the mass of the cusp form's poles; and the Satake angle is
 the shape of the cusp form's time torus. With `RH.GLnGalois.satoTate_of_gln` these curvatures follow the semicircle law over the primes. LIVE_PROOF §§1–4 unchanged.
+
+## 805. The tree's shtuka moves between semistable lattices of one slope: even unimodular lattices are semistable, of slope `−½ log 2`, 2027-01-01
+
+Tom, 2027-01-01: "keep chasing arakelov".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Semistable.lean` (`RH.MeetIntegers.Semistable`), 382 lines, standard axioms, no hypothesis.
+
+**Used by name.**
+- `RH.GlobalShtuka.IsEvenUnimodular` (Dec15), `RH.EveryLeg.real_evenUnimodular`, `realMany`, `rungAll` (EveryLeg).
+- Alpöge's row0b `Formalism.F.covol` through the Gram determinant (`covol_eq_gram`, `covol_pos`, `covolEqCovolume`), `muMax`, `slope`.
+- `euc`, `zl_euc` (HNAllRanks).
+
+**The argument.**
+- `covol_ge_of_even`, `deg_le_of_even`: if every inner product `x·y` on `L` is even, the Gram matrix of a rank-`r` sublattice is `2M` with `M` an integer matrix of determinant at least 1. So the covolume is at least `2^{r/2}`, and the degree at most `−(r/2) log 2`.
+- `covol_eq_of_evenUnimodular`: self-duality for `½ x·y` gives `det M = 1`. The dual basis has integer coordinates `C` with `C·(2M) = 2`. So the covolume is exactly `2^{n/2}`, and the rank is full.
+- `semistable_of_evenUnimodular`: every sublattice has slope at most `−½ log 2`, which is the lattice's slope, so `μ_max = slope`: semistable.
+- `rung_semistable`, `rungAll_semistable`: by `real_evenUnimodular`, `E8^{k+1}` and the lattice with any legs on are both semistable of slope `−½ log 2`.
+
+So the tree's shtuka is a modification between two semistable lattices of the same slope. Its Harder–Narasimhan filtration (gln's, joined in 797) is trivial at both ends, and every leg stays in the semistable locus.
+
+**Not here.** Semistability of the intermediate lattice `L ∩ L'`, which has index `∏ p` and is not unimodular.
 
 ## 806. Physics on one page: one definition of a world, its laws, and what is open, 2027-01-01
 
@@ -19827,27 +19915,6 @@ Tom, 2027-01-01: "Prove the formula" (after "search the tree for Eichler's trace
 **What it teaches.** A Brandt trace is a count of quadratic orders with multiplicity their class number, weighted by whether `p` is inert in them: the coin of each CM order at the letter `p`. What makes the network at `p` is which imaginary quadratic fields do not split at `p`.
 
 **Not here.** The link `classSetHeckeMatrix` ↔ `ssHeckeMatrixC` at level `p` is the tree's `HeckeJoin` (one input (G) there); the formula is stated on the class set. The golden `a_q` at large `q` (ch. 9 item 181) is not a trace and is not given by it.
-
-## 805. The tree's shtuka moves between semistable lattices of one slope: even unimodular lattices are semistable, of slope `−½ log 2`, 2027-01-01
-
-Tom, 2027-01-01: "keep chasing arakelov".
-
-**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Semistable.lean` (`RH.MeetIntegers.Semistable`), 382 lines, standard axioms, no hypothesis.
-
-**Used by name.**
-- `RH.GlobalShtuka.IsEvenUnimodular` (Dec15), `RH.EveryLeg.real_evenUnimodular`, `realMany`, `rungAll` (EveryLeg).
-- Alpöge's row0b `Formalism.F.covol` through the Gram determinant (`covol_eq_gram`, `covol_pos`, `covolEqCovolume`), `muMax`, `slope`.
-- `euc`, `zl_euc` (HNAllRanks).
-
-**The argument.**
-- `covol_ge_of_even`, `deg_le_of_even`: if every inner product `x·y` on `L` is even, the Gram matrix of a rank-`r` sublattice is `2M` with `M` an integer matrix of determinant at least 1. So the covolume is at least `2^{r/2}`, and the degree at most `−(r/2) log 2`.
-- `covol_eq_of_evenUnimodular`: self-duality for `½ x·y` gives `det M = 1`. The dual basis has integer coordinates `C` with `C·(2M) = 2`. So the covolume is exactly `2^{n/2}`, and the rank is full.
-- `semistable_of_evenUnimodular`: every sublattice has slope at most `−½ log 2`, which is the lattice's slope, so `μ_max = slope`: semistable.
-- `rung_semistable`, `rungAll_semistable`: by `real_evenUnimodular`, `E8^{k+1}` and the lattice with any legs on are both semistable of slope `−½ log 2`.
-
-So the tree's shtuka is a modification between two semistable lattices of the same slope. Its Harder–Narasimhan filtration (gln's, joined in 797) is trivial at both ends, and every leg stays in the semistable locus.
-
-**Not here.** Semistability of the intermediate lattice `L ∩ L'`, which has index `∏ p` and is not unimodular.
 
 ## 808. One free constant, read from the curvature; the entropy of a universe's horizon; two signs; a record, 2027-01-01
 
@@ -19933,6 +20000,90 @@ What it teaches: Lehmer's conjecture is a statement about shape. `τ(p) = 0` wou
 angle, and its time torus on the square lattice `j = 1728`, the one torus with a quarter turn. The tree's congruences keep every universe below
 `396156469247999` curved. The conjecture at every prime stays open. LIVE_PROOF §§1–4 unchanged.
 
+## 813. Light of one hand is a steady fluid; a collapse that repeats is a circle or a torus, and one Euler factor, 2027-01-01
+
+Tom: "light seems to work like a vortex as well and vortex everywhere", "euler products", "Write the Lean". `Vendor/Whole/Jan01/LightVortex/` (`SteadyLight`, `ReturnTorus`, `ReturnFactor`, `ReturnStretch`, `TwoPatterns`, `Locking`, `LockedLimits`, `PrimeReturn`, `Kronecker`, `OneClock`, `Axioms`), `RH.LightVortex`, standard axioms, no `sorry`, no hypothesis on a fluid. **Read, proofs included:** Alpöge and Buckmaster's paper in the version of December 31, §§2 to 5 (blow-up on `ℝ³` from a profile) and §7 (a profile from a certificate); of Appendix B the multiplier, the stretching term and the cells (B.2, most of B.3); their notes on what the Lean states. OpenAI's *Robust blowup in unforced 3D Navier–Stokes* V (December 28, family 388), §§7 to 15: returns, basins, Corollary 7.8, and the locking theorem with its whole proof; their Lean statements of stable blow-up. **Read only at the opening:** OpenAI's papers I to IV. **Not read:** papers I to IV past the opening, and the proof of locking cites them for every estimate on the fluid, so it has been checked only as an argument from those: no gap was found in it, and the exponents that were recomputed (10.1, 13.13, 14.8, 14.9, §15.4) agree. Also not read: the torus, §6, and the rest of Appendices B to D of the other paper; the Lean proofs of either.
+
+**1. One hand of light is a flow of a fluid.** On the three-sphere the acceleration of any field along the sphere is the gradient of `|V|²/2` and `curl V × V` (`lamb`, `lamb_sphere`). For light of one hand `curl V = ±nV`, so it is steady (`hand_steady`), and `e^(−ν(n² − κ)t) V` solves the Navier–Stokes equations for all time (`light_flow`); the same `V` with `cos(nη)` is light (`same_field`). With the friction of the stresses, `κ = 4`, the lowest light along Hopf's circles is never slowed (`lowest_light_runs_forever`). Two hands of one frequency `n = 3` are not steady under any pressure (`hands_push`): the circulation of their acceleration round a great circle is `3π`.
+
+**2. A path that comes home turned, on every scale.** If `Φ(s + P) = θ·Φ(s)`, its limits are the turns of it by the closure of the multiples of `θ` (`limits_eq`): a two-dimensional torus if the turn does not close (`limits_torus`, and it occurs, `torus_occurs`), a circle if it does (`limits_circle`, `limits_circle_pure`). A path with `m` equal arms has the torus too (`limits_torus_arms`): the first form left out every profile with a symmetry, and paper V allows a finite one. One return is the nome of that torus, `e^(−P + iθ) = e^(2πiτ)` (`step_is_nome`); without a turn it is `RH.HoleComplexTime.turn_is_nome`.
+
+**3. One collapse is one Euler factor.** For `u(λx) = λ⁻¹ R u(R⁻¹x)` the integral of `‖u‖^q` over the ball is that over one shell times `1/(1 − λ^(d − q))` (`ball_is_factor`), finite exactly for `q < d` (`ball_finite_iff`): the pole is at the critical power, `q = 3` in space. It is the factor of a closed orbit of length `D = −log λ` at `s = d − q` (`factor_form`, `prime_factor`; `RH.MeetIntegers.OrbitSystem.orbit_product`). The turn gives the symmetric square's factor (`turn_det`, `turn_series`, the tree's `sym2Coef`).
+
+**4. Why only finitely many directions grow.** Both proofs rest on one step: a return of the collapse is a contraction and a compact operator, so outside a smaller disc it has finitely many eigenvalues, and each is removed by a change of the start. The contraction is the zoom alone: it multiplies the `L^q` norm by `e^(−(1 − d/q)D)` (`zoom_amount`, `return_rate`), and this is below one exactly for `q > d` (`return_contracts_iff`). So the pole of part 3 and the step of the proofs are one fact: OpenAI work in `L⁴`, at the rate `e^(−D/4)`, the others in `Ḣ¹ ⊂ L⁶`, at `e^(−S/4)`, and the two rates are this formula (`two_papers`).
+
+**5. What comes home larger has been stretched.** From paper V, Proposition 9.4: over a return the mean of the largest stretching is at least `¼` (`vorticity_mean`); for the tree's material lines `line_return`, `no_strain_no_return`. It is the converse side of `RH.VortexJoins.not_above_of_stretch`: what stays under a growing threshold never passes it, and what returns larger must have been stretched at that rate.
+
+**6. Two patterns that turn against each other.** Every harmonic of two patterns of `m` arms comes home after half a period turned by half a spacing (`harmonic_home`), the half-turn exchanges the two (`half_turn_swaps`), together they make `2m` arms that stand still and a part without arms that beats twice as fast (`meet_still`, `meet_round`). The vortex's mass, `4`, belongs to the harmonics with an odd number of patterns only (`harmonic_mass`), not to the whole profile.
+
+**7. Why it repeats: the locking theorem.** Being trapped near a pattern does not make a cascade repeat; a fixed error allowed at every step can persist for ever. The step from one to the other: an error that is small with a bounded second derivative depends weakly on the state (`small_slope`, `small_difference`), so differences improve at every scale, and then they fall exponentially (`locks`, direct and with its constants where the paper argues by contradiction). The vorticity left over shrinks by the square of a length because a vortex is an area (`vortex_is_area`, `area_shrinks`). **The join:** a path that only nearly comes home follows one that does (`locked_path`), and its own limits are the torus or the circle of part 2 (`locked_torus`, `locked_circle`). So part 2 no longer supposes an exact return.
+
+**8. Our side: every prime is a return.** Tom: "do you want to see what wires on our side of it". At a prime `p` the scale is `log p` and the turn is `2θ_p`, `2 cos θ_p = a_p/√p`. Chapter 6 had already decided which turns close (`RH.ThesisCh6.Characters.rational_satake`, `satake_prime`): none but `a_p = 0` from `p = 5` on (`angle_closes`). So the return of a prime is a torus if `a_p ≠ 0` and a circle of length `2 log p` if `a_p = 0` (`prime_torus`, `prime_circle`); for an elliptic curve over `𝔽_p`, ordinary is a torus and supersingular a circle, with no hypothesis (`curve_return`). For `Δ`, with Deligne's bound, **Lehmer's conjecture is that the turn of no prime closes** (`lehmer_iff_never_closes`), and it is a torus at every prime below `396156469247999` (`delta_torus_below`). The factor of the turn comes from the count of points (`frobenius_factor`), and without the turn the return of `p` is the light of a Kerr hole (`prime_hole`). The return is one object, a scale and a turn; the integers have one for each prime.
+
+**9. One spacetime carries the return of every prime.** Tom: "Wire the primes", "its the solution to the spacetime physics". All the primes of a finite set on one clock: at the time `s` the prime `p` has gone `s/log p` of its way home and turned by `(s/log p) 2θ_p`. The tree has that any rates are the horizon of a vacuum hole (`RH.HoleQuasicrystal.every_spiral_occurs`) and stopped at two rates for want of Kronecker's theorem; that is proved here for any number, with Weyl's mean (`visits`, `time_mean`). The rates of the primes have no relation (`rates_free`: the independence of `log p`, of the angles of Frobenius, and OpenAI's theorem on logarithms, named `OAILogIndependence`). So:
+- **`prime_spacetime`**: an exact solution of Einstein's vacuum equations, a Myers–Perry hole in `4n + 2` dimensions for `n` primes, whose horizon's clock brings each prime home after `log p`, turned by `2θ_p`, and comes near every point of the torus of all the angles, again and again. `delta_spacetime`: `Δ` at the eight primes below 20, in 34 dimensions, on `OAILogIndependence` alone; `delta_spacetime_all`: every finite set, with Deligne and Lehmer.
+- **`height_spacetime`**: on the other clock, the height on the critical line, the phases `t log p` of Euler's product: a vacuum hole in `2n + 2` dimensions whose horizon fills their torus, for every finite set of primes, **no hypothesis**.
+- **`limits_together`**: the limits of all the returns together are all the combinations of the limits of each.
+
+**For the gap.** `finite_range_decay`: a bounded sequence each of whose terms is at most `θ` times one within `J` of it falls at every rate `ε` with `θ e^(εJ) < 1`. That is the shape of `hasMassGap_of_contractsAt`, with a rule that may look both ways. It gives no `θ < 1` at weak coupling, which is what is open.
+
+**What does not carry over.** The certificate's gain from modes that turn fast, `λ|Ω|`, comes from a part of the equation that is antisymmetric in time; the lattice's step is symmetric and has none, so it gives nothing for the gap. Its averaged stretching is already in the tree (`RH.PatchGap.patch_energy`).
+
+**The profile on record.** Alpöge and Buckmaster's approximate profile has nineteen spiral arms that end in nineteen vortices, the period `S ≈ 0.36`, and two patterns that turn in opposite senses and are exchanged by a half-turn. Lengths shrink by `e^(−S/2) ≈ 0.84` in a period, so it is no prime's period, and with the isometry `1` its limits are a circle.
+
+**News, 31 December.** Their certificate is public (1.4 TB on Hugging Face), with the program that verifies it; they report a complete run that ended in PASS. A second program, in Julia, in the same account, had 514 of 866 conditions on January 1. Where the tree says that the certificate is not public (`FiveProved/Fluid.lean`, `HiggsTorus.lean`, the storyboard I.1, I.6, II.10), that was true until then.
+
+**Not here.** All primes at once in one spacetime of finitely many dimensions, and four dimensions (part 9). That a solution has the path of part 2 or the last state of part 3: that is theirs. OpenAI's Corollary 7.8 has no Lean statement that was found in their release.
+
+## 814. Level-`N` theta, first steps: theta with characteristics (`S`, `T`), the fifteen maximal orders of `B(167, ∞)` as lattices, and the weight-4 Brandt traces at 167, 2027-01-01
+
+Tom, 2027-01-01: "Start it" (the build that unblocks chapter 8's weight-3 and weight-4 spaces at level 167). Files `Vendor/Whole/Jan01/LevelTheta/{Characteristic, Orders167, Axioms}.lean`, `RH.LevelTheta`; 12 theorems printed, standard axioms. Plan `dag/plans/2027-01-01_level_N_theta_plan.md` (steps 1, 2, 6 and the trace half of 8 done).
+
+**Used by name.** `SPPort.SchwartzMap.poissonSummation_lattice` (shifted Poisson summation on a lattice), `thetaKernel`, `DualLattice`, `neg_one_div_im_pos` (`Dec24/WittSixteen/RankEight/SPn`); `RH.Thesis.BrandtData.eichlerWeights`, `RH.Thesis.Framework.Brandt.{B167, B3_167}`; Mathlib's `fourier_gaussian_innerProductSpace`.
+
+**Proved.**
+- **`thetaChar_S`**, **`thetaChar_T`**: for `θ_{L,v}(τ) = ∑_{ℓ ∈ L} e^{πiτ|v+ℓ|²}`, `θ_{L,v}(−1/τ) = covol⁻¹ (τ/i)^{n/2} ∑_{m ∈ L*} e^{πiτ|m|²} e^{2πi⟨v,m⟩}` in every rank, and `θ_{L,v}(τ+1) = e^{πi|v|²} θ_{L,v}(τ)` for `L` even, `v ∈ L*`: the two generators of the Weil representation on theta series with characteristics.
+- **The fifteen orders** (`Orders167`): Gram matrices of the left orders of the fifteen ideal classes (Sage), positive definite (`sos`), every vector of norm `≤ 7` in an explicit box (`coord_sq_le`, `complete`); `units_eq`: `2wᵢ` units, the tree's Eichler weights; `brandt_two_diag`, `brandt_three_diag`: `#{N(x) = q} = B_q(167)ᵢᵢ · #{N(x) = 1}` for `q = 2, 3`, the tree's matrices.
+- **`weight_four_traces`**: `∑ᵢ (12/|Oᵢ^×|) ∑_{N(x)=p} (trd(x)² − p) = 12·(−2, −2, 8, −2)` at `p = 2, 3, 5, 7`: the weight-4 Brandt traces, which Sage's `tr T_p | S₄(Γ₀(167))` (dimension 41) equals, by Eichler's trace formula.
+
+**What it teaches.** The weight-4 Hecke data at level 167 behind chapter 8's matter bridge is already in the fifteen lattices: the same supersingular geometry as `B₂(167)`, read with the harmonic weight `trd(x)² − N(x)` (the character of `Sym²`) instead of `1`.
+
+**Still open.** Gauss sums of a lattice mod `c` and the `Γ₀(N)` law (plan steps 3–5); that the fifteen lattices are orders; the split `41 = 15 + 26` and the traces `11, 34, 83`; the weight-3 CM forms of discriminant `−167`.
+
+## 815. Level-`N` theta: the analytic half of Schoeneberg's theorem, `Θ_L(γτ)` through finite Gauss sums, 2027-01-01
+
+Tom, 2027-01-01: "Go on". File `Vendor/Whole/Jan01/LevelTheta/CosetPoisson.lean`, `RH.LevelTheta`; follows join 814; plan step 5, analytic half.
+
+**Used by name.** `RH.LevelTheta.thetaChar_S` (join 814), `SPPort…thetaSeries`, `thetaTerm`, `summable_thetaTerm`, `discreteTopology_dualLattice`, `isZLattice_dualLattice` (`Dec24/WittSixteen/RankEight/SPn`); Mathlib's `Summable.tsum_prod`, `Summable.tsum_finsetSum`.
+
+**Proved.**
+- **`cosetEquiv`**: `(ι → Fin c) × L ≃ L`, `(k, μ) ↦ ∑ kᵢbᵢ + cμ`, for a ℤ-basis `b` of `L`: `L = ⊔_{x ∈ L/cL} (x + cL)`.
+- **`coset_exponent`**, **`theta_cosets`**: for `L` even and integral, `Θ_L(a/c − 1/(c²τ')) = ∑_{x ∈ L/cL} e^{πi(a/c)|x|²} θ_{L, x/c}(−1/τ')`.
+- **`theta_gamma`**: for `ad − bc = 1`, `c ≥ 1`, `τ' = τ + d/c`, `Θ_L((aτ + b)/(cτ + d)) = covol⁻¹ (τ'/i)^{n/2} ∑_{m ∈ L*} e^{πiτ'|m|²} G_c(a, m)` with the finite Gauss sums `G_c(a, m) = ∑_{x ∈ L/cL} e^{πi(a/c)|x|²} e^{2πi⟨x,m⟩/c}` (`gaussSumL`).
+
+**What it teaches.** The whole analytic content of `Γ₀(N)`-modularity is Poisson on cosets; what decides the multiplier is a finite exponential sum over `L/cL`.
+
+**Still open.** The three Gauss-sum facts (vanishing off `L` for `N ∣ c`, completing the square on `L`, the value `χ_L(d) covol (ci)^{n/2}`), plan step 5's "left" list.
+
+## 816. constantterm/gln's `h⁰` is the Legendre transform of Alpöge's Harder–Narasimhan polygon, for every lattice; on the tree's shtuka, the two halves of Riemann–Roch, 2027-01-01
+
+Tom, 2027-01-01: "keep chasing arakelov", "didn't we have that writed already", "Redo via hnPoly".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HZero.lean` (`RH.MeetIntegers.HZero`), 240 lines, standard axioms, no hypothesis. gln's `h0` and `h1` (`Challenge.lean` lines 12316, 12318) are copied word for word.
+
+**Used by name.**
+- Alpöge's row0b `polygon_slopes_characterization : HNSlopes` and `polygon_extreme_slopes : HNExtreme`, with `slopeList`, `hnPoly`, `hnStep`.
+- `allSubHN` (797); `semistable_selfDual`, `rk_eq_selfDual` (805); `real_evenUnimodular` (EveryLeg).
+
+**What was already there.** Alpöge's polygon, with `deg N ≤ hnPoly (rk N)` and equality at every `hnStep`. gln's `h⁰` is its Legendre transform, so the content was implicit; gln's `h0` and `h1` themselves were not in the tree.
+
+**The argument.**
+- `h0_eq`: for every lattice, `h⁰(w) = Σ_j max 0 (s_j + w)` over Alpöge's slopes `s_j`, attained at `hnStep(−w)` (`le_slopeList_iff`: `−w ≤ s_j ↔ j < rk (hnStep (−w))`).
+- `h1_eq`: `h¹(w) = Σ_j max 0 (−(s_j + w))`, from `Σ s_j = deg`.
+- `slopeList_of_semistable`: a semistable lattice has every slope equal to its own.
+- `rung_h0`, `rung_h1`: so both ends of the tree's shtuka, for every set of legs, have `h⁰(w) = max 0 (n (w − ½ log 2))` and `h¹(w) = max 0 (n (½ log 2 − w))`, with `n = 8(k+1)`.
+
+**Not here.** The theta `h⁰` (`h0Ar = log θ`, Riemann–Roch `arakelov_rr`) of van der Geer–Schoof is a different function, smooth in `w`. This one is piecewise linear with its corners at the slopes, and the two are not compared.
 ## 817. Two-point Chowla over `𝔽_q[t]` in every degree: `Σ μ(f) μ(f + h) = O_n(q^{n−1/2})`, 2027-01-01
 
 Tom, 2027-01-01: "can we prove hodge or twin primes yet", then "Twin parity input".
@@ -20020,60 +20171,20 @@ integers carries a discriminant.
 
 **Not here.** Levels with more than one wave, 37 the first: Jacquet–Langlands from forms to networks with multiplicities. How the product grows with the primes. The line, `c` and `r` are put in by hand, as in join 809.
 
-## 813. Light of one hand is a steady fluid; a collapse that repeats is a circle or a torus, and one Euler factor, 2027-01-01
+## 823. Schoeneberg's law at level `N ∣ c`, up to the value of one Gauss sum; its modulus, 2027-01-01
 
-Tom: "light seems to work like a vortex as well and vortex everywhere", "euler products", "Write the Lean". `Vendor/Whole/Jan01/LightVortex/` (`SteadyLight`, `ReturnTorus`, `ReturnFactor`, `ReturnStretch`, `TwoPatterns`, `Locking`, `LockedLimits`, `PrimeReturn`, `Kronecker`, `OneClock`, `Axioms`), `RH.LightVortex`, standard axioms, no `sorry`, no hypothesis on a fluid. **Read, proofs included:** Alpöge and Buckmaster's paper in the version of December 31, §§2 to 5 (blow-up on `ℝ³` from a profile) and §7 (a profile from a certificate); of Appendix B the multiplier, the stretching term and the cells (B.2, most of B.3); their notes on what the Lean states. OpenAI's *Robust blowup in unforced 3D Navier–Stokes* V (December 28, family 388), §§7 to 15: returns, basins, Corollary 7.8, and the locking theorem with its whole proof; their Lean statements of stable blow-up. **Read only at the opening:** OpenAI's papers I to IV. **Not read:** papers I to IV past the opening, and the proof of locking cites them for every estimate on the fluid, so it has been checked only as an argument from those: no gap was found in it, and the exponents that were recomputed (10.1, 13.13, 14.8, 14.9, §15.4) agree. Also not read: the torus, §6, and the rest of Appendices B to D of the other paper; the Lean proofs of either.
+Tom: "Go on" (G1–G3 of `dag/plans/2027-01-01_level_N_theta_plan.md`, step 5). `Vendor/Whole/Jan01/LevelTheta/{GaussSums, Collapse, Modulus}.lean`, `RH.LevelTheta`, standard axioms.
 
-**1. One hand of light is a flow of a fluid.** On the three-sphere the acceleration of any field along the sphere is the gradient of `|V|²/2` and `curl V × V` (`lamb`, `lamb_sphere`). For light of one hand `curl V = ±nV`, so it is steady (`hand_steady`), and `e^(−ν(n² − κ)t) V` solves the Navier–Stokes equations for all time (`light_flow`); the same `V` with `cos(nη)` is light (`same_field`). With the friction of the stresses, `κ = 4`, the lowest light along Hopf's circles is never slowed (`lowest_light_runs_forever`). Two hands of one frequency `n = 3` are not steady under any pressure (`hands_push`): the circulation of their acceleration round a great circle is `3π`.
+**Proved.** For `L ⊂ ℝⁿ` a full lattice, even and integral, `ad − bc = 1`, `c ≥ 1`, and the level dividing `c` (every `w ∈ L*` has `cw ∈ L` and `c|w|² ∈ 2ℤ`):
+`theta_level`: `Θ_L((aτ + b)/(cτ + d)) = covol(L)⁻¹ ((τ + d/c)/i)^{n/2} G_c(a, 0) Θ_L(τ)`, with `G_c(a, 0) = ∑_{x ∈ L/cL} e^{πi(a/c)|x|²}`; and
+`gauss_abs_sq`: `|G_c(a, 0)|² = c^r |L*/L|`. On the way: `gauss_vanish` (G1: `G_c(a, m) = e^{2πi⟨w, m⟩} G_c(a, m)`), `gauss_zero_off` (`G_c(a, m) = 0` on `L* \ L`),
+`gauss_square` (G2: `G_c(a, m) = e^{−πi(d/c)|m|²} G_c(a, 0)` on `L`), `dualLattice_dualLattice` (`L** = L` in every rank), `sum_char_L` (orthogonality on `L/cL`), `count_eq_disc`
+(`#{x ∈ L/cL : x/c ∈ L*} = |L*/L|`).
 
-**2. A path that comes home turned, on every scale.** If `Φ(s + P) = θ·Φ(s)`, its limits are the turns of it by the closure of the multiples of `θ` (`limits_eq`): a two-dimensional torus if the turn does not close (`limits_torus`, and it occurs, `torus_occurs`), a circle if it does (`limits_circle`, `limits_circle_pure`). A path with `m` equal arms has the torus too (`limits_torus_arms`): the first form left out every profile with a symmetry, and paper V allows a finite one. One return is the nome of that torus, `e^(−P + iθ) = e^(2πiτ)` (`step_is_nome`); without a turn it is `RH.HoleComplexTime.turn_is_nome`.
+**Used by name.** `theta_gamma`, `cosetEquiv`, `rep`, `sum_translate` (this folder); `DualLattice`, `DiscriminantGroup`, `mk_eq_mk_iff_sub_mem`, `bilinFormOfRealInner_nondegenerate`,
+`thetaSeries`, `thetaTerm` (`Dec24/WittSixteen/RankEight/SPn`); Mathlib's `dualSubmodule_dualSubmodule_of_basis`, `geom_sum_eq`, `Fintype.prod_sum`.
 
-**3. One collapse is one Euler factor.** For `u(λx) = λ⁻¹ R u(R⁻¹x)` the integral of `‖u‖^q` over the ball is that over one shell times `1/(1 − λ^(d − q))` (`ball_is_factor`), finite exactly for `q < d` (`ball_finite_iff`): the pole is at the critical power, `q = 3` in space. It is the factor of a closed orbit of length `D = −log λ` at `s = d − q` (`factor_form`, `prime_factor`; `RH.MeetIntegers.OrbitSystem.orbit_product`). The turn gives the symmetric square's factor (`turn_det`, `turn_series`, the tree's `sym2Coef`).
-
-**4. Why only finitely many directions grow.** Both proofs rest on one step: a return of the collapse is a contraction and a compact operator, so outside a smaller disc it has finitely many eigenvalues, and each is removed by a change of the start. The contraction is the zoom alone: it multiplies the `L^q` norm by `e^(−(1 − d/q)D)` (`zoom_amount`, `return_rate`), and this is below one exactly for `q > d` (`return_contracts_iff`). So the pole of part 3 and the step of the proofs are one fact: OpenAI work in `L⁴`, at the rate `e^(−D/4)`, the others in `Ḣ¹ ⊂ L⁶`, at `e^(−S/4)`, and the two rates are this formula (`two_papers`).
-
-**5. What comes home larger has been stretched.** From paper V, Proposition 9.4: over a return the mean of the largest stretching is at least `¼` (`vorticity_mean`); for the tree's material lines `line_return`, `no_strain_no_return`. It is the converse side of `RH.VortexJoins.not_above_of_stretch`: what stays under a growing threshold never passes it, and what returns larger must have been stretched at that rate.
-
-**6. Two patterns that turn against each other.** Every harmonic of two patterns of `m` arms comes home after half a period turned by half a spacing (`harmonic_home`), the half-turn exchanges the two (`half_turn_swaps`), together they make `2m` arms that stand still and a part without arms that beats twice as fast (`meet_still`, `meet_round`). The vortex's mass, `4`, belongs to the harmonics with an odd number of patterns only (`harmonic_mass`), not to the whole profile.
-
-**7. Why it repeats: the locking theorem.** Being trapped near a pattern does not make a cascade repeat; a fixed error allowed at every step can persist for ever. The step from one to the other: an error that is small with a bounded second derivative depends weakly on the state (`small_slope`, `small_difference`), so differences improve at every scale, and then they fall exponentially (`locks`, direct and with its constants where the paper argues by contradiction). The vorticity left over shrinks by the square of a length because a vortex is an area (`vortex_is_area`, `area_shrinks`). **The join:** a path that only nearly comes home follows one that does (`locked_path`), and its own limits are the torus or the circle of part 2 (`locked_torus`, `locked_circle`). So part 2 no longer supposes an exact return.
-
-**8. Our side: every prime is a return.** Tom: "do you want to see what wires on our side of it". At a prime `p` the scale is `log p` and the turn is `2θ_p`, `2 cos θ_p = a_p/√p`. Chapter 6 had already decided which turns close (`RH.ThesisCh6.Characters.rational_satake`, `satake_prime`): none but `a_p = 0` from `p = 5` on (`angle_closes`). So the return of a prime is a torus if `a_p ≠ 0` and a circle of length `2 log p` if `a_p = 0` (`prime_torus`, `prime_circle`); for an elliptic curve over `𝔽_p`, ordinary is a torus and supersingular a circle, with no hypothesis (`curve_return`). For `Δ`, with Deligne's bound, **Lehmer's conjecture is that the turn of no prime closes** (`lehmer_iff_never_closes`), and it is a torus at every prime below `396156469247999` (`delta_torus_below`). The factor of the turn comes from the count of points (`frobenius_factor`), and without the turn the return of `p` is the light of a Kerr hole (`prime_hole`). The return is one object, a scale and a turn; the integers have one for each prime.
-
-**9. One spacetime carries the return of every prime.** Tom: "Wire the primes", "its the solution to the spacetime physics". All the primes of a finite set on one clock: at the time `s` the prime `p` has gone `s/log p` of its way home and turned by `(s/log p) 2θ_p`. The tree has that any rates are the horizon of a vacuum hole (`RH.HoleQuasicrystal.every_spiral_occurs`) and stopped at two rates for want of Kronecker's theorem; that is proved here for any number, with Weyl's mean (`visits`, `time_mean`). The rates of the primes have no relation (`rates_free`: the independence of `log p`, of the angles of Frobenius, and OpenAI's theorem on logarithms, named `OAILogIndependence`). So:
-- **`prime_spacetime`**: an exact solution of Einstein's vacuum equations, a Myers–Perry hole in `4n + 2` dimensions for `n` primes, whose horizon's clock brings each prime home after `log p`, turned by `2θ_p`, and comes near every point of the torus of all the angles, again and again. `delta_spacetime`: `Δ` at the eight primes below 20, in 34 dimensions, on `OAILogIndependence` alone; `delta_spacetime_all`: every finite set, with Deligne and Lehmer.
-- **`height_spacetime`**: on the other clock, the height on the critical line, the phases `t log p` of Euler's product: a vacuum hole in `2n + 2` dimensions whose horizon fills their torus, for every finite set of primes, **no hypothesis**.
-- **`limits_together`**: the limits of all the returns together are all the combinations of the limits of each.
-
-**For the gap.** `finite_range_decay`: a bounded sequence each of whose terms is at most `θ` times one within `J` of it falls at every rate `ε` with `θ e^(εJ) < 1`. That is the shape of `hasMassGap_of_contractsAt`, with a rule that may look both ways. It gives no `θ < 1` at weak coupling, which is what is open.
-
-**What does not carry over.** The certificate's gain from modes that turn fast, `λ|Ω|`, comes from a part of the equation that is antisymmetric in time; the lattice's step is symmetric and has none, so it gives nothing for the gap. Its averaged stretching is already in the tree (`RH.PatchGap.patch_energy`).
-
-**The profile on record.** Alpöge and Buckmaster's approximate profile has nineteen spiral arms that end in nineteen vortices, the period `S ≈ 0.36`, and two patterns that turn in opposite senses and are exchanged by a half-turn. Lengths shrink by `e^(−S/2) ≈ 0.84` in a period, so it is no prime's period, and with the isometry `1` its limits are a circle.
-
-**News, 31 December.** Their certificate is public (1.4 TB on Hugging Face), with the program that verifies it; they report a complete run that ended in PASS. A second program, in Julia, in the same account, had 514 of 866 conditions on January 1. Where the tree says that the certificate is not public (`FiveProved/Fluid.lean`, `HiggsTorus.lean`, the storyboard I.1, I.6, II.10), that was true until then.
-
-**Not here.** All primes at once in one spacetime of finitely many dimensions, and four dimensions (part 9). That a solution has the path of part 2 or the last state of part 3: that is theirs. OpenAI's Corollary 7.8 has no Lean statement that was found in their release.
-
-## 816. constantterm/gln's `h⁰` is the Legendre transform of Alpöge's Harder–Narasimhan polygon, for every lattice; on the tree's shtuka, the two halves of Riemann–Roch, 2027-01-01
-
-Tom, 2027-01-01: "keep chasing arakelov", "didn't we have that writed already", "Redo via hnPoly".
-
-**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HZero.lean` (`RH.MeetIntegers.HZero`), 240 lines, standard axioms, no hypothesis. gln's `h0` and `h1` (`Challenge.lean` lines 12316, 12318) are copied word for word.
-
-**Used by name.**
-- Alpöge's row0b `polygon_slopes_characterization : HNSlopes` and `polygon_extreme_slopes : HNExtreme`, with `slopeList`, `hnPoly`, `hnStep`.
-- `allSubHN` (797); `semistable_selfDual`, `rk_eq_selfDual` (805); `real_evenUnimodular` (EveryLeg).
-
-**What was already there.** Alpöge's polygon, with `deg N ≤ hnPoly (rk N)` and equality at every `hnStep`. gln's `h⁰` is its Legendre transform, so the content was implicit; gln's `h0` and `h1` themselves were not in the tree.
-
-**The argument.**
-- `h0_eq`: for every lattice, `h⁰(w) = Σ_j max 0 (s_j + w)` over Alpöge's slopes `s_j`, attained at `hnStep(−w)` (`le_slopeList_iff`: `−w ≤ s_j ↔ j < rk (hnStep (−w))`).
-- `h1_eq`: `h¹(w) = Σ_j max 0 (−(s_j + w))`, from `Σ s_j = deg`.
-- `slopeList_of_semistable`: a semistable lattice has every slope equal to its own.
-- `rung_h0`, `rung_h1`: so both ends of the tree's shtuka, for every set of legs, have `h⁰(w) = max 0 (n (w − ½ log 2))` and `h¹(w) = max 0 (n (½ log 2 − w))`, with `n = 8(k+1)`.
-
-**Not here.** The theta `h⁰` (`h0Ar = log θ`, Riemann–Roch `arakelov_rr`) of van der Geer–Schoof is a different function, smooth in `w`. This one is piecewise linear with its corners at the slopes, and the two are not compared.
+**What it is not.** The phase of `G_c(a, 0)`: that it is `χ_L(d) (c/i)^{n/2} covol(L)` up to the modulus above (plan step 4, the local Gauss sums), which turns `theta_level` into `Θ_L(γτ) = χ_L(d)(cτ + d)^{n/2} Θ_L(τ)` on `Γ₀(N)`.
 
 ## 824. Worlds side by side: gravity's points are independent only without the coupling; the integers are a gas of primes, 2027-01-01
 
@@ -20180,6 +20291,19 @@ From OpenAI's IX Example 12.5 and their `DeligneDrinfeld.lean`. `Jan01/SmallOpen
 
 **Proved.** The commutant of the 4×4 shift is `span{1, J, J², J³}`, of dimension 4; of two strings of length 2, dimension 8; so the conductor rises from 8 to 12 (`comm_J_eq_span`, `finrank_comm_N`, `conductor_rise`). `(1 − x² − x³) Σ d_n xⁿ = 1` for Zagier's `d_n` (`dz_series`); words in odd generators of weight `≥ 3` are counted by `(1 − x²)/(1 − x² − x³)` (`words_series`); the `E_n` tail is `−(1 − x² − x³)` (`En_tail`, from `RH.LehmerMahler.En_mul`), whose reciprocal `x³ − x − 1` is the plastic number's cubic: a comparison, not a theorem. `DeligneDrinfeldStatement`, named word for word (solution `OAI.Algebra.Drinfeld.Completion`, 565 lines, no `sorry`, not built here); it makes the free Lie algebras over ℚ discrete. **Not here.** Zagier's conjecture.
 
+
+
+## 833. Reciprocity for lattice Gauss sums: the modulus moves from `c` to `a`, 2027-01-01
+
+Tom: "Go on to step 4" (the phase of `G_c(a, 0)`, `dag/plans/2027-01-01_level_N_theta_plan.md` 4a, 4b), and "are you sure this doesn't exist in the thesis already": it does not (the thesis cites Eichler); the one-variable pieces are `Dec25/SymSqEntire/Shimura` (`gaussSign`, `gaussTwist`, `thetaMultiplier`). `Vendor/Whole/Jan01/LevelTheta/{Asymptotic, Reciprocity, Scaled}.lean`, `RH.LevelTheta`, standard axioms.
+
+**Proved.** `theta_cusp_tendsto`: for `L` even and integral, `ad − bc = 1`, `covol(L) Θ_L(a/c + i/(c²y)) / y^{n/2} → G_c(a, 0)` as `y → ∞` (the Gauss sum is the leading coefficient of `Θ_L` at the cusp `a/c`; `gauss_series_tendsto`, `gauss_series_shift`, `norm_gaussSumL_le`: `|G_c(a, m)| ≤ c^r`).
+`gauss_reciprocity_dual`: for `n = 2k`, `a, c > 0`, at level `N ∣ c`, `G^L_c(a, 0) = covol(√c L*)⁻¹ (ic²/a)^k G^{√c L*}_a(−1, 0)`. The two expansions of `Θ_L` at `a/c + i/(c²y)` (the cusp `a/c` of `L`; the `S`-law, then the cusp `−1/a` of `√c L*` with `γ'' = (−1 0; a −1)`) differ by exactly `(ic²/a)^k`, with no limit in the factor. On the way: `scaled`, `thetaSeries_scaled` (`Θ_{sK}(w) = Θ_K(s²w)`), `dualScaled_int`, `dualScaled_even` (`√c L*` is even and integral at level `N ∣ c`), `gauss_reciprocity` (for any even integral `M` with `Θ_{L*}(w) = Θ_M(w/c)`).
+
+**Used by name.** `theta_gamma`, `theta_cosets`, `gaussSumL`, `mem_dual_iff` (this folder); `thetaSeries_transform_S`, `summable_thetaTerm`, `thetaTerm`, `DualLattice`, `discreteTopology_dualLattice`, `isZLattice_dualLattice` (`Dec24/WittSixteen/RankEight/SPn`); Mathlib's `tendsto_tsum_of_dominated_convergence`, `ZLattice.comap` and its instances.
+
+**What it is not.** `a` is now prime to `2N` after `γ ↦ Tʲγ` (4c, not yet written), and `√c L*` is unimodular at every `p ∣ a`; what is left is the local value there, `G_{p^j} = ((−1)^k det / p)^j p^{jk}` (4e: Mathlib's diagonalisation over `𝔽_p` with `gaussSign`), the product over `p ∣ a` (4d, CRT), and the assembly `Θ_L(γτ) = χ_L(d)(cτ + d)^k Θ_L(τ)` (4f).
+
 ## 834. Bounded gaps between primes: infinitely many pairs at most 246 apart, Bombieri–Vinogradov from the tree's GRH, 2027-01-01
 
 Tom, 2027-01-01: "solve twin primes", "go find it because we have the peices now", "Build it".
@@ -20239,6 +20363,20 @@ Maynard–Tao's sieve turns level ½ into two primes among 50 admissible shifts,
 
 **Not here.** Dirac's field as the source (since then: join 840); shear together with spin; a closed universe; both equations from one action. The spin is that of a classical fluid at rest.
 
+
+## 837. The theta multiplier on `Γ₀(N)`: `Θ_L(γτ) = ((−1)^k |L*/L| / p)(cτ + d)^k Θ_L(τ)`, 2027-01-01
+
+Tom: "Go on" (the phase of `G_c(a, 0)`, `dag/plans/2027-01-01_level_N_theta_plan.md` 4c–4f). `Vendor/Whole/Jan01/LevelTheta/{FiniteField, LocalPrime, Multiplier}.lean`, `RH.LevelTheta`, standard axioms.
+
+**Proved.** `theta_multiplier`: for `L ⊂ ℝⁿ` a full lattice, even and integral, `n = 2k`, `γ = (a b; c d)` with `ad − bc = 1`, `c ≥ 1`, the level dividing `c`, and any odd prime `p ≡ a (mod c)` with `p ∤ c`, `Θ_L((aτ + b)/(cτ + d)) = ((−1)^k |L*/L| / p)(cτ + d)^k Θ_L(τ)`; `theta_multiplier_dirichlet`: such `p` exist (Mathlib's Dirichlet, `Nat.forall_exists_prime_gt_and_zmodEq`). This is Schoeneberg's theorem: the theta series of an even lattice of rank `2k` and level `N` is a modular form of weight `k` on `Γ₀(N)` with the quadratic character of `(−1)^k |L*/L|`. E8 and Leech: character `1`; the binary forms of discriminant `−167`: `(−167 / ·)`; the fifteen quaternary orders of `B(167, ∞)`: `(167² / ·) = 1`.
+On the way: `sum_sq_char` (`∑_t ψ(ut²) = χ(u) g`), `sum_quadForm` (`∑_x ψ(Q(x)) = χ((−1)^k det Q) q^k` for a nondegenerate form in `2k` variables over `𝔽_q`: an orthogonal basis, `g² = χ(−1) q`; Gauss's sign is not needed in even rank), `gauss_prime` (`G^M_p(b, 0) = ((−1)^k det M / p) p^k`), `theta_add_int`, `covolume_sq_gram` (`covol² = det Gram`), `covolume_scaled` (`covol(sK) = s^n covol K`), `covolume_dual` (`covol L* = covol(L)⁻¹`).
+
+**The route.** `γ ↦ Tᵐγ` makes `a` a prime `p` (Dirichlet); `theta_level` (join 823) and reciprocity (join 833) move `G^L_c(p, 0)` to the modulus `p` on `√c L*`, which is unimodular at `p`; there it is a Gauss sum of a quadratic form over `𝔽_p`. So no Jordan decomposition at the primes of `2N`, no CRT and no prime powers enter.
+
+**Used by name.** `theta_level`, `gauss_reciprocity_dual`, `scaled`, `scaledEquiv`, `dualScaled_int`, `dualScaled_even`, `cpow_half`, `exp_two_pi_int`, `mem_dual_iff` (this folder); `Formalism.F.covol_eq_gram`, `Formalism.F.covol_eq_covolume'` (Alpöge's lattice-slopes port, `Ports/AlpogeRow0b/Formalism/LatticeSlopes`); `card_discriminantGroup_eq_covolume_sq`, `relIndex_eq_card_discriminantGroup` (`Dec24/WittSixteen/RankEight/SPn/DualCovolume`); the quadratic character into `ℂ` is the tree's `GaussSignAux.quad` (`Dec25/SymSqEntire/Shimura/GaussSign`), restated as `chiC` to keep that file's import cone out; Mathlib's `exists_orthogonal_basis`, `basisRepr_eq_of_iIsOrtho`, `toMatrix₂_mul_basis_toMatrix`, `gaussSum_sq`, `gaussSum_mulShift_eq`, `quadraticChar_card_sqrts`, `ZMod.stdAddChar`, `covolume_div_covolume_eq_relIndex'`.
+
+**What it is not.** The character is read at a prime in the class of `a`; writing it as a Kronecker symbol in `d` (quadratic reciprocity, `ad ≡ 1 mod c`) is a rewriting. Odd rank (half-integral weight) is not covered. The next steps of the plan (3: the vector-valued Weil representation; 7: weight 3 at `χ₋₁₆₇`) use this law.
+
 ## 838. `TwinParityZ` is proved: the twin parity averages to zero, from OpenAI's two-point Chowla, 2027-01-01
 
 Tom, 2027-01-01: "now close TwinParityZ".
@@ -20266,6 +20404,49 @@ exactly what the twin level needs; the tree's readings of the twin parity as Fre
 **Not here.** `TwinPrimeStatement`: the vanishing of the mean twin parity is a cancellation statement and carries no lower bound for `Σ Λ(n) Λ(n + 2)`; the
 sieve at level ½ (join 834) stops at gap 246. `TwinFreySign` and `EpochRootSign` stay named.
 
+## 839. Chowla over `𝔽_q[t]` at any number of points; the triple in degree 2 is Legendre's curve, and its shifts are the anharmonic group, 2027-01-01
+
+Tom, 2027-01-01: "we should have solved Prime k-tuples Conjecture", "tripple", "triality".
+
+**Searched first** (`search_tree.sh`, `lean_tree_search` words, every folder): no prime k-tuples, Hardy–Littlewood tuple, Dickson, Bateman–Horn, Schinzel or
+prime-triplet statement anywhere in the tree or in OpenAI's catalogue (`intake/raw/openai_bridge/CONTENTS.md`: result 007 is two-point Chowla only). Its first
+case, `RH.TwinPrime.TwinPrimeStatement`, is stated and nothing proves it. What was there: two-point Chowla over `𝔽_q[t]` (`RH.ChowlaAll`, join 817), bounded gaps
+246 (`RH.BoundedGaps`, join 834), `TwinParityZ` (`RH.TwinParity`, join 838), the triality join (`Dec28/TrialityJoin`, the triple product at one prime).
+
+**Lean.** `Vendor/Whole/Jan01/ChowlaMany/` (`RH.ChowlaMany`, `Many.lean`, `Legendre.lean`, `Hasse.lean`), standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.ChowlaAll`: `Dgen`, `fam`, `monicOf`, `sum_monicOf_eq`, `fam_add_C_monic`, `Dgen_eval_point`, `Dgen_zero_separable`, `resultant_ne_zero_generic`,
+`isCoprime_of_resultant_ne_zero`, `not_square_of_separable`, `Dgen_natDegree_le`, `Dgen_coeff_totalDegree_le`, `totalDegree_resultant_le`,
+`totalDegree_coeff_derivative_le`, `abs_quadraticChar_le`; `RH.TwinPrime.pellet`, `polyMoebius_quad`; Stepanov (`P2MW.S_WeilStepanov_weil_stepanov.solution`,
+`Salt.Weil.pointCount_sub_card`); `RH.CMCorners.jLegendre`; `RH.WeilFamily.traceOfFrobenius_shortW`, `RH.RankinPower.isElliptic_shortW`, `RH.FreyStitch.hasse_bound`.
+
+**Proved.**
+- **`chowla_many_point`**: `q` odd, `n ≥ 2`, distinct `h₀, …, h_r` of degree `< n`, `q ≥ 64(r + 1)²n²`:
+  `|Σ_f μ(f + h₀) ⋯ μ(f + h_r)| ≤ 16(r + 1)n(⌊√q⌋ + 1)q^{n−1} + 10(r + 1)n²q^{n−1}`; **`chowla_many_point_limit`**: `→ 0` against `qⁿ` as `q → ∞`;
+  **`chowla_three_point`** (`q ≥ 576n²`: `48n(⌊√q⌋ + 1)q^{n−1} + 30n²q^{n−1}`). Carmon–Rudnick's Theorem 1.1 at every `r`.
+- The route: shift to `h₀ = 0` (`monicOf_add`); Pellet at every point (`many_sum_eq`); on a line the polynomial is `D₀ ∏ D_{hᵢ}`, and a simple root of `D₀` coprime
+  to every `D_{hᵢ}` makes it a non-square (`inner_bound_many`); `PhiMany = lc(D₀) Res(D₀, D₀') ∏ lc(D_{hᵢ}) Res(D₀, D_{hᵢ}) ≠ 0` (`PhiMany_ne_zero`), total degree
+  `≤ 10(r + 1)n²` (`PhiMany_totalDegree_le`, `bad_card_le_many`).
+- **`tripleQuad_eq`**, **`tripleQuad_legendre`**: on the monic quadratics, `Σ_f μ(f + β₀)μ(f + β₁)μ(f + β₂) = q Σ_x χ((x − 4β₀)(x − 4β₁)(x − 4β₂))
+  = q χ(β₁ − β₀) L(m)`, `m = (β₂ − β₀)/(β₁ − β₀)`, `L(m) = Σ_y χ(y(y − 1)(y − m))`; **`legendre_points`**: `y² = x(x − 1)(x − m)` has `q + L(m)` affine points.
+- **`legendreSum_one_sub`**, **`legendreSum_inv`**: `L(1 − m) = χ(−1)L(m)`, `L(1/m) = χ(m)L(m)`; **`modulus_swap01`**, **`modulus_swap12`**: the two transpositions
+  of the shifts act on `m` as `m ↦ 1 − m`, `m ↦ 1/m`; **`shifts_fix_j`**, with `jLegendre_one_sub`, `jLegendre_inv` over every field (over `ℂ`:
+  `RH.Vesica.jLegendre_anharmonic`).
+- **`legendreSum_eq_neg_trace`**, **`legendreSum_sq_le`**, **`tripleQuad_sq_le`**: Legendre's cubic depressed (`legendre_depressed`, `4A³ + 27B² = −m²(m − 1)²`)
+  is the tree's short curve, `L(m) = −a_q`, and Hasse gives `L(m)² ≤ 4q`; so for three distinct shifts and `q` prime to 6, `|Σ_f μ(f + β₀)μ(f + β₁)μ(f + β₂)| ≤ 2q^{3/2}`
+  in degree 2, the Weil constant.
+
+**What it teaches.** The `r`-point problem costs `r` times the two-point one: only the pairs `(0, hᵢ)` enter the bad set, never `(hᵢ, hⱼ)`, because one simple
+root of `D₀` already stops the product from being a square. Each correlation is the character sum of one curve `y² = D₀ ∏ D_{hᵢ}`, of degree `≤ 2n(r + 1)`. In degree 2
+the curve for three points is elliptic: the two-point sum is the constant `−q`, the three-point sum is `−q χ(β₁ − β₀) a_q` of Legendre's curve, whose three
+points of order two are the three shifts. Permuting the shifts is `GL₂(𝔽₂) = S₃` on those points. On "triality": the tree's triality is the triple product at
+one prime (`Sym³ + 2π⊗ω`), which multiplies and does not shift; the `S₃` acting on three shifts is this one. Triality's `S₃` acts on `Z(Spin(8)) ≅ (ℤ/2)²` through the
+same `GL₂(𝔽₂)`; that is said in words, not proved.
+
+**Not here.** The prime k-tuples conjecture. Over `ℤ`, no k-point Chowla (OpenAI's is two-point), and a Möbius cancellation gives no lower bound for
+`Σ Λ(n + h₁) ⋯ Λ(n + h_k)`; the sieve at level ½ stops at gap 246 (join 834). Over `𝔽_q[t]`, the count of `f` with every `f + hᵢ` irreducible is `qⁿ/nᵏ(1 + O(q^{−1/2}))`
+as `q → ∞` (Bary-Soroker, IMRN 2014): it needs the Galois group of `∏(f + hᵢ)` over `𝔽_q(a)` to be `S_nᵏ`, and Chebotarev over function fields, neither in the tree.
+
 ## 840. The spin is the electron's: Dirac, Schrödinger and the universe that turns; one Dirac wave does not turn it, 2027-01-01
 
 `Vendor/Whole/Jan01/TorsionForms/{Electron, Field}.lean`, `RH.TorsionForms`, standard axioms, no `sorry`. Tom: "Link it". It joins Dirac's matrices (`RH.DiracTwistor.gam`, `gam_clifford`), the slow electron (`RH.SchrodingerJoin.dirac_to_schrodinger`, join 819) and the bounce from spin (`spin_turns`, join 836).
@@ -20278,3 +20459,15 @@ For electrons in any states, in any shares, the mean square of the spin density 
 **What it teaches.** The bounce belongs to matter as many separate spins. The same spin in one wave pulls instead of pushing.
 
 **Not here.** Which of the two describes dense matter; only the `tt` equation is used in 2, and that a solution of all the equations exists is not proved. Electrons at rest at that density are against Pauli's rule. That the Dirac field goes this way is Kerlick's (1975).
+
+
+## 841. Harmonic theta series on `Γ₀(N)` in weight `k + ν`; the eleven weight-3 thetas of discriminant `−167`, 2027-01-01
+
+Tom: "Weight-3 thetas" (`dag/plans/2027-01-01_level_N_theta_plan.md` step 7). `Vendor/Whole/Jan01/LevelTheta/{Harmonic, Binary}.lean`, `RH.LevelTheta`, standard axioms.
+
+**Proved.** `theta_multiplierP`: for `L` even and integral of rank `2k` at level `N ∣ c`, `P` in the tree's span of isotropic powers of degree `ν` (`EichlerTheta.isoSpan`, the harmonic polynomials) with `|P(v)| ≤ K(1 + |v|²)`, and `p ≡ a (mod c)` an odd prime, `p ∤ c`: `Θ_{L,P}(γτ) = (−1)^ν ((−1)^k |L*/L| / p)(cτ + d)^{k+ν} Θ_{L,P}(τ)`. On the way `thetaCharP_S` (the weighted `S`-law with characteristic, one Poisson summation of `exists_isoSchwartz`), `theta_cosetsP`, `theta_gammaP`, `theta_levelP` (the Gauss sums are those of `Θ_L`), `isoSpan_homog`, `gauss_level_value` (the constant of `theta_level` at a prime, split out of `theta_multiplier`).
+`Binary.lean`: for a positive form `[A, B, C]`, `D = 4AC − B²`, the lattice `binL` in `ℝ²` with `|x|²/2 = Am² + Bmn + Cn²`; `binL_disc` (`|L*/L| = D`, from `covol² = det Gram`), `binL_level` (`Dw ∈ L`, `D|w|² ∈ 2ℤ` on `L*`); `binary_weight_one`: `Θ(γτ) = (−D/p)(cτ + d)Θ(τ)` on `Γ₀(D)`; `binary_weight_three`: with `P = (v₁ + iv₂)²`, `Θ_{L,P}(γτ) = (−D/p)(cτ + d)³ Θ_{L,P}(τ)`. `forms167_spec`, `weight_three_167`: the eleven reduced forms of discriminant `−167` (`(1,1,42)`, `(2,±1,21)`, `(3,±1,14)`, `(4,±3,11)`, `(6,±1,7)`, `(6,±5,8)`) each give a theta series of weight 3 on `Γ₀(167)` with the character `(−167/·)`.
+
+**Used by name.** `exists_isoSchwartz`, `isoSpan`, `isoForm`, `norm_isoForm_le` (`Dec25/EichlerTheta/IsoFourier`); `wSeries`, `wTerm`, `summable_wTerm` (`Dec24/ThetaEveryRank/Weighted`); `poissonSummation_lattice`; `theta_level`'s pieces (`coset_exponent`, `cosetEquiv`, `gauss_zero_off`, `gauss_square`), `gauss_reciprocity_dual`, `gauss_prime`, `covolume_sq_gram`, `card_discriminantGroup_eq_covolume_sq` (this folder and `Dec24/WittSixteen/RankEight/SPn`).
+
+**What it is not.** That the eleven are nonzero and independent (from their `q`-expansions; each form has only `±1` as automorphisms, so none vanishes, but this is not written), and the full `dim S₃(Γ₀(167), χ₋₁₆₇)^new = 27` (a dimension or trace formula with character). Holomorphy at the cusps and the packaging as Mathlib `ModularForm`s are not done.

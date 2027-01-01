@@ -308,6 +308,16 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `stefan_boltzmann` `light_count` `scalar_exact` `RadiationEntropy` `Casimir` `gas_first_law` `weyl_complete`
 - where: Dec28/RadiationEntropy
 
+### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
+- plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
+- names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min`
+- where: Jan01/SchrodingerJoin (Interference, Washes), Dec30/MassRule (TurnCost), Jan01/OneConstant (Record), Jan01/Snap, Dec30/MeasurementFrobenius, Dec31/UniverseMix, Dec31/MixConverse, Jan01/ThesisCh11, Dec30/ThesisCh7 (PairInterference), Dec29/CollatzWindow (Interference)
+
+### @schrodinger: Schrödinger's equation; unitary evolution; Foldy–Wouthuysen; paraxial wave equation
+- plain: how a quantum state moves in time: `i` times its rate is its energy
+- names: `slow_spin` `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `current` `two_pictures` `Noether current` `schrodinger` `schrodinger_iff` `schrodinger_coef` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `hasDerivAt_flow` `Schrödinger` `Schroedinger` `wave function` `hopping`
+- where: Jan01/TorsionForms (Electron), Jan01/SchrodingerJoin, Dec24/GravityLaw (Evolution, UnfoldedLattice, Root), Dec25/RootIILimit (HeatWave, CausalCut), Dec26/GeneratorSquare, Dec25/PenroseFocusing (Lens), Dec30/ThesisDirac (RestClock), Jan01/ThesisCh11, intake/raw/thesis_other/11_qm_brandt_arithmetic/sage/01_schrodinger_from_fcc_hopping.sage
+
 ### @torsion: Einstein–Cartan theory; torsion bounce
 - plain: a universe that spin turns round before it can collapse
 - names: `electron_turns` `field_no_turn` `rest_spin` `every_direction` `axial torsion` `Kerlick` `Hehl–Datta` `Popławski` `spin fluid` `spin_bounce` `spin_turns` `torsion_is_fluid` `cartan_second` `cartan_empty` `TorsionForms` `TorsionBounce` `sheared_einstein` `torsion` `Cartan` `christoffel_unique` `christoffel_frame` `spinConn` `gamma_parallel` `t_torsion` `contorsion` `spin density` `ECKS`
@@ -334,16 +344,6 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - where: Dec21/FrontierDeSitter
 
 ## Gauge theory
-
-### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
-- plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
-- names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min`
-- where: Jan01/SchrodingerJoin (Interference, Washes), Dec30/MassRule (TurnCost), Jan01/OneConstant (Record), Jan01/Snap, Dec30/MeasurementFrobenius, Dec31/UniverseMix, Dec31/MixConverse, Jan01/ThesisCh11, Dec30/ThesisCh7 (PairInterference), Dec29/CollatzWindow (Interference)
-
-### @schrodinger: Schrödinger's equation; unitary evolution; Foldy–Wouthuysen; paraxial wave equation
-- plain: how a quantum state moves in time: `i` times its rate is its energy
-- names: `slow_spin` `lattice_follows` `hop_to_schrodinger` `dirac_to_schrodinger` `world_schrodinger` `hop_world` `current` `two_pictures` `Noether current` `schrodinger` `schrodinger_iff` `psi_schrodinger` `beam_wave` `turn_to_rest` `IsLatticeFlow` `IsUnfoldedFlow` `Schrödinger` `hopping`
-- where: Jan01/TorsionForms (Electron), Jan01/SchrodingerJoin, Dec24/GravityLaw (Evolution, UnfoldedLattice, Root), Dec25/RootIILimit (HeatWave), Dec25/PenroseFocusing (Lens), Dec30/ThesisDirac (RestClock), Jan01/ThesisCh11
 
 ### @lattice: Wilson lattice gauge theory; transfer matrix; reflection positivity; Osterwalder–Schrader axioms
 - plain: the strong force on a grid, and the operator that moves it one tick in time
@@ -445,6 +445,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `ihPow` `dk\b` `lucasV` `heckeSeq` `kerrDelta` `ihara` `euler_pole_iff_horizon` `horizon_is_hecke` `horizon_iff_root` `companion` `Frobenius root` `Euler factor` `Ihara` `Satake` `Lucas sequence` `Chebyshev` `non.backtracking`
 - formulas: `1 - .{1,12} \* u \+ ` `X ?\^ ?2 - ` `X² − λX` `1 − λu`
 - where: Dec14/HorizonHecke, Dec14/LucasDiophantine, Dec14/VertexWalks, Dec24/ColourLattice, Dec30/OpenEnd, Dec30/ThesisCh5, Dec25/BoostCyclotomic
+
+### @bruhattits: Bruhat–Tits tree; the (q + 1)-regular tree; tree of PGL₂(ℚ_p); Hecke tree; Serre's tree and its quotients
+- plain: the tree of lattices one prime step apart; a level-p Brandt graph is its quotient by a quaternion order's units
+- names: `words` `nexts` `card_words` `SphereSums` `sphere_energy` `heckeSet` `heckeSphere` `allCovers` `IsPrim` `card_heckeSet` `SerreRay` `serre_rescale` `ray_zeta` `Vertex` `photon_greens_function` `Bruhat` `regular tree`
+- where: Dec26/QUE (HeckeTree, HeckeSpheres), Dec30/OpenEnd (Ray, RayLight, SerreExchange), Nov17/YmGapNewer (PrimeTrees, GoldenTree), Dec14/TreeTrapping; the level-167 quotient at 2 is `B₂(167)` (`Vendor/Nov01/RicciBrandt/BrandtMatrix167`, FLT's `CerednikDrinfeld` class set)
 
 ### @step: Hecke operator; Hecke correspondence; Kneser neighbours; isogenies; modifications of a shtuka
 - plain: go to each neighbour at a prime and add up
@@ -567,10 +572,10 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `psiAP_bound_uniform` `bombieriVinogradov` `Bombieri.Vinogradov|level of distribution` `psiBoundK_all` `least_prime_AP` `mertens_product` `mertensSqrt` `mills_exists` `von Koch|VonKoch` `Chebyshev` `Lindelöf` `inv_zeta_good_heights` `primes in arithmetic progression`
 - where: Dec26/PrimesInAP, Dec26/NFExplicit, Dec24/PrimeErrors, Dec12/VonKoch, Dec29/FormalConjectures, Dec28/DensityFabric
 
-### @twins: Twin prime conjecture; Chowla's conjecture; parity problem; Selberg integral
+### @twins: Twin prime conjecture; prime k-tuples conjecture (Dickson, Hardy–Littlewood); Chowla's conjecture at two and more points; parity problem; Selberg integral
 - plain: pairs of primes, and the sign that hides them
-- names: `chowla_quadratic` `chowla_two_point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twinParityZ` `LiouvilleLogSaving` `liouville_log_saving` `affineSum` `two-point Chowla` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
-- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/BoundedGaps, Jan01/TwinParity
+- names: `chowla_quadratic` `chowla_two_point` `chowla_many_point` `chowla_three_point` `tripleQuad` `legendreSum` `PhiMany` `k-tuple|prime tuple|Hardy.Littlewood|Dickson|Bateman.Horn|Bary.Soroker` `three-point|triple|r-point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twinParityZ` `LiouvilleLogSaving` `liouville_log_saving` `affineSum` `two-point Chowla` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
+- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/ChowlaMany, Jan01/BoundedGaps, Jan01/TwinParity
 
 ### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
 - plain: the whole-number shadows of zeta: 691, 3617, 1/240

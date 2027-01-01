@@ -5,23 +5,24 @@ import Vendor.Whole.Dec30.WaysJoins.WaveLoad
 
 Tom, 2026-12-31: "Prove a long wave loads the lattice by its energy, as light does; position conditions later".
 
-* **`wave_load`**: put a wave of the metric along `q κ` and another against it on all edges of the lattice, ways and diagonals (`lay`). The work that the second order of Regge's equation does in an even stretch `H` of the ground (`loadWork`: every edge of a site once) is `−q² Σ H_ab τ_ab(κ) + o(q²)`, at every site, with `τ` Einstein's stress of the pair (`waveStress`). Any two waves, any wave vector.
-* **`wave_weighs`**, `wave_weighs_limit`: for a null wave that is transverse and traceless, along `i q k`, it is `q² ½ (h₁·h₂) Σ H_ab k_a k_b`: strength squared times `k k`. **`wave_as_light`**: up to a number the stress of light in `OpenWays.lean` (`light_stress`). `weighs_something`: it is not 0.
-* **`einForm_stretch`**: why this table. `τ` is what Einstein's quadratic form of the pair loses when the ground under it is stretched.
-* `reggeTwo_turn`, `turn_work`: over a quarter turn the parts at twice the wave vector cancel and a quarter of the pair's work is left. **`even_work`**: the work of the first order is `−H·(Ric − ½ R)`. **`mean_ground`**: the two cancel in every even stretch exactly when `Ric = ⅛ (h₁·h₂) k k`.
+* **`wave_load`**: put a wave of the metric along `q κ` and another against it on all edges of the lattice, ways and diagonals (`lay`). The work that the second order of Regge's equation does in an even stretch `H` of the ground (`loadWork`: the 15 edges of a site, each once) is `−q² Σ H_ab τ_ab(κ) + o(q²)`, at every site, with `τ` Einstein's stress of the pair (`waveStress`). Any two waves, any wave vector.
+* **`wave_weighs`**, `wave_weighs_limit`: for a null wave that is transverse and traceless, along `i q k`, it is `q² ½ (h₁·h₂) Σ H_ab k_a k_b`: strength squared times `k k`. `weighs_something`: it is not 0. `wave_as_light`: this table and that of the wave without mass of `OpenWays.lean` (`light_stress`, a spinor, called light there) are multiples of one, `k_a k_b`; no sign or size is compared.
+* **`einForm_stretch`**: why this table. `τ` is what Einstein's quadratic form of the pair loses when the ground under it is stretched. `both_symm` (`WaveTable.lean`) is the lattice's side of it: what three edges of a simplex give together does not depend on which of them the equation belongs to, so the work of the second order in `H` is the change of the first order's form when the ground is stretched by `H`.
+* `reggeTwo_turn`, `turn_work`: over a quarter turn the parts at twice the wave vector cancel and a quarter of the pair's work is left. `reggeTwo_ofReal`: over `ℂ` the second order is the one that `regge_second` has over `ℝ`.
+* `even_work`, **`mean_ground`**: linear algebra. If the equation of a way is `−¼ (Ric(v,v) − ⅔ R)`, its work is `−H·(Ric − ½ R)`; and that plus a quarter of `wave_weighs`, per `q²`, is 0 for every `H` exactly when `Ric = ⅛ (h₁·h₂) k k`.
 
-**Where it was.** The tree had the wave of the lattice to first order, with its speed and its two shapes (`WaveSpeed`, `CellWaves`), and the load of light (`light_load`). A wave of the lattice itself weighed nothing: `FreeWays` and `Regge` stop at the first order.
+**Where it was.** The tree had the wave of the lattice to first order, with its speed and its two shapes (`WaveSpeed`, `CellWaves`), and the load of a wave without mass (`light_load`). In smooth space it has waves of any strength with the ground they bend (`Gowdy.gowdy_isVacuum_iff`). A wave of the lattice itself weighed nothing: `FreeWays` and `Regge` stop at the first order.
 
-**What it teaches.** The wave carries weight for the reason light does: the ground under it can be stretched, and its own action then changes. No source is put in. Regge's one equation, taken one order further, has the wave as the source of the ground's curvature (`second_order_solves`), and in the mean over a long wave that source is `k k` times the strength squared. A lattice with only its lengths has energy in its waves.
+**What it teaches.** No source has to be put in for the waves of the lattice to have energy. Regge's equation, taken one order further, has the wave as a source (`second_order_solves`, for the ways). The work of that source in an even stretch, ways and diagonals together, is `k k` times the strength squared. It is not so on the ways alone.
 
-**Known.** For Einstein's equations this is Isaacson's (Phys. Rev. 166, 1263 and 1272, 1968): a gravitational wave of short length bends the mean ground with `¼ ⟨∂_a h ∂_b h⟩`, which is `⅛ |h|² k_a k_b` for a wave of strength `|h|`; `mean_ground` has his number. That Regge's action tends to Einstein's is known (`Regge.lean`). New is the second order of Regge's equation in closed form (`SecondRegge.lean`), and that on this lattice the leading term is Einstein's exactly and not up to a factor.
+**Known.** For Einstein's equations this is Isaacson's (Phys. Rev. 166, 1263 and 1272, 1968): a gravitational wave that is short against the curvature of its ground bends the ground in the mean with `¼ ⟨∂_a h ∂_b h⟩`, which is `⅛ |h|² k_a k_b` for `Re(h e^{ik·x})` with `|h|² = Σ |h_ab|²`; `mean_ground` has his number. The waves here are long against the lattice. That Regge's action tends to Einstein's is known (`Regge.lean`), and it requires this factor. By numbers, the second order on this lattice is in preprints of R. Kulkarni (2026, not reviewed). New, as far as we have found, is a closed form of the second order about this flat lattice (`SecondRegge.lean`), checked by the kernel, and the proof that its long-wave term is Einstein's.
 
-**Triviality check.** The identity behind it (`simplices_stress`, `WaveForm.lean`) is 13,848 products of lengths against Einstein's stress, checked by the kernel through one number. It does not say why it holds. `einForm_stretch` gives the reason in Einstein's theory; that the lattice's own form is `einForm` on every flat ground, stretched or not, is computed and not proved here.
-**By hand:** that a real wave of strength `|h|` is the pair `h₁ = h`, `h₂` its conjugate, halved, and that in real time a null `k` stands for `|k|² = ω²`.
+**Triviality check.** The identity behind it (`simplices_stress`, `WaveForm.lean`) is 13,848 products of three lengths and a phase against Einstein's stress, checked by the kernel through one number. That the lattice's own form is `einForm` on every flat ground, stretched or not, is computed and not proved here.
+**By hand.** That `even_work` and `mean_ground` are about the two orders of the lattice: `regge_is_wayCurv` and `wayCurv_is_linRicci` for the first, `turn_work` and `wave_weighs` for the second. That for a real wave vector the pair `h`, `h` conjugate, halved, is a real wave. All four signs are plus here, so a null `k` is complex and the pair is no real set of lengths: the null case is the wave of real time after the sign of time is turned, `k₀ = i ω`, and `Ric₀₀ = −⅛ |h|² ω²` is then an energy `+⅛ |h|² ω²`.
 **What it is not.**
-* The work in an even stretch, summed over the edges of a site. Edge by edge the load is not `(k·v)²` (computed).
-* The diagonals have the length that the metric of the wave gives them. Their own equation has no first order (`regge_diagonal`), so its second order has to vanish by itself, and with these lengths it does not (computed). That is the condition on the positions, left for later.
-* The answer of the lattice, a `χ` with `wayCurv χ = 4 reggeTwo ψ ψ` on every way, is not constructed.
+* The work in an even stretch, summed over the 15 edges of a site. Edge by edge the load is not `(k·v)²` (computed), as it is for a wave without mass.
+* The diagonals have the length that the metric of the wave gives them. Their own equation has no first order (`regge_diagonal`), so its second order has to vanish by itself, and with these lengths it does not (computed). `mean_ground` counts their work; the ways alone, with these lengths, ask for another table. If each diagonal is repaired by its small root, of the order `q²`, the `⅛` stays in the limit (computed for one real wave, not proved). That is the condition on the positions, left for later.
+* `lay` solves the first-order equation up to the order `q⁴` and not exactly (computed), and the answer of the lattice, a `χ` with `wayCurv χ = 4 reggeTwo ψ ψ` on every way, is not constructed.
 * The parts at twice the wave vector are only shown to cancel in the mean. One long wave alone makes nothing there that works on a true wave, to this order; two that cross make a source at the sum of their wave vectors (both computed).
 * Second order in the strength, and leading order in a long wave.
 -/
@@ -280,7 +281,7 @@ theorem wave_weighs_limit {H h₁ h₂ : Fin 4 → Fin 4 → ℂ} (sH : ∀ a b,
   filter_upwards [self_mem_nhdsWithin] with q hq
   rw [zero_mul, zero_add, zero_add, sub_div, mul_div_cancel_right₀ _ (pow_ne_zero 2 hq), sub_add_cancel]
 
-/-- **It is light's stress up to a number**: the stress of a light wave of the same `k` (`light_stress`) and that of the wave of the lattice are multiples of one table, `k_a k_b`. -/
+/-- The stress of a wave without mass of the same `k` (`light_stress`) and that of the wave of the lattice are multiples of one table, `k_a k_b`. -/
 theorem wave_as_light {h₁ h₂ : Fin 4 → Fin 4 → ℂ} {k e : Fin 4 → ℂ} (n : dots k k = 0) (t₁ : ∀ a, act h₁ k a = 0) (t₂ : ∀ a, act h₂ k a = 0) (z₁ : tr4 h₁ = 0) (z₂ : tr4 h₂ = 0)
     (he : e ᵥ* RH.ThesisDirac.kslash k = 0) (w : Fin 4 → ℂ) (a b : Fin 4) :
     2 * Complex.I * (e ⬝ᵥ w) * waveStress h₁ h₂ k a b = pair4 h₁ h₂ / 2 * RH.ThesisDirac.stress k e (RH.ThesisDirac.kslash k *ᵥ w) a b := by
@@ -299,6 +300,16 @@ theorem reggeTwo_turn (A B : V4 → V4 → ℂ) (x v : V4) :
     rw [div_eq_inv_mul, ← S4_mul]; refine congrArg S4 ?_; funext p q r s
     simp only [pulledOn]; split_ifs <;> first | (ring_nf; done) | (ring_nf; rw [Complex.I_sq]; ring)
   · simp only [if_neg w, add_zero, zero_div]
+
+/-- For real changes of the lengths the second order over `ℂ` is the one over `ℝ`, that of `regge_second`. -/
+theorem reggeTwo_ofReal (ψ χ : V4 → V4 → ℝ) (x v : V4) : ((reggeTwo ψ χ x v : ℝ) : ℂ) = reggeTwo (fun y w => (ψ y w : ℂ)) (fun y w => (χ y w : ℂ)) x v := by
+  have p : ∀ (ξ : V4 → V4 → ℝ) (y : V4) (T : Fin 5 → V4) (i j : Fin 5), pulledOn (fun y w => (ξ y w : ℂ)) y T i j = ((pulledOn ξ y T i j : ℝ) : ℂ) := fun ξ y T i j => by
+    simp only [pulledOn]; split_ifs <;> simp
+  simp only [reggeTwo, p, Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun s₁ _ => Finset.sum_congr rfl fun s₂ _ => Finset.sum_congr rfl fun s₃ _ => Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  by_cases w : vert c s₁ s₂ s₃ j - vert c s₁ s₂ s₃ i = v
+  · rw [if_pos w, if_pos w]; simp only [S4]; push_cast; rfl
+  · rw [if_neg w, if_neg w, Complex.ofReal_zero]
 
 /-! ## 6. Why it is this stress -/
 
@@ -425,14 +436,14 @@ theorem turn_work (H : Fin 4 → Fin 4 → ℂ) (κ : Fin 4 → ℂ) (h₁ h₂ 
   simp only [reggeTwo_turn, loadWork, pairLoad, Finset.sum_div]
   exact Finset.sum_congr rfl fun v _ => by ring
 
-/-- **The work of the first order is Einstein's tensor.** The equation of a way is `−¼ (Ric(v,v) − ⅔ R)` to first order (`regge_is_wayCurv`, `wayCurv_is_linRicci`), that of a diagonal 0 (`regge_diagonal`). Their work in an even stretch `H`, every edge once, is `−H·(Ric − ½ R)`. -/
+/-- **The work of the first order is Einstein's tensor**, for any symmetric table `Ric`. The equation of a way is `−¼ (Ric(v,v) − ⅔ R)` to first order (`regge_is_wayCurv`, `wayCurv_is_linRicci`), that of a diagonal 0 (`regge_diagonal`). Their work in an even stretch `H`, every edge once, is `−H·(Ric − ½ R)`. -/
 theorem even_work {H Ric : Fin 4 → Fin 4 → ℂ} (sH : ∀ a b, H a b = H b a) (sR : ∀ a b, Ric a b = Ric b a) :
     (∑ v ∈ RH.ThesisDirac.ways, len2 H v * (-(1 / 4) * (len2 Ric v - 2 / 3 * tr4 Ric))) / 2 = -(pair4 H Ric - tr4 H * tr4 Ric / 2) := by
   rw [RH.ThesisDirac.ways_sum]
   simp [len2, tr4, pair4, Fin.sum_univ_four]
   rw [sH 1 0, sH 2 0, sH 3 0, sH 2 1, sH 3 1, sH 3 2, sR 1 0, sR 2 0, sR 3 0, sR 2 1, sR 3 1, sR 3 2]; ring
 
-/-- **The curvature that carries a long wave.** The work of the first order of the ground's curvature `Ric` and the mean work of a null wave cancel in every even stretch exactly when `Ric = ⅛ (h₁·h₂) k k`. For `h₂` the conjugate of `h₁` and a wave of real strength `|h|` it is Isaacson's `¼ ⟨∂h ∂h⟩`. -/
+/-- **The curvature that carries a long wave**, per `q²`. The work of the first order of the ground's curvature `Ric` (`even_work`) and the mean work of a null wave (`turn_work`, `wave_weighs`) cancel in every even stretch exactly when `Ric = ⅛ (h₁·h₂) k k`. For `h₂` the conjugate of `h₁` it is Isaacson's `¼ ⟨∂h ∂h⟩` with `|h|² = Σ |h_ab|²`. -/
 theorem mean_ground {Ric h₁ h₂ : Fin 4 → Fin 4 → ℂ} {k : Fin 4 → ℂ} (sR : ∀ a b, Ric a b = Ric b a) (n : dots k k = 0) :
     (∀ H : Fin 4 → Fin 4 → ℂ, (∀ a b, H a b = H b a) → -(pair4 H Ric - tr4 H * tr4 Ric / 2) + pair4 h₁ h₂ / 2 * (∑ a, ∑ b, H a b * (k a * k b)) / 4 = 0) ↔ ∀ a b, Ric a b = pair4 h₁ h₂ / 8 * (k a * k b) := by
   generalize pair4 h₁ h₂ = c

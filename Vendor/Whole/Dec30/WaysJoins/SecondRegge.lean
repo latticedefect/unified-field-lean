@@ -11,7 +11,7 @@ Tom, 2026-12-31: "Prove a long wave loads the lattice by its energy, as light do
 * **`second_order_solves`**: the equation of a way holds to second order exactly when `wayCurv ψ = 0` and `wayCurv χ = 4 reggeTwo ψ ψ`. A solution of the first order is the source of the second.
 
 **Where it was.** `Regge.lean` has the first order (`regge_is_wayCurv`).
-**What it teaches.** The lattice's field acts on itself, and the source is one quadratic form with whole numbers. The diagonals, which had no part in the first order, are decided here: nothing of the second order can repair their equation, so it is a condition on the first.
+**What it teaches.** The lattice's field acts on itself, and the source is one quadratic form with whole numbers. The diagonals, which had no part in the first order, get their first condition here: nothing of the second order enters their equation, so it is a condition on the first.
 **Triviality check.** Two derivatives in place of one: the inverse of a matrix, a root and an arccosine to second order (`SecondOrder.lean`), and five kinds of triangle and angle.
 
 Second of the seven files of `LongWaveLoad.lean`.

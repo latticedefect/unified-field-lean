@@ -18,6 +18,7 @@ import Vendor.Whole.Dec31.ThesisCh4.H4Items
 import Vendor.Whole.Dec31.ThesisCh4.ArkaniHamed
 import Vendor.Whole.Dec31.ThesisCh4.SL2Abelian
 import Vendor.Whole.Dec31.ThesisCh4.RootGraph
+import Vendor.Whole.Dec31.ThesisCh4.RootGraph2
 import Vendor.Whole.Dec31.ThesisCh4.FoldShells
 import Vendor.Whole.Dec31.ThesisCh4.QMatrix
 import Vendor.Whole.Dec31.ThesisCh4.SmallClosures
@@ -314,6 +315,18 @@ import Vendor.Whole.Dec31.ThesisCh4.SmallClosures
 #print axioms RH.ThesisCh4.RootGraph.block_quotient
 #print axioms RH.ThesisCh4.RootGraph.frame_shell_split
 
+-- RootGraph2
+#print axioms RH.ThesisCh4.RootGraph.roots_same
+#print axioms RH.ThesisCh4.RootGraph.dd_comm
+#print axioms RH.ThesisCh4.RootGraph.fourth_moment_dbl
+#print axioms RH.ThesisCh4.RootGraph.norm_sq_add
+#print axioms RH.ThesisCh4.RootGraph.norm_sq_sub
+#print axioms RH.ThesisCh4.RootGraph.dd_add
+#print axioms RH.ThesisCh4.RootGraph.dd_sub
+#print axioms RH.ThesisCh4.RootGraph.mixed_fourth
+#print axioms RH.ThesisCh4.RootGraph.mixed_second
+#print axioms RH.ThesisCh4.RootGraph.cnt2_neg
+#print axioms RH.ThesisCh4.RootGraph.common_neighbours
 
 -- FoldShells
 #print axioms RH.ThesisCh4.FoldShells.gold_sq

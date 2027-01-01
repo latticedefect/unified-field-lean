@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does nature flip coins?</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Does nature flip coins?</h1>
+  <nav class="sec"><a href="#ask-s">The question</a><a href="#flip-s">It turns over</a><a href="#hand-s">Who tosses it</a><a href="#owe-s">It remembers</a><a href="#pay-s">Two flips unpaid</a><a href="#end-s">Where this stands</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="story.html">The whole story</a><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Nine questions</strong><a href="thesis4.html">4. What is space made of?</a><a href="chapter5.html">5. Why does anything move?</a><a href="thesis6.html">6. Why 137?</a><a href="chapter7.html">7. What makes things heavy?</a><a href="chapter8.html">8. Why these forces?</a><a href="chapter9.html">9. How strong is strong?</a><a href="chapter10.html">10. Where does the line on the mug come from?</a><a href="chapter11.html">11. What happens when you look?</a><a href="thesis12.html">12. What is gravity?</a></div><div><strong>Numbers</strong><a href="themap.html">The map between two geometries</a><a href="integers.html">Meet the integers</a><a href="surfacewave.html">The wave on the modular surface</a><a href="jl167.html">Fifteen curves, fourteen waves</a><a href="twocounts.html">How can you count a walk without walking it?</a><a href="turntable.html">Every L-function on one turntable</a><a href="balance.html">The balance that never goes negative</a><a href="shortsteps.html">Every zero from one short step</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="shtuka.html">The shtuka over ℚ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="tau.html">Ramanujan’s τ</a><a href="density.html">Density functionals</a><a href="hodge.html">Hodge classes</a><a href="stir.html">Numbers that stir</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="collatz.html">The Collatz map</a></div><div><strong>Gravity</strong><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="einsteinlaw.html">Could gravity have been different?</a><a href="universelight.html">The light a universe needs</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="relabel.html">Forget the axes</a><a href="onepast.html">Two universes, one past</a><a href="lastlight.html">The last light of a black hole</a><a href="carter.html">Carter’s constant</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="roundspace.html">What does a closed universe sound like?</a><a href="limits.html">Where the equations give out</a><a href="flip.html">The flip and the two hands of light</a><a href="flux.html">The flux and the golden ladder</a><a href="heat.html">Time fixes heat</a><a href="timearrow.html">Why does time only go one way?</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="turok.html">Boyle and Turok</a><a href="tunnel.html">How do you get through a wall?</a><a href="penrose.html">Penrose</a></div><div><strong>The forces</strong><a href="yangmills.html">The Yang–Mills gap</a><a href="plaquette.html">A prime is a plaquette</a><a href="thirds.html">Why do quarks have a third of a charge?</a><a href="strings.html">Strings and M-theory</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a></div><div><strong>The chapters in full</strong><a href="runaway.html">Fifteen prisoners and a runaway</a><a href="quarks.html">The quarks of chapter 7</a><a href="thesis5.html">Chapter 5 in full: the Brandt Hamiltonian</a><a href="thesis7.html">Chapter 7 in full: the mass spectrum</a><a href="thesis8.html">Chapter 8 in full: the gauge group</a><a href="thesis9.html">Chapter 9 in full: the strong force, Yang–Mills and QED</a><a href="thesis10.html">Chapter 10 in full: the Lagrangian</a><a href="thesis11.html">Chapter 11 in full: quantum mechanics from the flip</a><a href="chain.html">The derivation chain, in Lean</a><a href="icosian.html">The icosians and ABC stacking</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Numbers</p><p><span class="vk vk-now">Current</span><b>Proved:</b> Riemann’s completed function on the line is a real number, zero exactly at the zeros there, and up to every height it has as many zeros as the whole strip; one prime’s Hecke step says the same. <b>Open:</b> whether it can touch its edge and fall back. <b>A reading:</b> that nature’s coins are like it. Live: guess the tossed coin, climb, take a hand away, turn the rod, push two flips off the line.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px} .say{font-size:15.5px;min-height:3.1em;margin-bottom:14px}
+.stage{margin-bottom:12px} .stage>.chart{min-width:0} .stage.coin{grid-template-columns:1fr 2fr} .stage.even{grid-template-columns:1fr 1fr} @media (max-width:820px){.stage,.stage.coin,.stage.even{grid-template-columns:minmax(0,1fr)}}
+.tap{cursor:pointer;touch-action:manipulation} .ctl label input[type=range]{width:min(320px,46vw)} .wide{max-width:980px} #h-n{gap:6px;margin:0} #h-n button{min-width:34px;padding:6px 8px} #h-n button[aria-pressed="false"]{opacity:.45;text-decoration:line-through} .big .mono{white-space:nowrap}</style>
+<section id="ask-s">
+  <h2>One of these was tossed</h2>
+  <p class="lead">Einstein would not believe in a God who plays dice. What about a coin?</p>
+  <p class="big">Here are the records of two coins. Blue is heads and orange is tails. One coin was tossed: all along the ribbon, pure chance said when it should turn over. Nobody tossed the other. It is made of the whole numbers 1, 2, 3 and so on, and nothing else. On the average both turn over equally often. Which one was tossed?</p>
+  <div class="chart wide"><canvas id="g0" class="tap" role="img" aria-label="two ribbons of heads and tails, one above the other"></canvas></div>
+  <div class="ctl"><button id="g-a">The upper one</button><button id="g-b">The lower one</button><button id="g-n">Two new ones</button></div>
+  <p class="say" id="gs"></p>
+  <p class="big" id="g-why">Chance is untidy. It waits far too long, and then it turns over three times at once. Most of us expect it to be more even than it is, and so we take the wrong ribbon. The even one is the one made of numbers. It behaves as if it knew when it last turned over.</p>
+  <p class="big">In this project it is simply called the coin. It belongs to the bell of the primes, in <a href="story.html#zeta-s">the whole story</a>. There each note of the bell was a zero of Riemann’s function. Here we go and stand at the zeros, and watch what happens.</p>
+</section>
+
+<section id="flip-s">
+  <p class="step">One. The coin</p>
+  <h2>Climb, and it turns over</h2>
+  <p class="big">Riemann’s function takes a point of the plane and gives back a point of the plane. That has no heads and no tails. But Riemann also completed it, with one more factor, and then something happens on the line at one half. Everywhere on that line the value is an ordinary number, above nought or below it (<a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">coin_eq</a>). Above is heads, and below is tails. To toss the coin you climb.</p>
+  <div class="ctl"><button id="c-go">Hold</button><button id="c-nx">To the next flip</button><label>height <input id="c-t" type="range" min="0" max="260" step="0.01" value="10"><span id="c-tv" class="mono"></span></label></div>
+  <div class="stage coin"><div class="chart"><h4>The coin</h4><div class="cap">Its tilt is its value</div><canvas id="c1" role="img" aria-label="a coin tilting as its value changes, on its edge when the value is zero"></canvas></div>
+    <div class="chart"><h4>Its value</h4><div class="cap">The height goes from left to right. <span class="ax1">Heads</span> and <span class="ax2">tails</span></div><canvas id="c2" role="img" aria-label="the value of the coin against height"></canvas><div class="cap" style="margin-top:10px">All the way to 260. Press anywhere to go there</div><canvas id="c3" class="tap" role="img" aria-label="ribbon of heads and tails up to height 260"></canvas></div></div>
+  <p class="say" id="cs"></p>
+  <p class="big">To turn over, the coin has to stand on its edge for a moment. Its value is nought there, and that is a zero of Riemann’s function. The zeros on this line are the places where the coin stands on its edge, those and no others (<a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">coin_eq_zero_iff</a>). However high you climb, it will do it again (<a class="mono" href="../../Theorems/Thm_RH_Hardy_hardy_zeta.lean">hardy_zeta</a>). Going down from nought you would see the same again in a mirror (<a class="mono" href="../../Vendor/Whole/Dec25/TwinObjects/Renamings.lean">coin_even</a>), so this page only climbs.</p>
+  <p class="big">(The completed number gets small very quickly as you climb. Here it is divided by something that is always above nought, so that you can see it. Heads stay heads, and every flip stays where it was (<a class="mono" href="../../Vendor/Whole/Dec25/TwinObjects/Renamings.lean">coin_eq_hardy</a>).)</p>
+  <p class="big">It looks like luck. So who is tossing?</p>
+</section>
+
+<section id="hand-s">
+  <p class="step">Two. Who tosses it</p>
+  <h2>Nobody does</h2>
+  <p class="big">Take a clock hand for every whole number. The hand of 2 is shorter than the hand of 1, and the hand of 3 is shorter still. Each goes round at its own rate, and the larger its number the slower it goes: the logarithm of the number is what holds it back. Put them end to end, and look only at how far to the right or to the left the last tip has come. That is the coin.</p>
+  <div class="ctl"><button id="h-go">Hold</button><button id="h-j">Go to where a hand joins</button><label>height <input id="h-t" type="range" min="7" max="640" step="0.01" value="205"><span id="h-tv" class="mono"></span></label></div>
+  <div class="ctl"><span class="muted">hands (press one to leave it out)</span><span id="h-n" class="ctl"></span></div>
+  <div class="stage even"><div class="chart"><h4>The hands, end to end</h4><div class="cap">The dot below is the coin: heads to the right, tails to the left</div><canvas id="h1" role="img" aria-label="clock hands joined end to end, with the shadow of the last tip"></canvas></div>
+    <div class="chart"><h4>What they add up to</h4><div class="cap" id="h-cap"></div><canvas id="h2" role="img" aria-label="the sum of the hands against height"></canvas><p class="say" id="hs"></p></div></div>
+  <p class="big">So nothing is tossed. There are only whole numbers and their logarithms. But log 2 and log 3 have no beat in common, nor have any two primes, so the hands never fall into step again, and that is enough to look like luck. (Hands like these have <a href="timearrow.html">a page of their own</a>.) Leave one out, and the coin turns over in the wrong places. It takes them all.</p>
+  <p class="big">As you climb there are more of them. The hand of <span class="mono">n</span> joins at the height <span class="mono">2πn²</span>. Go and look at one when it comes. It could spoil everything, a whole new hand from one moment to the next. But it has chosen the one height at which it is standing still.</p>
+  <p class="big">Riemann had this recipe in his papers and told nobody. Carl Ludwig Siegel found it there, and published it in 1932. A small correction goes with it, which smooths over the moment when a hand joins, and the page puts it in.</p>
+  <p class="big">Now look at the first hand. Its own logarithm is nought. It goes round by itself, and every other hand goes round with it, each held back by its own amount. What it carries is the memory.</p>
+</section>
+
+<section id="owe-s">
+  <p class="step">Three. What makes it tidy</p>
+  <h2>It knows how many flips it owes</h2>
+  <p class="big">The angle of the first hand is called the phase. It is all the little turns since height nought, added up, so nothing that it went through is forgotten. And it does more than carry the other hands along. Take Riemann’s function as it was, before it was completed. Its value is a point in the plane. Lay a rod through the middle, and turn it backwards by the phase. The point is always on the rod, and where it is on the rod is the coin (<a class="mono" href="../../Theorems/Thm_RH_Counting_C_zeta_critical_polar.lean">zeta_critical_polar</a>).</p>
+  <p class="big">So here is the coin again, as a bead on a turning rod. It turns over when the bead slides through the middle.</p>
+  <div class="ctl"><button id="o-go">Hold</button><button id="o-s">Its first slip</button><button id="o-c">Toss another coin</button><label>height <input id="o-t" type="range" min="10" max="1000" step="0.01" value="120"><span id="o-tv" class="mono"></span></label></div>
+  <div class="stage even"><div class="chart"><h4>The bead on the rod</h4><div class="cap">Behind it, the way that it has come</div><canvas id="o1" role="img" aria-label="a bead sliding on a turning rod"></canvas></div>
+    <div class="chart"><h4>Flips owed, and flips made</h4><div class="cap">Grey: one for every half turn of the rod. <span class="ax1">Blue: the coin</span>. A dot each time the rod lies level</div><canvas id="o2" role="img" aria-label="a staircase of flips against the smooth count of half turns"></canvas>
+      <h4 style="margin-top:12px">How far behind, or ahead</h4><div class="cap">All the way to 1000. <span class="ax1">This coin</span>, and <span class="ax2">a coin that was tossed</span></div><canvas id="o3" role="img" aria-label="flips made minus flips owed, for this coin and for tossed coins"></canvas></div></div>
+  <p class="say" id="os"></p>
+  <p class="big">One half turn, one flip. Jørgen Gram saw it in 1903, and as a rule of thumb it is very good. For the first 126 half turns it never fails. Then, above the height 280, the bead misses one. In the next half turn it goes through the middle twice. The debt is paid, a little late. Up to the height 1000 it slips twenty-two times, now late and now early, and each time the very next half turn puts it right. A tossed coin has nobody to tell it that it is behind, and it wanders off.</p>
+  <p class="big">How can the rod know? Because there is a way to count zeros without looking for a single one. Walk once round the whole strip, from your height down to the same height in the mirror and back, and keep your eye on the value of the completed function (with its two breaks, at 0 and at 1, mended). Each time it has gone once round nought, there is a zero inside (<a class="mono" href="../../Theorems/Thm_RH_LineCount_N_eq_rectIntegral.lean">N_eq_rectIntegral</a>). Nearly all of that turning is the phase. What is left over can grow no faster than the logarithm of the height (<a class="mono" href="../../Vendor/P2M/Theorems/Thm_Zeta23_RvM_rvM_main.lean">rvM_main</a>).</p>
+  <p class="big">But you walked round the whole strip. So what you have counted is every zero in it, wherever it stands. The coin lives on the line in the middle and knows of no other place. What if one of them stood somewhere else?</p>
+</section>
+
+<section id="pay-s">
+  <p class="step">Four. If it did not pay</p>
+  <h2>Two flips that never come</h2>
+  <p class="big">Here you can find out. This coin is a pretended one. Take two flips that are next to each other and push them together. All the others stay where they are.</p>
+  <div class="ctl"><label>push <input id="p-v" type="range" min="-100" max="100" step="1" value="-100"></label><button id="p-t">Just touching</button><button id="p-0">Let go</button><button id="p-n">Another pair</button></div>
+  <div class="chart wide"><canvas id="p1" role="img" aria-label="the strip with its zeros, the coin, and the count of zeros and flips, one above the other"></canvas></div>
+  <p class="say" id="ps"></p>
+  <p class="big">They meet in the middle, and for a moment the coin stands on its edge and does not turn over. Push on, and the two zeros leave the line, one to each side. They always leave it in twos (<a class="mono" href="../../Theorems/Thm_RH_Counting_D_even_off_line.lean">even_off_line</a>). Now the coin comes near its edge, thinks better of it, and falls back. The walk round the strip still finds both zeros. Two flips are owed, and they are still owed at every height above, for ever.</p>
+  <p class="big">In 1859 Riemann guessed that no zero stands off the line. You can now say that in the words of the coin: it pays everything it owes. At every height, there are no more zeros in the strip than times when the coin stood on its edge. It is the same statement (<a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">rh_iff_coin_pays</a>).</p>
+  <p class="big">It is odd that counting should be enough. But up to any height only finitely many zeros are owed (<a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">owed_finite</a>), and the coin’s own are some of them. If there are as many of those as of all together, then there are no others (<a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">owed_eq_of_le</a>).</p>
+  <p class="big">And it does pay. Riemann’s guess was proved in 2026, by others and more than once (<a href="math.html">this page says by whom, and how</a>). Those proofs run here, and the coin is one line more (<a class="mono" href="../../Vendor/Whole/Nov20/CoinLatch/CoinPays.lean">coin_pays</a>).</p>
+  <p class="big">You need not even ask all the primes. In the story there were nets, with steps of a prime size, and a bound that holds their notes. Riemann’s function has a step for each prime too, with a bound of the same kind. Take one prime, whichever you like. Its step keeps to the bound exactly when the coin pays (<a class="mono" href="../../Vendor/Whole/Nov20/CoinLatch/CoinLatch.lean">coin_pays_iff_ramanujanAt</a>). So it keeps to it, and so does every other (<a class="mono" href="../../Vendor/Whole/Nov20/CoinLatch/CoinPays.lean">ramanujanAt</a>).</p>
+</section>
+
+<section id="end-s">
+  <h2>Where this stands</h2>
+  <p class="big">Proved: the coin is an ordinary number at every height, it stands on its edge at the zeros and nowhere else, and it pays. The flips on this page were found by the page itself. There are 649 of them up to the height 1000, and a count round the whole strip, made separately, gives 649 too.</p>
+  <p class="big">Most of this is old. That the coin comes to its edge without end is Godfrey Hardy’s, from 1914. The count by walking round is Riemann’s and Hans von Mangoldt’s. The hands are Riemann’s and Siegel’s, and they and Gram’s rule are the two things on this page that are computed and not in Lean here. What the project adds is the coin itself, as a thing that owes and pays, and its tie to one prime.</p>
+  <p class="big">What is open: whether the coin can ever touch its edge and fall back. Riemann’s guess allows it, because a touch is a zero on the line, and it is paid. If the coin always turned over as often as it owes, that would give Riemann’s guess (<a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">riemannHypothesis_of_flips_pay</a>), but nobody knows the way back. What is proved is that, high enough up, very nearly a third of the zeros at least are single ones, where it cannot happen (<a class="mono" href="../../Vendor/Whole/Dec25/ZetaDirac/SimpleZeros.lean">third_chainFree</a>, <a class="mono" href="../../Vendor/Whole/Dec25/ZetaDirac/SimpleZeros.lean">simple_iff_no_chain</a>). Nobody has ever seen it happen at all.</p>
+  <p class="big">And nature? That is a reading, and no theorem here will settle it. But there are signs. In quantum mechanics everything that is left alone is a set of hands like these, one for each energy, and nothing in it is tossed. The flips keep their distance from each other just as the energies of a heavy atomic nucleus do. Hugh Montgomery and Freeman Dyson noticed it over tea in 1972, and it has been measured many times and proved only in part. Only when somebody looks does quantum mechanics speak of chance, and <a href="chapter11.html">that is another page</a>.</p>
+  <p class="big">So this is not a proof that God has no coin. It is a warning. Here is a thing that most of us would take for a tossed coin, and there is no chance in it anywhere.</p>
+  <p class="big">From here: <a href="timearrow.html">what else such hands can do</a>, or <a href="kerr.html">where the phase comes from</a>.</p>
+</section>
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files. Where a file has none, or too many, they say what the statement says.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">coin_eq</a></td><td>The coin&#x27;s value is the completed zeta function itself: its imaginary part vanishes. Part of the coin route.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">coin_eq_zero_iff</a></td><td>The coin vanishes at height t exactly when ζ(½ + it) = 0. Part of the coin route: the coin&#x27;s zeros are the zeros of ζ on the critical line.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">owed_finite</a></td><td>There are finitely many owed zeros up to any height: they are zeros of ξ in a ball. Part of the coin route.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">owed_eq_of_le</a></td><td>If the owed zeros up to height T are no more than the coin&#x27;s zeros there, every owed zero up to T is on the critical line. Part of the coin route: the count closes the gap.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">rh_iff_coin_pays</a></td><td>The Riemann hypothesis holds exactly when, at every height T ≥ 0, the zeros of ζ in the strip with |Im| ≤ T are no more in number than the zeros of the coin up to T.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov19/CoinDoor.lean">riemannHypothesis_of_flips_pay</a></td><td>The coin door. If at every height T ≥ 0 the owed zeros (the zeros of ζ in the critical strip with |Im| ≤ T) are no more in number than the coin&#x27;s flips up to T, then Mathlib&#x27;s RiemannHypothesis holds. This is the door of the coin route: the phase owes a flip for every zero in the strip, and the open input is that the real coin Λ(½ + it) pays every flip it owes.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov20/CoinLatch/CoinPays.lean">coin_pays</a></td><td>At every height the strip&#x27;s zeros are no more than the coin&#x27;s zeros. On the proof path it is the coin door&#x27;s statement read off the root.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov20/CoinLatch/CoinPays.lean">ramanujanAt</a></td><td>The window bound at every prime q. On the proof path it is the latch&#x27;s limit statement read off the root.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Nov20/CoinLatch/CoinLatch.lean">coin_pays_iff_ramanujanAt</a></td><td>The coin pays at every height exactly when the window bound holds at the prime q. On the proof path it joins the coin door to the one-prime door the latch feeds.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/TwinObjects/Renamings.lean">coin_even</a></td><td>The coin at the height −t is the coin at the height t.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/TwinObjects/Renamings.lean">coin_eq_hardy</a></td><td>The coin is Hardy’s Z times gammaAmp t = π^(−1/4) |Γ(¼ + it/2)|, which is above zero.</td></tr><tr><td><a class="mono" href="../../Theorems/Thm_RH_Hardy_hardy_zeta.lean">hardy_zeta</a></td><td>Hardy&#x27;s theorem for ζ: the Riemann zeta function has zeros ½ + it on the critical line with t beyond every bound — infinitely many zeros on Re s = ½.</td></tr><tr><td><a class="mono" href="../../Theorems/Thm_RH_Counting_C_zeta_critical_polar.lean">zeta_critical_polar</a></td><td>ζ(1/2 + it) = exp(-iθ(t)) · hardyZ t.</td></tr><tr><td><a class="mono" href="../../Theorems/Thm_RH_LineCount_N_eq_rectIntegral.lean">N_eq_rectIntegral</a></td><td>When no zero of xi lies on the boundary of the box, N(T) equals (2 pi i)^-1 times the contour integral of xi&#x27;/xi around it.</td></tr><tr><td><a class="mono" href="../../Vendor/P2M/Theorems/Thm_Zeta23_RvM_rvM_main.lean">rvM_main</a></td><td>Between the heights T and 2T there are T/2π · (log(T/2π) + 2 log 2 − 1) zeros, counted with multiplicity, up to an error of at most C log T. Its hypothesis, a list of standard facts about Γ, is proved in the same port (gammaFacts).</td></tr><tr><td><a class="mono" href="../../Theorems/Thm_RH_Counting_D_even_off_line.lean">even_off_line</a></td><td>For every T, N T - N₀ T is even.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/ZetaDirac/SimpleZeros.lean">third_chainFree</a></td><td>At least a third of the zeros are eigenvalues of Laugesen&#x27;s operator without a Jordan chain: for every ε &gt; 0 and all large T, (1/3 - 2ε) N(T, 2T) of the zeros with T &lt; γ ≤ 2T (Zeta23&#x27;s Theorem A, thmA0).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/ZetaDirac/SimpleZeros.lean">simple_iff_no_chain</a></td><td>A zero is simple iff Laugesen&#x27;s operator has no Jordan chain there.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="surfacewave.html">The wave on the modular surface</a></span><span><small>Next</small><a href="jl167.html">Fifteen curves, fourteen waves</a></span></nav>
+<footer>Generated by <span class="mono">scripts/coinview.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/coin.axioms.out</span>. The pictures are computed in this page, from the definitions in the Lean and, for the hands, from the formula of Riemann and Siegel.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+(() => {
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = 2 * Math.PI, PI = Math.PI;
+// a canvas drawn in the page's own pixels, so its words keep their size on a phone
+const fit = (id, ratio, lo = 0, hi = 9999) => { const c = $(id), w = Math.max(120, c.clientWidth), h = Math.round(Math.min(hi, Math.max(lo, w * ratio))), d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)){ c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = g.lineJoin = 'round'; return [g, w, h]; };
+const word = (g, s, x, y, c = '--muted', al = 'left', f = 13) => { g.fillStyle = css(c); g.font = f + 'px ' + css('--sans'); g.textAlign = al; g.fillText(s, x, y); }, line = (g, a, b, c, d, k = '--line', w = 1) => { g.strokeStyle = css(k); g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }, disc = (g, x, y, r, c) => { g.fillStyle = css(c); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }, SEEN = id => { const s = {on: false}; new IntersectionObserver(e => { s.on = e[0].isIntersecting; }).observe($(id)); return s; };
+const pl = (n, s) => n + ' ' + s + (n === 1 ? '' : 's');
+// ---------- θ(t) = Im log Γ(¼ + it/2) − (t/2) log π on the branch with θ(0) = 0 (`theta`): Γ moved up by 12, Stirling there, the angles of the twelve factors taken off ----------
+const LG = [0], SQ = [0]; for (let n = 1; n < 700; n++){ LG.push(Math.log(n)); SQ.push(1 / Math.sqrt(n)); }
+function theta(t){ const y = t / 2; let s = 0; for (let k = 0; k < 12; k++) s -= Math.atan2(y, k + .25); const x = 12.25, r2 = x * x + y * y, a = Math.atan2(y, x), q = Math.sqrt(r2); return s + (x - .5) * a + y * Math.log(r2) / 2 - y - Math.sin(a) / (12 * q) + Math.sin(3 * a) / (360 * q ** 3) - Math.sin(5 * a) / (1260 * q ** 5) - y * Math.log(PI); }
+// ζ(½ + it) by Euler and Maclaurin, and Hardy's Z(t) = Re e^{iθ(t)} ζ(½ + it) (`hardyZ`): the coin over a positive number (`coin_eq_hardy`)
+const BK = [1 / 12, -1 / 720, 1 / 30240, -1 / 1209600, 1 / 47900160, -691 / 1307674368000, 1 / 74724249600, -3617 / 10670622842880000, 43867 / 5109094217170944000];
+function zeta(t){ const N = Math.ceil(t / 2) + 12; let a = 0, b = 0; for (let n = 1; n < N; n++){ const p = t * LG[n]; a += SQ[n] * Math.cos(p); b -= SQ[n] * Math.sin(p); } const L = LG[N], c = SQ[N] * Math.cos(t * L), d = -SQ[N] * Math.sin(t * L), D0 = .25 + t * t; a += N * (d * t - c / 2) / D0 + c / 2; b -= N * (d / 2 + c * t) / D0 - d / 2; let x = (c / 2 - d * t) / N, y = (c * t + d / 2) / N; for (let k = 0; k < BK.length; k++){ a += BK[k] * x; b += BK[k] * y; for (const j of [2 * k + 1, 2 * k + 2]){ const e = .5 + j, X = (x * e - y * t) / N; y = (x * t + y * e) / N; x = X; } } return [a, b]; }
+const Z = t => { const th = theta(t), [a, b] = zeta(t); return a * Math.cos(th) - b * Math.sin(th); };
+// a table of Z, step 0.04, made in pieces; its sign changes, each sharpened by halving: the flips
+const DT = .04, TOP = 1000, NT = Math.round(TOP / DT) + 4, TB = new Float64Array(NT + 1), FL = []; let have = 0;
+function make(to){ for (; have <= to; have++){ TB[have] = Z(have * DT); if (have && TB[have] * TB[have - 1] < 0 && have * DT <= TOP){ let a = (have - 1) * DT, b = have * DT, fa = TB[have - 1]; for (let k = 0; k < 42; k++){ const m = (a + b) / 2, f = Z(m); if (f * fa <= 0) b = m; else { a = m; fa = f; } } FL.push((a + b) / 2); } } }
+const zv = t => { t = Math.abs(t); const u = t / DT, i = Math.floor(u), f = u - i; if (i < 1 || i + 2 >= have) return Z(t); const a = TB[i - 1], b = TB[i], c = TB[i + 1], d = TB[i + 2]; return b + f / 2 * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a))); };
+const paid = t => { let a = 0, b = FL.length; while (a < b){ const m = (a + b) >> 1; FL[m] <= t ? a = m + 1 : b = m; } return a; }, owed = t => theta(t) / PI + 1, rate = t => (theta(t + .005) - theta(t - .005)) / .01;
+// the height at which θ/π = u, above 10
+const at = (u, t = 300) => { for (let k = 0; k < 30; k++){ const d = (theta(t) - u * PI) / rate(t); t = Math.max(8, t - d); if (Math.abs(d) < 1e-10) break; } return t; };
+// flips by pure chance: the waits between them, in half turns of the phase, are exponential with mean 1
+const chance = (u0, u1) => { const o = []; let u = u0; while ((u -= Math.log(1 - Math.random())) < u1) o.push(u); return o; };
+function curve(g, f, X, Y, t0, t1, y0){ const x0 = X(t0), x1 = X(t1), P = []; for (let x = x0; x <= x1; x += 1.25) P.push([x, f(t0 + (t1 - t0) * (x - x0) / (x1 - x0))]); for (const [s, c] of [[1, '--s1'], [-1, '--s2']]){ g.fillStyle = g.strokeStyle = css(c); g.globalAlpha = .25; g.beginPath(); g.moveTo(x0, y0); P.forEach(([x, v]) => g.lineTo(x, Y(Math.max(0, v * s) * s))); g.lineTo(x1, y0); g.fill(); g.globalAlpha = 1; g.lineWidth = 2.4; g.beginPath(); let on = false; P.forEach(([x, v]) => { if (v * s >= 0){ on ? g.lineTo(x, Y(v)) : g.moveTo(x, Y(v)); on = true; } else on = false; }); g.stroke(); } }
+function ribbon(g, fl, first, X, t0, t1, y, h){ let s = first, a = t0; for (const b of [...fl.filter(x => x > t0 && x < t1), t1]){ g.fillStyle = css(s > 0 ? '--s1' : '--s2'); g.fillRect(X(a), y, X(b) - X(a) + .3, h); a = b; s = -s; } }
+make(Math.round(262 / DT));
+// ---------- the two ribbons ----------
+const gm = {n: 0, ok: 0, done: false, grow: 1, W: 48};
+function deal(){ const t0 = have * DT > 900 ? 300 + 550 * Math.random() : 110 + 90 * Math.random(), t1 = t0 + gm.W, u0 = theta(t0) / PI, u1 = theta(t1) / PI; gm.t0 = t0; gm.real = +(Math.random() < .5); gm.pick = null; gm.grow = still ? 1 : 0; gm.R = []; gm.R[gm.real] = {f: FL.filter(x => x > t0 && x < t1), s: Math.sign(Z(t0))}; gm.R[1 - gm.real] = {f: chance(u0, u1).map(u => at(u, t0 + gm.W / 2)), s: Math.random() < .5 ? 1 : -1}; drawG(); gsay(); }
+function drawG(){ const [g, w, h] = fit('g0', .2, 168, 210), bh = (h - 52) / 2, X = t => (t - gm.t0) * w / gm.W; for (const j of [0, 1]){ const y = 20 + j * (bh + 30), q = gm.R[j]; g.save(); g.beginPath(); g.rect(0, y, w * gm.grow, bh); g.clip(); ribbon(g, q.f, q.s, X, gm.t0, gm.t0 + gm.W, y, bh); g.restore(); word(g, (j ? 'lower' : 'upper') + (gm.pick === null ? '' : j === gm.real ? ': made of whole numbers' : ': tossed'), 0, y - 6, gm.pick === null ? '--muted' : '--ink'); if (gm.pick === j){ g.strokeStyle = css('--ink'); g.lineWidth = 3; g.strokeRect(1.5, y + 1.5, w - 3, bh - 3); } } $('g0').dataset.real = gm.real; }
+const waits = q => { const u = q.f.map(t => theta(t) / PI), d = u.slice(1).map((x, i) => x - u[i]); return d.length ? [Math.min(...d), Math.max(...d)] : [1, 1]; };
+function gsay(){ if (gm.pick === null){ $('gs').textContent = 'Press the one that you think was tossed.' + (gm.n ? ` So far you were right ${gm.ok} out of ${gm.n}.` : ''); return; } const T = waits(gm.R[1 - gm.real]), R = waits(gm.R[gm.real]), f = x => x.toFixed(2); $('gs').textContent = `${gm.pick !== gm.real ? 'Right.' : 'No, it was the other one.'} The tossed coin’s longest wait was ${f(T[1])} times the average, and its shortest ${f(T[0])}. For the coin made of numbers it was ${f(R[1])} and ${f(R[0])}. You were right ${gm.ok} out of ${gm.n}.`; }
+const guess = j => { if (gm.pick !== null) return; gm.pick = j; gm.n++; gm.ok += +(j !== gm.real); gm.grow = 1; $('g-why').style.visibility = 'visible'; drawG(); gsay(); }; $('g-why').style.visibility = 'hidden'; $('g-a').onclick = () => guess(0); $('g-b').onclick = () => guess(1); $('g-n').onclick = deal; $('g0').onclick = e => { const r = $('g0').getBoundingClientRect(); gm.pick === null ? guess(+(e.clientY - r.top > r.height / 2)) : deal(); };
+// ---------- one: the coin. Its face is seen at the tilt tanh(1.1 Z), on edge exactly at a zero ----------
+const ck = {t: 10, run: !still, goal: null};
+function c1(){ const [g, w, h] = fit('c1', .9, 230, 380), v = zv(ck.t), f = Math.tanh(1.1 * v), R = Math.min(w, h) * .4, e = R * .15 * Math.sqrt(1 - f * f), x = w / 2, y = h / 2, k = v >= 0 ? '--s1' : '--s2', ry = Math.max(.6, R * Math.abs(f)); g.fillStyle = css('--muted'); g.beginPath(); g.ellipse(x, y + e, R, ry, 0, 0, PI); g.lineTo(x - R, y - e); g.ellipse(x, y - e, R, ry, 0, PI, 0, true); g.lineTo(x + R, y + e); g.fill(); g.fillStyle = css(k); g.beginPath(); g.ellipse(x, y - e, R, ry, 0, 0, TAU); g.fill(); g.save(); g.translate(x, y - e); g.scale(1, Math.abs(f)); g.strokeStyle = css('--panel'); g.globalAlpha = .7; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, R * .86, 0, TAU); g.stroke(); g.globalAlpha = 1; g.fillStyle = css('--panel'); g.font = `600 ${R * .36}px ` + css('--sans'); g.textAlign = 'center'; g.fillText(v >= 0 ? 'heads' : 'tails', 0, R * .12); g.restore(); $('c1').dataset.v = v; }
+function c2(){ const [g, w, h] = fit('c2', .36, 180, 270), a = Math.max(0, ck.t - 11), b = a + 22, X = t => (t - a) * w / 22, m = 3.4 + .018 * ck.t, Y = v => (h - 20) / 2 - v * (h - 40) / 2 / m; line(g, 0, Y(0), w, Y(0), '--muted'); g.save(); g.beginPath(); g.rect(0, 0, w, h - 18); g.clip(); curve(g, zv, X, Y, a, b, Y(0)); g.restore(); for (let t = Math.ceil(a / 5) * 5; t < b; t += 5) word(g, t, X(t), h - 3, '--muted', X(t) < 12 ? 'left' : X(t) > w - 14 ? 'right' : 'center'); FL.filter(t => t > a && t < b).forEach(t => disc(g, X(t), Y(0), 4, '--ink')); line(g, X(ck.t), 4, X(ck.t), h - 20, '--ink', 1.5); disc(g, X(ck.t), Y(Math.max(-m, Math.min(m, zv(ck.t)))), 6, zv(ck.t) >= 0 ? '--s1' : '--s2'); }
+function c3(){ const [g, w, h] = fit('c3', .05, 40, 44), X = t => t * w / 260; ribbon(g, FL, -1, X, 0, 260, 6, h - 12); g.fillStyle = css('--ink'); g.fillRect(X(ck.t) - 1.5, 0, 3, h); }
+function csay(){ const t = ck.t, n = paid(t + 1e-7), v = zv(t), edge = n && Math.abs(t - FL[n - 1]) < 1e-6; $('c-tv').textContent = t.toFixed(2); $('c-go').textContent = ck.run && ck.goal === null ? 'Hold' : 'Climb'; $('cs').textContent = edge ? `On its edge. This is flip number ${n}, and there is a zero of Riemann’s function at the height ${FL[n - 1].toFixed(6)}.` : `At the height ${t.toFixed(1)} the value is ${v.toFixed(2).replace('-', '−')}, so it shows ${v >= 0 ? 'heads' : 'tails'}. It has ${n === 0 ? 'not turned over yet' : 'turned over ' + (n === 1 ? 'once' : n + ' times') + ' so far'}.`; $('cs').dataset.n = n; }
+const C = () => { $('c-t').value = ck.t; c1(); c2(); c3(); csay(); }; $('c-t').oninput = () => { ck.t = +$('c-t').value; ck.run = false; ck.goal = null; C(); }; $('c-go').onclick = () => { ck.run = !(ck.run && ck.goal === null); ck.goal = null; if (still && ck.run){ ck.run = false; ck.t = Math.min(260, ck.t + 1); } C(); }; $('c-nx').onclick = () => { const z = FL[paid(ck.t + 1e-6)]; if (z > 260) ck.t = 0; else if (still) ck.t = z; else { ck.goal = z; ck.run = true; } if (still) ck.run = false; C(); }; $('c3').onclick = e => { const r = $('c3').getBoundingClientRect(); ck.t = 260 * (e.clientX - r.left) / r.width; ck.goal = null; C(); };
+// ---------- two: the hands. 2 n^{−1/2} at the angle θ(t) − t log n, for 2πn² ≤ t; what is left of Z is the correction ----------
+const hd = {t: 205, run: !still, off: new Set(), slow: 0, N: 0}, HN = t => Math.floor(Math.sqrt(t / TAU) + 1e-12), term = (n, t, th) => 2 * SQ[n] * Math.cos(th - t * LG[n]), some = t => { let v = zv(t); if (hd.off.size){ const th = theta(t), N = HN(t); for (const n of hd.off) if (n <= N) v -= term(n, t, th); } return v; }, HC = n => n === 1 ? '--ink' : n % 2 ? '--accent' : '--s3';
+function h1(){ const t = hd.t, N = HN(t), th = theta(t), [g, w, h] = fit('h1', .78, 260, 420); let mx = 1.6, my = 1, px = 0, py = 0; for (let n = 1; n <= N; n++) if (!hd.off.has(n)){ px += term(n, t, th); py += 2 * SQ[n] * Math.sin(th - t * LG[n]); mx = Math.max(mx, Math.abs(px)); my = Math.max(my, Math.abs(py)); } const fitS = Math.min((w / 2 - 20) / Math.max(mx, Math.abs(some(t))), (h * .44 - 16) / my); hd.z = Math.min(fitS, hd.z ? hd.z + .03 * (Math.min(fitS, w * .2) - hd.z) : Math.min(fitS, w * .2)); const s = hd.z, x0 = w / 2, y0 = h * .44, yb = h - 26; line(g, x0, 10, x0, yb + 8, '--line'); line(g, 8, yb, w - 8, yb, '--muted'); word(g, 'tails', 8, yb + 20, '--s2'); word(g, 'heads', w - 8, yb + 20, '--s1', 'right'); let x = x0, y = y0; const lab = []; for (let n = 1; n <= N; n++){ if (hd.off.has(n)) continue; const a = th - t * LG[n], l = 2 * SQ[n] * s, X = x + l * Math.cos(a), Y = y - l * Math.sin(a), c = HC(n), k = Math.min(9, l * .3); line(g, x, y, X, Y, c, Math.max(2, 5.5 - .35 * n)); g.fillStyle = css(c); g.beginPath(); g.moveTo(X + k * .5 * Math.cos(a), Y - k * .5 * Math.sin(a)); g.lineTo(X + k * Math.cos(a + 2.5), Y - k * Math.sin(a + 2.5)); g.lineTo(X + k * Math.cos(a - 2.5), Y - k * Math.sin(a - 2.5)); g.fill(); if (l > 24) lab.push([n, (x + X) / 2 + 11 * Math.sin(a), (y + Y) / 2 + 11 * Math.cos(a) + 4, c]); x = X; y = Y; } lab.forEach(([n, a, b, c]) => word(g, n, a, b, c, 'center', 12.5)); disc(g, x0, y0, 4, '--muted'); const v = some(t), k = v >= 0 ? '--s1' : '--s2'; g.setLineDash([4, 5]); line(g, x, y, x, yb, '--muted', 1.2); g.setLineDash([]); const vx = x0 + v * s; line(g, x0, yb, vx, yb, k, 4); disc(g, vx, yb, 7, k); $('h1').dataset.v = v; $('h1').dataset.r = v - (x - x0) / s; }
+function h2(){ const [g, w, h] = fit('h2', .52, 210, 300), a = hd.t - 9, b = hd.t + 9, X = t => (t - a) * w / 18, m = 9, Y = v => (h - 20) / 2 - v * (h - 30) / 2 / m; line(g, 0, Y(0), w, Y(0), '--muted'); g.save(); g.beginPath(); g.rect(0, 0, w, h - 18); g.clip(); curve(g, some, X, Y, a, b, Y(0)); if (hd.off.size){ g.strokeStyle = css('--ink'); g.globalAlpha = .55; g.setLineDash([5, 5]); g.lineWidth = 1.6; g.beginPath(); for (let x = 0; x <= w; x += 1.5) g.lineTo(x, Y(zv(a + 18 * x / w))); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; } g.restore(); for (let n = 1; n < 12; n++){ const j = TAU * n * n; if (j > a && j < b){ line(g, X(j), 6, X(j), h - 20, '--s3', 1.2); word(g, `${n} joins`, X(j) + (X(j) > w - 60 ? -5 : 5), 16, '--s3', X(j) > w - 60 ? 'right' : 'left', 12); } } for (let t = Math.ceil(a / 5) * 5; t < b; t += 5) word(g, t, X(t), h - 3, '--muted', X(t) > w - 14 ? 'right' : X(t) < 12 ? 'left' : 'center'); FL.filter(t => t > a && t < b).forEach(t => disc(g, X(t), Y(0), 3.6, '--ink')); line(g, X(hd.t), 4, X(hd.t), h - 20, '--ink', 1.5); }
+function wrong(){ let c = 0, n = 0, s = 1; for (let t = hd.t - 9; t < hd.t + 9; t += .02){ n++; c += zv(t) * some(t) < 0; } return Math.round(100 * c / n); }
+function hsay(){ const t = hd.t, N = HN(t), deg = n => (rate(t) - LG[n]) * 180 / PI, f = x => (Math.abs(x) < .05 ? 0 : x).toFixed(1).replace('-', '−'); $('h-tv').textContent = t.toFixed(1); $('h-go').textContent = hd.run ? 'Hold' : 'Climb'; if (hd.N !== N){ hd.N = N; $('h-n').innerHTML = [...Array(N).keys()].map(i => `<button aria-pressed="${!hd.off.has(i + 1)}">${i + 1}</button>`).join(''); } $('h-cap').innerHTML = hd.off.size ? 'In colour: without the hands that you took away. Dashed: the coin as it is' : 'The dots are the flips, and the line is where you are'; const near = t - TAU * N * N; $('hs').textContent = hd.off.size ? `Without ${[...hd.off].sort((a, b) => a - b).join(', ')} it shows the wrong side ${wrong()}% of the time in this stretch.` : near < 2.5 && N > 1 ? `The hand of ${N} has just joined, at the height ${(TAU * N * N).toFixed(1)}. It turns by ${f(deg(N))}° while you climb by one. The hand of 1 turns by ${f(deg(1))}°.` : `${pl(N, 'hand')}. While you climb by one, the hand of 1 turns by ${f(deg(1))}°${N > 1 ? ` and the hand of ${N} by ${f(deg(N))}°` : ''}. ${N > 1 ? 'Together they make' : 'It makes'} ${zv(t).toFixed(2).replace('-', '−')}.`; }
+const Hh = (q = true) => { $('h-t').value = hd.t; h1(); h2(); if (q) hsay(); }; $('h-t').oninput = () => { hd.t = +$('h-t').value; hd.run = false; hd.slow = 0; Hh(); }; $('h-go').onclick = () => { hd.run = !hd.run; hd.slow = 0; if (still){ hd.run = false; hd.t = Math.min(640, hd.t + .5); } Hh(); }; $('h-j').onclick = () => { let n = HN(hd.t) + 1; if (n > 10) n = 2; hd.off.clear(); hd.N = 0; hd.t = TAU * n * n + (still ? .01 : -1.3); hd.slow = still ? 0 : TAU * n * n + 2.4; hd.run = !still; Hh(); }; $('h-n').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = +b.textContent; hd.off.has(n) ? hd.off.delete(n) : hd.off.add(n); hd.N = 0; Hh(); };
+// ---------- three: the rod at the angle −θ, ζ = Z e^{−iθ} on it; flips against θ/π + 1 ----------
+const od = {t: 120, run: !still, slow: 0, toss: [], U0: theta(10) / PI}, sq = v => Math.tanh(v / 3.4), newToss = () => { od.toss = [...od.toss, chance(od.U0, theta(TOP) / PI)].slice(-5); }, lost = (a, u) => { let n = 0; while (n < a.length && a[n] <= u) n++; return n - (u - od.U0); };
+function o1(){ const [g, w, h] = fit('o1', .98, 270, 540), R = Math.min(w, h) * .46, x = w / 2, y = h / 2, P = t => { const v = zv(t), a = -theta(t), r = R * sq(v); return [x + r * Math.cos(a), y - r * Math.sin(a)]; }, a = -theta(od.t), ca = Math.cos(a), sa = Math.sin(a); g.strokeStyle = css('--line'); g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, R, 0, TAU); g.stroke(); line(g, x - R, y, x + R, y, '--line'); g.lineCap = 'butt'; for (let j = 0; j < 90; j++){ const t = od.t - 4.5 + j * .05, [p, q] = P(Math.max(0, t)), [r, s] = P(Math.max(0, t + .05)); g.globalAlpha = .08 + .6 * j / 90; line(g, p, q, r, s, zv(t + .025) >= 0 ? '--s1' : '--s2', 2.5); } g.globalAlpha = 1; line(g, x, y, x + R * ca, y - R * sa, '--s1', 3); line(g, x, y, x - R * ca, y + R * sa, '--s2', 3); disc(g, x, y, 5, '--ink'); const [p, q] = P(od.t); disc(g, p, q, 11, '--panel'); disc(g, p, q, 9, zv(od.t) >= 0 ? '--s1' : '--s2'); word(g, 'heads', x + R * .8 * ca - 26 * sa, y - R * .8 * sa - 26 * ca + 4, '--s1', 'center', 12); word(g, 'tails', x - R * .8 * ca - 26 * sa, y + R * .8 * sa - 26 * ca + 4, '--s2', 'center', 12); }
+function o2(){ const [g, w, h] = fit('o2', .5, 200, 290), a = Math.max(10, od.t - 7), b = a + 14, x0 = 34, X = t => x0 + (t - a) * (w - x0 - 6) / 14, lo = Math.min(owed(a), paid(a)) - .8, hi = Math.max(owed(b), paid(b)) + .8, Y = v => h - 22 - (v - lo) * (h - 34) / (hi - lo); for (let n = Math.ceil(lo); n <= hi; n += hi - lo > 14 ? 2 : 1){ line(g, x0, Y(n), w - 6, Y(n)); word(g, n, x0 - 6, Y(n) + 4, '--muted', 'right', 11.5); } g.strokeStyle = css('--muted'); g.lineWidth = 2.5; g.beginPath(); for (let i = 0; i <= 80; i++) g.lineTo(X(a + 14 * i / 80), Y(owed(a + 14 * i / 80))); g.stroke(); for (let n = Math.ceil(owed(a)); n <= owed(b); n++) disc(g, X(at(n - 1, od.t)), Y(n), 3.6, '--muted'); g.strokeStyle = css('--s1'); g.lineWidth = 3; g.beginPath(); let n = paid(a); g.moveTo(X(a), Y(n)); for (const t of FL) if (t > a && t < b){ g.lineTo(X(t), Y(n)); n++; g.lineTo(X(t), Y(n)); } g.lineTo(X(b), Y(n)); g.stroke(); line(g, X(od.t), 4, X(od.t), h - 20, '--ink', 1.5); for (let t = Math.ceil(a / 5) * 5; t < b; t += 5) word(g, t, X(t), h - 4, '--muted', 'center'); }
+function o3(){ const [g, w, h] = fit('o3', .46, 190, 270), x0 = 34, X = t => x0 + (t - 10) * (w - x0 - 6) / (TOP - 10), TS = od.toss.map(a => a.map((u, i) => [u, i - (u - od.U0)])); let m = 6; TS.forEach(a => a.forEach(([, d]) => { m = Math.max(m, Math.abs(d) + 2); })); const Y = v => (h - 20) / 2 - v * (h - 34) / 2 / m, st = m > 25 ? 20 : m > 11 ? 10 : 5; for (let v = -Math.floor(m / st) * st; v <= m; v += st){ line(g, x0, Y(v), w - 6, Y(v), v ? '--line' : '--muted'); word(g, String(v).replace('-', '−'), x0 - 6, Y(v) + 4, '--muted', 'right', 11.5); } TS.forEach((a, k) => { g.strokeStyle = css('--s2'); g.globalAlpha = k === TS.length - 1 ? 1 : .3; g.lineWidth = k === TS.length - 1 ? 2 : 1.3; g.beginPath(); g.moveTo(X(10), Y(0)); a.forEach(([u, d]) => { const x = X(TTAB(u)); g.lineTo(x, Y(d)); g.lineTo(x, Y(d + 1)); }); g.stroke(); }); g.globalAlpha = 1; g.strokeStyle = css('--s1'); g.lineWidth = 1.6; g.beginPath(); FL.forEach((t, i) => { if (t > 10){ const o = owed(t); g.lineTo(X(t), Y(i - o)); g.lineTo(X(t), Y(i + 1 - o)); } }); g.stroke(); line(g, X(od.t), 4, X(od.t), h - 20, '--ink', 1.5); word(g, 'ahead', x0 + 6, 14, '--muted', 'left', 12); word(g, 'behind', x0 + 6, h - 26, '--muted', 'left', 12); for (const t of [200, 400, 600, 800, 1000]) word(g, t, X(t), h - 4, '--muted', t === 1000 ? 'right' : 'center'); }
+// heights for the tossed flips, read from a table of θ/π
+const UT = []; for (let t = 10; t <= TOP + 2; t += 2) UT.push(theta(t) / PI); const TTAB = u => { let a = 0, b = UT.length - 1; while (b - a > 1){ const m = (a + b) >> 1; UT[m] <= u ? a = m : b = m; } return 10 + 2 * (a + (u - UT[a]) / (UT[b] - UT[a])); };
+function osay(){ const t = od.t, o = owed(t), p = paid(t), d = p - o, a = od.toss[od.toss.length - 1], e = a ? lost(a, theta(t) / PI) : 0, w = x => Math.abs(x) < .05 ? 'level with it' : `${Math.abs(x).toFixed(1)} ${x < 0 ? 'behind' : 'ahead'}`; $('o-tv').textContent = t.toFixed(1); $('o-go').textContent = od.run ? 'Hold' : 'Climb'; $('os').textContent = have <= NT ? 'Counting the flips up to 1000…' : od.slow && t > 280.8 && t < 282.46 ? `Height ${t.toFixed(1)}. The rod is making its half turn, and the bead has not come through the middle.` : od.slow && t >= 282.46 && p < 128 ? `Height ${t.toFixed(1)}. A new half turn has begun. This one will have to bring two.` : od.slow && t >= 282.46 ? `Height ${t.toFixed(1)}. Two in one half turn. ${p} flips, and the debt is paid.` : `Height ${t.toFixed(1)}. By the rod there should be ${o.toFixed(1)} flips, and the coin has made ${p}. It is ${w(d)}. The tossed coin is ${w(e)}. Up to 1000, this coin is never more than ${od.worst.toFixed(1)} out.`; $('os').dataset.d = d; }
+const Oo = (q = true) => { $('o-t').value = od.t; o1(); o2(); o3(); if (q) osay(); }; $('o-t').oninput = () => { od.t = +$('o-t').value; od.run = false; od.slow = 0; Oo(); }; $('o-go').onclick = () => { od.run = !od.run; od.slow = 0; if (still){ od.run = false; od.t = Math.min(1000, od.t + .5); } Oo(); }; $('o-s').onclick = () => { od.t = still ? 282.4 : 279.6; od.slow = 284.3; od.run = !still; Oo(); }; $('o-c').onclick = () => { newToss(); Oo(); }; newToss(); od.worst = 0;
+// ---------- four: the pretended coin. The factor (t − a)(t − b) of two flips becomes (t − c)² − h² while they come together, and (t − c)² + δ² when they have left the line; its mirror below goes with it ----------
+const pd = {i: 17, v: -100, auto: !still, w: 0}, PS = () => { const a = FL[pd.i], b = FL[pd.i + 1], c = (a + b) / 2, s = pd.v / 100; return {a, b, c, k: s <= 0 ? -(((b - a) / 2 * s) ** 2) : (.45 * s) ** 2, h: s < 0 ? -(b - a) / 2 * s : 0, d: s > 0 ? .45 * s : 0}; };
+function fake(t, q){ if (pd.v === -100) return zv(t); if (Math.abs(t - q.a) < 1e-4 || Math.abs(t - q.b) < 1e-4) t += 2e-4; return Z(t) * ((t - q.c) ** 2 + q.k) / ((t - q.a) * (t - q.b)) * ((t + q.c) ** 2 + q.k) / ((t + q.a) * (t + q.b)); }
+function p1(){ const [g, w, h] = fit('p1', .46, 430, 460), q = PS(), a = q.c - 8, b = q.c + 8, x0 = 40, X = t => x0 + (t - a) * (w - x0 - 8) / 16, clipd = (y, k, f) => { g.save(); g.beginPath(); g.rect(x0, y, w - x0 - 8, k); g.clip(); f(); g.restore(); }, off = [...FL.keys()].filter(i => FL[i] > a && FL[i] < b && i !== pd.i && i !== pd.i + 1);
+  const s0 = 20, s1 = 104, S = x => s1 - x * (s1 - s0); word(g, 'The strip and its zeros', x0, 13, '--ink', 'left', 13); for (const [x, l] of [[0, '0'], [.5, '½'], [1, '1']]){ if (x === .5) g.setLineDash([5, 5]); line(g, x0, S(x), w - 8, S(x), x === .5 ? '--muted' : '--line', 1.3); g.setLineDash([]); word(g, l, x0 - 8, S(x) + 4, '--muted', 'right', 12); } off.forEach(i => disc(g, X(FL[i]), S(.5), 5, '--ink')); const Q = pd.v > 0 ? [[q.c, .5 + q.d], [q.c, .5 - q.d]] : [[q.c - q.h, .5], [q.c + q.h, .5]]; Q.forEach(([t, x]) => disc(g, X(t), S(x), 7, pd.v === 0 ? '--s3' : pd.v > 0 ? '--s2' : '--s1'));
+  const k0 = 130, k1 = 282, Y = v => (k0 + k1) / 2 - v * (k1 - k0) / 2 / 6.5; word(g, 'The coin', x0, 125, '--ink', 'left', 13); line(g, x0, Y(0), w - 8, Y(0), '--muted'); clipd(k0, k1 - k0, () => curve(g, t => fake(t, q), X, Y, a, b, Y(0))); if (pd.v > -100) clipd(k0, k1 - k0, () => { g.strokeStyle = css('--ink'); g.globalAlpha = .35; g.setLineDash([4, 5]); g.lineWidth = 1.3; g.beginPath(); for (let x = x0; x < w - 8; x += 2) g.lineTo(x, Y(zv(a + (x - x0) * 16 / (w - x0 - 8)))); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; });
+  const r0 = 316, r1 = h - 22, n0 = paid(a), ev = off.map(i => [FL[i], 1, 1]); if (pd.v < 0) ev.push([q.c - q.h, 1, 1], [q.c + q.h, 1, 1]); else if (pd.v === 0) ev.push([q.c, 1, 0]); else ev.push([q.c, 2, 0]); ev.sort((x, y) => x[0] - y[0]); const nn = ev.reduce((s, e) => s + e[1], 0), R = n => r1 - (n + .4) * (r1 - r0) / (nn + .8); g.font = '13px ' + css('--sans'); word(g, w < 460 ? 'Zeros (grey) and flips (blue)' : 'How many zeros in the strip (grey), how many flips (blue)', x0, 302, '--ink'); word(g, n0, x0 - 8, R(0) + 4, '--muted', 'right', 12); const stair = (j, c, lw) => { let n = 0; g.strokeStyle = css(c); g.lineWidth = lw; g.beginPath(); g.moveTo(X(a), R(0)); ev.forEach(e => { g.lineTo(X(e[0]), R(n)); n += e[j]; g.lineTo(X(e[0]), R(n)); }); g.lineTo(X(b), R(n)); g.stroke(); return n; }; if (pd.v >= 0){ let m = 0, f = 0; g.fillStyle = css(pd.v ? '--s2' : '--s3'); g.globalAlpha = .22; ev.forEach((e, i) => { m += e[1]; f += e[2]; const x = X(e[0]), x2 = X(i + 1 < ev.length ? ev[i + 1][0] : b); if (m > f) g.fillRect(x, R(m), x2 - x, R(f) - R(m)); }); g.globalAlpha = 1; } const no = stair(1, '--muted', 7), nf = stair(2, '--s1', 3); word(g, n0 + no, X(b) - 4, R(no) - 7, '--muted', 'right', 12); if (nf !== no) word(g, n0 + nf, X(b) - 4, R(nf) + 16, '--s1', 'right', 12); for (let t = Math.ceil(a / 5) * 5; t < b; t += 5) word(g, t, X(t), h - 5, '--muted', 'center', 12); $('p1').dataset.n = [n0 + no, n0 + nf].join(); pd.q = q; pd.no = n0 + no; pd.nf = n0 + nf; }
+function psay(){ const q = pd.q; $('ps').textContent = pd.v === -100 ? `The coin as it is, with flip ${pd.i + 1} at ${q.a.toFixed(2)} and flip ${pd.i + 2} at ${q.b.toFixed(2)}. Every zero is a flip.` : pd.v < 0 ? `The two are ${(2 * q.h).toFixed(2)} apart. Every zero is still a flip.` : pd.v === 0 ? 'Just touching. Here is a zero on the line, so one is owed and one is paid. But it is not a flip: heads before and heads after, or tails and tails.' : `The two zeros stand at ${(.5 - q.d).toFixed(3)} and ${(.5 + q.d).toFixed(3)}, both at the height ${q.c.toFixed(2)}. At the right end there are ${pd.no} zeros in the strip, and the coin has turned over ${pd.nf} times. It is two short.`; }
+const Pp = () => { $('p-v').value = pd.v; p1(); psay(); }; $('p-v').oninput = () => { pd.auto = false; pd.v = +$('p-v').value; if (Math.abs(pd.v) < 3) pd.v = 0; Pp(); }; $('p-t').onclick = () => { pd.auto = false; pd.v = 0; Pp(); }; $('p-0').onclick = () => { pd.auto = false; pd.v = -100; Pp(); }; $('p-n').onclick = () => { pd.i = 4 + (pd.i + 7) % 90; Pp(); };
+// ---------- the clock ----------
+const all = () => { drawG(); C(); Hh(); Oo(); Pp(); }, rest = () => { make(Math.min(NT, have + 900)); if (have <= NT) return setTimeout(rest, 0); FL.forEach((t, i) => { if (t > 10) od.worst = Math.max(od.worst, Math.abs(i + 1 - owed(t)), Math.abs(i - owed(t))); }); document.body.dataset.flips = FL.length; window.COIN = {FL, zv, Z, theta, chance, od, hd, pd, ck, gm}; Oo(); }; deal(); all(); rest();
+const S = Object.fromEntries(['g0', 'c1', 'c2', 'h1', 'h2', 'o1', 'o2', 'o3', 'p1'].map(i => [i, SEEN(i)])); let last = 0, s1 = 0, s2 = 0, s3 = 0;
+const tick = now => { const d = Math.min(.05, (now - last) / 1000); last = now;
+  if (S.g0.on && gm.grow < 1){ gm.grow = Math.min(1, gm.grow + d / 2.2); drawG(); }
+  if ((S.c1.on || S.c2.on) && ck.run){ const v = Math.abs(zv(ck.t)); if (ck.goal !== null){ ck.t = Math.min(ck.goal, ck.t + d * Math.max(.5, Math.min(5, 1.5 * (ck.goal - ck.t) + .4))); if (ck.t >= ck.goal){ ck.t = ck.goal; ck.run = false; ck.goal = null; C(); } } else { ck.t += 1.5 * d; if (ck.t > 260) ck.t = 0; } $('c-t').value = ck.t; c1(); c2(); c3(); if (now - s1 > 250){ s1 = now; csay(); } if (!ck.run) csay(); }
+  if ((S.h1.on || S.h2.on) && hd.run){ hd.t += (hd.slow ? .45 : .8) * d; if (hd.slow && hd.t > hd.slow){ hd.run = false; hd.slow = 0; } if (hd.t > 640) hd.t = 7; const n = HN(hd.t) !== hd.N; Hh(n || now - s2 > 350 || !hd.run); if (now - s2 > 350) s2 = now; }
+  if ((S.o1.on || S.o2.on || S.o3.on) && od.run){ od.t += (od.slow ? .5 : 1.3) * d; if (od.slow && od.t > od.slow) od.run = false; if (od.t > 1000) od.t = 10; $('o-t').value = od.t; o1(); o2(); o3(); if (now - s3 > 300 || !od.run){ s3 = now; osay(); } }
+  if (S.p1.on && pd.auto){ pd.w += d; const u = pd.w; pd.v = Math.round(u < 1.2 ? -100 : u < 4.2 ? -100 + 100 * (u - 1.2) / 3 : u < 5.8 ? 0 : u < 8.3 ? 75 * (u - 5.8) / 2.5 : 75); if (u > 8.3) pd.auto = false; Pp(); }
+  requestAnimationFrame(tick); }; if (!still) requestAnimationFrame(tick);
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(all, 120); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', all);
+})();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

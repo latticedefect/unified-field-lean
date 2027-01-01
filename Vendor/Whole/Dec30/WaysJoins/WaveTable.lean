@@ -6,7 +6,7 @@ import Vendor.Whole.Dec30.WaysJoins.SecondRegge
 Tom, 2026-12-31: "Prove a long wave loads the lattice by its energy, as light does; position conditions later".
 
 * `rest`, `sum_rest`: the three triangles with an edge. `pr`, `sum_pairs`: the ten edges of a simplex.
-* **`both_table`**: what two edges of a simplex, `x` and `y`, give together to the second order of Regge's equation of the edge `e`, over both directions of each and both orders: `384 bothT e x y`, 1000 whole numbers of which 577 are not 0 and none is above 18.
+* **`both_table`**: what two edges of a simplex, `x` and `y`, give together to the second order of Regge's equation of the edge `e`, over both directions of each and both orders: `384 bothT e x y`, 1000 whole numbers of which 577 are not 0 and none is above 18. **`both_symm`**: they do not depend on the order of the three edges.
 
 Fourth of the seven files of `LongWaveLoad.lean`.
 -/
@@ -166,6 +166,11 @@ def bothT (e x y : Fin 10) : ℤ := ((bothL.getD e.val []).getD x.val []).getD y
 /-- **The table**: 1000 whole numbers, 577 of them not 0 and none above 18. -/
 theorem both_table (e x y : Fin 10) : bothZ e x y = 384 * bothT e x y := by
   have t : ((List.finRange 10).all fun e => (List.finRange 10).all fun x => (List.finRange 10).all fun y => decide (bothZ e x y = 384 * bothT e x y)) = true := by decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1 t e (List.mem_finRange e)) x (List.mem_finRange x)) y (List.mem_finRange y))
+
+/-- **The table is the same for its three edges in any order.** It is one third derivative of Regge's action. -/
+theorem both_symm (e x y : Fin 10) : bothT e x y = bothT x e y ∧ bothT e x y = bothT e y x := by
+  have t : ((List.finRange 10).all fun e => (List.finRange 10).all fun x => (List.finRange 10).all fun y => decide (bothT e x y = bothT x e y ∧ bothT e x y = bothT e y x)) = true := by decide +kernel
   exact of_decide_eq_true (List.all_eq_true.1 (List.all_eq_true.1 (List.all_eq_true.1 t e (List.mem_finRange e)) x (List.mem_finRange x)) y (List.mem_finRange y))
 
 end RH.WaysJoins

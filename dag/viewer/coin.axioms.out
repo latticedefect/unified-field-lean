@@ -1,0 +1,29 @@
+-- module Theorems/Thm_RH_Counting_C_zeta_critical_polar.lean e5859110983d5564
+-- module Theorems/Thm_RH_Counting_D_even_off_line.lean 286898e2ce558f77
+-- module Theorems/Thm_RH_Hardy_hardy_zeta.lean cf798f0c6740618d
+-- module Theorems/Thm_RH_LineCount_N_eq_rectIntegral.lean 9eace5413d55d5f4
+-- module Vendor/P2M/Theorems/Thm_Zeta23_RvM_rvM_main.lean 1160ef565cae4209
+-- module Vendor/Whole/Dec25/TwinObjects/Renamings.lean 0b3f0fc62d7ff3e8
+-- module Vendor/Whole/Dec25/ZetaDirac/SimpleZeros.lean 7da04c74fac511f0
+-- module Vendor/Whole/Nov19/CoinDoor.lean 0ece00a155c0ff9a
+-- module Vendor/Whole/Nov20/CoinLatch/CoinLatch.lean e20d789dded79ddc
+-- module Vendor/Whole/Nov20/CoinLatch/CoinPays.lean 6218c6b62800f475
+'RH.CoinDoor.coin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinDoor.coin_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinDoor.owed_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinDoor.owed_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinDoor.rh_iff_coin_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinDoor.riemannHypothesis_of_flips_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinPays.coin_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinPays.ramanujanAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CoinLatch.coin_pays_iff_ramanujanAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.coin_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.coin_eq_hardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hardy.hardy_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Counting.C.zeta_critical_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LineCount.N_eq_rectIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta23.RvM.rvM_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Counting.D.even_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ZetaDirac.third_chainFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ZetaDirac.simple_iff_no_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 24298 MB, largest Lean process 7515 MB, 12 s compiling, done

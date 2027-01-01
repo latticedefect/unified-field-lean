@@ -621,3 +621,5 @@ import Vendor.Whole.Dec30.WaysJoins.LongWaveLoad
 #print axioms RH.WaysJoins.even_work
 #print axioms RH.WaysJoins.mean_ground
 #print axioms RH.WaysJoins.weighs_something
+#print axioms RH.WaysJoins.both_symm
+#print axioms RH.WaysJoins.reggeTwo_ofReal

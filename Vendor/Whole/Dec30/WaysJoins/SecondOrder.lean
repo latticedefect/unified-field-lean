@@ -249,7 +249,7 @@ theorem normals_jet (h0 : ∀ i, ψ i i = 0) (hs : ∀ i j, ψ i j = ψ j i) (k0
 
 /-! ## 3. The angles -/
 
-/-- The first change of minus the cosine's sign: of `cos` of the angle opposite to the edge from `m` to `n`. -/
+/-- The first change of the cosine of the angle opposite to the edge from `m` to `n`. -/
 def cosOne (ψ : Fin 5 → Fin 5 → ℝ) (m n : Fin 5) : ℝ := -(normRate ψ m n - (normZ m n : ℝ) / 4 * (normRate ψ m m + normRate ψ n n))
 
 /-- Its second change. -/

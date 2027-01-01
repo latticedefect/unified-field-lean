@@ -11,6 +11,7 @@ import Vendor.Whole.Dec31.ThesisCh5.FrameworkPorts
 import Vendor.Whole.Dec31.ThesisCh5.GoldenSurface
 import Vendor.Whole.Dec31.ThesisCh5.BowenLanford
 import Vendor.Whole.Dec31.ThesisCh5.DiracTriple
+import Vendor.Whole.Dec31.ThesisCh5.Quick
 import Vendor.Whole.Dec31.ThesisCh5.SmallEigenvalue
 
 /-! Axioms of chapter 5's main theorems (expected: `propext`, `Classical.choice`, `Quot.sound` only). -/
@@ -161,6 +162,25 @@ import Vendor.Whole.Dec31.ThesisCh5.SmallEigenvalue
 #print axioms RH.ThesisCh5.DiracTriple.repSource_lift
 #print axioms RH.ThesisCh5.DiracTriple.frobenius_lift
 
+-- Quick
+#print axioms RH.ThesisCh5.Quick.supersingular_count
+#print axioms RH.ThesisCh5.Quick.hss_167
+#print axioms RH.ThesisCh5.Quick.hss_mod_twelve
+#print axioms RH.ThesisCh5.Quick.prime_of_hss
+#print axioms RH.ThesisCh5.Quick.census
+#print axioms RH.ThesisCh5.Quick.golden_norms
+#print axioms RH.ThesisCh5.Quick.voronoi_genus
+#print axioms RH.ThesisCh5.Quick.braid_psl
+#print axioms RH.ThesisCh5.Quick.stab_complex_linear
+#print axioms RH.ThesisCh5.Quick.fano_b
+#print axioms RH.ThesisCh5.Quick.colour_split
+#print axioms RH.ThesisCh5.Quick.e6_count
+#print axioms RH.ThesisCh5.Quick.rest_count
+#print axioms RH.ThesisCh5.Quick.multigraph
+#print axioms RH.ThesisCh5.Quick.gaussian_gram_det
+#print axioms RH.ThesisCh5.Quick.gaussian_minimal
+#print axioms RH.ThesisCh5.Quick.geodesic_selection
+#print axioms RH.ThesisCh5.Quick.no_golden_geodesic
 
 -- SmallEigenvalue
 #print axioms RH.ThesisCh5.SmallEigenvalue.small_root

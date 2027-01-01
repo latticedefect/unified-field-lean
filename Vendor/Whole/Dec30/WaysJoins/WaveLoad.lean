@@ -5,7 +5,7 @@ import Vendor.Whole.Dec30.WaysJoins.WaveForm
 
 Tom, 2026-12-31: "Prove a long wave loads the lattice by its energy, as light does; position conditions later".
 
-* `einForm`: Einstein's quadratic form of two waves on flat space; **`waveStress`**: its stress; **`waveStress_null`**: `½ (h₁·h₂) k_a k_b` for a null wave, transverse and traceless.
+* `einForm`: Einstein's quadratic form of two waves on flat space, minus what the pair gives to `√g R` at second order; **`waveStress`**: its stress (the symmetric part; only sums with a symmetric `H` are used); **`waveStress_null`**: `½ (h₁·h₂) k_a k_b` for a null wave, transverse and traceless.
 * **`simplices_stress`**: a sum over the 24 simplices of a site, over every edge and every two edges of each, with the whole numbers of `bothT`, is `−2304 Σ H_ab τ_ab`. It holds for all symmetric tables `H`, `h₁`, `h₂` and all `κ`, over any field of characteristic 0; the orders 0 and 1 in `κ` vanish.
 
 Sixth of the seven files of `LongWaveLoad.lean`; the statement for the lattice, and what it teaches, is there.

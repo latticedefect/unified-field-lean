@@ -39,7 +39,7 @@ def main():
 
 
 BODY = r'''
-<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px}
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .doors{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px} .lead{font-size:21px;line-height:1.55;max-width:820px;margin:0 0 18px} .step{color:var(--muted);font-size:14px;letter-spacing:.04em;margin:0 0 4px}
 .eqn{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(26px,5vw,46px);text-align:center;margin:26px 0} .eqn b{font-style:normal;font-weight:400}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px} @media (max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:420px){.four{gap:8px} .four .cap{font-size:11.5px}} .four canvas{width:100%;height:auto;display:block}
 .dialbar{position:sticky;top:44px;z-index:3;background:var(--bg,var(--panel));padding:10px 0;margin:0 0 6px} .dialbar input[type=range]{width:min(560px,52vw)!important;max-width:none!important} .stage,.say{margin-bottom:18px} .verd{font-size:17px;min-height:3.2em;margin:10px 0 18px;max-width:820px}
@@ -79,6 +79,7 @@ BODY = r'''
     <div class="chart"><h4>Its fifteen λ’s, on the dial</h4><div class="cap">The line stands at 1</div><canvas id="ng" width="520" height="300" role="img" aria-label="fifteen values on the dial, fourteen of them inside"></canvas><p class="say" id="nx"></p></div></div>
   <p class="big">It all goes grey. Whatever you started with is forgotten, and how fast is a matter of its notes. A net like this has as many notes as it has curves, and each note has its own <span class="mono">λ</span>. One is past the line: the note in which everybody does the same. It never fades. The project calls it light. The other fourteen are all inside, and every step shrinks them.</p>
   <p class="big">Try the other sizes of road. It is always one outside and fourteen inside. There is such a net for every prime, and it is true of them all, for every size of road ({{every_level_root}}). It means that no net is slow, however large ({{photon_first_every_level}}).</p>
+  <p class="big doors">Further in: <a href="twocounts.html">How can you count a walk without walking it?</a> · <a href="timearrow.html">Why does time only go one way?</a> · <a href="jl167.html">Fifteen curves, fourteen waves</a></p>
 </section>
 
 <section id="zeta-s">
@@ -90,6 +91,7 @@ BODY = r'''
   <div class="stage even"><div class="chart"><h4>The zeros</h4><div class="cap">The first twenty-four, and the line at one half</div><canvas id="z1" width="520" height="440" role="img" aria-label="zeros on the line one half, one of them moved"></canvas></div>
     <div class="chart"><h4>How loud each note still is</h4><div class="cap">As time goes by, from left to right</div><canvas id="z2" width="640" height="440" role="img" aria-label="loudness of each note against time"></canvas><p class="say" id="zs"></p></div></div>
   <p class="big">If Riemann was right, the bell has no favourite. Every note dies at one rate, and that is exactly what his guess says ({{surface_rh_iff_vertical}}). He was right. It was proved in 2026, by others and more than once, and those proofs run here ({{riemann_hypothesis}}). The slider lets you move a zero. Nature does not.</p>
+  <p class="big doors">Further in: <a href="coin.html">Does nature flip coins?</a> · <a href="surfacewave.html">The bell itself</a> · <a href="shortsteps.html">Every zero from one short step</a></p>
 </section>
 
 <section id="uni-s">
@@ -102,6 +104,7 @@ BODY = r'''
     <div class="chart"><h4>The same universe, as a ring</h4><div class="cap">At each place, the sheet with its shape</div><canvas id="ur" width="480" height="480" role="img" aria-label="a ring of small parallelograms"></canvas><p class="say" id="us"></p></div></div>
   <p class="big">Here is the best of it. Do not put in Einstein’s equations. Put in only a quantum string of beads, each on the table, each tied to the next. Let Planck’s constant go to nothing, with more and more beads. Then the string follows universes that solve Einstein’s equations for empty space, every one of this kind, and if it has no energy to spare and no push to one side, it follows nothing else ({{rootIIVacuum}}, {{rootIIVacuumUnfolded}}).</p>
   <p class="big">And if you do not ask for that? Then it follows universes with light in them ({{rootII_light}}). The light carries the push that the waves of space do not.</p>
+  <p class="big doors">Further in: <a href="einsteinlaw.html">Could gravity have been different?</a> · <a href="roundspace.html">What does a closed universe sound like?</a> · <a href="tunnel.html">How do you get through a wall?</a> · <a href="universelight.html">The light a universe needs</a></p>
 </section>
 
 <section id="mat-s">
@@ -121,6 +124,7 @@ BODY = r'''
   </div>
   <p class="big">One number to take away. The strength of light is measured as one part in 137.035999. From the table of this net comes 137.035999083999997850… ({{alpha_from_network}}). Every step from the table to that number is proved. Why its parts stand where they do is not known yet.</p>
   <p class="big">Be clear about what is what. The mathematics on those nine pages is checked. That nature is built like this is the thesis’s claim, and no proof can settle that. Only measurements can.</p>
+  <p class="big doors">Further in: <a href="thirds.html">Why do quarks have a third of a charge?</a> · <a href="quarks.html">The quarks</a></p>
 </section>
 
 <section id="gap-s">
