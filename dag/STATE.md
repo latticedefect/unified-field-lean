@@ -29,6 +29,7 @@ the generalized one for Dirichlet characters, the rank part of Birch and Swinner
 | the Weil conjectures, every dimension | **proved** by AxiomMath, compiled here (12-28); not imported by `Vendor.lean`, because two names clash | `RH.WeilDischarge.weilConjectures`; from it the Riemann hypothesis and Lang–Weil for every smooth proper geometrically irreducible variety over a finite field, `RH.WeilRH.riemannHypothesis`, `langWeil` (12-29) |
 | Ramanujan's bound at every prime level, weight two; Serre's law for the supersingular networks | **proved** | `RH.FltInputs.ramanujan_every_level`, `RH.PastExtremal.EntryMult.serreMoments_supersingular` |
 | two-point Chowla over `𝔽_q[t]`, every degree `n ≥ 2`, every shift: `|Σ μ(f) μ(f + h)| ≤ 32n(⌊√q⌋+1)q^{n−1} + 24n²q^{n−1}` for odd `q ≥ 256n²` (the twin parity input on the function-field side; over `ℤ`, `TwinParityZ` stays open) | **proved** (2027-01-01, join 817), no hypothesis | `RH.ChowlaAll.chowla_two_point`, `chowla_two_point_limit` |
+| bounded gaps between primes: past every `n₀`, primes `p < q ≤ p + 246` (Maynard's 600 too); Bombieri–Vinogradov at every `θ < ½` | **proved** (2027-01-01, join 834): BV from the tree's GRH, the gap from AxiomMath's accepted Lean (named `AxiomGap246`) | `RH.BoundedGaps.prime_gap_le_246`, `bombieriVinogradov` |
 
 **What follows from them**
 

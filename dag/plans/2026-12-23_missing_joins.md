@@ -20166,3 +20166,27 @@ From OpenAI's IX Example 12.5 and their `DeligneDrinfeld.lean`. `Jan01/SmallOpen
 
 **Proved.** The commutant of the 4×4 shift is `span{1, J, J², J³}`, of dimension 4; of two strings of length 2, dimension 8; so the conductor rises from 8 to 12 (`comm_J_eq_span`, `finrank_comm_N`, `conductor_rise`). `(1 − x² − x³) Σ d_n xⁿ = 1` for Zagier's `d_n` (`dz_series`); words in odd generators of weight `≥ 3` are counted by `(1 − x²)/(1 − x² − x³)` (`words_series`); the `E_n` tail is `−(1 − x² − x³)` (`En_tail`, from `RH.LehmerMahler.En_mul`), whose reciprocal `x³ − x − 1` is the plastic number's cubic: a comparison, not a theorem. `DeligneDrinfeldStatement`, named word for word (solution `OAI.Algebra.Drinfeld.Completion`, 565 lines, no `sorry`, not built here); it makes the free Lie algebras over ℚ discrete. **Not here.** Zagier's conjecture.
 
+## 834. Bounded gaps between primes: infinitely many pairs at most 246 apart, Bombieri–Vinogradov from the tree's GRH, 2027-01-01
+
+Tom, 2027-01-01: "solve twin primes", "go find it because we have the peices now", "Build it".
+
+**Lean.** `Vendor/Whole/Jan01/BoundedGaps/` (`RH.BoundedGaps`, four files), standard axioms, no `sorry`.
+
+**Used by name.** `RH.PrimesInAP.psiAP_bound_uniform` (primes in progressions with square-root error, one constant for every modulus, from the
+tree's GRH, Dec26), `RH.PrimesInAP.sumW_not_prime_le`; AxiomMath's PrimeGapsLib (github.com/AxiomMath/PrimeGapsLib, accepted Lean, standard
+axioms): `BombieriVinogradov` and `primeCountingZMod` copied word for word, `bombieriVinogradov_implies_prime_gap_le_246` and `_600` as the named
+statements `AxiomGap246`, `AxiomGap600`. Their library takes Bombieri–Vinogradov as its one hypothesis and does not prove it.
+
+**The argument.**
+- `pi_AP_bound`: `|π(x; Q, a) − π(x)/φ(Q)| ≤ C (1 + log(Q+1))² √x log² x` for every modulus, unit and `x ≥ 3`: `ψ` at `Q` and at `Q = 1` (von Koch),
+  less the prime powers, then summation by parts against `1/log n`.
+- `bombieriVinogradov`: AxiomMath's `BombieriVinogradov`, every `θ < ½`, every `A ≥ 1`: the sum over `q ≤ x^θ` is at most
+  `x^θ · 9C √x log⁴ x ≤ c x / log^A x`.
+- **`prime_gap_le_246`**: past every `n₀` there are primes `p < q ≤ p + 246`; **`prime_gap_le_600`** (Maynard); `infinite_prime_gap_le_246`.
+
+**What it teaches.** The level-½ input of the sieve was already a theorem here under another name: GRH for every Dirichlet `L` gives
+square-root error in every progression at once, and summed over the moduli up to `x^θ` that is Bombieri–Vinogradov with room to spare.
+Maynard–Tao's sieve turns level ½ into two primes among 50 admissible shifts, diameter 246. What stands between 246 and 2 is the parity input
+`TwinParityZ` (join 527): no level of distribution reaches 2.
+
+**Not here.** `TwinPrimeStatement`; PrimeGapsLib compiled on our pin (their toolchain v4.33.0-rc1, Mathlib 288f16d, a PNT+ fork).

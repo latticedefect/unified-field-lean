@@ -557,13 +557,13 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @primes: Prime number theorem with square-root error; von Koch; Linnik; Mertens; Mills
 - plain: how evenly the primes are spread, as evenly as they can be
-- names: `psiAP_bound_uniform` `psiBoundK_all` `least_prime_AP` `mertens_product` `mertensSqrt` `mills_exists` `von Koch|VonKoch` `Chebyshev` `Lindelöf` `inv_zeta_good_heights` `primes in arithmetic progression`
+- names: `psiAP_bound_uniform` `bombieriVinogradov` `Bombieri.Vinogradov|level of distribution` `psiBoundK_all` `least_prime_AP` `mertens_product` `mertensSqrt` `mills_exists` `von Koch|VonKoch` `Chebyshev` `Lindelöf` `inv_zeta_good_heights` `primes in arithmetic progression`
 - where: Dec26/PrimesInAP, Dec26/NFExplicit, Dec24/PrimeErrors, Dec12/VonKoch, Dec29/FormalConjectures, Dec28/DensityFabric
 
 ### @twins: Twin prime conjecture; Chowla's conjecture; parity problem; Selberg integral
 - plain: pairs of primes, and the sign that hides them
-- names: `chowla_quadratic` `chowla_two_point` `Carmon.Rudnick` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
-- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll
+- names: `chowla_quadratic` `chowla_two_point` `Carmon.Rudnick` `prime_gap_le_246` `bombieriVinogradov` `Bombieri.Vinogradov|bounded gaps|Maynard` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
+- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop, Jan01/ChowlaAll, Jan01/BoundedGaps
 
 ### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
 - plain: the whole-number shadows of zeta: 691, 3617, 1/240

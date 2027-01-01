@@ -17137,3 +17137,4 @@ import Vendor.Whole.Jan01.ExceptionalSplits.AffineQ8
 import Vendor.Whole.Jan01.SmallOpen.Commutant
 import Vendor.Whole.Jan01.SmallOpen.OddWords
 import Vendor.Whole.Jan01.SmallOpen.DeligneDrinfeld
+import Vendor.Whole.Jan01.BoundedGaps.Gaps

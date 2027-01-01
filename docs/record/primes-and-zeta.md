@@ -497,6 +497,11 @@ product of the local signs at the nodes (`twin_parity_nodes`). The sign of `L(E_
 over `t` unless the curve `y² = D₀(t) D_h(t)` degenerates; it degenerates only on the zeros of one nonzero polynomial of degree `≤ 24 n²`
 (`Phi_ne_zero`, by transcendence degree; `bad_card_le`, by Schwartz–Zippel). Degree 2 was `chowla_quadratic`.
 
+**Bounded gaps between primes** (join 834, `RH.BoundedGaps`, `Vendor/Whole/Jan01/BoundedGaps/`). Past every `n₀` there are primes `p < q ≤ p + 246`
+(`prime_gap_le_246`; Maynard's 600, `prime_gap_le_600`). Bombieri–Vinogradov at every level `θ < ½` with every log-power saving is proved from the tree's
+primes in progressions (`bombieriVinogradov`, from `pi_AP_bound` and `RH.PrimesInAP.psiAP_bound_uniform`), in AxiomMath's words; their accepted
+PrimeGapsLib turns it into the gap (named statements `AxiomGap246`, `AxiomGap600`).
+
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).
 
