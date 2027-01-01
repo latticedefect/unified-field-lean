@@ -64,3 +64,20 @@ Marks: **[have]** ours says it, or more · **[join]** both halves exist, the joi
 ## Order
 
 1 and 2 are done. 4 and 10 are repeats of files we have. 3 and 5 as they are wanted. 7, 8, 9, 11 only if something here comes to need them.
+
+## C3. From the files read on 2027-01-01 (Tom: "I feel there is more to explore in the cascade repo")
+
+Read: the newer `Musings.md` and the docstrings of about 60 Lean files that no list named; statements and headlines, not every proof. His last two commits change the guides only.
+
+28. **[done 2027-01-01, `RH.EightReflection`, join 791: his mirror is a root of our E₈ on three colours and time; the two fours are two counts] Why eight, and why two routes give four.** Theirs: `Reflection/Return.closed_iff`, `first_order`: the mirror of the average keeps the half-spin lattice only at width 8, and 8 = (3 + 1)·2. He asks why this agrees with "only in four". Ours: `RH.ColourTime.eight`: three colours and time, each with a sign; `only_four_all`, `across_iff`. Folder `Jan01/EightReflection/`.
+29. **[done 2027-01-01, `RH.ClosedSums`, join 796] What a closed universe cannot hold.** Theirs: `Waves.feedback`, `Feedback`, `MassivePair`. Ours: `total_flux_zero`, `rootIIVacuumUnfolded`, `SliceGaussLaw`, `no_net_flux`. Folder `Jan01/ClosedSums/`.
+30. **[done 2027-01-01, `RH.ClosedSums.reads_weyl`, `same_hole`, join 796] The mass is in the ten numbers Ricci does not see.** Theirs: `MassReading.static`, `Horizons.horizon_reading`. Ours: `vacuum_ten`, `hands_curvature`, `hand_values`. Same folder.
+31. **[agent, 2027-01-01, folder `Jan01/FromSymmetry/`] Einstein's equation from naturality alone.** Theirs: `Physics/Cartan/` (7 files): a response that commutes with restriction to fewer directions is a polynomial, and Lorentz symmetry then leaves Einstein's equation and zero torsion. Ours, `only_four_all`, starts from responses that are already forms; his start is wider.
+32. **[agent, 2027-01-01, folder `Jan01/FrictionJoin/`] Friction from exchange.** Theirs: `Transport.slow_branch`, `kinetic_limit`, `ResolvedTransport.taylor_green`: two streams that exchange quanta give a slow mode with a viscosity. Ours: the vortex files, `Collisions.lean`.
+33. **[agent, 2027-01-01, folder `Jan01/OneConstant/`] Two stress laws with one constant between them, and the trace that fixes it.** `FixedLambda`, `Backreaction`. Ours: `schur`, `einstein_from_light`.
+34. **[agent, 2027-01-01, folder `Jan01/OneConstant/`] His open questions that our theorems may answer**: a quantum state of geometry (Root I, Root II); what one observer can recover (`one_observer`); which entropy goes with the vacuum's temperature (`entropy_forced`, `area_is_shannon`).
+35. **[done 2027-01-01, `RH.CascadeScout`, join 795] Scout**: every file of his that no list named, read whole against our tree. Folder `Jan01/CascadeScout/`.
+
+### What the scout found, real and missing (2027-01-01; statements checked in `Jan01/CascadeScout/NOTES.md`)
+36. **[agent, folder `Jan01/FourColours/`] The four colours of E₈ are family, colour, left and right**: electric charge is the colour digit over three (`e8_glue` with `gen16`; `3Q ≡` colour digit, checked on the 240 roots). With it: breaking E₆ to SO(10) frees the numbers of the one coupling (16 in place of 1) and not its shape.
+37. **[agent, folder `Jan01/SphereWaves/`] Waves on the three-sphere**: the static gauge field of `GaugeUniverse` is the connection of the two lowest waves; fourteen of the 24 ways see everything up to the quadrupole and thirteen never do; the graviton's count `ν² − 4`; the Euler factor of a prime as light in a closed universe.

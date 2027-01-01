@@ -19380,6 +19380,45 @@ of closed flip-paths, whose zeta is the pencil, which factors over the fourteen 
 **Still open.** Item 4 (the quaternion-order Brandt entry), 35 at `j = 0`, 88/90 (the Elser–Sloane matrix), 153 (the R/G/B partition is not
 stated), the rest of 169, 194, 259 (the Hochschild cycle), 260 (seminorm = operator norm), `Stab = SU(3)`, the braid kernel = centre (named).
 
+## 782. The momentum constraint across the walls: Root II with all of Einstein's vacuum equations on the lattice relabelled together, 2027-01-01
+
+`Vendor/Whole/Jan01/UnfoldedMomentum/` (11 files), `Vendor/Whole/Jan01/UnfoldedSharp/` (2 files), `RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`, standard axioms, no `sorry`, no hypothesis. Tom: "go after the momentum constraint across the walls". After join 736; the argument and the searches are in `2027-01-01_root_ii_unfolded_momentum_lean_todo.md`.
+
+**What is proved.** On `⌈ħ^(−1/49)⌉` points, as `ħ → 0`: unit states whose energy tends at every time to that of the metric's two waves and whose momentum round the circle, over every stretch of time, tends to zero (`FollowsVacuumU`) follow every Gowdy vacuum metric that no relabelling fixes as a whole (`everyVacuumU`), and only metrics that some periodic `λ` makes a solution of all of Einstein's vacuum equations (`onlyVacuumU`).
+The metrics may cross any walls and meet them in a null set of space and time (`ThinWalls`). A vacuum metric across `|z| = 1` is in both halves (`wavy_vacuum_both`).
+
+**The proof.** The momentum is the current along the steps from each point to the next (`momU`). The square of `bond_square` and `kin_ge`, in one (`square`): for any field `X`, `λ² K + μ² U + λμ P ≥ λ V(X) + μ S(X) − Q(X)/2`. New is the field: the gradient of observables of one point that no relabelling changes (`exists_coef`). Then `V` is the change of their means (`ps_law`), `S` is by parts (`step_exp`, `steps_limit`), `Q` is a mean, and all three need only that the fields are followed (`mean_limit`, for a universe in any copies of the table).
+So `liminf ∫ (λ²K + μ²U + λμP) ≥ ½ ∫∮ |λ w_t + μ w_θ|²` (`lower_full`), and with the two signs of `μ` the momentum tends to the metric's (`mom_limit`). Conversely packets start with the energy of the waves (`exists_follow_sharp`) and the first law (`first_law`, without smoothing) with the same bound for the slope alone keeps it (`squeeze_energy`).
+
+**Used by name.** `bond_square`, `kin_ge` (the square, on the table); `vacuumPair_of_flux`, `pair_smul`, `waveE_deriv`, `total_flux_zero` (classical); `hasDerivAt_ps`, `SolOn.hasDerivAt_mean`, `detect`, `onlySolutionsU` (`UnfoldedOnly`); `exists_lattice_sharp`, `comp_pkF_sub_le` (`EinsteinLimit`).
+
+**What it teaches.** The momentum is made of steps and gradients, and these turn together when all of space is relabelled. So no copy of the table has to be chosen, for the constraint or for its proof.
+
+**Not here.** Universes on a wall on more than a null set of space and time, the polarised ones among them; the momentum at each single time (the theorem is over stretches of time, which for the "only" half asks less); a fixed `ħ`.
+
+## 783. Twins of gravity's lattice, a temperature for each prime, the entropy the first law forces, Einstein's equation as a duality, 2027-01-01
+
+`Vendor/Whole/Jan01/LeadJoins/` (5 files), `RH.LeadJoins`, standard axioms, no `sorry`, no hypothesis. Tom: "put agents on the things we have to check out". The list with every item sorted is `NOTES.md` there.
+
+1. **Constant in time is not warm** (`counts_iff`): every state that is constant in time and has the thermal counts is the thermal state iff no two levels have one energy. So it is for the primon gas (`primes_counted`). On three or more points infinitely many levels of gravity's quantum lattice share their energy, at every coupling (`twins_infinite`), so it has a state that is constant in time, has the thermal counts and is not in heat balance (`gravity_not_counted`).
+2. **What collisions leave** (`primes_settled`, `primes_partition`): where meetings keep `mn = kl` the settled gas has a temperature for each prime and the partition function `∏(1 − p^(−β_p))⁻¹`; one temperature iff its activity never grows with the energy. Where meetings keep `m + n` there is one (`sums_settled`). The first is unique factorisation, read so; balance is asked, not derived.
+3. **The first law forces the entropy** (`entropy_forced`, `entropy_quarter`): on the holes that are not cold, `S = A/4 + C`, and `C = 0` if `S` scales like an area.
+4. **Einstein's equation as a duality** (`across_iff`, `planes_across`): at a point in four dimensions Ricci is a number times the metric iff going to the plane across before the curvature is the same as after.
+
+**Not here.** Which levels are twins; 4 on a metric field and its join to `hands_curvature`; the hole with `Λ` and a charge, which needs the stress of a Maxwell field on a curved metric.
+
+## 784. Universes on a wall: what the lattice follows solves Einstein's equations with no condition on the walls, and polarised universes are followed, 2027-01-01
+
+`Vendor/Whole/Jan01/OnTheWall/` (16 files), `RH.GravityLaw.OnTheWall`, standard axioms, no `sorry`, no hidden hypothesis. Tom: "put agents on the things we have to check out". After joins 693 and 736, which left these universes out. The argument on paper is `NOTES.md` there.
+
+1. **No condition on walls** (`onlySolutionsAll`, `rootIIAllWalls`): whatever unit states of bounded energy follow, periodic and of class `C²`, solves Einstein's field equations for `P` and `P'`. It is `onlySolutionsU` without `OffWalls`. On a wall the fields see the place along it, `log|z − c|`, and not the side; a wall is a geodesic, so that is enough. The motion `z ↦ e^s(z − c) + c` commutes with the reflection, so the comparison of energies works for states that change sign (`lawW`, `weak_wave`).
+2. **Polarised universes are followed** (`polarised_followed`, `polarised_both`): every Gowdy vacuum metric with `P'` constant, on a wall or not, if at no time of the interval `P` is the same all round the circle. The universe moved off the wall by `s` is again one, one energy bound serves every `s` (`fol_shift`), and `s → 0` with `ħ`. They obey `P_tt = e^(−2t) P_θθ` (`polarised_wave`).
+3. `wavy_on_wall`: a vacuum universe that lies on `Re z = 0` at all times, which `OffWalls` shut out, is followed.
+
+**What it teaches.** A wall is a mirror and also a straight line: a universe that lies on it can only move along it, and along it the fields see everything.
+
+**Not here.** In the first half: polarised universes that at some time are the same all round the circle, Kasner's among them, and those wholly on a wall with `P'` not constant. The momentum constraint and `λ` on a wall. A fixed `ħ`.
+
 ## 785. Thesis chapter 12 (September text): the time mirror on the four levels, the Krein gas, and the bounce on Turok's free boundary, 2027-01-01
 
 Chapter 12 of the September thesis (`new-physics@df9e46f0c`, `12_cosmology_gravity/chapter.md`, read whole), joined to the tree:
@@ -19461,6 +19500,19 @@ of the asymptotic is the same one condition as for characters, Conrad's, with th
 **Not here.** `SymSquarePNT` (the tree's Sato–Tate, `GLnSatoTate.Law`, copied from the accepted gln proof, would give it once joined to `E`'s Tate module);
 `CurveSubGaussian`; OpenAI's `Curve`/`HasOrder` wired to `curveC`.
 
+## 788. Squeezing a hole squeezes its information by the same factor; and what the points of space forget, 2027-01-01
+
+`Vendor/Whole/Jan01/CompressionJoin/` (`Fold`, `Squeeze`, `Points`, `Axioms`), `RH.CompressionJoin`, standard axioms, no `sorry`, no hypothesis. Tom: "the points that compression gravity, but also information compression shannon entropy".
+
+1. **The hole** (`squeeze_bounds`, `squeeze_nats`): give all the counted states of a hole (`holeCount`) the same weight. For two holes of one spin whose rapidities differ by `s` the ratio of their Shannon entropies is `e^(−s)` up to `ε`, for all large `M`, uniformly in the spin and in `s`: the code shortens as the area does. No hole of spin `J` has fewer counted states than the closed one (`closed_floor`), whose entropy tends to `2πJ` (`closed_bounds`).
+   Every map from the states of the larger hole to those of the smaller loses at least `(1 − e^(−s) − ε) A'/4`, and some map no more than `(1 − e^(−s) + ε) A'/4` (`squeeze_loses`): what is lost is, to leading order, the quarter of the area taken away.
+2. **What a map loses** (`shannon_eq_kept_add_lost`): Shannon's chain rule for any finite law; nothing is lost iff the map is injective on what occurs (`lost_eq_zero_iff`). For the uniform law what is kept is OpenAI's `info`.
+3. **The points of space** (`uniform_labels`, `gravity_labels`): `n + 1` points, each with a label from a finite group `G`, all equally likely. Folded each by itself they lose `(n + 1) log|G|`; with one label for all of space only `log|G|`; the links between neighbours carry the other `n log|G|`, and points and links give back the coupling (`coupling_read`).
+
+**What it teaches.** Gravity's compression and information's are one on the hole: the same factor on area and on code. The points of space forget in another way, by a fixed amount and not by a factor, and one common label is all they can forget for free.
+
+**Not here.** No process that squeezes a hole, nor where the lost entropy goes; the two levels behind `holeCount` are put in. The labels are finite lists, not the states of the unfolded lattice. 1 and 3 share the chain rule only.
+
 ## 789. Thesis chapter 7, last items: the Ihara determinant at 167, three corrections, the Heegner rows, `GoldenSurface.kohnen` in ℤ[φ], 2027-01-01
 
 `Vendor/Whole/Dec31/ThesisCh7/Closing.lean`, `RH.ThesisCh7.Closing`; `Vendor/Whole/Dec31/ThesisCh5/GoldenSurface.lean` (`kohnen : ℤ → Zφ`, `kohnen_table`, `kohnen_values`). Standard axioms. Tom: "do all four".
@@ -19472,6 +19524,18 @@ of the asymptotic is the same one condition as for characters, Conrad's, with th
 **Corrections.** 203: 11, −4, −6 lie outside [−2√2, 2√2] (`poles_outside`). 246: t·W(t) = −1/N at every level (`tW_every_level`). 264: the 16 of SO(10) by its weights (±½)⁵, even minus signs, is Q_L + u_R^c + e_R^c + d_R^c + L + ν_R^c = 6 + 3 + 1 + 3 + 2 + 1; the chapter's list has 12 (`sixteen`).
 
 **Not here.** That the Heegner rows' theta divisor classes are the signed Kohnen projections (receipt 359's own "remains to be shown").
+
+## 791. The mirror of the average is a root of `E₈`: it trades time for the centre of the star, on the sign `+` only; and two counts that both give four, 2027-01-01
+
+`Vendor/Whole/Jan01/EightReflection/` (`Mirror`, `FourTwice`), `RH.EightReflection`, standard axioms, no `sorry`, no hypothesis. Tom: "I feel there is more to explore in the cascade repo". The question, why two routes give four, and the map are from emad-ii/physics (`Reflection/Return.lean`); the answer is on `RH.ColourTime.eight`.
+
+1. **The mirror** `x ↦ x − (2/n)(∑ x)(1, …, 1)` keeps the whole-number lattice (one parity, sum divisible by four) exactly when `n` divides `8` (`keeps_iff`). The vector of halves has length² `n/4`, a root only at `n = 8` (`halves_root_iff`, `ones_root`), and there the mirror is the reflection in that root of `E₈` (`mirror_eq`).
+2. **Three colours and time, each with a sign.** An isometry of `E₈` over `ℤ` (`split`, `split_ip`) reads the eight numbers as four rows of two, time and the three colours: the sum of a row is its `+`, the difference its `−` (`split_frame`). There the mirror is the reflection in `½(time₊ + the three colours₊)` (`split_mirror`). It exchanges `time₊` with the centre of the star (`mirror_time`), sends each colour₊ to half of itself less time and the other two (`mirror_colour`), leaves everything of sign `−` (`mirror_minus`), and commutes with triality (`mirror_tri`). Which row is called time is a choice.
+3. **The two fours.** They are two counts: `8/2` and `2 + 2`. For `D ≥ 3` directions with `m` entries each the mirror allows `(4, 1)`, `(4, 2)` and `(8, 1)` (`mirror_leaves`), and `only_four_all` is what removes the eight; neither test implies the other (`independent`). With two entries for each direction they agree (`two_signs`). One structure has both: the even sets of directions are eight exactly in four dimensions, and there they are four pairs, a set and what is left of it (`even_eight_iff`, `same_four`, `rows_even`). Those four rows are not the four directions (`rows_eq_directions`), so it is no derivation.
+
+**What it teaches.** Eight is three colours and time, each with a sign, and the mirror of the average lives on one sign: it is the mirror of four.
+
+**Not here.** A map from a field with two entries and its first derivatives to the even sets that commutes with the turns of space; it would make the coincidence a cause.
 
 ## 792. The level spaces glued into one, with the flow of `ℝ × Ẑ^×`: every Dirichlet `L`-function at once, constantterm/gln's compact part on the zeros' side, 2027-01-01
 
@@ -19545,6 +19609,37 @@ What it teaches: tunnelling is the boost of one step. The same transfer matrix t
 barrier as a boost, and what gets through falls like `e^{−nθ}`, `θ` the rapidity; that rapidity is the energy of the one Osterwalder–Schrader state of the
 propagator across the barrier (`RH.Propagator.os_mass`), so the tunnelling exponent of `n` sites is `n` times a mass. Unitarity is the current kept link by link.
 Not here: resonant transmission in the band (`|t| = 1` when `sin((n + 1)κ) = 0`), and QED's cross sections. LIVE_PROOF §§1–4 unchanged.
+
+## 795. A closed world never settles; and `ζ` is on both sides, 2027-01-01
+
+`Vendor/Whole/Jan01/CascadeScout/` (`Returns`, `Worlds`, `Axioms`), `RH.CascadeScout`, standard axioms, no `sorry`, no hypothesis. Tom: "start all of them... anything else". The seed is emad-ii/physics `Derivations/Settling.lean`, a flow with the exact period `4π`; here there is no period. `NOTES.md` there is the table of every file of his that no list had named.
+
+1. **Everything measured comes back** (`mean_returns`): in a world whose energies come one by one (`Clock`) every correlation `φ(a · b(t))`, in every state on the levels, comes back as near as one likes, by one shift that serves every moment. **`settles_iff`**: every mean has a limit exactly when the state is constant in time.
+2. **Gravity's lattice** (`gravity_never_warms`, `gravity_no_second_law`, `gravity_moves`): at any coupling that does not change and any number of points it tends to a thermal state only if it is in heat balance already; no mean only ever grows unless it is constant; and there are states that never settle.
+3. **`ζ` right of `1`** (`zeta_returns`, `zeta_no_limit`): on every vertical line it comes back and has no limit: it is the heat sum of the primon gas at a complex temperature. The same for gravity's heat sum (`gravity_sum_returns`).
+4. **The modular surface is open and forgets** (`surface_forgets`): every tone of its evolution dies at exactly `e^(−t/4)`.
+
+**What it teaches.** Forgetting is leaking. `ζ` is on both sides: right of `1` its values are the heat sum of a closed gas and return; its zeros are the tones of an open surface and die.
+
+**Not here.** How long a return takes; infinitely many points. The lattice that follows a universe has a coupling that changes, and there the energy does fall (`gowdy_second_law`). That a discrete spectrum recurs is classical.
+
+## 796. What a closed space cannot hold, and where a hole keeps its mass and its spin, 2027-01-01
+
+`Vendor/Whole/Jan01/ClosedSums/` (`Closed`, `Networks`, `Colour`, `Momentum`, `MassSpin`, `Axioms`), `RH.ClosedSums`, standard axioms, no `sorry`. Tom: "can we look" (at the cascade repository). The seeds are emad-ii/physics `Derivations/Waves.lean` and `MassReading.lean`.
+
+**1. On a space with no edge what comes out must go in.**
+- `current_iff`: on finitely many places joined by arrows, with charges in any abelian group, a source is what some current brings out iff it sums to zero on each joined piece. `field_iff`, `field_unique`: so is the field equation `div(c · df) = s` solvable, and the field is then fixed but for a constant on each piece. `no_lone_source`: charges of one sign have no field.
+- **The Hecke networks** (`family_source`, `source_167`, `prime_level_source`): `3f − B₂f = s` at 167 is solvable iff `∑ mᵢ sᵢ = 0`, the overlap with the photon; one piece by Ramanujan's bound. At every prime level, with the two integrality hypotheses of `ramanujan_every_level`.
+- **Matter** (`ways_source`, `no_matter_alone`, `no_electron_alone`): on a closed lattice with the 24 ways an electron alone has no field.
+- **Colour** (`colour_charge`, `su_colour`, `lone_quark`): on a slice of the Yang–Mills lattice a state with quark numbers `k` is not zero only if `N` divides `∑ k`, and then there is one.
+- **Momentum** (`ring_closes`, `circle_closes`, `momentum_closes`): Einstein's vacuum equations for a Gowdy universe are the two field equations and the closing of one circle at one time; `λ` is fixed but for a constant (`lambda_unique`).
+
+**2. The mass is the strength and the spin is the place.** From the Riemann tensor of the real hole: two components give `Ψ₂ = −M/(r − i a cos θ)³` itself (`reads_weyl`). Outside, off the equator, at one `r`, two holes read alike only if they have the same mass and spin (`same_hole`), though Ricci is zero for both; on the equator the spin is not seen (`equator_blind`). With the change along `r` one reads `r − i a cos θ = −3Ψ₂/Ψ₂'` and `M = 27 Ψ₂⁴/Ψ₂'³` (`read_all`). Far away the mass comes first and `J` one power of `r` later (`mass_then_spin`).
+Inside there is a place where a hole reads as one at rest with the mass `−M/8` (`hidden_twin`). `sphere_reads_mass`: `M = r³(K − H²)/2`, the other repository's formula, on the tree's metric.
+
+**What it teaches.** Charge, colour and momentum round the circle are one law: a place can only send out what another takes in. And the hole's two hands read mass and spin as one complex number, not `M + iJ` but the mass seen from the complex distance `r − i a cos θ`.
+
+**Not here.** A source on the three-sphere itself; the continuous circle is the same statement proved by calculus and not from the lattice; `no_net_flux` and `current_kept` are laws at one place and not cases; in `Colour` only the centre of the group is used. That only two of the ten numbers are not zero in the real hole's own frame.
 
 ## 799. The Hecke polynomial is one area form with its legs moved one at a time, 2027-01-01
 

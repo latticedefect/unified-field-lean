@@ -30,6 +30,6 @@ Units: `S_t = ħ r × (form at time t)`, `r` the rate (it does not depend on `t`
 Steps 1 and 2 of the argument are `Smooth`, `Mult`, `Far`; 3 is `Site` to `Law`; 4 is `Flux`, `FluxArc`; 5 is `Gauge` to `Near` and `Conc`; 6 is `Field` to `LawArc` (`tested`); 7 is `Only` (`onlySolutionsU`). `Falls` and `StartEnergy` bound the energy of the first half's states.
 
 ## Left
-1. Metrics on a wall over an open piece of space and time (polarised ones).
-2. The momentum constraint and `λ` on this lattice, as `rootIIVacuum` on the table.
+1. ~~Metrics on a wall over an open piece of space and time (polarised ones).~~ Done 2027-01-01, `RH.GravityLaw.OnTheWall.onlySolutionsAll`, `polarised_followed` (join 784).
+2. ~~The momentum constraint and `λ` on this lattice, as `rootIIVacuum` on the table.~~ Done 2027-01-01, `rootIIVacuumUnfolded` (join 782).
 3. That `IsUnfoldedFlow` has one solution; then the bound on the energy is for every evolution.

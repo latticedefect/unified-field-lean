@@ -278,7 +278,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    (`everySolutionU`). Every metric inside one copy of the table is such a one (`moves_of_inTable`), and a vacuum metric that crosses the wall `|z| = 1` is followed (`wavy_followed`). The converse holds
    too: the states have bounded energy, and what such states follow solves Einstein's equations for its two waves, whatever walls it crosses, if no open piece of space and time lies on them (`RH.GravityLaw.UnfoldedOnly.rootIIUnfolded`, no hypothesis).
    The proof needs no list of the table's waves. The conservation laws come from moving one point of space and comparing two energies (`RH.GravityLaw.UnfoldedOnly.law`). The fields cannot tell one copy of the table from another, and the energy makes up for it: neighbours stay close, so a whole arc of space sits in one copy (`one_copy`).
-   Not proved on this lattice: universes that lie along a wall, one that is wholly on a wall at some moment, and the momentum constraint.
+   **All of Einstein's vacuum equations hold there too** (`RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`, no hypothesis). States with the energy of the metric's two waves and no momentum round the circle follow every vacuum universe, and only vacuum universes, whatever walls they cross (`everyVacuumU`, `onlyVacuumU`).
+   The momentum is made of steps and gradients, and these turn together when all of space is relabelled, so no copy of the table has to be chosen. In this theorem the universes may touch the walls only in a null set of space and time.
+   **And on a wall** (`RH.GravityLaw.OnTheWall.rootIIAllWalls`, no hypothesis): whatever states of bounded energy follow solves the equations for the two waves, with no condition on the walls. A wall is a straight line, and a universe on it moves along it. Polarised universes are followed too, if at no moment they are the same all round the circle (`polarised_followed`).
+   Not proved on this lattice: the momentum constraint for universes along a wall, and that the universes are followed which at some moment a relabelling leaves as they are, Kasner's among them.
 26. **Binary codes below the McEliece–Rodemich–Rumsey–Welch bound, and kissing numbers below `2^(0.39661 n)`, from OpenAI's proof, compiled whole.** For every
    `0 < δ < ½` the rate of binary codes of relative distance `δ` is strictly below the linear-programming bound of 1977
    (`MetricCodes.Johnson.main_binary_theorem`), and for all large `n` the kissing number in dimension `n` is at most `2^(0.39661 n)`, below Kabatiansky and
@@ -835,7 +838,7 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | Statement | Lean name | More |
 |---|---|---|
 | The Yang–Mills gap at weak coupling, and with it the continuum: what the Millennium problem asks for | `RH.OneBox.SmallBox` at large `β` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) |
-| Quantum gravity past Root II: universes that lie along a wall of the table, the momentum constraint for those that cross one, the circle at a fixed `ħ` with the points taken to infinity, metrics with no symmetry | `RH.GravityLaw.RootIILimit.RootIIRen` for the fixed `ħ` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
+| Quantum gravity past Root II: universes that lie along a wall of the table, the circle at a fixed `ħ` with the points taken to infinity, metrics with no symmetry | `RH.GravityLaw.RootIILimit.RootIIRen` for the fixed `ħ` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 | The classical limit of the waves on the modular surface (Lindenstrauss, published); their Ramanujan bound and zeros are proved in constantterm/gln | `LimitsAreArea` | [page](https://latticedefect.github.io/unified-field-lean/hartnoll.html) |
 | One shtuka over ℚ at every rank; at rank 16, Lehmer past `3.96 × 10¹⁴` on three residue classes (`CountCL` is Chenevier and Lannes's published theorem) | `RH.PhaseIndependence.LehmerTau` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html#rank16-s) |
 | The Collatz conjecture, in both of its halves | `RH.Collatz.CollatzConjecture` | [page](https://latticedefect.github.io/unified-field-lean/collatz.html) |
@@ -933,7 +936,7 @@ what we think it means, each kept apart from what is proved under it.
 3. **A Hecke object in Wilson's theory.** The walks of the shtuka have their gap from Ramanujan's bound. The step from the walks to the lattice is open.
 4. **The object above rank 8**, as one object over all primes and infinity. At rank 16 the walk between the two lattices, `CountCL`, is Chenevier and Lannes's published theorem, the Ikeda lift of `Δ` read on lattices; with gln's Deligne bound and representation the whole picture there waits on Lehmer (`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`).
 5. **Gravity past one direction.** Root II covers the vacuum metrics that depend on time and one direction, while their points stay in one copy of the table; all of Einstein's vacuum equations are there (`rootIIVacuum`). On
-   the lattice relabelled together both halves hold across the walls too, for the metric's two waves (`RH.GravityLaw.UnfoldedOnly.rootIIUnfolded`). Open: the metrics along a wall, the momentum constraint for those that cross one, and metrics with no symmetry.
+   the lattice relabelled together both halves hold across the walls too, with all of the vacuum equations (`RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`), and for the two waves on the walls as well (`RH.GravityLaw.OnTheWall.rootIIAllWalls`). Open: the momentum constraint along a wall, and metrics with no symmetry.
 6. **One structure under the two sets of proofs.** OpenAI's and Alpöge's proofs both price tensors. Every cold price of the first gives a price of the
    second (`RH.PictureJoins.toFlat`). The way back is open.
 
