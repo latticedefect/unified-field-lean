@@ -54,7 +54,8 @@ energy from the Einstein action.
 **The shadow.** Space-time of four dimensions lies in the ten of the lattice `E₈ ⊕ U` at an irrational slope, and for that reason the projection onto it forgets nothing: one ray of light in the four reads all
 of the ten, and what is light in the ten has a mass in the four (`RH.LightVortex.the_shadow`). In the shadow of `E₈` the points count the primes: its zeta function is `ζ(s) ζ(s − 3)` (`shadow_zeta`). A prime acts
 on the four dimensions as the horizon of a hole does (`curve_kerr`). The same count holds in real time, for the light of `E₈ ⊕ U` by its energy (`shadows_count_primes`). And the lattice is forced: whole, even, self-dual, with one time and
-some light, it has ten dimensions or more past two, and in ten it is this one (`forced_shadow`). That nature's charges are such a lattice, and our space-time its shadow, is for experiment.
+some light, it has ten dimensions or more past two, and in ten it is this one (`forced_shadow`). On it mass costs energy: below any energy there is a least mass
+(`least_mass`), because the five shadows of a charge multiply to a whole number. That nature's charges are such a lattice, and our space-time its shadow, is for experiment.
 
 **One engine under two sets of proofs.** OpenAI's proofs (the extended Riemann hypothesis, abc, Beal, the rank
 statement) and Levent Alpöge's were written independently. Alpöge's are the extended Riemann hypothesis, Artin's

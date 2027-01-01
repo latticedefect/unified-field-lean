@@ -8,7 +8,7 @@ import Vendor.Whole.Jan01.ClosedSums.Axioms
 import Vendor.Whole.Jan01.CompressionJoin.Fold
 import Vendor.Whole.Jan01.FromSymmetry.Axioms
 import Vendor.Whole.Jan01.TurningLambda.Hole
-import Vendor.Whole.Jan01.LightVortex.Forced
+import Vendor.Whole.Jan01.LightVortex.ChargeNorm
 import Vendor.Whole.Jan01.UnfoldedMomentum.JointVac
 import Vendor.Whole.Jan01.OnTheWall.AllWalls
 import Vendor.Whole.Dec24.GravityLaw.Root.Path
@@ -106,6 +106,10 @@ structure Physics : Prop where
   shadow : type_of% @LightVortex.the_shadow
   /-- It is forced by what is asked of the charges: whole and even, self-dual, one time, some light, and ten dimensions, the least that is allowed past two (`LightVortex.ten_or_more`). Every such lattice has this shadow. Whether the charges of nature are such a lattice is not proved. -/
   shadow_forced : type_of% @LightVortex.forced_shadow
+  /-- On it mass costs energy: for what is light in the ten, the cube of the squared mass of the shadow times the fourth power of its energy is at least a fixed number, so below any energy there is a least mass. -/
+  mass_costs_energy : type_of% @LightVortex.least_mass
+  /-- A mass as the length of a shadow: on the plane that the step of `E₈` turns, its 240 roots have eight lengths, and the second is `φ` times the first. They are the masses of Zamolodchikov's theory of a magnet, where the ratio was measured; not the masses of the elementary particles. -/
+  eight_masses : type_of% @LightVortex.e8_masses ∧ type_of% @LightVortex.golden_mass
   /-- And with a cosmological constant `3k` of either sign the hole of Kerr is still an exact solution. -/
   hole_with_lambda : ∀ M a k : ℝ, IsEinstein (TurningLambda.turning M a k) (3 * k) (TurningLambda.holeDomain M a k)
   /-- Without `Λ` it radiates as a body at the temperature `κ/2π`, `κ` its surface gravity. -/
@@ -197,6 +201,8 @@ theorem physics : Physics where
   hole_of_prime := @LightVortex.curve_kerr
   shadow := @LightVortex.the_shadow
   shadow_forced := @LightVortex.forced_shadow
+  mass_costs_energy := @LightVortex.least_mass
+  eight_masses := ⟨@LightVortex.e8_masses, @LightVortex.golden_mass⟩
   hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
   hole_spin_half := @Pauli.hole_spin_half

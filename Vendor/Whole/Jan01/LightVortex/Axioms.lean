@@ -14,6 +14,9 @@ import Vendor.Whole.Jan01.LightVortex.FourJoins
 import Vendor.Whole.Jan01.LightVortex.Shadow
 import Vendor.Whole.Jan01.LightVortex.TimeCount
 import Vendor.Whole.Jan01.LightVortex.Forced
+import Vendor.Whole.Jan01.LightVortex.Masses
+import Vendor.Whole.Jan01.LightVortex.ChargeNorm
+import Vendor.Whole.Jan01.LightVortex.Resonance
 
 /-! The axioms of `RH.LightVortex`. -/
 
@@ -144,3 +147,26 @@ import Vendor.Whole.Jan01.LightVortex.Forced
 #print axioms RH.LightVortex.volume_is_time
 #print axioms RH.LightVortex.perfect_ten
 #print axioms RH.LightVortex.forced_shadow
+#print axioms RH.LightVortex.turn_shadow
+#print axioms RH.LightVortex.tt_eq
+#print axioms RH.LightVortex.e8_perron
+#print axioms RH.LightVortex.e8_turn
+#print axioms RH.LightVortex.roots_are_places
+#print axioms RH.LightVortex.e8_masses
+#print axioms RH.LightVortex.golden_mass
+#print axioms RH.LightVortex.mass_order
+#print axioms RH.LightVortex.pr_gp
+#print axioms RH.LightVortex.Planes.norm_prod
+#print axioms RH.LightVortex.Planes.norm_form
+#print axioms RH.LightVortex.Planes.five_shadows
+#print axioms RH.LightVortex.chargeNorm_ne_zero
+#print axioms RH.LightVortex.mass_costs_energy
+#print axioms RH.LightVortex.least_mass
+#print axioms RH.LightVortex.mode_mass
+#print axioms RH.LightVortex.light_closes
+#print axioms RH.LightVortex.light_is_least
+#print axioms RH.LightVortex.electron_misses
+#print axioms RH.LightVortex.electron_is_dirac
+#print axioms RH.LightVortex.one_colour
+#print axioms RH.LightVortex.half_round_is_lighter
+#print axioms RH.LightVortex.frobenius_mass

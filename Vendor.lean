@@ -17173,6 +17173,9 @@ import Vendor.Whole.Jan01.LightVortex.FourJoins
 import Vendor.Whole.Jan01.LightVortex.Shadow
 import Vendor.Whole.Jan01.LightVortex.TimeCount
 import Vendor.Whole.Jan01.LightVortex.Forced
+import Vendor.Whole.Jan01.LightVortex.Masses
+import Vendor.Whole.Jan01.LightVortex.ChargeNorm
+import Vendor.Whole.Jan01.LightVortex.Resonance
 import Vendor.Whole.Jan01.LightVortex.Axioms
 import Vendor.Whole.Jan01.ChowlaAll.Chowla
 import Vendor.Whole.Jan01.ChowlaMany.Many
