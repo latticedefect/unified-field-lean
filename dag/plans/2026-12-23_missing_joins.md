@@ -21086,7 +21086,14 @@ Tom: "its 3d moving through it fwd and back", "Yes, in Lean". `Vendor/Whole/Jan0
 
 **The join.** The sum of a wave over the nonzero squares of a field with `q` elements, `−1` a square, solves `η² + η = (q − 1)/4` (`period_eq`, Gauss). With `q = 5` it is the golden ratio's `1/φ, −φ` (`period_five`, `RH.GoldenDigamma.period1`); with `q = 9` it is `1, −2`, the fast and slow gluons, since the four fluxes are the nonzero squares `±1, ±i` of `F₉` (`moves_squares`, `period_nine`).
 
-**What it is not.** Not a gap of the quantum crystal. `wave_decay` and `action_gap` are about small classical waves. The gap of the transfer matrix at every weak coupling can only hold in each of the three phases of the centre turns on its own, as `twisted_torus_gap` has it for `SU(2)`; that is not proved for `SU(3)`. It needs Haar measure on `SU(3)` near `1` and Laplace's method there. Nor does one point in a layer say anything about a large volume.
+**The quantum gap, in each phase of the centre (the same day; Tom: "Yes, in Lean", "keep going until phase_gap compiles").** Thirteen more files and `Frame`, `FrameDeriv`; the folder is 20 files, 526 theorems, standard axioms, no `sorry`, no hypothesis.
+- **`phase_gap`**: for every `θ > (2 − √3)²` there is `b₀` so that for all `b ≥ b₀` one step forward and one step back (`stepT`, `TT3`, on the functions of four `SU(3)` links) has, on the states that the centre turn keeps, one level on top and every other at most `θ` times it; and on the states of the other two phases the same, the top level once for each phase.
+- **`levels_meet`**: the top levels of the phases come together as `b` grows: on all states at once no gap holds at every weak coupling.
+- **`trace_limit`, `scaled_trace`**: the trace of `n` steps tends, scaled, to `3 ∏_c (1 − r_c^n)^(−4)`, `r = (2 − √3)²` twice and `(4 − √15)²` twice: three vacua times eight gluons.
+- New tools for `SU(3)`: `map_rad` (Haar measure from pairs of columns), `haar_fixed`, `haar_moving` (Laplace's method on `SU(3)^κ`), `pair_form` (two matrices with `PR = ωRP` are the clock and the shift in some axes), `flat_orbit`, `trace_eq`.
+- Used by name: `laplace`, `orbit_limit`, `moving_zero`, `gauss_form`, `det_circ`, `lint_pi`, `mp_uncurry` (`RH.TwistedTorus`); `hasSum_eigenvalues`, `hasSum_trace`, `exists_eigenbasis` (`RH.TransferOperator`).
+
+**What it is not.** One point in each layer: nothing about a large volume, and not `SmallBox`. `b₀` is not computed. That the second level sits at `(2 − √3)²` and not lower is not proved. `wave_decay` and `action_gap` are about small classical waves.
 
 ## 865. A field and its negative twin: the electron's mass is shifted by `α²` and `α` feels nothing. Allowed, not derived, 2027-01-01
 

@@ -14,8 +14,9 @@ those made by the clock and the shift, and the same turn on all four links.
   (`loop_value`).
 * **`never_one`**: this is not the choice of flux. For any four fluxes on the four moves the changes of axes give at most `27` of the `81`, so there are always at least three lowest states.
 
-**What it means for the gap, and is not proved here.** States that sit at different lowest points mix only by crossing between them, so as the coupling goes to zero the first levels come together, and the gap on all
-states at once closes. A gap that holds at every weak coupling has to be stated on each of the three phases of these turns on its own, as `RH.TwistedTorus.twisted_torus_gap` does with the two phases of `SU(2)`.
+**What it means for the gap.** States that sit at different lowest points mix only by crossing between them, so as the coupling goes to zero the first levels come together (`levels_meet` in `PhaseGap.lean`), and the
+gap on all states at once closes. A gap that holds at every weak coupling has to be stated on each of the three phases of these turns on its own, and there it does hold: `phase_gap`, as
+`RH.TwistedTorus.twisted_torus_gap` has it for the two phases of `SU(2)`.
 -/
 
 set_option autoImplicit false
