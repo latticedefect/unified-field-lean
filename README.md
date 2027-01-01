@@ -357,6 +357,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      all `b₁, b₂ ≥ 1`, by Laurent's interpolation determinants (`RH.TwoLogs.twoLog_lower`).
    - The Collatz conjecture is exactly two statements: no cycle but `1 → 2 → 1`, and no divergent orbit (`RH.Collatz.collatz_iff`). Every cycle of `K`
      steps, `m` of them odd, other than `1 → 2 → 1` gone round once, has `2^K − 3^m ≥ 7` (`RH.CollatzTable.nontrivial_cycle_gap_ge_seven`).
+     The sum `3^m + (2^K − 3^m) = 2^K` that a cycle would carry gives an elliptic curve, one of the epochs of the closed universe, and its Euler factor is known at every prime: for `K ≥ 5` a handle at 2, and the sign `(−1/ℓ)` at each odd prime `ℓ` of the gap
+     (`RH.SpinningTop.collatz_two`, `collatz_gap`, `collatz_three`). It rules out no cycle.
    - Deuring's criterion for the discriminants `−7` and `−28`, in both directions: over an algebraically closed field of characteristic `p ≠ 2, 7`, an
      elliptic curve with `j = −3375` or `j = 16581375` has no point of order `p` exactly when `−7` is not a square mod `p`
      (`RH.OggShtuka.deuring_criterion_neg3375`, `deuring_criterion_16581375`).
@@ -399,6 +401,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - The supersingular network at a prime `p` has one node exactly when it has no wave, exactly when `p − 1` divides 12, exactly at `p = 2, 3, 5, 7, 13`; the first wave is at 11 (`RH.RootTriangle.one_node_tfae`, `first_wave`).
      At `2, 3, 5` the lattice `E₈` has a turn of that order, a power of its Coxeter element, that fixes no vector but 0 (`e8_cyclotomic`, `e8_fixes_nothing`).
      The same five primes are the prime Coxeter numbers of the Niemeier lattices, the even unimodular lattices of rank 24 (`prime_coxeter`, `niemeier_silent`).
+     And the five quaternion orders at these primes have 24, 12, 6, 4 and 2 units, `24/(p − 1)` each time (`units_five`, `units_thirteen`, `all_turns`), which is also the number of blocks in the lattice.
    - Hecke angles at different primes are independent: for distinct primes `pⱼ` and integers `tⱼ` with `tⱼ² ≤ 4pⱼ^{mⱼ}` and `pⱼ^{mⱼ} ∤ tⱼ²`, the angles
      `arccos(tⱼ/(2√(pⱼ^{mⱼ})))` and `π` are linearly independent over ℚ (`RH.PhaseIndependence.heckeAngles_linearIndependent`).
    - Twin primes in `𝔽_q[t]`, `q` odd: exactly `q(q − 2 + χ(−1))/4` monic quadratics `f` have `f` and `f + 1` both irreducible, `χ` the quadratic
