@@ -408,8 +408,8 @@ Dirac's matrices on the golden plane at 167, masses, colour. Everything about th
 | Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 
 **Folders**
-- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html)), `FamilyCoupling`
-- *the strength of light, speculative.* Dec14: `AlphaDigits`, `GapSurvival` · Dec26: `JitterbugPhase`, `LightCoupling`, `RunningElectron`, `ScratchAlpha` · Dec29: `LightMass`, `SpinSlip`
+- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html)), `FamilyCoupling` · Dec31: `ThesisCh4` (thesis chapter 4, September text, joined: the spectrum of `B₂(167)` and the Krein ladder of the seven levels, the golden Hecke table, Tom's `Framework/Substrate/Ch4`, `Bedrock/Constants` and chapter-4 Brandt files under his names, the E₈ → H₄ shells)
+- *the strength of light, speculative.* Dec14: `AlphaDigits`, `GapSurvival` · Dec26: `JitterbugPhase`, `LightCoupling`, `RunningElectron`, `ScratchAlpha` · Dec29: `LightMass`, `SpinSlip` · Dec31: `ThesisCh6` (chapter 6 joined: Tom's `Framework/Alpha` under his names on `AlphaDigits`; the cavity `144 = 127 + 4 + 13` and the resolvent by sector; `α⁻¹` a root of a degree-16 polynomial, the geometry-only value an algebraic integer; the corner kernel and depth closure of the digits; the mod-3 rows as characters, rational Satake phases by Niven)
 
 ### The road to the Riemann hypothesis, October and November
 
