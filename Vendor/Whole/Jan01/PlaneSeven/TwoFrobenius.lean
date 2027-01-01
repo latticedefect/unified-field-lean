@@ -20,7 +20,8 @@ The ring of cell 12 of `B₂(167)` is the endomorphism ring of the `−7` curve 
   tell.
 
 **Proved next** (`FrobeniusShtuka.lean`): the curve's Frobenius at 167 goes to `±π` under every such map of rings (`frobenius_is_pi`), and the kernel ideal of Frobenius is `π O`
-(`shtuka_ideal`). **Reading, not proved here.** That `λ` is the Frobenius at 2: that is the theory of complex multiplication, not in the tree.
+(`shtuka_ideal`); and (`FrobeniusTwo.lean`) the curve's complex multiplication goes to `λ` or `λ̄` (`omega_is_loop`), and on 49a1 the Frobenius at 2 satisfies `λ`'s equation
+(`frobenius_two`). That the reduction of `ω` at 2 is that Frobenius is Deuring's theorem, not in the tree.
 
 **Langlands.** The 15 cells are the double cosets `D^×\D^×(𝔸_f)/Ô^×` of the quaternion algebra ramified at 167 and `∞`, the Hecke operators `B_q` are correspondences on them, and by
 Jacquet–Langlands their eigenvalues are those of the weight-2 forms of level 167 (the tree's `JL167`). This file is at one point of that space: the two Frobenii of one CM curve, and their

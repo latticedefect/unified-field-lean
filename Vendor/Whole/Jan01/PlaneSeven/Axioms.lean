@@ -6,6 +6,7 @@ import Vendor.Whole.Jan01.PlaneSeven.Winding
 import Vendor.Whole.Jan01.PlaneSeven.Holonomy
 import Vendor.Whole.Jan01.PlaneSeven.TwoFrobenius
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusShtuka
+import Vendor.Whole.Jan01.PlaneSeven.FrobeniusTwo
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -122,3 +123,17 @@ import Vendor.Whole.Jan01.PlaneSeven.FrobeniusShtuka
 #print axioms RH.PlaneSeven.frobenius_is_pi'
 #print axioms RH.PlaneSeven.shtuka_ideal
 #print axioms RH.PlaneSeven.cell_twelve_fixed
+#print axioms RH.PlaneSeven.lamBar_conj
+#print axioms RH.PlaneSeven.loop_root
+#print axioms RH.PlaneSeven.shell_trace_one
+#print axioms RH.PlaneSeven.roots_are_loops
+#print axioms RH.PlaneSeven.omega_is_loop
+#print axioms RH.PlaneSeven.omega_is_loop'
+#print axioms RH.PlaneSeven.E49_Δ
+#print axioms RH.PlaneSeven.E49_is_cm7
+#print axioms RH.PlaneSeven.E49_j
+#print axioms RH.PlaneSeven.E49_two_points
+#print axioms RH.PlaneSeven.E49_two_card
+#print axioms RH.PlaneSeven.E49_two_trace
+#print axioms RH.PlaneSeven.frobenius_two
+#print axioms RH.PlaneSeven.loop_is_frobenius_at_two

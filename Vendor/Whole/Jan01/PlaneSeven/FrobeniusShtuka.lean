@@ -26,7 +26,7 @@ by the element `π` that turns the loop into its reverse (`frobenius_reverses_lo
 
 **Triviality.** `frobenius_is_pi` is the tree's `frob_iso_char` and the finite check `unique_frobenius`; `frobenius_ideal` is linear algebra modulo 167.
 
-**Not here.** The Frobenius at 2 as the loop (complex multiplication). Shtukas over function fields, and geometric Langlands.
+**Next** (`FrobeniusTwo.lean`): the loop as the complex multiplication, and the Frobenius at 2. **Not here.** Shtukas over function fields, and geometric Langlands.
 -/
 
 set_option autoImplicit false
