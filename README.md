@@ -1,84 +1,19 @@
 # Unified Field Lean
 
-Theorems in number theory, general relativity and lattice gauge theory, and theorems that connect them, checked in Lean 4.
+Theorems in number theory, general relativity and lattice gauge theory, and theorems that join them, checked in Lean 4.
 
-Near its singularity, a homogeneous vacuum universe reduces to a billiard on the modular domain `PGL₂(ℤ)\ℍ`, and its quantum states there are the Hecke–Maass forms of number theory. This repository proves that, and works outward from it in both directions: toward quantum gravity and gauge theory, and toward `ζ`, elliptic curves and Hecke operators. The aim is one theory of both. What is proved so far, and what is not, is set out below.
+**Near its singularity, a vacuum universe has the Hecke–Maass forms of number theory as its quantum states.** Einstein's equations for a homogeneous universe reduce there to a billiard on the modular domain `PGL₂(ℤ)\ℍ`, and quantising it gives those forms. This repository proves that, and works outward from it. Also proved here:
 
-It is built on Lean proofs, [by others](#proofs-by-others), of the Riemann hypothesis and its extensions, the rank part of Birch and Swinnerton-Dyer, abc, Beal's conjecture, Fermat's Last Theorem and the Weil conjectures, all compiled here.
+- Einstein's vacuum equations are the classical limit of a quantum lattice, for metrics that vary in one direction of space.
+- SU(N) lattice Yang–Mills theory in four dimensions has a mass gap and confines, at strong coupling.
+- In four dimensions, symmetry alone forces Einstein's tensor.
+- Every squarefree `n ≡ 5, 6, 7 (mod 8)` is a congruent number.
+- The nontrivial zeros of `ζ` are exactly the spectrum of the modular surface.
+- Hecke operators are sums over covers of solutions of Einstein's equations.
 
-[Main theorems](#main-theorems) · [Map](#how-it-connects) · [Proofs by others](#proofs-by-others) · [Milestones](#milestones) · [Open problems](#open-problems) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Website](https://latticedefect.github.io/unified-field-lean/overview.html)
+The aim is one theory of both subjects. The [open problems](#open-problems) say how far that is from done. The work builds on Lean proofs [by others](#proofs-by-others), compiled here: the Riemann hypothesis and its extensions, the rank part of Birch and Swinnerton-Dyer, abc, Beal, Fermat and the Weil conjectures.
 
-## Main theorems
-
-### Physics
-
-1. **The quantum states of a vacuum universe near its singularity are Hecke–Maass forms.** The vacuum Bianchi IX equations reduce to the BKL billiard on `PGL₂(ℤ)\ℍ`. The Wheeler–DeWitt equation there has the odd Hecke–Maass forms as a complete basis of states, with unitary evolution. Up to height `T ≥ 1` there are `T²/24` of them, within `23 T^{5/3}`, and none of their mass escapes into the cusp.<br>
-   *Scope:* homogeneous universes, that is, one point of space. The last statement is Soundararajan's theorem. [`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean), [`table_weyl_law`](Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean), [`noEscape`](Vendor/Whole/Dec25/NoEscape/Join.lean)
-
-2. **Einstein's vacuum equations are the classical limit of a quantum lattice.** As `ħ → 0`, states of the lattice follow every periodic Gowdy vacuum metric, and every metric they follow is a vacuum metric. With no condition on the states but bounded energy, the limit is Einstein's equations with null radiation as the source.<br>
-   *Scope:* metrics that depend on time and one direction, inside one fundamental domain. For the vacuum statement, states with the energy of the metric's waves and total momentum zero. [`rootIIVacuum`](Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean), [`rootII_light`](Vendor/Whole/Dec31/RipplesLight/RootIILight.lean)
-
-3. **In four dimensions, symmetry alone forces Einstein's tensor.** A Lorentz-equivariant law that is a 3-form in the frame and the curvature is `α(Ric − ½Rg) + λg`. Linearity in the curvature is a conclusion, not an assumption.<br>
-   *Scope:* the form of the law. The constants `α` and `λ` are not determined. [`natural_einstein`](Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean)
-
-4. **At strong coupling, four-dimensional SU(N) lattice Yang–Mills theory has a mass gap and confines, for every `N ≥ 2`.**
-   - The gap is uniform in the volume, for `β ≤ 11/25` in SU(2), `β < 9/40` in SU(3) and `β < N²/40` for `N ≥ 4`. [`gap_ranges`](Vendor/Whole/Dec31/CurvatureGap/Gap.lean)
-   - Wilson loops obey an area law for `β < N²/24`, with explicit constants: the theorem of Cao, Nissim and Sheffield. [`wilson_loop_area`](Vendor/Whole/Dec31/CurvatureGap/Loop.lean)
-   - Up to any coupling below the gap's range, the partition functions of all large boxes have no zeros in one strip around the real axis. [`noZeros_ranges`](Vendor/Whole/Dec31/CurvatureGap/MixStrip.lean)
-   - As `β → 0`, the confining string has tension `E(β)` and the lightest glueball has mass `4E(β)`, to leading order, with `E(β)` the cost of one link. [`mass_four_links`](Vendor/Whole/Dec27/ColourOrbits/ColourMass.lean), [`string_two_sides`](Vendor/Whole/Dec27/ColourClimb/StringAllN.lean)
-
-   *Scope:* these couplings, and `N ≥ 3` in the last item. Weak coupling and the continuum, which the Millennium problem asks for, are open.
-
-5. **Black holes as exact solutions, and the temperature of horizons.**
-   - Einstein's equations hold for the Kerr metric, for Kerr with a cosmological constant of either sign, and for the Myers–Perry metrics in every even dimension from four, with all spins. [`kerr_isVacuum`](Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean), [`isEinstein_turning`](Vendor/Whole/Jan01/TurningLambda/Hole.lean), [`mpMetric_isVacuum`](Vendor/Whole/Dec24/GravityLaw/MyersPerryVacuum/Vacuum.lean)
-   - Kerr's horizon emits with Planck's spectrum at temperature `κ/2π` and obeys the first law, with the angular velocity and the surface gravity read off the metric. [`hawking_metric`](Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean), [`first_law_of_metric`](Vendor/Whole/Dec24/GravityLaw/Horizon.lean)
-   - Kerr has no scalar mode of real frequency. [`hole_noMode_all`](Vendor/Whole/Dec24/GravityLaw/Greybody/ModeStability.lean)
-   - An observer in de Sitter space sees the temperature `H/2π`, for every mass and dimension. [`observer_warm`](Vendor/Whole/Jan01/SphereField/Observer.lean)
-
-   *Scope:* free fields on fixed backgrounds, below extremality. The modes are for frequencies other than `0` and `mΩ₊`.
-
-### Number theory
-
-6. **Every squarefree `n ≡ 5, 6, 7 (mod 8)` is a congruent number,** the area of a right triangle with rational sides.<br>
-   *Scope:* every such `n`, with no hypothesis. It rests on OpenAI's proof of the rank part of Birch and Swinnerton-Dyer; that the one implies the other is due to Stephens (1975). [`isCongruent_of_mod_eight`](Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean)
-
-7. **The parity of the rank, and the original form of Birch and Swinnerton-Dyer.** For every elliptic curve `E` over `ℚ`, the sign of the functional equation of `L(E, s)` is `(−1)^rank`. If `∏_{p ≤ x} N_p/p` grows like `C (log x)^r`, then `r` is the rank.<br>
-   *Scope:* every `E/ℚ`, from the same proof by OpenAI. The second statement is Goldfeld's theorem; that the product does grow so is open. [`sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean), [`deepRHCentre_exponent`](Vendor/Whole/Jan01/DeepCentre/CentreJoin.lean)
-
-8. **The nontrivial zeros of `ζ` are the spectrum of the modular surface.** The Lax–Phillips generator has eigenvalues exactly `(ρ − 1)/2`, one for each nontrivial zero `ρ`.<br>
-   *Scope:* this restates the Riemann hypothesis as a spectral condition. It is not another proof of it. [`surface_isEigen_iff_zeta`](Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean)
-
-9. **Selberg's theorem: even Hecke–Maass forms exist, and there are infinitely many even cusp forms.** At least `cT² − CT log T − 1` of them lie below height `T`.<br>
-   *Scope:* level one; a lower bound with some `c > 0`. [`even_waves`](Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean), [`even_cusp_count`](Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean)
-
-10. **Supersingular curves and modular forms, at every prime level.** Let `B(ℓ)` be the Hecke operator at `ℓ` on the supersingular curves in characteristic `p ≠ ℓ`.
-    - Its eigenvalues on vectors of sum zero are eigenvalues of `T_ℓ` on `S₂(Γ₀(p))` (Jacquet–Langlands), and have size at most `2√ℓ` (Ramanujan's bound). [`brandt_hecke_exact_every_level`](Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean), [`ramanujan_every_level`](Vendor/Whole/Dec23/FltInputs/EveryLevel.lean)
-    - As `p` grows they are distributed by Serre's law. [`serreMoments_supersingular`](Vendor/Whole/Dec27/PastExtremal/EntryMult.lean)
-    - For `p ≥ 5` its trace is a sum of class numbers (Eichler's trace formula). [`eichler_trace_formula`](Vendor/Whole/Jan01/EichlerTrace/Assembly.lean)
-
-    *Scope:* prime level, weight 2. Classical theorems, here in Lean on Anthropic's Fermat library.
-
-11. **Primes in arithmetic progressions, with one constant for every modulus.** The error is of square-root size, and the least prime `p ≡ a (mod Q)` is at most `K (φ(Q)(1 + log(Q + 1)))²`. The Bombieri–Vinogradov theorem follows, and with it infinitely many pairs of primes at most 246 apart.<br>
-    *Scope:* from the proved Riemann hypothesis for Dirichlet `L`-functions. The last step, to 246, is AxiomMath's Lean proof of Polymath's theorem, stated here by name and not built. [`psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean), [`least_prime_AP_sharp`](Vendor/Whole/Dec26/PrimesInAP/LeastPrimeSharp.lean), [`bombieriVinogradov`](Vendor/Whole/Jan01/BoundedGaps/BV.lean), [`prime_gap_le_246`](Vendor/Whole/Jan01/BoundedGaps/Gaps.lean)
-
-12. **abc holds over every imaginary quadratic field, uniformly in the field.** The error term is `A(1 + log |disc F|)^201`, with one `A` for each `ε`.<br>
-    *Scope:* a second proof, by OpenAI's method for `ℚ` rebuilt over these fields, independent of Alpöge's proof for all number fields. [`relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean)
-
-13. **The parity problem for twin primes is a question about ranks.** For odd `n` with `n(n + 2)` squarefree, `μ(n) μ(n + 2)` is the product of the local signs of the Frey curve `y² = x(x − n)(x + 2)` at its odd nodes, and the sign of its `L`-function is `(−1)^rank`. So `μ(n) μ(n + 2)` averages to zero exactly when the signs `(−2/n)(−1)^rank` do.<br>
-    *Scope:* a translation of the problem, not a solution. Its last step takes the classical formula for the local root numbers, stated here by name. [`twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean), [`twinFrey_sign`](Vendor/Whole/Dec30/FreyChain/TwinFrey.lean), [`twinParityZ_iff_ranks`](Vendor/Whole/Dec30/FreyChain/Chain.lean)
-
-14. **Every symmetric power of an odd Hecke–Maass form is a cusp form.** For each `m` it is one cusp form on `GL_{m+1}` over `ℚ`, unramified at every prime.<br>
-    *Scope:* level one. It rests on theorems of constantterm/gln, proved in Lean and stated here by name. [`wave_powers`](Vendor/Whole/Dec31/WavePowers/WavePowers.lean)
-
-### Joining the two
-
-15. **Hecke operators are sums over covers of solutions of Einstein's equations.** A space-time with two commuting symmetries carries a torus. Its degree-`p` covers are again solutions, and the sum of a wave over them is the Hecke operator `T_p`.<br>
-    *Scope:* Gowdy metrics, at every prime `p`. [`cover_isGowdySolution`](Vendor/Whole/Dec24/GravityLaw/HoleCover.lean), [`coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean)
-
-16. **Hecke eigenvalues give the area law of Yang–Mills theory.** Averaged over the primes with Wilson's weight, the eigenvalues of distinct Hecke–Maass forms give Wilson's area law for SU(2), at every coupling.<br>
-    *Scope:* two dimensions. It rests on theorems of constantterm/gln, as in 14. [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean)
-
-All of these use only Lean's three standard axioms: `propext`, `Classical.choice` and `Quot.sound`. Four take a named input: the step to 246 in 11, and 14 and 16, from Lean proofs elsewhere; and the last step of 13, from a classical theorem not yet in Lean. The main results in physics are also collected in one theorem, [`physics`](Physics.lean).
+[Map](#how-it-connects) · [Main theorems](#main-theorems) · [Proofs by others](#proofs-by-others) · [Milestones](#milestones) · [Open problems](#open-problems) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Website](https://latticedefect.github.io/unified-field-lean/overview.html)
 
 ## How it connects
 
@@ -120,18 +55,92 @@ flowchart LR
   class NS,WC open
 ```
 
-Arrows run from a result to what is built on it, and dotted arrows lead to what is open. The thick lines are the theorems that join number theory to physics:
+Arrows run from a result to what is built on it; dotted arrows lead to what is open. The thick lines are theorems that join number theory to physics:
 
 | | The join | Lean |
 |---|---|---|
 | **A** | The quantum states near the singularity are the odd Hecke–Maass forms. | [`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean) |
 | **B** | The sum over degree-`p` covers of a solution of Einstein's equations is the Hecke operator `T_p`. | [`coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean) |
 | **C** | Averages of Hecke eigenvalues over the primes give the area law of two-dimensional SU(2) Yang–Mills, at every coupling. † | [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean) |
-| **D** | Ramanujan's bound and the lattice mass gap have one form: every eigenvalue of an operator, except the top one, satisfies `λ² ≤ 4q`, strictly for the gap. Each side is proved separately; neither is derived from the other. | [`every_level_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean), [`uniformGap_iff_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean) |
+| **D** | Ramanujan's bound and the lattice mass gap are one condition: every eigenvalue but the top one satisfies `λ² ≤ 4q`, strictly for the gap. Each side has its own proof; neither follows from the other. | [`every_level_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean), [`uniformGap_iff_root`](Vendor/Whole/Dec27/PastExtremal/Root.lean) |
 
-† rests on theorems of constantterm/gln, which are proved in Lean and stated here by name, but not built here.
+† uses theorems of constantterm/gln, proved in Lean and stated here by name, but not built here.
 
 [The full map](docs/ARCHITECTURE.md) has every arrow with its theorem. [The dictionary](docs/record/dictionary.md) lists the identities one by one.
+
+## Main theorems
+
+Each has its claim, its scope, and links to the Lean. All use only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. A dagger † marks a step that takes a named input from outside this repository.
+
+### Physics
+
+1. **The quantum states of a vacuum universe near its singularity are Hecke–Maass forms.** The vacuum Bianchi IX equations reduce to the BKL billiard on `PGL₂(ℤ)\ℍ`. There the odd Hecke–Maass forms are a complete basis for the Wheeler–DeWitt equation, with unitary evolution. Up to height `T ≥ 1` there are `T²/24` of them, within `23 T^{5/3}`, and none of their mass escapes into the cusp.<br>
+   *Scope:* homogeneous universes, that is, one point of space. [`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean), [`table_weyl_law`](Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean), [`noEscape`](Vendor/Whole/Dec25/NoEscape/Join.lean)
+
+2. **Einstein's vacuum equations are the classical limit of a quantum lattice.** As `ħ → 0`, its states follow every periodic Gowdy vacuum metric, and only vacuum metrics. With no condition but bounded energy, the limit is Einstein's equations with null radiation as the source.<br>
+   *Scope:* metrics in time and one direction, inside one fundamental domain. In the vacuum case, states with the energy of the metric's waves and zero total momentum. [`rootIIVacuum`](Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean), [`rootII_light`](Vendor/Whole/Dec31/RipplesLight/RootIILight.lean)
+
+3. **In four dimensions, symmetry alone forces Einstein's tensor.** A Lorentz-equivariant law that is a 3-form in the frame and the curvature is `α(Ric − ½Rg) + λg`. That it is linear in the curvature is proved, not assumed.<br>
+   *Scope:* the constants `α` and `λ` stay free. [`natural_einstein`](Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean)
+
+4. **At strong coupling, SU(N) lattice Yang–Mills theory in four dimensions has a mass gap and confines, for every `N ≥ 2`.**
+   - Mass gap, uniform in the volume: `β ≤ 11/25` for SU(2), `β < 9/40` for SU(3), `β < N²/40` for `N ≥ 4`. [`gap_ranges`](Vendor/Whole/Dec31/CurvatureGap/Gap.lean)
+   - Area law for Wilson loops: `β < N²/24`, the theorem of Cao, Nissim and Sheffield. [`wilson_loop_area`](Vendor/Whole/Dec31/CurvatureGap/Loop.lean)
+   - No zeros of the partition function in a strip around the couplings of the gap, for all large boxes. [`noZeros_ranges`](Vendor/Whole/Dec31/CurvatureGap/MixStrip.lean)
+   - As `β → 0`, for `N ≥ 3`: string tension `E(β)` and lightest glueball mass `4E(β)`, to leading order. [`string_two_sides`](Vendor/Whole/Dec27/ColourClimb/StringAllN.lean), [`mass_four_links`](Vendor/Whole/Dec27/ColourOrbits/ColourMass.lean)
+
+   *Scope:* strong coupling. Weak coupling and the continuum, which the Millennium problem asks for, are open.
+
+5. **Exact black holes, and the temperature of horizons.**
+   - Kerr, Kerr with a cosmological constant of either sign, and Myers–Perry in every even dimension from four all solve Einstein's equations. [`kerr_isVacuum`](Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean), [`isEinstein_turning`](Vendor/Whole/Jan01/TurningLambda/Hole.lean), [`mpMetric_isVacuum`](Vendor/Whole/Dec24/GravityLaw/MyersPerryVacuum/Vacuum.lean)
+   - Kerr's horizon radiates with Planck's spectrum at `κ/2π` and obeys the first law. [`hawking_metric`](Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean), [`first_law_of_metric`](Vendor/Whole/Dec24/GravityLaw/Horizon.lean)
+   - Kerr has no scalar mode of real frequency, apart from `0` and `mΩ₊`, which are not covered. [`hole_noMode_all`](Vendor/Whole/Dec24/GravityLaw/Greybody/ModeStability.lean)
+   - An observer in de Sitter space sees the temperature `H/2π`, for every mass and dimension. [`observer_warm`](Vendor/Whole/Jan01/SphereField/Observer.lean)
+
+   *Scope:* free fields on a fixed background; Kerr below extremality.
+
+### Number theory
+
+6. **Every squarefree `n ≡ 5, 6, 7 (mod 8)` is a congruent number,** the area of a right triangle with rational sides.<br>
+   *Scope:* no hypothesis. It uses OpenAI's rank theorem; that the one implies the other is due to Stephens (1975). [`isCongruent_of_mod_eight`](Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean)
+
+7. **The sign of the functional equation of `L(E, s)` is `(−1)^rank`, for every elliptic curve over `ℚ`.** And if `∏_{p ≤ x} N_p/p` grows like `C (log x)^r`, the original form of Birch and Swinnerton-Dyer, then `r` is the rank (Goldfeld).<br>
+   *Scope:* both use OpenAI's rank theorem. That the product grows so is open. [`sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean), [`deepRHCentre_exponent`](Vendor/Whole/Jan01/DeepCentre/CentreJoin.lean)
+
+8. **The nontrivial zeros of `ζ` are the spectrum of the modular surface.** The eigenvalues of its Lax–Phillips generator are exactly `(ρ − 1)/2`.<br>
+   *Scope:* a restatement of the Riemann hypothesis, not another proof of it. [`surface_isEigen_iff_zeta`](Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean)
+
+9. **Even Hecke–Maass forms exist, and there are infinitely many even cusp forms** (Selberg). At least `cT² − CT log T − 1` lie below height `T`.<br>
+   *Scope:* level one, for some `c > 0`. [`even_waves`](Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean), [`even_cusp_count`](Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean)
+
+10. **Supersingular curves and modular forms, at every prime level `p`.** For the Hecke operator at `ℓ ≠ p` on the supersingular curves in characteristic `p`:
+    - its eigenvalues on vectors of sum zero are eigenvalues of `T_ℓ` on `S₂(Γ₀(p))` (Jacquet–Langlands), of size at most `2√ℓ` (Ramanujan); [`brandt_hecke_exact_every_level`](Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean), [`ramanujan_every_level`](Vendor/Whole/Dec23/FltInputs/EveryLevel.lean)
+    - as `p` grows they follow Serre's law; [`serreMoments_supersingular`](Vendor/Whole/Dec27/PastExtremal/EntryMult.lean)
+    - for `p ≥ 5` its trace is a sum of class numbers (Eichler). [`eichler_trace_formula`](Vendor/Whole/Jan01/EichlerTrace/Assembly.lean)
+
+    *Scope:* weight 2. Classical theorems, here in Lean on Anthropic's Fermat library.
+
+11. **Primes in arithmetic progressions, with one constant for every modulus.** The error is of square-root size, and the least prime `p ≡ a (mod Q)` is at most `K (φ(Q)(1 + log(Q + 1)))²`. Bombieri–Vinogradov follows, and then infinitely many pairs of primes at most 246 apart. †<br>
+    *Scope:* from the proved Riemann hypothesis for Dirichlet `L`-functions. † The step to 246 is Polymath's theorem, in AxiomMath's Lean proof. [`psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean), [`least_prime_AP_sharp`](Vendor/Whole/Dec26/PrimesInAP/LeastPrimeSharp.lean), [`bombieriVinogradov`](Vendor/Whole/Jan01/BoundedGaps/BV.lean), [`prime_gap_le_246`](Vendor/Whole/Jan01/BoundedGaps/Gaps.lean)
+
+12. **abc holds over every imaginary quadratic field, uniformly in the field,** with error `A(1 + log |disc F|)^201`, one `A` for each `ε`.<br>
+    *Scope:* a second proof, by OpenAI's method for `ℚ`, independent of Alpöge's for all number fields. [`relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean)
+
+13. **The parity problem for twin primes is a question about ranks.** For odd `n` with `n(n + 2)` squarefree, `μ(n) μ(n + 2)` is the product of the local signs of the Frey curve `y² = x(x − n)(x + 2)` at its odd nodes. It averages to zero exactly when the signs `(−2/n)(−1)^rank` do. †<br>
+    *Scope:* a translation of the problem, not a solution. † The second sentence uses the classical formula for local root numbers. [`twin_parity_nodes`](Vendor/Whole/Dec30/FreyChain/Chain.lean), [`twinFrey_sign`](Vendor/Whole/Dec30/FreyChain/TwinFrey.lean), [`twinParityZ_iff_ranks`](Vendor/Whole/Dec30/FreyChain/Chain.lean)
+
+14. **Every symmetric power of an odd Hecke–Maass form is a cusp form** on `GL_{m+1}` over `ℚ`, unramified at every prime. †<br>
+    *Scope:* level one. † Uses theorems of constantterm/gln, proved in Lean. [`wave_powers`](Vendor/Whole/Dec31/WavePowers/WavePowers.lean)
+
+### Joining the two
+
+15. **Hecke operators are sums over covers of solutions of Einstein's equations.** A space-time with two commuting symmetries carries a torus. Its degree-`p` covers are again solutions, and the sum of a wave over them is `T_p`.<br>
+    *Scope:* Gowdy metrics, at every prime `p`. [`cover_isGowdySolution`](Vendor/Whole/Dec24/GravityLaw/HoleCover.lean), [`coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean)
+
+16. **Hecke eigenvalues give the area law of Yang–Mills theory.** Averaged over the primes with Wilson's weight, the eigenvalues of distinct Hecke–Maass forms give Wilson's area law for SU(2), at every coupling. †<br>
+    *Scope:* two dimensions. † Uses theorems of constantterm/gln, as in 14. [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean)
+
+The main results in physics are also one theorem, [`physics`](Physics.lean).
 
 ## Proofs by others
 
