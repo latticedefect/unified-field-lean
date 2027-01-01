@@ -16685,6 +16685,7 @@ import Vendor.Whole.Dec31.MeetIntegers.Lengths
 import Vendor.Whole.Dec31.MeetIntegers.Arakelov
 import Vendor.Whole.Dec31.MeetIntegers.PrimeNumbers
 import Vendor.Whole.Dec31.MeetIntegers.Degrees
+import Vendor.Whole.Dec31.MeetIntegers.IntegerLegs
 import Vendor.Whole.Dec31.SU3Form.Full
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Dec31.FamilyCoupling.Axioms
@@ -16775,8 +16776,6 @@ import Vendor.Whole.Dec31.ThesisCh7.Braid
 import Vendor.Whole.Dec31.ThesisCh7.GoldenPID
 import Vendor.Whole.Dec31.ThesisCh7.Ollivier
 import Vendor.Whole.Dec31.ThesisCh7.Remaining
-import Vendor.Whole.Dec31.ThesisCh7.GoldenDet
-import Vendor.Whole.Dec31.ThesisCh7.BraidKernel
 import Vendor.Whole.Dec31.ThesisCh7.Axioms
 import Vendor.Whole.Dec31.VacuumCensorship.Axioms
 import Vendor.Whole.Dec31.SixBodies.SixBodies
