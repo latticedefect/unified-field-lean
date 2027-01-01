@@ -18363,6 +18363,19 @@ Tom, 2026-12-31: "that seems pretty impactful the determinant and tennis racket,
 **What it teaches.** The racket's handle, the twisted box's modes and the amplituhedron's lens row are one matrix at three traces; their determinants are traces and entries of its products. At one loop every mode of the box is a boost whose rapidity is bounded below only by about `2/l`, which vanishes as the box grows: a large box is near the edge `a = 2`, where the Gaussian fails. The gap must come from the tunnelling of join 712, not from a determinant.
 
 **Not here.** Link 5 did not move. The upper bound on the slowest mode (needs the spectrum of `Am`).
+## 717. Chapter 4 and Arkani-Hamed: the cosmohedron's Catalan numbers are the Hecke moments at `q = 1`, and the finite-spin orders, 2026-12-31
+
+Tom: "what about nima's stuff", "Wire them here". `Vendor/Whole/Dec31/ThesisCh4/ArkaniHamed.lean`, namespace `RH.ThesisCh4.ArkaniHamed`.
+
+* **Cosmohedron (ch. 4, receipt 137).** The chapter had `C₃ = 5`, `C₄ = 14`, `C₇ = 429` as a "proposed correspondence" with no
+  incidence-preserving map. The map is the tree's `RH.PositiveGeometry.faces_weight_eq_moment` (Dec25, on the whole face lattice of the
+  associahedron). At `q = 1` only vertices weigh: `vertices_eq_catalan` (the `(n + 2)`-gon's associahedron has `catalan n` vertices, from
+  `gen_succ`, `genR_succ`, Mathlib's `catalan_succ'`), `catalan_eq_moment` (`catalan (n + 1) = ∫₀^π (2 − 2cos θ)^n haar`), `chapter_catalans`.
+  So the three numbers sit on the same Sato–Tate law as the Brandt spectra, at its `q = 1` end.
+* **Finite spin (§4.1.9, seam (xix); AHH, AHO).** `finite_spin_log`: `|2S log(1 + x/2S) − (x − x²/4S)| ≤ |x|³/(2S²)` for `|x| ≤ S`;
+  `finite_spin_three` (6 and 12); `corner_rotation_order` = FLT's `orderOf_ST` (6); `corner_rotation_sq_order` (3).
+  Not proved: `|SL₂(ℤ)^ab| = 12`.
+
 ## 718. The racket's gates are free; two rackets are entangled by the controlled half-turn, for one wire, 2026-12-31
 
 Tom, 2026-12-31: "do we have our own circuits stuff", "Yes, join it to the circuit price".

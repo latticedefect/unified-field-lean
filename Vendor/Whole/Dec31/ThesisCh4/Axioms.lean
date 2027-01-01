@@ -15,6 +15,7 @@ import Vendor.Whole.Dec31.ThesisCh4.FrameworkJoins3
 import Vendor.Whole.Dec31.ThesisCh4.Leftovers
 import Vendor.Whole.Dec31.ThesisCh4.SmallItems
 import Vendor.Whole.Dec31.ThesisCh4.H4Items
+import Vendor.Whole.Dec31.ThesisCh4.ArkaniHamed
 
 #print axioms RH.ThesisCh4.orbitB_roots
 #print axioms RH.ThesisCh4.eigen_root
@@ -233,3 +234,10 @@ import Vendor.Whole.Dec31.ThesisCh4.H4Items
 #print axioms RH.ThesisCh4.H4.rung_operator
 #print axioms RH.ThesisCh4.H4.shell_incidence
 #print axioms RH.ThesisCh4.H4.shell_pairs
+#print axioms RH.ThesisCh4.ArkaniHamed.vertices_eq_catalan
+#print axioms RH.ThesisCh4.ArkaniHamed.catalan_eq_moment
+#print axioms RH.ThesisCh4.ArkaniHamed.chapter_catalans
+#print axioms RH.ThesisCh4.ArkaniHamed.finite_spin_log
+#print axioms RH.ThesisCh4.ArkaniHamed.finite_spin_three
+#print axioms RH.ThesisCh4.ArkaniHamed.corner_rotation_order
+#print axioms RH.ThesisCh4.ArkaniHamed.corner_rotation_sq_order
