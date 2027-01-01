@@ -127,3 +127,6 @@ headline theorems, the corrections, and what stays open, each linked to its Lean
 - **Every `T_q` at 167 (12-31, `JL167/{Pair, AllPrimes}`, join 715)**: `brandt_kill_pair` (relations of `T_q + k T_ℓ` pass to
   `B(q) + k B(ℓ)` at every prime level, through FLT's Hecke-algebra transfer), `jl167_joint`, **`jl167_every_prime`**:
   `charpoly(T_q | S₂(Γ₀(167)))·(X − (q + 1)) = charpoly(B_q(167))` for every prime `q ≠ 167`; item 67 done in full.
+- **Every level (12-31, `Dec31/JLEveryLevel/`, join 724)**: `jl_every_level`: the Brandt matrices of `X₀(L)` mod `p` carry the
+  `T_ℓ`/`U_ℓ` eigenvalues of `S₂(Γ₀(Lp))` (up to conjugation; exactly for real ones); item 236 at `(167, 2)`: 42 places,
+  `dim S₂(Γ₀(334)) = 41 = 2·14 + 13`, `jl_334`.

@@ -18424,3 +18424,35 @@ Tom: "okay let keep going on 7". File `Dec31/ThesisCh7/Remaining.lean` (`RH.Thes
 **Triviality.** The counts and the expansion are finite or first-order facts; the content is that they are the chapter's numbers on the tree's spectra, and the core's balance is an exact root count, not a numerical one.
 
 **Not here.** Kohnen's `g₆` (the maximal orders of `B(167, ∞)` and their ternary lattices are not in the tree); the kernel of `B₃ → PSL₂(ℤ)` (Mathlib has no presentation `ℤ/2 ∗ ℤ/3`); `det(I − B − B²)` at the lepton levels itself (its norm form is built).
+
+## 724. Jacquet–Langlands for the Brandt step at every level `Lp`, and the Eichler order of level 2 at 167, 2026-12-31
+
+Tom, 2026-12-31: "can we get jacquet langlands at every level?"; "don't we have eichler order 2", "Do item 236".
+
+**Lean.** `Vendor/Whole/Dec31/JLEveryLevel/{EveryLevel, Level334, Axioms}.lean`, `RH.JLEveryLevel`, standard axioms, no hypothesis named.
+
+**Used by name.** FLT's `modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` (stated at every level `L` prime to `p`),
+`freeAlgebra_lift_heckeOperatorBar_eq_zero_of_lift_cuspForm_eq_zero` (`ℓ ∣ N` goes to `U_ℓ`), `cuspHeckeGen_of_dvd`, `…_of_not_dvd`,
+`periodLatticeHeckeStable`, `card_eq_ssCountFormula_of_ssPlaces`, `CuspForm.finrank_gamma0_weight_two_eq_genusFormula`,
+`dedekindPsi_prime`, `dedekindPsi_of_squarefree`; `RH.Physics.brandt_kill_flt`'s proof at level `L`, `eigen_root_of_kill`;
+`RH.JL167.lattice_charpoly_of_stable`; `ThesisCh5.VacuumPrime.cusp_dims`, `nu_card`.
+
+- `brandt_kill_level`: for every prime `p`, `L` prime to `p` and prime `ℓ ≠ p`, every `R ∈ ℤ[X]` killing `H_ℓ` (`T_ℓ`, or `U_ℓ` for
+  `ℓ ∣ L`) on `S₂(Γ₀(Lp))` kills the supersingular Hecke matrix of `X₀(L)` mod `p` on vectors of sum zero.
+- `jl_every_level`: every eigenvalue of that matrix on a vector of sum zero is an eigenvalue of `H_ℓ` on `S₂(Γ₀(Lp))` or its
+  conjugate is; `jl_every_level_real`: exactly, for a real eigenvalue.
+- At `(167, 2)` (item 236): `card_places`: 42 supersingular places of `X₀(2)` mod 167 (Eichler mass `83/2` plus `1/2`);
+  `dim_334`: `dim S₂(Γ₀(334)) = 41` (`genus_334`); `split_334`: `42 = 1 + 41`, `41 = 2·14 + 13`; `jl_334`: the level-2 Brandt
+  eigenvalues are `T_ℓ`-eigenvalues at level 334, `U₂` at `ℓ = 2`.
+
+**What it teaches.** The Brandt side of Jacquet–Langlands is not special to prime level: the class set of the Eichler order of any
+level `L` is the supersingular locus of `X₀(L)`, and the toric part of `J₀(Lp)` carries its Hecke operators to the forms of level
+`Lp`, the primes dividing `L` included as `U_ℓ`. At 167 the level-2 order has 42 classes: one constant, two old copies of the
+fourteen tones, and thirteen new forms.
+
+**Checked against Sage (12-31).** `BrandtModule(167, 2).hecke_matrix(2)`: `(x − 5)(x − 1)⁶(x + 1)⁷(x² − 3x + 1)(x² + 5x + 5)·…`, the
+thesis's list. The `(6, 7)` is `U₂` on the 13 newforms of level 334 (`(x − 1)⁶(x + 1)⁷`); the `5` and `a_f ± 2` are Sage's
+normalisation at `2 ∣ N`, not `U₂` (on the old part `U₂` has the roots of `x² − a_f x + 2`).
+
+**Not here.** Realness of the Brandt eigenvalues at level `L > 1`; the converse direction and multiplicities at level `L` (the
+eigenvalue counts `1 + 28 + 13` of the level-2 matrices).
