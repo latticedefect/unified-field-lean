@@ -319,6 +319,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | the zeros as eigenvalues: with RH the Weil form is the squared norm of a Hilbert space, positive definite on windows, and a unitary flow on it has exactly the zeros as eigenvalues | `RH.MeetIntegers.norm_sq_toH`, `weilForm_definite`, `eigen_iff` |
 | the windows are dense in the mirror-symmetric part of that space, not in all of it, and with the flow in all of it: it is the flow-invariant completion of the Weil form | `RH.MeetIntegers.dense_even`, `not_dense`, `cyclic` |
 | the flow is the translation of the line: on all test functions, translating by `t` is the flow for the time `t`; the form is translation invariant, and the translates of the windows are dense | `RH.MeetIntegers.toF_translate`, `norm_toF_translate`, `translates_dense` |
+| the geometric side for every test function: its squared length is the Weil distribution of its overlap with itself | `RH.MeetIntegers.geometric_side`, `geometric_side_explicit`, `mult_eq_zeroMult` |
 | every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
 | a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
 

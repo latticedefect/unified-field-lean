@@ -20,6 +20,7 @@ Drawn on the site: [The map between two geometries](https://latticedefect.github
 - [The zeros as eigenvalues](#the-zeros-as-eigenvalues)
 - [The windows are dense](#the-windows-are-dense)
 - [The flow is the translation](#the-flow-is-the-translation)
+- [The geometric side for every test function](#the-geometric-side-for-every-test-function)
 - [What it connects](#what-it-connects)
 - [What is assumed, and what is missing](#what-is-assumed-and-what-is-missing)
 
@@ -157,6 +158,18 @@ The flow was defined on the side of the zeros, because windows are even and thei
 - **`translates_dense`**: the translates of the windows are dense in the Hilbert space of the zeros.
 
 So the flow whose eigenvalues are the zeros (`eigen_iff`) is the translation of the line of `ℤ` (`line_flow`), acting on functions on it. The Hilbert space is the completion of the windows under those translations.
+
+## The geometric side for every test function
+
+**Proved** (`GeoSide.lean`), from the tree's two-sided explicit formula (`ConnesRZ.explicit_formula`, accepted on Prove2me and vendored) and the proved RH.
+
+For a test function `f`, even or not, let `g(t) = ∫ f(s) f(s − t) ds`: how much `f` overlaps its own translate by `t` (`overlap`, `overlap_eq`). It is a test function and it is even.
+
+- **`geometric_side`**: `‖toF f‖² = W(g)`, the Weil distribution of the overlap: `ĝ(0) + ĝ(1)`, less `Σ Λ(n) n^{−½} (g(log n) + g(−log n))`, plus the infinite place (`geometric_side_explicit`). At the prime power `n` the form reads how much `f` overlaps itself moved by `log n`, the length of a return of the line to the loop of `p`.
+- **`overlap_translate`**: moving `f` does not change `g`, so the geometric side is translation invariant, as the zero side is (`norm_toF_translate`).
+- **`mult_eq_zeroMult`**: the multiplicity of the Hilbert space, the divisor of `ξ`, is the order of the zero of `ζ` in the strip; `ξ(s) = s(s − 1)/2 · Λ(s)`.
+
+For windows this is the old Weil form. For any `f` it says the Hilbert space's length is a count of how `f` overlaps itself at the returns of the line, corrected by the poles and the infinite place.
 
 ## What it connects
 

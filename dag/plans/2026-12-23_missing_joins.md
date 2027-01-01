@@ -18027,3 +18027,19 @@ Tom, 2026-12-31: "durieng is here wire it".
 **What it teaches.** The turn counts `24, 12, 6, 4, 2` are counts of the node's own endomorphisms of norm `1`, with Deuring proved, not named: the input `DeuringEvery` of joins 660, 695, 701 is discharged.
 
 **Not here.** That norm `1` under `θ` is degree `1` (an automorphism); the FLT theorem gives the ring map, not the degree. The node identification at `2, 3` (`exists_ssPlace` needs `p ≥ 5`).
+
+## 703. The geometric side for every test function: the Weil distribution of its overlap with itself, 2026-12-31
+
+Tom, 2026-12-31: "give the geometric side for non-even functions".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/GeoSide.lean`, standard axioms.
+
+**Used by name.** `RH.P2M.ConnesRZ.explicit_formula` (Prove2me, accepted, proved in `Vendor/P2M`); `ConnesRZ.mellinHat_conv_starInv_critical`; `Zeta23.WeilEF.completedZeta_zeros_strip`; `toF`, `toFFun_summable` (§698); `eq_half_add` (the proved RH).
+
+**The statement.** `overlap f = f ⋆ f*`, `overlap_eq`: `g(t) = ∫ f(s) f(s − t) ds`. `geometric_side`: `‖toF f‖² = weilDistribution g = ĝ(0) + ĝ(1) − Σ Λ(n) n^{−½}(g(log n) + g(−log n)) + arch(g)` (`geometric_side_explicit`). `overlap_translate`. `mult_eq_zeroMult`: `xiDivisor ρ = ord_ρ ζ` in the strip, from `ξ = s(s − 1)/2 · Λ`.
+
+**What it teaches.** The Hilbert space's length of any function on the line is a count of how the function overlaps itself at the returns `log n` of the line, with the poles and the infinite place. Translation invariance holds on both sides.
+
+**Triviality.** Given the two-sided explicit formula and `|ĝ|² = (g ⋆ g*)^`, it is bookkeeping; the one new lemma is the agreement of the two multiplicities.
+
+**Not here.** The gap does not move.
