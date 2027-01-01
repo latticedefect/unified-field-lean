@@ -10621,6 +10621,7 @@ Vendor.Whole.Dec31.CurvatureGap.Smoothing	1ef69ec334eea849b39ad66ce834cace06086a
 Vendor.Whole.Dec31.CurvatureGap.StepMeasure	b5c236034ff1049897a713e05b120e0fbfaa0e9b	53
 Vendor.Whole.Dec31.CurvatureGap.TimeChain	75562aa0bce25937a6f3fbec3cd87ccbc2f61cb0	34
 Vendor.Whole.Dec31.CurvatureGap.Walk	4140508f25daafe890896317101ea20d182dcfea	36
+Vendor.Whole.Dec31.DatedLeg.DatedLeg	550bb4d13d5588fc58f74cab5d0da15eac1f05a2	10
 Vendor.Whole.Dec31.DeepLine.AlmostDeep	f2c6d490371f452893d46bbe4b31ceb86c224b81	22
 Vendor.Whole.Dec31.DeepLine.DeepEquiv	98842e512af27f5f82bd1d89b501e425b4ba16b8	9
 Vendor.Whole.Dec31.DeepLine.EulerLog	a7583c205911871cd6898b720df83c3e6d98bba6	20
@@ -10639,6 +10640,7 @@ Vendor.Whole.Dec31.DeepLine.ZeroSq	64670f8f9c6c8e97e114e3f674db4a0c29866ad4	4
 Vendor.Whole.Dec31.DeepLine.Zeros	1c8d269c13910ec295ac1bb85852015b47ee73e5	22
 Vendor.Whole.Dec31.EdgeModes.Flip	ef714276a1efeb7c6feb323540ac942026ee46b8	29
 Vendor.Whole.Dec31.EdgeModes.Network167	6deaa2f248daada8d706f94105a7b0029539c9c3	12
+Vendor.Whole.Dec31.EnergyTime.EnergyTime	acacf37dc664d980a2b73efcdd7ed9fc9ca0ae5c	4
 Vendor.Whole.Dec31.ExactRipple.ExactRipple	d01303b8e1aaca44c6dedce36235362cb04378ee	19
 Vendor.Whole.Dec31.ExactRipple.Forced	00ceb21e2c64b877c2f7e0bb52528c8bcd91e712	3
 Vendor.Whole.Dec31.JL167.AllPrimes	26ce7c55ac75eec74c347ccd8c6fe2b63b9376a1	52
@@ -10647,11 +10649,15 @@ Vendor.Whole.Dec31.JL167.JL	f898baa5d0162be0e9739b549b0c6032c97cc3bd	24
 Vendor.Whole.Dec31.JL167.Pair	4645c34d5c2ba427ea471e8c2bf8efa142218b9e	7
 Vendor.Whole.Dec31.JLEveryLevel.EveryLevel	2ddc79b66c75d27c7a54972ebd06c44b6bfd007f	8
 Vendor.Whole.Dec31.JLEveryLevel.Level334	302d6067c05fccbf654a9ac50759165472423adb	14
+Vendor.Whole.Dec31.LateHorizon.LateHorizon	38cf554a4bc3bd5891d80e8ad05443a80abb76bd	15
 Vendor.Whole.Dec31.LedgerClose.EvenSector	4ee6f02e51efd081550acc168944e5f9cd0bc0ac	1
 Vendor.Whole.Dec31.MeetIntegers.Arakelov	fd41b7da887f01a1dbba8648588aeaf8fed90b59	10
 Vendor.Whole.Dec31.MeetIntegers.Lengths	eb21d6649cd10cecf811d35602adad9e4b58c215	16
+Vendor.Whole.Dec31.OneLoop.ClogBox	5d2edcc02022a59845067e9e94582aa9efb56d37	26
 Vendor.Whole.Dec31.OneLoop.Purity	491f2cf4ccdecebcd282c989bc41c159ba73b4ed	8
+Vendor.Whole.Dec31.OneLoop.Swaps	e7d11c6d1642d97f48d093730ab201e62cb5cbad	4
 Vendor.Whole.Dec31.OneLoop.Transfer	bb471d604a8255df014a07bb1478af76863c5612	13
+Vendor.Whole.Dec31.OnePrimeDecides.OnePrimeDecides	f503c8641ccb80a7c34003b2284d0b7f6c2cbdae	9
 Vendor.Whole.Dec31.PrimePlaquette.PrimePlaquette	bc8775d327e17fd06025ec1556b288525b61abf2	30
 Vendor.Whole.Dec31.PrimonGas.Charged	d51d6334106b0c9b60ad249c541212e0cec61914	1
 Vendor.Whole.Dec31.PrimonGas.ChiSum	2ee1f06816acc9daf955e0c3cbfea75fb659e0e3	12
@@ -10664,9 +10670,12 @@ Vendor.Whole.Dec31.RipplesLight.RootIILight	1d6f70f4415be352ec125a4b4cabf42edce0
 Vendor.Whole.Dec31.SpinningTop.CoupledTops	9c0c9114e2a4237c4c79abdc4f4c2f6b3b57f2a1	22
 Vendor.Whole.Dec31.SpinningTop.QubitCircuit	f39530e8cfdfd7713d51a034d61f6c80ada30eff	10
 Vendor.Whole.Dec31.SpinningTop.QubitPrice	5e033e9458a9e8eb7c712e3c5590387ee9eb9001	11
+Vendor.Whole.Dec31.SpinningTop.UnequalTops	d48b74d3cb3440568dca5577b9d7adceef0bde1a	13
+Vendor.Whole.Dec31.UnfoldedOnly.Joint	000a2b31989313e7c4f0d13d016e5756ce14b261	8
 Vendor.Whole.Dec31.UniverseMix.UniverseMix	554433aa4b751c7797834f3006a142c8cd346a8e	21
 Vendor.Whole.Dec31.WavePowers.SymUnitary	42b7a63355364374a60449c6822ff1e57c79b462	19
 Vendor.Whole.Dec31.WavePowers.WavePowers	34de3acf5876b9bc4db57ab15053aef8042b5646	4
+Vendor.Whole.Dec31.WavePowers.WaveProducts	e45b7b9c72bc7b2e7c421722fa02c872e1004d24	10
 Vendor.Whole.Dec31.WeilGap.CutRate	1728b144df7702a56a72636bf794d73ac8f808ec	2
 Vendor.Whole.Dec31.WeilGap.Distinct	447c78f7164dba3efe9345acacee01d07018e1ff	8
 Vendor.Whole.Dec31.WeilGap.Gap	f94c2246d75575d460233a19e1f8eb8f8ea256ab	4

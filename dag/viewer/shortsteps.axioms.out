@@ -1,0 +1,11 @@
+-- module Vendor/Whole/Dec31/ShortCounts/Powers.lean 01817353fa6a2378
+-- module Vendor/Whole/Dec31/ShortCounts/ShortCounts.lean b22fda0b68b8d630
+'RH.ShortCounts.hat_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.count_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.before_the_first_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.few_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.good_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.short_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.fiber_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShortCounts.same_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28037 MB, largest Lean process 11990 MB, 16 s compiling, done
