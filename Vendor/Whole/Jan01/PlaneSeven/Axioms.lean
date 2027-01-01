@@ -1,4 +1,4 @@
-import Vendor.Whole.Jan01.PlaneSeven.Frustration
+import Vendor.Whole.Jan01.PlaneSeven.Maximal
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -38,3 +38,21 @@ import Vendor.Whole.Jan01.PlaneSeven.Frustration
 #print axioms RH.PlaneSeven.turned_colours
 #print axioms RH.PlaneSeven.corner_sum
 #print axioms RH.PlaneSeven.loop_turns_corner
+#print axioms RH.PlaneSeven.emb_mul
+#print axioms RH.PlaneSeven.emb_one
+#print axioms RH.PlaneSeven.emb_norm
+#print axioms RH.PlaneSeven.emb_trace
+#print axioms RH.PlaneSeven.emb_square
+#print axioms RH.PlaneSeven.loops_are_golden
+#print axioms RH.PlaneSeven.two_loops
+#print axioms RH.PlaneSeven.loop_disc
+#print axioms RH.PlaneSeven.loops_everywhere
+#print axioms RH.PlaneSeven.phi2_diag
+#print axioms RH.PlaneSeven.golden_root_is_turn
+#print axioms RH.PlaneSeven.loop_is_turn
+#print axioms RH.PlaneSeven.cell_twelve_curve
+#print axioms RH.PlaneSeven.ramified
+#print axioms RH.PlaneSeven.isOrder_O12
+#print axioms RH.PlaneSeven.coords_twelve
+#print axioms RH.PlaneSeven.cell_twelve_maximal
+#print axioms RH.PlaneSeven.cell_twelve_ring

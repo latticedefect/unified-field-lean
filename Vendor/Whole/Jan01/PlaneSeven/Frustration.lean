@@ -22,8 +22,9 @@ of receipt 87).
 prime; on the colours the trace is minus the colour `0` and `2` is `3 − 1`, three colours at a corner less the one that two corners share. Two small integers agree
 on each side. `loop_turns_corner` is a map between `ω` and the colours; it is the reduction of `ℤ[ω]` modulo `√−7`.
 
-**Not here.** A map from the golden plane of `B₂(167)` to the colours. That the two loops of the network's cell 12 are `±ω` and its conjugate is receipt 87 (Sage), not
-Lean. That `137` is the strength of light is the chapter's reading; so is the word frustration.
+**Next.** `Loop.lean` and `Maximal.lean`: the two loops of the network's cell 12 are the golden Frobenius (receipt 87, now in Lean).
+
+**Not here.** A map from the golden plane of `B₂(167)` to the colours. That `137` is the strength of light is the chapter's reading; so is the word frustration.
 -/
 
 set_option autoImplicit false
