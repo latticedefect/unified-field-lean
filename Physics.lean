@@ -118,6 +118,8 @@ structure Physics : Prop where
     Tendsto (fun δ => Bogoliubov.occupation (Bogoliubov.toU κ (Bogoliubov.packet φ (om - m * Ω) δ))) (𝓝[>] 0) (𝓝 ((1 / (Real.exp ((om - m * Ω) / (κ / (2 * Real.pi))) - 1) : ℝ) : ℂ))
   /-- It radiates massless quanta of spin one half too, at the same temperature and by Fermi's law, for every frequency. -/
   hole_spin_half : type_of% @Pauli.hole_spin_half
+  /-- For the electron its mass drops out there: every wave of Dirac's equation with a mass and a charge becomes, at the horizon, a free wave of a frequency that has the energy, the turning and the charge in it, and not the mass. -/
+  electron_at_horizon : type_of% @Pauli.electron_at_horizon
   /-- Empty space that expands at the rate `H` is warm at `H/2π`: what one observer sees of a free field is in heat balance there and at no other temperature, for every mass and dimension. -/
   space_is_warm : type_of% @SphereField.observer_warm
   -- Quantum gravity
@@ -206,6 +208,7 @@ theorem physics : Physics where
   hole_with_lambda := TurningLambda.isEinstein_turning
   hole_is_warm := Bogoliubov.hawking_metric
   hole_spin_half := @Pauli.hole_spin_half
+  electron_at_horizon := @Pauli.electron_at_horizon
   space_is_warm := @SphereField.observer_warm
   one_point := Root.RootI
   limit := EinsteinLimit.rootIIVacuum

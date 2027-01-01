@@ -260,7 +260,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @hawking: Hawking radiation; Bogoliubov coefficients; greybody factors; mode stability
 - plain: a hole glows, and how much of the glow gets out
-- names: `hole_spin_half` `spin_half_number` `spin_half_le_one` `Hawking radiation of fermions` `fermi_of_bogoliubov` `hawking_` `Bogoliubov` `greybody` `noMode` `exists_hole_scattering` `Whiting` `Teukolsky` `Planck` `occ_planck` `occupation`
+- names: `electron_at_horizon` `electron_number` `atHole` `hole_spin_half` `spin_half_number` `spin_half_le_one` `Hawking radiation of fermions` `fermi_of_bogoliubov` `hawking_` `Bogoliubov` `greybody` `noMode` `exists_hole_scattering` `Whiting` `Teukolsky` `Planck` `occ_planck` `occupation`
 - where: Jan01/Pauli (Hole), Dec24/GravityLaw, Dec25/RootIILimit
 
 ### @thermo: Black-hole thermodynamics; first law; Bekenstein–Hawking and Cardy entropy
@@ -328,6 +328,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - plain: no two electrons in one state; exchange changes the sign
 - names: `shy` `shy_filled` `primes_shy` `hole_spin_half` `spinHalfNumber` `Fermi–Dirac distribution` `occupation number` `two_kinds` `no_two_in_state` `slater_ne_zero_iff` `same_falls` `anti_least` `electron_is_anti` `at_rest_two` `fermi_least` `packed_turns` `prime_once` `seaEnergy` `fermion_gas` `half_spin_silent` `exclusion` `Pauli` `fermion` `boson` `Slater determinant` `identical particles` `spin-statistics` `filled sea` `Dirac sea` `Fermi sea` `Fermi energy` `degeneracy pressure` `white dwarf` `squarefree`
 - where: Jan01/Pauli, Dec29/SpinSlip (the sea), Dec31/PrimonGas (Gas), Jan01/TorsionForms (Electron)
+
+### @electronmass: Rest mass of the electron; hierarchy problem; gravitational coupling of the electron; Planck mass
+- plain: how heavy the electron is, and why gravity is so weak on it: 107 golden steps below Planck
+- names: `vacMass` `vacuum_trace` `vacuum_det` `vacMass_slope` `vacuum correction` `one-loop determinant` `predicted G` `rungMass` `depth_is_197` `two_forms` `rung_coupling` `rung_turns` `rung_hole` `electron_at_horizon` `atHole` `planck_from_alphaG` `electron_rung` `rung_stiffness` `tower_chords` `depths` `n_e` `n_e_formula` `alpha_G` `m_Pl` `electron mass` `phi^107` `φ^(-214)` `25/27` `4 + φ` `electron_line` `electron_bare_mass` `electron_slope` `E197` `level 197`
+- where: Jan01/Pauli (Rung, Electron), Jan01/ThesisCh12 (Numbers, Stiffness, TreeJoins), Dec31/ThesisCh5 (HeckeTable), Dec30/ThesisDirac (ElectronLine, ElectronFlow, RestClock), docs/DERIVATION_CHAIN_CLEAN.md §9.1, docs/thesis_ch7 §7.3.2, docs/thesis_ch12 §12.1.2, intake/raw/thesis_lean_framework/Framework/Brandt/LeptonPhiDepth.lean
 
 ### @torsion: Einstein–Cartan theory; torsion bounce
 - plain: a universe that spin turns round before it can collapse

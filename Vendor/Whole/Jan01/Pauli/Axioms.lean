@@ -3,6 +3,9 @@ import Vendor.Whole.Jan01.Pauli.Packed
 import Vendor.Whole.Jan01.Pauli.Primes
 import Vendor.Whole.Jan01.Pauli.Warm
 import Vendor.Whole.Jan01.Pauli.Hole
+import Vendor.Whole.Jan01.Pauli.Electron
+import Vendor.Whole.Jan01.Pauli.Rung
+import Vendor.Whole.Jan01.Pauli.Vacuum
 
 #print axioms RH.Pauli.two_kinds
 #print axioms RH.Pauli.no_two_in_state
@@ -27,3 +30,16 @@ import Vendor.Whole.Jan01.Pauli.Hole
 #print axioms RH.Pauli.spin_half_number
 #print axioms RH.Pauli.hole_spin_half
 #print axioms RH.Pauli.hole_is_shy
+#print axioms RH.Pauli.electron_at_horizon
+#print axioms RH.Pauli.electron_number
+#print axioms RH.Pauli.depth_is_197
+#print axioms RH.Pauli.two_forms
+#print axioms RH.Pauli.rung_coupling
+#print axioms RH.Pauli.rung_planck
+#print axioms RH.Pauli.rung_turns
+#print axioms RH.Pauli.rung_hole
+#print axioms RH.Pauli.vacuum_trace
+#print axioms RH.Pauli.vacuum_det
+#print axioms RH.Pauli.electron_bare
+#print axioms RH.Pauli.vacMass_zero
+#print axioms RH.Pauli.vacMass_slope

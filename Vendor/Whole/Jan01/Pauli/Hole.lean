@@ -16,7 +16,7 @@ The share is `1/(e^{2πω/κ} + 1)`: Fermi's law, at the same temperature `κ/2�
 
 **What it teaches.** One calculation, two laws: the same transform gives `−1` with the form of a field that shares and `+1` with the total of one that excludes. A turning hole amplifies light with `ω < mΩ` (superradiance) and does not amplify these: there the number is between one half and one.
 
-**What it is not.** Not the electron, which has a mass and a charge: neither is here. The wave near the horizon is a function of one null coordinate, as for the scalar wave there; how the spinor of the whole metric comes down to this is not here (the separated equation is `RH.DiracTwistor`), nor the part that scatters back. That the number found is the share of the negative frequencies in the filled sea is the definition of `spinHalfNumber`, and not derived from a field operator.
+**What it is not.** Not the electron, which has a mass and a charge: neither is here. They are in `Electron.lean`, where the mass drops out at the horizon (`electron_at_horizon`). The wave near the horizon is a function of one null coordinate, as for the scalar wave there; how the spinor of the whole metric comes down to this is not here (the separated equation is `RH.DiracTwistor`), nor the part that scatters back. That the number found is the share of the negative frequencies in the filled sea is the definition of `spinHalfNumber`, and not derived from a field operator.
 
 `RH.HawkingRungs.fermi_of_bogoliubov` takes the two relations as hypotheses; here they are theorems.
 -/

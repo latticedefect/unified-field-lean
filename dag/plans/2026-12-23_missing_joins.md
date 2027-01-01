@@ -20630,7 +20630,7 @@ equation of `χ₅` as a theorem (here both sides are values). `EnergyTime`, `Va
 
 **What it teaches.** One transform gives both laws: `−1` with the form of what shares, `+1` with the total of what excludes. Where the hole turns faster than the wave (`ω < mΩ`) light is amplified (`RH.KerrSuperradiance`), and these only fill more than half (`more_than_half`).
 
-**Not here.** The electron: its mass and its charge are not in it; how the spinor of the whole metric comes down to one null coordinate; the part scattered back. That the number found is the share of the negative frequencies is the definition (the filled sea of `electron_is_anti`), not derived from a field operator.
+**Not here.** The electron: its mass and its charge are not in it (since then: join 854); how the spinor of the whole metric comes down to one null coordinate; the part scattered back. That the number found is the share of the negative frequencies is the definition (the filled sea of `electron_is_anti`), not derived from a field operator.
 ## 851. One theory, as one Lean proposition: number theory, physics and the bridges, proved with no hypothesis, 2027-01-01
 
 Tom, 2027-01-01: "can you keep going please there is way moer to do, golf wire and conntect find the elegance".
@@ -20676,6 +20676,22 @@ horizons `p/2` and `½` (`RH.SpinningTop.handle_is_kerr`), and each Frobenius of
 horizon, is never reached by a curve, because `4p` is not a square: the same reason `RH.MatterFlip.matter_never_rests` gives for `τ`.
 
 **Not here.** A transfer of the root from one instance to another: the root is shared, not carried.
+## 854. The electron at the horizon: its mass drops out, its charge does not; and the thesis's electron mass joined, its depth a count at 197, 2027-01-01
+
+`Vendor/Whole/Jan01/Pauli/{Electron, Rung, Vacuum}.lean`, `RH.Pauli`, standard axioms, no `sorry`. Tom: "we shoudl have the electrons mass now", "we derived the mass find and join them", "what about the 197", "look at alpha and g2 in the thesis".
+
+**1. At the horizon.** On the tree's radial pair of Dirac's equation in Kerr's metric, with a rest mass and a charge on the hole (`dirac_separation`, `charged_separation`, `horizon_none`): for every solution, `R₋ e^{−iω̂r*}` and `√Δ R₊ e^{iω̂r*}` have limits at the horizon, with `ω̂ = ω − kΩ + α r₊/(r₊² + a²)` (`electron_at_horizon`). Neither the mass nor the constant `ℓ` is in `ω̂`. The two limits are not both zero unless the wave is, and `|A|² − |B|²` is the flow. A packet of that frequency is filled by Fermi's law at `κ/2π` (`electron_number`), so join 849 holds for the electron's frequency.
+
+**2. The thesis's mass.** `m = m_Pl φ^{−107} √(25/27)` (derivation chain, chapters 7 and 12) was in four places. Joined: 107 is `2 tr B² + tr B` on the network at 197, and the chain's `2 · 54 − 1` is the same count, the one being the single loop there (`depth_is_197`, from `tower_chords`); `G m² = (25/27) φ^{−214}` is `25/27` of the lattice's shear over its squeeze at rung 107 (`rung_coupling`, from `electron_rung`); such electrons turn the universe at `(400/9) φ^{−214}/G` (`rung_turns`, join 840); a hole at rest is as hot as such an electron is heavy at the length `φ^{107} √(27/25) √G/8π` (`rung_hole`). The chain's own factor `1 + (4 + φ)/144`, the 4 being the trace at 167, is within one part in two thousand of `27/25` when squared (`two_forms`).
+
+**What it is against measurement** (CODATA 2022, `m_Pl/m_e`): chapter 12's form `0.031 %` off, the chain's `0.0098 %`, the error of the measured ratio `0.0011 %`. That the mass is the electron's, the depth and the factors are readings and not derived.
+**Tried for what is left, as they stand, nothing adjusted:** the digits of `α` (chapter 6.4), the electron's magnetic digits at 197 (chapter 7.5), the resolvents at 197 and 167, the first step of the flow at 197. None fits. Set aside: after the chain's form what is left in the bracket is `(−2.00 ± 0.23) α`, which some whole multiple of `α` fits by chance in about 46 of 100 cases.
+
+**3. The vacuum.** The `25/27` has owners: `5` is the electron's own mass on the network at 197 (`electron_bare`, from `RH.ThesisDirac.electron_bare_mass`) and `27 = |det B₂(167)|`, so `1/√27` is the one-loop factor of a real field with the vacuum's network as its kernel (`vacMass_zero`). Shift that kernel by `s`: the vacuum answers with `tr B₂(167)⁻¹ = −12`, exactly (`vacuum_trace`, `vacuum_det`), and the mass changes by the share `6 s` (`vacMass_slope`).
+A prediction, not a theorem: with `s = α²`, `G = 6.67449 · 10⁻¹¹` from the electron's mass, `α` and the two networks; measured `6.67430(15)`, so `1.2` errors off where without the shift it is `27`. Of the two most precise single measurements (Nature 2018) it agrees with `6.674484(78)` and is `3.9` errors from `6.674184(78)`. That the shift is `α²` is a reading. About twenty corrections were tried in all, so a fit this good by chance is perhaps one in five. A better `G` decides it.
+
+**Not here.** The packet is not built from the exact waves; what gets away to infinity; the charge's own pull on the metric; a reason for the depth or the factor.
+
 ## 855. Ramanujan's `Δ` is a strict root of the one statement at every prime, 2027-01-01
 
 Continues join 853. **Lean.** `Vendor/Whole/Jan01/OneTheory/DeltaRoot.lean`, `RH.OneTheory`, standard axioms (`OneTheory/Axioms.lean`).
