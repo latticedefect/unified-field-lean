@@ -18043,3 +18043,28 @@ Tom, 2026-12-31: "give the geometric side for non-even functions".
 **Triviality.** Given the two-sided explicit formula and `|ĝ|² = (g ⋆ g*)^`, it is bookkeeping; the one new lemma is the agreement of the two multiplicities.
 
 **Not here.** The gap does not move.
+
+## 705. Jacquet–Langlands at 167: `charpoly(T₂ | S₂(Γ₀(167))) = charpoly(B₂(167))/(T − 3)`, 2026-12-31
+
+Thesis chapter 5, item 67 (the bridge from the network to modular forms).
+
+**Lean.** `Vendor/Whole/Dec31/JL167/{Bridge, JL, Axioms}.lean`, `RH.JL167`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.Physics.brandt_hecke_exact_every_level` (Jacquet–Langlands for the abstract supersingular Hecke matrix at every
+prime level); `RH.PastExtremal.EntryMult.entry_eq_rootMult`; `RH.ThesisCh5.phi_two_correspondence`, `FLT167.ssJ_injective`, `ssJ_zero`;
+`HeckeMatrix.exists_ssPlace`, `jv_mem`, `TraceBound.ss_evalAt_injOn`, `HeckeRelation.fibrePoly_map`; FLT's `phi_eq_phiTwo`,
+`ssJSet_eq_ssJSetHasse`, `ofNat1728_mem_ssJSetHasse_iff`, `mem_ssJSet_of_mem_roots_fibrePoly`, `card_eq_of_ssJSet`, `ssJSet_finite`;
+`ThesisCh4.charpoly_eq`, `cpZ_factor`, `qb_roots_eq`, `golden_split`; `ThesisCh5.VacuumPrime.cusp_dims`.
+
+- `sj_mem`, `placeEquiv`, `hecke_entry` (the one bridge): under `𝔽₁₆₇[i] → K`, the 15 listed `j`'s are all the supersingular places at 167,
+  and FLT's `ssHeckeMatrixC 167 K 1 2` is `B167ᵀ`. Supersingularity is carried from `1728` along a spanning tree of `B167` by the theorem
+  that `Φ₂`-neighbours of a supersingular `j` are supersingular; nothing is enumerated.
+- `jl167_eigenvalue`: every eigenvalue `≠ 3` of `B₂(167)` is an eigenvalue of `T₂` on `S₂(Γ₀(167))`.
+- `jl167_charpoly`: `charpoly(T₂)·(X − 3) = charpoly(B₂(167))`; `jl167_charpoly_explicit`: `charpoly(T₂) = (X² + X − 1)Q_b`.
+
+**What it teaches.** The network's fourteen cusp tones are exactly the `T₂`-spectrum of weight-two forms of level 167, each once: the golden
+pair is the form with Hecke field `ℚ(√5)`, `Q_b` the other Galois orbit. The photon `3` is the Eisenstein series, the one tone the
+forms do not carry. The tones are simple because `Q_b ≡ −64X + 16 mod X² + X − 1`.
+
+**Not here.** The `q ≤ 43` clause of item 67; the other `T_ℓ` at 167 (the same proof with `ℓ` odd needs `Φ_ℓ` over `𝔽₁₆₇²`, which the tree has
+only for `ℓ = 2`); item 236 (the Eichler order of level 2).

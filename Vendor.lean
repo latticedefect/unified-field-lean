@@ -16691,6 +16691,9 @@ import Vendor.Whole.Dec31.UnfoldedLimit.Examples
 import Vendor.Whole.Dec31.ThesisCh4.OrbitThreshold
 import Vendor.Whole.Dec31.ThesisCh4.GoldenCore
 import Vendor.Whole.Dec31.ThesisCh4.CharPoly
+import Vendor.Whole.Dec31.JL167.Bridge
+import Vendor.Whole.Dec31.JL167.JL
+import Vendor.Whole.Dec31.JL167.Axioms
 import Vendor.Whole.Dec31.ThesisCh4.Substrate
 import Vendor.Whole.Dec31.ThesisCh4.Spectrum167
 import Vendor.Whole.Dec31.ThesisCh4.PhiIdentities
