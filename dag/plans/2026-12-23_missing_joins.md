@@ -19263,3 +19263,21 @@ Tom, 2027-01-01: "keep going on gln".
 So the level spaces form a directed system of unitary flows.
 
 **Not here.** The limit space itself over `Ẑ^×`, and multiplicities.
+
+## 781. Thesis chapter 10 (September text): the effective action's saddle is unique, its Gamma integral exact, the colours of `B₂(167)` found, 2027-01-01
+
+Tom, 2026-12-31: chapter 10 mined like chapters 4–9 ("join and not just build", "not by name, by related field concept"). Source `new-physics@df9e46f0c`, `thesis_final/10_sm_lagrangian/chapter.md` (the 09-09 text; later rewrites start 09-26), read whole; not saved in the repo (the `.git/info/exclude` line was refused, as for ch. 9). Work list `dag/plans/2027-01-01_thesis_ch10_lean_todo.md` (161 items, 94 done, 14 corrections). New: `Vendor/Whole/Dec31/ThesisCh10/{Colour, Clifford, Ihara, Action, Axioms}.lean`, 64 `#print axioms`, all standard.
+
+Searched first, and joined by name: the real spectrum `RH.GapSurvival.spec167` with `B167_diag`, ch. 6's fixed point `alpha_fixed_point_167` and `RH.DressedLight.steps`, Deligne at 167 `RH.OpenEnd.Resonances.cusp_ramanujan`, join 761's `RH.Propagator.network_det` and `mode_mass_every_level` (the same Bass identity and circle), ch. 4's `charpoly_eq`, ch. 5's `Chirality.fRR_*` and `HeckeTable.phonon_product`, ch. 7's `Spectral.plane_matrix`, `walk_matrices`, `clifford_blocks`, Tom's gammas as `RH.DiracTwistor.gam`, ThesisDirac's FCC hop and `green`, the level certificates `RH.FillM8.c197`, `c263`, `RH.ThesisCh4.c349`.
+
+- **`Action.saddle_identity`, `saddle_iff`**: `zΓ'(z) = −z + 137 + Σλ/(z − λ)` for `Γ_eff = −z + log det(zI − B) + 122 log z` (`gammaEff_eq_det`, `hasDerivAt_gammaEff`): the saddle equation is ch. 6's Banach equation, so `122 = 137 − H(167)` is forced (`resolvent_shift` for every matrix). `link_V`: `−zΓ' = V_α'`.
+- **`Action.saddle_exists_unique`**: `Γ'` is strictly decreasing on `(3, ∞)` (`gammaD_strictAnti`), so exactly one `z > 3` is a critical point, a maximum, in `[137.0315, 137.0322]` (ch. 6's fixed point). The chapter's "unique fixed point" is a theorem.
+- **`Action.gamma_integral`**: `∫₀^∞ z^{122} e^{−z} det(zI − B) dz = 122! · 49236337454724545874032077556403`; `exp_gammaEff`, `neg_gammaEff`.
+- **`Ihara.ramanujan_circle`**: `|λ| ≤ 2√q` puts both roots of `1 − λt + qt²` on `|t|² = 1/q` (every `q > 0`); at 167 (`ramanujan_circle_167`) 28 of 30 pencil roots, `circle_to_segment` maps the circle to `[−2√2, 2√2]`. `bass_change`, `log_bass` (the chapter's corrected sign), `fugacity`.
+- **`Ihara.two_counts`**: `Tr p_k(B)` and Ihara's `Tr s_k(B) + (15/2)(1 + (−1)^k)` agree only at `k = 1` (k ≤ 9); `N_{B_6} = 144`, `N_6 = 83`, `N_7 = 144`. `s_eq_p`, `bass_resolvent`, `nb6_chebyshev`.
+- **`Colour`**: the chapter's `R/G/B_c` is `{0,2,3,5,7,12,14}`, `{1,4,6,9,11,13}`, `{8,10}` (`proper`); with the non-backtracking `p_k(B)`: `M₃ = [[36,56,13],[59,19,12],[13,10,7]]`, `det M₁ = 225`, `Tr M₂ = 64`, `Tr M₄ = 216`, `det M₆ = 25273` (`coarsened_invariants`), commutator norms `178, 20, 20` (`commutator_norms`), only `B_G` commutes with Fricke (`only_green_commutes`), the golden plane has sector sums `(x, 0, −x)` (`golden_sector_sums`).
+- **`Clifford`**: `antisym_sq` (the 15 × 15 `A²`), `block1_pauli`, `block2_pauli`, `gam_squares`, `g5_rel`, `field_strengths`, `quaternion_cl03`, `correlator` (`(B^k)₀₀ = 1,1,3,5,15,29,91,189`), `asym_levels` (4 at 263, 2 at 197, 0 at 349).
+
+Corrections: the saddle's Taylor coefficients are not the walk counts (those are the coefficients of `Tr(1 − tB + 2t²)⁻¹`); the chirality quantum is `½` (ch. 5); `|λ| ≤ 3`, not `2√2`, for all fifteen; the Banach rate is `3/β`; `K = 1/5808` is arithmetic, the map's bound is `5/1936`; eigenvalue sign ≠ Fricke sign; the signature is chosen by `γ⁰`, not the block determinants; `A²`'s vertices 1, 2 are not enhanced; `F₁₂B^kF₁₂` is not defined as written.
+
+**What it teaches.** The chapter's action is a concave function of the coupling on the whole range `z > 3` the spectrum allows, because every eigenvalue is at most 3; so its one maximum is fixed by the spectrum alone and the Banach iteration of ch. 6 is the way to find it, not an extra principle. What the 122 does is change `det(zI − B)` into `det(I − B/z)`, i.e. the Lagrangian's variable into Ihara's fugacity. LIVE_PROOF §§1–4 unchanged.
