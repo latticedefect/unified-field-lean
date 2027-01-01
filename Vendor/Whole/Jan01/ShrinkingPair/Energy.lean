@@ -16,7 +16,7 @@ The ideas are in §§2.1, 2.2 and 14 of OpenAI's "Sharp phase-volume thresholds 
 
 **Triviality check.** Energy is conserved and `1/r` is unbounded; the rest is one integration, `∫ (T − t)^(−a/2) dt < ∞` for `a < 2`. The exponent `2` is the boundary of what energy alone can say: in OpenAI's table the planar six-body flights have every power `D ~ (T − t)^(−γ)`, `γ > 0`, and a pair of size `(T − t)^(2(γ + 1))`.
 
-**Not here.** That such flights exist: this is their theorem.
+**That such flights exist** is OpenAI's theorem, compiled here: `SixFly.lean`, `six_fly_off`.
 -/
 
 set_option autoImplicit false

@@ -1006,8 +1006,11 @@ overspinning at first order, real-axis mode stability, the Newtonian limit to fi
 `kerr_mode_stability`, `newtonian_limit`). Coley's M2 is the tree's `JointExistenceWithGap`, and OpenAI's existence
 theorem gives Simon's BS14(B) (`bs14B_of_jointExistence`, OpenAI's proof entering as a hypothesis because it is not
 compiled in this build). P versus NP and Y117 are stated without proof. Navier–Stokes (A) is false, on Alpöge and Buckmaster's theorem or on
-OpenAI's, which gives it at every viscosity (`RH.FiveProved.not_navierStokesA`, `RH.FluidBreakdown.breakdown_every_viscosity`). Simon's N-body problem is settled on OpenAI's theorem: almost every state
-lasts for ever with two to five bodies and not with six or more, whatever the masses, and the singularities are not all collisions (`RH.SixBodies.bs1A_to_five`, `not_bs1A`, `bs1B`); cosmic
+OpenAI's, which gives it at every viscosity (`RH.FiveProved.not_navierStokesA`, `RH.FluidBreakdown.breakdown_every_viscosity`). Simon's N-body problem is settled, with no hypothesis, by OpenAI's proof compiled here: almost every state
+lasts for ever exactly up to five bodies, whatever the masses (`RH.ShrinkingPair.lasts_iff`, `simon_is_false`), six fly off to infinity in less than a second from a set of positive volume (`six_fly_off`),
+and the singularities are not all collisions (`painleve`). As `ħ → 0` the quantum bodies follow: what a detector finds is the classical chance to last, and it agrees with the quantum count of everything
+exactly up to five bodies (`Quantum.semiclassical_escape`, `orders_agree_iff_five`). Proved here, for any number of bodies: every motion lasts for ever, or ends in a collision, or flies off to infinity
+(`every_start`); a flight is paid for by a pair that closes to zero (`pair_closes`), so a horizon stops it (`horizon_stops_it`), and before the end some pair is inside its own horizon and some body is faster than light (`leaves_newton`). Cosmic
 censorship for general data is decided: it fails. OpenAI proved in Lean (December 30, 2026) that weak and strong censorship fail together on an open set of smooth vacuum data;
 it is a named statement here (`RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails`, not built). Their curvature is proved to be the tree's (`RH.VacuumCensorship.ricci_eq`, `k_eq_kretschmann`),
 Kerr is one of their metrics (`kerr_in_their_language`), and the failure is not Kerr's (`two_failures`, join 676): an overspun hole lets out a ray that lasts for ever with bounded curvature, their ray ends and its curvature is unbounded.

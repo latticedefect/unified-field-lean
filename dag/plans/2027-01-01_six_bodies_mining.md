@@ -1,0 +1,33 @@
+# Six bodies to infinity in less than a second: what was mined, and what is left
+
+Tom, 2027-01-01: "mine this: Holy fucking shit. OpenAI claims its AI has mathematically demonstrated that six objects interacting solely through Newtonian gravity can travel infinitely far in less than a second", then "wire it all up and prove it".
+
+**Source.** `openai/math` at `a2bbc6fd79ca`, family 391, "Newtonian explosions, computation and the semiclassical limit", five papers of 29 December 2026, 894 pages. The theorem was already joined on 31 December (join 680, `RH.SixBodies`).
+**Read.** Paper I: §§1 to 3, 5, 13.4, 13.7, 14 to 14.6, and every statement. Papers II to V: the introductions and every statement. **Not read:** the proofs of II, III, IV, most of V, and §§4, 6 to 12 and 15 to 29 of I. Lean: the statement files, and the top of the proof.
+
+Marks: **[done]** in Lean here · **[join]** both halves exist, the join does not · **[new]** not found here · **[guess]** a reading · **[leave]** no use seen.
+
+## A. Done (join 846, `Vendor/Whole/Jan01/ShrinkingPair/`)
+
+1. **[done] "Less than a second" is a similarity.** `(x, v, t) → (a²x, v/a, a³t)`: one flight to infinity gives one in every time (`any_lifetime`). The content is that the time is finite.
+2. **[done] The closest pair pays.** Energy is conserved; in every flight the closest pair closes to zero and the greatest speed is unbounded (`pair_closes`, `speeds_diverge`), faster than every power below `(T − t)²` (`pair_closes_fast`). A collision closes as `(T − t)^(2/3)` and is too slow (`free_fall_is_too_slow`).
+3. **[done] Any floor stops it.** A least distance (`floor_stops_it`); a horizon (`horizon_stops_it`), where the well is at most `(N − 1)M/8` deep, and for two bodies below what Penrose's process can take (`two_bodies_below_penrose`); Planck's constant, which puts the bottom of the well at `−g²/2ħ²` (`quantum_floor`).
+4. **[done] It leaves Newton's law first.** Before the end some pair is inside its own horizon and some body is faster than light (`leaves_newton`).
+5. **[done] Painlevé and von Zeipel.** Every motion lasts for ever, or ends in a collision, or flies off to infinity (`every_start`); a singularity that is not a collision is a flight to infinity (`no_limit_iff`, `bs1B_iff`). A proof by convexity, not theirs.
+6. **[done] Two to five bodies, proved here.** OpenAI's Part II, 140 modules, compiled on our pin: `almost_every_motion_lasts`, `almost_every_motion_has_velocities`. Coley's BS1 (A) is true up to five bodies with no hypothesis (`bs1A_through_five`).
+7. **[done] Why four, five, six.** One exponent, `3k − f = d(2N − 10 − d) + 4`: `1` for six bodies in space, `0` for five in the plane, `−5` for five in space (`margin`, `explosive_iff`, `outrun_iff`), and its sign decides (`count_decides_escape`).
+8. **[done] The quantum theorems, proved here.** `semiclassical_escape`, `six_entangle`, with `orders_agree_iff_five`, `share_lost`, `no_product_again`.
+
+## B. Left, in the order to do it
+
+9. **[done] The six-body construction itself.** 1,328 modules with item 6, 34 MB of source, compiled on our pin the same day: `six_fly_off`, `five_outrun`, `simon_is_false`, `painleve`, `lasts_iff`, no hypothesis (`SixFly.lean`). The two quantum theorems as well, 97 more modules (`QuantumProved.lean`: `semiclassical_escape`, `six_entangle`).
+10. **[new] The rate at a collision.** Their Theorem 2.1 has `q = q* + O((T − t)^(2/3))`; `every_end` has the limit and no rate. Their proof is one page (a maximum over subsets of the bodies). With it, `free_fall_is_too_slow` becomes a statement about every collision.
+11. **[join] No return.** Theirs (V, Theorem 1.1, Proposition 4.2): what has gone to infinity as `ħ → 0` does not come back into a bounded window. Ours: `InTable` and the walls of Root II (item 17 of `2026-12-31_openai_dec31_list.md`). Their tool is a radius that is a maximum of finitely many linear functions, each blind to the nearby collisions. **[guess]** the walls of the table can be treated so.
+12. **[join] A tide is a list of power sums.** Theirs (III, Theorem 2.1): the highest harmonics of the field of far bodies are `Σ wᵢ bᵢ^m`, and finitely many of them give back the bodies. Ours: the counts of a curve over `𝔽_{q^n}` are `1 + qⁿ − αⁿ − βⁿ` (`RH.FrobeniusCount`), and `RH.ShortCounts`. The same linear algebra (Prony). Worth one lemma if something asks for it.
+13. **[new] Entropy between the points of the lattice.** Theirs: as `ħ → 0` the entropy across every division of six bodies passes every bound. Ours: Root II's states, whose points are coupled; nothing in the tree says whether their entropy across a cut stays bounded. A question about `rootIIJoint`, in our objects.
+14. **[new] The virial identity for the other systems.** `(Σ m|q|²)'' = K + U + 3E` gave item 5 in one page. Gowdy's fields and the billiard have a second moment too. To look at before the walls.
+15. **[leave]** Halting probabilities (IV); symplectic maps by three bodies (II). True, and no use seen here.
+
+## C. What it teaches
+
+The flight is paid for by a pair of points that falls for ever. So it is a theorem about a law with no smallest length. Each of the two things that Newton left out, the horizon and `ħ`, puts a floor under the pair, and either floor alone stops it (`horizon_stops_it`; `quantum_floor` for one pair). Six is where there is enough room among the other bodies to carry a set of positive volume: in space it passes by `1`, and five bodies in the plane miss by exactly `0`.

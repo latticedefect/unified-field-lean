@@ -25,8 +25,8 @@
 - **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
   prime level**; **Ogg's theorem**; **every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number**; **the Weil conjectures in every dimension**.
 - **`GL_n`'s Galois representations and Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes at every viscosity**, proved in Lean and wired in.
-- **Cosmic censorship fails, weak and strong together; and with six or more bodies Newton's gravity can throw them to infinity in a finite time**: OpenAI's theorems of 31 December,
-  stated here word for word and joined to the tree's curvature, its Kerr holes and its N-body problem.
+- **With six or more bodies Newton's gravity can throw them to infinity in less than a second, and up to five almost every motion lasts for ever**: OpenAI's proof, compiled here, no hypothesis (`RH.ShrinkingPair.six_fly_off`, `lasts_iff`).
+- **Cosmic censorship fails, weak and strong together**: OpenAI's theorem of 31 December, stated here word for word and joined to the tree's curvature and its Kerr holes.
 
 Every one prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Whose proof each one is: [Where it stands](#where-it-stands)
 and [Built on](../../ATTRIBUTION.md). The project's own theorems and the joins between them: [Milestones](milestones.md).
@@ -152,7 +152,9 @@ only the twenty names that the two ports it rests on share, told apart (`RH.Towe
 | The Weil conjectures in every dimension (AxiomMath) | compiled, 19,587 modules; kept out of `Vendor.lean` by a clash of two names, and imported directly where they are used: the Riemann hypothesis and Lang–Weil for every variety (`RH.WeilRH`), and the Hurwitz row above (`RH.WeilWired`) | `RH.WeilDischarge.weilConjectures` |
 | Erdős problems 145, 672 and 978, part (i) of 208, 367 and 935, and Büchi's and Goormaghtigh's problems (Alpöge, project 05) | 904 modules beyond the 2,259 compiled here, whose source is not in the tree; Erdős–Ulam needs projects 03 and 08 | — |
 | Weak and strong cosmic censorship fail together on an open set of smooth vacuum data (OpenAI, 31 December) | proved in their Lean; stated word for word | `RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails` |
-| Newton's N bodies: almost every start lasts for ever with two to five, and a set of positive volume escapes to infinity in finite time with six or more (OpenAI, 31 December) | the same | `RH.SixBodies.AlmostEverywhereComplete`, `RH.SixBodies.PositiveVolumeEscape` |
+| Newton's N bodies: almost every start lasts for ever with two to five (OpenAI, 31 December) | compiled here, 140 modules, no hypothesis | `RH.ShrinkingPair.almost_every_motion_lasts`, `bs1A_through_five` |
+| Newton's N bodies: with six or more a set of positive volume escapes to infinity in finite time; with five or more a set of positive volume outruns every speed (OpenAI, 31 December) | compiled here, 1,328 modules, no hypothesis | `RH.ShrinkingPair.six_fly_off`, `five_outrun`, `simon_is_false`, `painleve` |
+| The quantum limit of the same: the chance of survival is what is left as `ħ → 0`, and six bodies become entangled without bound (OpenAI, 31 December) | compiled here, 97 modules more, no hypothesis | `RH.ShrinkingPair.Quantum.semiclassical_escape`, `six_entangle`, `orders_agree_iff_five` |
 | Navier–Stokes on `ℝ³` breaks down with no force, at every viscosity (OpenAI, December) | the same | `RH.FluidBreakdown.Millennium.UnforcedBreakdown` |
 | The Riemann hypothesis for every unitary Hecke character of every number field (OpenAI, 31 December) | the same | `RH.HeckeLine.HeckeRiemannHypothesis` |
 | Hasse–Weil for every smooth proper variety over a number field, factors at the bad primes included (OpenAI, 31 December) | the same | `RH.VarietyZeros.Challenges.Hasse.HasseWeil`, `variety_zeros` |

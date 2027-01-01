@@ -15,6 +15,8 @@ Tom, 2027-01-01: "mine this". OpenAI's second pair of theorems (family 391, `lea
 * `five_space_power`, `six_space_power`: the cut-offs `6/5` and `3` of their Table 1 are the places where the exponent changes sign.
 * **`count_decides_escape`**, **`count_decides_outrun`**: on their theorems, in space, the sign of this one exponent decides whether the set has positive volume.
 
+**Since the same day** all four statements are theorems here (`FiveBodies.lean`, `SixFly.lean`: `count_decides` has no hypothesis).
+
 **Triviality check.** The count is arithmetic. That the count decides is their theorem, in both directions, and is the content of `count_decides_*`; here it is used and not proved.
 -/
 

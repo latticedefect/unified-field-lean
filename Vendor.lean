@@ -17210,3 +17210,13 @@ import Vendor.Whole.Jan01.IslandJoins.Axioms
 import Vendor.Whole.Jan01.OneTheory.Theory
 import Vendor.Whole.Jan01.OneTheory.CurveRoot
 import Vendor.Whole.Jan01.OneTheory.Axioms
+import Vendor.Whole.Jan01.ShrinkingPair.Energy
+import Vendor.Whole.Jan01.ShrinkingPair.Horizon
+import Vendor.Whole.Jan01.ShrinkingPair.Thresholds
+import Vendor.Whole.Jan01.ShrinkingPair.Quantum
+import Vendor.Whole.Jan01.ShrinkingPair.FiveBodies
+import Vendor.Whole.Jan01.ShrinkingPair.EveryEnd
+import Vendor.Whole.Jan01.ShrinkingPair.EveryStart
+import Vendor.Whole.Jan01.ShrinkingPair.SixFly
+import Vendor.Whole.Jan01.ShrinkingPair.QuantumProved
+import Vendor.Whole.Jan01.ShrinkingPair.Axioms

@@ -91,4 +91,6 @@ Joins 676 (censorship), 680 (six bodies), 681 (Navier–Stokes at every viscosit
 
 ## F. Leave
 
+**Changed 2027-01-01:** the Newtonian family is mined in `dag/plans/2027-01-01_six_bodies_mining.md` (join 846): the closest pair pays, any floor stops it, and two to five bodies are proved here.
+
 Halting probabilities in gravity (Newtonian IV); symplectic maps by three bodies and steering by tides (II, III); the preparation and feedback of vortex layers (Navier–Stokes I to III); many futures of one past (collapse I, §7) until item 5 of the emad list is wanted; Abel–Jacobi images and higher cycles (XVI to XVI.D); Fontaine–Mazur (XVII); transfer and multiplicities for other groups (XIX, XXII to XXIV, XXVI.A); one quartic that counts all zeros (XX); integral and `p`-adic packets, eigenvarieties, Shimura towers (XXV to XXVIII); periods and the choice of curve (XXIX).

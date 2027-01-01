@@ -28,7 +28,8 @@ Files in `Ports/` are changed only in module names and to build at this reposito
 - `Ports/OpenaiErh/` — from [openai/math](https://github.com/openai/math), folder `lean/`: the extended Riemann hypothesis
   (commit `0a7d702b`), then the abc, Beal and Birch–Swinnerton-Dyer modules, whose sources and commits are recorded in
   `intake/raw/plans_2026-12-14/abc_port/` and `intake/raw/plans_2026-12-20/bsd_rank/NOTES.md`. Licence:
-  `Ports/OpenaiErh/LICENSE`. `RH.riemann_hypothesis` rests on this proof.
+  `Ports/OpenaiErh/LICENSE`. `RH.riemann_hypothesis` rests on this proof. Also there: `OAI/MathematicalPhysics/NewtonianGravity/`, their family 391 on Newton's
+  bodies (commit `a2bbc6fd79ca`), on which `RH.ShrinkingPair.six_fly_off` and `lasts_iff` rest.
 - `Ports/OpenaiYm/OpenaiYm/` and `intake/raw/yangmills_ym/` — OpenAI's Yang–Mills submission of 2026-10-28, as packaged in
   [yang-mills-group/YM](https://github.com/yang-mills-group/YM) (commit `55ba9fc36293`). Licence and notice: `LICENSE` and
   `NOTICE` in `Ports/OpenaiYm/OpenaiYm/`.

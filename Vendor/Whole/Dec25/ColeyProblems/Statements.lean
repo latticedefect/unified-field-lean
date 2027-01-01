@@ -14,8 +14,9 @@ statements about objects Mathlib has, stated here as `Prop`s, with the one part 
 
 * **S15, Navier–Stokes** (`NavierStokesA`): Fefferman's statement (A) of the Clay problem, `ℝ³`, no force, Schwartz data.
 * **BS1, Newtonian gravitating particles** (`BS1A`, `BS1B`): A, the initial conditions without a global solution have measure zero;
-  B, there is a singularity that is not a collision. Settled since 2026-12-31 on OpenAI's theorem: A is false from six bodies on, B holds
-  (`RH.SixBodies.not_bs1A`, `bs1B`).
+  B, there is a singularity that is not a collision. Settled, with no hypothesis since 2027-01-01
+  (OpenAI's proof, compiled here): A is false (`RH.ShrinkingPair.simon_is_false`), true exactly up to five bodies (`lasts_iff`), and B is
+  true (`painleve`); B asks for a flight to infinity and nothing else (`bs1B_iff`).
 * **S3, P versus NP** (`InP`, `InNP`, `PneNP`): languages of bit strings, decided by Mathlib's two-stack Turing machines in
   polynomial time; NP through a polynomial-time verifier on the pair `(x, w)` written as doubled bits of `x`, the marker `01`, then
   `w`.

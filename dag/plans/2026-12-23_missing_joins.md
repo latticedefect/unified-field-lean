@@ -20544,6 +20544,28 @@ On the way: `coeffs_zero` (uniqueness of `q`-expansions: a power series with `�
 **Used by name.** `hasSum_wSeries`, `shell`, `shell_zero`, `mem_shell` (`Dec24/ThetaEveryRank/Weighted`); `binL`, `binL_gram`, `binL_even`, `mem_binL`, `e_li`, `Psq`, `Psq_le` (join 841); Mathlib's `FormalMultilinearSeries.ofScalars`, `hasFPowerSeriesOnBall`, `Function.Periodic.invQParam`, `qParam_right_inv`, `im_invQParam`.
 
 **What it is not.** The sixteen non-CM forms and `dim S₃(Γ₀(167), χ₋₁₆₇)^new = 27` (a dimension or trace formula with character). Packaging as Mathlib `ModularForm`s (holomorphy at all cusps) is not done.
+
+## 846. Six bodies, mined: the closest pair pays for the flight, any floor stops it, every motion ends in one of three ways, and OpenAI's whole proof is compiled here, 2027-01-01
+
+Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinitely far in less than a second), then "wire it all up and prove it". `Vendor/Whole/Jan01/ShrinkingPair/{Energy, EveryEnd, EveryStart, Horizon, Thresholds, Quantum, FiveBodies, SixFly, QuantumProved}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`. The theorem was named in join 680. The list, with what is left: `dag/plans/2027-01-01_six_bodies_mining.md`.
+
+**Proved, no hypothesis, any number of bodies of any positive masses.**
+- `energy_conserved`, `virial` (Lagrange–Jacobi), `rescale`, `any_lifetime`: one flight to infinity gives one in every time, so "less than a second" is Newton's similarity.
+- `pair_closes`, `speeds_diverge`, `pair_closes_fast`: in every flight the closest pair closes to zero, faster than every power below `(T − t)²`. `free_fall_is_too_slow`: a collision, `(T − t)^(2/3)`, does not pay. `floor_stops_it`: a least distance stops the flight.
+- `every_end`, `extends_past`, `every_start`, `no_global_iff`: from every state without a collision the motion lasts for ever, or two bodies meet, or the bodies fly off to infinity (Painlevé, von Zeipel). The proof is by convexity: `(Σ m|q|²)'' = K + U + 3E` bounds the second derivative of every test sum `Σ m P(x)`. `bs1B_iff`: Coley's BS1 (B) asks for a flight to infinity and nothing else.
+- `leaves_newton`: before the end some pair is inside the horizon of its own mass (`RH.KerrComplexTime.rp`) and some body is faster than light. `horizon_stops_it`, `pull_at_horizon_le`, `two_bodies_below_penrose`: with every pair outside its horizon there is no flight, and the well is less deep than what Penrose's process takes out of a hole (`RH.PenroseProcess.extractable_extremal`).
+- `quantum_floor`, `floor_falls`: for the radial wave of a pair the energy is at least `−g²/2ħ²`, which goes to `−∞` with `ħ → 0`.
+- `margin`, `explosive_iff`, `outrun_iff`: OpenAI's count of phase volume. At `p = 3` the exponent is `d(2N − 10 − d) + 4`.
+
+**OpenAI's proof, compiled here, 1,328 modules.** `six_fly_off` (`PositiveVolumeEscape`) and `five_outrun` are theorems, so `simon_is_false` (BS1 (A) is false), `painleve` (BS1 (B) is true), `lasts_iff` (almost every motion lasts exactly up to five bodies), `escape_iff_six`, `outrun_iff_five`, `count_decides` and `six_leave_newton_first` have no hypothesis. Their source has no `sorry` and no `native_decide`, and the axioms are the standard three. About forty repairs for our pin, each marked `-- PORT:`. The half for two to five bodies is 140 modules of `OAI.MathematicalPhysics.NewtonianGravity` (`One.exclusions`), in `Ports/OpenaiErh/`, with repairs marked `-- PORT:`. So `AlmostEverywhereComplete` and `AlmostEverywhereAsymptoticVelocity` are theorems (`almost_every_motion_lasts`, `almost_every_motion_has_velocities`), and `bs1A_through_five`, `nobody_meets_or_leaves`, `escape_needs_six`, `outrun_needs_five` have no hypothesis.
+
+**The quantum pair, compiled here too.** `Quantum.semiclassical_escape` and `Quantum.six_entangle` (Paper V, 97 modules more), so `orders_agree_iff_five` (the limits `ħ → 0` and large detector commute exactly up to five bodies), `share_lost` and `no_product_again` have no hypothesis.
+
+**The port.** 1,425 modules from Lean 4.34.1 to ours. Nothing was weakened: the final statements are the ones copied word for word, and Lean checks the match. Most repairs are one rename; where a pushed-forward probability carries its measurability proof on our pin, the proof is supplied. `OAI.PortShim3` is not used: it clashes with `OAI.PortShim2`, which the ERH port reaches (`Axioms.lean` tests that both import together).
+
+**What it teaches.** The flight is paid for by two points that fall towards each other for ever. A horizon or `ħ` puts a floor under them, and the flight is gone.
+
+**Not here.** The quantum floor is for one pair and its radial wave, not for `N` bodies. Nothing is said about several bodies in general relativity.
 ## 847. The angle group of every elliptic curve and the one-link law its primes sample; the golden unit at both ends of the strip; an echo of length `log p` is one Euler factor; STATE rows for eleven folders, 2027-01-01
 
 Tom, 2027-01-01: "Continue the list" (the audit, `dag/plans/2027-01-01_unified_audit.md`, items A2, A3, C, D).

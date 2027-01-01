@@ -207,12 +207,13 @@ This project builds on the formal proofs below. All are compiled here unless the
 | Mordell–Weil over every number field | `WeierstrassCurve.Affine.fg_point_of_numberField`, [`mordellWeil_canon`](Vendor/Whole/Dec19/MordellWeil/RankDoor.lean) | Michael Stoll |
 | `E₈` and the Leech lattice are the densest packings in dimensions 8 and 24 | [`spherePackingConstant_eight`](Vendor/Whole/Dec24/PackingJoins/Viazovska.lean), [`spherePackingConstant_twentyFour`](Vendor/Whole/Dec24/PackingJoins/LeechOptimal.lean) | Math Inc, after Viazovska, and Cohn, Kumar, Miller, Radchenko and Viazovska |
 | Binary codes below the 1977 linear-programming bound, and kissing numbers below `2^(0.39661 n)` | `MetricCodes.Johnson.main_binary_theorem`, `…eventually_kissingNumber_lt_published` | OpenAI |
+| Six bodies under Newton's gravity can fly to infinity in less than a second, and almost every motion lasts for ever exactly up to five | [`six_fly_off`](Vendor/Whole/Jan01/ShrinkingPair/SixFly.lean), [`lasts_iff`](Vendor/Whole/Jan01/ShrinkingPair/SixFly.lean) | OpenAI |
 | The Riemann hypothesis fails in the Selberg class | `SelbergZeros.not_selbergGRH` | A. Henriksson |
 | Yang–Mills theory exists on `ℝ⁴` | lattice and statement compiled here ([`wilsonAction_eq`](Vendor/Whole/Dec24/OpenaiLawBridge/Lattice.lean)); the proof is its own package | OpenAI |
 | The leading coefficient in Birch and Swinnerton-Dyer | source here, build deferred ([`StrongBSD`](Vendor/Whole/Dec29/StrongBSD/Statement.lean)) | OpenAI |
 | Primes at most 246 apart, infinitely often, from Bombieri–Vinogradov | stated here ([`AxiomGap246`](Vendor/Whole/Jan01/BoundedGaps/Defs.lean)), not built | AxiomMath, after Maynard and Polymath |
 | Ramanujan's bound and the zeros on the line for `GL_n` | stated here ([`ramanujan_of_gln`](Vendor/Whole/Dec29/GLnWaves/Join.lean), [`waveZerosOnLine_of_gln`](Vendor/Whole/Dec29/GLnWaves/Join.lean)), not built | constantterm/gln |
 
-[Every statement and its status](docs/record/standing.md) also covers OpenAI's recent theorems on cosmic censorship, Navier–Stokes and the N-body problem, which are stated here and not compiled.
+[Every statement and its status](docs/record/standing.md) also covers OpenAI's recent theorems on cosmic censorship and Navier–Stokes, which are stated here and not compiled.
 
 The project also builds on [Mathlib](https://github.com/leanprover-community/mathlib4) and on the [Prove2me](https://github.com/prove2me/prove2me_workspace) workspace layout. [ATTRIBUTION.md](ATTRIBUTION.md) gives the source, commit and licence of each.

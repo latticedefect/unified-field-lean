@@ -20,7 +20,9 @@ Proved on them:
 
 **What had to be proved here** is that an exploding motion is the only one from its initial state (`unique`): Newton's equations are locally Lipschitz away from collisions (`field_contDiffAt`), so a motion that lasted for ever would agree with it up to the explosion, and be unbounded there.
 
-**Not here.** Their proofs (in their Lean, not built here). Nothing on collisions: the exploding states never collide.
+**Since 2027-01-01** both are theorems here, OpenAI's proofs compiled (`RH.ShrinkingPair.almost_every_motion_lasts`, `six_fly_off`), so `RH.ShrinkingPair.simon_is_false` and `painleve` have no hypothesis. What pays for a flight is in `Jan01/ShrinkingPair`.
+
+**Not here.** Nothing on collisions: the exploding states never collide.
 -/
 
 set_option autoImplicit false

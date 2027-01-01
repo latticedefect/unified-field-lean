@@ -16,7 +16,9 @@ OUT, AXF = P('dag', 'viewer', 'limits.html'), P('dag', 'viewer', 'limits.axioms.
 CITED = [('Jan01/EchoRay/EchoRay', ['finite_length', 'remaining_echo', 'curvature_is_periodic', 'kretschmann_exponent', 'both_signs']), ('Dec31/VacuumCensorship/Tensors', ['ricci_eq', 'k_eq_kretschmann']),
          ('Dec31/VacuumCensorship/TwoFailures', ['kerr_in_their_language', 'strong_fails', 'weak_fails', 'weyl_bounded', 'overspun_ray_not_singular', 'two_failures']),
          ('Dec31/DeSitterHole/Metric', ['isEinstein_hole']), ('Dec31/DeSitterHole/Horizons', ['static_iff', 'two_horizons', 'hole_is_hotter', 'deSitter_temperature']),
-         ('Dec31/SixBodies/SixBodies', ['unique', 'bs1A_to_five', 'bs1A_fails_from_six', 'not_bs1A', 'bs1B']),
+         ('Dec31/SixBodies/SixBodies', ['unique']),
+         ('Jan01/ShrinkingPair/Energy', ['any_lifetime', 'pair_closes', 'floor_stops_it']), ('Jan01/ShrinkingPair/EveryStart', ['every_start']), ('Jan01/ShrinkingPair/Horizon', ['leaves_newton', 'horizon_stops_it']),
+         ('Jan01/ShrinkingPair/Quantum', ['quantum_floor']), ('Jan01/ShrinkingPair/SixFly', ['six_fly_off', 'simon_is_false', 'painleve', 'lasts_iff']),
          ('Dec31/FluidBreakdown/FluidBreakdown', ['breakdown_every_viscosity', 'not_navierStokesA_openai'])]
 
 
@@ -70,10 +72,11 @@ BODY = r'''
 
 <section id="six-s">
   <h2>Six bodies can throw themselves to infinity</h2>
-  <p class="lede"><span class="tag t-o">OpenAI’s theorem, named here</span><br>Point masses pull on each other by Newton’s law. Do they move for ever? With two to five, almost every start does ({{bs1A_to_five}}). With six or more, whatever their masses, there is a set of starts of positive volume from which they fly infinitely far apart in a finite time ({{bs1A_fails_from_six}}). So Simon’s question has
-  its answer: not almost every start lasts ({{not_bs1A}}), and some singularities are not collisions ({{bs1B}}).</p>
+  <p class="lede"><span class="tag t-h">Proved here: OpenAI’s proof, compiled in this tree</span><br>Point masses pull on each other by Newton’s law. With six or more, whatever their masses, there is a set of starts of positive volume from which they fly infinitely far apart in less than a second ({{six_fly_off}}). Almost every motion lasts for ever exactly when there are at most five bodies ({{lasts_iff}}). So Simon’s conjecture is false ({{simon_is_false}}), and there are singularities that are not collisions ({{painleve}}).</p>
   <div class="chart scroll"><div id="bodies"></div></div>
-  <p class="lede" style="margin-top:12px"><span class="tag t-h">Proved here</span><br>Newton’s equations have one solution from each start, for as long as it lasts ({{unique}}). So a start that flies apart has no other, tamer future.</p>
+  <p class="lede" style="margin-top:12px"><span class="tag t-h">Proved here, for any number of bodies</span><br>Every motion lasts for ever, or ends in a collision, or flies off to infinity ({{every_start}}). From each start there is one motion ({{unique}}).</p>
+  <p class="lede">What pays for the flight is one pair, which falls together for ever: the distance of the closest pair tends to zero ({{pair_closes}}). So it needs points with no size. A smallest distance stops it ({{floor_stops_it}}), a horizon stops it ({{horizon_stops_it}}), and Planck’s constant gives the well of a pair a bottom, <span class="mono">−g²/2ħ²</span> ({{quantum_floor}}). Before the flight ends some pair is already inside its own horizon and some body is faster than light ({{leaves_newton}}).</p>
+  <p class="lede">How short the time is means nothing: Newton’s law has a scale symmetry, and one such flight gives one in every time ({{any_lifetime}}).</p>
 </section>
 
 <section id="fluid-s">
@@ -84,7 +87,7 @@ BODY = r'''
 
 <section id="whose-s">
   <h2>Whose proof</h2>
-  <p class="lede">The theorems marked as OpenAI’s are proved in OpenAI’s Lean (<a href="https://github.com/openai/math">openai/math</a>, December 2026). Here each is a statement copied word for word and used as a hypothesis by name; its proof is not built in this tree. What is marked as proved here has no such hypothesis.</p>
+  <p class="lede">The theorems marked as OpenAI’s are proved in OpenAI’s Lean (<a href="https://github.com/openai/math">openai/math</a>, December 2026). Here each is a statement copied word for word and used as a hypothesis by name; its proof is not built in this tree. The theorem on Newton’s bodies is the exception: its whole proof is compiled here. What is marked as proved here has no such hypothesis.</p>
 </section>
 
 <section id="thm-s">
