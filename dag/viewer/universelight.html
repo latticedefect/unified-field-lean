@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The light a universe needs</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The light a universe needs</h1>
+  <nav class="sec"><a href="#ring-s">The ring that will not close</a><a href="#why-s">Why light</a><a href="#root-s">What the lattice follows</a><a href="#sup-s">Two universes at once</a><a href="#open-s">What is not here</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="latticegravity.html">Einstein’s equation on a lattice</a><a href="plaquette.html">A prime is a plaquette</a><a href="flux.html">The flux and the golden ladder</a><a href="flip.html">The flip and the two hands of light</a><a href="racket.html">The tennis racket</a><a href="gaugeuniverse.html">A universe filled with an SU(2) field</a><a href="limits.html">Where the equations give out</a><a href="carter.html">Carter’s constant</a><a href="weilgap.html">The Weil form in a box</a><a href="primongas.html">The primon gas right of the line</a><a href="integers.html">Meet the integers</a><a href="themap.html">The map between two geometries</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="silent.html">The silent primes</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="icosian.html">The icosians and ABC stacking</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis5.html">The Brandt Hamiltonian (thesis chapter 5)</a><a href="thesis7.html">The mass spectrum and the quarks (thesis chapter 7)</a><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a><a href="quarks.html">The quarks (thesis chapter 7)</a><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="codebound.html">Codes below the MRRW bound</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span>A wave that runs round a closed universe leaves a gap in it, and light fills the gap. <b>Proved, no hypothesis:</b> what the quantum lattice of Root II follows by states of bounded energy, in the table, is exactly Einstein’s equations with light as the source; the light carries the momentum that the wave lacks, and no less will do; a superposition of universes is a mixture, its phases gone. Live: a ring to close, and two universes to add. <b>Not here:</b> that the light is the ripples of the states; which universe is found.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#d9591a;--s3:#23875b}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}}
+:root[data-theme="dark"]{--s1:#5aa5f5;--s2:#f58146;--s3:#4cc08f}
+.lede{color:var(--ink)}
+.ctl{display:flex;flex-flow:row wrap;justify-content:flex-start;text-align:left;gap:8px 14px;align-items:center;margin:12px 0}
+.ctl button{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent)} .ctl button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible,.ctl select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl label{white-space:nowrap;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ctl select{font:13.5px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+canvas{display:block;width:100%;height:auto}
+.stage{display:grid;grid-template-columns:3fr 2fr;gap:14px} .stage>.chart{display:flex;flex-direction:column} .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.say{font-size:14px;margin:10px 0 0;min-height:1.5em}
+.ax1{color:var(--s1);font-weight:600} .ax2{color:var(--s2);font-weight:600} .ax3{color:var(--s3);font-weight:600}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto} ul.open{max-width:860px;padding-left:20px} ul.open li{margin:7px 0}
+table.row{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%} table.row th{text-align:right;color:var(--muted);font-weight:500;padding:3px 10px} table.row td{text-align:right;padding:3px 10px;border-top:1px solid var(--line)}
+table.row th:first-child,table.row td:first-child{text-align:left}
+@media (max-width:820px){.stage,.two{grid-template-columns:1fr} table.thm td:first-child{white-space:normal}}
+</style>
+
+<style>.big{font-size:17px;line-height:1.6;max-width:820px;margin:0 0 14px} .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} @media(max-width:820px){.three{grid-template-columns:1fr}} .lawbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.55} .lawbox b.h{display:block;font-size:15px;margin-bottom:4px} .eq{font-family:var(--mono);font-size:15px;text-align:center;margin:14px 0}</style>
+<section id="ring-s">
+  <h2>The ring that will not close</h2>
+  <p class="big">Take a universe that is a circle, and send a wave of gravity round it. The shape of space at each place is given by the wave. How long a step is at each place is given by a second number, <span class="mono">λ</span>, and Einstein’s equations say how <span class="mono">λ</span> changes as you walk. Walk once round, and you must come back to the
+  <span class="mono">λ</span> you left with. It is the same place.</p>
+  <p class="big">If the wave stands still, you do. If it runs, you do not. The ring ends at a different distance from where it began, and no such universe exists. Something has to make up the difference.</p>
+  <div class="ctl"><label>the wave runs <span class="mono">clockwise</span><input id="c" type="range" min="-1" max="1" step="0.01" value="0.9" aria-label="which way the wave runs"><span class="mono">the other way</span></label>
+    <button id="stand">Make it stand</button><button id="let">Let the light in</button><button id="play">Pause</button></div>
+  <div class="stage"><div class="chart"><h4 id="ringh">The ring</h4><div class="cap">Distance from the centre is <span class="mono">λ</span>; colour is the wave. Blue sparks are light.</div><canvas id="ring" width="1000" height="860" role="img" aria-label="the metric function lambda drawn round a circle, with a gap when the wave has momentum"></canvas></div>
+    <div class="chart"><h4>The same universe, unrolled in time</h4><div class="cap">Across: once round. Up: time. Bands: the wave. Thin lines: paths of light. The strong line is now</div><canvas id="st" width="640" height="860" role="img" aria-label="space-time picture of the wave with light rays"></canvas></div></div>
+  <div class="ctl"><label>light, against the wave <input id="k" type="range" min="0" max="2" step="0.005" value="0"><span id="kv" class="mono"></span></label><label>more light, both ways at once <input id="e" type="range" min="0" max="1" step="0.01" value="0"></label></div>
+  <p class="say" id="say"></p>
+  <div class="chart"><div id="book"></div></div>
+</section>
+
+<section id="why-s">
+  <h2>Why it has to be light, and how much</h2>
+  <p class="big">The gap is the wave’s momentum. It is the same at every moment, which is why no waiting closes it. Put two streams of light on the circle, one each way, and ask Einstein’s equations again. They come apart into three simple demands (<a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">gowdy_light_iff</a>):</p>
+  <div class="three">
+    <div class="lawbox"><b class="h">The wave does not notice</b>Its own equations are the ones it had in empty space.</div>
+    <div class="lawbox"><b class="h"><span class="mono">λ</span> feels the difference</b>Light one way pushes it up, light the other way pulls it down.</div>
+    <div class="lawbox"><b class="h">The light runs on its rays</b>Nobody has to say so. Einstein’s equations leave it no other way.</div>
+  </div>
+  <p class="big" style="margin-top:16px">So the light must carry exactly what the wave lacks, turned round (<a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">light_momentum</a>). One even stream, running against the wave, is enough, for every wave there is (<a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">light_of_field</a>). You may add more, as long as you add the same both ways. But no light does the job with less than that one stream (<a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">light_least</a>).</p>
+  <p class="eq">momentum of the wave + momentum of the light = 0</p>
+</section>
+
+<section id="root-s">
+  <h2>What the quantum lattice follows</h2>
+  <p class="big">In this project a universe is also a quantum machine: a ring of tables, each with a ball on it, each pulling on its neighbours, with Planck’s constant <span class="mono">ħ</span>. Let <span class="mono">ħ</span> go to zero and ask which universes its states settle on. The lattice itself never asks the ring to close. For a while that looked like a flaw: it follows waves that run, and
+  empty space cannot.</p>
+  <p class="big">It is not a flaw. Ask nothing of the states but bounded energy, and what they follow, while the balls stay in one copy of the table, is <b>exactly</b> Einstein’s equations with light in them. Every such universe is followed, and nothing else is (<a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/RootIILight.lean">rootII_light</a>). Empty space is the case where the wave has no momentum.</p>
+  <p class="note">This is proved with no hypothesis. It is tempting to say where the light comes from: states can carry fast ripples that the fields, being averages, do not see, and ripples carry momentum. That the light <i>is</i> those ripples is not proved.</p>
+</section>
+
+<section id="sup-s">
+  <h2>Two universes at once</h2>
+  <p class="big">Quantum states can be added. So take a state that follows one universe, another that follows a second, and add them. Is the sum a third universe, halfway between?</p>
+  <p class="big">Ask any field. In a single universe, the field <span class="mono">e<sup>iΦ</sup></span> has a value on the rim of the circle below, one point for each universe. In the sum it lands inside. As <span class="mono">ħ</span> falls it settles on the straight line between the two points, and where on the line depends only on how much of each you put in. Turn the phase as you like: in the limit
+  nothing moves (<a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">superposition</a>).</p>
+  <div class="ctl"><label>how much of the second <input id="w" type="range" min="0" max="1" step="0.005" value="0.4"><span id="wv" class="mono"></span></label><label>phase <input id="ph" type="range" min="0" max="360" step="1" value="0"><span id="phv" class="mono"></span></label><label><span class="mono">ħ</span> large <input id="h" type="range" min="0" max="1" step="0.005" value="0.25" aria-label="Planck's constant, from large to small"> small</label><button id="spin">Stop the phase</button></div>
+  <div class="stage"><div class="chart"><h4>One field, asked of the sum</h4><div class="cap">Rim: a single universe. Line: a mixture. The short bright stroke is where the answer wanders as the phase turns</div><canvas id="disc" width="900" height="760" role="img" aria-label="the mean of a field in a superposition, inside the unit circle"></canvas></div>
+    <div class="chart"><h4>The two universes</h4><div class="cap">Their waves at one moment, and the value of the field on each</div><canvas id="two" width="600" height="760" role="img" aria-label="the two universes that are added"></canvas></div></div>
+  <p class="say" id="says"></p>
+  <p class="big" style="margin-top:16px">There is no third universe. With some of each in it, the sum follows no single universe at all (<a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">not_one_universe</a>). It is a mixture, and a mixture of any finite number of vacuum universes, in any proportions, can be had from one pure state (<a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">rootII_mix</a>).</p>
+  <p class="big"><b>Why.</b> If a field has a sharp value in a state, the state is nearly an eigenvector of it (<a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">near_eigen</a>). Two states with two different sharp values are then nearly at right angles (<a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">inner_le</a>), and different universes always differ in some field (<a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">apart_of_ne</a>, <a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">orthogonal</a>). States at right angles have no cross terms, and the phase lives only in the cross terms. Nothing about gravity was used. It is
+  why the large world shows no superpositions, and here it holds for whole universes.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is not here</h2>
+  <ul class="open">
+    <li><b>Which universe is found.</b> The mixture gives the odds. Nothing here says that one of them happens.</li>
+    <li>That the light is the ripples of the states. The light in the theorem is the least that the momentum asks for.</li>
+    <li>How fast two universes come apart. At a finite <span class="mono">ħ</span> the picture above is a model, one bell-shaped packet on each universe; the theorem is about the limit.</li>
+    <li>Mixtures of infinitely many universes, and universes that cross the walls of the table.</li>
+  </ul>
+  <p class="note">The idea of starting a classical limit from a superposition is from OpenAI’s work on Newtonian explosions, December 2026. The wave in the pictures is the plainest one, with one of its two parts held still: an exact solution in Bessel functions, whose momentum is a whole number times the square of its height.</p>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card scroll"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">ray_null</a></td><td>The covectors are null for every Gowdy metric.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">gowdy_light_iff</a></td><td>Einstein&#x27;s equations of the Gowdy metric with two streams of light.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">light_of_field</a></td><td>Every periodic solution of the field equations solves Einstein&#x27;s equations with one uniform stream of light, which has the momentum that the metric lacks.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">light_momentum</a></td><td>The light carries minus the momentum of the metric&#x27;s waves, at every time.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/Classical.lean">light_least</a></td><td>No light does it with less: the energy of the two streams is at least the size of the momentum that the metric lacks. The one stream of light_of_field has exactly that.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/RipplesLight/RootIILight.lean">rootII_light</a></td><td>Root II with light. For every wave system and every length of the circle, on ⌈ħ^(−1/49)⌉ + 1 tables: as ħ → 0 states of bounded energy follow every Gowdy metric in the table that solves Einstein&#x27;s equations with streams of light round the circle, and what such states follow in the table is such a metric. No hypothesis.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">near_eigen</a></td><td>A unit state in which a unitary has a mean near a number of modulus one is nearly an eigenvector.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">inner_le</a></td><td>Near eigenvectors with different eigenvalues are nearly orthogonal.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">apart_of_ne</a></td><td>Two metrics that at one place are two different points of the table are told apart.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">orthogonal</a></td><td>States that follow metrics which a field tells apart become orthogonal as ħ → 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">superposition</a></td><td>A superposition of universes is a mixture of them. The weights are |a_i|²; the phases of the a_i are not in the limit.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">not_one_universe</a></td><td>A superposition of two different universes follows no single one.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean">rootII_mix</a></td><td>Every finite probability on universes is followed by a pure state.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="latticegravity.html">Einstein’s equation on a lattice</a></span><span><small>Next</small><a href="plaquette.html">A prime is a plaquette</a></span></nav>
+<footer>Generated by <span class="mono">scripts/universelightview.py</span>; the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/universelight.axioms.out</span>. The pictures are computed in this page from the equations in the Lean; they illustrate the theorems and prove nothing.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// The light a universe needs (scripts/universelightview.py)
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim(), still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = 2 * Math.PI;
+const rgb = v => { let c = css(v).replace('#', ''); if (c.length === 3) c = [...c].map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); }, mix = (a, b, s) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * s)).join(',')})`;
+// Bessel functions J₀, J₁, Y₀, Y₁ for x > 0: the series below 12, Hankel's expansion above
+const HG = .5772156649015329; function bes(x){ if (x < 12){ const q = x * x / 4; let t = 1, j0 = 1, h = 0, y = 0, u = x / 2, j1 = u, z = 0; for (let k = 1; k < 60; k++){ t *= -q / (k * k); h += 1 / k; j0 += t; y -= h * t; } let s = x / 2, H = 0; z = s * (1 - 2 * HG) ; j1 = s; for (let k = 1; k < 60; k++){ s *= -q / (k * (k + 1)); H += 1 / k; j1 += s; z += s * (H + H + 1 / (k + 1) - 2 * HG) + (k === 1 ? 0 : 0); } const L = Math.log(x / 2); return [j0, j1, 2 / Math.PI * ((L + HG) * j0 + y), 2 / Math.PI * L * j1 - 2 / (Math.PI * x) - z / Math.PI]; }
+  const H = n => { const m = 4 * n * n; let p = 1, q = 0, t = 1; for (let k = 1; k < 9; k++){ t *= (m - (2 * k - 1) ** 2) / (k * 8 * x); if (k % 2) q += (k % 4 === 1 ? 1 : -1) * t; else p += (k % 4 === 2 ? -1 : 1) * t; } const c = x - n * Math.PI / 2 - Math.PI / 4, a = Math.sqrt(2 / (Math.PI * x)); return [a * (p * Math.cos(c) - q * Math.sin(c)), a * (p * Math.sin(c) + q * Math.cos(c))]; }, [a, b] = H(0), [c, d] = H(1); return [a, c, b, d]; }
+const P0 = -1.35, T0 = -1.25, T1 = .75, NT = 1024;
+// P, P_τ, P_θ of the wave {n, A, c}: P = P₀ + A (J₀ cos nθ + Y₀ (c sin nθ + s cos nθ)), x = n e^{−τ}
+function wave(w, t){ const x = w.n * Math.exp(-t), [j0, j1, y0, y1] = bes(x), s = Math.sqrt(Math.max(0, 1 - w.c * w.c)); return th => { const C = Math.cos(w.n * th), S = Math.sin(w.n * th), m = w.c * S + s * C; return [P0 + w.A * (j0 * C + y0 * m), w.A * x * (j1 * C + y1 * m), w.A * w.n * (-j0 * S + y0 * (w.c * C - s * S))]; }; }
+const W = {n: 2, A: .62, c: .9}; const mom = (w, t) => { const f = wave(w, t); let s = 0; for (let i = 0; i < NT; i++){ const q = f(TAU * i / NT); s += 2 * q[1] * q[2]; } return s * TAU / NT; }, exactM = w => 4 * w.n * w.A * w.A * w.c;
+let t = T0, run = !still, dirn = 1, sparks = [...Array(150)].map((_, i) => ({a: TAU * ((i * .618034) % 1), r: ((i * .7548777) % 1)})), goal = null;
+const light = () => { const M = exactM(W), k = +$('k').value, e = +$('e').value * 3; return {M, one: k * Math.abs(M), sgn: M >= 0 ? 1 : -1, both: e}; };   // momenta: the stream against the wave, and the pair
+function ring(){ const g = $('ring').getContext('2d'), X = 500, Y = 440, R = 290, G = 60; g.clearRect(0, 0, 1000, 860); const f = wave(W, t), L = light(), net = -L.sgn * L.one / TAU, N = 900, hot = rgb('--s2'), cool = rgb('--s3'), mid = rgb('--panel');
+  const rows = []; let lam = 0; for (let i = 0; i <= N; i++){ const th = TAU * i / N, q = f(th); rows.push([th, lam, q[0]]); lam += (2 * q[1] * q[2] + net) * TAU / N; } const end = rows[N][1], mean = rows.reduce((a, r) => a + r[1] - end * r[0] / TAU, 0) / rows.length, at = (th, l) => { const r = R + G * (l - mean - end / 2); return [X + r * Math.sin(th), Y - r * Math.cos(th)]; };
+  // light: sparks on two tracks inside the ring; u runs toward smaller θ, v toward larger
+  const amt = (L.one + L.both) / 9, amb = L.both / 9, blue = css('--s1'); g.fillStyle = blue; sparks.forEach((p, i) => { const first = i % 2 === 0, a = first ? amt : amb; if (a < .004 || p.r > Math.min(1, a * 1.6)) return; const d = first ? L.sgn : -L.sgn, th = p.a + d * sh; const r = R - 92 - 26 * (first ? 0 : 1) - 9 * Math.sin(7 * p.r * TAU); for (let k = 0; k < 7; k++){ const h = th - d * k * .022; g.globalAlpha = .85 * (1 - k / 7); g.beginPath(); g.arc(X + r * Math.sin(h), Y - r * Math.cos(h), 3.4 - k * .36, 0, 7); g.fill(); } }); g.globalAlpha = 1;
+  g.strokeStyle = css('--line'); g.lineWidth = 1.4; g.setLineDash([3, 7]); g.beginPath(); g.arc(X, Y, R + G * (-mean - end / 2), 0, 7); g.stroke(); g.setLineDash([]);
+  g.lineCap = 'butt'; const am = W.A * .75; for (let i = 0; i < N; i++){ const [x0, y0] = at(rows[i][0] - .001, rows[i][1]), [x1, y1] = at(rows[i + 1][0] + .001, rows[i + 1][1]), s = Math.max(-1, Math.min(1, (rows[i][2] - P0) / am)); g.strokeStyle = s > 0 ? mix(mid, hot, .16 + .84 * s) : mix(mid, cool, .16 - .84 * s); g.lineWidth = 26; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+  const a = at(0, 0), b = at(TAU, end), open = Math.abs(end) > .02; g.strokeStyle = g.fillStyle = css('--ink'); g.lineWidth = 3; [a, b].forEach(p => { g.beginPath(); g.moveTo(p[0], p[1] - 15); g.lineTo(p[0], p[1] + 15); g.stroke(); });
+  g.font = '600 25px ' + css('--sans'); g.textAlign = 'center'; if (open){ g.lineWidth = 2; g.beginPath(); g.moveTo(X + 34, a[1]); g.lineTo(X + 34, b[1]); g.stroke(); [a, b].forEach(p => { g.beginPath(); g.moveTo(X + 26, p[1]); g.lineTo(X + 42, p[1]); g.stroke(); }); g.textAlign = 'left'; g.fillText('gap ' + Math.abs(end).toFixed(2), X + 54, (a[1] + b[1]) / 2 + 9); g.textAlign = 'center'; g.fillText('The two ends', X, Y - 4); g.font = '22px ' + css('--sans'); g.fillStyle = css('--muted'); g.fillText('do not meet', X, Y + 26); }
+  else { g.fillText('Closed', X, Y - 2); g.font = '22px ' + css('--sans'); g.fillStyle = css('--muted'); g.fillText('a universe', X, Y + 28); } return end; }
+let img = null, imgc = null; function spacetime(){ const cv = $('st'), g = cv.getContext('2d'), w = 640, h = 860, key = W.c + '|' + css('--panel'); if (imgc !== key){ imgc = key; const sw = 160, hh = 215; img = document.createElement('canvas'); img.width = sw; img.height = hh; const q = img.getContext('2d'), d = q.createImageData(sw, hh), hot = rgb('--s2'), cool = rgb('--s3'), mid = rgb('--panel'); for (let j = 0; j < hh; j++){ const f = wave(W, T1 + (T0 - T1) * j / (hh - 1)); for (let i = 0; i < sw; i++){ const s = Math.max(-1, Math.min(1, (f(TAU * i / sw)[0] - P0) / (W.A * .75))), c = s > 0 ? hot : cool, m = Math.abs(s) * .85; for (let k = 0; k < 3; k++) d.data[4 * (j * sw + i) + k] = mid[k] + (c[k] - mid[k]) * m; d.data[4 * (j * sw + i) + 3] = 255; } } q.putImageData(d, 0, 0); }
+  g.imageSmoothingEnabled = true; g.drawImage(img, 0, 0, w, h); const L = light(), Y = s => h * (T1 - s) / (T1 - T0), ray = (d, a) => { g.strokeStyle = css('--s1'); g.globalAlpha = a; g.lineWidth = 3; for (let k = 0; k < 6; k++){ let px = null; g.beginPath(); for (let i = 0; i <= 160; i++){ const s = T0 + (T1 - T0) * i / 160, th = ((TAU * k / 6 + d * (Math.exp(-T0) - Math.exp(-s))) % TAU + TAU) % TAU, x = w * th / TAU; px !== null && Math.abs(x - px) < w / 2 ? g.lineTo(x, Y(s)) : g.moveTo(x, Y(s)); px = x; } g.stroke(); } g.globalAlpha = 1; };
+  if (L.one + L.both > .01) ray(L.sgn, Math.min(1, .25 + (L.one + L.both) / 7)); if (L.both > .01) ray(-L.sgn, Math.min(1, .2 + L.both / 4)); g.strokeStyle = css('--ink'); g.lineWidth = 4; g.beginPath(); g.moveTo(0, Y(t)); g.lineTo(w, Y(t)); g.stroke(); }
+function book(end){ const L = light(), M = L.M, l = -L.sgn * L.one, s = 34, X0 = 430, row = (y, v, c, n, x0 = 0) => `<rect x="${X0 + s * Math.min(x0, x0 + v)}" y="${y}" width="${Math.max(1.5, s * Math.abs(v))}" height="24" rx="4" fill="var(${c})" fill-opacity=".8"/><text x="196" y="${y + 17}" text-anchor="end" font-size="15" fill="var(--ink)">${n}</text>`, num = v => (v > -.005 ? '' : '−') + Math.abs(v).toFixed(2), val = (y, v) => `<text x="722" y="${y + 17}" text-anchor="end" font-size="15" font-family="var(--mono)" fill="var(--ink)">${num(v)}</text>`;
+  $('book').innerHTML = `<svg viewBox="0 0 732 128" style="max-width:860px" role="img" aria-label="momentum of the wave, of the light, and the gap"><line x1="${X0}" x2="${X0}" y1="6" y2="122" stroke="var(--line)"/>${row(10, M, '--s2', 'momentum of the wave') + val(10, M)}${row(48, l, '--s1', 'momentum of the light') + val(48, l)}${row(86, end, '--ink', 'the gap in λ') + val(86, end)}</svg>`;
+  const shut = Math.abs(end) < .02, none = Math.abs(M) < .02; $('kv').textContent = none ? 'none needed' : (100 * +$('k').value).toFixed(0) + '%'; $('say').innerHTML = none && shut ? 'The wave stands. It has no momentum, the ring closes by itself, and space can be empty.' : shut ? (L.both > .02 ? 'Closed. The extra light runs both ways in equal parts, so it has no momentum and changes nothing here. It is more than was needed.' : 'Closed. One even stream of light against the wave, and it is the least that will do.') : L.one < .01 ? 'The wave runs, and the ring does not close. This is not a solution of Einstein’s equations, with or without waiting: the gap is the same at every moment.' : (L.one < Math.abs(M) ? 'Not enough light yet.' : 'Too much light: the ring now misses on the other side.'); $('ring').dataset.ok = Math.abs(mom(W, t) - M) < 1e-6 && Math.abs(end - (M + l)) < 2e-3; }
+let sh = 0; function all(){ const end = ring(); spacetime(); book(end); }
+const snap = () => { const k = $('k'); if (Math.abs(+k.value - 1) < .03) k.value = 1; }; $('k').oninput = () => { goal = null; snap(); all(); }; $('e').oninput = all; $('c').oninput = () => { W.c = Math.abs(+$('c').value) < .03 ? 0 : +$('c').value; $('c').value = W.c; goal = null; all(); }; $('stand').onclick = () => { W.c = 0; $('c').value = 0; $('k').value = 0; $('e').value = 0; goal = null; all(); }; $('let').onclick = () => { if (Math.abs(W.c) < .03){ W.c = .9; $('c').value = .9; } $('k').value = 0; if (still){ $('k').value = 1; all(); } else goal = 1; }; $('play').onclick = () => { run = !run; $('play').textContent = run ? 'Pause' : 'Play'; }; if (still) $('play').textContent = 'Play';
+
+// ---------- two universes at once ----------
+const UA = {n: 2, A: .55, c: 0}, UB = {n: 3, A: .5, c: 0}, TS = -.4; let phase = 0, spin = !still;
+// the field: Φ = 2.1 ∮ (1 − 8 cos 2θ − 5.5 cos 3θ)(−P) dθ/2π, a smeared field of the shapes at the time TS
+const PHI = u => { const f = wave(u, TS); let s = 0; for (let i = 0; i < 720; i++){ const th = TAU * i / 720; s += (1 - 8 * Math.cos(2 * th) - 5.5 * Math.cos(3 * th)) * -f(th)[0]; } return 2.1 * s / 720; }, FA = PHI(UA), FB = PHI(UB), cis = a => [Math.cos(a), Math.sin(a)];
+function answer(w, ph, S){ const a = Math.sqrt(1 - w), b = Math.sqrt(w), A = cis(FA), B = cis(FB), M = cis((FA + FB) / 2), x = 2 * a * b * Math.cos(ph) * S, n = 1 + x; return [0, 1].map(i => ((1 - w) * A[i] + w * B[i] + x * M[i]) / n); }
+function disc(){ const g = $('disc').getContext('2d'), X = 450, Y = 380, R = 300, w = +$('w').value, hh = Math.pow(10, .3 - 1.9 * +$('h').value), S = Math.exp(-.32 / hh), q = p => [X + R * p[0], Y - R * p[1]], A = q(cis(FA)), B = q(cis(FB)); g.clearRect(0, 0, 900, 760); $('wv').textContent = Math.round(100 * w) + '%'; $('phv').textContent = Math.round(phase * 180 / Math.PI) + '°';
+  g.strokeStyle = css('--line'); g.lineWidth = 2.5; g.beginPath(); g.arc(X, Y, R, 0, 7); g.stroke(); g.strokeStyle = css('--muted'); g.lineWidth = 2.5; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke();
+  g.strokeStyle = css('--accent'); g.lineWidth = 9; g.lineCap = 'round'; g.globalAlpha = .45; g.beginPath(); for (let i = 0; i <= 60; i++){ const p = q(answer(w, Math.PI * i / 60, S)); i ? g.lineTo(...p) : g.moveTo(...p); } g.stroke(); g.globalAlpha = 1;
+  const lim = q(answer(w, 0, 0)), now = q(answer(w, phase, S)); g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.arc(...lim, 13, 0, 7); g.stroke(); [[A, '--s2', 'first'], [B, '--s3', 'second']].forEach(([p, c, n]) => { g.fillStyle = css(c); g.beginPath(); g.arc(...p, 15, 0, 7); g.fill(); g.font = '600 24px ' + css('--sans'); const dx = p[0] - X, dy = p[1] - Y; g.textAlign = dx < -60 ? 'right' : dx > 60 ? 'left' : 'center'; g.fillText(n, X + dx * 1.09, Y + dy * 1.09 + (Math.abs(dx) <= 60 ? (dy < 0 ? -10 : 28) : 8)); });
+  g.fillStyle = css('--accent'); g.beginPath(); g.arc(...now, 10, 0, 7); g.fill(); const wob = Math.hypot(...[0, 1].map(i => answer(w, 0, S)[i] - answer(w, Math.PI, S)[i])), r = Math.hypot(...answer(w, 0, 0));
+  $('says').textContent = (wob > .25 ? 'ħ is large: the two states overlap, and the phase matters. ' : wob > .01 ? 'The overlap is nearly gone. Turning the phase moves the answer very little. ' : 'The two states are at right angles. Turn the phase as you like: nothing moves. ') + (w > .01 && w < .99 ? `The answer settles at the small ring, ${r.toFixed(2)} from the centre: not on the rim, so not a universe.` : 'With only one of them in it, the answer is on the rim: a single universe.'); $('disc').dataset.ok = r <= 1 + 1e-9 && (w < .01 || w > .99 || r < 1); }
+function two(){ const g = $('two').getContext('2d'); g.clearRect(0, 0, 600, 760); const hot = rgb('--s2'), cool = rgb('--s3'), mid = rgb('--panel'), w = +$('w').value; [[UA, 195, '--s2', 'first', FA, 1 - w], [UB, 565, '--s3', 'second', FB, w]].forEach(([u, y, c, n, F, am]) => { const f = wave(u, TS), R = 118; g.globalAlpha = .25 + .75 * Math.sqrt(am); for (let i = 0; i < 360; i++){ const a = TAU * i / 360, v = (f(a)[0] - P0) / .5, r = R + 44 * v, a1 = a + TAU / 360 + .004, r1 = R + 44 * (f(a1)[0] - P0) / .5; g.strokeStyle = v > 0 ? mix(mid, hot, .3 + .7 * Math.min(1, v)) : mix(mid, cool, .3 + .7 * Math.min(1, -v)); g.lineWidth = 15; g.beginPath(); g.moveTo(210 + r * Math.sin(a), y - r * Math.cos(a)); g.lineTo(210 + r1 * Math.sin(a1), y - r1 * Math.cos(a1)); g.stroke(); }
+    g.globalAlpha = 1; g.fillStyle = css(c); g.font = '600 25px ' + css('--sans'); g.textAlign = 'left'; g.fillText(n, 410, y - 12); g.fillStyle = css('--muted'); g.font = '21px ' + css('--sans'); g.fillText(Math.round(100 * am) + '% of the sum', 410, y + 18); g.fillText('Φ = ' + F.toFixed(2), 410, y + 46); }); }
+['w', 'h'].forEach(i => $(i).oninput = () => { disc(); two(); }); $('ph').oninput = () => { spin = false; $('spin').textContent = 'Turn the phase'; phase = +$('ph').value * Math.PI / 180; disc(); }; $('spin').onclick = () => { spin = !spin; $('spin').textContent = spin ? 'Stop the phase' : 'Turn the phase'; }; if (still) $('spin').textContent = 'Turn the phase';
+
+let last = 0, v1 = true, v2 = false; new IntersectionObserver(x => { v1 = x[0].isIntersecting; }).observe($('ring')); new IntersectionObserver(x => { v2 = x[0].isIntersecting; }).observe($('disc'));
+function frame(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; if (v1 && (run || goal !== null)){ if (run){ t += dirn * dt * .16; if (t > T1){ t = T0; } sh += dt * .5 * Math.exp(-t) ; } if (goal !== null){ const k = $('k'), n = +k.value + dt * .42; if (n >= 1){ k.value = 1; goal = null; } else k.value = n; } all(); } if (v2 && spin){ phase = (phase + dt * 1.5) % TAU; $('ph').value = phase * 180 / Math.PI; disc(); } requestAnimationFrame(frame); }
+all(); disc(); two(); requestAnimationFrame(frame); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { all(); disc(); two(); });
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

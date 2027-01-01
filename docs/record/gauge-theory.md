@@ -441,6 +441,17 @@ whose gap is proved for `β ≤ 3/20`. The plaquette energy `⟨1 − Re tr U/3�
 `Σ_p (1 − Re(t_p/p)/3) e^{−β(1 − Re(t_p/p)/3)} p^{−σ} / Σ_p e^{−β(1 − Re(t_p/p)/3)} p^{−σ}`, with `t_p` the form's Hecke eigenvalues
 (`RH.LoefflerSU3.wilson_of_loeffler`, `energy_of_loeffler`).
 
+## A prime is a plaquette of SU(2), in two dimensions (join 692, 2026-12-31)
+
+`RH.PrimePlaquette` (`Vendor/Whole/Dec31/PrimePlaquette/`), no hypothesis, standard axioms. Weight a plaquette by `1/det(1 − r u)`, `r = q^(−1/2)`, the local factor of the prime `q` read on a turn `u` of SU(2): its ratio in spin `k/2` is `r^k/(k + 1)`
+(`returnLaw_ratio`), and its loops obey the area law with tension `k·½log q + log(k + 1)` (`return_tension`). The weight `(1 − r²)/det(1 − r u)²` has ratio `r^k` (`exactLaw_ratio`) and glues exactly (`exact_glue`): `n + 1` plaquettes at the prime are
+one at its `(n + 1)`-st return, in every spin (`returns_are_area`), and the tension is `½log q` for each half unit of spin, with no coupling matched (`exact_tension`). The prime's weight is the mean of the exact ones over `r s`, `0 ≤ s ≤ 1`
+(`return_is_mean_of_exact`). The angle law of the network of degree `q + 1` is half the prime's law and half its flip by the centre (`network_is_even_half`), which is why the network's loops of spin ½ vanish. Against Wilson's weight at the matched
+coupling the exact tension at spin ½ is larger by `log 2 − log(1 + 1/q)` (`wilson_against_exact`).
+
+The average over SU(2) at a prime is OpenAI's reading (December 2026); the rest is proved here. In two dimensions plaquettes are independent, and that is what is used: nothing here bears on the gap in four.
+[The page, live](https://latticedefect.github.io/unified-field-lean/plaquette.html).
+
 ## A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap
 
 Take SU(2) on the four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the

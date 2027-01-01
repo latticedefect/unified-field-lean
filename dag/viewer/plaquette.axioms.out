@@ -1,0 +1,14 @@
+-- module Vendor/Whole/Dec31/PrimePlaquette/PrimePlaquette.lean 4ff82ed8fc1d428c
+'RH.PrimePlaquette.det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.weight_eq_pairZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.hasSum_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.returnLaw_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.exactLaw_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.exact_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.returns_are_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.exact_tension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.return_tension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.return_is_mean_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.network_is_even_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.wilson_against_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 15550 MB, largest Lean process 9557 MB, 25 s compiling, done
