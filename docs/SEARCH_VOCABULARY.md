@@ -615,8 +615,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @density: Density functional theory; Hohenberg–Kohn and Kohn–Sham; entropy minimisation
 - plain: the primes' densities determine the wave, as electron density determines a molecule
-- names: `hohenberg_kohn` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities`
-- where: Dec24/DensityFunctional, Dec28/DensityFabric
+- names: `hohenberg_kohn` `pair_interaction` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities`
+- where: Dec24/DensityFunctional, Dec28/DensityFabric, Jan01/DensityStitch
 
 ### @abc: abc conjecture; Szpiro, Hall and Lang; Vojta's height inequality
 - plain: if A + B = C, the three cannot all be built from few primes
@@ -745,7 +745,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 ### @codes: Binary self-dual codes; MacWilliams identity; Construction A; stabiliser and toric codes
 - plain: words that check themselves; the same bookkeeping as fluxes
 - names: `DoublyEven` `weightEnum` `golay_from_tensor` `faceCode` `Construction A` `CodeDescent` `CodeLadder` `MacWilliams` `self.dual code` `toric code` `stabili[sz]er` `weight enumerator` `TwistLadder` `gaugeSum` `Wegner` `cubeLink` `faceDual` `sum_d2T_eq_sum_d1` `second distance` `Peierls`
-- where: Dec14/CodeDescent, Dec14/CodeLadder, Dec14/TwistLadder, Dec25/ToricCode, Dec29/ThroatLattice, Dec29/SymplecticCodes, Dec29/AmplituhedronCodes, Dec29/CodeSeam
+- where: Dec14/CodeDescent, Dec14/CodeLadder, Dec14/TwistLadder, Dec25/ToricCode, Dec29/ThroatLattice, Dec29/SymplecticCodes, Dec29/AmplituhedronCodes, Dec29/CodeSeam, Jan01/DensityStitch
 
 ### @golden: ℚ(√5); icosians; Fibonacci and Lucas numbers; quasicrystals; H₃ and H₄
 - plain: the golden ratio, and everything that turns by a fifth

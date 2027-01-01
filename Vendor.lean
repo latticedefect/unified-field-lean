@@ -17302,3 +17302,7 @@ import Vendor.Whole.Jan01.CuspBridge.LFactorTate
 import Vendor.Whole.Jan01.CuspBridge.SatJoin
 import Vendor.Whole.Jan01.CuspBridge.Irred
 import Vendor.Whole.Jan01.CuspBridge.WaveRS
+import Vendor.Whole.Jan01.DensityStitch.PairInteraction
+import Vendor.Whole.Jan01.DensityStitch.WarmClock
+import Vendor.Whole.Jan01.DensityStitch.FaceStabilizer
+import Vendor.Whole.Jan01.DensityStitch.Axioms

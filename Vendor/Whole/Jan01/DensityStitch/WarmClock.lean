@@ -22,7 +22,7 @@ noncomputable section
 
 namespace RH.DensityStitch
 
-open RH.ThermalFlow RH.GravityLaw
+open RH.ThermalFlow RH.GravityLaw.Root
 
 /-- **The warm state of the primon gas has gravity's cone for its weights.** -/
 theorem warm_is_cone {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : HilbertBasis ℕ ℂ H} {U : ℝ → H ≃ₗᵢ[ℂ] H}

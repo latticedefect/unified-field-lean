@@ -11,3 +11,6 @@ import Vendor.Whole.Jan01.DensityStitch.PairInteraction
 #print axioms RH.DensityStitch.orthogonal_faceStab
 #print axioms RH.DensityStitch.face_distance
 #print axioms RH.DensityStitch.face_distance_attained
+#print axioms RH.DensityStitch.plane_sub_mem
+#print axioms RH.DensityStitch.coface_distance
+#print axioms RH.DensityStitch.face_code_distance

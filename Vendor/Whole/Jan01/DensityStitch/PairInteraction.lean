@@ -21,6 +21,7 @@ two eigenvalues over the family (`connected_correlation`). The twin link of 30 D
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 noncomputable section
 

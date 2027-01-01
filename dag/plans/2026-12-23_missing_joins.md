@@ -21035,3 +21035,15 @@ Tom, 1 January: "do the bridge", "we have it build it connect it". `Vendor/Whole
 
 **Duplicates in the tree, noted in the headers.** `Cartan.lean`, `Gelfand.lean` re-prove Alpöge's `cartan_decomposition_holds`, `hecke_algebra_GL_commutative`. **Not here.** `n = 1`; `Sym^m × Sym^n` (gln gives the symmetric powers only as completed `L`-functions, not as cusps); Selberg's ¼ at ∞ from `GeneralizedRamanujanStatement` (needs the component at the infinite place); Tate's unramified zeta integral (`LFactorTate`, stopped).
 
+## 868. The density functional, the clock and the codes joined to what came after them, 2027-01-01
+
+Tom: "what ever happeend to my density functional theorm clock and codes I feel like we we're not stiching the older work to the newer stuff".
+
+**Found.** By theorem name, over `Vendor/Whole`: `ks_equation`, `density_minimizes`, `connected_correlation`, `network_interaction_vanishes`, `curve_density_product` had no use outside `Dec28/DensityFabric`; `hohenberg_kohn_rp` one (`TreeStitch/LinksGlnWaves`). What the later work uses from `Dec24/DensityFunctional` is the rank theorem. `one_clock`, `gas_is_cone`, `heat_fixes_clock` had no use outside their folders. The codes are used up to 30 December; `SymplecticCodes/Toric.lean` listed `faceCode` as not joined.
+
+**Proved** (`Vendor/Whole/Jan01/DensityStitch/`, `RH.DensityStitch`, standard axioms, no `sorry`).
+- `pair_interaction`, `twin_interaction`, `pair_exact_iff` (`connected_correlation` with `RH.TwinLink.rung_link`): for a finite family of Hecke systems, what the Kohn–Sham system leaves out at the primes `m − h`, `m + h`, at the first harmonics, is `(2π)² r s/4` times the mean of `b(m² − h²)` less the product of the two means; it is zero exactly when the mean is the product.
+- `warm_is_cone` (`gas_weight_is_cone` with `kms_iff`, `primes_kms`): in the primon gas's state of heat balance at `β > 1` the level `m` has for its weight the narrowing of gravity's light cone in the time `log (m + 1)`, to the power `β`, over `ζ(β)`.
+- `faceStab_isotropic`, `orthogonal_faceStab`, `face_distance`, `face_distance_attained`, `coface_distance`, `face_code_distance`: the flux code of the 4D lattice is a CSS stabilizer code, link rules against cubes; over every field its distance is `L²`.
+
+**Not here.** The computed clock link of 29 December: its mean is over many pairs of primes in one wave, not over a family at one pair. A map between the states of the gas and of gravity. The distance of the link side over `ℤ/N`, `N` composite. Nothing joins the density functional to the codes.
