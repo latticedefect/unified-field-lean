@@ -638,7 +638,7 @@
    - the golden curve's twists `y² = −d·P(x)` have no rational point at `d = 43, 67, 83, 131, 227`, while at `139` there is a point over `ℚ₁₃₉`
      (`RH.GoldenTwists.no_rat_point_43`, `no_rat_point_67`, `no_rat_point_83`, `no_rat_point_131`, `no_rat_point_227`, `local_point_139`).
 
-The large inputs are others' proofs, credited in [Where it stands](standing.md#where-it-stands) and [Built on](../../README.md#built-on); the argument, the statements and the joins
+The large inputs are others' proofs, credited in [Where it stands](standing.md#where-it-stands) and [Built on](../../ATTRIBUTION.md); the argument, the statements and the joins
 are this project's. Its own theorems have been checked by Lean and by nobody else.
 
 ## What is new here

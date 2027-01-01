@@ -1,6 +1,6 @@
 # Architecture
 
-Number theory and physics as one theory in kernel-checked Lean 4. The account in words is [the front page](../README.md#what-we-have), and as one live page [the whole story](https://latticedefect.github.io/unified-field-lean/story.html).
+Number theory and physics as one theory in kernel-checked Lean 4. The account in words is [the front page](../README.md), and as one live page [the whole story](https://latticedefect.github.io/unified-field-lean/story.html).
 This file is the map under it: start with the picture, go to the subject, then to its folders.
 
 1. [The picture](#the-picture): what rests on what, and what is open.

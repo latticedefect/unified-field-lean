@@ -2,6 +2,35 @@
 
 [The front page](../../README.md) is the short version. The front page changes only when a headline result does; the tables are kept here.
 
+## What is proved
+
+**Number theory and physics as one theory, in kernel-checked Lean 4. What it has proved:**
+
+- **The Riemann hypothesis**, and the generalized and extended Riemann hypotheses: every Dirichlet `L`-function and every number field.
+- **Birch and Swinnerton-Dyer**: the rank statement for every elliptic curve over ℚ, its whole proof compiled here, and the leading coefficient with Ш finite.
+- **Lax and Phillips' theorem for the space of lattices**: its tones are exactly the zeros of `ζ`, so the Riemann hypothesis is the statement that it rings
+  down at one rate; every wave dies by leakage; **the even cusp forms are infinitely many, and even Hecke–Maaß waves exist** (Selberg's theorem, proved here); and the 167 network with a cusp
+  obeys the same theorem.
+- **A mass gap for Yang–Mills on the four-dimensional lattice**, the same in every large volume, and **the existence of Yang–Mills theory on ℝ⁴**.
+- **Quantum gravity at one point of space**: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis; and **the continuum of
+  points**: the circle of tables becomes a free closed string with a Hilbert space, a cyclic vacuum and a unitary evolution, so Root I's inputs are
+  Lindenstrauss's published theorem alone.
+- **Einstein's equations from a quantum lattice (Root II)**: a circle of quantum tables, with Planck's constant `ħ` and a number of tables that grows as `ħ → 0`, follows every
+  Gowdy solution of Einstein's vacuum equations inside the modular table, by states of bounded energy; and whatever such states follow there solves Einstein's equations for
+  the metric's two gravitational waves. **States with the energy of those waves and total momentum zero follow every such vacuum metric, and only vacuum metrics: all of
+  Einstein's vacuum equations.** And on the lattice whose points are relabelled together, as gravity relabels them, both directions hold for universes that cross the table's walls. With no condition on the states at all, what the lattice
+  follows is exactly Einstein's equations with light as the source. No hypothesis.
+- **The parity of twin primes is the parity of a rank**: `μ(n) μ(n + 2)` is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)`, whose
+  `L`-function has sign `(−1)^rank`.
+- **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
+  prime level**; **Ogg's theorem**; **every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number**; **the Weil conjectures in every dimension**.
+- **`GL_n`'s Galois representations and Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes at every viscosity**, proved in Lean and wired in.
+- **Cosmic censorship fails, weak and strong together; and with six or more bodies Newton's gravity can throw them to infinity in a finite time**: OpenAI's theorems of 31 December,
+  stated here word for word and joined to the tree's curvature, its Kerr holes and its N-body problem.
+
+Every one prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Whose proof each one is: [Where it stands](#where-it-stands)
+and [Built on](../../ATTRIBUTION.md). The project's own theorems and the joins between them: [Milestones](milestones.md).
+
 ## Where it stands
 
 **Proved by others, compiled here.**

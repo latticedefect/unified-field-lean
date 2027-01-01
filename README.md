@@ -1,100 +1,105 @@
 # Unified Field Lean
 
-**One small equation, `x² − λx + q = 0`, decides whether a spinning black hole has a horizon, how many points a curve can have, and whether a zero stands on Riemann's line. We followed it through number theory and physics in Lean 4. Einstein's equations come out of a quantum lattice, `1/137` comes out of a network of fifteen curves, and the zeros of `ζ` are the notes of a surface.**
+Theorems in number theory and mathematical physics, and theorems that connect the two, in Lean 4 with Mathlib.
 
-**Start with [the whole story](https://latticedefect.github.io/unified-field-lean/story.html)**: one page, one dial, and everything hangs on it.
-**In Lean, it is one theorem**: [Physics.lean](Physics.lean) states what a world is, the law of gravity, black holes, quantum gravity at one point and on a circle, the mass gap, confinement and the zeros of `ζ` on a single page, and proves every line with no hypothesis (`RH.FrontPage.physics`). What is open stands under it.
+Quantising Einstein’s equations near a cosmological singularity leads to the Hecke–Maass forms of the modular group ([`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean#L70)). Averages of their Hecke eigenvalues over the primes, taken with Wilson’s weight, give the area law of two-dimensional SU(2) lattice Yang–Mills theory ([`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean#L274) †). The main results in physics are collected in one theorem, [`physics`](Physics.lean#L118).
 
-Everything here that is called proved has been checked by Lean, down to its three standard axioms, and every result says whose proof it is. It is not finished. Four things are missing, and they are [named below](#what-is-open).
+[Mathematics](#mathematics) · [Physics](#physics) · [Open problems](#open-problems) · [Verification](#verification) · [Full record](docs/record/README.md) · [Website](https://latticedefect.github.io/unified-field-lean/overview.html)
 
-**See it:** [the whole story](https://latticedefect.github.io/unified-field-lean/story.html) ·
-[the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
-[the film](https://latticedefect.github.io/unified-field-lean/film.html) ·
-[the gallery](https://latticedefect.github.io/unified-field-lean/gallery.html) ·
-[the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) · [every page](docs/record/pages.md)
+Results marked † rest on theorems of constantterm/gln, stated here by name and not built in this repository; the SU(3) result also uses Loeffler’s published form. Every other result in the tables uses only Lean’s three standard axioms, with no further hypothesis.
 
-**On this page:** [What we have](#what-we-have) · [Where the rest is](#where-the-rest-is) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Built on](#built-on)
+## Mathematics
 
-## What we have
+### Zeta functions, primes and automorphic forms
 
-### One equation
+| Result | Lean |
+| --- | --- |
+| The eigenvalues of the Lax–Phillips generator of the modular surface are exactly `(ρ − 1)/2`, `ρ` the nontrivial zeros of `ζ` | [`surface_isEigen_iff_zeta`](Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean#L65) |
+| Selberg: the even cusp forms of `SL₂(ℤ)` number at least `cT² − CT log T − 1` up to height `T`, and even Hecke–Maass forms exist | [`even_cusp_count`](Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean#L281), [`even_waves`](Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean#L61) |
+| The completed symmetric square `L`-function of every odd Hecke–Maass form of level one is entire | [`symSqEntire`](Vendor/Whole/Dec25/SymSqEntire/Shimura/Proved.lean#L46) |
+| `\|ψ_K(x) − x\| ≤ C √x log² x` for every number field `K`; primes in progressions, with one constant for every modulus | [`psiBoundK_all`](Vendor/Whole/Dec26/NFExplicit/RieszVonKoch.lean#L931), [`psiAP_bound_uniform`](Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean#L462) |
+| Two-point Chowla over `𝔽_q[t]` in every degree `n ≥ 2`, for odd `q ≥ 256n²`, with explicit constants | [`chowla_two_point`](Vendor/Whole/Jan01/ChowlaAll/Chowla.lean#L52) |
 
-At a prime `q` take `X² − λX + q = 0`. Everything turns on whether it has real roots. When `λ² ≤ 4q` its two roots have the same size, `√q`, and that one inequality is Ramanujan's bound for a network, Hasse's bound for an elliptic curve, a zero on the line `Re s = ½`, and a hole that
-does not have two horizons. Each of these readings is a theorem ([the step](docs/record/the-step.md)). They show one algebra under several subjects. They do not say that a lattice is a black hole.
+### Elliptic curves and abc
 
-There is also one step at each prime. It sends a lattice to its neighbours, or a curve to the curves next to it. One state is left alone by every step, the one that is the same everywhere. All the others shrink, and the question is always how fast. For networks of curves the answer is Ramanujan's bound. For
-the forces it is the mass gap. For the zeta function it is the Riemann hypothesis.
+| Result | Lean |
+| --- | --- |
+| The sign of the functional equation of `L(E, s)` is `(−1)^rank`, for every `E/ℚ` | [`sign_eq_neg_one_pow_rank`](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean#L188) |
+| Every squarefree `n ≡ 5, 6, 7 (mod 8)` is a congruent number | [`isCongruent_of_mod_eight`](Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean#L138) |
+| abc over every imaginary quadratic field `F`, with error `A(1 + log \|disc F\|)^201` | [`relativeAbc_imagQuadratic_201`](Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean#L861) |
+| Every rational Hodge class on a power `Eⁿ` of a complex elliptic curve is generated by divisor classes, in the exterior-algebra model of its cohomology | [`hodge_classes_generated_by_divisors_all`](Vendor/Whole/Dec27/CMTorus/HodgeInv.lean#L265) |
 
-### Numbers
+### Modular forms and supersingular curves
 
-- **The zeros of `ζ` are the tones of a surface.** Send a wave into the space of two-dimensional lattices and listen to it die away: its tones are exactly the zeros of `ζ`, halved (`RH.WaveSystem.surface_isEigen_iff_zeta`). Lax and Phillips' theorem, here in Lean. The Riemann hypothesis says that they all fade at
-  one rate, and it is proved. [Hear it](https://latticedefect.github.io/unified-field-lean/surfacewave.html)
-- **The primes and the zeros on one space.** The integers make a flow whose closed loops are the primes, each of length `log p`. One length on its space is two sums, one over the zeros and one over the primes (`RH.MeetIntegers.one_space_both`). [See it](https://latticedefect.github.io/unified-field-lean/themap.html)
-- **The networks of supersingular curves are solved at every prime level**: Ramanujan's bound (`RH.PastExtremal.every_level_root`), how they spread (`RH.PastExtremal.EntryMult.serreMoments_supersingular`), and at 167 a match, one to one, between fourteen patterns on fifteen curves and fourteen modular forms, at every other prime at once
-  (`RH.JL167.jl167_joint`). [Play them](https://latticedefect.github.io/unified-field-lean/jl167.html)
-- **A network can be counted without looking at it.** The steps that bring a curve back to itself are a sum of class numbers: Eichler's trace formula, at every prime level from 5 on (`RH.EichlerTrace.eichler_trace_formula`).
-- **The sign that hides twin primes is the parity of a rank.** `μ(n) μ(n + 2)` is the product of the local signs of one elliptic curve, `y² = x(x − n)(x + 2)` (`RH.FreyChain.twin_parity_nodes`), whose `L`-function has sign `(−1)^rank` (`RH.FreyChain.twinFrey_sign`).
-- **Old questions closed on the new proofs**: every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number (`RH.CongruentNumber.isCongruent_of_mod_eight`); abc over every imaginary quadratic field by a second proof (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`); Ogg's theorem on the Monster's primes (`RH.OggTheorem.ogg`);
-  infinitely many even waves on the modular surface, Selberg's theorem (`RH.WaveSystem.TrackL4.even_cusp_count`).
+| Result | Lean |
+| --- | --- |
+| Ramanujan’s bound for the Hecke operator `T_ℓ` on supersingular points, at every prime level `p ≠ ℓ` | [`ramanujan_every_level`](Vendor/Whole/Dec23/FltInputs/EveryLevel.lean#L21) |
+| Jacquet–Langlands at level 167: `charpoly(T_q) · (X − (q + 1)) = charpoly(B_q)` for every prime `q ≠ 167` | [`jl167_every_prime`](Vendor/Whole/Dec31/JL167/AllPrimes.lean#L432) |
+| Ihara: `τ`’s tower identity over every `𝔽_{pⁿ}`, `p ≥ 5`, from point counts and class numbers | [`towerLefschetz`](Vendor/Whole/Dec29/TowerShape/Proved.lean#L22) |
+| Ogg: all supersingular `j`-invariants lie in `𝔽_p` exactly when `p` divides the order of the Monster | [`ogg`](Vendor/Whole/Dec24/OggTheorem/OggJoins.lean#L47) |
 
-**What it stands on, proved by others**: the Riemann hypothesis and its generalisations (`RH.riemann_hypothesis`, `RH.generalized_riemann_hypothesis`, `RH.AlpogePortErh.erh`); Birch and Swinnerton-Dyer, the rank for every elliptic curve over ℚ (`RH.DensityFunctional.weakBSD_rat`) and the leading coefficient; abc, Beal and Fermat; the Weil conjectures in
-every dimension; Ramanujan's bound and the Galois representations for GL(n); Schanuel's conjecture; the densest packings in dimensions 8 and 24; the existence of Yang–Mills theory on ℝ⁴; the breakdown of Navier–Stokes; the failure of cosmic censorship. By OpenAI, Levent Alpöge, AxiomMath, constantterm/gln, grh-compact, Math Inc and Anthropic.
-Most are compiled here; for the rest the statement is copied word for word and [the build is deferred](docs/record/standing.md#proved-conditional-and-to-be-compiled).
+### Lattices
 
-### Gravity
+| Result | Lean |
+| --- | --- |
+| The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four | [`mordellRank8`](Vendor/Whole/Dec24/WittEight/Mordell.lean#L96), [`wittRank16`](Vendor/Whole/Dec24/WittSixteen/Witt.lean#L38), [`niemeier`](Vendor/Whole/Dec24/NiemeierClasses/NiemeierTheorem.lean#L55) |
+| Among lattices of covolume 1, minimum `√2` in `ℝ⁸` characterises `E₈`, and minimum `2` in `ℝ²⁴` the Leech lattice | [`e8_extremal_iff`](Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean#L363), [`min_two_iff_leech`](Vendor/Whole/Dec30/HermiteJoin/Hermite.lean#L229) |
+| A candidate definition of a shtuka over `ℚ`, satisfied with no hypothesis at ranks 2, 4 and 8 by `ℤ²`, `D₄` and `E₈` | [`doubling_run`](Vendor/Whole/Dec15/HurwitzShtuka/HurwitzShtuka.lean#L756) |
 
-- **There was no choice about the law.** Ask that it turn with the frame as special relativity says, and that it read the curvature. Then it is Einstein's (`RH.FromSymmetry.natural_einstein`, `natural_empty`).
-- **At one point of space, gravity is quantum number theory.** Near a singularity a universe moves like a ball on a billiard table, and the table is the space of lattices. From Einstein's equations to the complete set of its quantum waves is one theorem of 45 clauses, with no hypothesis (`RH.GravityLaw.Root.RootI`).
-- **On a circle of points, Einstein's equations come out of a quantum lattice.** As Planck's constant goes to zero, the lattice follows every Gowdy universe that stays inside the table, and whatever it follows obeys Einstein's equations for the two gravitational waves (`RH.GravityLaw.EinsteinLimit.rootIIJoint`).
-  Ask that the states carry no spare energy and no net momentum, and they follow all of the vacuum universes and nothing else (`RH.GravityLaw.EinsteinLimit.rootIIVacuum`). The same holds for universes that cross the table's walls (`RH.GravityLaw.UnfoldedOnly.rootIIVacuumUnfolded`).
-- **Ask nothing of the states, and light appears.** What the lattice follows is then exactly Einstein's equations with light as the source (`RH.RipplesLight.rootII_light`). [Close the ring](https://latticedefect.github.io/unified-field-lean/universelight.html)
-- **Black holes**: the Kerr metric solves Einstein's equations (`RH.GravityLaw.KerrVacuum.kerr_isVacuum`), Hawking's radiation follows from it with nothing assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`), and the last light of a body falling in tells the hole's mass and spin (`RH.LateHorizon.last_light`).
+### Theorems by others used here
 
-### The forces
+The Riemann hypothesis, the rank part of Birch and Swinnerton-Dyer, abc and Beal are OpenAI’s proofs. The generalised Riemann hypothesis for Dirichlet `L`-functions is grh-compact’s, the extended one is also Levent Alpöge’s, and the Weil conjectures are AxiomMath’s. These are compiled here. The results on supersingular curves use Anthropic’s library for Fermat’s Last Theorem, and the lattice characterisations use Math Inc’s sphere-packing proofs. [Each statement, its Lean name and its author](docs/record/standing.md#where-it-stands).
 
-- **A mass gap on the four-dimensional lattice, the same in every large volume**, with its range written out: SU(2) for `β ≤ 11/25`, SU(3) for `β < 9/40`, and every SU(N) with `N ≥ 4` for `β < N²/40` (`RH.PatchWide.uniformGap_wide`, `RH.CurvatureGap.gap_ranges`). [The page](https://latticedefect.github.io/unified-field-lean/yangmills.html)
-- **Confinement**: Wilson's area law for every SU(N) at `β < N²/24` (`RH.CurvatureGap.wilson_loop_area`).
-- **In two dimensions, no range is needed**: rotors with three or more components have a gap at every coupling (`RH.RotorGap.rotorGap2D`).
+## Physics
 
-### Matter, out of one network
+### General relativity
 
-The thesis behind this project says that the world is a crystal, and that in each of its cells sits one small network: the fifteen supersingular curves at the prime 167. Each chapter asks one question. The mathematics in the middle column is proved. That nature is made this way is the thesis's reading of it, and no theorem says so.
+| Result | Lean |
+| --- | --- |
+| The Kerr metric solves Einstein’s vacuum equations | [`kerr_isVacuum`](Vendor/Whole/Dec24/GravityLaw/KerrVacuum/Vacuum.lean#L110) |
+| Hawking radiation from the Kerr horizon at temperature `κ/2π`, and the first law, with `Ω` and `κ` read off the metric | [`hawking_metric`](Vendor/Whole/Dec24/GravityLaw/Bogoliubov.lean#L49), [`first_law_of_metric`](Vendor/Whole/Dec24/GravityLaw/Horizon.lean#L70) |
+| In four dimensions, a Lorentz-equivariant law that is a 3-form built from the frame and the curvature is `α(Ric − ½Rg) + λg` | [`natural_einstein`](Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean#L146) |
+| Ringström: the past attractor of generic vacuum Bianchi IX solutions lies in the Mixmaster attractor | [`ringstrom`](Vendor/Whole/Dec25/ColeyProblems/Gravity.lean#L146) |
 
-| The question | What is proved | What it still owes |
-|---|---|---|
-| 4. [What is space made of?](https://latticedefect.github.io/unified-field-lean/thesis4.html) | the golden ratio is in the cell before anyone puts it there: eight dimensions is where a hole spinning equally in every plane is golden (`RH.ThesisCh4.Substrate.golden_extremality_iff`) | one law of motion for cell and network |
-| 5. [Why does anything move?](https://latticedefect.github.io/unified-field-lean/chapter5.html) | things move because neighbours differ; of the fifteen notes one is still and two are golden, and that law has a square root of Dirac's kind (`RH.ThesisCh5.Triple.brandt_dirac_sq_vertex`) | the way from that root to the electron |
-| 6. [Why 137?](https://latticedefect.github.io/unified-field-lean/thesis6.html) | `α⁻¹ = 137.035999083999997850…`, derived from the table of the network (`RH.AlphaNetwork.alpha_from_network`) | why each number stands at its corner of the table |
-| 7. [What makes things heavy?](https://latticedefect.github.io/unified-field-lean/chapter7.html) | only light comes back exactly as it was (`RH.ThesisCh7.Spectral.kernel_is_photon`); round trips number `34 × 54 = 1836` (`RH.ThesisCh7.proton_backbone`) | a rule that gives each particle its number before looking |
-| 8. [Why these forces?](https://latticedefect.github.io/unified-field-lean/chapter8.html) | hold one octonion unit still and what is left is SU(3) (`RH.ThesisCh8.Sept.stab_eq_su3`); `E₈` holds one family of matter three times (`RH.ThesisCh8.gen16_roots`) | the map between its two copies of colour |
-| 9. [How strong is strong?](https://latticedefect.github.io/unified-field-lean/chapter9.html) | each tile of glue costs the same share, so a pulled pair of quarks costs by the length (`RH.CurvatureGap.wilson_loop_area`); the exact floor under all the networks, and the black hole that has the same one (`RH.ThesisCh9.floor_is_window`) | the gap at weak coupling; the electron's fourth number from its 891 graphs |
-| 10. [Where does the line on the mug come from?](https://latticedefect.github.io/unified-field-lean/chapter10.html) | a hop between twelve neighbours is Dirac's equation (`RH.ThesisDirac.hop_is_dirac`); round trips give Maxwell's energy; the crystal hides itself (`RH.ThesisCh10.Continuum.symbol_rate`) | the masses, the weak force, the Higgs field's own piece |
-| 11. [What happens when you look?](https://latticedefect.github.io/unified-field-lean/chapter11.html) | a look leaves half a thing and half its flip, and a witness is enough (`RH.OneConstant.record_is_readout`); no hidden list explains the answers, and two golden bits reach `2√2` (`RH.ThesisCh11.Bell.chsh_golden`) | which answer comes; why amplitudes turn |
-| 12. [What is gravity?](https://latticedefect.github.io/unified-field-lean/thesis12.html) | the cell is soft to a twist and stiff to a squeeze, by a power of `φ` (`RH.ThesisCh12.Stiffness.rung_stiffness`); a universe that turns back (`RH.ThesisCh12.Bounce.bianchi_threshold`) | the push that turns it, got from the network |
+### Quantum gravity
 
-### What is open
+| Result | Lean |
+| --- | --- |
+| **One point of space.** From the vacuum Bianchi IX equations to the billiard on `PGL₂(ℤ)\ℍ`; the DeWitt wave operator as the quantised constraint; Hecke–Maass forms as a complete basis of states; unitary evolution | [`RootI`](Vendor/Whole/Dec24/GravityLaw/Root/Path.lean#L70) |
+| **A circle of points.** As `ħ → 0`, a quantum lattice follows every periodic Gowdy solution of Einstein’s vacuum equations inside one fundamental domain, and only such solutions, for states of bounded energy whose energy tends to that of the metric’s waves and whose total momentum tends to zero | [`rootIIVacuum`](Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean#L232) |
+| With no condition on the states but bounded energy, the limit is Einstein’s equations with null radiation as the source | [`rootII_light`](Vendor/Whole/Dec31/RipplesLight/RootIILight.lean#L68) |
 
-1. **The mass gap at weak coupling**, and with it the continuum, which is what the Millennium problem asks for. It comes down to one inequality on one box (`RH.OneBox.SmallBox`).
-2. **Quantum gravity with no symmetry**, and the circle at a fixed Planck's constant.
-3. **One object over all the primes at every rank**, a shtuka over ℚ. Ranks 2, 4 and 8 are done. Rank 16 waits on Lehmer's question whether `τ(n)` is ever zero, and on nothing else.
-4. **Why this network.** The thesis derives `α` from its table. It does not yet derive a mass.
+### Gauge theory and matter
 
-[Every open statement, by its Lean name](docs/record/open.md)
+| Result | Lean |
+| --- | --- |
+| A mass gap on the four-dimensional lattice, uniform in the volume: SU(2) for `β ≤ 11/25`, SU(3) for `β < 9/40`, SU(N), `N ≥ 4`, for `β < N²/40` | [`gap_ranges`](Vendor/Whole/Dec31/CurvatureGap/Gap.lean#L64) |
+| Wilson’s area law for SU(N), `N ≥ 2`, `0 < β < N²/24`, with explicit constants (theorem of Cao, Nissim and Sheffield) | [`wilson_loop_area`](Vendor/Whole/Dec31/CurvatureGap/Loop.lean#L458) |
+| Two-dimensional rotors with three or more components: exponential decay at every coupling, uniform in the volume | [`rotorGap2D`](Vendor/Whole/Dec23/RotorGap/TorusGap.lean#L170) |
+| Einstein–Yang–Mills for a homogeneous SU(2) field on a closed FLRW universe reduces to three ordinary differential equations | [`isGaugeUniverse_iff`](Vendor/Whole/Dec31/GaugeUniverse/Coupled.lean#L90) |
+| Dirac’s operator from nearest-neighbour hopping on the face-centred cubic lattice, with a single massless mode | [`hop_is_dirac`](Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean#L355), [`one_massless_wave`](Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean#L290) |
 
-## Where the rest is
+### Number theory in these systems
 
-| Page | What it holds |
-|---|---|
-| [The whole story](https://latticedefect.github.io/unified-field-lean/story.html) | the one page to read first, live |
-| [Milestones](docs/record/milestones.md) | the thirty-one major results in full, and the minor ones by subject |
-| [Where it stands](docs/record/standing.md) | each theorem with its Lean name and whose proof it is; what rests on a published theorem; whose build is deferred |
-| [Every page of the site](docs/record/pages.md) | each live page, with what it proves and what it does not |
-| [The record](docs/record/README.md) | everything, subject by subject |
-| [The architecture](docs/ARCHITECTURE.md) | what rests on what, in one picture, and the folders of each subject |
+| Result | Lean |
+| --- | --- |
+| For `λ² ≥ 4q`, the roots of the Hecke polynomial `x² − λx + q` are twice the horizon radii of the Kerr metric with `M = λ/4`, `a = √q/2` | [`hole_frobenius`](Vendor/Whole/Dec13/RhoDelta/Fabric.lean#L72) |
+| The sum over the degree-`p` covers of a torus is the Hecke operator `T_p` | [`coverOp_eq_heckeOp`](Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean#L50) |
+| Averages over the primes of the Hecke eigenvalues of distinct Maass forms give the area law of two-dimensional SU(2) Yang–Mills, at every coupling † | [`area_law_from_the_billiard`](Vendor/Whole/Dec31/DistinctWaves/Waves.lean#L274) |
+| The Hecke eigenvalues of Loeffler’s form over `ℚ(√−7)` sample the SU(3) one-plaquette law, at every coupling † | [`loeffler_wilson`](Vendor/Whole/Dec31/SU3Form/Full.lean#L273) |
 
-## Check it yourself
+## Open problems
 
-You need [elan](https://github.com/leanprover/elan), Lean's version manager. The repository is large, so take a shallow clone:
+- **Yang–Mills:** the mass gap at weak coupling, and the continuum limit. The four-dimensional results above are at strong coupling.
+- **Quantum gravity:** the limit of infinitely many points at fixed `ħ`, and metrics with no symmetry.
+- **The link between them:** quantum gauge fields on a quantum metric, and a derivation of the four-dimensional gap from the arithmetic.
+- **Shtukas over `ℚ`:** one object at every rank.
+
+[The full list](docs/record/open.md)
+
+## Verification
+
+With [elan](https://github.com/leanprover/elan) installed:
 
 ```bash
 git clone --depth 1 https://github.com/latticedefect/unified-field-lean.git
@@ -103,40 +108,15 @@ lake exe cache get
 lake build +FinalCheck
 ```
 
-[FinalCheck.lean](FinalCheck.lean) compiles only if both Riemann hypothesis theorems rest on the three standard axioms and nothing else. The first build
-compiles about 2,100 modules besides Mathlib.
+[`FinalCheck.lean`](FinalCheck.lean) compiles only if both Riemann hypothesis theorems rest on `propext`, `Classical.choice` and `Quot.sound` alone. To check another result, build its module and run `#print axioms` on its name. Most of the project’s own theorems have been checked by Lean and not yet reviewed by outside experts.
 
-To check another result, build its module and run `#print axioms` on its name. For Birch and Swinnerton-Dyer, build
-`Vendor.Whole.Dec24.DensityFunctional.Axioms.WeakBSDProof`, which prints the axioms of the rank statement. It compiles OpenAI's whole rank proof, 14,697
-modules, with what it rests on, and one Lean process needs about 15 GB of memory.
+## Further reading
 
-Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.lean](lakefile.lean).
-
-## Where things are
-
-| Path | What it holds |
-|---|---|
-| [Physics.lean](Physics.lean) | physics on one page: what a world is, the headline theorems as one statement, and what is open |
-| [docs/record/](docs/record/README.md) | the record: every result by subject, the dictionary, the claims, the theorems with their Lean names, the open list. New results are written there |
-| [docs/notes/](docs/notes/README.md) | seven notes, each one place in the picture, written out |
-| [dag/viewer/](dag/viewer/) | the site, live at [latticedefect.github.io/unified-field-lean](https://latticedefect.github.io/unified-field-lean/overview.html); the overview lists every page |
-| [LIVE_PROOF.md](LIVE_PROOF.md), [dag/STATE.md](dag/STATE.md) | the two targets link by link, gravity and Yang–Mills, and the project's working map |
-| [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md) | the long account, body of work by body of work |
-| `Vendor/Whole/` | the working Lean, by date and subject |
-| `Theorems/`, `Solutions/`, `Definitions/` | the statements of the first phase, both roots among them, their proofs, and the definitions they use |
-| `Ports/` | proofs by others, repaired for this project's Lean and Mathlib versions |
-| `compute/`, `Certificates/` | computations, and the data the kernel checks |
-| `intake/` | working notes and copies of outside sources |
-
-## Built on
-
-- [openai/math](https://github.com/openai/math): the extended Riemann hypothesis, abc, Beal, and Birch and Swinnerton-Dyer; and, as statements, cosmic censorship, the N-body problem, Navier–Stokes and the Hecke characters
-- [yang-mills-group/YM](https://github.com/yang-mills-group/YM): the package of OpenAI's Yang–Mills submission
-- [grh-compact](https://github.com/lsernau/grh-lean): the generalised Riemann hypothesis
-- Levent Alpöge's proofs, in the [edition published with Andrew Sutherland's report](https://math.mit.edu/~drew/alpoge-anon-claude/)
-- [Fermat's Last Theorem](https://github.com/anthropics/fermats-last-theorem) by Anthropic
-- [AxiomMath/Weil](https://github.com/AxiomMath/Weil) and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks): the Weil conjectures, compiled here (`Ports/AxiomWeil`, 19,587 modules)
-- [Prove2me](https://github.com/prove2me/prove2me_workspace): the workspace layout (`Theorems/`, `Solutions/`, `Definitions/`)
-- [Mathlib](https://github.com/leanprover-community/mathlib4) and the Lean community
-
-[ATTRIBUTION.md](ATTRIBUTION.md) gives the commit, licence and location of each, and names the other libraries used.
+| | |
+| --- | --- |
+| [All results](docs/record/milestones.md) | every milestone, with its Lean names |
+| [Status](docs/record/standing.md) | what is proved, by whom, and what is conditional |
+| [Record by subject](docs/record/README.md) | gravity, gauge theory, arithmetic, lattices and the rest |
+| [Architecture](docs/ARCHITECTURE.md) | how the results depend on each other, and where the files are |
+| [Pages](docs/record/pages.md) | the website, page by page |
+| [Attribution](ATTRIBUTION.md) | sources, commits and licences |
