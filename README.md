@@ -35,21 +35,21 @@ Each depends only on Lean's three standard axioms: `propext`, `Classical.choice`
 
 ```mermaid
 flowchart LR
-  RH["<b>Proved by others</b><br/>Riemann hypothesis<br/>and its extensions"]
-  FLT["<b>Proved by others</b><br/>Modular curves, from<br/>the Fermat library"]
-  BSD["<b>Proved by others</b><br/>Birch–Swinnerton-Dyer<br/>rank part; abc over ℚ"]
+  RH["<b>Proved by others</b><br/>Riemann hypothesis and its extensions"]
+  FLT["<b>Proved by others</b><br/>Modular curves, from the Fermat library"]
+  BSD["<b>Proved by others</b><br/>Birch–Swinnerton-Dyer rank part; abc over ℚ"]
 
-  HM["<b>Number theory</b><br/>Hecke–Maass forms and<br/>the modular surface,<br/>with the zeros of ζ"]
-  RAM["<b>Number theory</b><br/>Ramanujan's bound at<br/>every prime level"]
-  CN["<b>Number theory</b><br/>Congruent numbers, parity<br/>of ranks, abc over<br/>quadratic fields"]
+  HM["<b>Number theory</b><br/>Hecke–Maass forms and the modular surface, with the zeros of ζ"]
+  RAM["<b>Number theory</b><br/>Ramanujan's bound at every prime level"]
+  CN["<b>Number theory</b><br/>Congruent numbers, parity of ranks, abc over quadratic fields"]
 
-  B9["<b>Physics</b><br/>Quantum states near<br/>the singularity"]
-  GOW["<b>Physics</b><br/>Einstein's equations from<br/>a quantum lattice, ħ → 0"]
-  YM2["<b>Physics</b><br/>SU(2) Yang–Mills in<br/>two dimensions"]
-  GAP["<b>Physics</b><br/>SU(N) mass gap in four<br/>dimensions, strong coupling"]
+  B9["<b>Physics</b><br/>Quantum states near the singularity"]
+  GOW["<b>Physics</b><br/>Einstein's equations from a quantum lattice, ħ → 0"]
+  YM2["<b>Physics</b><br/>SU(2) Yang–Mills in two dimensions"]
+  GAP["<b>Physics</b><br/>SU(N) mass gap in four dimensions, strong coupling"]
 
-  NS["<b>Open</b><br/>Quantum gravity<br/>with no symmetry"]
-  WC["<b>Open</b><br/>Weak coupling and<br/>the continuum"]
+  NS["<b>Open</b><br/>Quantum gravity with no symmetry"]
+  WC["<b>Open</b><br/>Weak coupling and the continuum"]
 
   RH --> HM
   FLT --> RAM
