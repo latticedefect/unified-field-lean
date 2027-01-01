@@ -490,6 +490,13 @@ product of the local signs at the nodes (`twin_parity_nodes`). The sign of `L(E_
 (`twinParityZ_iff_ranks`): the parity input is the parity of the rank in the family `y² = x(x − n)(x + 2)`. Strong BSD reads the nodes as `I₂` fibres with
 `c_p = 2` (PARI, not Lean).
 
+**Two-point Chowla in every degree** (join 817, `RH.ChowlaAll`, `Vendor/Whole/Jan01/ChowlaAll/`). For `q` odd, `n ≥ 2`, `h ≠ 0` of degree
+`< n` and `q ≥ 256 n²`, `|Σ_{f monic, deg n} μ(f) μ(f + h)| ≤ 32 n (⌊√q⌋ + 1) q^{n−1} + 24 n² q^{n−1}` (`chowla_two_point`), so the correlation is
+`o(qⁿ)` as `q → ∞` (`chowla_two_point_limit`): Carmon–Rudnick's theorem. Pellet turns the product into `χ(disc f · disc(f + h))`; on each line
+`f_a + t` the discriminant is `c ∏ (t + f(ρ))` over the critical points (`discr_add_C_eq`), and Stepanov's bound (Vendor/P2M) bounds the sum
+over `t` unless the curve `y² = D₀(t) D_h(t)` degenerates; it degenerates only on the zeros of one nonzero polynomial of degree `≤ 24 n²`
+(`Phi_ne_zero`, by transcendence degree; `bad_card_le`, by Schwartz–Zippel). Degree 2 was `chowla_quadratic`.
+
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).
 

@@ -28,6 +28,7 @@ the generalized one for Dirichlet characters, the rank part of Birch and Swinner
 | its leading coefficient, `Ω R` times the order of Ш times the Tamagawa numbers over the torsion squared | **proved** by OpenAI (their release of 12-25, accepted by the comparator); its source is in the tree and its build deferred; used here word for word. The order clause needs no hypothesis (`RH.FiveProved.strongBSD_order_clause`, 12-30) | `RH.StrongBSD.StrongBSD`; on it the `L`-function fixes the order of Ш (`sha_eq_of_continues`), and with their Cassels–Tate pairing, also proved there, that order is a square (`sha_card_eq_sq`) (12-29) |
 | the Weil conjectures, every dimension | **proved** by AxiomMath, compiled here (12-28); not imported by `Vendor.lean`, because two names clash | `RH.WeilDischarge.weilConjectures`; from it the Riemann hypothesis and Lang–Weil for every smooth proper geometrically irreducible variety over a finite field, `RH.WeilRH.riemannHypothesis`, `langWeil` (12-29) |
 | Ramanujan's bound at every prime level, weight two; Serre's law for the supersingular networks | **proved** | `RH.FltInputs.ramanujan_every_level`, `RH.PastExtremal.EntryMult.serreMoments_supersingular` |
+| two-point Chowla over `𝔽_q[t]`, every degree `n ≥ 2`, every shift: `|Σ μ(f) μ(f + h)| ≤ 32n(⌊√q⌋+1)q^{n−1} + 24n²q^{n−1}` for odd `q ≥ 256n²` (the twin parity input on the function-field side; over `ℤ`, `TwinParityZ` stays open) | **proved** (2027-01-01, join 817), no hypothesis | `RH.ChowlaAll.chowla_two_point`, `chowla_two_point_limit` |
 
 **What follows from them**
 
