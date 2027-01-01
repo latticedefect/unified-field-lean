@@ -14,6 +14,7 @@ import Vendor.Whole.Dec31.ThesisCh7.GoldenDet
 import Vendor.Whole.Dec31.ThesisCh7.BraidKernel
 import Vendor.Whole.Dec31.ThesisCh7.Kohnen
 import Vendor.Whole.Dec31.ThesisCh7.H167
+import Vendor.Whole.Dec31.ThesisCh7.Closing
 
 /-! # Axiom check for `Vendor/Whole/Dec31/ThesisCh7` (thesis chapter 7, September text; the mass readings are speculative)
 
@@ -332,3 +333,11 @@ Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sou
 #print axioms RH.ThesisCh7.Kohnen.lam1_values_inert
 #print axioms RH.ThesisCh7.H167.frob_odd
 #print axioms RH.ThesisCh7.H167.h167
+#print axioms RH.ThesisCh7.Closing.ihara_det
+#print axioms RH.ThesisCh7.Closing.one_sub_three_u
+#print axioms RH.ThesisCh7.Closing.ihara_167
+#print axioms RH.ThesisCh7.Closing.poles_outside
+#print axioms RH.ThesisCh7.Closing.tW_every_level
+#print axioms RH.ThesisCh7.Closing.sixteen
+#print axioms RH.ThesisCh7.Closing.heegner_rows
+#print axioms RH.ThesisCh7.Closing.heegner_values

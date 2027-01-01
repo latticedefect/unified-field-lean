@@ -19459,3 +19459,15 @@ of the asymptotic is the same one condition as for characters, Conrad's, with th
 
 **Not here.** `SymSquarePNT` (the tree's Sato–Tate, `GLnSatoTate.Law`, copied from the accepted gln proof, would give it once joined to `E`'s Tate module);
 `CurveSubGaussian`; OpenAI's `Curve`/`HasOrder` wired to `curveC`.
+
+## 789. Thesis chapter 7, last items: the Ihara determinant at 167, three corrections, the Heegner rows, `GoldenSurface.kohnen` in ℤ[φ], 2027-01-01
+
+`Vendor/Whole/Dec31/ThesisCh7/Closing.lean`, `RH.ThesisCh7.Closing`; `Vendor/Whole/Dec31/ThesisCh5/GoldenSurface.lean` (`kohnen : ℤ → Zφ`, `kohnen_table`, `kohnen_values`). Standard axioms. Tom: "do all four".
+
+**Used by name.** `RH.ThesisCh4.charpoly_real`, `BR`, `qb`; `Matrix.eval_charpoly`; `RH.ThesisCh7.Spectral.plane_spectrum`; `RH.ThesisCh7.Remaining.atkin_lehner`; `RH.ThesisCh7.Kohnen.{c, cP, chapter_values, c67_correction}` (758).
+
+**Joined.** `ihara_det`: det(I − uB) = (1 + 2t²)^(−n) tⁿ χ_B((1 + 2t²)/t), u = t/(1 + 2t²), for every square matrix; at B₂(167) the photon gives (1 − t)(1 − 2t) and the 14 cusp modes t¹⁴((x² + x − 1)q_b)(x), the chapter's (1 + 2t²)^(−H)/Z₂ with H = 15 (`ihara_167`). Receipt 359's four Heegner forms [1, b, 167c] with b² ≡ D (mod 668) and their coefficients −φ, 1, φ, −1 in Tom's table, c(15)c(20) = −φ. `GoldenSurface.Surface.kohnen` now takes values in ℤ[φ] and equals Tom's table to n = 1000.
+
+**Corrections.** 203: 11, −4, −6 lie outside [−2√2, 2√2] (`poles_outside`). 246: t·W(t) = −1/N at every level (`tW_every_level`). 264: the 16 of SO(10) by its weights (±½)⁵, even minus signs, is Q_L + u_R^c + e_R^c + d_R^c + L + ν_R^c = 6 + 3 + 1 + 3 + 2 + 1; the chapter's list has 12 (`sixteen`).
+
+**Not here.** That the Heegner rows' theta divisor classes are the signed Kohnen projections (receipt 359's own "remains to be shown").

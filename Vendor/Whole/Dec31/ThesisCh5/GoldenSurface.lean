@@ -4,6 +4,7 @@ import Vendor.Whole.Dec31.ThesisCh4.HeckeLadder
 import Vendor.Whole.Dec31.ThesisCh4.Spectrum167
 import Vendor.Whole.Dec31.ThesisCh7.GoldenPID
 import Vendor.Whole.Dec31.ThesisCh7.Spectral
+import Vendor.Whole.Dec31.ThesisCh7.Kohnen
 import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 
 /-!
@@ -272,8 +273,9 @@ instance fact167 : Fact (Nat.Prime 167) := ⟨by norm_num⟩
   1989).
 * `yK`, `heegner`, `heegner_multiplier`, `heegner_unit`: the Heegner points `y_D` of the Heegner discriminants (receipt 109):
   each is `c·φᵏ·y_K` with `c ∈ {±1, ±√5, ±2}` (`√5 = 2ω − 1`), and `y_{−20} = y_K`.
-* `kohnen`, `kohnen_sign`: the weight-3/2 Kohnen coefficients of `f₆` (Gross–Kohnen–Zagier, receipt 110), zero where
-  `(−d | 167) = −1` (Kohnen's sign condition). -/
+* `kohnen`, `kohnen_sign`, `kohnen_table`: the weight-3/2 Kohnen coefficients of `f₆` (Gross–Kohnen–Zagier, receipt 110), in
+  `ℤ[φ]`, zero where `(−d | 167) = −1` (Kohnen's sign condition), equal to Tom's table `RH.ThesisCh7.Kohnen.c` for `n ≤ 1000`
+  (retyped from `ℤ → ℤ`, which cannot hold `−φ`, 2027-01-01). -/
 structure Surface where
   MW : Type
   [instGroup : AddCommGroup MW]
@@ -296,8 +298,9 @@ structure Surface where
   heegner_multiplier : ∀ D, ∃ c ∈ ({1, -1, 2 * QuadraticAlgebra.omega - 1, -(2 * QuadraticAlgebra.omega - 1), 2, -2} :
     Finset Zφ), ∃ k : ℕ, heegner D = (c * QuadraticAlgebra.omega ^ k) • yK
   heegner_unit : heegner (-20) = yK
-  kohnen : ℤ → ℤ
+  kohnen : ℤ → Zφ
   kohnen_sign : ∀ d : ℤ, legendreSym 167 (-d) = -1 → kohnen d = 0
+  kohnen_table : ∀ n : ℕ, n ≤ 1000 → kohnen n = RH.ThesisCh7.Kohnen.c n
 
 attribute [instance] Surface.instGroup Surface.instModule Surface.instFinite
   Surface.instTorsionFree
@@ -359,6 +362,19 @@ theorem multiplier_norms : (QuadraticAlgebra.omega : Zφ).norm = -1 ∧ (2 * Qua
 vacuum), by Kohnen's sign condition on the tree's `(−d | 167) = −1` (`Spectral.heegner_symbols`). -/
 theorem kohnen_inert : ∀ d ∈ ([1, 2, 3, 4, 7, 8, 11, 19, 24, 31] : List ℤ), A.kohnen d = 0 :=
   fun d hd => A.kohnen_sign d (RH.ThesisCh7.Spectral.heegner_symbols.1 d hd)
+
+/-- **The Kohnen multipliers at the chapter's discriminants**, from Tom's table (`RH.ThesisCh7.Kohnen.chapter_values`):
+`c(15) = −φ`, `c(20) = 1`, `c(43) = −1/φ`, `c(163) = 2`, `c(67) = −φ²`. -/
+theorem kohnen_values :
+    A.kohnen 15 = -RH.ThesisCh7.Kohnen.φ ∧ A.kohnen 20 = 1 ∧ A.kohnen 43 = -(RH.ThesisCh7.Kohnen.φ - 1) ∧
+      A.kohnen 163 = 2 ∧ A.kohnen 67 = -(RH.ThesisCh7.Kohnen.φ + 1) := by
+  obtain ⟨h15, h20, -, h43, -, -, -, -, h163, -⟩ := RH.ThesisCh7.Kohnen.chapter_values
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [← h15]; exact_mod_cast A.kohnen_table 15 (by norm_num)
+  · rw [← h20]; exact_mod_cast A.kohnen_table 20 (by norm_num)
+  · rw [← h43]; exact_mod_cast A.kohnen_table 43 (by norm_num)
+  · rw [← h163]; exact_mod_cast A.kohnen_table 163 (by norm_num)
+  · rw [← RH.ThesisCh7.Kohnen.c67_correction]; exact_mod_cast A.kohnen_table 67 (by norm_num)
 
 /-- **Item 77: the moduli counts.** The moduli of abelian surfaces with real multiplication by `𝒪_K` is the Hilbert modular
 surface `ℍ^[K:ℚ]/SL(𝒪_K ⊕ 𝔡⁻¹)` (named: Goren, *Lectures on Hilbert modular varieties* I.1; van der Geer IX–X), of

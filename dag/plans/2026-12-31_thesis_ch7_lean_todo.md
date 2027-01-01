@@ -31,6 +31,8 @@ Fourth pass (12-31, Tom: "do the open items"): built 57 (`BraidKernel`: `B₃/Z 
 
 Fifth pass (2027-01-01, Tom: "Build it"): 71 (`Kohnen.lean`) on Tom's own g₆ (receipt 110f) and `RH.GrossLattice`: the table in ℤ[φ] to n = 1000, T(p²) for p = 3…13, the plus space and Kohnen's sign condition by kernel; a correction: c(67) = −φ², not φ². g₆ is not Gross's ternary sum Σᵢ vᵢθᵢ/wᵢ, which vanishes on root-number −1 forms (Sage check 2027-01-01); it is the Gross–Kohnen–Zagier form. (H167) (`H167.h167`, Tom's receipt 362): the golden block of B(167) (`golden_hecke_table`), its endpoint W = −1 (`frob_minus_space_vendored`) and g₆'s T(q²) carry the same coefficients for q = 3…13 (join 764).
 
+Sixth pass (2027-01-01, Tom: "do all four"): 139 (`Closing.ihara_167`: det(I − uB₂(167)) = (1 + 2t²)^{−15}(1 − t)(1 − 2t)·t¹⁴((x² + x − 1)q_b)(x)), the fixes 203, 246, 264, receipt 359's Heegner rows (`heegner_rows`, `heegner_values`), and `GoldenSurface.kohnen` retyped to ℤ[φ] with `kohnen_table`, `kohnen_values`. Nothing of the chapter's [L]/[fix] items is left.
+
 ## §7.0 The question
 
 1. [out] The master equation m/m_anchor = backbone + Σ_{k=1}^8 c_k/base^k, base 240 for particles, 12 for the Higgs, anchor m_e (hadrons) or m_p (bosons); m_e the one measured input. Speculative mass reading.
@@ -227,7 +229,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 136. [out] The unit-fraction census (only 23 and 197 among 63 primes). Census.
 137. [done] [D] The Ricci response: dn*/dρ = c x Tr(R Ṫ R)/(1 − F_n), R = (xI − T)⁻¹; per phase ∂n*/∂θ_a = −2√2 c x sin θ_a/((x − λ_a)²(1 − F_n)). The numbers are [out].
 138. [done] [L] The Ward-normalised Ollivier–Ricci tangent Ṫ_ij = B_ij[Σ_k P_ik κ_ik − κ_ij], P = B/3, has zero row sums on a 3-regular B, so the constant mode at 3 is kept; it differs from the flow's tangent by diag(local_i − κ̄_w)B.
-139. [L] 1 − 3u = (1 − t)(1 − 2t)/(1 + 2t²) identically; det(I − φ^{−n}B₂(p)) = (1 + 2t²)^{−H}/Z₂^{(p)}(s) with Z₂^{(p)}(s) = [(1 − t)(1 − 2t)∏_f(1 − a_f(2)t + 2t²)]⁻¹, so V(n) = ½(n − b − δ)² + (c/log φ)[H log(1 + 2t²) + log Z₂^{(p)}(s)]. Values [out].
+139. [done] [L] 1 − 3u = (1 − t)(1 − 2t)/(1 + 2t²) identically; det(I − φ^{−n}B₂(p)) = (1 + 2t²)^{−H}/Z₂^{(p)}(s) with Z₂^{(p)}(s) = [(1 − t)(1 − 2t)∏_f(1 − a_f(2)t + 2t²)]⁻¹, so V(n) = ½(n − b − δ)² + (c/log φ)[H log(1 + 2t²) + log Z₂^{(p)}(s)]. Values [out]. `Closing.ihara_det`, `ihara_167`.
 140. [done] [L] The Wilson-fermion form I − uB = (1 − 3u)I + u(3I − B), critical hopping 1/3.
 141. [done] [L] The Hartnoll–Yang average: (1/H_c) Σ_cusp log(1 − λ_a t + 2t²) + ½ log(1 − t²) = −(tr B − 3)t/H_c + t²[3/2 − (tr B² − 9)/(2H_c)] + O(t³); at 167 (H_c = 14, tr B = 4, tr B² = 50) the t² coefficient is 1/28 (checked here); tr B₂(349) = 3.
 142. [done] [L] The Gauss map G(x) = 1/x − ⌊1/x⌋ fixes 1/φ with |G′(1/φ)| = φ² (Lyapunov exponent 2 log φ); the n-golden-era cylinder has measure 1/(F_{n+1}F_{n+2}) and φ^{−2n}F_{n+1}F_{n+2} → φ³/5 = (2 + √5)/5.
@@ -333,7 +335,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 200. [out] "A quark is an inter-plane edge", confinement as the colouring, the Krein signature (1⁺, 2⁻) as strong/gravity/EM, 6/5 as the Kerr shadow ratio. Identification.
 201. [done] [L] The coarsened walk matrices M_k (B₂(167)^k on the 12-core, summed over the plane blocks): k = 1 diagonal (0, 0, 1), off-diagonal 32; k = 2 (19, 20, 18), 42; k = 3 (19, 15, 27), 232; k = 4 (133, 144, 124), 474; 19 + 20 + 18 = 57 = 3·19.
 202. [out] The meson as the Atkin–Lehner round trip; "the Higgs (133) and the cavity (144) on different planes". Identification.
-203. [fix] "The poles {+11, −4, −6} … all sitting inside the cuspidal band [−2√2, 2√2]": all three lie outside it (|−4|, |−6|, 11 > 2√2). They are eigenvalues of the 3 × 3 plane matrix, not of B₂(167).
+203. [done] [fix] "The poles {+11, −4, −6} … all sitting inside the cuspidal band [−2√2, 2√2]": all three lie outside it (|−4|, |−6|, 11 > 2√2). They are eigenvalues of the 3 × 3 plane matrix, not of B₂(167). `Closing.poles_outside`.
 204. [out] The D₄ triality reading of M₃. Identification.
 205. [out] The light-quark φ-depths 15/5, 23/5, 54/5 and their masses; m_d/m_u = φ^{8/5}, m_s/m_d = φ^{31/5}; GMOR; the heavy fractions 56/3, 133/5. Speculative (the differences 8/5, 31/5 are arithmetic).
 
@@ -406,7 +408,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 ## §7.7.1i The geometric mean and the Atkin–Lehner fixed point
 
 245. [done] [L] For W(t) = −1/(167t): t·W(t) = −1/167 for every t ≠ 0, so √(tW(t)) = ±i/√167; τ₀ = i/√167 is the fixed point of W in the upper half plane (τ₀² = −1/167).
-246. [fix] "This identity explains why the prime is 167": t·W(t) = −1/N holds for every t and every level N, so it carries no information about t_d = 1/6 + iπ/13 or about 167 (the chapter concedes the algebra holds for any prime two paragraphs later; the remaining claim is the numerical one, [out]).
+246. [done] [fix] "This identity explains why the prime is 167": t·W(t) = −1/N holds for every t and every level N, so it carries no information about t_d = 1/6 + iπ/13 or about 167 (the chapter concedes the algebra holds for any prime two paragraphs later; the remaining claim is the numerical one, [out]). `Closing.tW_every_level`.
 247. [done] [L] e^{2 log φ} = φ² = φ + 1.
 248. [out] |Z(4τ₀)|m_e = 4.559 MeV; the light-quark triad around τ₀; "this forces p = 167". Speculative.
 
@@ -442,7 +444,7 @@ The chapter's objects, made exact: each particle has eight digits c₁…c₈, i
 ## §7.7.1k0f 240 = 15 × 16
 
 263. [done] [L] 240 = 15·16; 16·(1 + 2 + 12) = 16 + 32 + 192; 3·16 = 48; 12·16 = 192 = Tr(B₇(167)²) = 48·4; log₂ 16 = 4.
-264. [fix] The SO(10) 16 under SU(3) × SU(2) × U(1) is Q_L (6) + u_R^c (3) + d_R^c (3) + L (2) + e_R^c (1) + ν_R^c (1); the chapter lists only Q_L + u_R^c + L + e_R^c = 12 and then says "… actually 12 complex degrees of freedom, which is Z_A": the missing d_R^c and ν_R^c make 16.
+264. [done] [fix] The SO(10) 16 under SU(3) × SU(2) × U(1) is Q_L (6) + u_R^c (3) + d_R^c (3) + L (2) + e_R^c (1) + ν_R^c (1); the chapter lists only Q_L + u_R^c + L + e_R^c = 12 and then says "… actually 12 complex degrees of freedom, which is Z_A": the missing d_R^c and ν_R^c make 16. `Closing.sixteen`.
 265. [done] [L] N₋(p) = 2, 6, 5, 11 at 167, 197, 263, 349 (the W = −1 dimensions), summing to 24; N₊ + N₋ = 15 at 167.
 266. [out] "The 16 roots per curve are the generation / microstates", the shed as three generations, the core as gravity, the W-entropy thermalising 240 states, k_B = m_e(19/17)φ^{−47}, the chain 240 → 16 → 4 → 1/4 → 24 → 47, the effective microstates 2^{S(2)} and |ΔS|·16. Identification and numbers.
 
