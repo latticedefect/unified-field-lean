@@ -20042,3 +20042,23 @@ Tom: "light seems to work like a vortex as well and vortex everywhere", "euler p
 **News, 31 December.** Their certificate is public (1.4 TB on Hugging Face), with the program that verifies it; they report a complete run that ended in PASS. A second program, in Julia, in the same account, had 514 of 866 conditions on January 1. Where the tree says that the certificate is not public (`FiveProved/Fluid.lean`, `HiggsTorus.lean`, the storyboard I.1, I.6, II.10), that was true until then.
 
 **Not here.** All primes at once in one spacetime of finitely many dimensions, and four dimensions (part 9). That a solution has the path of part 2 or the last state of part 3: that is theirs. OpenAI's Corollary 7.8 has no Lean statement that was found in their release.
+
+## 816. constantterm/gln's `h⁰` is the Legendre transform of Alpöge's Harder–Narasimhan polygon, for every lattice; on the tree's shtuka, the two halves of Riemann–Roch, 2027-01-01
+
+Tom, 2027-01-01: "keep chasing arakelov", "didn't we have that writed already", "Redo via hnPoly".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/HZero.lean` (`RH.MeetIntegers.HZero`), 240 lines, standard axioms, no hypothesis. gln's `h0` and `h1` (`Challenge.lean` lines 12316, 12318) are copied word for word.
+
+**Used by name.**
+- Alpöge's row0b `polygon_slopes_characterization : HNSlopes` and `polygon_extreme_slopes : HNExtreme`, with `slopeList`, `hnPoly`, `hnStep`.
+- `allSubHN` (797); `semistable_selfDual`, `rk_eq_selfDual` (805); `real_evenUnimodular` (EveryLeg).
+
+**What was already there.** Alpöge's polygon, with `deg N ≤ hnPoly (rk N)` and equality at every `hnStep`. gln's `h⁰` is its Legendre transform, so the content was implicit; gln's `h0` and `h1` themselves were not in the tree.
+
+**The argument.**
+- `h0_eq`: for every lattice, `h⁰(w) = Σ_j max 0 (s_j + w)` over Alpöge's slopes `s_j`, attained at `hnStep(−w)` (`le_slopeList_iff`: `−w ≤ s_j ↔ j < rk (hnStep (−w))`).
+- `h1_eq`: `h¹(w) = Σ_j max 0 (−(s_j + w))`, from `Σ s_j = deg`.
+- `slopeList_of_semistable`: a semistable lattice has every slope equal to its own.
+- `rung_h0`, `rung_h1`: so both ends of the tree's shtuka, for every set of legs, have `h⁰(w) = max 0 (n (w − ½ log 2))` and `h¹(w) = max 0 (n (½ log 2 − w))`, with `n = 8(k+1)`.
+
+**Not here.** The theta `h⁰` (`h0Ar = log θ`, Riemann–Roch `arakelov_rr`) of van der Geer–Schoof is a different function, smooth in `w`. This one is piecewise linear with its corners at the slopes, and the two are not compared.
