@@ -316,3 +316,9 @@ Mazur–Rubin's (2-Selmer groups of quadratic twists change only through local c
 - **In Lean (join 578):** the 120° twists at 83, 131, 227 have no rational points (`no_rat_point_83`, `_131`, `_227`); at 139 one simple root and a
   139-adic point (`one_root_139`, `simple_root_139`, `local_point_139`). As named statements still: BSD for GL₂-type surfaces and the Kramer/Mazur–Rubin
   local conditions, which turn the control law into a theorem.
+
+## 2, 3, 5 and the split (2026-12-31)
+
+§2.7.6's triangle `2² + (√5)² = 3²` is `t² − 4q` for the pair `φ²`, `φ⁻²`: `RH.RootTriangle.triangle`, join 648. Its powers give the document's `3, 7, 11, 18, 47` (sums) and `5, 13, 55, 89, 144` (gaps over `√5`).
+"Everything reduces to 2, 3, 5" is no evidence by itself: as products only `12, 144, 54, 72` and the like do, and with one addition or subtraction every whole number up to 430 does.
+`a₂ + a₃ = a₅` on the golden plane at 167 is true (`two_and_three`, `golden_five`) but holds for 106 of 925 elliptic curves of conductor below 5000 prime to 30, so it is no law.

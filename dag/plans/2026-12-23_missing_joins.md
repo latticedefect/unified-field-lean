@@ -17231,3 +17231,82 @@ epoch is split multiplicative at `2`; `u = −1/17` has `P + Q = 16`, so it has 
 
 **Not here.** `P` divisible by `16`, where `Δ` no longer decides minimality, and `Q` even. For those the Sage rule above is a computation, not a proof.
 
+## 648. The document's triangle `2² + (√5)² = 3²` is the pair `φ²`, `φ⁻²`, what Frobenius does to it, and every odd prime splits over `−1` and `2`, 2026-12-31
+
+Tom, 2026-12-31, on the derivation chain: "everything rduced down to 2,3,5 and powers", "the fronbienus friekn splits and lets it add"; then "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/RootTriangle.lean`, `RH.RootTriangle`, standard axioms (`Axioms.lean`), no hypothesis named.
+
+**Used by name.** `RH.RhoDelta.hole_frobenius`, `Thermo47.lucas_binet_vendored`, `cheb3_eq_lucas_vendored`, `RH.CongruentNumber.exists_sq_add_two_sq`; Mathlib's `Nat.Prime.sq_add_sq`, `jacobiSym.mod_right`.
+
+- `triangle`: `φ²`, `φ⁻²` have sum `3`, product `1`, gap squared `3² − 2² = 5` (`t² − 4q` at `t = 3`, `q = 1`). `smallest_gap`: `5` is the least gap squared of a real pair of distinct numbers with product `1` and whole sum, only at `±3`.
+- `triangle_hole`: it is the hole of `λ = 3`, `q = 1`, horizons `φ²/2`, `φ⁻²/2`.
+- `powers`, `chain_numbers`, `doubling`: sums `3, 7, 18, 47` and `11`, gaps over `√5` `5, 13, 55, 89, 144`; the run `3, 7, 47` is `cheb 3`.
+- `three_forms`, `splits_and_adds`: every odd prime is `x² + y²`, `x² + 2y²` or `x² − 2y²`, so `p = z · z̄` in `ℤ[√d]` for a `d` of `−1, −2, 2`, and `z + z̄` is whole.
+- `signs_mod_120`: for `a ∣ 30` of either sign, the sign of `a` at odd `b` depends only on `b mod 120`.
+
+**Frobenius itself** (`TrueFrobenius.lean`; Tom: "areyou sure.. the frobiues"). The pair has the shape `X² − tX + q` with `q = 1`, so it is no prime's Frobenius pair, and it is off Ramanujan's circle at every size (`not_on_circle`: `3√q > 2√q`).
+In characteristic `p` with `x² = x + 1`: `x^p = F(p) x + F(p − 1)` (`frobenius_is_fib`); it fixes `x` or swaps it with `1 − x`, and the images still add to `1`, their squares to `3` (`frobenius_fixes_or_swaps`, `frobenius_adds`).
+It swaps the triangle's pair at `2` and `3`, the two meet at `5`, and it fixes them at `11`, where `F(11) = 89 ≡ 1`, `F(10) = 55 ≡ 0` (`two_swaps`, `three_swaps`, `five_meets`, `eleven_fixes`).
+
+**At 8 and 24** (`EightTwentyFour.lean`; Tom: "sets at least the ones in pnysics at 8, 24"). `eight`: the primes with `p − 1 ∣ 4` are `2, 3, 5`, and `240` is the largest number dividing `p⁴ − 1` for every other prime. `eight_sets_primes`: E₈'s exponents are
+`1` and the primes `7, 11, 13, 17, 19, 23, 29`. `twentyfour`: with `p − 1 ∣ 12` they are `2, 3, 5, 7, 13` (`RH.ZetaLadder.vonStaudt_twelve`), and the number is `65520`, a third of Leech's `196560`.
+
+**What it teaches.** `2, 3, 5` meet in one pair: `3` is its sum, `2²` four times its product, `5` its gap squared. A prime is a sum of two terms because it splits.
+
+**Not here.** Any physical constant. `12, 107, 137` are not sums or gaps of the pair. The splitting holds for every odd prime, so it singles out none of the document's numbers; every whole number up to 430 is a sum or difference of
+two numbers made of `2, 3, 5` (computed, no Lean), so that reduction is no evidence. `107` and `137` are not among the primes at 8 or 24.
+
+## 652. The primes at 24 are the levels with one node and no wave, 2026-12-31
+
+Tom, 2026-12-31: "anything intesting join onto this", then "Prove it".
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/OneNode.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `ModularCurve.card_eq_ssCountFormula_of_ssPlaces` (the supersingular curves in characteristic `p`, `p = 2, 3` included), `CuspForm.finrank_gamma0_weight_two_eq_genusFormula`, `RH.RootTriangle.twentyfour` (join 648).
+
+- `waves_add_one`: at every prime `p`, `dim S₂(Γ₀(p)) + 1` is the number of nodes of the supersingular network.
+- `one_node_tfae`: one node; no cusp form of weight 2; `p − 1 ∣ 12`; `p − 1 ∣ 24`; `p ∈ {2, 3, 5, 7, 13}`: all the same.
+- `first_wave`: every other prime is at least `11`; at `11` there are two nodes and one wave.
+
+**What it teaches.** Von Staudt's primes at weight 12 (rank 24) are the levels that carry the constant mode only. `7` and `13`, which rank 24 adds to `2, 3, 5`, are the last two silent levels.
+
+**Not here.** That the network's operators on functions of sum zero are the Hecke operators on the cusp forms: the counts are joined, not the operators. The symmetry groups of the one node (`24, 12, 6, 4, 2`). `11` is also the first prime
+where Frobenius fixes `φ` (`eleven_fixes`): no reason is known here.
+
+## 656. The first wave is light modulo the golden prime, 2026-12-31
+
+Tom, 2026-12-31: "chase this hard", of join 652 (`11` is both the first wave and the first prime where Frobenius fixes `φ`).
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/FirstWave.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `RH.FillM8.BrandtCert.Eisenstein.eisenstein_congruence`, `index_eq_num`, `mazur11`, `mazur31`, … (Nov17, Mazur's congruence on the certified levels `11 ≤ q ≤ 293`); `good11_vendored`, … (Nov03 `FillM8`); `one_node_tfae`, `twentyfour` (joins 648, 652).
+
+- `eisen_num`, `silent_iff_eisen_one`: Mazur's number `n(p) = numerator((p − 1)/12) = (p − 1)/gcd(p − 1, 12)` is `1` exactly at `2, 3, 5, 7, 13`.
+- `five_dvd_eisen_iff`, `fifth_turn_iff`, `fifth_turn_has_wave`: `5 ∣ n(p)` iff `p ≡ 1 mod 5` iff `𝔽_p` has a unit of order `5`; such a level has a wave.
+- `silent_inert`, `golden_has_wave`: `φ ∉ 𝔽_p` at `2, 3, 7, 13`; where `φ ∈ 𝔽_p` (`p ≠ 5`) there is a wave.
+- `first_wave_is_light_mod_five`: at `11` the step `[[0, 3], [2, 1]]` has eigenvalues only `3` and `−2`; light `(2, 3)` has `3`, the congruence vector `(3, −3)` is the wave with `−2`; `−2 ≡ 3 mod 5`, and `5 = n(11)` is the index of light and the cusp lattice.
+- `golden_congruence`, `golden_levels`: at every certified level `p ≡ 1 mod 5` a cusp vector nonzero mod `5` on which `T₂ ≡ 3 mod 5`; at `11, 31, 41, 61, 71, 101`.
+
+**What it teaches.** A fifth turn in `𝔽_p` puts `5` into Mazur's number, and a Mazur number above `1` means a wave. `11` is the first prime with a fifth turn, and its one wave differs from light by exactly `5`.
+
+**Computed, no Lean.** Among quadratic fields of discriminant `|d| < 200`, the ones split at none of `2, 3, 5, 7, 13` are `ℚ(√5)`, `ℚ(√47)` (`d = 188`) and `ℚ(√−67)`, `ℚ(√−123)`, `ℚ(√−148)`, `ℚ(√−163)`; `ℚ(√5)` is the smallest. The reason for `ℚ(√5)`: `p² − 1 = 3, 8, 24, 48, 168` is never divisible by `5`.
+
+**Not here.** Mazur's theorem at every prime. At `p ≡ 4 mod 5`, `φ ∈ 𝔽_p` but `5 ∤ n(p)` (`19`: `3`): the congruence mod `5` follows `ζ₅`, not `φ`. The node's symmetries at `5, 7, 13` (`j = 0`, `1728`, and a curve with only `±1`): `RH.OggShtuka`'s Deuring criteria are the route, not joined.
+
+## 660. Which curve the one node is at `5`, `7`, `13`, 2026-12-31
+
+Tom, 2026-12-31: "Prove them" (the node's symmetries left open in join 656).
+
+**Lean.** `Vendor/Whole/Dec31/RootTriangle/NodeSymmetry.lean`, `RH.RootTriangle`, standard axioms, no hypothesis named.
+
+**Used by name.** `Dec23/DeuringBridge`: `fluxE_supersingular`, `schCurve_supersingular`, `fluxE_ordinary`, `schCurve_ordinary`, `noTorsion_of_j_eq`, `exists_flux_rho`, `exists_sch_iota`; `RH.PastExtremal.HeckeMatrix.exists_ssPlace`; `one_node_tfae` (join 652).
+
+- `node_five`: at `5` the one node is `j = 0`, `y² = x³ + 1`, with the third turn `(x, y) ↦ (ζx, y)`.
+- `node_seven`: at `7` the one node is `j = 1728`, `y² = x³ − x`, with the quarter turn `(x, y) ↦ (−x, iy)`.
+- `node_thirteen`: at `13` the one node is neither `0` nor `1728`: both corner curves are ordinary at `13`.
+- `mass_check`: `2/6, 2/4, 2/2 = (p − 1)/12` at `5, 7, 13`: the weights `1/3, 1/2, 1` of one node with `6, 4, 2` turns.
+
+**What it teaches.** The three silent levels above `3` are the three kinds of point on the `j`-line: the sixfold corner (`5`, inert in `ℚ(√−3)`), the fourfold corner (`7`, inert in `ℚ(i)`), and a plain point (`13`, split in both).
+
+**Not here.** That the turn groups have exactly `6, 4, 2` elements. The node's `j` at `13` is `5` (computed; Hasse coefficient `2b² + 7a³` of `y² = x³ + ax + b`), not in Lean. The levels `2` and `3` (`24` and `12` turns, `j = 0 = 1728`).

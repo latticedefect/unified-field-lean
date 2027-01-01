@@ -622,10 +622,10 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @golden: ℚ(√5); icosians; Fibonacci and Lucas numbers; quasicrystals; H₃ and H₄
 - plain: the golden ratio, and everything that turns by a fifth
-- names: `goldenRatio` `golden_` `icosian` `count_tp` `pentagon` `fib_isSquare` `PenroseTiles` `Lucas` `Fibonacci` `icosahedr` `quasi.?crystal` `fifth.?turn` `FifthTurn` `GoldenLadder`
+- names: `goldenRatio` `golden_` `icosian` `count_tp` `pentagon` `fib_isSquare` `PenroseTiles` `Lucas` `Fibonacci` `icosahedr` `quasi.?crystal` `fifth.?turn` `FifthTurn` `GoldenLadder` `RootTriangle` `three_forms` `splits_and_adds` `one_node_tfae` `waves_add_one` `eisenNum` `first_wave_is_light_mod_five` `golden_congruence` `node_five` `node_thirteen`
 - formulas: `φ ?\^ ?2|φ² = φ \+ 1` `X² \+ X − 1` `ℤ\[φ\]`
 - numbers: `\b167\b` `\b144\b`
-- where: Dec30/GoldenLadder, Dec30/IcosianPrimes, Dec30/FibSquares, Dec30/OneRule, Dec29/PentagonFour, Dec24/IcosianStitch, Dec25/IcosianEveryLevel, Dec25/PenroseTiles
+- where: Dec30/GoldenLadder, Dec30/IcosianPrimes, Dec30/FibSquares, Dec30/OneRule, Dec29/PentagonFour, Dec24/IcosianStitch, Dec25/IcosianEveryLevel, Dec25/PenroseTiles, Dec31/RootTriangle
 
 ### @cuboctahedron: Face-centred cubic lattice; cuboctahedron; jitterbug; octahedral group; Epstein zeta
 - plain: twelve neighbours round one ball, and the twist that folds them

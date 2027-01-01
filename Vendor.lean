@@ -16651,6 +16651,7 @@ import Vendor.Whole.Dec31.PrimonGas.ChiSum
 import Vendor.Whole.Dec31.PrimonGas.Charged
 import Vendor.Whole.Dec31.PrimonGas.Axioms
 import Vendor.Whole.Dec31.GaugeUniverse.Axioms
+import Vendor.Whole.Dec31.RootTriangle.Axioms
 import Vendor.Whole.Dec31.GLnLanglands.Plaquettes
 import Vendor.Whole.Dec31.GLnLanglands.Curves
 import Vendor.Whole.Dec31.MeetIntegers.Orbits

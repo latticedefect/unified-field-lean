@@ -346,6 +346,11 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | `ℤ²`, `D₄`, `E₈` and Barnes–Wall 16, 32 are one lattice doubled four times | `RH.DoublingLadder.doubling_ladder` |
 | the rank-16 walk has a gap at every prime | `RH.D16Rung.massGap_lattices_every_prime` |
 | `120 σ_K(ν)` icosians of norm `ν` | `RH.GoldenLadder.count_tp` |
+| the triangle `2² + (√5)² = 3²` is the pair `φ²`, `φ⁻²` (sum `3`, product `1`), the hole of `λ = 3`, `q = 1`; Frobenius swaps it at `2` and `3`, the two meet at `5`, and `φ^p = F(p) φ + F(p − 1)` mod `p`; every odd prime splits over `−1`, `−2` or `2` | `RH.RootTriangle.triangle`, `triangle_hole`, `frobenius_is_fib`, `splits_and_adds` |
+| the primes at rank 8 are `2, 3, 5` (`240`), at rank 24 `2, 3, 5, 7, 13` (`65520`); E₈'s exponents are `1` and seven primes | `RH.RootTriangle.eight`, `twentyfour`, `eight_sets_primes` |
+| the primes at rank 24, `2, 3, 5, 7, 13`, are the levels whose supersingular network has one node and no cusp form of weight 2; at every prime, waves + 1 = nodes; the first wave is at `11` | `RH.RootTriangle.one_node_tfae`, `waves_add_one`, `first_wave` |
+| light and the waves at `p` are tied modulo Mazur's number `n(p) = num((p − 1)/12)`, `1` exactly at the silent primes; `5 ∣ n(p)` iff `𝔽_p` has a fifth turn; at `11` the one wave is light modulo `5` | `RH.RootTriangle.silent_iff_eisen_one`, `fifth_turn_iff`, `first_wave_is_light_mod_five`, `golden_congruence` |
+| at the silent levels the one node is `j = 0` at `5` (third turn), `j = 1728` at `7` (quarter turn), and a plain point at `13` | `RH.RootTriangle.node_five`, `node_seven`, `node_thirteen` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
 
 **Folders**
@@ -354,7 +359,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 - *sphere packing and Leech.* Nov02: `SpherePackingMathinc` · Dec14: `LeechLattice` · Dec24: `LeechIsometry`, `MetricCodes` ([codes below MRRW](../dag/viewer/codebound.html)), `PackingJoins` · Dec30: `EnergyLP`, `HermiteJoin`, `KissingSlope`, `LeechDesigns`
 - *codes, and the throat over them.* Dec14: `CodeDescent`, `CodeLadder`, `DeltaStep`, `PrimeLadder`, `Turyn`, `TwistLadder` · Dec20: `SlotCycle` · Dec24: `GolayTheta` · Dec27: `BW32Clifford`, `DoublingLadder` · Dec29: `CircuitPrice`, `ThroatLattice`, `ThroatNodes`
 - *E₈, its shells and colours.* Nov18: `H4Fold` · Dec14: `E8Anisotropy`, `Jitterbug` · Dec20: `LisiTriality` · Dec25: `AbcStacking` · Dec27: `ColourTime`, `SeedShell` · Dec29: `DimensionVelocity`, `DrumWalls`, `PentagonFour`
-- *icosians and the golden ladder.* Dec30: `FibSquares`, `GoldenLadder`, `IcosianPrimes`
+- *icosians and the golden ladder.* Dec30: `FibSquares`, `GoldenLadder`, `IcosianPrimes` · Dec31: `RootTriangle`
 
 ### Positive geometry
 
