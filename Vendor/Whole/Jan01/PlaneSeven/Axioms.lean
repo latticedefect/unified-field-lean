@@ -4,6 +4,7 @@ import Vendor.Whole.Jan01.PlaneSeven.CubeShadow
 import Vendor.Whole.Jan01.PlaneSeven.Stairs
 import Vendor.Whole.Jan01.PlaneSeven.Winding
 import Vendor.Whole.Jan01.PlaneSeven.Holonomy
+import Vendor.Whole.Jan01.PlaneSeven.TwoFrobenius
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -107,3 +108,10 @@ import Vendor.Whole.Jan01.PlaneSeven.Holonomy
 #print axioms RH.PlaneSeven.commutator_wilson
 #print axioms RH.PlaneSeven.path_to_eleven
 #print axioms RH.PlaneSeven.eleven_units
+#print axioms RH.PlaneSeven.sqrt_neg_seven
+#print axioms RH.PlaneSeven.frobenius_167
+#print axioms RH.PlaneSeven.frobenius_reverses_loop
+#print axioms RH.PlaneSeven.unique_frobenius
+#print axioms RH.PlaneSeven.long_walk_split
+#print axioms RH.PlaneSeven.frobenius_blind
+#print axioms RH.PlaneSeven.curve_frobenius
