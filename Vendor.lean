@@ -16683,6 +16683,7 @@ import Vendor.Whole.Dec31.MeetIntegers.GeoSide
 import Vendor.Whole.Dec31.MeetIntegers.Both
 import Vendor.Whole.Dec31.MeetIntegers.Lengths
 import Vendor.Whole.Dec31.MeetIntegers.Arakelov
+import Vendor.Whole.Dec31.MeetIntegers.Degrees
 import Vendor.Whole.Dec31.SU3Form.Full
 import Vendor.Whole.Dec31.DistinctWaves.Waves
 import Vendor.Whole.Dec31.FamilyCoupling.Axioms

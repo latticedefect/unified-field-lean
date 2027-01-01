@@ -275,6 +275,34 @@ gln's world is Arakelov geometry done with lattices, and the tree already has tw
   - `PrimeDivisors`: each prime's divisor has degree `1`. Their `log p` enters through the flow (`Code.congruent`) and the prime number theorem with weight `log p/p` (`equidistributed`, line 10790).
 
   The tree has the degree of lattices (`CdBalance`, `arDeg`) and Riemann–Roch on `Spec ℤ̄` (`arakelov_rr`). It has no slope filtration of its own: that is only in Alpöge's port (`P/Framework/ArakelovDegreeBounds`, `PrimePowerFiltrations`).
+
+- **gln's rules hold for the tree's degree** (`RH.MeetIntegers.ArakelovDegrees`, `Dec31/MeetIntegers/Degrees.lean`, standard axioms, no hypothesis). Each is one of their `Degrees` or `Places` fields, read by hand, proved for `arDeg L = −log covol L`:
+  - `arDeg_twist` (their `vol_add`): scaling `L ⊂ ℝⁿ` by `s` is twisting by the divisor `E = −log |s|` at `∞`, and `arDeg (s·L) = arDeg L + n·E`. `slope_twist`: the slope `arDeg/n` moves by `E`.
+  - `arDeg_sub` (their `exact`, with a quotient of rank 0): a sublattice of the same rank has `arDeg M = arDeg L − log [L : M]`, the degree `log #(L/M)` of the torsion quotient. `slopesLe_sub` is their `SlopesLe` in equal rank. It says no more than `arDeg M ≤ arDeg L`, because no rank drops.
+  - `integral_order_nat` (their `integral_order` for the divisor of an integer): `Σ_{d∣n} Λ(d) − log n = 0`. The orders at the finite places, each weighted by `log p`, cancel the place at `∞`: the product formula. `principal_twist`: so `arDeg (n·L) = arDeg L − n_rk · Σ_{d∣n} Λ(d)`, the same von Mangoldt weights the explicit formula puts at the returns (`primeSum_eq_returns`).
+  - `degree_cocycle`: `arDeg A − arDeg B = log [A : D] − log [B : D]` for `D ≤ A, B`, Alpöge's relative degree `rel A B − rel B A` (below). `arDeg_modification`: for the tree's shtuka `E` (`InfModification`), `arDeg L' − arDeg L = degChange E`. **The `degChange` of `RH.AbsoluteShtuka`, defined in December as `log [L' : M] − log [L : M]`, is the change of Arakelov degree.**
+  - `seat_prime_pow`: the seat of `pᵏ·L` on the loop of `p` is the seat of `L`. Scaling by `pᵏ` is `k·n` whole turns, which is gln's `frobenius` clause seen on the seat.
+- **Riemann–Roch along the flow** (same file). `rr_flow`: at time `t` the lattice `e^t ℤ` and its dual `e^{−t} ℤ` have `h⁰ − h⁰(dual) = −t`. That is `arakelov_rr` with `K = 0`, read at every time of the scaling flow, so the time of the flow is minus the Euler characteristic. `rr_seat`: the rank-one lattice `covol(L) ℤ` that carries the seat of `L` has `h⁰ − h⁰(dual) = arDeg L`. `rr_chain` (Nov08) is the same along the chain `(pᵏ/c)ℤ`: one turn adds `log p` to both sides.
+- **Alpöge's slope machinery, read by hand** (`Ports/AlpogeP05/AlpogeP05/P`, the readable paths in each file's header).
+  - `LatticeSystemsAndDegrees/LatticeSystem` (`M24585`, `w738040`): for every finite `ι`, a lattice `L ι` of sub-objects. It has a unit `o` (the trivial line bundle), a relative volume `rel A B ∈ [0, ∞]`, and a degree `w907786 A = rel A oᶥ − rel oᶥ A`. A shift `shift s` is an order isomorphism of `L ι` that keeps `rel`, with `rel (shift s oᶥ) oᶥ = s·#ι`. The shift is twisting at `∞`, and that field is gln's `vol_add` and `arDeg_twist` here.
+  - `ClosedSubmoduleSystem` (`M52314`, `v556251`): the same over `ℤ`, with closed sub-objects `C ι` and a shift `w857491 t` on them that decreases for `t ≥ 0`. Its condition at `ℓ` (`v001542 ℓ`) says that multiplying by `q ≠ 0` is the shift by `v_ℓ(q)`. **At the place `ℓ`, scaling by `q` is `v_ℓ(q)` steps.** That is `seat_prime_pow` and gln's `frobenius` clause, in his terms.
+  - `FiltrationHeights` (45 files): on `v556251`, `v857391 S = rel S (shift 1 oᶥ)` is the rank, `v498322 S S' = rel S S' − rel S' S` is the relative degree, and `w605439 S n` is the height of `S` against a line `n`, the limit of `v498322 (nᶥ ⊓ shift(−φ) S) S` as `φ → ∞`. It is `0` against `o` and at `⊥`, and `#ι · deg n` at `oᶥ` (`w362334`, `w753899`, `w034898`). `degree_cocycle` is his `w790545` for lattices.
+  - `BoundedStepFiltrations`, `MapDegreeDefects`: the degree defect of a matrix `t`, `v918804 t S = Σ_ℓ log ℓ · rel(S.map t, (S at ℓ).map t)`. It is the finite half of the product formula, the same sum as `integral_order_nat`.
+  - `PrimePowerFiltrations` (`StableGLAndDigitModels`, `GoodRuleTowers`, `LiftingModels`, `EquivariantRules`, `AsymptoticGeometry`, 179 files): the local systems `pl ℓ` built from `ℤ/ℓᵏ` and their digit models. This is the analogue of gln's `Adic R`, `Res R M n = M/Lⁿ M` and the digit box `β`.
+  - The rung lattices `Lz`, `L'z` sit in this as follows: `arDeg_modification` is `v498322 L' L` with `rel X D = log [X : D]` through `D = L ∩ L'`, and the legs are the primes `ℓ` where `v_ℓ` of the two indices is not zero (`down_legs`, `up_legs`).
+- **Alpöge's geometry against gln's world, field by field.** `v746865` (`M32461`, `P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry`) against `Preworld`/`HeightedPlaceSystem` (`Challenge.lean` 27960–28044):
+  | gln | Alpöge | |
+  |---|---|---|
+  | `L Ω`, a complete lattice with rank `rk` | `M.Sub ι`, with rank `w553964` of total mass 1 (`mass`) | same |
+  | places `ω`, measure: counting on primes × Haar on `Gal(ℚ̄/ℚ)` | `pl : Nat.Primes → local system`; the sum `Σ_ℓ log ℓ · …` | his carry no Galois anchor |
+  | `char ω` | the prime `ℓ` itself | same, finite places only |
+  | `red ω Δ`, a map of systems | `w199037 ℓ` into `pl ℓ`, keeping rank, products, `⊓ comap` (`w087250`, `w789482`, `w373948`); and `red P` into the residue geometry over `𝔽̄_P`, keeping rank (`w884336`) | his has two maps: local at `ℓ`, and residue at `P` |
+  | `liouville`: `∫ Δ·(meet − rk) ≤ ht X + ht Y` | `w626813`: `Σ_ℓ log ℓ · Σ_i rel(…) ≤` the archimedean term `w082968` | both are product-formula inequalities |
+  | `ht`, zero at `⊥`, `⊤`, submodular | none as a field; `w605439` is a height relative to a line | gln adds it |
+  | `hn`, Harder–Narasimhan averages | none | gln adds it |
+  | Frobenius at a place (`TheoremC`) | `w282760`: `q·S = shift (v_ℓ q) S` at `ℓ`; an action `w167406` of the group of `act`, compatible with `w199037` (`w378212`) | his Frobenius is the shift |
+
+  Existence is proved on his side (`w811547 : Nonempty v746865`). No Lean map carries a `v746865` into a `Preworld`, because gln's `ht` and `hn` have nothing to be built from in his fields.
 - **Alpöge's abc runs on the same kind of world, and he proves it exists.** Project 05 (`Ports/AlpogeP05`, all 2,254 modules compiled, `RH.AlpogeP05Bridge.uniformImpl`) is built on an *arithmetic Gaussian geometry* (`P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry`, `AlpogeP05.w357961.v746865`). It has:
   - lattices of subspaces `M.Sub ι` with a rank of total mass 1, as in gln's `System.total_eq`;
   - a place `pl ℓ` for every prime;

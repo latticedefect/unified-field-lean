@@ -18664,6 +18664,28 @@ Tom: "do both", and before it "the geometry might force it". File `Dec31/ExactRi
 
 **Not here.** Metrics on a wall over an open piece of space and time, the polarised ones (`P' = 0`) among them. The equations for `λ` and the momentum constraint: the analogue of `rootIIVacuum`. A fixed `ħ`. In the first half the bound on the energy is for the evolution that the tree constructs: that `IsUnfoldedFlow` has one solution is not proved.
 
+## 737. constantterm/gln's `Degrees` on the tree's lattices; the shtuka's `degChange` is the change of Arakelov degree; Riemann–Roch along the flow, 2026-12-31
+
+Tom, 2026-12-31: "keep chasing arakelov".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Degrees.lean` (`RH.MeetIntegers.ArakelovDegrees`), standard axioms, no hypothesis.
+
+**Used by name.** `arDeg`, `seat_scale`, `up_eq_relIndex` (Arakelov, joins 720, 725); `seat`, `common`, `down_eq_relIndex`, `flow_eq_iff` (Map); `closed_away` (Scaling); `RH.CdBalance.scaleLattice`, `covolume_scaleLattice`, `InfModification`; `RH.AbsoluteShtuka.LegModification.degChange`; `RH.JacobianSpecZ.h0_scale`; `RH.RiemannRochAttack.arakelov_rr`; Mathlib's `ZLattice.covolume_div_covolume_eq_relIndex`, `ArithmeticFunction.vonMangoldt_sum`.
+
+**The argument.** gln's `Degrees` (`Challenge.lean` 10603) and `Places.integral_order` (11103), read by hand, proved for `arDeg = −log covol`:
+- `arDeg_twist`, `slope_twist` (`vol_add`): scaling by `s` is twisting by `E = −log |s|` at `∞`, and the degree moves by `n·E`;
+- `arDeg_sub`, `slopesLe_sub` (`exact` and `SlopesLe`, equal rank): `arDeg M = arDeg L − log [L : M]`;
+- `integral_order_nat`, `principal_twist` (`integral_order`): `Σ_{d∣n} Λ(d) = log n`, the divisor of `n` has degree 0, and `arDeg (n·L) = arDeg L − n_rk Σ_{d∣n} Λ(d)`;
+- `degree_cocycle`, `arDeg_modification`: Alpöge's relative degree through a common sublattice, and **the shtuka's `degChange` is `arDeg L' − arDeg L`**;
+- `seat_prime_pow`: scaling by `pᵏ` leaves the seat on the loop of `p` in place (gln's `frobenius` clause; Alpöge's `v001542`, `q·S = shift (v_ℓ q) S`);
+- `rr_flow`, `rr_seat`: Riemann–Roch at every time of the flow, `h⁰(e^t ℤ) − h⁰(e^{−t} ℤ) = −t`, and at the seat, `= arDeg L`.
+
+Alpöge's `LatticeSystem`, `ClosedSubmoduleSystem`, `FiltrationHeights`, `MapDegreeDefects`, `PrimePowerFiltrations` and his `v746865` against gln's `Preworld`, field by field: `docs/record/the-map.md`, "Arakelov: the time of the flow is the degree".
+
+**What it teaches.** The December shtuka's degree was defined by hand as `log [L' : M] − log [L : M]`. It is the Arakelov degree of lattices. gln's rules for degrees (twisting, exactness, the product formula) and Alpöge's shift at `ℓ` by `v_ℓ(q)` are one statement seen three ways: scaling by `q` moves the degree by `log |q|` at `∞` and by `Σ v_ℓ(q) log ℓ` at the finite places, and the two agree. On the loop of `p` the part at `p` is whole turns.
+
+**Not here.** Slopes with a drop in rank: a Harder–Narasimhan filtration of a lattice (Stuhler–Grayson), `exact` with a quotient of positive rank (it needs the covolume of a saturated sublattice times that of its projection). A Lean map from Alpöge's `v746865` into gln's `Preworld`: his fields have no `ht` and no `hn`.
+
 ## 738. Two tops with unequal moments, coupled spin to spin: the racket's flip reverses the coupling, 2026-12-31
 
 Tom, 2026-12-31: "do the tops with unequal moments".
