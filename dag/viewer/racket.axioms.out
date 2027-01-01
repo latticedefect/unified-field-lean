@@ -1,9 +1,11 @@
 -- module Vendor/Whole/Dec31/SpinningTop/CircleHandle.lean 91dd08e59599bc02
+-- module Vendor/Whole/Dec31/SpinningTop/CoupledTops.lean a18594e86292f9f7
 -- module Vendor/Whole/Dec31/SpinningTop/Flip.lean 3cf57c86493e5246
 -- module Vendor/Whole/Dec31/SpinningTop/HalfPeriod.lean bc8dfc2b290e187a
 -- module Vendor/Whole/Dec31/SpinningTop/Joins.lean 65b8ab3998b06a6b
 -- module Vendor/Whole/Dec31/SpinningTop/MotionMeets.lean b254445a989f5351
 -- module Vendor/Whole/Dec31/SpinningTop/Primes.lean 83b67de5db90e234
+-- module Vendor/Whole/Dec31/SpinningTop/QubitPrice.lean 67c8995c7973b8af
 -- module Vendor/Whole/Dec31/SpinningTop/RationalSpins.lean 1487c76da8ff97df
 -- module Vendor/Whole/Dec31/SpinningTop/Root.lean 0dce4489455ba237
 -- module Vendor/Whole/Dec31/SpinningTop/Row.lean 7d0a7968665480b0
@@ -35,4 +37,15 @@
 'RH.SpinningTop.racket_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.top_123_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinningTop.circle_and_handle' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 23144 MB, largest Lean process 15899 MB, 63 s compiling, done
+'RH.SpinningTop.Qubit.coupled_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.coupled_controlled_halfTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.ising_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.cz_to_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.ising_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.ising_two_spins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.coupled_leeYang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.boltzmann_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.racket_circuit_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.racket_no_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.two_rackets_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25314 MB, largest Lean process 15823 MB, 59 s compiling, done

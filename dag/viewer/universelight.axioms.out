@@ -1,3 +1,5 @@
+-- module Vendor/Whole/Dec31/ExactRipple/ExactRipple.lean 28cd709ec1a5ed6b
+-- module Vendor/Whole/Dec31/ExactRipple/Forced.lean 373bb4c04cd80a36
 -- module Vendor/Whole/Dec31/RipplesLight/Classical.lean 4419e9bbae2fda56
 -- module Vendor/Whole/Dec31/RipplesLight/RootIILight.lean 4c1337e9b0cd3104
 -- module Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean bf076f9e03a7f1a5
@@ -7,6 +9,10 @@
 'RH.RipplesLight.light_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RipplesLight.light_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RipplesLight.rootII_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExactRipple.ripple_isVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExactRipple.ripple_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExactRipple.ripples_become_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExactRipple.forced_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.near_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.inner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.apart_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -14,4 +20,4 @@
 'RH.UniverseMix.superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.not_one_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UniverseMix.rootII_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26603 MB, largest Lean process 6026 MB, 10 s compiling, done
+memguard: lowest available 34315 MB, largest Lean process 2490 MB, 2 s compiling, done
