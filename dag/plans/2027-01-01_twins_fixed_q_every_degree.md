@@ -311,3 +311,37 @@ arrangement complement of at most `M − 1` hyperplanes in `H_M ≅ 𝔸^{t−1}
 5. Spanning by Kummer classes (`KummerTheory/`, `Duality/KummerFlagClass.lean`): the connecting map sends the Kummer class of `ℓ_M` to `1`.
 Then the twisted sheaf mod 2 is the constant sheaf, Nakayama to `ℤ₂`, Poincaré duality (`Duality/PoincareDuality*`), Weil II (`weightBound`)
 and the trace formula on `U` and `V` (`AffinePoints.sum_quadraticChar_eq_card_sub_card`) give Lemma 3.
+
+**Lemma 1, the Gysin step: proved in the port** (2027-01-02, `Vendor/Whole/Jan02/ArrangementLemma1/Gysin.lean`, `RH.ArrangementLemma1`,
+standard axioms, built in the AxiomWeil cone, not in `Vendor.lean`). For `k` algebraically closed, `ℓ` invertible, `φ : X ⟶ 𝔸¹_k` smooth,
+`T = φ⁻¹(0)`, `U = φ⁻¹(𝔾_m)`, `Hᵠ(Y) = Extᵠ(Λ_Y, Λ_Y)` with `Λ = ℤ/ℓ`: **`card_H_complement_le_succ`** `#H^{q+1}(U) ≤ #H^{q+1}(X) · #Hᵠ(T)`,
+**`card_H_complement_le_zero`** `#H⁰(U) ≤ #H⁰(X)`, finiteness carried along. The long exact sequence of `Ext(−, Λ_X)` along
+`0 → j_! j⁻¹ Λ_X → Λ_X → i_* i⁻¹ Λ_X → 0` (`KummerFlag.divisorShortComplex_shortExact`, Mathlib's `Ext.contravariant_sequence_exact₁`),
+`extOpenEquiv` (extension by zero, `Stacks.ExtAdjunction.extMap_bijective`), `extClosedEquiv` and `subsingleton_extClosed_one` (purity,
+`exists_ext_purity_principalDivisor`), `card_le_of_exact`. Left for Lemma 1: `Hᵠ(𝔸ᵗ_{k̄}, Λ) = 0` for `q ≥ 1` (and `H⁰ = Λ`), each
+hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` for the linear form `ℓ_M`), and the induction to
+`#Hᵠ(U_M) ≤ ℓ^{C(M, q)}`.
+
+**Lemma 1, the base `Hᵠ(𝔸ᵗ_{k̄}, ℤ/ℓ) = 0` for `q ≥ 1`: the route on the port's theorems** (2027-01-02; the port has only `H¹(𝔸ⁿ)`):
+1. `𝔸¹`: `H¹(𝐀¹, μ_ℓ) = H²(𝐀¹, μ_ℓ) = 0` (`Purity/AffineLineCohomology.lean`, `subsingleton_sheafH_one_rootsOfUnity_affineLine`,
+   `subsingleton_sheafH_two_rootsOfUnity_affineLine`), `μ_ℓ ≅ ℤ/ℓ` (`Stacks.Kummer.etaleModuleConstantUnderlyingIso`), and `cd ≤ 1` for affine
+   curves over a separably closed field (`etaleCohomologicalDimension_le_one_of_isSepClosed`, `CohomologicalDimension/AffineCurve.lean`).
+2. The projection `π : 𝔸ᵗ = 𝔸^{t−1} ×_k 𝔸¹ → 𝔸^{t−1}`: smooth base change along the smooth `𝔸^{t−1} → Spec k`
+   (`Stacks.EtaleCohomology.SmoothBaseChange.isIso_higherBaseChangeMapAb_app_of_smooth`, Stacks 0EYU, unconditional) gives
+   `R^q π_* Λ ≅ f⁻¹ R^q g_* Λ`, `g : 𝔸¹_k → Spec k`; on `Spec k`, `k` separably closed, `R^q g_* Λ` is `Hᵠ(𝔸¹_k, Λ)`, `0` for `q ≥ 1`;
+   and `π_* Λ = Λ`.
+3. Leray as a vanishing criterion (`subsingleton_sheafH_of_forall_subsingleton_sheafH_rightDerived`, `CohomologicalDimension/LerayVanishing.lean`)
+   and induction on `t`.
+4. `Ext` against `Sheaf.H`: `extForgetSheafHAddEquiv` (`EtaleModuleExtForgetPullback.lean`), `Extⁱ_Λ(Λ_X, M) ≃+ Hⁱ(X, U M)`.
+- Done (2027-01-02, `ArrangementLemma1/AffineLine.lean`, standard axioms, type-checked): **`subsingleton_H_affineLine_one`**,
+  **`subsingleton_H_affineLine_two`**: `H¹(𝔸¹_k, ℤ/ℓ) = H²(𝔸¹_k, ℤ/ℓ) = 0` (through `Stacks.Picard.extRootsOfUnityAddEquiv`). Next: `q ≥ 3` on `𝔸¹`
+  from `cd ≤ 1` (`etaleCohomologicalDimension_le_one_of_isSepClosed`, `isEtaleCohomologyBound_etaleCohomologicalDimension`), then step 2 above.
+- Done (2027-01-02, `AffineLine.lean`, standard axioms, built): **`subsingleton_H_affineLine`**: `Hᵠ(𝔸¹_k, ℤ/ℓ) = 0` for every `q ≥ 1`
+  (`q ≥ 2` from `cd(𝔸¹_k) ≤ 1`, `AlgebraicGeometry.Scheme.etaleCohomologicalDimension_le_one_of_isSepClosed`, the torsion of the underlying
+  sheaf `torsionSheafProperty_etaleModuleForget_obj`, and `extForgetSheafHAddEquiv`).
+- Next, for `𝔸ᵗ`: the stalks of `R^q π_* Λ`, `π : 𝔸ᵗ → 𝔸^{t−1}`, at geometric points are the cohomology of the geometric fibres, `𝔸¹`
+  over a separably closed field. The port's tools: `isZero_of_forall_isZero_sheafFiber_residueGeometricPoint` and
+  `isZero_rightDerived_etaleAbelianDirectImage_of_geometricFibres` (`ProperCohomologicalDimension/GeometricFibres.lean`, a vanishing criterion
+  from fibrewise vanishing given base change for the morphism), smooth base change (`SmoothBaseChange/Unconditional.lean`) and local
+  acyclicity (`SmoothBaseChange/LocalAcyclicity*`) for the base change hypothesis, `nonempty_stalk_iso_sections_of_isSepClosed`
+  (`Purity/AffineLineStalkCount.lean`). Then Leray (`subsingleton_sheafH_of_forall_subsingleton_sheafH_rightDerived`) and induction on `t`.
