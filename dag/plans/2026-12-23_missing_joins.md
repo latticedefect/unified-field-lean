@@ -25006,3 +25006,11 @@ The overnight run; §8.1.4. `Vendor/Whole/Jan02/NightMatter/Triality.lean`, `RH.
 **Proved**, for every `N`: **`average_is_count`**: the average of the trace of a representation is the number of independent things it leaves alone; **`ways`**: for `a` quarks and `b` antiquarks it is a whole number, positive exactly when `N ∣ a − b`; **`closes_iff`**: so they have a colourless state exactly then. **`closes_iff_integral`**: with the charges `2/3` and `−1/3` put in, quarks can close their colour exactly when their electric charge is whole.
 
 **What it teaches.** The centre of the colour group is the only thing that can forbid a closed combination; whatever passes it closes, out of mesons and baryons alone. **What it is not:** confinement. It says which combinations have a colourless state and nothing of the force.
+
+## 1103. The electron's own wave moves by Frobenius at 2, 2027-01-02
+
+The overnight run, its last piece. `Vendor/Whole/Jan02/NightMatter/ElectronWave.lean`, `RH.NightMatter.ElectronWave`, standard axioms, built (11,096 MB; the cap of 12,000 was Tom's yes for one try).
+
+Join 1050 had the number, `(−1 + i)/2`, and a matrix; this puts it on the operator and the field. **`rest_is_frobenius`**: on every network a wave at rest solves `RH.ThesisDirac.oneWilson` with the step `t` in time exactly when `2t`, or `2/t`, solves `X² − λX + 2 = 0` for a value `λ` of the network. **`electron_wave`**: the electron's field at 197 (`RH.ThesisDirac.electron_at_rest`) solves it with a step that is half of a Frobenius root of its curve over the field of two elements, and that step is a zero of the network's determinant. `electron_steps`: both roots, halved, and their inverses are steps of a wave at rest there.
+
+**What it teaches.** The step in time of the electron at rest is read off its curve, from its five points over the field of two elements. **What it is not:** no mass is in it; the network's line and the curve are compared at 2 only, and that the electron is this line is put in.
