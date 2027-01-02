@@ -24880,3 +24880,11 @@ The overnight run, second round; chapter 11 joined to the rest of the tree. `Ven
 Chapter 11 has that the whole chance is kept (`RH.ThesisCh11.flip_born`). Here is the law at each place, for every real `H` with `m_i H_ij = m_j H_ji` and `ψ' = −iHψ`. **`network_current`**: `m_i|ψ_i|²` changes only by a current along the ways, `−2m_i H_ij Im(ψ̄_i ψ_j)`, opposite from the other end (`flux_back`); **`network_balanced`**: by `RH.ClosedSums.balanced_div` the changes add to zero on each joined piece; **`flip_current`**: the chapter's motion at 167 obeys it.
 
 **What it teaches.** A particle on the network cannot leave one curve and be at another without going along the isogenies between them, and the masses make what leaves one end arrive at the other. Beside it `RH.NightSpace.HopCurrent.hop_current` (join 1037), the same law on the crystal, not derived from this one in Lean.
+
+## 1089. Place and energy together, 2027-01-02
+
+The overnight run, second round; chapter 11 joined to the rest of the tree. `Vendor/Whole/Jan02/NightQuantum/PlaceEnergy.lean`, `RH.NightQuantum.PlaceEnergy`, standard axioms, built.
+
+Widens `RH.ThesisCh11.position_not_commute`, which has one function at 167. **`commutes_iff`**: a function of the place commutes with a step exactly if it is the same at the two ends of every way. **`only_constant_every_level`**: on the supersingular curves of every prime `p`, with the step at every prime `ℓ ≠ p`, only a function that is the same at every curve does. No hypothesis on the network: that it is in one piece comes from Ramanujan's bound at every level.
+
+**What it teaches.** What can be known together with the energy tells nothing about where one is, because the network is in one piece. **What it is not:** a bound of the kind `Δx Δp`.
