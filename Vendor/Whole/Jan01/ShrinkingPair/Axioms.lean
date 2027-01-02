@@ -12,6 +12,7 @@ import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
 import Vendor.Whole.Jan01.ShrinkingPair.ChargedHoles
 import Vendor.Whole.Jan01.ShrinkingPair.Balanced
 import Vendor.Whole.Jan01.ShrinkingPair.MergeOrPass
+import Vendor.Whole.Jan01.ShrinkingPair.PairMaking
 import OAI.PortShim2
 import OAI.LinearAlgebra.SpectralBooks.Increment
 
@@ -116,3 +117,19 @@ Also the test that OpenAI's Newtonian modules can be imported beside the rest of
 #print axioms RH.ShrinkingPair.MergeOrPass.slow_small
 #print axioms RH.ShrinkingPair.MergeOrPass.two_holes
 #print axioms RH.ShrinkingPair.MergeOrPass.equal_holes
+#print axioms RH.ShrinkingPair.PairMaking.backward_is_anti
+#print axioms RH.ShrinkingPair.PairMaking.energy_kept
+#print axioms RH.ShrinkingPair.PairMaking.never_turns
+#print axioms RH.ShrinkingPair.PairMaking.two_bands
+#print axioms RH.ShrinkingPair.PairMaking.pair_cost
+#print axioms RH.ShrinkingPair.PairMaking.pair_mass
+#print axioms RH.ShrinkingPair.PairMaking.light_needs_a_partner
+#print axioms RH.ShrinkingPair.PairMaking.free_pair_iff
+#print axioms RH.ShrinkingPair.PairMaking.partner_stays
+#print axioms RH.ShrinkingPair.PairMaking.partner_near
+#print axioms RH.ShrinkingPair.PairMaking.edge_potential
+#print axioms RH.ShrinkingPair.PairMaking.edge_tanh
+#print axioms RH.ShrinkingPair.PairMaking.free_somewhere_iff
+#print axioms RH.ShrinkingPair.PairMaking.no_own_kind
+#print axioms RH.ShrinkingPair.PairMaking.gas_rests_iff
+#print axioms RH.ShrinkingPair.PairMaking.gas_or_pairs

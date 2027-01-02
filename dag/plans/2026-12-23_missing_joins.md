@@ -22780,3 +22780,27 @@ Tom: "chase it from one_force_two_laws with matter in it". `Vendor/Whole/Jan01/M
 **Triviality.** That both laws are the Ricci tensor with one source beside it is known once the source is written as `T − ½ tr T g`; the work is the ten equations of the metric with the fluid. `square_of_the_rate` is `x'' = Mx` beside `y' = My`, for any `M`. The flow with matter is chosen to have Einstein's space equations as its law; it is Hamilton's Ricci flow only where the push is zero.
 
 **Not here.** Fields with a direction, like a magnetic field, which push the sides unequally; waves that change from place to place; that the full motion near rest follows the first order. The changes of shape are not proved to be the lowest gravitons of `RH.SphereWaves.graviton_count` (five for one hand, counted in empty space). Nothing joins this to the falling pair of join 846.
+
+## 944. Making a pair: the positron is the electron run backward in time, a pair costs two rest masses, and near a charged hole the field pays exactly where the gas of pairs ends, 2027-01-01
+
+Tom: "this is like pair production in positron", of the two charged bodies of joins 936 and 941. `Vendor/Whole/Jan01/ShrinkingPair/PairMaking.lean`, `RH.ShrinkingPair.PairMaking`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** Tom's §2.3.9 of `docs/DERIVATION_CHAIN_CLEAN.md`: the electron goes with time and the positron against it, `+1 + (−1) = 0`, the light brings 1.022 MeV, a nucleus takes the momentum. The law of a small body of charge `e` in an exact field (`Balanced.ChargedFall`). The gas of charged pairs, which exists exactly while `|μ| < ε` (`RH.ChemicalPotential.pair_summable_iff`), with the note in `HawkingPotential.lean` that the electric potential `Φ` is a free number there.
+
+**Proved, each against a line of §2.3.9.**
+- *With time and against it.* **`backward_is_anti`**: in every metric and every field a path of charge `e` run backward is a path of charge `−e`, and only so; `energy_back`: with minus the energy.
+- *Nothing turns by itself.* `never_turns`; **`two_bands`**: paths with time have at least the energy `e(1 − 1/V) + 1/V`, paths against it at most `e(1 − 1/V) − 1/V`; between is a gap of `2/V`.
+- *Two rest masses.* **`pair_cost`**: a pair made at one place costs at least `2/V`, which is 2 far away. `pair_mass`: what makes it has at least the mass 2, at any place.
+- *The nucleus.* **`light_needs_a_partner`**: one ray of light never turns into a pair, at any place.
+
+**And near charged bodies.**
+- **`free_pair_iff`**: one far away and its partner near cost nothing together exactly if `e > 1` and `V ≥ (e + 1)/(e − 1)`. `partner_stays`, `partner_near`: the partner can never leave; round one body of mass `M` it stays within `M(e − 1)/2`.
+- **`edge_potential`**, `edge_charge`, **`edge_tanh`**: the potential at the edge of a charged hole is `K/(C + 1) = q/r₊ = tanh (α/2)`, `α` the boost of join 936.
+- **`free_somewhere_iff`**: pairs are free somewhere outside the hole exactly if `e · tanh (α/2) > 1`; **`gas_rests_iff`**, `gas_or_pairs`: with that potential the gas of pairs exists exactly for `e · tanh (α/2) < 1`, at every temperature. So `Φ` is no longer free.
+- `no_own_kind`: a body with no more charge than mass is never made so.
+
+**What it teaches.** The likeness is exact in the law, and it has a border, charge equal to mass. On one side are the bodies of joins 936 and 941, that rest or fall together and are never made in pairs. On the other is the electron, with `2 · 10²¹` times more charge than mass. One number, charge times potential over rest mass, says both when the field makes pairs and when their gas is gone.
+
+**Triviality.** `backward_is_anti` is that the push of a field is odd in the velocity and that of the metric even (Stueckelberg, Feynman). The bands are Klein's, the places of negative energy Denardo and Ruffini's. The join of the edge's potential with the gas is one substitution, `μ = eΦ`, `ε = 1`.
+
+**Not here.** How often a pair is made: that is a wave's way through the gap (Schwinger), and no path does it. That an electron is such a small body, or has 428 cells; `LightVortex.pair_closes` stays a reading. Two holes that part are not a pair: their charges are equal, not opposite.

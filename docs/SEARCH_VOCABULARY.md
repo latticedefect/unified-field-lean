@@ -378,6 +378,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `V³ (2 + w V)` `(1 + M/r)³ − 2μM²/r³` `(3 + √3)/2` `3√3/2`
 - where: Jan01/ShrinkingPair (SmallMoves, MergeOrPass, Balanced), Dec24/GravityLaw (KerrGeodesic/General)
 
+### @pairmaking: Pair production and annihilation; Stueckelberg–Feynman antiparticle; CPT of a charged path; Klein paradox, Dirac sea, Schwinger threshold; generalised ergosphere (Denardo–Ruffini); electric potential of the horizon, charged superradiance
+- plain: an electron and a positron out of light or out of a field; the positron is the electron backward in time; what it costs
+- names: `PairMaking` `backward_is_anti` `energy_back` `never_turns` `two_bands` `pair_cost` `pair_mass` `light_needs_a_partner` `free_pair_iff` `partner_stays` `partner_near` `edge_potential` `edge_tanh` `free_somewhere_iff` `no_own_kind` `gas_rests_iff` `gas_or_pairs` `antimatter` `positron` `1.022 MeV`
+- formulas: `2/V` `(e + 1)/(e − 1)` `M(e − 1)/2` `q/r₊ = tanh (α/2)` `|μ| < ε`
+- where: Jan01/ShrinkingPair (PairMaking, Balanced, ChargedHoles), Dec23/ChemicalPotential (ChargedGas, HawkingPotential), Dec24/PenroseProcess, Jan01/LightVortex (EnergySpin, Winding), docs/DERIVATION_CHAIN_CLEAN.md §2.3.9
+
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
 - names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min` `density_is_fringes` `wave_is_two_ways` `readout_is_time` `grating` `slits` `powers_are_gratings` `factor_is_last_light`
