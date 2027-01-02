@@ -11,6 +11,7 @@ import Vendor.Whole.Jan01.ShrinkingPair.Ring
 import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
 import Vendor.Whole.Jan01.ShrinkingPair.ChargedHoles
 import Vendor.Whole.Jan01.ShrinkingPair.Balanced
+import Vendor.Whole.Jan01.ShrinkingPair.MergeOrPass
 import OAI.PortShim2
 import OAI.LinearAlgebra.SpectralBooks.Increment
 
@@ -106,3 +107,12 @@ Also the test that OpenAI's Newtonian modules can be imported beside the rest of
 #print axioms RH.ShrinkingPair.Balanced.between_regular
 #print axioms RH.ShrinkingPair.Balanced.hang_iff
 #print axioms RH.ShrinkingPair.Balanced.hang_anywhere
+#print axioms RH.ShrinkingPair.SmallMoves.work_kept
+#print axioms RH.ShrinkingPair.SmallMoves.speed_law
+#print axioms RH.ShrinkingPair.SmallMoves.push_law
+#print axioms RH.ShrinkingPair.SmallMoves.path_is_shortest
+#print axioms RH.ShrinkingPair.MergeOrPass.merge_or_pass
+#print axioms RH.ShrinkingPair.MergeOrPass.small_merges
+#print axioms RH.ShrinkingPair.MergeOrPass.slow_small
+#print axioms RH.ShrinkingPair.MergeOrPass.two_holes
+#print axioms RH.ShrinkingPair.MergeOrPass.equal_holes

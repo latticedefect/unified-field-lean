@@ -371,6 +371,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `(m₀m₁ − q₀q₁)/(d² − (σ₀ + σ₁)²)` `1 − 2m/r + q²/r²` `m² − q²` `−V⁻² dt² + V² dx²`
 - where: Jan01/ShrinkingPair (StaticLight, ChargedHoles, Balanced), Dec31/GaugeUniverse (the gauge field on a metric), Jan01/OneAction (EinsteinMaxwell, on the lattice)
 
+### @driftingholes: Slow motion of extremal black holes; moduli space metric, geodesic approximation (Manton, Ferrell–Eardley); capture, critical impact parameter; coalescence; velocity-dependent force; Maupertuis, Jacobi metric
+- plain: charged holes that hold still by themselves and pull on each other when they move; when two merge and when they pass
+- names: `SmallMoves` `work_kept` `speed_law` `push_law` `path_is_shortest` `room` `conf` `geodesic_conf` `MergeOrPass` `merge_or_pass` `Valley` `Radial` `drift` `two_holes` `equal_holes` `slow_small` `small_merges` `merger` `scattering` `two bodies that move`
+- formulas: `V³ (2 + w V)` `(1 + M/r)³ − 2μM²/r³` `(3 + √3)/2` `3√3/2`
+- where: Jan01/ShrinkingPair (SmallMoves, MergeOrPass, Balanced), Dec24/GravityLaw (KerrGeodesic/General)
+
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
 - names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min` `density_is_fringes` `wave_is_two_ways` `readout_is_time` `grating` `slits` `powers_are_gratings` `factor_is_last_light`
@@ -517,7 +523,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - in gravity: `no two horizons` `past extremal` `no_bulk_time` `sky_turns` `inner_omega` `inner_horizon` `photonOrbit` `light cone` `no_trapped`
 - in gauge theory: `bound_magnon` `imaginary chemical` `cusp_below_wilson` `couplingStar`
 - formulas: `\^ ?2 ≤ 4 ?\* ?[qpℓ]` `≤ 2 ?\* ?√` `≤ 2 \* Real.sqrt` `2√[qpℓ]`
-- where: Dec23/FltInputs, Dec27/PastExtremal, Dec25/WaveDoors, Dec26/DoublingJulia, Dec26/RootInputs, Dec29/GLnWaves, Dec29/WeilShtuka, Dec31/OnePrimeDecides
+- where: Dec23/FltInputs, Dec27/PastExtremal, Dec25/WaveDoors, Dec26/DoublingJulia, Dec26/RootInputs, Dec29/GLnWaves, Dec29/WeilShtuka, Dec31/OnePrimeDecides, Dec31/ThesisCh9, Jan01/TowerStitch
 
 ### @quadratic: Hecke polynomial; characteristic polynomial of Frobenius; Ihara and Euler factors; Chebyshev and Lucas sequences
 - plain: two numbers whose product is the prime
@@ -566,7 +572,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @balance: Product formula; Arakelov degree; Gauss's law; conservation of charge
 - plain: change something at a few places, and the changes over all places add to zero
-- names: `one_balance` `product formula` `flux_sum` `balance_shear` `HalfBalance` `Arakelov` `Gauss.s law` `cd_ladder_two` `zeros_arakelov` `zeros_arakelov_field` `field_balance` `shtuka_gauss` `zeros_gauss` `divisor_gauss` `one_law` `current_iff` `HeckeNetwork` `kirchhoff` `no_finite_potential` `supersingular_loops` `lineDeg` `scalar_balance` `balancedInf_seat` `every_kept_load`
+- names: `one_balance` `product formula` `flux_sum` `balance_shear` `HalfBalance` `Arakelov` `Gauss.s law` `cd_ladder_two` `zeros_arakelov` `zeros_arakelov_field` `field_balance` `shtuka_gauss` `zeros_gauss` `divisor_gauss` `one_law` `current_iff` `HeckeNetwork` `kirchhoff` `no_finite_potential` `supersingular_loops` `two_classes` `stepMod` `eleven` `lineDeg` `scalar_balance` `balancedInf_seat` `every_kept_load`
 - where: Dec14/CdBalance, Dec27/HalfBalance, Dec30/FiveProved, Dec23/CubeGlue, Dec31/MeetIntegers, Jan01/ZerosBalance, Jan01/PairWaves (the load of a site)
 
 ### @shtuka: Shtukas; Čerednik–Drinfeld uniformisation; Langlands correspondence; global Galois representation
@@ -700,7 +706,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - plain: which curves go supersingular at which primes
 - names: `deuring` `oggCurves` `hasse_iff|hasse_eq` `cmEpoch` `exists_cm7_omega` `Ogg` `complex multiplication` `Hasse invariant` `Monster` `inert` `CMCorners`
 - numbers: `287496` `16581375` `\b8000\b`
-- where: Dec14/OggShtuka, Dec14/CMCorners, Dec23/DeuringBridge, Dec24/OggTheorem, Dec24/EisensteinTorus, Dec24/TwistHasse, Dec24/IcosianStitch, Dec28/SqrtNegSeven, Dec29/DeuringCount, Dec29/DeuringQ, Dec29/SupersingularQ, Nov21/ClosedPolynomial
+- where: Dec14/OggShtuka, Dec14/CMCorners, Dec23/DeuringBridge, Dec24/OggTheorem, Dec24/EisensteinTorus, Dec24/TwistHasse, Dec24/IcosianStitch, Dec28/SqrtNegSeven, Dec29/DeuringCount, Dec29/DeuringQ, Dec29/SupersingularQ, Nov21/ClosedPolynomial, Jan01/Frobenius163 (`ssCount_corners`, `cousin_corners`, `twin_corners`)
 
 ### @tau: Ramanujan's τ function; Eichler–Selberg trace formula; Hurwitz class numbers; Kuga–Sato varieties; Lehmer's conjecture
 - plain: the error term of every count on E₈

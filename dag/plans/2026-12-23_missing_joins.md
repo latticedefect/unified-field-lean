@@ -22671,6 +22671,33 @@ Tom, 1 January: "yes do it we've come a long way here". `Vendor/Whole/Jan01/Twin
 
 **Proved.** `twin_squarefree_count`: at least `X/4 − 3/4 − 2√(X + 2)` odd `n ≤ X` have `n(n + 2)` squarefree (at least half the odd numbers; the true share is `∏_{p odd} (1 − 2/p²) ≈ 0.65`); `twin_squarefree_infinite`. Finite and elementary: for odd `n`, `n` and `n + 2` are coprime; a failure has an odd prime `p ≤ √(X + 2)` with `p²` dividing one of them; odd multiples of `p²` up to `Y` number `≤ Y/(2p²) + 1`; `Σ_{k ≥ 1} 1/(2k + 1)² ≤ ¼`. Mathlib and the tree had no count of squarefree values of any polynomial. **Joined.** To the twin Frey chain (`Dec30/FreyChain`, `E_n : y² = x(x − n)(x + 2)`): `twin_nodes_count`, `twin_nodes_infinite` (the twin parity `μ(n)μ(n + 2)` is the product of `E_n`'s node signs and `±1` on that set, no hypothesis); `twin_rank_infinite` (on `TwinFreySign`, the twin parity is `−(−2/n)(−1)^rank E_n(ℚ)` for infinitely many `n`). Before, the chain held at each `n` with `n(n + 2)` squarefree, with no count of those `n`. Also: join 271's "What is left" now marks Erdős 978 (ii), (iii) closed (join 924).
 
+
+## 938. Deuring on the steps: the place that enters across a cousin pair is the corner `j = 0`, 2027-01-01
+
+Tom, 1 January: "apply duering", "it is". `Vendor/Whole/Jan01/Frobenius163/PlaceCorners.lean`, `RH.Frobenius163`, standard axioms, built (7 s).
+
+**Used.** Deuring's criterion at the two CM corners, proved in the tree: `RH.BilliardBound.flux_hasse_eq_zero_iff` (`y² = x³ + 1`, `j = 0`, supersingular at `ℓ ≥ 5` exactly when `ℓ ≡ 2 mod 3`) and `schwarzschild_hasse_eq_zero_iff` (`y² = x³ − x`, `j = 1728`, exactly when `ℓ ≡ 3 mod 4`), with their ideal forms `RH.EisensteinTorus.flux_supersingular_iff_inertiaDegIn`, `schwarzschild_supersingular_iff_inertiaDegIn`.
+
+**Proved.** `ssCount_corners`: `ssCountFormula 1 q = (q − 1)/12 + ½[j = 1728 supersingular at q] + ⅔[j = 0 supersingular at q]`, the count's corrections read by the two corners' Hasse invariants. `cousin_corners`: across a cousin pair `p, p + 4`, `j = 0` is ordinary at `p` and supersingular at `p + 4`, and `j = 1728` has the same type at both; so join 935's one more place is the mass `⅓` and the corner `j = 0` entering. `twin_corners`: across a twin pair, `j = 0` is supersingular at `p` and ordinary at `p + 2`, and `j = 1728` is supersingular at exactly one.
+
+**Not here.** Which place of the shtuka is the corner (the count sees the corners through their weights `2`, `3`); that `π = −2 + √−163` is the Frobenius endomorphism of the reduced CM curve at `167` (join 923's open part; the tree does the `D = −7` case, `RH.PlaneSeven.reduction_is_frobenius`). A count of pairs.
+
+## 939. Thesis chapter 9 on the shtuka at every level: the gap is the photon hole's distance from extremality, and the tower `T_(q^m)` is a grating, 2027-01-01
+
+Tom: "stitch the next unused older folders on the list". `Vendor/Whole/Jan01/TowerStitch/Tower.lean`, `RH.TowerStitch`, standard axioms, no `sorry`, built.
+
+**What was there.** `Dec31/ThesisCh9`, which no later folder imported: the gap `(q + 1) − 2√q = (√q − 1)²` (`massGap_eq`) and `bound_square` (`T_(q²)` bounded by `9q²` on the mean-zero observables), at level 167. `RH.MeasurementFrobenius.heckePowM_mulVec_eigen`, `RH.BoostRotation.heckePow_rotation`, `heckePow_vacuum`. From 1 January: `RH.DensityShtuka` (join 934), `RH.HoleNetwork.four_gap`, `RH.LightStitch.slits` (join 919).
+
+**Proved**, on every Ramanujan network, so on the shtuka at every prime level and every `ℓ`.
+- **`thesis_gap_is_hole`**: the chapter's gap is `4(M − a)` of the photon's hole and lies under every cusp mode of the Laplacian.
+- **`tower_is_grating`**: on every cusp mode with angle `θ`, the step `T_(q^m)` of Hecke's recursion acts by `√q^m χ_m(θ)`; `χ_m` is the real part of the grating `slits m θ` (`re_slits`) and `sin θ χ_m(θ) = sin((m + 1)θ)` (`sin_mul_char`).
+- **`tower_bound`**: for `q` prime, `|T_(q^m)| ≤ d(q^m) √(q^m)` on every cusp mode, chapter 9's bound at every prime power; `photon_tower`: on the photon `σ₁(q^m)`.
+- **`square_step_recovered`**: at `m = 2`, chapter 9's `bound_square` on the mode, with `λ² − q = q χ_2(θ)`.
+
+**Triviality.** Each is one folder's theorem at another's object; `sin_mul_char` is an induction.
+
+**Not here.** `n` with two different primes, which needs the joint modes of `T_q` and `T_(q')`.
+
 ## 940. Two bodies fall together by the tide of their own field: the half of it that is odd in time has no source, and with Newton's force it leaves a circle a circle and shrinks it as the energy of the wave asks, 2027-01-01
 
 Tom: "Derive it". `Vendor/Whole/Jan01/PairWaves/{Reaction, Fall, Spiral, OwnTide}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. Join 926 took the energy of the wave from the orbit by hand and put in that the orbit stays a circle.
@@ -22698,3 +22725,39 @@ Tom: "Derive it". `Vendor/Whole/Jan01/PairWaves/{Reaction, Fall, Spiral, OwnTide
 **Not here.** Those parts of the even half. The part `(Ω r)²` of the tide. The last part `δ` of the fall, and the merger. A start from an ellipse.
 
 **Triviality.** The pull is Burke's and Thorne's, known since 1969 to 1971, and the shrinking is Peters' of 1964. New here is the proof: the tide from the field of the two bodies with a bound for the error, and the circle over the whole time of the fall. The work is `own_tide_near` and `grow`.
+
+## 941. Holes that move: what holds still without a force is pulled when it drifts; two equal ones merge exactly when they would pass nearer than `(3 + √3)/2` times their mass, 2027-01-01
+
+Tom: "Let them move". `Vendor/Whole/Jan01/ShrinkingPair/{SmallMoves, MergeOrPass}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 936 had bodies with as much charge as mass, at rest anywhere by themselves.
+
+**What was there.** The field of those bodies and the law of a small charged body in it (`RH.ShrinkingPair.Balanced.ChargedFall`); geodesics in momenta and their constants (`RH.GravityLaw.KerrGeodesic.isGeodesicAt_iff_momentum`, `hasDerivAt_speed`). Looked for and not found: a distance at which bodies are caught, a motion on the space of places.
+
+**Derived from the field, exactly, at every speed** (`SmallMoves`), for a small body with `q = m` among any bodies at rest, `V = 1 + Σ m_j/|x − x_j|`:
+- `work_kept`: the energy `w` of its motion for each unit of mass does not change. **`speed_law`**: the square of its momentum is `w V³ (2 + w V)`. **`push_law`**: its momentum changes at the rate `w (3 + 2 w V) ∇V`, so the pull is there only while it moves.
+- **`path_is_shortest`**: its path is a geodesic of the space `V³ (2 + w V) (dx² + dy² + dz²)`.
+
+**Put in, for two bodies of like size that drift slowly.** Ferrell and Eardley's law (1987): geodesics of `((1 + M/r)³ − 2μM²/r³) dx²` for the place of one seen from the other (`drift`). `drift_small`: for a small second body it is the law derived above.
+
+**Proved of both** (`MergeOrPass`):
+- **`merge_or_pass`**: for every length `f(r)` for which `r² f` has one valley there is a distance `b₀`, `b₀² = r₀² f(r₀)/f∞`. Would the two pass nearer than `b₀` on straight lines, the distance falls for ever and goes to zero; farther, it stays above `r₀` and goes to infinity.
+- `small_merges`, `slow_small`: a small body at a large one, at every energy; slowly `b₀ = (3√3/2) M`. **`two_holes`**: every two masses have such a `b₀`. **`equal_holes`**: two equal ones merge exactly nearer than `(3 + √3)/2 · M`, `M` the whole mass, and if they pass they are never nearer than `(√3 − 1)/2 · M`.
+
+**What it teaches.** At rest pull and push cancel in the exact equations; in motion the pull is left over, in proportion to the energy of the motion, and close by it wins for good. Newton's and Coulomb's laws have nothing of it. So velocity itself attracts, and the force is the geometry of the places.
+
+**Triviality.** The exact law of the small body is its energy and Maupertuis's principle. `merge_or_pass` is that a function without a zero keeps its sign, with `(r f r')² = 2E (r² f − b²)`. The numbers were known for the slow law (Ferrell and Eardley). New in the tree: two bodies of Einstein's theory that move.
+
+**Not here.** The derivation of the slow law for two bodies of like size. Waves that carry energy away, of higher order at slow speed. Fast holes of like size: no exact solution is known. That a motion exists for all times.
+
+## 942. The supersingular network at `11` as lattices: two classes, the ideals of norm `2` between them, and no finite potential, 2027-01-01
+
+Tom, 1 January: "Build several classes". `Vendor/Whole/Jan01/ZerosBalance/Eleven.lean`, `RH.ZerosBalance.Eleven`, 14 statements in `Axioms.lean`, standard axioms, no `sorry`, built (56 s, 13.1 GB). Certificates found with Sage (inline, nothing saved) and checked in Lean.
+
+**Used by name.** `RH.Thesis.Ricci.CMOrders.BB`, `Lam1`, `vLam1`; `RH.MaximalLam1.isMaximalOrder_Lam1`; `RH.CdBalance.realBasis`, `realEmb_mem_span`, `range_realBasis`, `covolume_realBasis`, `covolume_realBasis_mulLeft`, `det_coordMatrix_mulLeft`, `covolume_scaleLattice`, `nrd_eq_def`, `InfModification`; join 933's `HeckeNetwork`, `kirchhoff`, `no_finite_potential`, `endLattice`; `RH.ClosedSums.div`.
+
+**Proved.** `stepMod`: a step of the shtuka from the lattice of `v` to that of `γ · w` inside it at index `q²`, leg `q`, scale `1/nrd γ` (`step_le`, `step_relIndex`, `stepMod_down_up`); `stepMod_finish`: at that scale its end has the degree of `w`'s lattice. In `ℍ(−1, −11)` with its maximal order `O = Lam1 2` (`maximal`): the right ideal `I = ⟨½ + ½j + k, ½i + j + 3/2 k, 2j, 2k⟩` of norm `2` lies in `O` and is an ideal (`I_sub_O`, `I_ideal`, integer certificates); **`two_classes`**: `I ≠ γO` for every `γ` (covolume forces `nrd γ = 2`; the elements of `O` of norm `2` are `±1 ± i`, odd for the parity `−re − 2 imI + imJ` that is even on `I`, `no_norm_two`, `even_on_I`). Six arrows at `2`, `J = γ_e I_y ⊆ I_x` of index `4` (`g_mem`, `g_idx`): the Brandt matrix `[[1, 2], [3, 0]]` (`brandt`). `net`: the `HeckeNetwork`. **`eleven`**: maximality, the ideal, two classes, the Brandt matrix, every finite change `−log 4`, `deg I − deg O = −log 4` (`deg_diff`), Kirchhoff round every circulation, the finite changes round `O → I → O` add to `−2 log 4`, and **no function on the two classes has the finite changes as its differences**.
+
+**What it teaches.** With two classes the statement of join 933 has its content: the degree of the classes is a potential only with `∞` at the scales `1/nrd γ`, where the supersingular steps land on lattices of the right degree; without `∞` the loss `log 4` of every step at `2` cannot be written as a difference of degrees of the classes.
+
+**Triviality.** The memberships are certificates; `two_classes` and the potential are arguments. The Brandt matrix is read off the arrows built, not derived.
+
+**Not here.** That these are all the sub-ideals of index `4` (their number `ℓ + 1` is FLT's `classSetHecke_col_sum`, not joined to these lattices) and that they are distinct; other `ℓ`; the two classes as the curves `j = 0`, `1728` through `classSet_ssPlaces`.

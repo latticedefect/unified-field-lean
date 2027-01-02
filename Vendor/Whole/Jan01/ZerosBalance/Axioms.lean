@@ -2,6 +2,7 @@ import Vendor.Whole.Jan01.ZerosBalance.ZerosBalance
 import Vendor.Whole.Jan01.ZerosBalance.Fields
 import Vendor.Whole.Jan01.ZerosBalance.Gauss
 import Vendor.Whole.Jan01.ZerosBalance.Hecke
+import Vendor.Whole.Jan01.ZerosBalance.Eleven
 
 #print axioms RH.ZerosBalance.arch_eq
 #print axioms RH.ZerosBalance.deg_line
@@ -44,3 +45,17 @@ import Vendor.Whole.Jan01.ZerosBalance.Hecke
 #print axioms RH.ZerosBalance.Hecke.cd_loop_closes
 #print axioms RH.ZerosBalance.Hecke.cd_no_finite_potential
 #print axioms RH.ZerosBalance.Hecke.supersingular_loops
+#print axioms RH.ZerosBalance.Eleven.stepMod_finish
+#print axioms RH.ZerosBalance.Eleven.det_vO
+#print axioms RH.ZerosBalance.Eleven.det_vI
+#print axioms RH.ZerosBalance.Eleven.maximal
+#print axioms RH.ZerosBalance.Eleven.I_sub_O
+#print axioms RH.ZerosBalance.Eleven.I_ideal
+#print axioms RH.ZerosBalance.Eleven.no_norm_two
+#print axioms RH.ZerosBalance.Eleven.two_classes
+#print axioms RH.ZerosBalance.Eleven.brandt
+#print axioms RH.ZerosBalance.Eleven.g_mem
+#print axioms RH.ZerosBalance.Eleven.g_idx
+#print axioms RH.ZerosBalance.Eleven.deg_diff
+#print axioms RH.ZerosBalance.Eleven.div_cyc
+#print axioms RH.ZerosBalance.Eleven.eleven

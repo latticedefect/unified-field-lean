@@ -42,7 +42,7 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 20. **[done] Two bodies that stay at rest by themselves.** `StaticLight.lean`, `ChargedHoles.lean`, `Balanced.lean` (join 936): with charge the force is `(m₀m₁ − q₀q₁)/(d² − (σ₀ + σ₁)²)`; with `q = m` any number of bodies rest anywhere.
 21. **[new] That the rods are horizons for two holes.** `one_hole` has it for one.
 22. **[new] Two charged holes with different charge for each unit of mass.** One can balance with the other at one distance only (Alekseev and Belinski, 2007). The boost of `charged_empty` gives one ratio to all.
-23. **[new] Bodies with as much charge as mass that move slowly.** Their motion is that of geodesics on the space of their places (Ferrell and Eardley, 1987): the first motion of several holes in Einstein's theory that is known in closed form.
+23. **[done in part] Bodies with as much charge as mass that move slowly.** `SmallMoves.lean`, `MergeOrPass.lean` (join 941): the small body derived, exactly and at every speed; for two of like size the law of Ferrell and Eardley is put in and its motion worked out, `b₀ = (3 + √3)/2 · M` for equal ones. Left: to derive that law. It needs the field to first order in the speeds and one integral over space.
 
 ## C. What it teaches
 
