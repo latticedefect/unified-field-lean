@@ -24386,3 +24386,13 @@ The overnight run, on Tom's two patterns together: "things relativistic equation
 **What it teaches.** What a prime does to light is a shear, a boost by `log p` and a scale `p`. Frobenius is a turn in the same space, and what it leaves at rest is the curve itself, as its numbers of points.
 
 **A reading, marked as one** (the picture, line 2): the shear is light's part, the boost the step out, the scale the compression. **Classical, and said so:** the action on binary forms is the symmetric square. **Beside** `RH.LightVortex.curve_moves`, which has the same turn, and `log p` as a boost: a different motion. **Not here:** the sum over the `p + 1` steps, which is Hecke's operator.
+
+## 1035. Every Hecke cover keeps the momentum of a universe, 2027-01-02
+
+The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/CoverMomentum.lean`, `RH.NightSpace.CoverMomentum`, standard axioms, built.
+
+**What was there.** The covers of a Gowdy universe are again solutions (`RH.GravityLaw.HoleLattice.cover_isGowdySolution`), their sum over a wave is Hecke's operator, and the density of momentum passes to a cover point by point (`RH.GravityLaw.CoverPlanck.flux_cover`, `density_cover`). Nothing was said of the total.
+
+**Proved.** **`cover_momentum`**: the total momentum round a cover's circle is the universe's, at the corresponding time. `cover_energy`: the energy of its waves is `n` times the universe's. **`hecke_momentum`**, `hecke_energy`, **`prime_momentum`**: summed over the covers of degree `n` the momentum is multiplied by `σ₁(n)`, at a prime by `p + 1`, the value of Hecke's operator on the wave that is the same everywhere. **`cover_closes`**: the momentum constraint, the one of Einstein's equations that is a condition on the whole circle (`RH.ClosedSums.momentum_closes`), holds for a cover exactly when it holds for the universe.
+
+**What it teaches.** What is kept is what every cover sees the same. A Hecke wave comes back from the `p + 1` covers multiplied by `λ_p`; the momentum comes back multiplied by their number. **Not said:** anything on the quantum lattice.
