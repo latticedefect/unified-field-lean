@@ -1297,6 +1297,30 @@ does not say which is which. The electric charge does: a symmetry that keeps it,
 The two-loop sunrise with three equal masses `m` and momentum `p`, `t = p²/m²`, has the graph cubic `(a + b + c)(ab + bc + ca) = t abc`. It maps to `E_t : y² = x³ + (t² − 6t − 3)x² + 16tx`, which is singular exactly at `t = 0, 1, 9`, the Landau points (`RH.Sunrise.singular_iff`). On the shell `t = 1` the
 cubic is three lines (`shell_three_lines`). The point `(4t, 4t(t − 1))` has order 6, so `E_t` with it is a point of the moduli of level 6, and Laporta's four-loop curve is birational to the quotient of `E_t` by a 2-isogeny (`sunrise_is_X1_6`, `c4_to_quotient`). Lean: [Sunrise](../../Vendor/Whole/Jan01/Sunrise/).
 
+## Matter falls freely because Einstein's equation holds, and what a star weighs (1 January, join 951)
+
+**Free fall.** Let a smooth stream of matter solve Einstein's equation with a constant `Λ`, in any dimension and any metric. The left side is kept by itself, so the stream is. For dust that says that no grain is lost and each goes along a geodesic (`RH.MatterFalls.dust_falls`, `grain_geodesic`), and for light that it goes along light rays
+(`light_goes_straight`). With pressure, `(ρ + P) ∇_u u = −∂P − (u·∂P) u` (`pressure_pushes`). Two kinds of matter that trade energy or momentum have one strength in the equation (`weigh_alike`). The same holds for every law of gravity that is a form, turns with the frame and reads the curvature (`law_falls`).
+The matter is a stream with a velocity at each place; that a small body of any make follows a geodesic is not here.
+
+**A star.** For a round fluid at rest Einstein's equations are three equations in the distance `r` (`star_iff`). The mass inside `r` grows by what each shell holds (`mass_grows`), the pressure is held by `P′ = −(ρ + P) ν′` (`balance`; Tolman, Oppenheimer and Volkoff), the mass that the outside feels is `∫ 4πr²ρ` (`star_mass`), and that is
+less than the shells weigh in their true thickness (`lighter`). Without pressure nothing round stands still (`no_dust_star`). No law between pressure and density is put in, so no star is built and no largest mass is proved.
+
+**A scalar field.** A field `f(η)` with a cost `V` and a homogeneous universe solve Einstein's equations exactly if the field's speed and its cost are two functions of the universe's size (`carries_iff`). So near each moment where light is drawn together every universe has such a field and cost, for a while and with any `Λ` (`every_universe`),
+and the field's own equation follows (`scalar_wave`). That a scalar field fits a universe therefore says nothing about the universe.
+
+The leads are from [emad-ii/physics](https://github.com/emad-ii/physics). Lean: [MatterFalls](../../Vendor/Whole/Jan01/MatterFalls/).
+
+## Light is massless exactly when empty space is neutral (1 January, join 951)
+
+Take the three fields of `SU(2)` with the strength `g`, the one of hypercharge with `g'`, and any number of Higgs pairs filling empty space. The mixture `(0, 0, g'A, gA)` costs `(g g' A)²` times the sum of the squares of the pairs' charges, so it costs nothing exactly if every pair is neutral (`RH.WeakMasses.light_cost`, `light_free_iff`). Then the
+cost of the rest is `m_W² (W₁² + W₂²) + m_Z² Z²` with `m_W² = g²v²/4`, `m_Z² = (g² + g'²)v²/4` (`masses`), and no other mixture is free (`only_light`). Where the couplings are one, `sin²θ = 3/8` and `m_W² = ⅝ m_Z²` (`ratio_one_coupling`). Of the ten states of `E₈` that are not matter exactly two are neutral, one in each Higgs pair
+(`e8_neutral`). Put in: that empty space is filled and how much, and `g` and `g'`. The costs are those of the classical action.
+
+**The gauge group from a warm state.** Five places for quanta that exclude each other, three of one energy and two of another: at every temperature the turns of determinant one that keep the table of how full they are make up `S(U(3) × U(2))` (`warm_group`), and hypercharge is `6Y = (tr C²/tr C³) C`, `C` the table less its mean (`charge_from_warmth`).
+
+The leads are from [emad-ii/physics](https://github.com/emad-ii/physics). Lean: [WeakMasses](../../Vendor/Whole/Jan01/WeakMasses/).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

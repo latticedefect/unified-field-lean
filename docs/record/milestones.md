@@ -587,6 +587,9 @@
    - **Einstein's static universe and its instability.** A closed universe at rest needs matter (`RH.MatterFlow.static_iff`, `rest_needs_matter`), and a change of its size runs away at the rate `√Λ` for dust and `2√(Λ/3)` for radiation (`dust_runs`, `radiation_runs`).
    - **Dirac's, Maxwell's and Einstein's weak equations from one action**, on the lattice whose sites have 24 neighbours: vary the electron, light and the lengths (`RH.OneAction.sites_of_whole`, `angles_of_whole`, `lengths_of_whole`, `light_curves`).
    - **The equal-mass sunrise diagram is the curve of `X₁(6)`**, singular exactly at its Landau points `p² = 0, m², 9m²`, and Laporta's four-loop curve is its quotient by a 2-isogeny (`RH.Sunrise.sunrise_is_X1_6`).
+   - **Matter falls freely because Einstein's equation holds**, exactly and in any dimension: dust along geodesics, light along light rays (`RH.MatterFalls.grain_geodesic`, `light_goes_straight`). A round star obeys the equation of Tolman, Oppenheimer and Volkoff, its mass is the integral of its density and less
+     than its parts weigh, and without pressure none stands (`star_iff`, `balance`, `star_mass`, `lighter`, `no_dust_star`).
+   - **Light is massless exactly when what fills empty space has no electric charge**, for any number of Higgs pairs, and then `m_W² = g²v²/4` and `m_Z² = (g² + g'²)v²/4` (`RH.WeakMasses.light_free_iff`, `masses`; Glashow, Weinberg and Salam).
 - **One quadratic and one step at each prime: the other identities.**
    - Weil's form is the networks' energy, and the Riemann hypothesis is a bound on one potential of the primes (`RH.SerreLaw.rh_iff_network`);
    - Connes's Weil distribution is the stationary Weil form of the Levinson door (`RH.FormalConjectures.phi_autocorr_eq_weilS`), and Formal
