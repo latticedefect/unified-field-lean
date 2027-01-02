@@ -706,3 +706,17 @@ classical local root numbers it is the parity of that curve's rank for infinitel
 In Formal Conjectures' words: the moments of the gaps between squarefree numbers converge for every exponent `α ≥ 0` (Erdős 145, open
 there) and the gaps are `≪ s_n^ε` (208 (i)), on Alpöge's project-05 statement; the powerful part of a product of consecutive integers is
 at most `n^{2+o(1)}` (367 (i), 935 (i), (iii)), on the tree's abc with Formal Conjectures' cited abc implications (`RH.AbcErdos`).
+
+## Lerch's formula, whole (1 January, join 981)
+
+`∂_s ζ(0, a) = log Γ(a) − ½ log 2π` for `0 < a < 1` (`RH.Lerch.lerch_formula`), from OpenAI's regularised determinant `√(2π)/Γ(z)` of the
+sequence `z, z + 1, …`, ported and joined to Mathlib's Hurwitz zeta function. With it the derivative at `0` of the L-function of every
+periodic function that vanishes at `0`, odd characters included (`hasDerivAt_LFunction_zero`).
+
+## The periods of an imaginary quadratic field are Gamma at the fractions (2 January, join 988)
+
+For `K` of discriminant `−d`, `d > 4`, with Kronecker character `χ` and a point `τ_c` of each ideal class,
+`∏_c 4π √d · Im τ_c · |η(τ_c)|⁴ = ∏_{a mod d} Γ(a/d)^{χ(a)}` (`RH.GammaPeriods.prod_eta`, no hypothesis; at 167, `prod_eta_167`): Alpöge's
+Chowla–Selberg theorem at `s = 1`, carried to `s = 0` by Hecke's equation for `K` over Riemann's for `ℚ`, where Lerch's formula reads it.
+On the way `L(χ, 0) = h` (`LFunction_zero`). At `d = 4`, `L′(χ₄, 0) = log(Γ(¼)²/(2π√2))` (`RH.Lerch.odd_four`), so the period of
+`y² = x³ − x` is `2√π · exp L′(χ₄, 0)` (`epochPeriod_eq`).

@@ -23498,6 +23498,22 @@ Tom, 1 January: "Do j = 0". `Vendor/Whole/Jan01/ZerosBalance/JZero.lean` (namesp
 
 **Not here.** An explicit `ℤ`-basis of `O_L(I)` and its six units; the residue field's `ZMod 11`-algebra instances are hypotheses.
 
+## 981. Lerch's formula, whole: `∂_s ζ(0, a) = log Γ(a) − ½ log 2π`, from OpenAI's, and the odd half closed, 2027-01-01
+
+Tom, 2027-01-01: "port Lerch and Cheeger, then join them". Found in the ASTERISM sweep (`2027-01-01_asterism_sweep.md`, row A). Closes the open statement of join 830.
+
+**Lean.** `Vendor/Whole/Jan01/LerchPort/{Port, OddJoin}.lean`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Ported.** `openai/math` at `a2bbc6fd79ca`: `Canonical` (up to the convergence of the product) and `ZetaReg/{Binomial, Series, ShiftFamily, Lerch}`, read whole and copied, namespace `RH.LerchPort`. Their `lerch`: for `Re z > 0` the sequence `z, z + 1, …` has a continued zeta function with `ζ(0) = ½ − z` and regularised determinant `√(2π)/Γ(z)`.
+
+**Proved.** `zeta_eq_hurwitz`: their continuation is Mathlib's `hurwitzZeta a`. `deriv_hurwitz_real`: the derivative at `0` is real, which removes the multiple of `2πi` that a determinant leaves. **`lerch_formula`**, **`oddLerch`**, **`kummerOdd`**, for every `0 < a < 1`. **`hasDerivAt_LFunction_zero`**: `L′(Φ, 0) = −L(Φ, 0) log N + Σ_j Φ(j)(log Γ(j/N) − ½ log 2π)` for every periodic `Φ` with `Φ(0) = 0`, odd characters included.
+
+**What it teaches.** The Gamma function is the determinant of the whole numbers moved by `a`; the values of `L′` at `0` are its logarithms at the fractions.
+
+**Triviality.** Lerch's theorem is classical and the proof is OpenAI's. New in the tree: the two statements it had left open.
+
+**Not here.** The identification of the leading term of an L-function of a curve with a determinant (OpenAI's paper XV).
+
 ## 982. How often pairs form, and what the light must bring: `ε²/(4π³) · e^(−πm²/ε)` for each volume and time, the waves counted by Riemann and Roch on the whole numbers; `2m + 2m²/M` at a nucleus, 2027-01-01
 
 Tom: "now prove how often pairs form", and "prove you need the energy requreiments I think we did this in the derivation chain". `Vendor/Whole/Jan01/ShrinkingPair/{LightPays, OneWave, ElectronWave, HowOften}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 944 had the price of a pair and no rate.
@@ -23576,6 +23592,45 @@ Tom: "please go for it", of a link between the network at 167 and the roots of `
 `Vendor/Whole/Jan01/CuspDressing/Degree.lean`, `RH.CuspDressing.Degree`, standard axioms, no `sorry`, checked as one file.
 
 - **`headline_degree`**, `headline`, **`headline_irrational`**: the one solution of the equation with the rule for `δ` has degree 16 over `ℚ`, and is irrational. Before, only the thesis's older value had this (`RH.ThesisCh6.DegreeAlpha.alpha_degree`, join 778). The method is that file's, Rabin's test, here modulo 67.
+
+## 987. The lattice mass gap is that the vacuum has no bottleneck, with one constant for every large volume, 2027-01-01
+
+Tom, 2027-01-01: "port Lerch and Cheeger, then join them". ASTERISM sweep, row B.
+
+**Lean.** `Vendor/Whole/Jan01/Bottleneck/{Cheeger, Kernel, Lattice, Ranges}.lean`, `RH.Bottleneck`, 10 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Source.** DeepMind's `formal-papers` (`CheegerMixing.lean` at `1e485778ff71`) has Cheeger's inequality for a reversible Markov kernel on a finite space. The slices are not finite, so it is not ported: the argument is carried out on any measurable space (`cheeger`), with the converse (`noBottleneck_of_gap`).
+
+**Proved.** No hypothesis. `jump_eq`: the energy of the jumps of `f` in the vacuum is `λ‖fΩ‖² − ⟪fΩ, T(fΩ)⟫`. `exists_vacuum`: a positive kernel with a ratio at most `1` has a positive continuous vacuum. `hasRatio_of_noBottleneck`: no bottleneck below `h` gives the ratio `1 − h²/2`. `noBottleneck_of_hasRatio`: a ratio `r` leaves none below `(1 − r)/2`. **`uniformGap_iff_noBottleneck`**: for `β ≥ 0`, `UniformGap N β` holds exactly when one `h > 0` serves every large side: a set of slices to which the vacuum gives at most half its weight sends out at least `h` times its weight in one step of time. **`noBottleneck_ranges`**: so it is at the couplings where the gap is proved, SU(2) at `β ≤ 11/25`, SU(3) at `β < 9/40`, SU(N), `N ≥ 4`, at `β < N²/40`.
+
+**What it teaches.** The open statement at weak coupling can be put with no spectrum, partition function or box in it. Any one set of slices gives an upper bound on the gap, so it is also a test.
+
+**Triviality.** An equivalence, by a classical inequality (Cheeger; Lawler and Sokal for chains). It proves no gap at any new coupling. ym_gap's `slice_gap_iff_poincare` is the step before it, on OpenAI's slice.
+
+**Not here.** A lower bound on the flow out of every set at weak coupling; the same for gauge-invariant sets only.
+
+## 988. The periods of an imaginary quadratic field are Gamma at the fractions: Chowla–Selberg from Lerch and Hecke, at every discriminant below `−4`; the epoch's period is `2√π · exp L′(χ₄, 0)`, 2027-01-02
+
+Tom, 2027-01-02: "okay what else to get value out of this", "Write it now".
+
+**Lean.** `Vendor/Whole/Jan02/GammaPeriods/{ZeroOne, ChowlaSelberg, Epoch}.lean`, `RH.GammaPeriods`, and `Vendor/Whole/Jan01/LerchPort/OddValues.lean`, `RH.Lerch`; 13 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** Alpöge's `GlobalTheory.chowla_selberg_eta`, `LFunction_one_eq_classNumber`, `dedekindZeta_eq_mul_LFunction`; `RH.InputJoins.DedekindFE.xiK` with `xiK_one_sub`, `xiK_eq_of_one_lt` (Hecke's equation for every number field, from Alpöge's port); `RH.Lerch.hasDerivAt_LFunction_zero` (join 981); `RH.EpochTwist.epochPeriod`, `omega_eq_two_sqrt_two_ellK`.
+
+**Proved.** No hypothesis beyond the field: `K` quadratic of discriminant `−d`, `d > 4`, `χ` its Kronecker character, `τ_c` a point of each ideal class.
+- **`prod_eta`**: `∏_c 4π √d · Im τ_c · |η(τ_c)|⁴ = ∏_{a mod d} Γ(a/d)^{χ(a)}`; as a sum of logarithms, `sum_log_eta`; for `ℚ(√−p)`, `p ≡ 3 (mod 4)`, `p > 4`, with the quadratic character, `prod_eta_prime`; at the level 167, `prod_eta_167`.
+- **`LFunction_zero`**: `L(χ, 0) = h`; `classNumber_eq_sum`: `h = −(1/d) Σ_a χ(a) a`. **`logDeriv_add`**: `L′/L(1) + L′/L(0) = γ + log 2π − log d`.
+- **`hasDerivAt_LFunction_odd`**, **`odd_four`**: `L′(χ₄, 0) = log(Γ(¼)²/(2π√2))`. **`epochPeriod_eq`**: the Schwarzschild epoch `y² = x³ − x` has `Ω = 2√π · exp L′(χ₄, 0)`; **`ellK_eq_exp`**: the flat aeon's conformal length is `√(π/2) · exp L′(χ₄, 0)`.
+
+**How.** Hecke's equation for `K` divided by Riemann's for `ℚ` is the equation of `L(χ, s)` (`xi_eq`, `fe_near_zero`), with no Gauss sum, no root number and no proof that `χ` is primitive. Carried from `1` to `0`, Euler's constant and `log 2π` cancel.
+
+**What it teaches.** The size of a crystal with complex multiplication is read at `s = 0`, where the L-function counts the classes and its slope is the Gamma function at the fractions of `d`; at 167 one product over the residues holds the periods of all the classes of `ℚ(√−167)` together.
+
+**Checked numerically.** `d = 7, 11, 23, 163, 167`, class numbers `1, 1, 3, 1, 11`, by reduced forms: the logarithms of the two sides agree to `10⁻¹³`.
+
+**Triviality.** Lerch 1897, Chowla and Selberg 1949. In the tree the formula stood with `L′/L(χ, 1)`, in Alpöge's port and in grh-compact; new here is the Gamma form.
+
+**Not here.** One period at a time when `h > 1`: the product over the classes is what is proved. `h(−167) = 11` is a numerical check, not a theorem of these files. That `Ω` is the period integral of the curve is OpenAI's `period_beta`.
 
 ## 989. How often pairs form in a charged hole's own field: exact at the edge of a hole with as much charge as mass, and the uniform field is its limit, 2027-01-02
 

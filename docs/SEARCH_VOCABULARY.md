@@ -463,9 +463,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @gap: Mass gap; spectral gap of the transfer operator; exponential clustering
 - plain: the lightest thing above empty space has a definite weight, the same in every large box
-- names: `UniformGap` `StrictRoot` `SmallBox` `HasRatio` `CircleUniformGap` `physGap` `boxDefect` `cubeDefect` `SmallExcess` `WeakExcess` `BoundedExcess` `FarSlices` `ChainOpen` `massGap` `spectral ratio` `no negative plane` `condensate` `clustering` `one box` `past extremal` `slow hole`
+- names: `UniformGap` `StrictRoot` `SmallBox` `HasRatio` `CircleUniformGap` `physGap` `boxDefect` `cubeDefect` `SmallExcess` `WeakExcess` `BoundedExcess` `FarSlices` `ChainOpen` `massGap` `spectral ratio` `no negative plane` `condensate` `clustering` `one box` `past extremal` `slow hole` `Cheeger` `bottleneck` `conductance` `uniformGap_iff_noBottleneck`
 - ym_gap: `SliceRatio` `RatioBaseAt` `PeriodRate` `OwnStart` `HasMassGap` `WordLossContraction` `CompressionAt` `DoublingBoundAt`
-- where: Dec23/OneBox, Dec25/PatchGap, Dec25/SpectralWeight, Dec29/PatchBox, Dec29/PatchWide, Dec29/SU3Floor, Dec28/OneTorusChain, Dec28/BoundedExcess, Dec27/Condensation, Dec27/OwnTorus, Dec25/YmChainJoins, Dec25/YmGapSupplied, Dec29/YMLight, Dec25/IndexFlow, Dec31/CurvatureGap
+- where: Dec23/OneBox, Dec25/PatchGap, Dec25/SpectralWeight, Dec29/PatchBox, Dec29/PatchWide, Dec29/SU3Floor, Dec28/OneTorusChain, Dec28/BoundedExcess, Dec27/Condensation, Dec27/OwnTorus, Dec25/YmChainJoins, Dec25/YmGapSupplied, Dec29/YMLight, Dec25/IndexFlow, Dec31/CurvatureGap, Jan01/Bottleneck
 
 ### @block: Renormalisation group; block-spin transformation; Migdal–Kadanoff recursion
 - plain: look at the grid from twice as far away
@@ -696,9 +696,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
 - plain: the whole-number shadows of zeta: 691, 3617, 1/240
-- names: `ZetaLadder` `bernoulli` `SixteenEuler` `f16|F16` `congruence prime` `ζ\(1 − k\)`
+- names: `Lerch` `lerch_formula` `oddLerch` `Chowla-Selberg` `chowla_selberg` `GammaPeriods` `prod_eta` `odd_four` `Kummer` `hurwitzZeta` `regularised determinant` `ZetaLadder` `bernoulli` `SixteenEuler` `f16|F16` `congruence prime` `ζ\(1 − k\)`
 - numbers: `\b3617\b` `\b691\b` `43867`
-- where: Dec14/ZetaLadder, Dec24/SixteenEuler, Dec14/Exchange167, Dec13/ExchangeCoupling
+- where: Jan01/Lerch, Jan01/LerchPort, Jan02/GammaPeriods, Dec14/ZetaLadder, Dec24/SixteenEuler, Dec14/Exchange167, Dec13/ExchangeCoupling
 
 ## Arithmetic
 

@@ -1048,3 +1048,10 @@ of α's derivation and the base `6σ₂ − 4H` of its digits read from `B₂(16
 `|λ| ≤ 2√q` is `(q − 1) f ≤ q + 1 − λ ≤ (q − 1)/f` with `f` the crystal's step (`band_is_crystal_roots`; at 167,
 `alpha_network_band`). At rank 8 only the photon is left (`compression_to_e8`), so `E₈` has no gap floor for a crystal step to meet;
 what it passes to α is its 240 roots. No link of the crystal sits at the ladder's rungs.
+
+## The gap is that the vacuum has no bottleneck (1 January, join 987)
+
+For `β ≥ 0` the lattice gap `UniformGap N β` holds exactly when there is one `h > 0` such that, on every large side, a set of slices to which
+the vacuum gives at most half its weight sends out at least `h` times its weight in one step of time
+(`RH.Bottleneck.uniformGap_iff_noBottleneck`, no hypothesis), by Cheeger's inequality on any measurable space (`cheeger`) and its converse.
+So it is at the couplings where the gap is proved (`noBottleneck_ranges`). It is an equivalence: at weak coupling it is open as before.
