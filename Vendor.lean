@@ -17600,6 +17600,7 @@ import Vendor.Whole.Jan01.ZerosBalance.Axioms
 import Vendor.Whole.Jan01.PrimeSpeeds.Factor
 import Vendor.Whole.Jan01.PrimeSpeeds.Speeds
 import Vendor.Whole.Jan01.PrimeSpeeds.Golden
+import Vendor.Whole.Jan01.PrimeSpeeds.Crystal
 import Vendor.Whole.Jan01.PrimeSpeeds.Axioms
 import Vendor.Whole.Jan01.DensityShtuka.Shtuka
 import Vendor.Whole.Jan01.DensityShtuka.Axioms

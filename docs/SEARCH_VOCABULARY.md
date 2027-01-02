@@ -26,6 +26,7 @@ Each line is a theorem: the two are one object, or one statement.
 | Hecke operator `T_p` | sum over the degree-`p` covers of a solution of Einstein's equations | visit each neighbour and add up | `RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp` |
 | Kneser's `p`-neighbour of a lattice | Lorentz boost of rapidity `log p` | a step at a prime is a change of speed | `RH.D16Rung.map_nbrIso` |
 | fundamental theorem of arithmetic; Doppler factor `(1 + v)/(1 − v)`; relativistic velocity addition | the speed `(n − 1)/(n + 1)` of a number, `velocity n 1` | every rational speed is one list of prime boosts; `φ` is the one more boost of `ℚ(√5)` | `RH.PrimeSpeeds.rational_speed`, `prime_speeds`, `recoil`, `Golden.golden_speed` |
+| drift, escape rate or speed of the random walk on a regular tree; net forward flow; twin primes round 6 and 12 | `q/(q + 1) − 1/(q + 1) = (q − 1)/(q + 1)` | forward less back; the crystal's `5/7`, `11/13` and `5/6` | `RH.PrimeSpeeds.Crystal.crystal_flow`, `twin_speeds`, `walk_speed`, `crystal_stops` |
 | functional equation, `s ↦ 1 − s` | exchange of a hole's two horizons; the universe's two sheets | swap the two sides | `RH.InversionPath.kerr_inversion` |
 | trivial eigenvalue `q + 1` | Hawking–Page point; the vacuum's boost | the uniform state | `RH.HorizonHecke.hawkingPage_is_vacuum_boost` |
 | band between Ramanujan's bound and the trivial eigenvalue | hysteresis band of a black hole in anti-de Sitter space | where a hole remembers its phase | `RH.Hysteresis.band_eq` |

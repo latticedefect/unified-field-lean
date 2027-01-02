@@ -22804,3 +22804,23 @@ Tom: "this is like pair production in positron", of the two charged bodies of jo
 **Triviality.** `backward_is_anti` is that the push of a field is odd in the velocity and that of the metric even (Stueckelberg, Feynman). The bands are Klein's, the places of negative energy Denardo and Ruffini's. The join of the edge's potential with the gas is one substitution, `μ = eΦ`, `ε = 1`.
 
 **Not here.** How often a pair is made: that is a wave's way through the gap (Schwinger), and no path does it. That an electron is such a small body, or has 428 cells; `LightVortex.pair_closes` stays a reading. Two holes that part are not a pair: their charges are equal, not opposite.
+
+## 945. The crystal's net flow `5/7` is the speed of 6, and a walk with `q + 1` neighbours and no closed loop has the speed of `q`, where the walk on the crystal stops, 2027-01-01
+
+Tom, 2027-01-01: "I think I clocked that pattern and realted it to crystal structures at the start does that make sense", "Add it".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Crystal.lean`, `RH.PrimeSpeeds.Crystal`, 12 statements in `Axioms.lean`, standard axioms, no `sorry`, built (33 s). Beside join 931.
+
+**What was there.** Tom's §D.5.3A of `docs/DERIVATION_CHAIN_CLEAN.md`, dated 19 January 2026: six channels downstream and one upstream, "Net forward flow: 5/7". §0.2.4: the contact numbers 6 and 12 between the twin primes 5, 7 and 11, 13. §0.2A: `11/12 = (Z_A − 1)/Z_A`. In Lean: `YangMills.SurfaceGravity.velocity`, `Thermo47.cuboct`, `RH.PrimeSpeeds.spd`; beside them `RH.RootTriangle.twins_round_six`, `twins_round_twelve`.
+
+**Proved.**
+- **`crystal_flow`**: `(6 − 1)/7 = velocity 6 1 = spd 6 = 5/7`, the speeds of the primes 2 and 3 put together by Einstein's rule. **`twin_speeds`**: `5/7` round 6, `11/13` round 12, and the boost of the prime 2 between them.
+- **`forward_less_back`**: `q/(q + 1) − 1/(q + 1) = spd q`; `twelve_neighbours`: `11/12 − 1/12 = 5/6`, the speed of 11; `six_neighbours`: `2/3`, that of 5.
+- **`walk_mean`**: the walk that goes out with the chance `q/(q + 1)` and back with `1/(q + 1)` is after `n` steps at the mean distance `n · spd q`, up to at most `2q/(q² − 1)`; **`walk_speed`**: its speed is `spd q`. `visits_le`: it is at its start at most `q/(q − 1)` times in the mean.
+- **`crystal_square`**: on the crystal with its twelve steps the mean square of the distance after `n` steps is `2n`; **`crystal_stops`**: over `n²` it goes to zero.
+
+**What it teaches.** The ratio is what goes forward less what comes back. The count of a crystal's neighbours has it; the walk keeps it only where no loop closes, which is the prime's network and not the crystal.
+
+**Triviality.** The flows are arithmetic. The drift of the walk on a regular tree is classical; the proof is the harmonic function `q^(−d)`. The mean square is that each of the twelve steps has length² 2.
+
+**Not here.** A reason for the split six to one, which the derivation chain puts in by hand. That the walk given by its distance is the walk on Mathlib's tree, or on the Bruhat–Tits tree of a prime. Any join of the crystal to the prime's network but the number of neighbours. `(5/7)^47` is about 900 times `φ^(−47)`, so they are not one number.

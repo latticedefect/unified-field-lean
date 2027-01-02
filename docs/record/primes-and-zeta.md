@@ -215,6 +215,9 @@ that of light is one combination of prime boosts (`RH.PrimeSpeeds.rational_speed
 the speeds `3/5, 4/5, 12/13, 24/25`, and the speeds of all the primes multiply to `ζ(4)/ζ(2)² = 2/5` (`prime_speeds`), the box purity of the primon gas at `σ = 1`. In `ℚ(√5)` there is one more boost, the
 unit `φ`: every speed there is one combination of `φ` and the primes of `ℤ[φ]` (`Golden.golden_speed`). These are classical facts, unique factorisation and Euler's product, read on one function.
 
+The ratio was in the derivation chain as a flow through a crystal: six channels forward and one back, `5/7` (19 January 2026), the speed of 6 (`RH.PrimeSpeeds.Crystal.crystal_flow`, join 945). It is what goes forward less what comes back. A walk with `q + 1` neighbours, one of them the way
+back, and no closed loop has the speed `(q − 1)/(q + 1)` (`walk_speed`). On the crystal itself, with twelve neighbours and closed loops, the walk comes to rest (`crystal_stops`). What the crystal shares with the network of the prime 11 is the number of neighbours, and nothing more is proved.
+
 ## The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros
 
 Laugesen's scalar operator (arXiv:2612.37040) is momentum dressed by Pólya's kernel, `T = Φ ∘ (−i d/dt) ∘ Φ⁻¹`; on the
