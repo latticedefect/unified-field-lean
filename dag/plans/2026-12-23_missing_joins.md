@@ -25172,3 +25172,37 @@ Tom, 2027-01-02: "does this lock on to anything the symetry stuff dirac", "Write
 **What it teaches.** Space gives the sign and the body gives the rest. A third of a turn is closed for a body with a threefold symmetry and not for one without: if colour is a turning, it is the symmetry of a body and not of space. This corrects the line on colour in join 1112.
 
 **Not here.** That a quark is such a body: a reading. That the body with sixty symmetries is the icosahedron. That the 24 are the automorphisms of the curve at `2`: a named input elsewhere.
+
+## 1125. Folders compared: the networks have no bottleneck, Selberg's ¼ is the line, congruent primes come in clusters, and slopes bound the spread in every box, 2027-01-02
+
+Tom: "can you start to look and compare folders and lean and see where there are missing joins priority the advanced folders and results". `Vendor/Whole/Jan02/FolderJoins/`, `RH.FolderJoins`, standard axioms, no `sorry`, built through the queue. The comparison and what is still open: `2027-01-02_folder_comparison.md`.
+
+**How they were found.** The imports of every folder under `Vendor/Whole`: 60 folders from 23 December on are used by no other folder. For each pair below no module reached both sides, and no file named the one theorem beside the other.
+
+**Proved.**
+- **`network_noBottleneck`**, `network_sends_out`, **`every_level_sends_out`**, no hypothesis: in the words of join 987 (`RH.Bottleneck.NoBottleneck`), a network with Ramanujan's bound has no bottleneck below `(√q − 1)²/(2(q + 1))`. At every prime level `p` and prime `ℓ ≠ p`, supersingular curves with at most half the mass have at least `(√ℓ − 1)²/2` times their mass of `ℓ`-isogenies to the others. The constant does not see `p`.
+- **`poincare_slopes_every_box`**, no hypothesis: `SU(N)`, `0 ≤ β < N²/40`, a pattern that is a polynomial in each link: its spread is at most `(2e^(12β)/N)(N/2 − 6κ)/(N/2 − 20κ)` times the sum over the links of the mean square of its slope, `κ = β/N`, for every slab. `RH.CurvatureGap.poincare_every_box` with `RH.LogSobolev.poincare_link`.
+- **`maass_on_line`**, `energy_real`, **`no_growing_wave`**, on constantterm/gln's `SelbergClassical`: a Maass cusp form of any level with eigenvalue `s(1 − s)` has `Re s = ½`; its eigenvalue is `¼ + γ²`, `γ` real; no wave `e^(aτ) f` of any level grows or dies in the equation `(∂_τ² + Δ − ¼) Φ = 0`.
+- **`congruent_clusters`**, no hypothesis: for every `m` some intervals of one bounded length, past every bound, hold `m` primes `p` in the class 5 (or 7) modulo 8, each the area of a right triangle with rational sides, with `L(y² = x³ − p²x, 1) = 0` and a point of infinite order.
+
+**What it teaches.** "No bottleneck, with one constant for every size" is one sentence, proved on the networks and open on the lattice at weak coupling.
+
+**Triviality.** That Ramanujan graphs are expanders is classical; Selberg's bound is gln's; the clusters are one class put into the sieve. The slope inequality is two inequalities in a row; its range is that of `gap_ranges`, and Shen, Zhu and Zhu have the kind.
+
+**Not here.** Anything at weak coupling. The log-Sobolev inequality for a slab. An energy operator on `L²` of a cover: `generator_sq` is for the table.
+
+## 1130. Ramanujan's bound for the supersingular networks at every level, not only at prime level, 2027-01-02
+
+Tom: "Yes, prove it", item 1 of `2027-01-02_folder_comparison.md`. `Vendor/Whole/Jan02/FolderJoins/{RamanujanLevel, LevelJoins}.lean`, `RH.FolderJoins`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** Ramanujan's bound on the supersingular curves of level 1 mod `p`, at every prime `ℓ ≠ p` (`RH.FltInputs.ramanujan_every_level`), the Fermat tree's proof on `J₀(p)`. Each of its nineteen inputs is stated by the Fermat tree at every level: the toric part of `J₀(Lp)` at `p`, Eichler–Shimura and the Weil polynomial on `J₀(N)`, the two width statements at every `M`. Jacquet–Langlands at every level (`RH.JLEveryLevel.jl_every_level`) and the matrix at every level (`RH.FibreCount`) had no bound.
+
+**Proved, no hypothesis.**
+- **`ramanujan_level`**: for every prime `p`, every `L` with `p ∤ L`, every prime `ℓ ≠ p` with `ℓ ∤ L`: the half-step family on the supersingular places of `X₀(L)` mod `p`, counts the transposed `ssHeckeMatrixC p κ L ℓ`, masses `1/placeWidthChar`, satisfies Ramanujan's bound. `ramanujan_level_of` is the proof with the nineteen as hypotheses, `ssHeckeMatrixC_balance_level` the balance at level `L`.
+- **`level_root`**: the step is a root of the one statement at every level. **`trees_level`**: the numerator of the mass divides the spanning trees. **`level_sends_out`**: no bottleneck, with `(√ℓ − 1)²/2`, which sees neither `p` nor `L`.
+
+**What it teaches.** The networks of the Eichler orders, of every level, are instances of the one statement, as the maximal orders were. The level enters the proof only as the level of `J₀`.
+
+**Triviality.** Deligne's bound in weight two through the toric part of `J₀(Lp)`. The proof is that of level 1 with the level changed.
+
+**Not here.** `ℓ ∣ L`, where the step is `U_ℓ` and has no `ℓ + 1` out of every place. The count of places at a given level. One instance written out, such as the 42 places of the Eichler order of level 2 at 167 (`RH.JLEveryLevel.card_places`).
