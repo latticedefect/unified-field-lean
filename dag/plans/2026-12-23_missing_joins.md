@@ -24396,3 +24396,11 @@ The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/CoverMomentum.l
 **Proved.** **`cover_momentum`**: the total momentum round a cover's circle is the universe's, at the corresponding time. `cover_energy`: the energy of its waves is `n` times the universe's. **`hecke_momentum`**, `hecke_energy`, **`prime_momentum`**: summed over the covers of degree `n` the momentum is multiplied by `σ₁(n)`, at a prime by `p + 1`, the value of Hecke's operator on the wave that is the same everywhere. **`cover_closes`**: the momentum constraint, the one of Einstein's equations that is a condition on the whole circle (`RH.ClosedSums.momentum_closes`), holds for a cover exactly when it holds for the universe.
 
 **What it teaches.** What is kept is what every cover sees the same. A Hecke wave comes back from the `p + 1` covers multiplied by `λ_p`; the momentum comes back multiplied by their number. **Not said:** anything on the quantum lattice.
+
+## 1036. `N` bodies side by side have exactly `N − 1` dark places, 2027-01-02
+
+The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/DarkPlaces.lean`, `RH.NightSpace.DarkPlaces`, standard axioms, built.
+
+`RH.ShrinkingPair.Holonomy.dark_count` had at most `N − 1` places where the force of `N` bodies side by side at the speed of light cancels. **`dark_exact`**: if no energy is zero and they do not add up to zero, the orders of the zeros of the force at the dark places add up to exactly `N − 1`. **`dark_fewer`**: if they add up to zero, to at most `N − 2`: one dark place has gone to infinity.
+
+**What it teaches.** It is a balance: `N` poles, `N − 1` zeros, and from far the whole energy over the distance. For the zeros of `ζ`, infinitely many bodies, the dark places are the zeros of `ξ′`, all on the critical line (join 1024).
