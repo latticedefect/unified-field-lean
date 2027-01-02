@@ -17850,3 +17850,4 @@ import Vendor.Whole.Jan02.NightQuantum.PlaceEnergy
 import Vendor.Whole.Jan02.NightSpace.ShadowStretch
 import Vendor.Whole.Jan02.NightSpace.HorizonClock
 import Vendor.Whole.Jan02.NightSpace.CentreBody
+import Vendor.Whole.Jan02.NightLight.PointsAndTrees

@@ -24914,3 +24914,11 @@ The overnight run, second round; it joins `ZeroField` (1024) and `ZeroMirror` (1
 For every `Λ` with `Λ(2c − s) = w Λ(s)`, its zeros taken as bodies: **`pull_odd`**: the pulls on the two sides of the centre are opposite; **`centre_body`**: at the centre there is one body whose mass is the order of the zero; **`sign_is_parity`**: `w = (−1)^m`; `minus_has_body`; **`mirror_iff_sign`**: the zeros have an antilinear mirror that keeps the flow, with `J² = −1`, exactly when `w = 1`; `centre_rest`: with no body there, a body at rest at the centre stays.
 
 **What it teaches.** The sign of the equation, the mass at the centre and the kind of the mirror are three readings of one parity. `RH.DensityFunctional.sign_eq_neg_one_pow_order` is the case of the centre 1. Nothing is said of what the order is for a given function.
+
+## 1093. Flips missing are points, 2027-01-02
+
+The overnight run, second round; it joins `FlipRate` (1065), `ElectronClock` (1050), `GoldenFrobenius` (1038) and the trees at 167. `Vendor/Whole/Jan02/NightLight/PointsAndTrees.lean`, `RH.NightLight.PointsAndTrees`, standard axioms, built.
+
+**`flips_are_points`**: on a network with `p + 1` ways out of each place, a wave whose value is the trace of Frobenius of a curve over the field of `p` elements has for its energy, the flips it misses, the number of points of the curve; `kept`: so it keeps `e^(−#E t)`. `electron_misses_five`: for the value `−2` at 2, five. **`trees_are_points`**: the 90387 trees at 167 are `J · 8217`, where `2J = N₁² + N₂ − 2·2` with the golden curve's numbers of points over the fields of 2 and 4 elements: the classical count of points of its Jacobian, and so the 11.
+
+**What it teaches.** Where a wave has a curve, the flips it misses are a whole number. **What it is not:** it uses the match at 2 only; modularity is not in it, and the Jacobian is not in the tree.
