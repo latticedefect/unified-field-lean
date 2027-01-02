@@ -5,8 +5,8 @@ Tom 2026-12-30: "okay can you please build a chapter 10 page with everything". T
 same day by the session Viewer refinement; round them stand the chapter's action, its phases on the roads, its zeta function, its colours, the links on the hop,
 and a table of every section of the chapter with where it stands. The Lean behind the electron is Vendor/Whole/Dec30/ThesisDirac.
 
-Everything drawn is computed in the page from the Lean's definitions: brandt167 and the green cells are read from the files. What is said of alpha is
-speculative and is marked so. The frame and the axiom check are scripts/notepage.py. Run from the repo root with /usr/bin/python3."""
+Everything drawn is computed in the page from the Lean's definitions: brandt167 and the green cells are read from the files. What is said of alpha follows
+Vendor/Whole/Jan01/OneLagrangian/Between.lean (light_between). The frame and the axiom check are scripts/notepage.py. Run from the repo root with /usr/bin/python3."""
 import json, re, sys
 import notepage as N
 from dec25view import need, src

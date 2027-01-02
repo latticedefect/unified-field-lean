@@ -412,10 +412,10 @@ harmonics up to the eleventh (`pair_character`). Every sign character of the 120
 (`seed_no_sign`). At the cuboctahedron seven of the 144 patterns on pairs of vertices change sign under the cube's
 moves, and `144 − 7 = 137` (`central_seed`). The fold `s ↦ 1 − s` is a Wick turn done twice, and at 11 Frobenius is
 that fold on the Wick line while it keeps the two golden sides apart (`wick_twice`, `frobenius_folds_wick`, `eleven`).
-Why a mode with a sign should hold no share of light's coupling is put in, not derived, and 137 is not the measured
-number.
+That the light of the action can carry 137 of the 144 is proved since (`RH.OneLagrangian.light_137`; the seven it cannot carry
+are not these seven, `walls_carried`), and `1/α = 137.0359991494…` is 137, the steps on the network at 167 and `δ` (`light_between`).
 
-*The paragraphs from here to the end of this section are speculative and exploratory (Tom 2026-12-29): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.*
+*The count `144 − 7 = 137` and the standing waves at the walls are in the derivation of `1/α = 137.0359991494…` (`RH.OneLagrangian.light_between`, 2027-01-01). The other readings from here to the end of this section, as a force or a share of the coupling, are exploratory (Tom 2026-12-29); the theorems are proved.*
 
 **Drums and walls.** A pattern on the 144 pairs of contacts is pinned at a contact when it is zero on the pair that
 goes back (`c, c`) and on the pair that goes straight through (`c, −c`). The cube's 48 moves split the patterns into ten

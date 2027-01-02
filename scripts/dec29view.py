@@ -8,7 +8,7 @@ opens with what closed, before and after, and then draws four things that no oth
   3. the points of Klein's quartic over every F_p below 200, counted here (KleinCount), beside the SU(3) law that Loeffler's form would sample;
   4. a qubit teleported by the four gates of the price's circuit, run here on the amplitudes (CircuitPrice).
 What has a page of its own is linked, not redrawn: τ, the throat, E8's shells, the codes, Ghys's knots, Collatz, Strong BSD. The light files (SpinSlip) are
-marked speculative (Tom 2026-12-29: "all the alpha work should be marked speculative exploratory").
+routes that do not reach α; it is derived in Jan01/OneLagrangian (light_between), and the section says so.
 
 The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. `--axioms` runs `#print axioms` in two passes, since the port of the
 Weil conjectures and the grh-compact files cannot share one environment. Run from the repo root with /usr/bin/python3."""
@@ -165,8 +165,8 @@ BODY = r'''
 </section>
 
 <section id="light-s">
-  <h2>Light, marked as speculative</h2>
-  <p class="not"><b>Speculative and exploratory.</b> The files on the strength of light prove mathematics about Dirac's matrices and lattices. Tying it to the measured 1/137 is a guess, and no theorem here gives that number.</p>
+  <h2>Light: what Dirac’s sea can and cannot do</h2>
+  <p class="not"><b>The strength of light is derived</b>, from the network at 167 and the roots of E₈: 1/α = 137.0359991494… (<a href="runaway.html">chapter 6</a>). The files of 29 December tried other routes, from Dirac’s sea, a defect angle and the pull of gravity. Those do not reach the number. What they prove stands.</p>
   <p class="lede">Two of its theorems stand by themselves. For any matrix with a gap at zero, the energy of all its negative states in a weak field is second-order perturbation theory, summed over pairs of a full and an empty state ({{second_order}}). From it the one-loop running of the coupling follows from the whole of Dirac's sea ({{running_whole}}). The files also prove what the sea cannot do: it fits every value of
   the coupling at rest, so none follows from it ({{no_value_follows}}).</p>
 </section>

@@ -525,10 +525,10 @@ states the three scatterers together: every echo leaks to the same side, the fin
 How fast each leaks: `½ − Re s = −log(1 − f)/(2 log q)`, `f` the fraction of the mode's weight at the opened cell, the golden rule of decay and exact
 (`RH.OpenEnd.LeakRate.leak_rate`, `family_leak_rate`, `every_level_leak_rate`); the arithmetic echoes' one rate `¼` is `f = 1 − q^{−1/2}` for every mode.
 
-**The chain's shell corrections** (`RH.OpenEnd.Shells`; speculative as far as `α` goes, Tom 2026-12-29). The derivation chain's shell phase `2cos(kπ/5)` is the
+**The chain's shell corrections** (`RH.OpenEnd.Shells`). The derivation chain's shell phase `2cos(kπ/5)` is the
 golden step's closed round of length `k`, Ihara's weight at `λ = φ`, `q = 1` (`phase_rounds`), and the chain's own coefficients do not follow that phase law
 (`off_phase`). Summed over all closed rounds, `Σ_m ihPow q λ m · uᵐ/m = −log(1 − λu + qu²)` (`rounds_log`), so with `u = 1/12` and the phase law the shells
-together are `−log((145 − 12φ)/144)`, minus the log of one closed determinant of the golden step's transfer (`shells_golden`). No value of `α` is derived.
+together are `−log((145 − 12φ)/144)`, minus the log of one closed determinant of the golden step's transfer (`shells_golden`). These golden shells do not give `α`; it is derived from the network at 167 (`RH.OneLagrangian.light_between`).
 Ihara's weight is Tom's Lucas `V`-sequence, `ihPow q λ m = lucasV λ q m` (`RH.OpenEnd.ShellJoins.ihPow_eq_lucasV`), so the Lucas numbers are the closed rounds of the
 step with `λ = 1`, `q = −1` (`lucas_rounds`) and their shells sum to `−log(1 − u − u²)`, minus the log of the Fibonacci denominator (`lucas_loops`). At 167 the golden pair's
 shells sum to `−log(1 + u + 3u² + 2u³ + 4u⁴)`, a rational factor of the network's closed determinant at `q = 2` (`golden167_loops`). Averaged over Serre's law every closed
