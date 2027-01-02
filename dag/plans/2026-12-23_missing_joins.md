@@ -23522,3 +23522,22 @@ Tom: "now prove how often pairs form", and "prove you need the energy requreimen
 **Triviality.** The results are Landau's, Zener's, Majorana's and Stückelberg's (1932), Schwinger's (1951) and Nikishov's (1969); the threshold is from 1934. The proof is new here: one integral that goes to zero at one end, and the symmetry `x → −x`, in place of Weber's asymptotics.
 
 **Not here.** The pairs' own field, and the force between the two. The exact rate in the field of a hole, which is not uniform. How often light does it at a nucleus (Bethe and Heitler). Anything about the 428 cells.
+
+## 983. The equation for `α` on the cusp forms of level 167: `δ = (1/240) det(1 − zT₂ + 2z² | S₂(Γ₀(167)))²`, 2027-01-02
+
+Tom: "are there missing joins on alpha", "Write it". `Vendor/Whole/Jan01/CuspDressing/CuspForms.lean`, `RH.CuspDressing`, standard axioms, no `sorry`, checked as one file.
+
+**What was there, not joined.** `deltaRule`, `cuspDet`, `cusp_coupling` (the rule for `δ` on the network `B₂(167)`, light left out); `RH.JL167.bf`, `bf_ev`, `B167_charpoly` (`T₂` on `S₂(Γ₀(167))` has the network's fourteen other eigenvalues, with a basis of eigenforms). No file on `α` named a cusp form.
+
+**Proved.**
+- `formsDet_euler`: `det(1 − zT₂ + 2z²)` on the cusp forms is the product over the eigenforms of `1 − a₂ z + 2z²`.
+- **`ihara_is_forms`**, **`cuspDet_is_forms`**: the network's determinant is `(1 − z)(1 − 2z)` times it, so the network without light is the cusp forms.
+- **`delta_is_forms`**: the formula of the title, at `z = 1/240`.
+- `waves_are_forms`, `steps_on_forms`: the steps are `3/(β − 3) + Σ_f a₂(f)/(β − a₂(f))`.
+- **`alpha_on_forms`**: the whole equation in `T₂`; for `β > 3` it holds exactly at `137.0359991494009…`.
+
+**What it teaches.** Matter's waves in the rule are the cusp forms of weight two and level 167, and light is the one wave that is not a cusp form.
+
+**Triviality.** Jacquet–Langlands at 167 does the work, and it was there. New is its use here.
+
+**Not here.** It proves none of the premises of `alpha_chain`, and does not explain `1/240`. That these are the numerator and the denominator of the zeta function of `X₀(167)` over the field with two elements (Eichler–Shimura) is not stated in Lean.
