@@ -24558,3 +24558,9 @@ The overnight run; chapter 8, §8.1.2 (item 4). `Vendor/Whole/Jan02/NightMatter/
 **`reach`**: the values at `e₇` of the derivations of the octonions are exactly the vectors with no part along `1` and none along `e₇`. The port had `14 − 8 = 6`.
 
 **Corrects** the sentence that the direction of time is "forced (proven, not chosen)": the octonions can turn `e₇` towards every imaginary direction at right angles to it, so they single out none. What can select it is something beside the octonions: on the equal-spin hole it is the hole's own rotation (`RH.NightMatter.ColourActs.spin_is_e7`). **Limit:** the tangent directions, not the statement for the group `G₂`.
+
+## 1052. Why the golden denominator has the factors 5, 19 and 199, 2027-01-02
+
+The overnight run; chapter 6, §6.2. `Vendor/Whole/Jan02/NightMatter/GoldenNorms.lean`, `RH.NightMatter.GoldenNorms`, standard axioms, built.
+
+The port had `137² + 137 − 1 = 18905 = 5·19·199`. **`golden_denominator`**, `at_137`: it is `det(137 − B₂)` on the golden plane, the norm of `137 + φ`. **`primes_of_norm`**: a prime that divides the norm of a golden number without a whole factor is 5 or `±1 mod 5`; so 5, 19, 199 here, and 11, 19, 109, 271 in join 1038, could be no others. `199 = 197 + 2` is a coincidence, and the file says so. No wording on `α` is changed.
