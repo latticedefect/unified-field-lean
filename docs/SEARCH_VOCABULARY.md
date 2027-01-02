@@ -453,8 +453,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @glueball: Glueball mass; strong-coupling expansion
 - plain: the lightest lump of pure force: four links round one square
-- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3` `crystal step` `time along the diagonal` `wave_decay` `action_gap` `phase_gap` `levels_meet` `Laplace on SU(3)` `Haar measure near 1`
-- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits, Jan01/QuarkFirst, Jan01/CrystalStep
+- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3` `crystal step` `time along the diagonal` `wave_decay` `action_gap` `phase_gap` `levels_meet` `Laplace on SU(3)` `Haar measure near 1` `CrystalMorph` `colour morph` `stepOf_eq_tan` `rr_wick` `slow_is_strong_rung` `centre_lift` `clock_shift_bound` `held_pair` `held_step` `end_face_flux` `su2_colours` `modes_x` `flat_y` `face_hessian` `end_hessian` `colour_morph` `Wick half-turn` `held colour lifts the centre`
+- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits, Jan01/QuarkFirst, Jan01/CrystalStep, Jan01/CrystalMorph
 
 ### @instanton: Fractional instantons; self-dual fields; topological charge ½
 - plain: a clog in the flux that will not drain; its price tends to π²

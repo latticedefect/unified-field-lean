@@ -993,3 +993,15 @@ Lean: `Vendor/Whole/Dec31/OneLoop/` (`RH.OneLoop`), joins 712, 716, 726. Link 5 
 **What it teaches.** The twisted box has two scales: a one-loop mass of order `1/l` that closes as the box grows, and a tunnelling exponentially small in
 `β`. A gap on `ℝ⁴` has to come from the second. The open step is the tree's growth inequality for the swaps, `κ(2l) > κ(l)/4`
 (`RH.SwapGrowth.thickness_decides`), where light sits exactly on the line `κ(2l) = κ(l)/4`.
+
+**The crystal along the colour morph** (`Vendor/Whole/Jan01/CrystalMorph`, 2027-01-01, join 932). `RH.CrystalStep`'s smallest
+`SU(3)` crystal with flux, with one colour held as `RH.ColourMorph` holds it. Its steps are half-turns of the Wick ladder: a mode of
+strength `s` moves by `tan` of half the turn of the rung `q = (4 + s)/(4 − s)`, whose sine is `s/4` (`RH.CrystalMorph.stepOf_eq_tan`,
+`rr_wick`); the slow colours of `SU(3)` are the rung `q = 3`, `tan² 15°` (`slow_is_strong_rung`). The held colour lifts the centre at
+first order: on the flux its overlap reaches `1 + √3`, on the vacua of the other two phases at most `√5`, since
+`|φ†Cφ|² + |φ†Sφ|² ≤ |φ|⁴` (`centre_lift`); it has its own mode, exactly `4 − (1 + √3) cos a cos b + 2 sin a sin b`, whose step has
+`f + 1/f = 1 + √3` (`held_pair`, `held_step`). At the end of the morph the `ℤ₃` flux is `SU(2)`'s flux `−1` at half the coupling
+(`end_face_flux`, `end_face_plain`), and the Hessian of that `SU(2)` crystal (`face_hessian`, `end_hessian`) splits into three colours
+(`su2_colours`): `σ_x` and `σ_z` are `GaussChain`'s chain at strength `4/3`, the rung `q = 2`, step `3 − 2√2` (`modes_x`, `modes_z`,
+`su2_step_rung`), and `σ_y` is flat (`flat_y`), because the flux on the four clock–shift faces has Pfaffian `0` mod 2. The path between
+the two ends is numerics (`dag/plans/2027-01-01_crystal_colour_morph.md`): it crosses the Weinberg angle without singling it out.

@@ -22563,3 +22563,40 @@ Tom, 2027-01-01: "there is something deep here worht exploring", "that ratio is 
 **Triviality.** `spd_mul` is `log mn = log m + log n` through `tanh`; `rational_speed` and `golden_speed` are unique factorisation through a bijection; the product is Euler's `ζ(4)/ζ(2)²`; `recoil` is the kinematics of a decay. All classical. New in the tree: the statements, and that they are about one function.
 
 **Not here.** A reason for the masses to be powers of `φ`: `ladder_recoil` holds at every real exponent, so for any two masses. Anything on the zeros of `ζ`. The step from one line to two as a theorem that starts from these speeds.
+
+## 932. The crystal along the colour morph: its steps are Wick half-turns, the held colour lifts the centre, and the `SU(2)` end has a flat colour, 2027-01-01
+
+Tom: "is the weak coupling just coupling to the ghost", "its at the weinberge angle", "its mophed from su2 to su3", "its not centered anymore",
+"Compute it", "prove it all" (`dag/plans/2027-01-01_crystal_morph_lean_todo.md`).
+
+**What was there.** `RH.CrystalStep`: the smallest `SU(3)` crystal with flux, its steps `rr` (`7 − 4√3` slow, `31 − 8√15` fast) from `GaussChain`'s
+chain with strength `sS`, the three centre phases meeting at weak coupling (`levels_meet`) and a gap in each (`phase_gap`, join 864).
+`RH.ColourMorph`: one colour held with strength `κ`, from `SU(3)` to `SU(2)` (join 393). `WickAngle`: a step at `q` turns by `wickAngle q`,
+`sin = (q − 1)/(q + 1)`, the Weinberg angle between the rungs `q = 2` and `q = 3` (`no_integer_rung`).
+
+**Proved** (`Vendor/Whole/Jan01/CrystalMorph/{Ends, SU2End, Hessian}.lean`, `RH.CrystalMorph`, 43 theorems, standard axioms, no `sorry`).
+- **`stepOf_eq_tan`**, `sin_rung`, `stepOf_add_inv`: the step of strength `s`, root of `f + 1/f = 8/s`, is `tan` of half the Wick turn of the rung
+  `q = (4 + s)/(4 − s)`, `sin = s/4`. **`rr_wick`**: `rr = tan²` of it; **`slow_is_strong_rung`**: the slow colours are `q = 3`; `su2_step`: `3 − 2√2`
+  is `q = 2`.
+- **`centre_lift`**: on the flux the held colour's overlap reaches `(1 + √3)|φ|²` (`overlap_flux`); on every vacuum of the other two centre phases
+  it is at most `√5|φ|²` (`overlap_other_phases`, from `clock_shift_bound`: `|φ†Cφ|² + |φ†Sφ|² ≤ |φ|⁴`, and `norm_coef`).
+- **`held_pair`**, **`held_step`**: with the links at the flux the held colour's hopping matrix has the eigenvalues `1 + √3, −2, 1 − √3` (`hop_top`,
+  `hop_mid`, `hop_low`); along the mode of `−2` the cost is exactly `4 − (1 + √3) cos a cos b + 2 sin a sin b`, the chain of strength `4(√3 − 1)`,
+  `f + 1/f = 1 + √3`.
+- **`end_face_flux`**, `end_face_plain`, `zz_plain`: on links `diag(P, 1)` a face with nontrivial centre flux costs `5/2 + (2 + tr P)/2`, a face
+  without `2 − tr P`.
+- **`su2_colours`** (with `lin_eq`, `conj_col`, `frob_W2`, `frob_col`, `quadL_eq`): the `SU(2)` end linearised at `(iσ_z, −iσ_z, iσ_x, −iσ_x)` splits
+  into `Qx + Qy + Qz`. **`modes_x`**, **`modes_z`**: in integer coordinates each is `2(z₂ − u₂)² + ¾(4z² + 4u² − 2·(4/3)zu)` twice. **`flat_y`**:
+  `Qy a b = P(a + b)`, zero on staggered fields. **`face_hessian`**, **`end_hessian`**: along `SU(2)` links near the flux (`curve_unitary`,
+  `der_curve`) the faces' cost over `t²` tends to it; `frob_face`: that cost is Wilson's. **`colour_morph`**: the whole path in one statement.
+
+**Computed, not Lean** (`dag/plans/2027-01-01_crystal_colour_morph.md`): along `ρ = κ/b` the eight slow gluons split `2 + 1 + 2 + 1 + 2`, the classical
+layer jumps between `ρ = 10` and `30`, and the branches cross `sin²θ_W` at couplings nothing singles out (the lowest at `ρ = 0.649` for MS-bar). Ch. 7's
+vacuum factor `1 − δ_W/N₊` is about 80 times too small to carry the strong rung to the Weinberg angle.
+
+**What it teaches.** The ladder's rungs are the two ends of the colour morph: `SU(3)`'s slow gluons step at `q = 3`, `SU(2)`'s at `q = 2`. What the morph
+does between them is hold a colour, which breaks the centre: the flux phase drops below the other two at first order, so the ghost of
+`levels_meet` is lifted by the held colour and not by the dynamics. At the `SU(2)` end a colour comes back flat, because the `ℤ₃` flux lands on an `SU(2)`
+flux with vanishing Pfaffian.
+
+**Not here.** The quantum step of the `SU(2)` end (its Haar and Laplace integrals); a large volume; any placing of the Weinberg angle.
