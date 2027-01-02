@@ -24968,3 +24968,13 @@ With `ones K p` the number of places of degree one over `p` (the charge of join 
 **What it teaches.** Each character sees only a phase of the prime, and the phases add up to the whole or cancel.
 
 **Open.** The primes that split completely counted with the error of a square root, and one in every window `C √x log² x`: short from `ones_galois` and `RH.GasCharge.degree_one_primes`, whose file rests on 21,304 others, over the cap of memory of this run.
+
+## 1099. On the tree of a prime a defect sees only distance, 2027-01-02
+
+The overnight run, second round; §4.6.3, item 95 of the chapter 4 list. `Vendor/Whole/Jan02/NightSpace/TreeDefect.lean`, `RH.NightSpace.TreeDefect`, standard axioms, built.
+
+**What was there.** `RH.TreeTrapping`: when a defect on the tree of `q + 1` neighbours holds a wave that depends only on the distance; that there are no others was cited and not proved.
+
+**Proved**, for every wave with a finite sum of squares: **`held_is_round`**: above `2√q` a held wave falls by one factor with each step from the defect; **`whole_tree`**, `same_as_radial`: there is one exactly for `V > (q − 1)/√q = 2 sinh η`; **`energy`**, `one_level`: at the one level of `bound_state_energy`; **`no_free_wave`**: without a defect none above `2√q`; `line`: for `q = 1` the weakest defect holds. The proof pairs the wave with the tree's exact answer to a push, `YangMills.GoldenTree.greens_function`.
+
+**What it teaches.** On a tree a defect sees only distance. **Not treated:** levels at or below `2√q`, and below `−2√q`. The header of `TreeTrapping.lean` still says "cited"; above `2√q` that is out of date. Classical: Kesten, Cartier.

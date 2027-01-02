@@ -161,7 +161,7 @@ Open [L], by what they need:
 
 93. [done in part: `Substrate.colour_hop`, `imbalance_energy`] Colour hop P_color = ½(J − I) = P₁₁₁ − ½Q₁₁₁: eigenvalue 1 once, −1/2 twice; (1/6)Σ(e_j − e_i)(e_j − e_i)ᵀ = Q₁₁₁; imbalance energy ½Σ(r − g)²; hexagon energies 0, 1, 1, 3, 3, 4.
 94. [L] r_{A₂}(2p) = 6(1 + χ₃(p)) at every prime.
-95. [D] Trapping threshold on the (q + 1)-regular tree: an attractive defect V binds iff V > (q − 1)/√q.
+95. **[done for every wave above `2√q`, 2027-01-02: `RH.NightSpace.TreeDefect.whole_tree`, join 1099]** Trapping threshold on the (q + 1)-regular tree: an attractive defect V binds iff V > (q − 1)/√q.
 96. [done: `SmallClosures.braid_full_twist`, `full_twist_central`, `full_twist_ne_one` (image −I in SL₂(ℤ), `full_twist_to_SL2`), `lcm_429`] Braid: (σ₁σ₂)³ = (σ₁σ₂σ₁)² is central and nontrivial in B₃; lcm(3, 143) = 429.
 97. [done in part: `Phi.i97`, `i97_flip`] Mode gas: Z_p(1/x) − H = Tr[x(xI − B)⁻¹] − H = Σuλ/(1 − uλ) = Tr[B(βI − B)⁻¹] at β = 1/u; the photon pole at u = 1/3; x_q(s) = q^s + q^{1−s} gives u = 1/(q + 1) at s = 1 and 2√q at s = ½.
 98. [L] Ollivier curvature on 3-regular graphs lies in (1/3)ℤ with |κ| ≤ 2/3; Theorem C: the exact values on the 19 edges of B₂(167).
