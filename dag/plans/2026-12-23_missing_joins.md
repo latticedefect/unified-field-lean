@@ -25045,6 +25045,20 @@ It joins join 1105 to OpenAI's qualitative Chebotarev (`OAI.NumberTheory.Extende
 
 **What it teaches.** The one thing about the split primes that OpenAI needed from Chebotarev follows from counting them as the primes are counted. Their `band` field, a lower bound for every Frobenius class, does not follow from this: it is about the other classes.
 
+## 1107. A row of crossed gravitational pulses becomes the same light as the smooth ripple, 2027-01-02
+
+Tom: "can we dig into openai cosmic censorship and penrose", then "Write the join". `Vendor/Whole/Jan02/PulseRow/PulseRow.lean`, `RH.PulseRow`, standard axioms, built.
+
+**What was there.** `RH.PenroseFocusing.waves_focus_as_matter` (25 December, after Penrose 1966): two crossed pulses `w` apart have the power `p² w` in both directions. `RH.ExactRipple.ripples_become_light` (join 728, the example of OpenAI's "Vacuum gravitational collapse III"). Nothing joined them.
+
+**Proved**, no hypothesis. Pulses `±2q`, crossed, stand at `0, w, 2w, …`. **`row_is_cells`**, **`cell_eq_pairs`**: cut each pulse in half and the row is made of Penrose's pairs, one for each gap. **`pair_rate`**: the power of a gap over its length is `q²`, exactly. **`pulses_become_light`**: the wave is a vacuum metric between its pulses, and as `w → 0` it converges uniformly to the metric with both sides `cos(q u)`, which solves Einstein's equations with a stream of light of energy `2q²`; twice the square of the shear of the row tends to `2q²` at every place, uniformly. **`same_light`**: at `q = 1/√2` the limit is that of the smooth ripple. `row_even`: after `2k` gaps the height is `cos(2k·arcsin(q w))`.
+
+**What it teaches.** What the waves lose as curvature they have as shear, and for pulses that is true at every place and not only in the mean. The limit does not see the shape of the ripple, only the mean square of its shear: proved for these two shapes, not for every one.
+
+**Dates.** OpenAI's theorem that censorship fails (31 December) was not in the tree before it was published. What was public here on 25 December: censorship on the Kerr family (`kerr_censorship`, `no_overspin`) and this pair of pulses. Their Penrose inequality for general data (6 October) is earlier than `penrose_kerr`.
+
+**Not here.** Einstein's equation across a pulse as an equation of distributions; what is proved is that the two jumps cancel (`jumps_cancel`). Waves that are not plane, collapse, a singularity.
+
 ## 1110. Hasse's bound, derived from causality, 2027-01-02
 
 `Vendor/Whole/Jan02/NightLight/CurveBody.lean`, `RH.NightLight.CurveBody.hasse_from_causality`, standard axioms, built; a line of `RH.OneTheory.theory` in place of `hasse_is_causal`.
@@ -25052,6 +25066,20 @@ It joins join 1105 to OpenAI's qualitative Chebotarev (`OAI.NumberTheory.Extende
 **Proved**, for every elliptic curve over `𝔽_p`: `|#E(𝔽_p) − (p + 1)| < 2√p`, from three steps of join 1026 put together: no two endomorphisms of a curve are faster than light, because the degree is a positive form (`never_faster`); the degrees of `1` and `−π` are `(#E, 1, p)` (`curve_vector`); and the curve is not light, because `p` is not a square (`curve_body`).
 
 **What it is.** Hasse's own proof, read in the crystal of light: the bound is the speed limit of the degree form. Join 1026's `hasse_iff_causal` was only the identity between the two statements; this is the bound itself, derived. Tom 2027-01-02: "chase it".
+
+## 1111. Gravity's waves are light, in the theory: exact at every spacing, in the limit, and on the quantum circle, 2027-01-02
+
+Tom: "wire it up into our theory". It puts join 1107 into `Physics.lean`, which is one of the four parts of `RH.OneTheory.theory`. New Lean: `Vendor/Whole/Jan02/PulseRow/RowWeight.lean`, `RH.PulseRow`, standard axioms, built.
+
+**What was there and was not in the theory.** `RH.PairWaves.wave_weighs`: a plane wave of any strength is empty space exactly if its ground carries a stream of light of the wave's energy. `RH.RipplesLight.rootII_light` (join 699): the quantum circle follows exactly the Gowdy universes with streams of light. `RH.PulseRow.pulses_become_light`, `same_light` (join 1107).
+
+**Proved**, no hypothesis: **`row_weighs`**: at every small enough spacing, between the pulses, the ground of the row solves Einstein's equations with a stream of light of twice the square of its shear. It is `wave_weighs` for the row (`side_eq`, `stretch_deriv`), so the pair of pulses, the weight of a wave and the limit are one line of argument.
+
+**In `Physics`**, four lines: `wave_weighs`, `waves_become_light`, `same_light` under gravity; `limit_with_light` under quantum gravity.
+
+**What it teaches.** That a wave of gravity acts on space as light is exact and needs no limit; the limit only makes the light steady. The energy that two bodies lose to their wave (`RH.PairWaves.given_sky`) is counted by the same weight.
+
+**Not here.** That the light the quantum circle follows is the energy of its own ripples; that every fast wave becomes light.
 
 ## 1112. Dirac's belt: one full turn cannot be undone and two can, and it is one parity with five signs of the tree, 2027-01-02
 
@@ -25082,6 +25110,37 @@ Tom, 2027-01-02: "chase all the possible ways we really are just seeing wave int
 **Triviality check.** Most lines are the square of a sum written out, with a theorem of the tree for the size of the step. `only_four` is classical (1898); no Lean proof of it was found in the tree or in Mathlib.
 
 **Not here.** A physics on the fourth rung: its units do not associate, so they are not links of a gauge field. A gap for the 4D lattice from this: one plaquette has no floor. One dynamics for the four rungs. That nature's steps multiply is put in.
+
+## 1120. The derived `α` is the chance that a kicked electron gives off a photon, 2027-01-02
+
+Tom: "what does this tell us about alpha and alpha is similar squred probability of electron emitting or capturing a photon"; "Write that join"; "Write the α join". `Vendor/Whole/Jan02/AlphaEmission/{Mode, Box, Emission}.lean`, `RH.AlphaEmission`, standard axioms, no `sorry`, built through the queue; `kicked_light` in `Physics`.
+
+**What was there.** The `α` of the cell, with Maxwell's equation with `4πα` from the action (`RH.OneLagrangian.light_between`, join 905). The photons of a kicked electron, by Poisson's law with the mean `(2α/π)(η coth η − 1)` for each e-fold, with the size of `α` put in, and with the mean of each mode put in (`RH.SpinSlip.given_eq`, `kick_law`). Not there, searched by the mathematics: a theorem that has both.
+
+**Used by name.** `light_between`, `CellHoldsOne`, `field`, `Maxwell.e`, `many_modes`, `photon_law`, `emit_absorb`, `glow_driven`, `kick_sideways`, `kick_cont`, `given`, `given_eq`, `bend`, `RH.PairWaves.polar`, `sky_mono`, `bell_step`; Mathlib's sum over a fine lattice.
+
+**One wave** (`Mode.lean`).
+- **`mode_maxwell`**: a standing wave across `k` obeys Maxwell's equation with `4πα` exactly if its height obeys `a″ + |k|² a = 4πα J`.
+- **`energy_taken`**: from rest it takes the energy `ω |∫ j|²`, `j = √(2πα/ω) J e^(iωt)`; so the mean number of photons is the energy over `ω`, which `PhotonCount.lean` had put in.
+- `one_photon`: adding one photon to `n` has the weight `α (2πJ²/ω)(n + 1)`, taking one `α (2πJ²/ω) n`.
+
+**The box** (`Box.lean`).
+- `waves_finite`, `mem_waves`: the waves of a box of side `2πn` with `a ≤ |k| ≤ b`.
+- **`sky_axis`**: an even function of the cosine with one axis adds up over the sky to `2π` times its integral.
+- **`box_sum`**: the shares of the waves add to `given α η · log(b/a)` as the box grows.
+
+**The join** (`Emission.lean`).
+- `wave_photons`: for one wave, from Maxwell's equation to Poisson's law.
+- **`emission`**: all waves of the box, both directions across, after a long time, the charge let go of ever more slowly, in an ever larger box: the chance of `N` photons tends to Poisson's with the mean `given α η · log(b/a)`.
+- **`alpha_emission`**: with the `α` of the cell, one strength at which the cell holds one unit, Maxwell's equation with `4πα`, and this chance. `alpha_read`: `α = π g / (2(η coth η − 1))` from the count `g`.
+
+**What it teaches.** `√α` is the amplitude for one photon, the same for giving off and for taking in, and the `α` that closes the cell is that `α`. The cells of `kick_law`, which could be any, are the waves of light.
+
+**Put in.** That each wave is quantised as an oscillator; that the standing waves `cos k·x + sin k·x` make up the light of the box; real time, by signs; the slow letting go `e^(−δt)`; no recoil, so soft light only; and what `light_between` puts in for `α`.
+
+**Not here.** Light that is hard, the recoil, the electron's own wave. A derivation of the cell's equation from this emission: the join says the two strengths are one, not why the cell holds one unit.
+
+**Triviality.** The mean is Bloch and Nordsieck's (1937) and is in the books. New in the tree is that the count is made from Maxwell's equation with the derived `α`.
 
 ## 1122. A body with a symmetry is the belt doubled over its own turns: the triangle's 6, the racket's 8, the 24 Hurwitz units and the 120 icosians are four values of one theorem, 2027-01-02
 

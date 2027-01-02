@@ -31,6 +31,9 @@ import Vendor.Whole.Jan01.StringStitch.RingLight
 import Vendor.Whole.Jan01.StringStitch.StringRipples
 import Vendor.Whole.Jan01.OneThread.Action
 import Vendor.Whole.Jan01.MatterFalls.FreeFall
+import Vendor.Whole.Jan02.PulseRow.RowWeight
+import Vendor.Whole.Jan02.AlphaEmission.Emission
+import Vendor.Whole.Dec31.RipplesLight.RootIILight
 import Vendor.Whole.Jan01.WeakMasses.Masses
 
 /-!
@@ -126,6 +129,8 @@ structure Physics : Prop where
   ways_share : type_of% @OneLagrangian.ways_share
   /-- So there is one strength, `1/α = 137.0359991494…`, and with it the action gives Maxwell's equation with `4πα`. The equation is `1/α = 137 + (the steps on the network at 167) + δ`, and `δ` is a hop among the 240 roots of `E₈` times one step of matter's filled sea. What is put in about light and matter stands in the statement of `OneLagrangian.alpha_chain`. The number is between the measured values of 2018 and 2022; which is right is for the measurements. -/
   light_between : type_of% @OneLagrangian.light_between
+  /-- And that strength is the chance of giving off light: an electron that is kicked to the rapidity `η` gives off photons by Poisson's law, in the mean `(2α/π)(η coth η − 1)` for each e-fold of frequency, when every wave of light in a box is pushed as Maxwell's equation with `4πα` has it, and the box grows. Put in: that each wave is quantised as an oscillator, that the charge is let go of slowly, and that the light is soft, so that the electron does not recoil. -/
+  kicked_light : type_of% @AlphaEmission.alpha_emission
   /-- With `δ` by the eight digits that the thesis solves from its table of corners the same equation gives `137.035999083999997850…`, on the value of 2018. The two part at the third digit of `δ`. -/
   alpha_of_waves : type_of% @OneLagrangian.alpha_of_waves
   /-- On the lattice `E₈` a charge that is whole for all that has no colour comes in thirds, by the colour. -/
@@ -147,6 +152,12 @@ structure Physics : Prop where
   kepler : type_of% @ShrinkingPair.kepler_third
   /-- Matter falls freely because Einstein's equation holds: in a stream without pressure that is its source, each grain's path is a geodesic, exactly and in any dimension. The law of motion is not put in beside the law of gravity. For a smooth stream, and not for a single body. -/
   matter_falls : type_of% @MatterFalls.grain_geodesic
+  /-- Gravity's own waves weigh as light does: a plane wave of any strength is empty space exactly if its ground, the wave taken away, solves Einstein's equations with a stream of light of the wave's energy. At every instant, with no mean and no small number. -/
+  wave_weighs : type_of% @PairWaves.wave_weighs
+  /-- And waves become light: pulses of gravity, crossed one after the other and closer and closer, are empty space between the pulses at every step, and in the limit a space with a stream of light in it, of twice the square of their shear at every place. -/
+  waves_become_light : type_of% @PulseRow.pulses_become_light
+  /-- A smooth ripple becomes the same light as the pulses. Both are plane waves; that every fast wave does so is not proved here. -/
+  same_light : type_of% @PulseRow.same_light
   /-- A universe that is the same everywhere, with radiation in it and a size that never stands still for a while, solves Einstein's equations exactly if its size obeys one equation of the first order: Friedmann's. -/
   universe_grows : type_of% @Friedmann.einstein_iff_turning
   /-- Only in four dimensions can empty space carry a wave while every law that is a form, turns with the frame and reads the curvature has one empty space among those of constant curvature. -/
@@ -198,6 +209,8 @@ structure Physics : Prop where
   one_point : type_of% Root.RootI
   /-- On a circle of points, as `ħ → 0`: the quantum lattice follows every vacuum universe of Gowdy in the table, and only these: all of Einstein's equations. -/
   limit : EinsteinLimit.RootIIVacuum
+  /-- With no condition on the momentum, what states of bounded energy follow are exactly the universes of Gowdy with streams of light round the circle. That this light is the energy of the lattice's own ripples is not proved. -/
+  limit_with_light : type_of% @RipplesLight.rootII_light
   /-- The same through the walls of the table. -/
   limit_across : UnfoldedOnly.RootIIVacuumUnfolded
   /-- And for universes that lie along a wall, the field equations of the two waves. -/
@@ -287,6 +300,7 @@ theorem physics : Physics where
   out_or_inside := @OneLagrangian.out_or_inside
   ways_share := @OneLagrangian.ways_share
   light_between := @OneLagrangian.light_between
+  kicked_light := @AlphaEmission.alpha_emission
   alpha_of_waves := @OneLagrangian.alpha_of_waves
   charge_in_thirds := @FourColours.charge_forced
   charges_cancel := @ThesisCh8.charges_cancel
@@ -295,6 +309,9 @@ theorem physics : Physics where
   newton := @ShrinkingPair.einstein_gives_the_pull
   kepler := @ShrinkingPair.kepler_third
   matter_falls := @MatterFalls.grain_geodesic
+  wave_weighs := @PairWaves.wave_weighs
+  waves_become_light := @PulseRow.pulses_become_light
+  same_light := @PulseRow.same_light
   universe_grows := @Friedmann.einstein_iff_turning
   four := @TorsionForms.only_four_lorentz
   no_torsion := @TorsionForms.cartan_empty
@@ -319,6 +336,7 @@ theorem physics : Physics where
   eta_over_s := @HorizonFluid.eta_over_s
   one_point := Root.RootI
   limit := EinsteinLimit.rootIIVacuum
+  limit_with_light := @RipplesLight.rootII_light
   limit_across := UnfoldedOnly.rootIIVacuumUnfolded
   limit_along := OnTheWall.rootIIAllWalls
   light_is_left := @StringStitch.light_is_left
