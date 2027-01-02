@@ -24888,3 +24888,13 @@ The overnight run, second round; chapter 11 joined to the rest of the tree. `Ven
 Widens `RH.ThesisCh11.position_not_commute`, which has one function at 167. **`commutes_iff`**: a function of the place commutes with a step exactly if it is the same at the two ends of every way. **`only_constant_every_level`**: on the supersingular curves of every prime `p`, with the step at every prime `ℓ ≠ p`, only a function that is the same at every curve does. No hypothesis on the network: that it is in one piece comes from Ramanujan's bound at every level.
 
 **What it teaches.** What can be known together with the energy tells nothing about where one is, because the network is in one piece. **What it is not:** a bound of the kind `Δx Δp`.
+
+## 1090. The golden shadow is a stretch along one axis, 2027-01-02
+
+The overnight run, second round; §4.3.3c, items 67 and 129 of the chapter 4 list. `Vendor/Whole/Jan02/NightSpace/ShadowStretch.lean`, `RH.NightSpace.ShadowStretch`, standard axioms, built.
+
+**Proved**, for the chapter's 4 by 8 golden matrix with space in the first three coordinates: **`golden_stretch`**: it stretches by `φ²` along `(1, 1, 1)` and by `√2` across it, and nothing else. **`crystal_shadow`**, **`contact_shell`**, **`six_and_six`**: for a place `x` of the crystal the shadow is `2|x|² + 4φ (height x)²`, so six of the twelve contacts are on the shell 4, having no height (`RH.ColourStack.height`), and six on the shell `4φ²`. `shadow_latitude`: it is `|v|²(2 + 3φ cos²θ)` in the latitude of join 1067. **`only_cuboctahedron`**: in the chapter's family `(1, ±t, 0)`, `t ≥ 0`, only `t = 1` has vertices on both shells, at any size (`ratio_iff`).
+
+**Correction of §4.3.3c, two parts** (the second raised by the session that started this run; the chapter's text is not edited). (1) The icosahedron's values are `3φ²` and `7φ²`, not `7 + 8φ` and `11 + 16φ`, which belong to `t = φ²` (`chapter_numbers`). (2) `4 < 3φ² < 4φ² < 7φ²` (`icosahedron_place`): six vertices between the shells and six beyond, so "beyond Shell 2" in the table and "sends all 12 into one sector" do not stand on that side. At the cuboctahedron's radius all twelve are between, at its edge six just inside the inner shell and six between (`icosahedron_same_radius`, `icosahedron_same_edge`).
+
+**What it teaches.** The fold has one preferred axis in space, that of the layers, and the sign pattern of the chapter is the height. **Not said:** that the axis is time, or that this matrix is the fold of `RH.ThesisCh4.FoldShells`.

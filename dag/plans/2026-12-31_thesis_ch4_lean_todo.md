@@ -121,9 +121,9 @@ Open [L], by what they need:
 62. [done: `FrameworkJoins2.t15_eq_t3_mul_t5 … t3_sq_eq_t9_plus_three`, `golden_composites`] T_{2^a3^b5^c} = T_{2^a}T_{3^b}T_{5^c} from T_pT_{p^r} = T_{p^{r+1}} + pT_{p^{r−1}}.
 63. [D] Euler–phase energy balance (dissipation of ∫½|v|² + F); Maxwell stress identity ∇^μT^EM_{μν} = F_{νρ}∇_μ(ZF^{μρ}) − ¼F²∇_νZ; Killing currents ∇_μ(T^{μν}k_ν) = 0.
 64. [done: `Phi.i64`] Perfect square: B² = 4AC for −½X², X = □σ + λ(∇σ)²; the auxiliary field f = −X.
-65. [L] The five-shell map [I | φI]: populations 24, 24, 144, 24, 24; the central 144 are the roots with equal parallel and perpendicular norms. [tree: `ElserSloaneShells`, `nb6_is_144`]
+65. **[the counts: done, `RH.ThesisCh12.Moments.radius_classes`]** The five-shell map [I | φI]: populations 24, 24, 144, 24, 24; the central 144 are the roots with equal parallel and perpendicular norms. [tree: `ElserSloaneShells`, `nb6_is_144`]
 66. [done: `SmallItems.face_gram` (𝒞ᵀ𝒞 = I + J), `miller_frame` (Σp_ip_iᵀ = P⊥, Σn_in_iᵀ = 3P⊥)] Miller normals: the A₂ hexagon; the channel map 𝒞ᵀ𝒞 = I + eeᵀ, an isometry on the transverse plane; Σp_ip_iᵀ = P⊥, Σn_in_iᵀ = 3P⊥.
-67. [L] The cuboctahedron's 12 roots go 6 to each shell under R; the octahedron to 2 + φ, the icosahedron to 7 + 8φ and 11 + 16φ.
+67. **[done and corrected 2027-01-02: the icosahedron is at `3φ²` and `7φ²`, `RH.NightSpace.ShadowStretch`, join 1090]** The cuboctahedron's 12 roots go 6 to each shell under R; the octahedron to 2 + φ, the icosahedron to 7 + 8φ and 11 + 16φ.
 68. [done: `Cascade.three_four_five`, over all integer triples, not only primitive ones] (3, 4, 5) is the unique primitive triple with area-doubled = perimeter.
 69. [done: `Cascade.inert_primes`] {2, 3, 5} = first inert, second inert, ramified in ℚ(√5); the first four inert primes 2, 3, 7, 13.
 
@@ -200,7 +200,7 @@ Each item: the identity, where the chapter has it, and what it is used for there
 126. [done: `Phi.i126`] cot(θ/2) = 2 cos(π/n) gives Beraha odds 4cos²(π/n): n = 12 at the magic angle (odds 2 + √3), n = 5 at the golden direction (odds φ²). §4.5.2d.
 127. [done: `SmallClosures.binary_entropy_split`, `entropy_111`, `entropy_golden`] The dephased entropies in closed form: S_[111] = ½ log 6 − (1/(2√3)) log(2 + √3), S_golden = ½ log 5 − (1/√5) log φ. §4.5.2d.
 128. [done: `Phi.i128`] The jitterbug contact switch at t² + t − 1 = 0, t = 1/φ [done: `contact_switch`]; the twist cos²θ(φ) = cos²θ(1/φ) = (7 + 3√5)/16 [done at φ: `twist_at_phi`]; cos²θ₀(1/φ) = 5/8. §4.3.2.
-129. [L] The icosahedron's projected norms 7 + 8φ and 11 + 16φ; the octahedron's 2 + φ. §4.3.3c: the cuboctahedron alone touches both shells.
+129. **[done and corrected 2027-01-02: `3φ²` and `7φ²`, `only_cuboctahedron`, join 1090]** The icosahedron's projected norms 7 + 8φ and 11 + 16φ; the octahedron's 2 + φ. §4.3.3c: the cuboctahedron alone touches both shells.
 130. [done: with 61, `H4Items.rung_operator` (inner shell to outer: physical ×φ, internal ×ψ)] M_φ = φP∥ + ψP⊥: M_φ² = M_φ + I and charpoly(−M_φ) = (x² + x − 1)⁴; it maps the inner shell onto the outer. §4.5.2c, the icosian rung operator (needs R in Lean).
 131. [tree: `Dec30/TwinLink/CoxeterThirty`, `Nov01/E8Arithmetic.goldE8_eq_vendored`] M = C⁶ + C⁻⁶ on E₈ has eigenvalues 2cos(2π/5) = 1/φ and 2cos(4π/5) = −φ. §4.1.4c.
 132. [done: `Cascade.folded_coxeter` against Mathlib's `cyclotomic 30`] The folded Coxeter factors q₊ = x⁴ − φ⁻¹(x³ + x² + x) + 1, q₋ = x⁴ + φ(x³ + x² + x) + 1 with q₊q₋ = Φ₃₀. §4.1.9.
