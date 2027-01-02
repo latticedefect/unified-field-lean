@@ -13,6 +13,7 @@ import Vendor.Whole.Jan01.PlaneSeven.ResidueFrobenius
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusPass
 import Vendor.Whole.Jan01.PlaneSeven.Electron197
 import Vendor.Whole.Jan01.PlaneSeven.Frobenius197
+import Vendor.Whole.Jan01.PlaneSeven.Cell197
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -213,3 +214,16 @@ import Vendor.Whole.Jan01.PlaneSeven.Frobenius197
 #print axioms RH.PlaneSeven.frobenius197_sq
 #print axioms RH.PlaneSeven.frobenius197_relations
 #print axioms RH.PlaneSeven.electron_level_frobenius
+#print axioms RH.PlaneSeven.j_of_factor_1728
+#print axioms RH.PlaneSeven.j_of_factor_8000
+#print axioms RH.PlaneSeven.nrd_emb9
+#print axioms RH.PlaneSeven.unique_frob197
+#print axioms RH.PlaneSeven.not_double197
+#print axioms RH.PlaneSeven.double_of_kills197
+#print axioms RH.PlaneSeven.sqrt_card_ker197
+#print axioms RH.PlaneSeven.schCurve_j
+#print axioms RH.PlaneSeven.cell197_j
+#print axioms RH.PlaneSeven.cm8_is_cell197
+#print axioms RH.PlaneSeven.frob8_mem
+#print axioms RH.PlaneSeven.frobenius197_is_pi
+#print axioms RH.PlaneSeven.cm8_cell_and_frobenius

@@ -21,8 +21,8 @@ Tom, 2027-01-01: "Build it at 197".
 * **`electron_level_frobenius`**: the curve's relations and the cell's half-turn together: the Frobenius at 197 satisfies the relations of `π`, and `π/√197` is `crossM`, which makes
   the electron's pass.
 
-**What is not here.** That the endomorphism ring of this curve is `O197` (Deuring's correspondence for this cell): the relations show that `α` and `π` generate a copy of the order
-`ℤ⟨i, j⟩`, of index 8 in `O197`, but the map is not built.
+**Next** (`Cell197.lean`): the endomorphism ring of this curve is `O197` (`cm8_is_cell197`), and the Frobenius goes to `±π`
+(`frobenius197_is_pi`).
 -/
 
 set_option autoImplicit false

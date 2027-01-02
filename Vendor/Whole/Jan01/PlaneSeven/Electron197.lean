@@ -21,8 +21,8 @@ At 197, the electron's level of the tower 167, 197, 263, 349 (`RH.Pauli.depth_is
 * **`the_pass_at_197`**: the statements together.
 
 **What is not here.** `Frobenius197.lean` has the curve: on `y² = x³ + 4x² + 2x` in characteristic 197 the Frobenius anticommutes with `√−2` and squares to `−197`, the relations of
-`j` and `i` here. That the curve's endomorphism ring is this lattice (Deuring's correspondence for this cell) is not proved: it would need `j = 8000` for the curve `RH.RootTriangle.deuring`
-gives. The exponent of the pass, 12, is not 197.
+`j` and `i` here. That the curve's endomorphism ring is this lattice is `Cell197.cm8_is_cell197`, and its Frobenius is `±π` there
+(`frobenius197_is_pi`). The exponent of the pass, 12, is not 197.
 -/
 
 set_option autoImplicit false
