@@ -24680,3 +24680,11 @@ The overnight run; chapter 5, §5.5.4, and line 5 of the physical picture ("the 
 **What it teaches.** Mass on the network is a rate: how many of its flips a wave misses.
 
 **Beside** `RH.FrobeniusAxes.energy_is_flips` and `flipRate_eq_temp`: there a flip is a change of sign of a phase and the energy counts those that happen; here a flip is a step of the network and the energy counts those that do not. **Limit:** for `λ < 0` the identity holds but is no longer a count.
+
+## 1066. The fermions of a network are its prime walks, 2027-01-02
+
+The overnight run; chapter 10, §10.1.1b, which the port had marked as not built. `Vendor/Whole/Jan02/NightLight/FullPlaces.lean`, `RH.NightLight.FullPlaces`, standard axioms, built.
+
+**`full_places`**: over any commutative ring, the sum over the sets `S` of full places, `Σ_S (−z)^#S det B[S, S]`, is `det(1 − zB)`; `exchange`: the amplitude of `S` is the sum over the exchanges of its particles with their signs, so no two are in one place. **`full_is_primes`**, **`network_fermions`**: with join 1054, for non-negative whole `B` and `‖z‖‖B‖ < 1` it is `∏_d (1 − z^d)^(primes of length d)`; at 167 for `‖z‖ < ⅓`.
+
+**What it teaches.** One side is a sum over sets of full places and has no walks in it; the other is a product over prime walks and has no sets. Each prime walk is one fermion, a factor `1 − z^d`, as each prime is in `1/ζ`.
