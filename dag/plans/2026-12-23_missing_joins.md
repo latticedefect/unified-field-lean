@@ -24414,3 +24414,17 @@ The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/HopCurrent.lean
 **Proved.** **`hop_current`**: on the face-centred lattice closed on itself, in any real potential, `|ψ(x)|²` changes at each place by what flows in less what flows out over the twelve links, `Im(ψ̄(x)ψ(x + v))/(8ma²)` on each. **`hop_balanced`**: so its rate of change sums to zero on every joined piece; that the total is kept follows.
 
 **What it teaches.** The conserved quantity of quantum mechanics is on the same law as the others, and it is a law at each place.
+
+## 1038. The step that does not turn back is the Frobenius of the golden curve, 2027-01-02
+
+The overnight run, on "frobenius summing and multiplying"; the golden abelian surface of chapter 5. `Vendor/Whole/Jan02/NightMatter/GoldenFrobenius.lean`, `RH.NightMatter.GoldenFrobenius`, standard axioms (or fewer), built.
+
+**What was there.** On the golden plane of the network at 167 every Hecke operator is a number of `ℤ[φ]` (`RH.ThesisCh5.GoldenSurface`), and that number is only the sum `α + β` of a Frobenius pair. The walk that remembers where it came from (`RH.OpenEnd.transfer`). The golden curve `y² + (x³ + x + 1)y = x⁵ − x² − x − 1` (`RH.GoldenTwists`), with no count of its points in this build. The polynomial `X⁴ + X³ + 3X² + 2X + 4` was a Sage output.
+
+**Proved.** **`frobenius_norm`**: for every `z ∈ ℤ[φ]`, `det(1 − u · transfer q z) = N(1 + qu² − uz)`. **`carries`**: this is a part of the walk on the network itself, on two copies of the golden plane. **`count_is_norm`**: the classical number of points of the Jacobian, `(N₁² + N₂)/2 − q`, is `N(q + 1 − z)`. **`curve_at_two`**, **`curve_at_three`**: the curve has 4, 10 and 5, 19 points, and these go with `T₂ = −φ` and `T₃ = φ − 1`. **`only_the_step`**: a whole matrix that commutes with the step at 2 is exactly one number of `ℤ[φ]` on the plane, with no condition on Frobenius.
+
+**What it teaches.** What the network lacks beside the curve is not data: the sum is the operator, and the product is the rule not to go straight back.
+
+**Numbers, with their reason.** `11, 19, 49, 109, 144, 271` at `2, 3, 5, 7, 11, 13` are one theorem. The 144 at 11 is the norm of 12, since `T₁₁` is zero on the plane; nothing joins it to `144 − 7`. **Not here:** the Jacobian as a group, and that the curve belongs to the newform at every prime.
+
+**Near-duplicates noted:** `RH.OneRule.golden_commutant` (weaker hypothesis) and `RH.ThesisCh5.GoldenSurface.golden_commutant` (stronger conclusion); `only_the_step` has both.
