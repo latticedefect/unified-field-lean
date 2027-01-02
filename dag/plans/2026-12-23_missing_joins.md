@@ -24716,3 +24716,11 @@ The overnight run; item D 17 of the derivation chain's list. `Vendor/Whole/Jan02
 `RH.PlaneJoins.origin_shells` had the cuboctahedra of sizes 0 to 3 by enumeration. **`count`**: the one of size `n` has `(10n³ + 15n² + 11n + 3)/3` places, for every `n`; **`shell`**: layer `k ≥ 1` has `10k² + 2`. `shell_never`: no layer has 89 places, the chain's fourth number; it is 92.
 
 **What it teaches.** In a skew frame the parity condition goes away, and the cuboctahedron is the ball for steps to the twelve neighbours. Classical (Mackay, 1962). `inCuboct` is restated word for word, as the file that has it is too large to import.
+
+## 1070. The balls of the crystal hold 135, 141, 177 places, never 137 or 144, 2027-01-02
+
+The overnight run; items D 17 and §§3.1.4, 3.2.4 of the derivation chain's list. `Vendor/Whole/Jan02/NightSpace/CrystalBalls.lean`, `RH.NightSpace.CrystalBalls`, standard axioms, built.
+
+**`first_balls`**: the balls about a place hold 1, 13, 19, 43, 55, 79, 87, 135, 141, 177 places, the sums of the tree's shells (`balls_from_shells`, from `RH.ThesisCh9.fccShell`). **`never`**: so none has 137, 144 or 147. `inside_three`: within three steps to a neighbour there are 141, and 36 more at three steps.
+
+**Corrects** the chain's reading of 137 and 144 as such counts ("137 inside, 7 at the edge"). It says nothing against the derivation of `α`, which does not use the count of a ball. **What it teaches.** Growth by steps (join before) and growth by distance agree at 1, 13 and 55 and part at the third layer. Balls about a hole of the crystal are not counted.
