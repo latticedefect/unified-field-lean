@@ -50,7 +50,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 **D. The crystal's own counts (§1–§4, §17.3.5, §18.2).**
 16. By `decide` on `RH.ColourStack.steps`: the 4 + 4 + 4 split over the coordinate planes; `12 = 1 + 4 + 7` for two adjacent sites (they share 4); the
     six layer steps are three `±` pairs; no FCC shell has 35 points.
-17. The Mackay shells `10k² + 2`, cumulative `1, 13, 55, 147`, for every k (generalising `RH.PlaneJoins.origin_shells`); and no FCC ball about a site
+17. **[done 2027-01-02: `RH.NightSpace.CrystalGrowth.shell` for every `k`, join 1069; no ball of 137 or 144, `RH.NightSpace.CrystalBalls.never`, the next join]** The Mackay shells `10k² + 2`, cumulative `1, 13, 55, 147`, for every k (generalising `RH.PlaneJoins.origin_shells`); and no FCC ball about a site
     holds 137 or 144 points (from `RH.ThesisCh9.fcc_shells`), which settles "137 interior plus 7".
 18. Three dimensions: in the layered family `A_d` with `d(d+1)` contacts only `d = 3` closes; `Nat.fib k = k² ↔ k ∈ {0, 1, 12}` from `fib_isSquare_iff`;
     `SpherePacking.kissingNumber 3 = 12` as a named statement (Schütte–van der Waerden).

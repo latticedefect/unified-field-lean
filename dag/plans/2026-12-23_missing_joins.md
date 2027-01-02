@@ -24708,3 +24708,11 @@ The overnight run on the inversion; item A 6 of the derivation chain's list (§3
 **Proved.** **`moves_nothing_iff`**: a spin matrix moves no event of space-time exactly when it is `1` or `−1`. **`braid_moves_nothing_iff`**: so the braids that move nothing are those of the centre, the powers of the full twist. **`full_twist_sign`**: `k` full twists move no event and multiply a spinor by `(−1)^k`. `same_twist`: it is chapter 4's `Δ²`.
 
 **What it teaches.** Space forgets exactly the full twists of a braid, and the spinor keeps one bit of them, odd or even. **Not claimed:** anything on belts, tethers or `π₁`; the group is that of the sky, with its boosts.
+
+## 1069. The crystal's layers, for every size, 2027-01-02
+
+The overnight run; item D 17 of the derivation chain's list. `Vendor/Whole/Jan02/NightSpace/CrystalGrowth.lean`, `RH.NightSpace.CrystalGrowth`, standard axioms, built.
+
+`RH.PlaneJoins.origin_shells` had the cuboctahedra of sizes 0 to 3 by enumeration. **`count`**: the one of size `n` has `(10n³ + 15n² + 11n + 3)/3` places, for every `n`; **`shell`**: layer `k ≥ 1` has `10k² + 2`. `shell_never`: no layer has 89 places, the chain's fourth number; it is 92.
+
+**What it teaches.** In a skew frame the parity condition goes away, and the cuboctahedron is the ball for steps to the twelve neighbours. Classical (Mackay, 1962). `inCuboct` is restated word for word, as the file that has it is too large to import.
