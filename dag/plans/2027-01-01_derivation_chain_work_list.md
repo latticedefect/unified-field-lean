@@ -44,7 +44,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
     zero. On `RH.OpenaiLawBridge` (`reflectConfig`, `wilsonExpectation`), `RH.ThesisCh8.Sept.Oh_facts`.
 13. The Y-junction at 120° (Fermat–Torricelli), beside `RH.ColourStack.pair_energy`, `confinement`; `sin θ + sin(θ+2π/3) + sin(θ+4π/3) = 0` and the
     chain's cross-colour sum in §16.2 is identically zero (its coupling does nothing), on `RH.Stacking.om_cube`.
-14. Jarlskog: a CP-odd invariant vanishes for two families and not for three, beside `RH.TurnCost.loop_product`.
+14. **[done 2027-01-02: `RH.NightMatter.Jarlskog.two_none`, `three_do`, `commutator_det`, join 1029]** Jarlskog: a CP-odd invariant vanishes for two families and not for three, beside `RH.TurnCost.loop_product`.
 15. Asymptotic freedom `0 < 33 − 2n ↔ n ≤ 16` (the chain's 49.5 is wrong), beside `RH.ThesisCh8.Sept.betaZero`.
 
 **D. The crystal's own counts (§1–§4, §17.3.5, §18.2).**

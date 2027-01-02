@@ -24320,3 +24320,15 @@ The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/WholeNumbers.le
 **What it teaches.** The place at infinity of the arithmetic is the value of a gravitational field, and the product formula says that the primes pay for it.
 
 **Classical, and said so.** The product formula for the resultant, and `Φ_N(1) = p` or `1`. New is that the archimedean side is an exact field of bodies. **Not said:** that bodies in nature stand at algebraic numbers.
+
+## 1029. Two families have no hand, three do: Jarlskog's invariant on the three colour waves, 2027-01-02
+
+The overnight run; item C 14 of the derivation chain's list. `Vendor/Whole/Jan02/NightMatter/Jarlskog.lean`, `RH.NightMatter.Jarlskog`, standard axioms, built.
+
+**What was there.** Light that turns through three colours (`RH.TurnCost.turn`, `restE`), the phase of one round as the product of the three differences of level (`loop_product`), and the three waves (`RH.TurnHand.waves`). Kobayashi and Maskawa's theorem and Jarlskog's number were in neither the tree nor Mathlib.
+
+**Proved.** `hand V = Im(V_ai V_bj V̄_aj V̄_bi)`. **`hand_phases`**: no choice of phases of the rows and columns changes it. **`two_none`**: zero for every unitary `2 × 2` matrix. **`three_do`**: `1/(6√3)` for the tree's three waves, which are what every turn keeps (`mix_turns`). **`commutator_det`**: Jarlskog's determinant, `det[D, turn μ] = 2i · hand · ∏(dᵢ − dⱼ) ∏(Eᵢ − Eⱼ)`. **`no_hand_iff`**: zero exactly when two of the `d` or two of the `E` agree.
+
+**What it teaches.** A hand that no choice of phases removes needs three families, and here it is the phase with which light comes back after red, green and blue, the same that gives the pair its mass.
+
+**Whose it is.** The theorem is Kobayashi and Maskawa's, the number and the determinant Jarlskog's. **Not said:** anything of the measured mixing matrix; the thesis's `3.19 × 10⁻⁵` is a fit.
