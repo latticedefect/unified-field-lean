@@ -24332,3 +24332,15 @@ The overnight run; item C 14 of the derivation chain's list. `Vendor/Whole/Jan02
 **What it teaches.** A hand that no choice of phases removes needs three families, and here it is the phase with which light comes back after red, green and blue, the same that gives the pair its mass.
 
 **Whose it is.** The theorem is Kobayashi and Maskawa's, the number and the determinant Jarlskog's. **Not said:** anything of the measured mixing matrix; the thesis's `3.19 × 10⁻⁵` is a fit.
+
+## 1030. Koide's two thirds and the diagonal's two thirds: one third over one half, from opposite halves of the same twelve contacts, 2027-01-02
+
+The overnight run; item G 30 of the derivation chain's list. `Vendor/Whole/Jan02/NightMatter/TwoThirds.lean`, `RH.NightMatter.TwoThirds`, standard axioms, built.
+
+**What was there.** `RH.FamilyCoupling.koide_of_contacts` (Koide's rule when the common part of the square roots of the masses is the share of contacts that stay in the layer, and the turn the share that go up: put in) and `RH.ThesisCh7.colour_time_two_thirds` (`cos²([110], [111]) = 2/3`).
+
+**Proved.** Let `s` be the share of the twelve contacts that stay. **`leaving_angle`**: the cosine squared of a contact that leaves is `1/(3(1 − s))`. **`koide_share`**: Koide's quotient is `1/(3s)`. **`agree_iff`**: they agree exactly when `s = ½`; the crystal has six of each (`halves`), so both are `2/3` (**`two_thirds`**).
+
+**Corrects** chapter 7, line 1770: "The 2/3 itself is the FCC body-diagonal projection". The two are not one projection: one is fixed by the contacts that stay, the other by those that leave, and they meet because the crystal splits evenly.
+
+**What it teaches.** In a crystal alike in all directions with more contacts inside its layers the two numbers would move apart. **Put in, as before:** the shares in Koide's rule, so this derives nothing about the measured masses.

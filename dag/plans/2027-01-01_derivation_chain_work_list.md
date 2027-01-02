@@ -79,7 +79,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 28. Newton's `1/r`: radial harmonic functions on `ℝ³ ∖ 0` are `a + b/r`.
 29. `Ω_Λ = 13/19` at level 167 as one statement (`sector_dims`, `self_loops`), and on `RH.GravityLaw.Friedmann` that `Ω_Λ(t)` passes each value of
     `(0, 1)` once, which says what a fixed `13/19` can mean.
-30. Koide and the colour diagonal as one theorem on one crystal: `koide_of_contacts` with `diag_cos_sq` (`8/12 = cos²([110], [111])`).
+30. **[done 2027-01-02, and they are not one projection: `RH.NightMatter.TwoThirds.two_thirds`, join 1030]** Koide and the colour diagonal as one theorem on one crystal: `koide_of_contacts` with `diag_cos_sq` (`8/12 = cos²([110], [111])`).
 
 **H. Fluids (Ch. 18).** The chain's regularity claim (A) is refuted in the tree (`RH.FluidBreakdown.breakdown_every_viscosity`). Still true and
 provable: the enstrophy identity `dΩ/dt = −2νP + S` on `RH.ColeyProblems.IsNavierStokesSolution`, and the comparison lemma `Ω' ≤ −aΩ² + bΩ^{3/2} ⇒
