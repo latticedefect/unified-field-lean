@@ -46,7 +46,7 @@ Tom: "follow the tree what else should this latch on to". `Vendor/Whole/Jan01/Ga
 - Every rational class of `Gal(K/ℚ)` from the subfields' gases (permutation characters, Artin's induction). The constant depends on `K`, so this
   does not give `RH.InputJoins.ZilberPinkInput.ChebotarevBound` (uniform in the discriminant).
 
-## 6. The warm gas of the ideals (cheap to moderate)
+## 6. **[done 2027-01-02, join 1078]** The warm gas of the ideals (cheap to moderate)
 
 - `RH.FrontPage.World.ofEnergies` with the ideals of `K` and energies `log N(I)`: warm exactly for `β > 1`, partition function `ζ_K(β)`, and it
   freezes at `β = 1` at the rate of the class number formula (`tendsto_sub_one_mul_dedekindZeta_nhdsGT`), as `primes_warm` does for `ζ`.

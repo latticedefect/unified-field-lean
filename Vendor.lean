@@ -17834,3 +17834,4 @@ import Vendor.Whole.Jan02.NightLight.BosonWalks
 import Vendor.Whole.Jan02.NightLight.EveryStep
 import Vendor.Whole.Jan02.NightQuantum.BornForced
 import Vendor.Whole.Jan02.NightQuantum.CyclotomicResidue
+import Vendor.Whole.Jan02.NightQuantum.WarmIdeals
