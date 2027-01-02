@@ -24404,3 +24404,13 @@ The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/DarkPlaces.lean
 `RH.ShrinkingPair.Holonomy.dark_count` had at most `N − 1` places where the force of `N` bodies side by side at the speed of light cancels. **`dark_exact`**: if no energy is zero and they do not add up to zero, the orders of the zeros of the force at the dark places add up to exactly `N − 1`. **`dark_fewer`**: if they add up to zero, to at most `N − 2`: one dark place has gone to infinity.
 
 **What it teaches.** It is a balance: `N` poles, `N − 1` zeros, and from far the whole energy over the distance. For the zeros of `ζ`, infinitely many bodies, the dark places are the zeros of `ξ′`, all on the critical line (join 1024).
+
+## 1037. Schrödinger's hop under Gauss's law, 2027-01-02
+
+The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/HopCurrent.lean`, `RH.NightSpace.HopCurrent`, standard axioms, built.
+
+**What was there.** `RH.ClosedSums.current_iff`, the one law of charge, colour, momentum and the shtuka's degree (`RH.ZerosBalance.Gauss.one_law`), and that the whole probability of the hopping particle is kept (`RH.SchrodingerJoin.hop_keeps`).
+
+**Proved.** **`hop_current`**: on the face-centred lattice closed on itself, in any real potential, `|ψ(x)|²` changes at each place by what flows in less what flows out over the twelve links, `Im(ψ̄(x)ψ(x + v))/(8ma²)` on each. **`hop_balanced`**: so its rate of change sums to zero on every joined piece; that the total is kept follows.
+
+**What it teaches.** The conserved quantity of quantum mechanics is on the same law as the others, and it is a law at each place.
