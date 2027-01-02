@@ -56,6 +56,17 @@ import Vendor.Whole.Jan01.InterferenceStitch.Returns
 import Vendor.Whole.Jan01.HoleSheet.Sheet
 import Vendor.Whole.Jan01.PlaneSeven.Joins
 import Vendor.Whole.Jan01.OneTheory.LocalRH
+import Vendor.Whole.Jan02.NightQuantum.RankMirror
+import Vendor.Whole.Jan02.SplitPrimes.SplitPrimes
+import Vendor.Whole.Jan02.NightLight.WalkLaw
+import Vendor.Whole.Jan02.NightLight.TreePole
+import Vendor.Whole.Jan02.NightLight.CurveBody
+import Vendor.Whole.Jan02.NightLight.HeckeBoost
+import Vendor.Whole.Jan02.NightLight.CoverBoost
+import Vendor.Whole.Jan02.NightLight.PointsAndTrees
+import Vendor.Whole.Jan02.NightLight.FlipRate
+import Vendor.Whole.Jan02.NightQuantum.JoinedPair
+import Vendor.Whole.Jan02.NightQuantum.PlaceEnergy
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -164,6 +175,15 @@ structure Numbers : Prop where
   trees : type_of% @RH.NetworkTrees.trees_every_level
   /-- The local Riemann hypothesis for every elliptic curve over `ℚ` at every prime: every zero of `1 − a_p p^{−s} + p·p^{−2s}` is on `Re s = ½`. -/
   curve_local_rh : type_of% @RH.OneTheory.curve_local_rh
+  /-- The zeros of `L(E, s)` have a mirror of square `−1` exactly when the rank of `E(ℚ)` is even, every curve over `ℚ`. -/
+  rank_mirror : type_of% @RH.NightQuantum.RankMirror.every_curve
+  /-- The primes that split completely in a Galois field of degree `n` are `1/n` of all primes, with the error of a square root
+  (the identity class of Alpöge's effective Chebotarev). -/
+  split_primes : type_of% @RH.SplitPrimes.split_primes
+  /-- The prime number theorem of the network at 167: `d π_d = 3^d` up to `(14 + 15d)(2√2)^d`. -/
+  network_primes : type_of% @RH.NightLight.WalkLaw.primes_law
+  /-- The class number formula of a network: the pole of the product over its prime walks counts its spanning trees. -/
+  network_class_number : type_of% @RH.NightLight.TreePole.primes_count_trees
 
 /-- **The bridges**: each line a theorem in which an object of number theory is an object of physics. No hypothesis. -/
 structure Bridges : Prop where
@@ -227,6 +247,22 @@ structure Bridges : Prop where
   round_hole : type_of% @RH.HoleSheet.frobenius_round
   /-- The corners of the plane's seven colours are the prime ladder at 7, and their lattice is `E₈` with 240 roots. -/
   corners_e8 : type_of% @RH.PlaneSeven.corners_give_e8
+  /-- Hasse's bound is causality: a curve over `𝔽_q` is a displacement `(#E, 1, q)` of the crystal of light, never faster than light. -/
+  hasse_is_causal : type_of% @RH.NightLight.CurveBody.hasse_iff_causal
+  /-- Hecke's step at a prime is a Lorentz boost of the crystal of light by `log p`, with a shear and a scale. -/
+  hecke_is_boost : type_of% @RH.NightLight.HeckeBoost.hecke_is_boost
+  /-- A Hecke cover of a Gowdy universe is a boost and a shear of its shape at every place ... -/
+  cover_is_boost : type_of% @RH.NightLight.CoverBoost.cover_is_boost
+  /-- ... and for a prime the rapidity is the time by which the cover is early. -/
+  cover_rapidity : type_of% @RH.NightLight.CoverBoost.rapidity_is_clock
+  /-- The flips a wave of a network misses are the points of its curve. -/
+  flips_are_points : type_of% @RH.NightLight.PointsAndTrees.flips_are_points.{0}
+  /-- Energy on the network is the rate of missed flips, and only light misses none. -/
+  light_misses_none : type_of% @RH.NightLight.FlipRate.light_misses_none
+  /-- The heights of the zeros of `ζ` carry no warm state and no shared pure state warm on each side, at any temperature. -/
+  zeros_never_warm : type_of% @RH.NightQuantum.JoinedPair.zeros_never_warm
+  /-- At every prime level only what is the same at every supersingular curve commutes with the Hecke step. -/
+  place_energy : type_of% @RH.NightQuantum.PlaceEnergy.only_constant_every_level
 
 /-- **What follows from accepted Lean not compiled here**, as implications from its named statements. -/
 structure Accepted : Prop where
@@ -292,7 +328,11 @@ theorem theory : Theory where
       class_number := @RH.GasCharge.field_gas_at_one
       cavity := @RH.CavityPrimes.cavity_primes
       trees := @RH.NetworkTrees.trees_every_level
-      curve_local_rh := @RH.OneTheory.curve_local_rh }
+      curve_local_rh := @RH.OneTheory.curve_local_rh
+      rank_mirror := @RH.NightQuantum.RankMirror.every_curve
+      split_primes := @RH.SplitPrimes.split_primes
+      network_primes := @RH.NightLight.WalkLaw.primes_law
+      network_class_number := @RH.NightLight.TreePole.primes_count_trees }
   physics := RH.FrontPage.physics
   bridges :=
     { covers := @RH.GravityLaw.HoleLattice.cover_isGowdySolution
@@ -323,7 +363,15 @@ theorem theory : Theory where
       prime_fringes := @RH.InterferenceStitch.density_is_fringes
       monster_clock := @RH.InterferenceStitch.frobenius_keeps_iff_monster
       round_hole := @RH.HoleSheet.frobenius_round
-      corners_e8 := @RH.PlaneSeven.corners_give_e8 }
+      corners_e8 := @RH.PlaneSeven.corners_give_e8
+      hasse_is_causal := @RH.NightLight.CurveBody.hasse_iff_causal
+      hecke_is_boost := @RH.NightLight.HeckeBoost.hecke_is_boost
+      cover_is_boost := @RH.NightLight.CoverBoost.cover_is_boost
+      cover_rapidity := @RH.NightLight.CoverBoost.rapidity_is_clock
+      flips_are_points := @RH.NightLight.PointsAndTrees.flips_are_points.{0}
+      light_misses_none := @RH.NightLight.FlipRate.light_misses_none
+      zeros_never_warm := @RH.NightQuantum.JoinedPair.zeros_never_warm
+      place_energy := @RH.NightQuantum.PlaceEnergy.only_constant_every_level }
   accepted :=
     { wave_wilson := @RH.GLnGalois.wilson_of_wave
       wave_ramanujan := @RH.GLnWaves.ramanujan_of_gln
