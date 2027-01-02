@@ -24464,3 +24464,13 @@ The overnight run; item G 28 of the derivation chain's list (§9.2.4). `Vendor/W
 **What it teaches.** A step on the tree of `q` takes the potential down by `q`, and that is all it fixes: in three dimensions it is a factor `q` in distance, in four a factor `√q`, the length of the Euler factor. So the tree does not pick out three dimensions.
 
 **Limits.** It joins the two families of fields, not the two spaces. Tom's computation of chapter 11 on a ball of 3,589 places did not show `1/r` (its own verdict).
+
+## 1042. The determinant of a network is the product over its prime walks, 2027-01-02
+
+The overnight run; chapter 5's priority 4 (items 4, 139, 140, 224 to 226). `Vendor/Whole/Jan02/NightLight/PrimeWalks.lean`, `RH.NightLight.PrimeWalks`, standard axioms, built.
+
+**What was there.** The counting half (`RH.ThesisCh5.BowenLanford`: the closed walks of exact length `d` come in orbits of `d`) and the determinant as the exponential of a sum over orbits (`RH.ThesisCh5.FlipOrbits.det_as_orbits`).
+
+**Proved.** **`walk_product`**: for every matrix `B` of whole numbers and `‖z‖‖B‖ < 1`, `det(1 − zB) = ∏_d (1 − z^d)^(N_d/d)`, `N_d` the number of closed walks of length `d` that are no repetition. `network_product`: the network at 167, for `‖z‖ < ⅓`. `prime_walk_product`: with `N_d = dπ_d` the exponent is the whole number `π_d` of closed orbits; that is `BowenLanford.orbitWeight_eq_orbits_of`, named and not imported, as its cone is too large to build on here.
+
+**What it teaches.** The determinant of a network is made from its prime closed walks as `ζ` is made from the primes, with `z^d` for `p^(−s)`. It stands beside `RH.MeetIntegers.scaling_product` (the primes as closed orbits) and Selberg's product for the billiard; nothing here carries one to another.

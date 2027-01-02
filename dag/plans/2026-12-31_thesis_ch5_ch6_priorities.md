@@ -22,7 +22,7 @@ not marked done in the list: that is a **wire**. "Missing" means nothing in the 
 3. **The golden abelian surface** (5, 68, 73, 74, 77): real multiplication by `ℤ[φ]` is the golden Hecke table (`HeckeLadder.golden_hecke_table`); root
    number `−1` is the Fricke sign (`Spectrum167.fricke_minus`, item 235); rank 2 and Ш finite by Kolyvagin–Logachev and the Heegner multipliers as
    named statements. Joins ch. 6 item 153 (the golden L-function vanishes at the centre).
-4. **Bowen–Lanford** (4, 139, 140, 224–226): the combinatorial half (`π_d` counts prime closed walks) on ch. 5's `FlipOrbits.prime_orbits_167` and
+4. **[the product: done 2027-01-02, `RH.NightLight.PrimeWalks.walk_product`, join 1042]** **Bowen–Lanford** (4, 139, 140, 224–226): the combinatorial half (`π_d` counts prime closed walks) on ch. 5's `FlipOrbits.prime_orbits_167` and
    the tree's `GravityLaw.ClassicalLimit.det_one_sub_eq_exp`; the pencil's product over the 14 newforms once item 1 is in.
 5. **The rest of the Dirac triple**: `det Q = 9`, the Connes distance `√(2/3)` across the triple edge (`GraphTriple`, `DiracKernel`).
 
