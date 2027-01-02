@@ -358,6 +358,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `Σ m_j/(ζ − a_j)` `∮ ζⁿ` `2πi Σ m aⁿ`
 - where: Jan01/ShrinkingPair (SideBySide, Holonomy, Ring), Dec24/GravityLaw (MyersPerryVacuum/KerrSchild), Dec26/DiracTwistor (HoleFields), Jan01/PairWaves
 
+### @twoholes: Two black holes at rest; Weyl metric; static axisymmetric vacuum; Bach–Weyl; Israel–Khan; Curzon; conical singularity, deficit angle, strut; force between two black holes
+- plain: two black holes that do not move, and the angle between them that does not close
+- names: `TwoHoles` `holes_empty` `one_hole` `axis_angle` `nobody_rests` `two_push` `newton_far` `blows_up` `cross_ratio` `gap` `Weyl` `weyl_vacuum_iff` `still_iff` `Rods` `ends_empty` `slope_S` `deficit` `strut` `two slow bodies` `double black hole` `exact force`
+- formulas: `m₀ m₁/(d² − (m₀ + m₁)²)` `2π e^G` `−e^{2ψ} dt²`
+- where: Jan01/ShrinkingPair (Weyl, Rods, TwoHoles), Dec24/GravityLaw (Calculus/Diagonal: `ricci_diagExp`)
+
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
 - names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min` `density_is_fringes` `wave_is_two_ways` `readout_is_time`

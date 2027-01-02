@@ -21,7 +21,7 @@ The bodies all move along the third axis with light. `w = (u, ζ)` is what such 
 
 **Triviality check.** One such beam is Bonnor's, and one such point is Aichelburg and Sexl's; that they add is known since the 1960s. The linearity is the tree's `ksMetric`; here the constant direction makes the Ricci tensor one term (`ricci_const`), which gives the "only if". New in the tree: any field of several bodies in the exact equations.
 
-**Not here.** Bodies slower than light, or going different ways: for those the equations are not linear, and the tree has no exact field of two. That a given matter makes this field: `μ` is read off the force (`RH.ShrinkingPair.Holonomy`).
+**Not here.** Bodies slower than light, or going different ways: for those the equations are not linear. Bodies at rest are in `TwoHoles.lean`; for two that move no exact field is known. That a given matter makes this field: `μ` is read off the force (`RH.ShrinkingPair.Holonomy`).
 -/
 
 set_option autoImplicit false

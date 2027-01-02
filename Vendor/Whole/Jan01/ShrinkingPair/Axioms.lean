@@ -7,6 +7,7 @@ import Vendor.Whole.Jan01.ShrinkingPair.LightLimit
 import Vendor.Whole.Jan01.ShrinkingPair.FlightWaves
 import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
 import Vendor.Whole.Jan01.ShrinkingPair.Ring
+import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
 import OAI.PortShim2
 import OAI.LinearAlgebra.SpectralBooks.Increment
 
@@ -73,3 +74,15 @@ Also the test that OpenAI's Newtonian modules can be imported beside the rest of
 #print axioms RH.ShrinkingPair.Holonomy.rest_iff_dark
 #print axioms RH.ShrinkingPair.Ring.ring_moves
 #print axioms RH.ShrinkingPair.Ring.silent_ring
+#print axioms RH.ShrinkingPair.Weyl.weyl_vacuum_iff
+#print axioms RH.ShrinkingPair.Weyl.still_iff
+#print axioms RH.ShrinkingPair.Rods.ends_empty
+#print axioms RH.ShrinkingPair.TwoHoles.holes_empty
+#print axioms RH.ShrinkingPair.TwoHoles.one_hole
+#print axioms RH.ShrinkingPair.TwoHoles.axis_angle
+#print axioms RH.ShrinkingPair.TwoHoles.between_open
+#print axioms RH.ShrinkingPair.TwoHoles.nobody_rests
+#print axioms RH.ShrinkingPair.TwoHoles.two_push
+#print axioms RH.ShrinkingPair.TwoHoles.cross_ratio
+#print axioms RH.ShrinkingPair.TwoHoles.newton_far
+#print axioms RH.ShrinkingPair.TwoHoles.blows_up

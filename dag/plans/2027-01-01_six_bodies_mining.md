@@ -37,7 +37,9 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 16. **[new] Deciding one given start.** Item 8d has the chance over all starts, and the time of the flight from one start. Whether a program can decide, from six given starts, if those six last was not looked for in Paper IV.
 17. **[done] With a speed limit, every motion lasts for ever or ends in a collision.** `LimitEnds.lean`: `limit_every_start`, `limit_ends_iff`, with the longest motion for any smooth law (`longest`).
 18. **[done in part] What a detector feels.** `Holonomy.strain_is_holonomy` (join 874): for any number of bodies both polarisations seen from above are the second change of `Σ m (x + iy)²`, a contour integral of their force. Left: whether that part passes every bound in the flight, as the trace does (`source_diverges`).
-19. **[new] An exact field of two slow bodies.** The linear form of Einstein's equations (`ksMetric`) needs one direction of light for the whole space; two slow bodies have two. Not found in the tree: Majumdar and Papapetrou's charged holes at rest, where the charge holds them apart, would be the next case, and needs Einstein's equations with light as source (`RH.GaugeUniverse`, Root II with light).
+19. **[done] An exact field of two slow bodies.** `Weyl.lean`, `Rods.lean`, `TwoHoles.lean` (join 920): any number of black holes at rest on a line, and the force between two, `m₀m₁/(d² − (m₀ + m₁)²)`.
+20. **[new] Two bodies that stay at rest by themselves.** With charge the pull can be balanced and the angle would close (Majumdar and Papapetrou). Needs Einstein's equations with light as source: `RH.OneAction.EinsteinMaxwell` has them on the lattice for weak fields, `RH.GaugeUniverse` for a closed universe.
+21. **[new] That the rods are horizons for two holes.** `one_hole` has it for one.
 
 ## C. What it teaches
 

@@ -17407,6 +17407,9 @@ import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
 import Vendor.Whole.Jan01.ShrinkingPair.SideBySide
 import Vendor.Whole.Jan01.ShrinkingPair.Holonomy
 import Vendor.Whole.Jan01.ShrinkingPair.Ring
+import Vendor.Whole.Jan01.ShrinkingPair.Weyl
+import Vendor.Whole.Jan01.ShrinkingPair.Rods
+import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
 import Vendor.Whole.Jan01.PairWaves.Source
 import Vendor.Whole.Jan01.PairWaves.Interference
 import Vendor.Whole.Jan01.PairWaves.Fringes

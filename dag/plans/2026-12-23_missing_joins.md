@@ -20709,7 +20709,7 @@ On the way: `coeffs_zero` (uniqueness of `q`-expansions: a power series with `�
 
 ## 846. Six bodies, mined: the closest pair pays for the flight, any floor stops it, every motion ends in one of three ways, and OpenAI's whole proof is compiled here, 2027-01-01
 
-Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinitely far in less than a second), then "wire it all up and prove it". `Vendor/Whole/Jan01/ShrinkingPair/{Energy, EveryEnd, EveryStart, Horizon, Thresholds, Quantum, FiveBodies, SixFly, QuantumProved, Einstein, VacuumPush, Halting, LightLimit, FlightWaves}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`. The theorem was named in join 680. The list, with what is left: `dag/plans/2027-01-01_six_bodies_mining.md`.
+Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinitely far in less than a second), then "wire it all up and prove it". `Vendor/Whole/Jan01/ShrinkingPair/{Energy, EveryEnd, EveryStart, Horizon, Thresholds, Quantum, FiveBodies, SixFly, QuantumProved, Einstein, VacuumPush, Halting, LightLimit, FlightWaves, LimitEnds}.lean` (`SideBySide`, `Holonomy`, `Ring`: join 874; `Weyl`, `Rods`, `TwoHoles`: join 920), `RH.ShrinkingPair`, standard axioms, no `sorry`. The theorem was named in join 680. The list, with what is left: `dag/plans/2027-01-01_six_bodies_mining.md`.
 
 **Proved, no hypothesis, any number of bodies of any positive masses.**
 - `energy_conserved`, `virial` (Lagrange–Jacobi), `rescale`, `any_lifetime`: one flight to infinity gives one in every time, so "less than a second" is Newton's similarity.
@@ -20733,11 +20733,13 @@ Tom: "mine this" (OpenAI: six objects under Newtonian gravity can travel infinit
 
 **A speed limit ends the flight** (Tom: "its can't be faster then light?"). `LightLimit.lean`. Bodies whose speeds stay at most `c` do not get to infinity in a finite time, whatever moves them (`nobody_gets_to_infinity`), and each is somewhere at the end (`has_limit`). In special relativity `v = p/√(m² + |p|²/c²)` is below `c` for every momentum (`speed_lt_light`), so no force sends anybody to infinity in a finite time (`no_force_gets_to_infinity`). In the one family `v = p/√(m² + k|p|²)`, `k = 1/c²`, with Newton's force and six or more bodies, a flight in less than one unit of time exists exactly when `k = 0` (`flight_iff_no_limit`, from `six_fly_off`). Used by name: `leaves_newton` (`slower_than_light`), `speeds_diverge`, `RH.BoostRotation.tanh_rapidity` (`speed_at_rung`: momentum `m sinh η` is speed `tanh η`, `(q − 1)/(q + 1)` at the rapidity of a step of degree `q + 1`).
 
+**With a speed limit a motion lasts for ever or ends in a collision** (Tom: "don't serach narrowly for a solution"). `LimitEnds.lean`. For any law that is smooth on an open set of states, a motion lasts for ever or after a finite time has no limit in the set (`longest`). With a speed limit the places have a limit (`has_limit`), and where no two of them agree the momenta have one too, so from every state without a collision the motion lasts for ever or two bodies meet (`limit_every_start`), and never both (`limit_ends_iff`).
+
 **The waves of the flight** (Tom: "the pshysics should show you the wavena nd interfences"). `FlightWaves.lean` joins the flight to join 870 by one sum, `Σ m x_j x_k`: its second change is the source of `RH.PairWaves.sourceWave`, and its trace is the sum in `virial`. For any number of bodies under Newton's pull the first-order waves cancel at every instant on every path (`first_silent`, `first_moment_line`, from `sum_accel`; `first_cancels` is the circle of two). At the second order the trace of the source is `4K − 2U` (`trace_is_energy`), and in every flight it passes every bound before the end (`source_diverges`, `six_bodies_source`), because the well has no bottom there (`well_deepens`); with every speed at most `c` it is never above `2Mc²` (`trace_capped`). For a pair on Kepler's circle the strain of `face_on` is `4U/R` (`strain_is_the_well`) and `4M v₀v₁/R` (`strain_is_speeds`, `face_on_speeds`): below `4M/R` with both bodies slower than light (`strain_capped`), at most `M/2R` outside the pair's horizon (`strain_outside_horizon`, from `pull_at_horizon_le`), and with no bound in Newton's mechanics (`newton_has_no_cap`). The trace is not what a detector feels; what one above the bodies sees is join 874 (`strain_is_holonomy`). Not here: the energy the wave takes.
 
 **What it teaches.** The flight is paid for by two points that fall towards each other for ever. A horizon or `ħ` puts a floor under them, and the flight is gone. A speed limit ends it too, with no floor.
 
-**Not here.** The quantum floor is for one pair and its radial wave, not for `N` bodies. Nothing is said about several bodies in general relativity: `LightLimit` is special relativity's rule for how a body moves, with a given force; its Newtonian force still acts at once at any distance. Whether a program can decide, from six given starts, if those six last is not here; the joins to the halting problem are for equal masses and time `1`.
+**Not here.** The quantum floor is for one pair and its radial wave, not for `N` bodies. Several bodies in general relativity are in join 874, side by side at the speed of light, and in join 920, at rest: `LightLimit` is special relativity's rule for how a body moves, with a given force; its Newtonian force still acts at once at any distance. Whether a program can decide, from six given starts, if those six last is not here; the joins to the halting problem are for equal masses and time `1`.
 ## 847. The angle group of every elliptic curve and the one-link law its primes sample; the golden unit at both ends of the strip; an echo of length `log p` is one Euler factor; STATE rows for eleven folders, 2027-01-01
 
 Tom, 2027-01-01: "Continue the list" (the audit, `dag/plans/2027-01-01_unified_audit.md`, items A2, A3, C, D).
@@ -22219,7 +22221,7 @@ Tom: "so why don't you look don't serach narrowly for a solution", "the wave int
 
 **Triviality.** One such beam is Bonnor's, one such point Aichelburg and Sexl's, and that they add is known. `holonomy` is Cauchy's formula. The ring is Maxwell's. New in the tree: the "only if" of `empty_iff_holomorphic`, and that the three facts of join 870 are one integral.
 
-**Not here.** Bodies slower than light, or going different ways: there the equations are not linear, and no exact field of two is in the tree. For slow bodies the holomorphic function is that of their places seen from above, not of their field. The quadrupole formula is put in, as in join 870. Nothing joins this to the interference of the primes (`RH.InterferenceStitch`).
+**Not here.** Bodies slower than light, or going different ways: there the equations are not linear, and the exact field of two at rest is join 920. For slow bodies the holomorphic function is that of their places seen from above, not of their field. The quadrupole formula is put in, as in join 870. Nothing joins this to the interference of the primes (`RH.InterferenceStitch`).
 
 ## 915. The hole, the crystal and the `ℤ²` shtuka rung are number-field gases: the charge is `χ` when `ζ_K = ζ · L(χ)`, 2027-01-01
 
@@ -22416,3 +22418,21 @@ over all gaps.
 
 **Not here.** A named gap. The faint part carries energy `x log x`, more than the signal `x` at one gap, and nothing fixes its phase at `h = 2`:
 that is the parity step (`2027-01-01_twin_primes_next.md`). `Λ = μ * log` is not a Hecke wave; the `μ` is the sign.
+
+## 920. Two black holes at rest in Einstein's exact equations: an angle that does not close, and the exact force `m₀m₁/(d² − (m₀ + m₁)²)`, 2027-01-01
+
+Tom: "now go after two slow bodies". `Vendor/Whole/Jan01/ShrinkingPair/{Weyl, Rods, TwoHoles}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 874 had several bodies at the speed of light and left two slow ones open.
+
+**What was there.** The Ricci tensor of every diagonal metric (`RH.GravityLaw.Calculus.ricci_diagExp`, 24 December), used for Kasner's, Friedmann's and the static holes; Newton's potential of several bodies and its pull to first order (`RH.ShrinkingPair.others_vacuum`, `einstein_gives_the_pull`). Looked for and not found, under any name: a static field of two bodies, an axis with an angle that does not close, a charged hole.
+
+**Proved, no hypothesis.**
+- **`weyl_vacuum_iff`**: for bodies at rest on a line, with the metric `−e^(2ψ) dt² + e^(2γ−2ψ)(dρ² + dz²) + ρ² e^(−2ψ) dφ²`, the space is empty exactly if `ψ` solves Laplace's equation and the slopes of `γ` are `ρ(ψ_ρ² − ψ_z²)` and `2ρψ_ρψ_z`. So Newton's potentials add exactly. `still_iff`: a small body hangs at rest exactly where the slope of `ψ` is zero.
+- **`holes_empty`**: any number of black holes of any masses at rest on a line is an exact solution everywhere off the axis. **`one_hole`**: one of them is Schwarzschild's.
+- **`axis_angle`**, `outside_closes`, **`between_open`**, **`nobody_rests`**: a small circle round the axis is `2π e^G` times its distance from it. Beyond the holes `G = 0`. Between any two `G > 0`, so no two or more holes stay at rest by themselves.
+- **`two_push`**: read as a force, `(angle/2π − 1)/4`, what holds two holes apart pushes with exactly `m₀m₁/(d² − (m₀ + m₁)²)`. **`newton_far`**: far apart this is Newton's inverse square. `above_newton`, `blows_up`: it is always more, and passes every bound as the horizons come together. `cross_ratio`: the angle is the cross-ratio of the four ends of the two horizons on the axis.
+
+**What it teaches.** The pull between two bodies at rest is a holonomy: go round the axis between them and the circle does not close, by the force. Join 874 had this for bodies at the speed of light, where the force round a loop is the energy inside and none pulls another. At rest what is left on the axis is the pull itself, and Newton's law is its first term.
+
+**Triviality.** Weyl, 1917; Bach and Weyl, 1922; Israel and Khan, 1964. `γ` has one function for each pair of ends (`slope_S`), which makes the proof short. New in the tree: an exact field of two slow bodies, and the force from it.
+
+**Not here.** That `(angle/2π − 1)/4` is a force is put in (Israel's reading of an angle that does not close); `newton_far` says that it has the right factor. That the rods are horizons is shown for one hole only. Two holes that move: they fall, and no exact solution of that is known. With charge the angle could close (Majumdar and Papapetrou): not done.
