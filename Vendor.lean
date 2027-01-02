@@ -17513,6 +17513,9 @@ import Vendor.Whole.Jan01.PlaneSeven.ReductionTwo
 import Vendor.Whole.Jan01.PlaneSeven.VerschiebungTwo
 import Vendor.Whole.Jan01.PlaneSeven.ResidueFrobenius
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusPass
+import Vendor.Whole.Jan01.PlaneSeven.Electron197
+import Vendor.Whole.Jan01.PlaneSeven.Frobenius197
+import Vendor.Whole.Jan01.PlaneSeven.FrobeniusPass
 import Vendor.Whole.Jan01.PlaneSeven.Axioms
 import Vendor.Whole.Jan01.GasCharge.Neutral
 import Vendor.Whole.Jan01.GasCharge.Pair

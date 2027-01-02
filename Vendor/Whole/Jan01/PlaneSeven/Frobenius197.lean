@@ -256,8 +256,8 @@ theorem frobenius197_relations :
     simp only [α', AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, AddEquiv.apply_symm_apply, he, hanti]
   · have h := congrArg (fun f : AddMonoid.End (W⁄k).Point => f P) (frobenius197_sq (k := k))
     have h' : WeilPos.frobeniusPoint k W (WeilPos.frobeniusPoint k W P) + (197 : ℕ) • P = 0 := h
-    rw [neg_zsmul, ← sub_eq_zero, sub_neg_eq_add, natCast_zsmul]
-    exact h'
+    rw [neg_zsmul, ← sub_eq_zero, sub_neg_eq_add]
+    exact_mod_cast h'
 
 end relations
 
