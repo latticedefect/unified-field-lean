@@ -33,7 +33,7 @@ section "new and provable"). Each was searched in the tree by its mathematics an
 10. **[done: `RH.NightMatter.MatterTones.tone_field_atom`, join 1031]** `ℚ(α)` for orbit-b has no proper subfield, from `galois_S12` and the primitivity of `S₁₂` (C 5c).
 11. **[done: `RH.NightSpace.KerrLandmarks.marginal_iff`, join 1040]** Kerr's marginal stability at every spin: triple root iff `(r² − 6Mr − 3a²)² = 64Ma²r` (F N4(b)).
 12. **[done: `SpinOff.extremal_spins_on`, join 1012]** No extremal hole with a spin off (A 6), extending `extremal_ratio`.
-13. The travelling photon in ℝ³ solves Navier–Stokes with `p = 0`, infinite energy (D N2).
+13. **[done: `RH.NightLight.TravellingPhoton.photon_flows`, join 1045]** The travelling photon in ℝ³ solves Navier–Stokes with `p = 0`, infinite energy (D N2).
 14. **[done: `Clock.clock_decay`, join 1012]** The clock of the network: the Kuramoto–Sakaguchi state on `B` and its decay `≥ K cos α (√q − 1)²` (B N4).
 15. The jitterbug's volume `(4/3)(1 + 3t + t³)` (C 5a).
 

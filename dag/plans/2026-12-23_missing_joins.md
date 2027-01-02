@@ -24492,3 +24492,11 @@ The overnight run; item F 24 of the derivation chain's list. `Vendor/Whole/Jan02
 `RH.OpenEnd.ssh_winding` and `bulk_edge` tell the two phases of the chain with hops `σ` and `1 − σ` apart and leave out the point between. **`energy_momentum`**, **`chain_is_dirac`**: its energy squared is `(1 − 2σ)² + 4σ(1 − σ)cos²(k/2)`, a mass squared and a momentum squared. **`massless_iff`**: it has a wave without energy exactly when `σ = ½`. `half_loop`, **`golden_loop`**: there the loop is `cos(k/2)e^(−ik/2)`, and at `k = 2π/5` it is `(φ/2)e^(−iπ/5)`. **`mirror_spectrum`**: what changes sign under an invertible `Γ` has a spectrum symmetric about zero.
 
 **What it teaches.** The chain's mass is the difference of its two hops, and the one massless chain parts the two phases. **Not said:** anything on the zeros of `ζ`; the chain's text identifies this `σ` with theirs, and nothing joins them.
+
+## 1045. The travelling photon flows, 2027-01-02
+
+The overnight run; nugget 13. `Vendor/Whole/Jan02/NightLight/TravellingPhoton.lean`, `RH.NightLight.TravellingPhoton`, standard axioms, built.
+
+**`photon_flows`**: for `ε` across `k`, the wave `e^(−ν|k|²t) cos(⟨k, x⟩ − c|k|t) ε`, carried along `k` with the speed `c`, solves the Navier–Stokes equation in space with pressure zero, for every viscosity and every `c`; `photon_keeps_volume`, `photon_smooth`. **`photon_is_light`**: without viscosity each component solves the wave equation.
+
+**What it teaches.** Light changes along its way and points across it, so it does not push itself: the term that makes fluids hard is zero. **Limit, said in the file:** its energy is infinite, so it is not a solution in the sense of `RH.ColeyProblems.IsNavierStokesSolution`.

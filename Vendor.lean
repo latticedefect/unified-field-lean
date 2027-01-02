@@ -17800,3 +17800,4 @@ import Vendor.Whole.Jan02.NightSpace.RadialField
 import Vendor.Whole.Jan02.NightLight.PrimeWalks
 import Vendor.Whole.Jan02.NightLight.LatticeLight
 import Vendor.Whole.Jan02.NightLight.HalfPoint
+import Vendor.Whole.Jan02.NightLight.TravellingPhoton
