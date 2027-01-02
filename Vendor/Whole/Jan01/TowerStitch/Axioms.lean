@@ -22,3 +22,4 @@ import Vendor.Whole.Jan01.TowerStitch.Saddle
 #print axioms RH.TowerStitch.delta_is_tower
 #print axioms RH.TowerStitch.bare_is_tower
 #print axioms RH.TowerStitch.saddle_is_tower
+#print axioms RH.TowerStitch.weight_is_root_chance

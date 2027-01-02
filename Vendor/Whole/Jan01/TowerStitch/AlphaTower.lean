@@ -20,7 +20,7 @@ Tom, 2027-01-01: "can you connect this to the dervication of alpha".
 
 **What it teaches.** The determinant in `δ` is not a new object: it is the network's Hecke tower at the prime 2, every power `2ᵐ`, each step weighed by `1/240`, inverted. Each factor is one cusp mode's grating, summed.
 
-**Triviality check.** `tower_partial` is Hecke's identity `Σ T_{q^m} Xᵐ = (1 − T X + qX²)⁻¹`, written as a finite identity; `delta_is_tower` is it at the network's modes with the spectral theorem. It rewrites `δ` exactly. It does not say why the weight is `1/240`, why the factors are squared, or why the photon is left out; those stand as in `CuspDressing` (`Sea.lean`, `Price.lean`, `Returns.lean`).
+**Triviality check.** `tower_partial` is Hecke's identity `Σ T_{q^m} Xᵐ = (1 − T X + qX²)⁻¹`, written as a finite identity; `delta_is_tower` is it at the network's modes with the spectral theorem. It rewrites `δ` exactly. The weight `1/240` is the chance of one root of `E₈` (`RH.CuspDressing.chance_240`, used in `Saddle.lean`), the square the two spins of matter's sea and the photon left out because light is not matter's (`RH.CuspDressing.sea_det`); `α` is derived (`cusp_coupling`).
 -/
 
 set_option autoImplicit false

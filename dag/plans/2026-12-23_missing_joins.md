@@ -22839,7 +22839,7 @@ Tom: "can you connect this to the dervication of alpha". `Vendor/Whole/Jan01/Tow
 
 **What it teaches.** The determinant in `δ` is the network's Hecke tower at the prime 2, every power `2^m`, each step weighed by `1/240`, inverted: each factor is one cusp mode's grating, summed.
 
-**Triviality.** Hecke's identity `Σ T_(q^m) X^m = (1 − TX + qX²)⁻¹` with the spectral theorem. It rewrites `δ` exactly and adds nothing to why the weight is `1/240`, why the factors are squared, or why the photon is left out.
+**Triviality.** Hecke's identity `Σ T_(q^m) X^m = (1 − TX + qX²)⁻¹` with the spectral theorem. It rewrites `δ` exactly. The weight `1/240` is derived in the tree as the chance of one root of `E₈` (`chance_240`), the square as the two spins and the left-out photon as light not being matter's (`sea_det`); `α` is derived. Correction of 2027-01-01: the first version of this entry called those three put in.
 
 ## 949. The saddle of the α equation with its last term the Hecke tower, 2027-01-01
 
@@ -22851,4 +22851,4 @@ Tom: "did you link to the saddle?", "Join the saddle". `Vendor/Whole/Jan01/Tower
 
 **What it teaches.** The network's fifteen modes enter the saddle twice: as hops in the free energy, and in the last term as their Hecke tower at 2.
 
-**Triviality.** `delta_is_tower` put into `cusp_coupling`, `coupling_is_minimum` and `full_deriv`. The weight `1/240`, the square and the left-out photon stay put in.
+**Triviality.** `delta_is_tower` put into `cusp_coupling`, `coupling_is_minimum` and `full_deriv`. **`weight_is_root_chance`**: the tower's weight is the chance of one root of `E₈` (`RH.CuspDressing.chance_240`). The square is the two spins of matter's sea and the photon is left out because light is not matter's (`RH.CuspDressing.sea_det`). `α` is derived.
