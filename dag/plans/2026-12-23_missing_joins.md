@@ -22369,3 +22369,50 @@ Tom: "Energy loss". `Vendor/Whole/Jan01/PairWaves/{Sky, Antenna, EnergyLoss, Wav
 **Not here.** The shrinking of the orbit from the motion of the bodies in their own field. The next orders in the speed, orbits that are not circles, the angular momentum. The loss on the lattice. The merger.
 
 **Triviality.** The formulas are known (Einstein 1918, Peters and Mathews 1963, Peters 1964, Isaacson 1968). New here is that they are proved, from Newton's bodies as the source to the time that is left, with a bound for the error. The work is `radiates`.
+
+## 927. Prime k-tuples over `𝔽_q[t]` in characteristic 2, every degree `n ≥ 3`: the same `nᵐ` density, the lines along `v`, 2027-01-01
+
+Tom, 2027-01-01: "we should have it n charcatersi 2 and the interngraer".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeTuples/`: `DirMorseTwo.lean`, `DirGenusTwo.lean`, `AssemblyTwo.lean`, standard axioms, no `sorry`, built.
+
+**Proved.** **`RH.PrimeTuples.prime_tuples_char_two`**: for every finite field `F` of characteristic 2, `n ≥ 3`, distinct `hᵢ` of degree `< n`,
+`|nᵐ N − qⁿ| ≤ ((2m²n² + 1)((n!)ᵐ + nᵐ + 1) + 64(m+1)²n^{m+2}) q^{n−1} √q`. With `prime_tuples_odd` (join 893) the count holds over every finite
+field in every degree `n ≥ 3`. The parts: `dir_good_lines_two` (the generic Morse conditions along `v` in characteristic 2: `W = g'v + gv'` has
+`W' = 0`, so `E(s) = Res_X(W, g + s·v)` is a polynomial in `s²`; triple roots through the Hasse derivative `D²`; needs `n ≥ 3`) and
+`dir_genus_le_two` (`2g ≤ 2m²n²|G|`, proved with no hypothesis on the characteristic: the divisor of `dt`, `v(ρ)²·dt = −Wᵢ(ρ)·dρ` at each ramified
+place, wild or tame). Everything else (`DirLift`, `DirMonodromy`, `DirClasses`, `DirWeil`, `DirInfinity`) has no hypothesis on the characteristic.
+
+**What it teaches.** In characteristic 2 every critical point is a double root of `W`, and the count still comes out at `n^{−m}` once `n ≥ 3`: the
+generic line is Morse in the characteristic-2 sense (one double root at a time, found by the Hasse derivative).
+
+**Not here.** Degree 2 in characteristic 2: there the density is `2^{−r}`, `r = Σ_α (1 + dim_{𝔽₂} span{βᵢ − βⱼ : αᵢ = αⱼ = α})`, not `2^{−k}`
+(four constant shifts with `β₄ = β₁ + β₂ + β₃` give `q²/8`); the statement `prime_tuples_quadratic_two` is fixed (route file), its proof was stopped.
+
+## 928. Prime pairs at almost every gap, with the Hardy–Littlewood constant, from the primes' interference pattern and the tree's GRH, 2027-01-01
+
+Tom, 2027-01-01: "Almost-every-gap pairs", "I think you're not seeing the heck waves and interference", "you're stuck on old etablished roads
+that LEAD NOWHERE", "fucking think", "Go ahead", "told you".
+
+**Lean.** `Vendor/Whole/Jan01/AlmostEveryGap/`: `Defs`, `Fringes`, `BrightFringes`, `SingularSeries`, `MajorArcs`, `Assembly` (3,926 lines),
+standard axioms, no `sorry`, built; found-tables in `notes/`. Route: `dag/plans/2027-01-01_almost_every_gap.md`.
+
+**Proved.**
+- **`RH.AlmostEveryGap.almost_every_gap`**: `Σ_{h ≤ x} (Σ_{n ≤ x−h} Λ(n)Λ(n+h) − 𝔖(h)(x − h))² ≤ C x^{11/4} log¹⁶ x` for `x ≥ 16`.
+- **`few_exceptional_gaps`**: at most `C x^{3/4} log¹⁶ x / ε²` gaps `h ≤ x` miss `𝔖(h)(x − h)` by more than `εx`.
+- **`prime_pairs_almost_every_gap`**: past `2⁴¹`, all but `C x^{3/4} log¹⁶ x` of the even gaps `h ≤ x/2` have primes `p`, `p + h ≤ x`.
+- On the way: `harmonic_eq` (the `h`-th harmonic of the intensity `|S|²` of the prime wave `S(α) = Σ Λ(n)e(nα)` is the pair count at gap `h`),
+  `bright_fringe` (`S(a/q + β) = μ(q)/φ(q)·T(β) + O(√(qx) log⁴x (1 + |β|x))`, from the tree's GRH through Gauss sums), `faint_background`
+  (`|S| ≤ C x^{7/8} log⁴ x` off the fringes), `singSeries_even` (`𝔖(h) = 2C₂ ∏_{p∣h, p>2} (p−1)/(p−2)`), `half_lt_twinConst` (`9/16 ≤ C₂`),
+  `bright_integral`, and `BrightFringes.psiChi_bound`: GRH for every character `χ ≠ 1`, `‖Σ_{n≤m} χ(n)Λ(n)‖ ≤ C(1+log(q+1))²√x log²x`, one
+  constant for every modulus (new in the tree: before it lost a factor `φ(N)` or covered primitive `χ` only).
+
+**Used by name.** `RH.PrimesInAP.riesz_error_chi`, `psiAP_bound_uniform`, `rieszW_residueClass`, `sumW_bad_le`, `sumW_not_prime_le`; Mathlib's
+Parseval `hasSum_sq_fourierCoeffOn`, Gauss sums, Dirichlet approximation, `EulerProduct.eulerProduct_hasProd`.
+
+**What it teaches.** The twin count is one harmonic of the primes' interference pattern. The bright fringes at the rationals are the clocks
+(2, 3, 5, …), and their sum is exactly the Hardy–Littlewood constant; GRH makes the rest of the pattern faint, and Parseval spreads the faint part
+over all gaps.
+
+**Not here.** A named gap. The faint part carries energy `x log x`, more than the signal `x` at one gap, and nothing fixes its phase at `h = 2`:
+that is the parity step (`2027-01-01_twin_primes_next.md`). `Λ = μ * log` is not a Hecke wave; the `μ` is the sign.

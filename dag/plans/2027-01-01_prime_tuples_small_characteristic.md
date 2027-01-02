@@ -51,6 +51,32 @@ Order: F and D1 first (D2, E need D1), then A, B, C, D2, E two at a time, then G
 - **C done**: `dir_twisted_weil`, standard axioms (TwistedWeil's `descent` and `weil_of_model` as they are; roots integral over `k⟮t⟯` from `hρ`).
 - **G done** (16:59): `DirAssembly.lean`, **`prime_tuples_odd`**, standard axioms. **The target is proved** (join 893). Left: characteristic 2.
 
+## Characteristic 2: the route (Tom, 2027-01-01: "we should have it in characteristic 2 and the integers")
+
+What is different, computed: in characteristic 2 a quadratic `X² + bX + c` is irreducible iff `b ≠ 0` and `Tr(c/b²) = 1`. Along any line of degree-1
+direction, two shifts with the same linear coefficient become inseparable at the same `c` (`b + αᵢ = 0`), and on a line where `b` is fixed the two
+Artin–Schreier extensions `y² + y = (c + βᵢ)/b²` differ by a constant: the geometric group of the line is `ℤ/2`, not `S₂ᵐ`; the count is right on
+average through the constant field (`#{c : both irreducible} = (q/2)·[Tr((β₁ + β₂)/b²) = 0]`, summing to `≈ q²/4`). In degree 3 the inseparability
+condition of `g + c·v` is `pr + s = 0` (`disc ≡ (pr + s)²` mod 2), a quadratic in `c`; two shifts share a root only on a hyperplane of lines. So
+`n ≥ 3` keeps the line route, with W = g'v + gv' = S² a square (every critical point is a double root of W), and `n = 2` is counted exactly.
+
+| part | file | main theorem | notes |
+|---|---|---|---|
+| C2a | `DirMorseTwo.lean` | `dir_good_lines_two` (`ringChar F = 2`, `n ≥ 3`): same conclusions as `dir_good_lines`, `Φ.totalDegree ≤ 64(m+1)²n²` | critical points are the roots of `S = √W`; coefficients of `S` are square roots of polynomials in `a` |
+| C2b | `DirGenusTwo.lean` | `dir_genus_le_two` (`ringChar k = 2`): `2g ≤ 2m²n²|G|` | wild transpositions: `e = 2`, different exponent `2·mult_β(S) ≤ 2(n − 1)`, FLT's P2M `hurwitzCanonicalDecomposition_of_localHurwitzExponent` |
+| C2c | `QuadraticTwo.lean` | degree 2 in characteristic 2, exactly, by the trace character | the analogue of `Quadratic.lean` |
+| C2d | `AssemblyTwo.lean` | every finite field of characteristic 2 | D1, E, A, B, C are characteristic-free and reused |
+
+- **C2a done**: `dir_good_lines_two` (`n ≥ 3`), standard axioms; `E' = 0` so `E = expand 2 Ẽ`; triple roots through the Hasse derivative `D²`; same `v`.
+- **C2b done**: `dir_genus_le_two`, standard axioms, and its proof uses no hypothesis on the characteristic: the divisor of `dt`, with
+  `v(ρ)²·dt = −Wᵢ(ρ)·dρ` at each ramified place (`ord_W(dt) = mult_β(Wᵢ) ≤ 2n − 2`), wild or tame.
+- **Degree 2 in characteristic 2 has a different main term** (computed): the density is `2^{−r}`, `r = Σ_α (1 + d_α)` over the distinct
+  linear coefficients `α` of the shifts, `d_α` the `𝔽₂`-dimension of the span of the `βᵢ − βⱼ` with `αᵢ = αⱼ = α`. It is `2^{−k}` exactly when
+  those differences are independent; four constant shifts with `β₄ = β₁ + β₂ + β₃` give `q²/8`, not `q²/16` (the fourth trace condition
+  follows from the other three). C2c is stated with this weight.
+- **C2d done**: `prime_tuples_char_two` (`n ≥ 3`, characteristic 2), standard axioms. With `prime_tuples_odd`: every finite field, every `n ≥ 3`.
+- Joins: 927 (characteristic 2, `n ≥ 3`). C2c (`prime_tuples_quadratic_two`, the `2^r` weight) was stopped unfinished; statement fixed above.
+
 ## Characteristic 2
 
 Not in this route. In characteristic 2 every critical point is a double root of `f'` (`f' ∈ k[X²]`), the discriminant is a square, and

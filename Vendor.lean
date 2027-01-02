@@ -17279,6 +17279,15 @@ import Vendor.Whole.Jan01.PrimeTuples.DirGenus
 import Vendor.Whole.Jan01.PrimeTuples.DirClasses
 import Vendor.Whole.Jan01.PrimeTuples.DirWeil
 import Vendor.Whole.Jan01.PrimeTuples.DirAssembly
+import Vendor.Whole.Jan01.PrimeTuples.DirGenusTwo
+import Vendor.Whole.Jan01.PrimeTuples.DirMorseTwo
+import Vendor.Whole.Jan01.PrimeTuples.AssemblyTwo
+import Vendor.Whole.Jan01.AlmostEveryGap.Defs
+import Vendor.Whole.Jan01.AlmostEveryGap.Fringes
+import Vendor.Whole.Jan01.AlmostEveryGap.BrightFringes
+import Vendor.Whole.Jan01.AlmostEveryGap.SingularSeries
+import Vendor.Whole.Jan01.AlmostEveryGap.MajorArcs
+import Vendor.Whole.Jan01.AlmostEveryGap.Assembly
 import Vendor.Whole.Jan01.OpenAIBlochKato.Defs
 import Vendor.Whole.Jan01.OpenAIBlochKato.Statement
 import Vendor.Whole.Jan01.OpenAIBlochKato.Uses

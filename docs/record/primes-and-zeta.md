@@ -612,6 +612,18 @@ and to one root at infinity, so `∞` is unramified (`dir_stabilizer_infty`), th
 `𝔽̄_q(t)` (`closure_stabilizers_eq_top_of_unramified`), and on the lines off a nonzero `Φ` (`dir_good_lines`) every inertia group is one transposition:
 the group is `S_nᵐ` (`dir_line_full`) and `2g ≤ 2m²n|G|` (`dir_genus_le`). Route: `dag/plans/2027-01-01_prime_tuples_small_characteristic.md`.
 
+In characteristic 2 the same count holds for every `n ≥ 3` (join 927, `RH.PrimeTuples.prime_tuples_char_two`): there `W = g'v + gv'` is a square, the
+generic Morse conditions are read through the Hasse derivative (`dir_good_lines_two`), and the genus bound `dir_genus_le_two` holds with wild
+ramification. Degree 2 in characteristic 2 has density `2^{−r}`, `r` the rank of the shifts' trace conditions, not `2^{−k}`.
+
+**Prime pairs at almost every gap** (join 928, `RH.AlmostEveryGap`, `Vendor/Whole/Jan01/AlmostEveryGap/`). The pair count at gap `h` is the
+`h`-th harmonic of the intensity of the prime wave `S(α) = Σ Λ(n)e(nα)` (`harmonic_eq`). The bright fringes at `a/q` carry `μ(q)/φ(q)` times the flat
+wave (`bright_fringe`, from the tree's GRH through Gauss sums), and their share of gap `h` is the singular series
+`𝔖(h) = 2C₂ ∏_{p∣h, p>2} (p−1)/(p−2)` (`singSeries_even`); off the fringes `|S| ≤ C x^{7/8} log⁴ x` (`faint_background`). So
+`Σ_{h ≤ x} (Σ Λ(n)Λ(n+h) − 𝔖(h)(x − h))² ≤ C x^{11/4} log¹⁶ x` (`almost_every_gap`), and past `2⁴¹` all but `C x^{3/4} log¹⁶ x` of the even gaps
+`h ≤ x/2` occur among the primes below `x` (`prime_pairs_almost_every_gap`). It does not name a gap: the faint part's phase at one harmonic is the
+parity step.
+
 Open: characteristic 2 in degree `≥ 3`; degree 4 for `q ≡ 1 mod 4`; twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`) and the prime k-tuples conjecture, whose first case it is, of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`). The whole numbers lack a lower bound for `Σ Λ(n) Λ(n + 2)`: every folder was searched
 for one by the mathematics on 2027-01-01 and none is there (`dag/plans/2027-01-01_twin_primes_next.md`).
