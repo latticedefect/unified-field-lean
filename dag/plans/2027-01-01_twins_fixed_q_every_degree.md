@@ -249,3 +249,65 @@ these is to be searched by statement before any is called missing. And the bridg
 3. The bridge (a), in the port's cone (building there starts the rebuild of about 2,164 port modules: at a quiet time, one build).
 4. Prop. 1 on (a), 03V2, 03VH, the pole argument and (b).
 5. Prop. 2 on Pellet and (c); the assembly.
+
+## (I) and (II) themselves (Tom, 2027-01-01: "do (I) and (II)")
+
+**Neither has an elementary route to its range** (checked 2027-01-01). (II): Fourier duality over `Π_P k_P` with Weil's bound for one variable
+reaches `t > ½ Σ deg P` (Pólya–Vinogradov); Lemma 3 is used at `t ≈ M/(600p)`, far below, where only square-root cancellation in all `t`
+variables (Deligne, with the Betti numbers of the arrangement) serves. (I): GRH for the Dirichlet `L`-functions mod `g` (Weil for curves, in
+the tree) gives `|S_a − qⁿ/φ(g)| ≤ m q^{n/2}`, below the main term `q^{n−m}` only for `m < n/2`; Prop. 1 needs `m ≤ 101n/200`, level beyond
+`½`, which is what (I) is.
+
+**Done, no port** (`Arrangement.lean`, `RH.TwinEveryDegree.Arrangement`, standard axioms, built, in `Vendor.lean`): **`shortSum_eq_arrangement`**:
+Lemma 3's short sum is `Σ_{c ∈ 𝔽_qᵗ} 1[c off the hyperplanes ℓ_{σθ_P,a}, a ∈ C_P] χ_q(Π_P Π_{a ∈ S_P} N(v_c − a))`; `norm_eq_prod_hyperplane`: each
+norm is `Π_σ ℓ_{σθ_P,a}(c)` in `F̄`, `ℓ_{θ,a}(c) = Σ_{i<t} cᵢθⁱ − a(θ)`; `card_embeddings`: `deg P` of them, so `M = Σ_P |C_P| deg P`
+hyperplanes in `𝔸ᵗ`.
+
+**Done, no port, 2027-01-01 (cont.)** (standard axioms, in `Vendor.lean`):
+- `AffinePoints.lean` (`RH.TwinEveryDegree.AffinePoints`): **`specPointsEquiv`** (the port's `fieldValuedPoints` of `Spec A` over `Spec k` are
+  the `k`-algebra maps `A → K`), `awayPointsEquiv`, `quotPointsEquiv`, `arrangementPointsEquiv`, `coverPointsEquiv`, `card_arrangementPoints`,
+  `card_coverPoints`, **`sum_quadraticChar_eq_card_sub_card`**: `Σ_{c ∈ Kᵗ, g(c) ≠ 0} χ_K(f(c)) = #V_{g,f}(K) − #U_g(K)`,
+  `U_g = Spec k[c][1/g]`, `V_{g,f} = Spec k[c, y][1/g]/(y² − f)`. With `shortSum_eq_arrangement`, Lemma 3's short sum is `#V − #U` for two explicit
+  affine varieties: the bridge (a) for (II).
+- `ClassPoints.lean`: **`sum_polyLambda_mul`** (the prime polynomial theorem with a weight), **`card_minpoly_eq`** (`deg P` elements of `L` have
+  minimal polynomial `P` when `deg P ∣ [L : F]`), **`progSum_eq_card`**: `S_a(1) = #{x ∈ L : (minpoly x)^{n/deg} ≡ a (mod g)}` for any `L ⊇ F` of
+  degree `n`: the fixed points of `σ ∘ Fr` on the ordered-root cover, the bridge for (I).
+
+- `LemmaThreeAssembly.lean`: **`shortComplete_of_arrangementCohomology : ArrangementCohomology F → ShortComplete F`**. `ArrangementCohomology` is Lemma 3's cohomology as Frobenius eigenvalue multisets `A i` on `H^{2t−i}_c(U, ℒ)` and `B i` on `H^{2N−i}_c(W, ℒ)` (`W` the product of the punctured lines, `N = Σ deg P`): the two trace formulas, vanishing above `2 dim`, Weil II (`‖α‖ ≤ √q^{2t−i}`), Lemma 1 (`|A i|, |B i| ≤ C(M, i)`) and the low degrees (`A i = q^{t−N} B i` for `i < t − 1`). The degrees `i < t − 1` cancel and each `i ≥ t − 1` leaves `≤ 2 C(M, i) q^{−i/2}`: Lichtman's constant exactly. So (II) is `ArrangementCohomology`, for the port.
+
+- `ClassAssembly.lean`: **`classComparison_of_classCohomology : ClassCohomology F → ClassComparison F`** (`ClassCohomology`: the weighted Frobenius eigenvalues on `Hⁱ_c` of the ordered-root covers over `a` and `b`, equal above `D + 1`, `≤ n q^{(D+1)/2}` at or below, total size `≤ 2^{D+5n+1}` each), and **`twinCount_of_cohomology : ClassCohomology F → ArrangementCohomology F → TwinCountEveryDegree F`**: Theorem 1 from the Frobenius eigenvalues of the two explicit families, standard axioms.
+
+**The rest is in the AxiomWeil port** (Weil II `LAdicSheaf.weightBound` 03VH, the trace formula 03V2, twisted trace formulas, Poincaré duality,
+purity and Kummer theory are there). The first build in the port's cone recompiles the ~2,164 stale modules (an hour or more), then one module
+at a time.
+
+(II), in order:
+1. `U = 𝔸ᵗ − ⋃ ℓ = 0` over `𝔽_q` as a scheme of the port (separated, finite type, a compactification), `U(𝔽_q)` = the `c` off the hyperplanes.
+2. The Kummer sheaf `ℒ_χ(f)`, `f = Π_{S} ℓ ∈ 𝔽_q[c]`, as `ρ : π₁(U) → GL₁(ℚ₂)` of order 2, continuous, with `HasDeligneConclusions` (finite image).
+3. Its trace function: the Frobenius trace at `c ∈ U(𝔽_q)` is `χ_q(f(c))`; with 03V2, `Σ_{c ∈ U(𝔽_q)} χ_q(f(c)) = Σ_i (−1)ⁱ Tr(Fr | Hⁱ_c(U_k̄, ℒ))`.
+4. Lemma 1: `dim Hⁱ(U_k̄, 𝔽₂) ≤ C(M, i)`, spanned by products of Kummer classes (Gysin sequences for the arrangement, by deletion–restriction).
+5. Poincaré duality on the smooth `U` of dimension `t`, integral vanishing (Nakayama), restriction from the product of punctured lines.
+6. Weil II on the degrees left, and the assembly into `ShortComplete`.
+
+(I), in order: the bridge `S_a(1) = #{x ∈ 𝔽_{qⁿ} : Π_{i<n}(T − x^{qⁱ}) ≡ a (mod g)}`, fixed points of `σ Fr` on the ordered-root cover `X_a`
+(no port); `X_a`, the family `a(t) = (1 − t)a + tb` and its compactification in `(ℙ¹)ⁿ × C`; Artin vanishing and generic base change in
+degrees `> D + 1` (in the repo, found 2027-01-01 at Tom's word "we have it in the repo": **Artin vanishing** is Stacks 0F0V, `Stacks.EtaleCohomology.etaleCohomologicalDimension_le_topologicalKrullDim_add`, `cd(X) ≤ dim X + cd(K)` for `X` affine of finite type over `K` (`CohomologicalDimension/AffineFiniteType.lean`, with 0F0X for higher direct images, `AffineHigherDirectImageSupport.lean`, and the reduction to affine space by Noether normalization); for **generic base change** the port has the finiteness theorem, `R^q f_*` constructible (Stacks 0GKW, `ConstructibleSheaves/HigherDirectImage*.lean`) and generic trivialisation (`Constructible/GenericTrivialization.lean`, a constructible sheaf is finite locally constant on a dense open); **weak Lefschetz** is in OpenAI's BSD (`OAI.NumberTheory.BirchSwinnertonDyer.BSD.Plate.QP.weak_generic`, `affine_vanishing`: Betti cohomology of smooth affine varieties over `ℂ`, generic hyperplane cuts concentrated in degree `d`), in characteristic 0; Künneth for mod-`ℓ` étale cohomology in Leray–Hirsch form is grh-compact's named statement `exists_lerayHirsch_basis` (`Ports/GrhCompact/Lib/Cohomology/Kunneth/LerayHirschBasis.lean`)); Weil II below; Lemma 2 (`b_c(V) ≤ 2^r C(N + 1, r + 1)` for `r`
+quadrics: Katz's affine weak Lefschetz, a pencil to diagonal quadrics, squaring maps, Lemma 1); the Leray degeneration and Bézout's
+presentation of `G_a`; `pole_argument_bound`. (II) first: it needs only Lemma 1 on top of what the port has.
+
+**Lemma 1 on the port's theorems** (route fixed 2027-01-01, after Tom's "we have it in the repo"). `U_M = 𝔸ᵗ − (H₁ ∪ … ∪ H_M)` over `k̄`,
+`Λ = ℤ/2`. Deletion: `U_M = U_{M−1} − D`, `D = H_M ∩ U_{M−1}` the zero locus of the linear form `ℓ_M`, a principal smooth divisor, itself an
+arrangement complement of at most `M − 1` hyperplanes in `H_M ≅ 𝔸^{t−1}`.
+1. The sequence `0 → j_!Λ_U → Λ_X → i_*Λ_D → 0` and the long exact sequence of `Ext(−, Λ_X)` (Mathlib's `Abelian.Ext` sequences), with
+   `Ext^q_X(j_!Λ_U, Λ_X) = Hᵠ(U)` and `Ext^q_X(Λ_X, Λ_X) = Hᵠ(X)`.
+2. Purity: `Ext^q_D(G, Λ_D) ≅ Ext^{q+2}_X(i_*G, Λ_X)`, `Ext^{<2} = 0`: **`Stacks.EtaleCohomology.exists_ext_purity_principalDivisor`**
+   (`Purity/PrincipalDivisor.lean`, SGA 4 XVI 3.7), through `ExtOfComplementDirectImage.lean`.
+3. The Gysin sequence `H^{q−2}(D) → Hᵠ(U_{M−1}) → Hᵠ(U_M) → H^{q−1}(D) → …`, so `dim Hᵠ(U_M) ≤ dim Hᵠ(U_{M−1}) + dim H^{q−1}(D)` and, by
+   induction and Pascal, `dim Hᵠ(U_M) ≤ C(M, q)`.
+4. Base `M = 0`: `Hᵠ(𝔸ᵗ_{k̄}, ℤ/2) = 0` for `q ≥ 1`. In the port: `H¹(𝔸ⁿ, μ_ℓ) = 0` (`subsingleton_sheafH_one_rootsOfUnity_affineSpace`,
+   `Duality/KummerAffineSpaceClass.lean`), `Hⁱ_c(𝔸¹)` (`FourierDeligne/AffineLineUnitCompactSupport.lean`), Leray as a vanishing criterion
+   (`CohomologicalDimension/LerayVanishing.lean`, `subsingleton_sheafH_of_forall_rightDerived_etaleAbelianDirectImage`) along
+   `𝔸ᵗ → 𝔸^{t−1}`; Artin vanishing (0F0V) bounds the degrees by `t`.
+5. Spanning by Kummer classes (`KummerTheory/`, `Duality/KummerFlagClass.lean`): the connecting map sends the Kummer class of `ℓ_M` to `1`.
+Then the twisted sheaf mod 2 is the constant sheaf, Nakayama to `ℤ₂`, Poincaré duality (`Duality/PoincareDuality*`), Weil II (`weightBound`)
+and the trace formula on `U` and `V` (`AffinePoints.sum_quadraticChar_eq_card_sub_card`) give Lemma 3.

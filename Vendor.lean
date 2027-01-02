@@ -17404,6 +17404,11 @@ import Vendor.Whole.Jan01.TwinEveryDegree.FibreSum
 import Vendor.Whole.Jan01.TwinEveryDegree.WSumAssembly
 import Vendor.Whole.Jan01.TwinEveryDegree.Section1Expand
 import Vendor.Whole.Jan01.TwinEveryDegree.Section1
+import Vendor.Whole.Jan01.TwinEveryDegree.Arrangement
+import Vendor.Whole.Jan01.TwinEveryDegree.AffinePoints
+import Vendor.Whole.Jan01.TwinEveryDegree.ClassPoints
+import Vendor.Whole.Jan01.TwinEveryDegree.LemmaThreeAssembly
+import Vendor.Whole.Jan01.TwinEveryDegree.ClassAssembly
 import Vendor.Whole.Jan01.DegreeFour.Basics
 import Vendor.Whole.Jan01.DegreeFour.Pairs
 import Vendor.Whole.Jan01.DegreeFour.Single
