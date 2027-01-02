@@ -30,7 +30,7 @@ The coefficients lie in `ℤ[α]`, with no 2 in a denominator: the curve has goo
 
 **The other prime over 2.** `2 = αᾱ`, and the prime `(2, ᾱ)` sets `α = 1`: there the formula of `ω` is `0/0`, and it is the conjugate `ω̄ = 1 − ω`, the same formula with the root
 `ᾱ` (`omega_formula` holds for both roots), that reduces to the Frobenius. So at each prime over 2 the one of `ω, ω̄` in that prime reduces to the Frobenius, and the other to its
-dual `1 − π`.
+dual `1 − π` (proved in `VerschiebungTwo.reduction_is_verschiebung`).
 
 **Triviality and what is not here.** The reduction is of the formula: the formula of the reduced curve's Frobenius is the reduction of `ω`'s. That the reduction of an endomorphism is
 computed by reducing its formula is the definition for a curve with good reduction and a formula with integral coefficients; a Néron model is not built. The sign `s = +1` in
