@@ -24564,3 +24564,11 @@ The overnight run; chapter 8, §8.1.2 (item 4). `Vendor/Whole/Jan02/NightMatter/
 The overnight run; chapter 6, §6.2. `Vendor/Whole/Jan02/NightMatter/GoldenNorms.lean`, `RH.NightMatter.GoldenNorms`, standard axioms, built.
 
 The port had `137² + 137 − 1 = 18905 = 5·19·199`. **`golden_denominator`**, `at_137`: it is `det(137 − B₂)` on the golden plane, the norm of `137 + φ`. **`primes_of_norm`**: a prime that divides the norm of a golden number without a whole factor is 5 or `±1 mod 5`; so 5, 19, 199 here, and 11, 19, 109, 271 in join 1038, could be no others. `199 = 197 + 2` is a coincidence, and the file says so. No wording on `α` is changed.
+
+## 1053. The golden Frobenius at 2 is one turn seen in two places, 2027-01-02
+
+The overnight run; chapter 6, items 46 and 47. `Vendor/Whole/Jan02/NightMatter/GoldenTurn.lean`, `RH.NightMatter.GoldenTurn`, standard axioms (or fewer), built.
+
+The port had `Δ₊Δ₋ = 41` as numbers. **`P_irreducible`**: `X⁴ + X³ + 3X² + 2X + 4`, the Frobenius polynomial of join 1038 (`walk_root`), does not split over `ℚ`, so a root generates a field of degree four (`four`), with `√5` inside (`sqrt_five_inside`). **`both_turn`**: every root has the size `√2`, is not real, and has the sum `−φ` or `φ − 1` with its conjugate. **`forty_one`**: 41 is the norm of `z² − 8`.
+
+**What it teaches.** The two golden values are one Frobenius seen in the two real places of `ℚ(√5)`, and it is a turn in both; the golden surface is not two elliptic curves side by side at 2. **Limit:** it is about the polynomial; the surface is not in the tree.

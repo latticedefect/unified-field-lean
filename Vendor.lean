@@ -17809,3 +17809,4 @@ import Vendor.Whole.Jan02.NightMatter.TurnCount
 import Vendor.Whole.Jan02.NightMatter.ElectronClock
 import Vendor.Whole.Jan02.NightMatter.TimeDirections
 import Vendor.Whole.Jan02.NightMatter.GoldenNorms
+import Vendor.Whole.Jan02.NightMatter.GoldenTurn
