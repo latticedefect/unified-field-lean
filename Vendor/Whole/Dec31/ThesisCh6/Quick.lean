@@ -6,7 +6,7 @@ import Vendor.Whole.Dec31.ThesisCh6.Resultants
 /-!
 # Thesis chapter 6 (September text, α from the 167 network): quick closes and the finite searches, restated structurally
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 64, 96, 123, 126, 127, 135, 136 of
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Items 64, 96, 123, 126, 127, 135, 136 of
 `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`. Searched first: `ThesisCh4/PhiIdentities.i126` (the odds `2 + √3`),
 `Dec29/DimensionVelocity/Rungs.doppler_four` (`2 + √3` as the Doppler unit), Mathlib's Pell theory (`Pell.IsFundamental`),
 `ThesisCh6.DigitStructure` (the corner kernel `c* + k(a, b)`, `Balanced`). No Pfaffian in Mathlib or the tree.

@@ -21,7 +21,7 @@ characteristic polynomial of `B₂(167)` (`Algebraic.root_of_fixed`). Off the po
 With the 16 poles this is the chapter's "the other fifteen roots interlace the spectrum": 16 real roots, one in each of the
 15 gaps of `{0} ∪ spec` and one above `3`, for the degree-16 `F` (`Algebraic.F0Z_natDegree` at `δ = 0`).
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 -/
 
 namespace RH.ThesisCh6.InterlaceAlpha

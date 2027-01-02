@@ -6,7 +6,7 @@ import Vendor.Whole.Dec31.ThesisCh6.Characters
 /-!
 # Thesis chapter 6 (September text), §6.4.6–6.4.7: the rows of `A` are rows of the Weil `S`-matrix of `(ℤ/12, x²/24)`
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 120, 131, 138, 139, 140 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Items 120, 131, 138, 139, 140 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`
 (receipts `98_digit_rows_are_modular_characters.sage`, `99_weil_representation_and_the_corner_forms.sage`). Searched first:
 the tree has no discriminant forms, Weil representations or Gauss sums of `ℤ/12`; the colour rows as character sums are
 `Characters.mod3_is_character_sum`, used here. Fresh proofs otherwise.

@@ -5,7 +5,7 @@ import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 /-!
 # Thesis chapter 6 (September text), §6.4.6: the rows of `A` are characters of `ℤ/12`, and the rational Satake phases
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 112, 113, 118 (in part), 120–122 of
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Items 112, 113, 118 (in part), 120–122 of
 `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
 
 * **The two corners (§6.4.6, receipt 98).** `SL₂(ℤ)^ab ≅ ℤ/12` with `T ↦ 1`, `S ↦ 9`, `ST ↦ 10`, `(ST)² ↦ 8`, `−1 ↦ 6`.

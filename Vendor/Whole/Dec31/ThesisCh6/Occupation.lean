@@ -6,7 +6,7 @@ import Vendor.Whole.Dec31.ThesisCh6.Sectors
 /-!
 # Thesis chapter 6 (September text), §6.4.1: `δ` is not a rational multiple of a sector occupation
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Item 75 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`. Joined by name: the
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Item 75 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`. Joined by name: the
 degree-16 fixed point `RH.ThesisCh6.Degree16.geometry_degree` (minimal polynomial `F₀`, degree exactly 16), the sector split
 `RH.ThesisCh6.Sectors.resolvent_sectors` (`steps = light + golden + wild`) and `golden_closed`, the tree's
 `δ = 22747610304954587/5503765708800000000` (`RH.AlphaDigits.delta_eq`).

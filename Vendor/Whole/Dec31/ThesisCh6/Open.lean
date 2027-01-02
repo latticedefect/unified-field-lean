@@ -11,7 +11,7 @@ import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 
 `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`, the items left open after the wires. Built on `Dec14/AlphaDigits` (the map,
 its walk-series bounds and its kernel window method) and `Dec14/GapSurvival` (`alphaMap`, the contraction, `banach_Icc`).
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 
 * **The geometry-only fixed point** (item 15). With `δ = 0` the map `β ↦ 137 + Tr[B(βI − B)⁻¹]` has one fixed point above
   the photon pole, in `(137.0318670267255, 137.0318670267256)`: the network alone gives `137.031867026725520…`

@@ -22,7 +22,7 @@ import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 * **The golden operator on E₈** (item 97): `G² + G − 1 = 0` for `G = C⁶ + C²⁴` (`E8Fold.goldE8_golden_vendored`).
 * **214 = 2·107** (item 145, `ThesisCh4.Phi.i144`).
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 -/
 
 namespace RH.ThesisCh6.Wires3

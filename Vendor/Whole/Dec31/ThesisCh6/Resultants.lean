@@ -5,7 +5,7 @@ import Vendor.Whole.Dec14.AlphaDigits.AlphaDigits
 /-!
 # Thesis chapter 6 (September text), §6.4.2: `det A = −2304/3` from the remainders and the resultants
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Item 94 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md` (receipt 176).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Item 94 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md` (receipt 176).
 Searched first: the tree has `det A = −768` by an LU certificate (`RH.AlphaDigits.det_cornerA`) and no resultants; Mathlib has
 `Polynomial.resultant` with `resultant_mul_left`, `resultant_X_sub_C_left`, `resultant_X_add_C_left`, `resultant_map_map`.
 

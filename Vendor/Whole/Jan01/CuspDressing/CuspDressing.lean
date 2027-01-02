@@ -112,7 +112,7 @@ theorem lt_high : bareRule + steps highEnd < highEnd := by
       ((21454 : ℤ) : ℝ) / highEnd ^ 9) + ((101710 : ℤ) : ℝ) / (highEnd ^ 9 * (highEnd - 3)) < highEnd := by rw [bare_eq]; unfold highEnd; norm_num
   linarith
 
-/-- **The equation with the rule has exactly one solution**, `137.0359991494009002…`. No digit and no measured number enters. -/
+/-- **The equation with the rule has exactly one solution**, `137.0359991494009002…`. The form of the rule was found by a search with the needed size of `δ` known. -/
 theorem cusp_coupling : ∃! β, Dressed bareRule β ∧ lowEnd < β ∧ β < highEnd := by
   have h3 : (3 : ℝ) < lowEnd := by unfold lowEnd; norm_num
   have hlh : lowEnd ≤ highEnd := by unfold lowEnd highEnd; norm_num

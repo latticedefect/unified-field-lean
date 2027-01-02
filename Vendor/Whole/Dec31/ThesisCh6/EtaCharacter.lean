@@ -4,7 +4,7 @@ import Vendor.Whole.Dec31.ComputableEq.ComputableEq
 /-!
 # Thesis chapter 6 (September text), §6.4.6: `SL₂(ℤ)^ab ≅ ℤ/12`, and the character is `η²`'s
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 118 and 119 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Items 118 and 119 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`
 (receipt `98_digit_rows_are_modular_characters.sage`, which got `ℤ/12` from GAP on the presentation).
 
 * **The law of `η²`** (item 119). `η²(τ + 1) = ζ₁₂ η²(τ)` (`eta2_T`, from the product `η = q^{1/24} ∏ (1 − qⁿ)`, fresh:

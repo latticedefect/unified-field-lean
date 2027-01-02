@@ -22,7 +22,7 @@ import Vendor.Whole.Dec31.ComputableEq.ComputableEq
   197, 263, 349 (`ThesisCh4.Cascade.lepton_no_golden`): `levels`.
 * **(3, 4, 5)** (item 86): the only integer right triangle with doubled area equal to perimeter (`Cascade.three_four_five`).
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 -/
 
 namespace RH.ThesisCh6.Wires2

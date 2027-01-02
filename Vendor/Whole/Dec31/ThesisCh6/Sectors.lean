@@ -8,7 +8,7 @@ import Vendor.Whole.Dec31.ThesisCh4.CharPoly
 /-!
 # Thesis chapter 6 (September text), §6.2.3, §6.3.2, §6.6.5: the cavity and the resolvent, sector by sector
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 51, 150 and 59–63 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Items 51, 150 and 59–63 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
 
 **The join.** The tree has the fifteen eigenvalues twice: as `RH.GapSurvival.spec167` (the spectral theorem for the
 mass-symmetrised matrix, the variable of the α map `RH.AlphaDigits.alphaFull` and of `RH.DressedLight.steps`), and as the

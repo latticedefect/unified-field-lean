@@ -21,7 +21,7 @@ it has no Smith form of `A` and no count of the balanced solutions, which are pr
   (12, −27)` is balanced with `|c|² = 21650 < 24404` (`smaller_norm`), so the norm alone does not pick `c*`: the two
   depth digits `c₅ = −97`, `c₈ = −26` do (`Digits.depth_closure`).
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 -/
 
 namespace RH.ThesisCh6.DigitStructure

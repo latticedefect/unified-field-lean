@@ -6,7 +6,7 @@ import Vendor.Whole.Dec26.LightCoupling.OneUnit
 /-!
 # Thesis chapter 6 (September text), §6.10: `α⁻¹` is an algebraic number
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction). Items 170–171 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test. Items 170–171 of `dag/plans/2026-12-31_thesis_ch6_lean_todo.md`.
 
 The chapter (receipt 15, block 7): clearing denominators in `(β − 122 − δ)P(β) = βP′(β)`, `P = charpoly B₂(167)`, gives an
 integer polynomial of degree 16 whose largest real root is `α⁻¹`; with `δ = 0` it is monic,

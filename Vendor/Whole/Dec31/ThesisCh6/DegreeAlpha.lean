@@ -5,7 +5,7 @@ import Vendor.Whole.Dec31.DedekindGalois.Rabin
 # `α⁻¹` is algebraic of degree exactly 16 (ch. 6 items 170, 75 at `α⁻¹` itself)
 
 α from the 167 network: derived (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which
-corner functional (§6.4.2), and the identification with the measured `α⁻¹` (a prediction).
+corner functional (§6.4.2), and the identification with the measured `α⁻¹`; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 
 Tom, 2027-01-01: "we should have those already in the thesis". `Degree16` gave degree 16 at the geometry-only value (`δ = 0`);
 here the same for the fixed point *with* the digits, `α⁻¹` itself (the tree's `RH.AlphaDigits.alpha_theorem`). Its polynomial is

@@ -15,7 +15,7 @@ is an algebraic integer of degree exactly 16 (`geometry_degree`, with the minima
 chain `X^{167}, X^{167²}, …, X^{167^16} = X` (`hchain_ok`, each link `h1_link … h16_link` by `decide`, one declaration each) and an inverse of `X^{167^8} − X` (`inv167`).
 Sage's factorisation of `F₀` mod 167 is `[16]`; it only chose the prime, and nothing of it is used.
 
-**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹ (a prediction).
+**α from the 167 network: derived** (`RH.AlphaNetwork.alpha_from_network`, Tom 2026-12-31). Open: which invariant sits at which corner functional (§6.4.2), and the identification with the measured α⁻¹; the table was chosen with the value of 2018 in view, so its agreement with that value is no test.
 -/
 
 set_option autoImplicit false
