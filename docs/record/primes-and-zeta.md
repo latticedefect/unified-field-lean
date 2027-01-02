@@ -218,6 +218,9 @@ unit `φ`: every speed there is one combination of `φ` and the primes of `ℤ[�
 The ratio was in the derivation chain as a flow through a crystal: six channels forward and one back, `5/7` (19 January 2026), the speed of 6 (`RH.PrimeSpeeds.Crystal.crystal_flow`, join 945). It is what goes forward less what comes back. A walk with `q + 1` neighbours, one of them the way
 back, and no closed loop has the speed `(q − 1)/(q + 1)` (`walk_speed`). On the crystal itself, with twelve neighbours and closed loops, the walk comes to rest (`crystal_stops`). What the crystal shares with the network of the prime 11 is the number of neighbours, and nothing more is proved.
 
+That walk is Hecke's operator. `T_p/(p + 1)`, one step to a cover chosen at random, moves the means over the Hecke spheres exactly as the walk moves its distance (`RH.PrimeSpeeds.Network.hecke_walk`, join 952), so it goes out at the speed `v = (p − 1)/(p + 1)` (`hecke_speed`), as the plain walk does on
+every tree with `p + 1` neighbours (`tree_speed`). Ramanujan's bound `|λ| ≤ 2√p` says that a step leaves of a wave at most the share `√(1 − v²)` (`ramanujan_iff_dilation`). This is a reading of the bound and not a proof of it.
+
 ## The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros
 
 Laugesen's scalar operator (arXiv:2612.37040) is momentum dressed by Pólya's kernel, `T = Φ ∘ (−i d/dt) ∘ Φ⁻¹`; on the

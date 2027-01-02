@@ -22872,3 +22872,23 @@ Tom: "now mine his open branches". Read: pull requests 4 to 11 and `challenge/ca
 **Not here.** A single small body of any make; a law between pressure and density, so no star is built and no largest mass; whether the cost that is found is bounded below; what fills empty space and how much; the running of the couplings (measured `m_W²/m_Z² = 0.777`, `⅝` is where they are one).
 
 **Triviality.** All but the universes and the finite return are textbook results (Einstein and Grommer 1927; Tolman, Oppenheimer and Volkoff 1939; Glashow, Weinberg and Salam); the scalar is Ellis and Madsen's reconstruction (1991). New in the tree: that they stand on its metrics, in any dimension for the free fall, and from the law `Φ`.
+
+## 952. Hecke's operator is a walk that goes out at the speed `(p − 1)/(p + 1)`, and Ramanujan's bound is the time dilation of that speed, 2027-01-01
+
+Tom, 2027-01-01: "Prove it", of the walk of join 945, which was given by its distance alone.
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Network.lean`, `RH.PrimeSpeeds.Network`, 13 statements in `Axioms.lean`, standard axioms, no `sorry`, built (28 s).
+
+**Used by name.** `RH.GravityLaw.HoleLattice.coverOp` (Hecke's operator, `coverOp_eq_heckeOp`), `coverOp_coverSum`, `wave_coverOp`; `RH.QUE.heckeSphere`, `heckeSet`, `card_heckeSet`, `cover_split`; `RH.PrimeSpeeds.Crystal.mean`, `walk_speed`; Mathlib's `SimpleGraph.IsTree`.
+
+**Proved.**
+- **`hecke_step`**: Hecke's operator over `p + 1`, one step to a cover chosen at random, takes the mean over the Hecke sphere of radius `k` to `p/(p + 1)` of the next and `1/(p + 1)` of the one before.
+- **`hecke_walk`**: `(T_p/(p + 1))ⁿ F (z) = Σ_k prob p n k · (the mean of F over the sphere of radius k)` for every `F` of period one; the weights are the chances of the walk of join 945 (`prob_nonneg`, `prob_sum`). **`hecke_speed`**: its mean distance over `n` goes to `(p − 1)/(p + 1)`.
+- **`ramanujan_iff_dilation`**: `|λ| ≤ 2√q` exactly if `|λ/(q + 1)| ≤ √(1 − v²)`, `v = (q − 1)/(q + 1)` the speed of the walk; `wave_step`: on a Hecke wave `n` steps multiply by `(λ_p/(p + 1))ⁿ`.
+- **`tree_walk`**, **`tree_speed`**: on any tree with `q + 1` neighbours at every place the plain walk has the same distance and the same speed.
+
+**What it teaches.** The speed of a prime is how fast its Hecke operator carries away from a point. Ramanujan's bound is a statement about that speed: of every wave above the constant a step leaves at most the share `√(1 − v²)`.
+
+**Triviality.** The drift on a regular tree and the expansion of `T_pⁿ` in spheres are classical; `ramanujan_iff_dilation` is the identity `2√q/(q + 1) = √(1 − v²)`, one direction of which was `RH.BoostRotation.decay_le_time_dilation`. New in the tree: that the walk, the spheres and the speed are one statement about `T_p`.
+
+**Not here.** A proof of Ramanujan's bound for the waves. The lattices one prime step apart as a graph of Mathlib, with its distance equal to the exponent of the primitive cover; the theorems on `T_p` and on trees meet in the walk of the distance. A clock: the time dilation is the formula.

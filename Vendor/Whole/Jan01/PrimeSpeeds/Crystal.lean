@@ -19,7 +19,7 @@ In the tree: `velocity` (`YangMills.SurfaceGravity`), the crystal's twelve first
 
 **Triviality check.** The first three are arithmetic. The walk's speed is classical (the drift of the walk on a regular tree); the proof is the harmonic function `q^(−d)`, which bounds the number of returns. The mean square is that the twelve steps have length² 2.
 
-**What it is not.** The split six to one is put in by hand in the derivation chain, and here. The walk is given by its distance; that this is the distance of the walk on a tree is said and not proved. Nothing joins the crystal to the prime's network but the number of neighbours. The chain's `(5/7)^47` and `φ^(−47)` differ by a factor of about 900 and are not one number.
+**What it is not.** The split six to one is put in by hand in the derivation chain, and here. The walk is given here by its distance; `Network.lean` proves that this is the distance of Hecke's walk on the covers, and of the plain walk on every tree. Nothing joins the crystal to the prime's network but the number of neighbours. The chain's `(5/7)^47` and `φ^(−47)` differ by a factor of about 900 and are not one number.
 -/
 
 set_option autoImplicit false

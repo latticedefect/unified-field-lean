@@ -1,5 +1,6 @@
 import Vendor.Whole.Jan01.PrimeSpeeds.Golden
 import Vendor.Whole.Jan01.PrimeSpeeds.Crystal
+import Vendor.Whole.Jan01.PrimeSpeeds.Network
 
 #print axioms RH.PrimeSpeeds.PrimeSystem.exists_factor
 #print axioms RH.PrimeSpeeds.PrimeSystem.exponents_unique
@@ -32,3 +33,16 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Crystal
 #print axioms RH.PrimeSpeeds.Crystal.crystal_no_flow
 #print axioms RH.PrimeSpeeds.Crystal.crystal_square
 #print axioms RH.PrimeSpeeds.Crystal.crystal_stops
+#print axioms RH.PrimeSpeeds.Network.prob_nonneg
+#print axioms RH.PrimeSpeeds.Network.prob_sum
+#print axioms RH.PrimeSpeeds.Network.mean_eq_sum
+#print axioms RH.PrimeSpeeds.Network.hecke_step
+#print axioms RH.PrimeSpeeds.Network.hecke_walk
+#print axioms RH.PrimeSpeeds.Network.hecke_speed
+#print axioms RH.PrimeSpeeds.Network.dilation
+#print axioms RH.PrimeSpeeds.Network.ramanujan_iff_dilation
+#print axioms RH.PrimeSpeeds.Network.wave_step
+#print axioms RH.PrimeSpeeds.Network.nearer_unique
+#print axioms RH.PrimeSpeeds.Network.tree_step
+#print axioms RH.PrimeSpeeds.Network.tree_walk
+#print axioms RH.PrimeSpeeds.Network.tree_speed
