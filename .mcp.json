@@ -5,6 +5,11 @@
       "command": "uv",
       "args": ["run", "--script", "${CLAUDE_PROJECT_DIR:-.}/scripts/lean_lsp_tree.py"],
       "env": {"LEAN_LSP_MAX_OPEN_FILES": "1"}
+    },
+    "unified-field-guide": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/scripts/guide_mcp.py"]
     }
   }
 }

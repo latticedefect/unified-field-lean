@@ -6,6 +6,8 @@ Number theory and physics, and the theorems that join them, as one Lean proposit
 
 **In full:** [every milestone](docs/record/milestones.md) · [where each statement stands](docs/record/standing.md) · [the record by subject](docs/record/README.md) · [the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) · [the overview](https://latticedefect.github.io/unified-field-lean/overview.html)
 
+**New here, or asking an AI about this repository?** Start with [AGENTS.md](AGENTS.md). It includes an MCP server that answers questions about the project without a clone.
+
 ## Overview
 
 **Near a cosmological singularity, general relativity becomes number theory.** Three theorems of this repository say how:

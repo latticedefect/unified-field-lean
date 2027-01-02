@@ -1,3 +1,5 @@
+Visitors and their agents: read [AGENTS.md](AGENTS.md) first. This file is for the project's own sessions.
+
 # CLAUDE.md — unified-field-lean
 
 The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4.
