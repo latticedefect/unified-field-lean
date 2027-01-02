@@ -22972,22 +22972,23 @@ Tom, 1 January: "keep mining, do 367 935 145 208". `Vendor/Whole/Jan01/AbcErdos/
 
 ## 959. Does the flow bring a universe with a field back to round? Three endings, and one number at the start decides, 2027-01-01
 
-Tom: "chase whether the flow brings it back to round". `Vendor/Whole/Jan01/MatterFlow/BackToRound.lean`, `RH.MatterFlow`, 10 theorems, standard axioms, no `sorry`, built through the queue.
+Tom: "chase whether the flow brings it back to round". `Vendor/Whole/Jan01/MatterFlow/{BackToRound, ForAllTime}.lean`, `RH.MatterFlow`, 15 theorems, standard axioms, no `sorry`, built through the queue.
 
 **A correction.** Join 950 said that numbers from one round start showed the unevenness settling above zero. That run was stopped too early: the universe there (`q = 0.7`, `X = φ = 1`) does come back to round, slowly (`Y/X` is 1.51 at its greatest, 1.19 at `t = 900`, 1.002 at `t = 2·10⁷`).
 
-**Proved**, for the flow of join 950 with the field as the only source, the two sides across it equal at the start, for a flow that lasts for all of the time `t`; `X`, `Y` are the squares of the sides along and across, `q = κ/e²`.
+**Proved**, for the flow of join 950 with the field as the only source, the two sides across it equal at the start; `X`, `Y` are the squares of the sides along and across, `q = κ/e²`.
 - `fieldFlow_iff`: the equations are the flow of the tree's metric with the stress of the field, and the field's own flow. `across_equal`: the two sides across stay equal.
 - **`product_law`**: `1/(XY)` grows at the constant rate `2`, with the field or without it. **`kept`**: `φ` and `X − qφ²` fall by one and the same factor.
 - **`back_to_round`**: `qφ² < X`: back to round. **`on_the_line`**: `qφ² = X`: `Y/X` tends to `2`. **`crushed`**: `qφ² > X`: `Y/X` tends to infinity, the field to `φ₀(1 − X₀/(qφ₀²))`, and `Y` to half of `qφ²` at that value.
 - **`round_again_iff`**: a round universe with a field comes back to round exactly when `qφ² < X` at the start.
 - `own_time_ends`, `own_time_endless`: in the flow's own time the first two end after a finite time, the third never.
+- **`flow_from`**, **`flow_unique`** (Tom: "chase that the flow runs for all time"): from every start, with any three sides, any field along the first and any `q ≥ 0`, there is one flow for all `t ≥ 0`. The bound (`stays_bounded`): `log(X² + Y² + W²) + ½qφ²` grows at most at the rate `qφ₀²`, because without the field the sum does not grow (`heron`) and what the field adds it pays for by fading. The step from the bound to the flow is the tree's `RH.GravityLaw.BianchiNine.global_backward`. **`every_round_start`**: so for every size and every field there is the one flow, and it comes back to round exactly when `qφ² < X`.
 
 **What it teaches.** The line is where the square of the side equals the strength of the field, the quantity of `rest_with_field_iff`. Below it the curvature wins and the universe ends round, as without a field (`RH.HalphenFlow.universe_life`). Above it the field wins: the side along its lines goes to nothing and a sphere of two dimensions is left, held open by the field through it, for ever.
 
 **Triviality.** The system is solved exactly by the two laws; each ending is then a limit of known functions.
 
-**Not here.** Two different sides across the field; a fluid beside it, with which `X − qφ²` is not kept; that the flow lasts for all `t` from every start.
+**Not here.** The endings for two different sides across the field; a fluid beside it, with which `X − qφ²` is not kept.
 
 ## 956. The product of the primes' speeds is even less odd: seven tenths of the whole numbers, at the weight `1/n²`, have an even number of prime factors, 2027-01-01
 
