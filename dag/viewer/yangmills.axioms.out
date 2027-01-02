@@ -116,6 +116,11 @@
 -- module Vendor/Whole/Dec31/CurvatureGap/OneLink.lean cfd2c2eef8bd3e2f
 -- module Vendor/Whole/Dec31/CurvatureGap/OneStep.lean e01595b461e97688
 -- module Vendor/Whole/Dec31/CurvatureGap/Poincare.lean 392411152f4f1932
+-- module Vendor/Whole/Jan01/CrystalMorph/Ends.lean cde72ecc6bc40eeb
+-- module Vendor/Whole/Jan01/CrystalMorph/Hessian.lean e12c2b2f1337969c
+-- module Vendor/Whole/Jan01/CrystalMorph/SU2End.lean 05ea68c6d18a5f22
+-- module Vendor/Whole/Jan01/CrystalMorph/Shtuka.lean 96317922575f251e
+-- module Vendor/Whole/Jan01/FixedNetwork/NoFixedNetwork.lean a186aa69b04b9c0d
 -- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -237,6 +242,13 @@
 'RH.ColourMorph.morph_end' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourMorph.gap_held' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourMorph.gap_held_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalMorph.centre_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalMorph.su2_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalMorph.colour_morph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalMorph.step_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalMorph.morph_ends_on_shtuka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalMorph.alpha_spectrum_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FixedNetwork.no_fixed_network_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogLimit.cheapest_one_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThickClog.exists_rest_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThickClog.restPrice_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -367,4 +379,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 33406 MB, largest Lean process 10661 MB, 29 s compiling, done
+memguard: lowest available 13394 MB, largest Lean process 10429 MB, 22 s compiling, done
