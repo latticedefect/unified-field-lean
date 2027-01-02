@@ -30,4 +30,4 @@ Checked first, in Sage (`BrandtModule`, primes below 800) and with the tree's ow
 4. **Pages.** Joins 990 and 992 on the chapter 6 page (`thesis6.html`, where α is read from the network) and a line on the shtuka page's new
    section; joins 970 and 977 are already on the Yang–Mills and shtuka pages.
 
-**Done, 2 January:** item 1, `Vendor/Whole/Jan02/E8Level/Readings.lean`, join 1001 (`plus_one_137_iff`, `trace_B3_sq_iff`, `readings_at_167`). Lepton.lean's wording is unchanged; changing it waits on Tom. In the range the kernel checks, 143 = 11·13, which is not prime, also has `E_p(9) + 3E_p(1) = 72`.
+**Done, 2 January:** item 1, `Vendor/Whole/Jan02/E8Level/Readings.lean`, join 1001 (`plus_one_137_iff`, `trace_B3_sq_iff`, `readings_at_167`). Lepton.lean's docstring now says the claim holds against the lepton levels and, over all prime levels, at 167 and 191. In the range the kernel checks, 143 = 11·13, which is not prime, also has `E_p(9) + 3E_p(1) = 72`.

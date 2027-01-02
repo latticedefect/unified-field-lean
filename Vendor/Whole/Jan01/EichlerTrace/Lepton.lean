@@ -12,7 +12,8 @@ gives the trace of the square of the Brandt matrix at `5` at every prime level, 
 * **`trace_B5_sq`**: for the definite quaternion algebra ramified exactly at `p` (any `a, b` with
   `IsDefiniteRamifiedExactlyAt a b p`), any maximal order, the Brandt matrix `B(5)` of FLT's class set has
   `tr B(5)² = T(25) + 5h`: `136` at 167, `124` at 197, `178` at 263, `200` at 349. The class numbers are `15, 17, 23, 29`.
-* So `tr B₅² + 1 = 137` at 167 and `125, 179, 201` at the lepton levels: the chapter's claim is right.
+* So `tr B₅² + 1 = 137` at 167 and `125, 179, 201` at the lepton levels, so the chapter's claim holds against them; over all prime
+  levels it holds at 167 and 191 (`RH.E8Level.plus_one_137_iff`).
 
 **Why things are.** `tr B(5)²` counts the pairs of 5-steps that return, i.e. the elements of norm 25 in the classes' left orders
 (each weighted by `1/|O^×|`) plus the `5h` backtracking returns; Eichler's formula counts the first by the quadratic orders that

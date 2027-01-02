@@ -23871,7 +23871,7 @@ Tom: "Start with 137" (`dag/plans/2027-01-02_e8_level_next.md`, item 1).
 
 **What it changes.** Chapter 9's "167-exclusive" is right against the lepton levels and wrong against all levels: at 191 the network of
 2-isogenies has `tr B(5)² = 136` too. Chapter 8's `72` is shared with 179. Of the three trace readings only the root count of `E₈`
-selects 167. `RH.EichlerTrace.Lepton`'s docstring ("the chapter's claim is right") is left as written; it is a claim about the four levels.
+selects 167. `RH.EichlerTrace.Lepton`'s docstring now says so too (Tom: "Make the rewording"): the claim holds against the lepton levels, and over all prime levels at 167 and 191.
 
 **Found on the way.** In the range the kernel checks, 143 = 11·13 is not prime and still has `E_p(9) + 3E_p(1) = 72`; the first check
 over primes only had missed it, and the chunk leaves it out.
