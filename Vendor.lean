@@ -17787,3 +17787,6 @@ import Vendor.Whole.Jan02.NightMatter.MatterTones
 import Vendor.Whole.Jan02.NightMatter.OneQuadratic
 import Vendor.Whole.Jan02.NightQuantum.Kramers
 import Vendor.Whole.Jan02.NightQuantum.NetworkKO
+import Vendor.Whole.Jan02.NightLight.CrystalMotion
+import Vendor.Whole.Jan02.NightLight.HeckeBoost
+import Vendor.Whole.Jan02.NightLight.FrobeniusTurns

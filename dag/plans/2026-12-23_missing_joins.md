@@ -24374,3 +24374,15 @@ The overnight run, on the inversion: why doing it twice gives a sign in one plac
 **What it teaches.** A mirror that changes the sign when done twice needs a second state for every state it keeps, and there is no second light. The two mirrors of the tree are of different kinds: `J_B` keeps the operator and turns its flow round (time reversal), the one on the zeros keeps the flow and turns its generator round (charge conjugation).
 
 **Corrects** item 76 of chapter 11's list ("KO-dimension 6") for the network with chapter 5's grading. **Not touched:** chapter 5's product with Connes' finite space `F`, where the 6 comes from `F`. At 167 alone part of it is that 53 is odd; `only_zero` does not use that.
+
+## 1034. Hecke's step at a prime is a boost of the crystal of light by `log p`; Frobenius is a turn about its curve's own displacement, 2027-01-02
+
+The overnight run, on Tom's two patterns together: "things relativistic equations =, frobenius summing and multiplying". `Vendor/Whole/Jan02/NightLight/{CrystalMotion, HeckeBoost, FrobeniusTurns}.lean`, `RH.NightLight`, standard axioms (or fewer), built.
+
+**What was there.** The plane `U` with its boost and shears (`RH.D16Rung.boostU`, `shearF`, `boost_rapidity`), used for Kneser's step on `V ⊕ U`; the crystal of light as the whole lattice `A₁ ⊕ U` (join 1027), where Kneser's step cannot act (`no_neighbour`); the displacement `(#E, 1, p)` of a curve (join 1026).
+
+**Proved.** A whole `2 × 2` matrix moves the crystal (`lor`; `lor_mul`, `interval_lor`: every interval goes by `det²`). **`hecke_is_boost`**: each of Hecke's `p + 1` matrices at `p` is `p` times `boostU p` and a shear, the last with the boost backward. **`hecke_rapidity`**: the boost is the Lorentz boost of rapidity `log p`. **`hecke_mass`**: every mass goes by `p`. **`frobenius_fixes_body`**: the matrix of trace `a` and determinant `p` takes its curve's displacement to `p` times itself. **`trace_is_turn`**: for `a = 2√p cos θ` its trace is `p(1 + 2cos 2θ)`, a turn by `2θ` with the scale `p`; `half_turn`: for trace 0 two steps are the scale alone.
+
+**What it teaches.** What a prime does to light is a shear, a boost by `log p` and a scale `p`. Frobenius is a turn in the same space, and what it leaves at rest is the curve itself, as its numbers of points.
+
+**A reading, marked as one** (the picture, line 2): the shear is light's part, the boost the step out, the scale the compression. **Classical, and said so:** the action on binary forms is the symmetric square. **Beside** `RH.LightVortex.curve_moves`, which has the same turn, and `log p` as a boost: a different motion. **Not here:** the sum over the `p + 1` steps, which is Hecke's operator.
