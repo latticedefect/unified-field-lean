@@ -17823,3 +17823,4 @@ import Vendor.Whole.Jan02.NightQuantum.ZetaMirror
 import Vendor.Whole.Jan02.NightQuantum.PairSpinor
 import Vendor.Whole.Jan02.NightLight.FlipRate
 import Vendor.Whole.Jan02.NightLight.FullPlaces
+import Vendor.Whole.Jan02.NightLight.HorizonLatitudes

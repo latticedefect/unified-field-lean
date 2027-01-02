@@ -24688,3 +24688,13 @@ The overnight run; chapter 10, §10.1.1b, which the port had marked as not built
 **`full_places`**: over any commutative ring, the sum over the sets `S` of full places, `Σ_S (−z)^#S det B[S, S]`, is `det(1 − zB)`; `exchange`: the amplitude of `S` is the sum over the exchanges of its particles with their signs, so no two are in one place. **`full_is_primes`**, **`network_fermions`**: with join 1054, for non-negative whole `B` and `‖z‖‖B‖ < 1` it is `∏_d (1 − z^d)^(primes of length d)`; at 167 for `‖z‖ < ⅓`.
 
 **What it teaches.** One side is a sum over sets of full places and has no walks in it; the other is a product over prime walks and has no sets. Each prime walk is one fermion, a factor `1 − z^d`, as each prime is in `1/ζ`.
+
+## 1067. The velocity spectrum: the roots of `E₈` on five latitudes of the horizon, 2027-01-02
+
+The overnight run; chapter 5, §5.5.9. `Vendor/Whole/Jan02/NightLight/HorizonLatitudes.lean`, `RH.NightLight.HorizonLatitudes`, standard axioms, built.
+
+The port had `6 + 96 = 102` and `114` as numbers. **`horizon_speed`**, **`extremal_speed`**: the speed `Ω_H √g_φφ` of a Kerr hole's horizon, read from the entries of the tree's metric, is `a sinθ/√Σ`, and at `a = M` it is Tom's `sinθ/√(1 + cos²θ)`, which is that of light on the equator and nowhere else (`equator`). **`latitudes`**: take three coordinates of a root of `E₈` as its part in space. 40 roots have none; the other 200 lie, by the angle with `[111]`, on five latitudes with `v² = 0, 1/5, 1/2, 4/5, 1`, and number 32, 6, 60, 96, 6. **`speed_sum`**: `Σv² = 114`.
+
+**Two readings** (`two_readings`): with `sinh η` Tom's number, `tanh η = sinθ/√2` is the speed of the boost that the spin makes; his is the horizon's own.
+
+**How.** The 240 roots are not enumerated: 35 parts in space, and how many roots lie over each. **A picture, not a theorem:** that the roots live on a horizon.
