@@ -24428,3 +24428,15 @@ The overnight run, on "frobenius summing and multiplying"; the golden abelian su
 **Numbers, with their reason.** `11, 19, 49, 109, 144, 271` at `2, 3, 5, 7, 11, 13` are one theorem. The 144 at 11 is the norm of 12, since `T₁₁` is zero on the plane; nothing joins it to `144 − 7`. **Not here:** the Jacobian as a group, and that the curve belongs to the newform at every prime.
 
 **Near-duplicates noted:** `RH.OneRule.golden_commutant` (weaker hypothesis) and `RH.ThesisCh5.GoldenSurface.golden_commutant` (stronger conclusion); `only_the_step` has both.
+
+## 1039. The mirror on the zeros has the sign `−1` exactly when the zeros at the centre come in pairs, 2027-01-02
+
+The overnight run on the inversion. `Vendor/Whole/Jan02/NightQuantum/ZeroMirror.lean`, `RH.NightQuantum.ZeroMirror`, standard axioms, built.
+
+**What was there.** On the zeros of `ζ`, one coordinate for each, a mirror with `J² = −1` (`RH.MeetIntegers.Quaternion.quat_quat`) and one with `J² = 1` (`RH.SyntheticRR.Jop_Jop`); no file named both, and the multiplicities were left out.
+
+**Proved.** For an entire `Λ`, not zero, with `Λ(2c − s) = wΛ(s)` and its zeros on `Re s = c`, let `HM Λ` be `ℓ²` over the zeros with multiplicity, with the flow that turns the coordinate at the height `γ` by `e^{iγt}`. **`real_always`**: there is always an antilinear isometry that keeps the flow with `J² = 1`. **`quaternion_iff_even`**: there is one with `J² = −1` exactly when the order of `Λ` at the centre is even.
+
+**What it teaches.** Off the centre every zero has a partner that can carry the sign. At the centre the mirror leaves every zero where it is, and what the flow leaves at rest must pair off by itself (join 1033, Kramers). So the kind of the mirror is decided at one point.
+
+**Which mirror.** It keeps the flow and turns its generator round: of the kind of charge conjugation. Tom's `J_B` on the network keeps the generator and turns the flow round: time reversal. **Classical, and said so:** both halves; the one statement is new.
