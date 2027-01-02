@@ -25,6 +25,8 @@ In the index I found only the decay theorem of that family, `OAI.ClassicalON.mai
 
 **Done the same day (Tom: "port Lerch and Cheeger, then join them").** A: `RH.Lerch.oddLerch` is a theorem (`Jan01/LerchPort`, join 981). B: `RH.Bottleneck.uniformGap_iff_noBottleneck` (`Jan01/Bottleneck`, join 987), on any measurable space. From A, on 2 January: Chowla–Selberg in Gamma values at every discriminant below `−4` (`Jan02/GammaPeriods`, join 988).
 **Corrected:** DeepMind's Cheeger theorem is for finite spaces only. The index prints the statement without its section line `[Fintype S]`, and this list had said "on any space". Section hypotheses can be hidden in the same way in any row below.
+**Settled on 2 January: what DeepMind's theorems rest on.** A `megatheorem` is an axiom (`PaperLib/Meta/Megatheorem.lean`), and whatever depends on one must carry `@[megatheorem_corollary]`, which their linter enforces. Rows D, D′, E, H, J, K, L, N, O, R, U and V carry no tag, so by that rule they use the standard axioms only. RH and GRH are two of their axioms; here both are theorems.
+**Done on 2 January (Tom: "do both please").** J: `RH.PrimeClusters.maynard_tao` (`Jan02/PrimeClusters`, join 1020), `#print axioms` standard, with no hypothesis. D and D′: `RH.LogSobolev` (`Jan02/LogSobolev`, join 1021), `#print axioms` standard, and carried to one link of the lattice.
 
 ## 2. The found-table
 

@@ -379,6 +379,25 @@ hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` fo
   for every `n ≥ 1` and every `t`, with `𝔸ᵗ = affT k t` the iterated fibre product `Spec k ×_k 𝔸¹ ×_k ⋯ ×_k 𝔸¹` (smooth over `k`). Next:
   `#H⁰(𝔸ᵗ_k, ℤ/ℓ) = ℓ` (the same Leray iso in degree zero, `natCard_sheafH_zero_directImage`, and `H⁰(Spec k, μ_ℓ)`), then the induction
   over arrangements, `#Hᵠ(U_M) ≤ ℓ^{C(M, q)}`, from the Gysin step.
+
+
+## (I), carried out (session "Twin primes with wave interference", from 2027-01-02; Tom: "Close (I) and (II)", "Start (I) here")
+
+(II) stays with the session on `Jan02/ArrangementLemma1/`; (I) is done here, in `Vendor/Whole/Jan02/ClassComparison/`, one module at a time.
+
+**Done** (standard axioms, built, in `Vendor.lean`):
+- I.1 `OrbitPoly.lean`: `prod_galois_eq` (`Π_{τ ∈ Gal(L/F)} (T − τx) = (minpoly x)^{|Stab x|}`, the fibres of `τ ↦ τx` are cosets of the stabilizer and the image is the conjugacy class, Mathlib's `ConjRootClass.minpoly.map_eq_prod`), **`orbitPoly_eq`**: `Π_{i < n} (T − x^{q^i}) = (minpoly x)^{n/deg}`, `n = [L : F]`.
+- I.2 `FixedPoints.lean`: `TwistFixed` (`y_{i+1} = yᵢ^q` cyclically: `σ ∘ Fr` fixes `y`), `CoverCond` (`Π (T − yᵢ) ≡ a (mod g)`), **`twistFixed_iff`** (the fixed points are the Frobenius orbits), **`card_twistFixed`**: for `g` monic, `#{y ∈ L^{n+1} : σ ∘ Fr fixes y, y on X_a} = S_a(1) = progSum F (n + 1) g a`. So `S_a(1)` is the Lefschetz number of `σ ∘ Fr` on the ordered-root cover.
+
+**Left, in order** (every one in the AxiomWeil port unless marked):
+- I.3 `X_a` as a scheme of the port: `Spec F[y₀, …, y_n]/(the coefficients of (Π (T − yᵢ) − a) mod g)`, its `K`-points the `y` with `CoverCond` (the `(II)` side's `AffinePoints.specPointsEquiv`, `quotPointsEquiv`), `σ` permuting the coordinates; with I.2 the fixed points of `σ ∘ Fr` on `X_a(F̄)` number `S_a(1)`.
+- I.4 The twisted trace formula: `#Fix(σ ∘ Fr | X_a(F̄)) = Σ_i (−1)^i Tr(σ ∘ Fr | Hⁱ_c(X_a))` (the port's `Trace/Coefficient*TwistedTraceFormula*`, 03V2).
+- I.5 The comparison above `D + 1` (the geometric core): the family `a(t) = (1 − t)a + tb` over `𝔸¹`, its compactification in `(ℙ¹)ⁿ × C`, lisse cohomology sheaves, Artin vanishing (0F0V) and generic base change (0GKW and `GenericTrivialization`), so that `Hⁱ_c(X_a) ≅ Hⁱ_c(X_b)` compatibly with `σ ∘ Fr` for `i > D + 1`.
+- I.6 Weil II in degrees `≤ D + 1` (`LAdicSheaf.weightBound`, 03VH), with the weight `j ≤ n` of the Leray decomposition.
+- I.7 Lemma 2, the Betti bound `Σ dim Hⁱ_c ≤ 2^{D+5n+1}`: the Leray degeneration over `B_a`, Bézout's presentation of `G_a` by `2n` quadrics in `D + 3n` variables, Katz's affine weak Lefschetz, a pencil to diagonal quadrics, squaring maps, Lemma 1 (from the `(II)` side). Not in the port.
+- I.8 The assembly into `RH.TwinEveryDegree.ClassCohomology`.
+I.5 and I.7 are the large parts; I.3, I.4, I.6 use the port's theorems as they stand.
+- **I.3 done** (`CoverScheme.lean`, standard axioms, built, Mathlib-only): `coverRem`, `coverIdeal`, `coverRing` (`X_a = Spec F[y]/I_a`, `I_a` the coefficients of `(Π (T − yᵢ) − a) mod g`), `kills_coverIdeal_iff`, **`coverPointsEquiv`** (the `K`-points `Spec K ⟶ X_a` over `Spec F`, in the port's form, are the `y ∈ K^{n+1}` with `Π (T − yᵢ) ≡ a (mod g)`), **`card_fixed_coverPoints`** (over `L` of degree `n + 1`, the fixed points of `σ ∘ Fr` number `S_a(1)`). Next: I.4, the twisted trace formula in the port.
 - **Lemma 1, in the deletion form: proved** (2027-01-02, `Induction.lean`, standard axioms, built). **`natCard_H_affT_zero`**:
   `#H⁰(𝔸ᵗ_k, ℤ/ℓ) = ℓ` (the degree-zero Leray isomorphism `rightDerivedZeroFstIso`, `natCard_sheafH_zero_directImage`, down to
   `H⁰(Spec k, μ_ℓ) = μ_ℓ(k)`, `natCard_sheafH_zero_rootsOfUnity`). **`hIsoEquiv`**: `Hᵠ` is unchanged under an isomorphism of schemes
@@ -387,6 +406,7 @@ hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` fo
   **`card_H_le_of_isArrangement`**: `Hᵠ(X, ℤ/ℓ)` is finite with `#Hᵠ(X, ℤ/ℓ) ≤ ℓ^{C(M, q)}`, so `dim_{𝔽_ℓ} Hᵠ ≤ C(M, q)` (Gysin step and Pascal).
   Left for Lemma 1 as Lemma 3 uses it: the complement `Spec k[x₁,…,x_t][1/∏ L_j]` of `M` affine hyperplanes is an `IsArrangement k M`
   (cut along `L_M` after an affine change of coordinates making it `x₁`; the zero fibre is `Spec k[x₂,…,x_t][1/∏ L̄_j]`).
+- **I.4a, I.4b done** (standard axioms, built, Mathlib-only). `Charpoly.lean`: `charpoly_blockDiagonal_const`, **`charpoly_leftMulMatrix_eq`** (`charpoly(x) = (minpoly x)^{[L : F]/deg}` in any basis; Mathlib lacked it). `TwistedForm.lean`: the twisted form `Y_a = Spec F[c₀, …, c_n]/J_a`, `J_a` the coefficients of `(charpoly M(c) − a) mod g`, `M(c) = Σ c_j M(b_j)` (`twMat`, `twRem`, `twIdeal`, `twRing`; the Weil restriction of `𝔸¹` from `L` cut by the cover, whose Frobenius is `σ ∘ Fr` on `X_a`), `map_twMat`, `kills_twIdeal_iff`, **`twPointsEquiv`** (its `F`-points in the port's form), **`card_twPoints`** (`#Y_a(F) = S_a(1)`). So I.4 needs only the untwisted trace formula 03V2 on `Y_a`. Next, I.4c: 03V2 for the constant sheaf on `Y_a` (through `BigEtaleSite.containing`, `hasCompactification_of_isAffine_of_field`, as in the port's `exists_mul_zetaSeries_eq_of_hasCompactification`), giving `S_a(1) = Σ_i (−1)^i Tr(Fr | Hⁱ_c(Y_a ⊗ F̄, ℚ_ℓ))`. For I.5 the same `Y_{a(t)}` family serves, with `Y_a ⊗ F̄ ≅ X_a ⊗ F̄` (the Moore matrix `(b_j^{q^i})` is invertible).
 - **The cut along a coordinate, in rings: proved** (2027-01-02, `Cut.lean`, standard axioms, built). `R = k[t]`, `h ∈ R[σ]`, `σ` finite:
   `cutMap h : Spec R[σ]_h → 𝔸¹_k` is smooth (`smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial`); its zero fibre is
   `Spec k[σ]_{h(0)}` (**`isPullback_fibre`**, from the pushout `k ⊗_R R[σ]_h = k[σ]_{h(0)}`: `CommRingCat.isPushout_of_isPushout` for the
@@ -396,6 +416,7 @@ hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` fo
   `Spec k[x₁,…,x_t][1/(c ∏ L_j)]` is an `IsArrangement k M` (the base `k[x]_c ≅ k[x]`, `Spec k[x₁,…,x_t] ≅ affT k t`; the step: an affine
   change of coordinates and `k[x₁,…,x_{s+1}] ≅ R[x₂,…,x_{s+1}]` with `L_M ↦ t`, then `isArrangement_cut`, the restricted forms `L̄_j` being
   constants, zero (empty fibre) or again affine forms).
+- **I.4c done, so I.4 is done** (standard axioms, built in the AxiomWeil cone in 47–71 s at about 12 GB; only `Weil.…ConstantSystemLocalFactor` had to be recompiled; not in `Vendor.lean`, like `Jan02/ArrangementLemma1`). `TraceFormula.lean`: `trace_stalkFrobenius_constantSystem` (trace `1` on each rank-one stalk), **`pointCount_eq_alternating_trace`**: for `X` separated of finite type over a finite field with a compactification and `ℓ ≠ p`, `#X(k) = Σᵢ (−1)ⁱ Tr(Fr | Hⁱ_c(X_k̄, ℚ_ℓ))` (the port's 03V2 for the constant sheaf; closed points of degree one are the `k`-points, `natCard_fieldValuedPoints`). `TraceFormulaCover.lean`: `twStruct`, `natCard_twPoints` (the port's `#Y_a(F)` is `S_a(1)`), **`progSum_eq_alternating_trace`**: `S_a(1) = Σᵢ (−1)ⁱ Tr(Fr | Hⁱ_c(Y_a ⊗ F̄, ℚ_ℓ))` on every big étale site containing `Y_a` with the port's standard site hypotheses, the compactification by Nagata (`hasCompactification_of_isAffine_of_field`). Naming `BigEtaleSite.containing` in a statement times out; it is used inside proofs only, as the port does. Next: I.5, the comparison of `Hⁱ_c(Y_a)` and `Hⁱ_c(Y_b)` above `D + 1` along the family `Y_{a(t)}`.
 - **Lemma 1 for the complement of `M` affine hyperplanes: proved** (2027-01-02, standard axioms, built). `AffineForms.lean` (Mathlib only):
   affine forms as the span of `1` and the variables (`affineSub`), substitution keeps them (`aeval_mem_affineSub`, `algHom_mem_affineSub`), the
   pivot `pivotEquiv` with `p ↦ x_{i₀}`, `theta : k[x₀,…,x_s] ≃ₐ[k] k[t][x₁,…,x_s]` with `Θ p = t` (`theta_form`), restriction to `t = 0`
@@ -406,3 +427,62 @@ hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` fo
   with at most `ℓ^{C(M, q)}` elements. Left for (II) (`ArrangementCohomology`): the quadratic Kummer sheaf on `U` (mod 2 it is `ℤ/2`, so
   Lemma 1 bounds it), Nakayama to `ℤ₂`, Poincaré duality to `H_c`, Weil II and the trace formula on `U` and on the punctured lines `W`, and
   the identification of `U` over `F̄_q` with the arrangement of `shortSum_eq_arrangement` (the norm forms split into linear forms over `F̄_q`).
+- **I.5, fixed against the paper (p. 3, reread 2027-01-02) and the port.** The comparison above `D + 1` has five steps; each with what the port has (searched by statement in `Ports/AxiomWeil`):
+  - I.5a **the family**: `a(t) = (1 − t)a + tb`, `C = 𝔸¹ − {t : a(t) not a unit mod g}` (geometrically connected, contains 0, 1), the total space `Y → C` (the twisted form of `f : X → C`, finite over `𝔸^D × C`), affine of dimension `D + 1`. Mathlib-level algebra; the dimension from finiteness over `𝔸^D × C`.
+  - I.5b **Artin vanishing**: `R^i f_* Λ = 0` for `i > D + 1` (`X_V` affine of dimension `≤ D + 1` for `V → C` affine étale). In the port: `etaleCohomologicalDimension_le_topologicalKrullDim_add` (0F0V, `CohomologicalDimension/AffineFiniteType.lean`), 0F0X for higher direct images (`AffineHigherDirectImageSupport.lean`).
+  - I.5c **the compactification and its boundary**: `X̄ ⊂ (ℙ¹)ⁿ × C` by `Π_i (α_j z_i − x_i) = a(t)(α_j) Π_i z_i`, the strata `I_∞, I_j`, the étale-local product structure over `C`, so that `K = R f̄_* z^* Ru_* ℚ₂` has cohomology sheaves filtered with geometrically constant quotients (Künneth, étale and smooth base change, localization triangles). In the port: smooth base change (0EYU), localization/Mayer–Vietoris triangles, Künneth maps for topological sheaves only; **no notion of a geometrically constant sheaf, and no lisse ℓ-adic sheaves in this sense** (the port's "lisse" is the lisse-étale site of stacks). The largest step.
+  - I.5d **generic base change**: `R^{D+1} f_* ℚ₂` punctual (affine vanishing on the `D`-dimensional generic fibre), so `R^i f_! ≅ H^{i−1}(K)` for `i > D + 1` from `Rf_! → Rf_* → K`. In the port: constructibility of higher direct images (0GKW, `ConstructibleSheaves/HigherDirectImage*`), generic trivialisation (`Constructible/GenericTrivialization.lean`).
+  - I.5e **equal traces**: on a sheaf over the geometrically connected `C` with a filtration by geometrically constant quotients, Frobenius at the rational points `0` and `1` has the same trace in each degree (with proper base change to the fibres). Needs the notion of I.5c.
+  Order: I.5a, I.5b (both reachable now), then I.5c–I.5e, which need the port extended by the notions it lacks.
+
+## (II), the rest: `ArrangementCohomology` on the port (route fixed 2027-01-02, Tom: "Finish (II) first")
+
+Lichtman's proof of Lemma 3 (p. 5), with `F = 𝔽_q` (`q` odd), `ℓ = 2`, `U = Spec F[x₁,…,x_t][1/g]`,
+`g = ∏_P ∏_{a ∈ C_P} N_{k_P/F}(lowPoly − a)`, `f = ∏_P ∏_{a ∈ S_P} N(lowPoly − a)` (`shortSum_eq_arrangement`: the short sum is
+`Σ_{c ∈ U(F)} η(f(c))`), and `X = ∏_P Res_{k_P/F}(𝔸¹ − C_P)` (dimension `N' = Σ_{C_P ≠ ∅} deg P`; over `F̄` it is `𝔸^{N'}` minus the `M`
+hyperplanes `x_α = a(α)`, so Lemma 1 applies to it as it stands). The ℓ-adic statements of the port (`LAdicSheaf.traceFormula`, 03V2,
+`LAdicSheaf.weightBound`, 03VH, unconditional) live on `BigEtaleSite` (`SmallEtale.topology B X`); its finite-level duality and purity
+(`Purity.localPurity`, `DenseOpenSmoothDuality`, `LevelPoincareDuality`) and Lemma 1 live on `Scheme.smallEtaleTopology`
+(`unitSheaf`, `Ext`); `SmallEtaleToposIndependence` (`smallEtaleToCommonToposEquiv`, Stacks 0958) is the bridge.
+
+- II.1 **The quadratic Kummer sheaf.** For an `F`-algebra `A` with `g ∈ Aˣ`: the cover `Spec A[T]/(T² − g)` is a `ℤ/2`-torsor (finite étale
+  as `2` is invertible); its character `π₁(Spec A, x̄) → ℤ/2`; the arithmetic Frobenius at a closed point `y` moves the fibre by
+  `η_{κ(y)}(g(y))` (Euler's criterion `t₀^{#κ} = g(y)^{(#κ−1)/2} t₀`); `ρ_g : π₁ → GL₁(ℚ₂)`, `±1`-valued, continuous; Deligne's conclusions
+  hold (charpoly over `ℚ`, eigenvalues `±1`); `ℒ_g = LAdicSheaf.representationSheaf ρ_g`, the geometric Frobenius at `y` acting on the stalk
+  by `η(g(y))`. Template: the port's `ArtinSchreierSheaf/` (`Cover`, `Frobenius`, `Sheaf`, `CharacterSheaf`), the same steps for `T² = g`.
+- II.2 **The two trace formulas** (`LAdicSheaf.traceFormula`): on `U`, `Σ_{y ∈ U(F)} η(f(y)) = Σᵢ (−1)ⁱ Tr(Fr | Hⁱ_c(U_F̄, ℒ_f))`, the
+  degree-one closed points being `U(F)` (`AffinePoints.awayPointsEquiv`); on `X`, the same with `X(F) = ∏_P (k_P − C_P)` and the character
+  a product, giving `q^N ∏_P ⟨u_P⟩`. `A i`, `B i` := the roots in `ℂ` of the Frobenius charpolys on `H^{2t−i}_c`, `H^{2N−i}_c` along an
+  embedding `ι : ℚ₂ → ℂ`; the trace is their sum; the vanishing above `2 dim` is the trace formula's degree clause (`dim U ≤ t`).
+- II.3 **Weil II** (`LAdicSheaf.weightBound`): `U`, `X` connected, compactified inside `ℙ` (`nonempty_compactificationOf_comp_immersion`);
+  `|α| ≤ q^{(2t−i)/2}` on `A i`, and the same on `B i`.
+- II.4 **The Betti bound** `|A i|, |B i| ≤ C(M, i)`: Poincaré duality on the smooth `U_F̄` at level `ℤ/2ⁿ` (`DenseOpenSmoothDuality` with
+  `localPurity`), the multiplication-by-2 sequence (`dim_{ℚ₂} ≤ dim_{𝔽₂}` of level `0`), `ℒ_f mod 2 = ℤ/2` (a `±1` character is trivial
+  mod 2), and Lemma 1 with `ℓ = 2` on `U_F̄` and `X_F̄` (`card_H_hyperplanes`; over `F̄` each norm form splits into `deg P` linear forms,
+  `norm_eq_prod_hyperplane`).
+- II.5 **The low degrees** `A i = q^{t−N} B i` for `i + 1 < t`: restriction `Hⁱ(X_F̄, 𝔽₂) → Hⁱ(U_F̄, 𝔽₂)` is an isomorphism for `i < t`
+  (Künneth basis of Kummer products on `X`; the spanning half of Lemma 1 on `U`, by the connecting map sending the Kummer class of the
+  cut form to `1`, `Duality/KummerFlagClass`; interpolation and iterated residues for injectivity); the cone vanishes below `t`; Nakayama
+  gives the integral isomorphism for `i < t − 1` with coefficients in `ℒ`; Frobenius-equivariance and duality with the Tate twists turn it
+  into `A i = q^{t−N} B i`.
+- II.6 Assembly into `RH.TwinEveryDegree.ArrangementCohomology`.
+II.1–II.4 use the port's theorems as they stand; II.5 is the geometric core.
+- **I.5a, the fibre: done** (`CoverDimension.lean`, standard axioms, built in 6 s; imports the port's `StacksFrontier.RingTheory.KrullDimension.IntegralExtension`, so not in `Vendor.lean`). `cover_relation` (`(Π (T − yᵢ) − a) mod g = 0` in the cover's ring), **`coeff_mem_adjoin`** (the coefficients `c_i`, `i < N`, of `Π (T − yᵢ)` lie in the subalgebra `A` generated by `c_m, …, c_{N−1}`: at `Tⁱ`, `i < m`, the relation gives `c_i = s_i − r_{N,i} − Σ_{j ≠ i} c_j r_{j,i}` with `r_{j,i} = 0` for `j < m`, `j ≠ i`), **`isIntegral_cover`** (the cover's ring is integral over `A`: each `yᵢ` is a root of `Π (T − y_k)`), **`ringKrullDim_cover_le`**: `dim X_a ≤ N − deg g = D` (Stacks 00OK in the port, `Algebra.IsIntegral.ringKrullDim_eq`; `dim F[x₁, …, x_{N−m}] = N − m`). Left of I.5a: the same for the family over `C` (`dim ≤ D + 1`, one more variable `t`, localised at the units); then I.5b, Artin vanishing from these bounds.
+- **II.1 done** (2027-01-02, `Vendor/Whole/Jan02/KummerSheaf/`, standard axioms, built in the AxiomWeil cone, largest Lean process 6.9 GB).
+  `Algebra.lean` (Mathlib only): `A[T]/(T² − c)` étale and finite for `2`, `c` units (`standardEtalePair`, `2T · T/(2c) − (T² − c)/c = 1`),
+  `ℤ/2` acting by `T ↦ ±T` (`negate`). `Cover.lean`: **`torsorCover`**, the Kummer cover as a `ℤ/2` torsor cover (the square roots of
+  `c(s̄) ≠ 0` differ by a sign). `Frobenius.lean`: **`smul_eq_of_arithmeticFrobenius`**, **`character_localElement`**: the arithmetic
+  Frobenius at `y` moves the fibre by `kummerValue c y` (`0` when `c(y)` is a square in `κ(y)`, `1` otherwise; Euler's criterion
+  `pow_half_eq_sign`). `Sheaf.lean`: `kummerRep = sign ∘ χ : π₁ → GL₁(ℚ₂)`, continuous; **`kummerSheaf`** `= LAdicSheaf.representationSheaf`;
+  **`trace_stalkFrobenius_kummerSheaf`**: the geometric Frobenius at a closed point `y` has trace `(−1)^{kummerValue c y}` on the stalk
+  (the port's `trace_rationalStalkFrobenius_representationSheaf_pow`). Next: II.2, the trace formula on `U = Spec F[x][1/g]` with `ℒ_f`.
+- **I.5a, the family, and I.5b: done** (standard axioms, built; `RelCover.lean` and `FamilyDimension.lean` import the port's `IntegralExtension`, `FamilyVanishing.lean` its Artin vanishing; none in `Vendor.lean`). `RelCover.lean`: the cover over a Noetherian base ring `k` (`relCoverRem`, `relCoverIdeal`, `relCoverRing`), **`rel_ringKrullDim_cover_le`**: `dim ≤ dim k + (N − deg g)`. `FamilyDimension.lean`: `familyA` (`a(t) = (1 − t)a + tb` in `F[t][T]`), `familyRing` (the family over `𝔸¹ = Spec F[t]`), **`ringKrullDim_family_le`**: `dim ≤ D + 1`. `FamilyVanishing.lean`: `familyMap` (`f : X → 𝔸¹_F`), `topologicalKrullDim_family_le`, **`isZero_rightDerived_family`**: `R^q f_* 𝓕 = 0` for every torsion abelian sheaf `𝓕` on `X_ét` and `q > D + 1` (the port's Stacks 0F0X, `isZero_rightDerived_etaleAbelianDirectImage_of_lt`, with `Scheme.trdegLESet_eq_univ_of_topologicalKrullDim_le`). The family is taken over the whole line; restricting to `C` (the units) is an open immersion and only matters for I.5c. Left of I.5: I.5c–I.5e.
+- **II.2 done for any affine `Spec A`** (2027-01-02, `KummerSheaf/TraceFormula.lean`, standard axioms, built, 80 s at 13 GB).
+  **`sum_quadraticChar_eq_alternating_trace`**: for `A` over a finite field `k`, `Spec A` connected, Noetherian, separated of finite type and
+  compactified, `2`, `c` units, `2 ≠ char k`: `Σ_{σ : A →ₐ[k] k} η(σ c) = Σᵢ (−1)ⁱ Tr(Fr | Hⁱ_c(Spec A_k̄, ℒ_c))`. The port's
+  `LAdicSheaf.traceFormula` for `kummerSheaf`; `finsum_residueDegree_eq_one_eq_sum`; **`rationalPointsAlgEquiv`** (`X(k) ≃ (A →ₐ[k] k)`,
+  through `AffinePoints.specPointsEquiv`); **`rationalPointsAlgEquiv_apply`** (`σ = τ ∘ (evaluation at x)`, `τ : κ(x) → k`);
+  **`isSquare_residue_iff`** (`τ` bijective, `#κ(x) = #k`); **`trace_kummerSheaf_rationalPoint`**. `B`, its instances and the
+  compactification are parameters, as in the (I) files. Next: the same for `X` (the punctured lines, a product over `F`), the
+  specialisation `A = F[x][1/g]`, `c = f` (`awayPointsEquiv`, `shortSum_eq_arrangement`), then II.3 (Weil II for `ℒ_c`: Deligne's
+  conclusions for a `±1` character).

@@ -16,9 +16,9 @@ Tom, 2027-01-02: "Yes, go", to the rate at which pairs form in a charged hole's 
 
 **What it teaches.** The uniform field is the far-off face of this law. The border is the one of `PairMaking.free_somewhere_iff` at charge equal to mass, now with the wave's own size in it: a small hole makes no pairs of a particle whose wave does not fit.
 
-**Put in.** The particle has no spin. That what comes back beyond what was sent is the number of pairs made when nothing is sent: that is how a quantised field of particles without spin answers, and it is not built here. That the waves of a long time `T` are `2π/T` apart. The space at the edge in place of the whole hole.
+**Put in.** The particle has no spin. That what comes back beyond what was sent is the number of pairs made when nothing is sent was put in here; `CountsPairs.lean` builds the quantised field and proves it. That the waves of a long time `T` are `2π/T` apart. The space at the edge in place of the whole hole.
 
-**Not here.** Electrons, which have spin. Holes with less charge than mass, which are warm: there Hawking's number comes in too.
+**Not here.** Electrons, which have spin: they are in `ElectronHole.lean`. Holes with less charge than mass, which are warm: there Hawking's number comes in too.
 
 **Triviality check.** Bertotti and Robinson for the space, 1959. Chen, Kim, Lin, Sun and Wu, 2012, for the number. New in the tree: the derivation from the metric, and the limit.
 -/

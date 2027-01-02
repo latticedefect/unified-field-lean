@@ -1055,3 +1055,11 @@ For `β ≥ 0` the lattice gap `UniformGap N β` holds exactly when there is one
 the vacuum gives at most half its weight sends out at least `h` times its weight in one step of time
 (`RH.Bottleneck.uniformGap_iff_noBottleneck`, no hypothesis), by Cheeger's inequality on any measurable space (`cheeger`) and its converse.
 So it is at the couplings where the gap is proved (`noBottleneck_ranges`). It is an equivalence: at weak coupling it is open as before.
+
+## Log-Sobolev for one link, in every volume (2 January, join 1021)
+
+For Haar measure on `SU(N)` the entropy of a positive polynomial `p` of the matrix entries is at most `(1/N) ∫ Γ(p, p)/p` (DeepMind's Lean, ported; the constant is the curvature's:
+`Γ₂ ≥ (N/2) Γ`). Haar measure is the law of a link at `β = 0`. With the others held, a link of the lattice feels at most six plaquettes, so its weight varies by a factor at most
+`e^(12β)`, and its law satisfies the same inequality with constant `e^(12β)/N`, for every `β ≥ 0`, every configuration of the others and every volume (`RH.LogSobolev.logSobolev_link`).
+Poincaré's inequality follows, with `2e^(12β)/N` (`poincare_link`); at `β = 0` it is the gap `N/2` of the Laplacian (`poincare_haar`). This is one link and not the slab, where the tree has
+Poincaré's inequality at `β < N²/40`; the constant grows with `β`, and no range is widened.

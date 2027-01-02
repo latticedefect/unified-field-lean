@@ -23890,6 +23890,49 @@ over primes only had missed it, and the chunk leaves it out.
 
 **Triviality.** Eichler's formula and positivity; the finite part is kernel checks of small sums.
 
+## 1002. (I) for twin primes over `𝔽_q[t]`: `S_a(1)` is the number of points of the ordered-root cover fixed by `σ ∘ Fr`, 2027-01-02
+
+Tom, 2 January: "Close (I) and (II)", "Start (I) here". `Vendor/Whole/Jan02/ClassComparison/{OrbitPoly, FixedPoints}.lean`, `RH.ClassComparison`, standard axioms, built (Mathlib and `TwinEveryDegree.ClassPoints`).
+
+**Proved.** `prod_galois_eq`, **`orbitPoly_eq`**: for a finite field `L` of degree `n` over `F`, `Π_{i < n} (T − x^{q^i}) = (minpoly x)^{n/deg}`. **`twistFixed_iff`**: the points `y` with `y_{i+1} = yᵢ^q` cyclically (fixed by `σ ∘ Fr`) are the Frobenius orbits `(x, x^q, …)`. **`card_twistFixed`**: for `g` monic, the fixed points of `σ ∘ Fr` on the ordered-root cover `Π (T − yᵢ) ≡ a (mod g)` over `L` number `S_a(1) = Σ_{F ≡ a (g)} Λ(F)` (`RH.TwinEveryDegree.progSum`, through `progSum_eq_card`).
+
+**Joined.** `RH.TwinEveryDegree.progSum_eq_card` (ClassPoints); the left side of the twisted trace formula in `ClassCohomology` (I.4 of the plan).
+
+**Not here.** I.3–I.8 of `dag/plans/2027-01-01_twins_fixed_q_every_degree.md` ("(I), carried out"): the cover as a scheme of the port, the twisted trace formula, the comparison above `D + 1`, Weil II, Lemma 2, the assembly.
+
+## 1003. (I), part 3: the ordered-root cover as an affine scheme, its points in the port's form, 2027-01-02
+
+Tom, 2 January: "Go on to I.3". `Vendor/Whole/Jan02/ClassComparison/CoverScheme.lean`, `RH.ClassComparison`, standard axioms, built (Mathlib-only).
+
+**Proved.** `X_a = Spec A_a`, `A_a = F[y₀, …, y_n]/I_a`, `I_a` the coefficients of `(Π (T − yᵢ) − a) mod g` (`coverRem`, `coverIdeal`, `coverRing`); `kills_coverIdeal_iff`: `aeval y` kills `I_a` exactly when `Π (T − yᵢ) ≡ a (mod g)` over `K`; **`coverPointsEquiv`**: the `K`-points `Spec K ⟶ X_a` over `Spec F` are those `y ∈ K^{n+1}` (through `RH.TwinEveryDegree.AffinePoints.specPointsEquiv`, `quotPointsEquiv`, `mvPointsEquiv`); **`card_fixed_coverPoints`**: over `L` of degree `n + 1` the fixed points of `σ ∘ Fr` number `S_a(1)` (join 1002).
+
+**Not here.** I.4–I.8 (plan "(I), carried out").
+
+## 1004. Two things put in become theorems: the electron's sea is full and lifts its pairs as one wave, and what comes back from a charged hole beyond what was sent is the number of pairs, 2027-01-02
+
+Tom: "so how could you push and connect and prove and force things", and "Yes, go". `Vendor/Whole/Jan01/ShrinkingPair/{FullSea, CountsPairs}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Joins 982 and 989 had put both in.
+
+**What was there.** Pauli's principle from the floor of the energy (`RH.Pauli.electron_is_anti`, `anti_least`, `slater`, `no_two_alike`; join 844). The field of Hawking's quanta built on polynomials, and its mean number (`Bogoliubov/Fock.lean`, `ccr`, `mean_number`). One wave at the gap (`OneWave.chance`), Dirac's electron in a field (`ElectronWave.dirac_split`), and the wave at the hole's edge (`ThroatWave.comes_back`).
+
+**The sea** (`FullSea`).
+- **`one_sea`**: with no level at zero, the wave of least energy is one only, up to a factor. So the full sea of `electron_is_anti` is the state, and not one of several.
+- `overlap`, **`above_slater`**, **`none_slater`**: for many electrons in given states, the mean number in some levels is the sum of their chances, and the chance that none is there the product of what they miss.
+- `sea_law`, `sea_starts_below`, `sea_orth`: Dirac's waves that start below, two for each momentum, with nothing in common at any time.
+- **`lifted`**: of the full sea at any list of momenta the field lifts `Σ 2 e^(−π(m² + p₁² + p₂²)/ε)` electrons in the mean; **`places_left`**: as many places are empty below; **`none_lifted`**: none is lifted with the chance `∏ (1 − e^(−π(m² + p₁² + p₂²)/ε))²`. These are the sums of `HowOften.made` and `HowOften.quiet` for that list.
+
+**The hole** (`CountsPairs`).
+- `mix_ccr`, `mix_mean`: a mixture `A a + B c†` of two kinds of quanta is a kind of quantum itself exactly if `|A|² − |B|² = 1`, and with none of either there are `|B|²` of it.
+- **`forced`**: let what is sent be the quantum `a`, and what comes out of the edge a multiple of `c†`. If what returns is a kind of quantum, then with nothing sent there are as many as come back for one sent, less one. `field_exists`: there is such a field at every distance where more returns than is sent.
+- **`extra_is_pairs`**, `pairs_from_nothing`: near the far end that goes to `number L u`.
+
+**What it teaches.** One rule, that exchange changes the sign, fills the sea, lets each wave bring one pair or none, and makes the waves independent. The other rule, that it changes nothing, lets more come back than was sent, and fixes how many come when nothing is. So the exchange rule is what turns a wave's chance into a count of pairs, for both kinds.
+
+**Put in still.** The electrons do not act on each other. The field is steady. At the hole: quanta that may share a state, for a particle without spin; that what comes out of the edge at this frequency has the other charge, its energy being below zero there; the space at the edge for the whole hole.
+
+**Triviality.** The overlap of determinants and Bogoliubov's transformation of two kinds. New in the tree: the sea in a field, and the join of both to the exact chances.
+
+**Not here.** The sea of infinitely many momenta as one state: here it is every finite list. Electrons at a hole.
+
 ## 1005. The `ℓ`-Hecke network of every supersingular genus, and no finite potential, 2027-01-02
 
 Tom, 2 January: "Build 3b" (item 3b of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/Network.lean` (namespace `RH.ZerosBalance.Network`), 11 statements added to `Axioms.lean` (138 in all), standard axioms, no `sorry`, built (91 s).
@@ -23903,6 +23946,14 @@ Tom, 2 January: "Build 3b" (item 3b of `dag/plans/2027-01-02_balance_open_items_
 **Triviality.** The inclusions and the counts are FLT's; new are the real lattices of the idelic ideals, the step of any index, and the strict-decrease argument.
 
 **Not here.** `down = ℓ²` exactly (the local index `[Λ̂ : hΛ̂] = ℓ²`), which would make each loss `2 log ℓ`.
+
+## 1006. (I), part 4: the twisted form `Y_a` of the ordered-root cover, `#Y_a(F) = S_a(1)`, and `charpoly(x) = (minpoly x)^{[L:F]/deg}`, 2027-01-02
+
+Tom, 2 January: "Go on to I.4". `Vendor/Whole/Jan02/ClassComparison/{Charpoly, TwistedForm}.lean`, `RH.ClassComparison`, standard axioms, built (Mathlib-only).
+
+**Proved.** `charpoly_blockDiagonal_const` (`charpoly(diag(M, …, M)) = charpoly(M)^m`); **`charpoly_leftMulMatrix_eq`**: for `L/F` finite and `x ∈ L`, in any basis, `charpoly(x) = (minpoly x)^{[L : F]/deg}` (through `F ⊆ F(x) ⊆ L`, Mathlib's `smulTower_leftMulMatrix_algebraMap` and `charpoly_leftMulMatrix`; not in Mathlib). The twisted form `Y_a = Spec F[c]/J_a`, `J_a` the coefficients of `(charpoly M(c) − a) mod g`, `M(c) = Σ c_j M(b_j)` (`twMat`, `twRem`, `twIdeal`, `twRing`); `map_twMat`, `kills_twIdeal_iff`, **`twPointsEquiv`** (its `F`-points in the AxiomWeil port's form), **`card_twPoints`**: `#Y_a(F) = S_a(1)`. `Y_a` is the Weil restriction of `𝔸¹` from `L` cut by the cover's condition; its Frobenius is `σ ∘ Fr` on `X_a`, so the untwisted trace formula (Stacks 03V2) applies to it.
+
+**Not here.** I.4c (03V2 on `Y_a` in the port), I.5–I.8.
 
 ## 1007. α at the level the roots of `E₈` pick: the network of the derivation is the one whose two-step count is the root count, 2027-01-02
 
@@ -23927,6 +23978,18 @@ among all prime levels, and the network the chain runs on has that level's count
 same `tr B(2)²` and `h`. The premise that matter goes by the roots of `E₈`, and Ch. 6's coefficients 6 and −4, stay put in.
 
 **Triviality.** Joins 990 and 965 side by side, with the counts at 167 by the kernel.
+
+## 1008. The four closing steps as one inequality on one object, 2027-01-02
+
+Tom, 2 January: item 1 of `dag/plans/2027-01-02_balance_open_items_todo.md` ("one statement for the four closing steps"). `Vendor/Whole/Jan01/ZerosBalance/Closing.lean` (namespace `RH.ZerosBalance.Closing`), 3 statements added to `Axioms.lean` (141 in all), standard axioms, no `sorry`, built (64 s).
+
+**Used by name.** `RH.MeetIntegers.IntegerLegs.degChange_eq_arDeg`, `quot_arakelov`, `flag_arakelov`, `freyZ`, `freyZ_index`; `RH.FiveProved.erh_drop_le_degChange`; `RH.BealBridge.beal_on_shtuka` (`freyMod_on_szpiro_line`, `beal_freyMod`); `RH.AbsoluteShtuka.frey_szpiro_legs`, `LegModification.degChange_eq_sum`.
+
+**Proved.** On one object, a modification `E` of `ℤⁿ` read at `∞`, two numbers: the Arakelov change `Δ(E) = arDeg(L' ⊗ ℝ) − arDeg(L ⊗ ℝ)` (`arakelov`) and the leg height `ρ(E) = Σ_{p ∈ legs} log p` (`legHeight`). **`closing_steps`**: `Δ(E) = Σ_legs localChange_p(E)` for every `E` of finite index; the total price drop of the one-site tensor `Z ≠ 0` over any finite set of primes is at most `−Δ(quotMod |Z|)`; `Δ(quotMod N) = −Σ_{p ∣ N} v_p(N) log p`; `Δ(flagMod F p k) = −k ρ` (`legHeight_flag`); a perfect-power triple (exponents `≥ 3`) would have `6 ρ(frey) ≤ Δ(frey)`, and no coprime one exists; for `ε > 0` some `K > 0` has `Δ(frey) ≤ (6 + ε) ρ(frey) + log K` for every coprime `A + B = C`.
+
+**What it teaches.** The four proofs close on one pair of numbers: how far a lattice is moved in Arakelov degree against how many primes move it. abc bounds the move by `(6 + ε)` times the primes from above; a Beal triple would need at least `6` times, so the two meet and Beal's exclusion is the gap; the rank and the flag move by exactly their exponents; the zeros' price drop is bounded by the move.
+
+**Triviality.** Each clause is the tree's theorem read in Arakelov degree through `degChange_eq_arDeg`; new is the single pair `(Δ, ρ)` carrying all six. It is a restatement, not a new bound.
 
 ## 1009. A falling body keeps its spin because Einstein's vacuum equations hold outside it; if it turns as one piece it is Euler's top, and Frobenius with the trace 0 turns it over, 2027-01-02
 
@@ -23975,17 +24038,15 @@ Tom: "Prove it", of the walk of join 991 for every prime and degree. `Vendor/Who
 
 **Not here.** Why matter goes by the roots, and `1/240`.
 
-## 1008. The four closing steps as one inequality on one object, 2027-01-02
+## 1011. (I), part 4 closed: `S_a(1)` is the alternating trace of Frobenius on `Hⁱ_c` of the twisted cover, in the AxiomWeil port, 2027-01-02
 
-Tom, 2 January: item 1 of `dag/plans/2027-01-02_balance_open_items_todo.md` ("one statement for the four closing steps"). `Vendor/Whole/Jan01/ZerosBalance/Closing.lean` (namespace `RH.ZerosBalance.Closing`), 3 statements added to `Axioms.lean` (141 in all), standard axioms, no `sorry`, built (64 s).
+Tom, 2 January: "Go on to I.4c". `Vendor/Whole/Jan02/ClassComparison/{TraceFormula, TraceFormulaCover}.lean`, `RH.ClassComparison`, standard axioms, built in the AxiomWeil cone (not in `Vendor.lean`).
 
-**Used by name.** `RH.MeetIntegers.IntegerLegs.degChange_eq_arDeg`, `quot_arakelov`, `flag_arakelov`, `freyZ`, `freyZ_index`; `RH.FiveProved.erh_drop_le_degChange`; `RH.BealBridge.beal_on_shtuka` (`freyMod_on_szpiro_line`, `beal_freyMod`); `RH.AbsoluteShtuka.frey_szpiro_legs`, `LegModification.degChange_eq_sum`.
+**Proved.** `trace_stalkFrobenius_constantSystem`; **`pointCount_eq_alternating_trace`**: for `X` separated of finite type over a finite field `k` with a compactification and `ℓ ≠ p`, `#X(k) = Σᵢ (−1)ⁱ Tr(Fr | Hⁱ_c(X_k̄, ℚ_ℓ))`, from `Stacks.EtaleCohomology.LAdicSheaf.traceFormula` (03V2) for the constant sheaf, `Weil.rationalStalkEnd_constantSystem`, `Weil.constantSystemRationalStalkBasis` and `natCard_fieldValuedPoints`. `natCard_twPoints` (the port's point count of `Y_a` is `S_a(1)`, join 1006); **`progSum_eq_alternating_trace`**: `S_a(1) = Σᵢ (−1)ⁱ Tr(Fr | Hⁱ_c(Y_a ⊗ F̄, ℚ_ℓ))`, the compactification by Nagata (`hasCompactification_of_isAffine_of_field`).
 
-**Proved.** On one object, a modification `E` of `ℤⁿ` read at `∞`, two numbers: the Arakelov change `Δ(E) = arDeg(L' ⊗ ℝ) − arDeg(L ⊗ ℝ)` (`arakelov`) and the leg height `ρ(E) = Σ_{p ∈ legs} log p` (`legHeight`). **`closing_steps`**: `Δ(E) = Σ_legs localChange_p(E)` for every `E` of finite index; the total price drop of the one-site tensor `Z ≠ 0` over any finite set of primes is at most `−Δ(quotMod |Z|)`; `Δ(quotMod N) = −Σ_{p ∣ N} v_p(N) log p`; `Δ(flagMod F p k) = −k ρ` (`legHeight_flag`); a perfect-power triple (exponents `≥ 3`) would have `6 ρ(frey) ≤ Δ(frey)`, and no coprime one exists; for `ε > 0` some `K > 0` has `Δ(frey) ≤ (6 + ε) ρ(frey) + log K` for every coprime `A + B = C`.
+**Joined.** Joins 1002, 1003, 1006 (the fixed points of `σ ∘ Fr`, the cover, the twisted form); the port's 03V2 and Nagata.
 
-**What it teaches.** The four proofs close on one pair of numbers: how far a lattice is moved in Arakelov degree against how many primes move it. abc bounds the move by `(6 + ε)` times the primes from above; a Beal triple would need at least `6` times, so the two meet and Beal's exclusion is the gap; the rank and the flag move by exactly their exponents; the zeros' price drop is bounded by the move.
-
-**Triviality.** Each clause is the tree's theorem read in Arakelov degree through `degChange_eq_arDeg`; new is the single pair `(Δ, ρ)` carrying all six. It is a restatement, not a new bound.
+**Not here.** I.5 (the comparison above `D + 1`), I.6 (Weil II), I.7 (Lemma 2), I.8 (the assembly into `ClassCohomology`).
 
 ## 1012. fresh_start's small nuggets, ten in Lean: every split of E₈, `Tr M² ≡ Tr M`, the Fano plane only in characteristic 2, no extremal hole with a spin off, the network's clock, the odd A₂ modes, Bose ± Fermi, Schwinger's turn, the jitterbug's square faces, the ergoregion at 2, 2027-01-02
 
@@ -24026,6 +24087,32 @@ Kerr's Kepler law with spin, the five golden shells of E₈ and the A₂ count w
 every spin, the travelling photon in ℝ³, the jitterbug's volume; and the larger: the mod-12 table at every `p ≥ 13`, Knill–Laflamme,
 `su(3)` Killing fields on the cell, Ihara as a Gaussian, the FCC defect threshold, and the three pieces inside items 1–3.
 
+## 1013. One law behind the numbers for pairs, Hawking's, the charged hole's and the uniform field's: one full turn about the far end multiplies the wave by `e^(−2πl)`, 2027-01-02
+
+Tom: "so how could you push and connect and prove and force things", and "Yes, go" to one law behind the numbers. `Vendor/Whole/Jan01/ShrinkingPair/{SpinlessField, OneLaw}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** Hawking's number from half a turn in the distance (`RH.HawkingRungs.hawking_continuation`, `planck_of_bogoliubov`, `Bogoliubov.modeFT_ratio_norm`), the charged hole's from half a turn in a complex distance (`HalfTurn`, `ThroatWave`; join 989), and the electron's in a uniform field by the turn `x → −x` and two values of `Γ` (`OneWave.chance`; join 982). Three proofs, and nothing that joined them.
+The uniform field without spin was not there.
+
+**The law** (`OneLaw`). Each of these waves only turns at one end, the edge, as `x^(il)`, and is a sum of powers `x^p` at the other.
+- `half_is_power`: half a turn takes `x^p` to `(−x)^p`, that is `e^(iπp) x^p`.
+- **`half_is_full`**: for all powers and every form of flow, what flows after half a turn is what the wave shares with itself after a full turn. **`one_law`**: if half a turn lowers the flow by `e^(−2πl)`, then `⟨w, M w⟩ = e^(−2πl) ⟨w, w⟩`, `M` the full turn.
+- **That it does is read at the edge, in each case**: `hole_after` with `hole_why`; **`electron_after`**; `spinless_after`, where half a turn takes the wave for `b` to the wave for `−b` (`spinless_half`).
+
+**The four numbers.**
+- Hawking, `l = ω/κ`: `N/(1 + N) = e^(−2πl)` (`hawking_number`).
+- The charged hole, `l = −L`: the law and what flows are two equations for two sizes, and give `N = (e^(2πu) − e^(−2πu))/(e^(2πL) + e^(−2πu))`, whatever the wave (**`hole_number`**, `hole_closed`; `hole_law` for every wave that is simple at the edge).
+- The electron, `l = κ²/4`: the square, `e^(−πκ²)` (**`electron_number`**). A second proof of `OneWave.chance`; Euler's product is not in it.
+- Without spin, `l = b/4`: the square again (`spinless_number`).
+
+**Without spin in a uniform field** (`SpinlessField`), new: of a wave that goes only forward in time at first, `e^(−πb)` comes to go backward and `1 + e^(−πb)` goes on, exactly (**`no_spin`**, `starts`); in the field, for every momentum, the number is the electron's `HowOften.share` (**`without_spin`**). The electron has `N` and `1 − N`, this `N` and `1 + N`: the exchange rule of join 1004, seen in one wave.
+
+**What it teaches.** The number for pairs is what a wave loses when it goes round the place it cannot see. Which wave enters by `l` alone, which place by the powers. In a uniform field a full turn of `x²` is the way from one edge to the other, and so the number is a square; at a hole it is read at the other end, and so it is a quotient.
+
+**Triviality.** `half_is_full` is two lines. Full turns of a wave settle what comes back from a hole in Castro, Lapan, Maloney and Rodriguez (2013, arXiv:1304.3781), and Kim (2014, arXiv:1404.3787) has Schwinger's exponent as a loop with a number of turns, in an approximation. The number without spin is of Narozhny and Nikishov (1970). New in the tree, with the exact numbers from it.
+
+**Not here.** That every wave with an edge and powers obeys it: the wave must stay simple at the edge through the half-turn, and that is shown for these. An electron at the charged hole, for which the law now says what to prove: its `l` and its powers.
+
 ## 1014. The field of the other body turns the spin of one that falls in it: the three parts of a gyroscope's turning from Einstein's vacuum equations outside it, half an orbit's own advance in a lap, 6.60″ a year above the Earth, 2027-01-02
 
 Tom: "Derive it", how fast the other body turns the spin (not in join 1009). `Vendor/Whole/Jan01/PairWaves/{SpinNext, SpinTurns, Gyroscope}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
@@ -24057,6 +24144,20 @@ Tom: "Derive it", how fast the other body turns the spin (not in join 1009). `Ve
 
 **Triviality.** De Sitter (1916), Lense and Thirring (1918), Thomas (1927), Schiff (1960); for two bodies Barker and O'Connell (1975). New in the tree is the theorem, from the equations outside the body. The work is `symbols_turn` and `spin_turns`.
 
+## 1015. OpenAI's crossing bound is Alpöge's engine: one obstruction under both product formulas, 2027-01-02
+
+Tom, 2 January: "Start it" (item 2 of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/Prices.lean` (namespace `RH.ZerosBalance.Prices`), 10 statements added to `Axioms.lean` (151 in all), standard axioms, no `sorry`, built (14 s; both port cones up to date, 10,626 jobs).
+
+**Used by name.** OpenAI: `Transcendence.Tensor.Diagonal.CrossingRule`, `NoCrossing`, and the public steps of its proof in `ExtendedRiemannHypothesis/Price/TensorHeight` (`NoCrossing.assemblyStep`, `HasPanelCert.assemblyStep`, `PatchImpliesCompression.assemblyStep`, `CompressionImpliesPhaseA.assemblyStep`, …); `ColdPrice.exists_pf`. Alpöge (`Ports/AlpogeZeros`): `w747749` (the crossing), `w737099` (a four-cycle term), `w746401`, `w026558` (`P/M32970`); `w026558.w549186`, `v174784.v452872`, `v827334.w879574`, `w915910.w347637`, `w915910.w457598`, `w722610.w912216`, `v359527.w793857` (the chain of `w883580.w211205`, `P/M44547`).
+
+**Proved.** `abs_v_le`: one of Alpöge's terms is at most `2^{2N}/2^h`. `toTerm`, `toTerm_eq`: Alpöge's sign tables, bonds `p`, `N − p`, scale `2^{−h}`, are OpenAI's terms, `u + v ≤ w`, exponent `KN − h`; `term_err`, `toTerm_small`: past `T = (K + A + 4) N` a term is dropped at cost `2^{K + 2N}/2^T`, and the heights are at most `(2A + 5) N`. **`crossingRule_of_not`**: a failure of `w026558` (at `θ = 2^{−(A+1)N}`, error `2^{−2(A+1)N}`) multiplied by `2^{(A+1)N}` is OpenAI's crossing rule at precision `A`, with modulus `2^{AN}` (`z = 2^N Z`) and `≤ 2^{⌊N/D⌋}` terms. `noCrossing'`: OpenAI's proof of `NoCrossing`, assembled from its public steps. **`w026558_openai`**: Alpöge's bound, by OpenAI's proof. **`alpoge_model_of_openai`**: Alpöge's model `v746865` with `w230002`, built from `w026558_openai` in place of his `w423685`; `w626813`, his product formula, is a field of it. **`openai_feeds_alpoge`**: with OpenAI's cold price and its product formula at every number field.
+
+**What it teaches.** The two proofs of the zeros are one proof at their base: the crossing of two wires on the diagonals of a square cannot be faked, modulo the integers, by few networks on the sides. Each builds its own product formula on that: OpenAI on a cold price, Alpöge on an ultraproduct lattice. Here OpenAI's obstruction runs Alpöge's whole chain.
+
+**Triviality.** The translation is bookkeeping on exponents and the error budget; the content is OpenAI's `NoCrossing` and Alpöge's chain. New is that the engine is one theorem, proved once.
+
+**Not here.** That `toFlat H` is itself one of Alpöge's monotone points (`w078039`): the model built from OpenAI's price, not only from the common bound.
+
 ## 1016. The cell of the equation for `α` is the jitterbug at rest, 2027-01-02
 
 Tom: "and conection tot he jitterbug", "Write the join". `Vendor/Whole/Jan02/RestCell/RestCell.lean`, `RH.RestCell`, standard axioms, no `sorry`, checked as one file.
@@ -24071,19 +24172,37 @@ Tom: "and conection tot he jitterbug", "Write the join". `Vendor/Whole/Jan02/Res
 
 **Not here.** Why the count is made at rest: it uses the cube's 48 moves, which are symmetries of no other stage. The jitterbug gives no strength: its phase on `Gr(3, 6)` is light's U(1), with an angle and no value of `α`.
 
-## 1015. OpenAI's crossing bound is Alpöge's engine: one obstruction under both product formulas, 2027-01-02
+## 1017. Electrons from a charged hole, exactly: from Dirac's operator in the metric to the number of pairs, and a large hole makes as many as the uniform field, 2027-01-02
 
-Tom, 2 January: "Start it" (item 2 of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/Prices.lean` (namespace `RH.ZerosBalance.Prices`), 10 statements added to `Axioms.lean` (151 in all), standard axioms, no `sorry`, built (14 s; both port cones up to date, 10,626 jobs).
+Tom: "Yes, go", to the electron at the charged hole. `Vendor/Whole/Jan01/ShrinkingPair/{SpinWave, DiracRest, ElectronHole, HoleCount}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Joins 989 and 1004 had the particle without spin.
 
-**Used by name.** OpenAI: `Transcendence.Tensor.Diagonal.CrossingRule`, `NoCrossing`, and the public steps of its proof in `ExtendedRiemannHypothesis/Price/TensorHeight` (`NoCrossing.assemblyStep`, `HasPanelCert.assemblyStep`, `PatchImpliesCompression.assemblyStep`, `CompressionImpliesPhaseA.assemblyStep`, …); `ColdPrice.exists_pf`. Alpöge (`Ports/AlpogeZeros`): `w747749` (the crossing), `w737099` (a four-cycle term), `w746401`, `w026558` (`P/M32970`); `w026558.w549186`, `v174784.v452872`, `v827334.w879574`, `w915910.w347637`, `w915910.w457598`, `w722610.w912216`, `v359527.w793857` (the chain of `w883580.w211205`, `P/M44547`).
+**What was there.** Dirac's operator in any metric, with the proof that it is the right one (`RH.DiracTwistor.dirac`, `gamma_parallel`, `spinOmega_koszul`, built for Kerr's hole in `Dec26/DiracTwistor`). The space at the edge of a hole with as much charge as mass, an exact solution by itself (`Throat.throat_exact`). Dirac's matrices (`ElectronWave.dirac_matrices`), the integral for a complex distance (`HalfTurn.J_eq`), and the one law (`OneLaw.one_law`; join 1013).
 
-**Proved.** `abs_v_le`: one of Alpöge's terms is at most `2^{2N}/2^h`. `toTerm`, `toTerm_eq`: Alpöge's sign tables, bonds `p`, `N − p`, scale `2^{−h}`, are OpenAI's terms, `u + v ≤ w`, exponent `KN − h`; `term_err`, `toTerm_small`: past `T = (K + A + 4) N` a term is dropped at cost `2^{K + 2N}/2^T`, and the heights are at most `(2A + 5) N`. **`crossingRule_of_not`**: a failure of `w026558` (at `θ = 2^{−(A+1)N}`, error `2^{−2(A+1)N}`) multiplied by `2^{(A+1)N}` is OpenAI's crossing rule at precision `A`, with modulus `2^{AN}` (`z = 2^N Z`) and `≤ 2^{⌊N/D⌋}` terms. `noCrossing'`: OpenAI's proof of `NoCrossing`, assembled from its public steps. **`w026558_openai`**: Alpöge's bound, by OpenAI's proof. **`alpoge_model_of_openai`**: Alpöge's model `v746865` with `w230002`, built from `w026558_openai` in place of his `w423685`; `w626813`, his product formula, is a field of it. **`openai_feeds_alpoge`**: with OpenAI's cold price and its product formula at every number field.
+**Dirac among bodies at rest** (`DiracRest`), for any number of them, each with as much charge as mass.
+- `spin_still`: how clocks and rods at rest turn: `ω_(ABC) = δ_(AC) w_B − δ_(AB) w_C`, `w` the slope of `log V`. **`dirac_still`**: so all that the curvature adds is half the slope of `log V`.
+- **`dirac_rest_iff`**: for one frequency, and the wave divided by `√V`, Dirac's equation is `V (ω + q/V) χ = −i V⁻¹ Σ αₖ ∂ₖχ + m β χ` on flat space.
 
-**What it teaches.** The two proofs of the zeros are one proof at their base: the crossing of two wires on the diagonals of a square cannot be faked, modulo the integers, by few networks on the sides. Each builds its own product formula on that: OpenAI on a cold price, Alpöge on an ultraproduct lattice. Here OpenAI's obstruction runs Alpöge's whole chain.
+**The electron's wave at the edge** (`SpinWave`): `a' = −i(1 − L/x) a − (ν/x) b`, `b' = i(1 − L/x) b − (ν̄/x) a`. `a` falls in, `b` comes out.
+- **`falls_far`**, **`comes_back_less`**: of every wave that only falls in at the edge `1 − N` comes back, `N = (e^(2πu) − e^(−2πu))/(e^(2πL) − e^(−2πu))`, `u² = L² − |ν|²`, and `0 < N < 1`. `falling_exist`.
+- `spin_law`, **`spin_number`**: it is the one law, with the powers `±iu` and `l = −L`.
 
-**Triviality.** The translation is bookkeeping on exponents and the error budget; the content is OpenAI's `NoCrossing` and Alpöge's chain. New is that the engine is one theorem, proved once.
+**The hole** (`ElectronHole`).
+- `Spun`, `spun_up`, `spun_down`: an electron's wave turns with `k = j + 1/2 = 1, 2, 3, …` and a hand `s = ±1`, and there is one for each. **`hole_dirac`**: with it Dirac's equation at the edge is the wave of `SpinWave`, `L = qM`, `ν = k + i s mM`.
+- **`hole_makes_electrons`**: all of it together. `border`, `large_hole`: more charge than mass, and then every large hole does it.
+- **`forced`**, `field_exists`, **`electrons_from_nothing`**: what returns is an electron with its exchange rule exactly if `|A|² + |B|² = 1`, so `N`, what is missing, is the number of pairs when nothing is sent.
+- **`flat_limit`**: for a large hole each `N` is the chance in a uniform field. `rate_there`.
 
-**Not here.** That `toFlat H` is itself one of Alpöge's monotone points (`w078039`): the model built from OpenAI's price, not only from the common bound.
+**All the ways to turn** (`HoleCount`): **`all_ways`**, **`same_rate`**: for a large hole with the force `ε` at its edge the pairs for each time, over the volume of space and time at the edge, go to `ε²/(4π³) · e^(−πm²/ε)`, the number of `HowOften.how_often`. So the momenta in a box, counted by Riemann and Roch, and the ways to turn round a hole are one count.
+
+**What it teaches.** With spin one sign turns, twice: `N` has `e^(2πL) − e^(−2πu)` below where it had a sum, and `1 − N` comes back where `1 + N` did. Both come from the powers: `1/2 ± iu` without spin, `±iu` with it, and a full turn of `x^(1/2)` is `−1`. So the exchange rule is in the powers of the wave at its far end.
+
+**Checked by numbers.** The two equations solved step by step, without the theory: `0.929882` of the wave comes back at `L = 1.5`, `ν = 1 + 0.3i`, and `1 − N = 0.929882`. The sum over all `k` at `M = 300`, `ε = 2`, `m = 1`: `0.0067044` for each volume and time, and the uniform field's is `0.0067044`; without spin half of it.
+
+**Put in.** The space at the edge for the whole hole. The electrons do not act on each other. What comes out of the edge at this frequency has the other charge. `2k` ways to lie for each `k` and hand, which `same_rate` bears out for large holes. The volume `4πM² r₀`.
+
+**Triviality.** Chen and Sun (2014, arXiv:1412.6876) and Chen, Sun and Tang (2015, arXiv:1510.00141) have spin at such holes, by Whittaker's functions. New in the tree: the way from the operator in the metric to the number, and the sum.
+
+**Not here.** That these waves are all there are. The whole hole, and holes with less charge than mass, which are warm.
 
 ## 1018. The nuggets wired in: the network's clocks fall back at Ramanujan's gap and the matter sits in the ergoregion at every prime level; the seven colours of the plane have no straight drawing, 2027-01-02
 
@@ -24107,3 +24226,49 @@ through the queue; the folder has 35 theorems, standard axioms.
 
 **What it teaches.** The clocks, the holes and the lattice read Ramanujan's bound at every level: the clocks' rate is bounded below by
 the same `(√ℓ − 1)²` that bounds the lattice's gap, and the ergoregion is `λ² ≤ 4ℓ` itself.
+
+## 1019. (I), part 5a: the ordered-root cover has Krull dimension at most `D = N − deg g`, 2027-01-02
+
+Tom, 2 January: "Start I.5a". `Vendor/Whole/Jan02/ClassComparison/CoverDimension.lean`, `RH.ClassComparison`, standard axioms, built (imports the AxiomWeil port's `IntegralExtension`).
+
+**Proved.** `cover_relation`; **`coeff_mem_adjoin`**: in the ring of `X_a` the coefficients of `Π (T − yᵢ)` below `N` lie in the subalgebra generated by the `N − m` coefficients `c_m, …, c_{N−1}` (the cover's relation at `Tⁱ`, `i < m`); **`isIntegral_cover`**: the ring of `X_a` is integral over that subalgebra; **`ringKrullDim_cover_le`**: `dim X_a ≤ N − deg g`, through Stacks 00OK (`Algebra.IsIntegral.ringKrullDim_eq`, proved in the port) and `dim F[x₁, …, x_k] = k`.
+
+**Joined.** Join 1003 (the cover `X_a`); the bound is the input of Artin vanishing (0F0V, `etaleCohomologicalDimension_le_topologicalKrullDim_add`) in I.5b.
+
+**Not here.** The family over `C` (`dim ≤ D + 1`); I.5b–I.5e.
+
+## 1020. Maynard and Tao's sieve on the tree's Bombieri–Vinogradov: many primes close together in any class, and infinitely many Polignac numbers, 2027-01-02
+
+Tom: "do both please" (row J of `2027-01-01_asterism_sweep.md`). `Vendor/Whole/Jan02/PrimeClusters/`, 13 files, standard axioms, built through the queue.
+
+**Source.** `google-deepmind/formal-papers` at `8391c739`, `PaperLib/NumberTheory/CongruentPrimes/ProgressionClusters.lean` and eight files under it, with the definitions of a ninth. Its whole import cone is 27 files and 23,301 lines on a second library, TauCeti; the other 18 prove Bombieri–Vinogradov and are not ported. Every change from the source is marked `port:`.
+
+**Joined.** The sieve's one input is `Chebyshev.ThetaBombieriVinogradov`, their statement word for word. **`thetaBombieriVinogradov`** proves it from `RH.BoundedGaps.theta_AP_bound` (the tree's GRH, `RH.PrimesInAP.psiAP_bound_uniform`): each modulus has an error of square-root size with one constant, so the sum over `q ≤ √x / log^(A+4) x` is trivial.
+
+**Proved, no hypothesis.** **`maynard_tao`**, **`maynard_tao_class`**; **`primes_together`**: for `a` prime to `q` and every `m`, bounded intervals hold `m` primes `≡ a mod q` past every bound; `bounded_gaps_class`, `bounded_gaps`; **`polignac_in_admissible`**; **`polignac_multiple`**: a Polignac number divisible by any given `q`; **`polignac_infinite`**.
+
+**What it teaches.** The admissible set is free, and its freedom is arithmetic: members divisible by `q` put the primes in one class and their differences in `qℤ`. `RH.BoundedGaps.exists_polignac_le_246` found one Polignac number below 246; this finds them in every ideal.
+
+**Next to join 834.** There the number 246 is named and AxiomMath's theorem is a named statement; here nothing is assumed and no number is named.
+
+**Not here.** Which differences; `h = 2`; the size of `k` or of the interval.
+
+## 1021. Log-Sobolev on `SU(N)`, and for one link of the lattice in every volume, 2027-01-02
+
+Tom: "do both please" (rows D and D′ of the sweep). `Vendor/Whole/Jan02/LogSobolev/`, 4 files, standard axioms, built through the queue.
+
+**Source.** DeepMind's `SpecialUnitaryLie`, `SpecialUnitaryGamma2`, `SpecialUnitarySobolev`, same commit: `Γ₂ ≥ (N/2) Γ`, and for Haar measure and a positive polynomial `p` of the entries, `Ent(p) ≤ (1/N) ∫ Γ(p, p)/p`. TauCeti is not used: that the exponential stays in the group, and that two of them reach every element, are `RH.CurvatureGap.exp_mem` and `exists_path`.
+
+**Joined.** `RH.SpectralWeight.mean`, `rho`, `card_star_le`, `PlaqWeight` and the tree's `sunHaar`. **`logSobolev_of_ratio`**, **`poincare_of_ratio`**: a weight that varies by a factor at most `K` has the constants `K/N` and `2K/N` (Holley and Stroock). `slab_ratio`: for a link of the slab `K = c⁻⁶`. **`logSobolev_link`**, **`poincare_link`**: for Wilson's weight `K = e^(12β)`, every `β ≥ 0`, every link, every configuration of the others, every number of steps and every side. `poincare_haar`: the gap `N/2`.
+
+**What it teaches.** The `N/2` by which `RH.CurvatureGap` beats the action is the gap of the Laplacian on one link, and it survives the other links at a price that does not see the volume.
+
+**Not here.** The slab: a log-Sobolev inequality for all the links together, with one constant, is not proved at any `β > 0`. Functions that are not polynomials in the entries. Nothing uniform as `β` grows.
+
+## 1022. (I), parts 5a and 5b: the family along `a(t) = (1 − t)a + tb` has dimension at most `D + 1`, and `R^q f_* 𝓕 = 0` for `q > D + 1`, 2027-01-02
+
+Tom, 2 January: "Go on". `Vendor/Whole/Jan02/ClassComparison/{RelCover, FamilyDimension, FamilyVanishing}.lean`, `RH.ClassComparison`, standard axioms, built (the AxiomWeil port's `IntegralExtension` and Artin vanishing).
+
+**Proved.** **`rel_ringKrullDim_cover_le`**: the ordered-root cover over a Noetherian ring `k` has dimension at most `dim k + (N − deg g)` (join 1019 over a base). **`ringKrullDim_family_le`**: the family over `𝔸¹ = Spec F[t]` with `a(t) = (1 − t)a + tb` (`familyA`, `familyRing`) has dimension at most `D + 1`. **`isZero_rightDerived_family`**: for the family `f : X → 𝔸¹_F` and every torsion abelian sheaf `𝓕` on `X_ét`, `R^q f_* 𝓕 = 0` for `q > D + 1`: Lichtman's Artin vanishing step, from the port's Stacks 0F0X (`isZero_rightDerived_etaleAbelianDirectImage_of_lt`) and `Scheme.trdegLESet_eq_univ_of_topologicalKrullDim_le`.
+
+**Not here.** I.5c (the compactification and its boundary strata), I.5d (generic base change), I.5e (equal traces): they need the port extended by geometrically constant and lisse ℓ-adic sheaves.

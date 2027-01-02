@@ -415,6 +415,24 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `V = M/r` `1/4 + u² = (qM)² − (mM)² − n(n + 1)` `(e^(−2π(L − u)) − e^(−2π(L + u)))/(1 + e^(−2π(L + u)))`
 - where: Jan01/ShrinkingPair (HalfTurn, ThroatWave, Throat, Balanced, HowOften), Dec24/GravityLaw/Bogoliubov (Gamma), Dec24/GravityLaw/Greybody (the same for a spinning hole; `Extremal.lean` at its fastest); the throat of scales is `@throat`
 
+### @fullsea: Dirac sea, second quantisation; Slater determinant, one-body operators, free fermions; Bogoliubov transformation (two-mode), canonical commutation relations; vacuum mean number
+- plain: why the chance of a wave is a number of pairs: the full sea as one wave, and the field at a charged hole
+- names: `FullSea` `one_sea` `overlap` `above_slater` `none_slater` `seaWave` `lifted` `places_left` `none_lifted` `CountsPairs` `mix_ccr` `mix_mean` `forced` `field_exists` `extra_is_pairs` `pairs_from_nothing`
+- formulas: `|A|² − |B|² = 1` `Σ 2 e^(−π(m² + p²)/ε)` `∏ (1 − e^(−π(m² + p²)/ε))²`
+- where: Jan01/ShrinkingPair (FullSea, CountsPairs), Jan01/Pauli (Exclusion, Stable), Dec24/GravityLaw/Bogoliubov (Fock)
+
+### @onelaw: Monodromy of a second-order wave equation, regular singular point, Stokes and connection coefficients; quasinormal modes and scattering from monodromy; Klein–Gordon equation in a constant electric field, scalar Schwinger effect, parabolic cylinder (Weber) functions
+- plain: one law behind Hawking's number, the charged hole's and the uniform field's: a full turn about the far end multiplies the wave by `e^(−2πl)`; a particle without spin in a uniform field
+- names: `OneLaw` `one_law` `half_is_full` `loss` `hawking_law` `hole_why` `hole_law` `hole_number` `hole_closed` `electron_after` `electron_law` `electron_number` `spinless_half` `spinless_law` `spinless_number` `SpinlessField` `no_spin` `without_spin` `watson` `q_flip`
+- formulas: `⟨w, M w⟩ = e^(−2πl) ⟨w, w⟩` `φ″ + (b + x²) φ = 0` `e^(−πb)` `1 + e^(−πb)` `(e^(2πu) − e^(−2πu))/(e^(2πL) + e^(−2πu))`
+- where: Jan01/ShrinkingPair (OneLaw, SpinlessField, ThroatWave, HalfTurn, OneWave), Nov22/HeckeTouch (HawkingRungs), Dec24/GravityLaw/Bogoliubov
+
+### @electronhole: Dirac equation in Majumdar–Papapetrou and Bertotti–Robinson (AdS₂ × S²) space, spin connection of a static conformastatic metric; spinor spherical harmonics, κ quantum number; fermionic Schwinger effect and no superradiance at an extremal charged hole; canonical anticommutation relations, fermionic Bogoliubov transformation
+- plain: electrons from a charged hole: Dirac's equation at its edge, what comes back, the number of pairs, and the sum over all the ways to turn
+- names: `DiracRest` `still` `spin_still` `dirac_still` `dirac_rest_iff` `SpinWave` `Two` `falls_far` `comes_back_less` `numberE` `spin_law` `spin_number` `ElectronHole` `Spun` `spun_up` `spun_down` `hole_dirac` `hole_makes_electrons` `mix_rule` `forced` `field_exists` `electrons_from_nothing` `HoleCount` `all_ways` `same_rate` `steps`
+- formulas: `N = (e^(2πu) − e^(−2πu))/(e^(2πqM) − e^(−2πu))` `u² = (qM)² − (mM)² − k²` `|A|² + |B|² = 1` `ε²/(4π³) e^(−πm²/ε)` `ω_(ABC) = δ_(AC) w_B − δ_(AB) w_C`
+- where: Jan01/ShrinkingPair (DiracRest, SpinWave, ElectronHole, HoleCount), Dec26/DiracTwistor (DiracCurved)
+
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
 - names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min` `density_is_fringes` `wave_is_two_ways` `readout_is_time` `grating` `slits` `powers_are_gratings` `factor_is_last_light`
@@ -523,7 +541,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @influence: Dobrushin uniqueness; Poincaré and log-Sobolev inequalities; Bakry–Émery
 - plain: how much one link's choice sways its neighbours; too little sway and there is a gap
-- names: `uniformGapW_of_infl` `loss_space` `loss_time` `Dobrushin` `ShenZhuZhu` `Poincar[ée] inequality` `log.Sobolev` `Bakry` `slab_forget` `EndLoss` `LipInfl` `mean_sub_le` `curvature_sum` `Ricci` `poincare_every_box` `parallel transport`
+- names: `uniformGapW_of_infl` `loss_space` `loss_time` `Dobrushin` `ShenZhuZhu` `Poincar[ée] inequality` `log.Sobolev` `Bakry` `slab_forget` `EndLoss` `LipInfl` `mean_sub_le` `curvature_sum` `Ricci` `poincare_every_box` `parallel transport` `logSobolev_link` `logSobolev_of_ratio` `poincare_link` `poincare_haar` `specialUnitaryHaar_logSobolev_matPoly` `suGamma2` `Holley.Stroock` `carré du champ` `entropy`
 - where: Dec31/CurvatureGap, Dec25/SpectralWeight, Dec25/PatchGap, Dec29/PatchWide, Dec29/SU3Floor, Dec29/YMLight, Dec30/FiveProved
 
 ### @rotor: O(N) and principal chiral models; Heisenberg model; Mermin–Wagner
@@ -692,7 +710,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @primes: Prime number theorem with square-root error; von Koch; Linnik; Mertens; Mills
 - plain: how evenly the primes are spread, as evenly as they can be
-- names: `psiAP_bound_uniform` `bombieriVinogradov` `Bombieri.Vinogradov|level of distribution` `psiBoundK_all` `least_prime_AP` `degree_one_primes` `degree-one primes` `vonMangoldtK_prime` `vonMangoldtK_le` `mertens_product` `mertensSqrt` `mills_exists` `von Koch|VonKoch` `Chebyshev` `Lindelöf` `inv_zeta_good_heights` `primes in arithmetic progression`
+- names: `psiAP_bound_uniform` `bombieriVinogradov` `Bombieri.Vinogradov|level of distribution` `psiBoundK_all` `least_prime_AP` `degree_one_primes` `degree-one primes` `vonMangoldtK_prime` `vonMangoldtK_le` `mertens_product` `mertensSqrt` `mills_exists` `von Koch|VonKoch` `Chebyshev` `Lindelöf` `inv_zeta_good_heights` `primes in arithmetic progression` `maynard_tao` `primes_together` `bounded_gaps_class` `polignac_infinite` `polignac_multiple` `thetaBombieriVinogradov` `IsPrimeAdmissible` `admissible tuple` `Maynard.Tao` `Selberg sieve`
 - where: Dec26/PrimesInAP, Dec26/NFExplicit, Dec24/PrimeErrors, Dec12/VonKoch, Dec29/FormalConjectures, Dec28/DensityFabric, Jan01/GasCharge
 
 ### @twins: Twin prime conjecture; prime k-tuples conjecture (Dickson, Hardy–Littlewood); Chowla's conjecture at two and more points; parity problem; Selberg integral

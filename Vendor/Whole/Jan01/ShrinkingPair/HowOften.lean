@@ -17,7 +17,7 @@ Tom, 2027-01-01: "now prove how often pairs form". A uniform field that pulls an
 
 **What it teaches.** Two numbers rule it. The energy says whether a pair can be made: charge times potential over rest mass. The wave says how often: charge times field over the square of the mass. And the count of waves in a box is Riemann and Roch's count on the whole numbers.
 
-**Put in.** That the field holds still and is the same everywhere. That each level below is full and each electron that comes up is a pair, two for each momentum (`ElectronWave.two_turns`), each wave for itself. At a hole the field is not uniform: there the law is for holes large against the electron's wave, of `3.9 · 10⁻¹³` m.
+**Put in.** That the field holds still and is the same everywhere, and that the electrons do not act on each other. That each level below is full, that each electron that comes up is a pair, two for each momentum, and that each wave is for itself, was put in here and is proved in `FullSea.lean`. At a hole the field is not uniform: there the law is for holes large against the electron's wave, of `3.9 · 10⁻¹³` m.
 
 **Triviality check.** Schwinger, 1951; Nikishov, 1969. For an electron the exponent is one at `4 · 10¹⁸` V/m, so no one has seen it yet in a plain field. New in the tree, with the count by `h⁰`.
 -/

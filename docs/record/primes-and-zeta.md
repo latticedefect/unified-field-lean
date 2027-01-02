@@ -617,6 +617,13 @@ two twists, `tf(0) = −χ(2)`, `tf(−2) = −χ(−2)` (`tf_zero`, `tf_neg_two
 **Some even `h ≤ 246` is a difference of primes infinitely often** (join 848, `RH.BoundedGaps.exists_polignac_le_246`): the pigeonhole principle on `prime_gap_le_246`.
 The twin prime statement is the case `h = 2` (`twinPrimeStatement_iff_polignac_two`).
 
+**Many primes close together, in any class** (join 1020, `RH.PrimeClusters`, `Vendor/Whole/Jan02/PrimeClusters/`). The Maynard–Tao theorem, with no hypothesis: for every `m` there is
+`k` such that every admissible set of `k` or more numbers, moved by infinitely many `n`, holds `m` primes (`maynard_tao`), and `n` may be kept in a class (`maynard_tao_class`). The sieve is
+DeepMind's Lean, ported; what it asks for is Bombieri–Vinogradov, and the tree's error for primes in progressions gives that in a page (`thetaBombieriVinogradov`). The set can be taken with
+all its members divisible by any `q`, and then the primes lie in one class and their differences in `qℤ`: for `a` prime to `q`, bounded intervals hold `m` primes `≡ a mod q` past every
+bound (`primes_together`, `bounded_gaps_class`), and some multiple of `q` is a difference of primes infinitely often (`polignac_multiple`), so infinitely many numbers are
+(`polignac_infinite`). Which ones is not said; for `h = 2` a set of two members is too short.
+
 **Prime k-tuples of monic quadratics** (join 850, `RH.PrimeTuples`, `Vendor/Whole/Jan01/PrimeTuples/`). For distinct shifts `αᵢX + βᵢ` and odd `q ≥ 16k²`,
 the monic quadratics `f` with every `f + αᵢX + βᵢ` irreducible number `N` with `|2ᵏ N − q²| ≤ 2ᵏ q (8k(⌊√q⌋ + 1) + k² + k)` (`prime_tuples_quadratic`), so
 `N ~ q²/2ᵏ` (`prime_tuples_quadratic_limit`): the Hardy–Littlewood tuple conjecture over `𝔽_q[t]` in degree 2, Bary-Soroker's theorem at `n = 2`. An irreducible
