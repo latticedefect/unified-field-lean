@@ -17370,6 +17370,7 @@ import Vendor.Whole.Jan01.CuspDressing.CuspForms
 import Vendor.Whole.Jan01.CuspDressing.CurveOnRoots
 import Vendor.Whole.Jan01.CuspDressing.Degree
 import Vendor.Whole.Jan01.CuspDressing.NetworkOnE8
+import Vendor.Whole.Jan02.StepE8.StepIsE8
 import Vendor.Whole.Jan01.ShrinkingPair.Energy
 import Vendor.Whole.Jan01.ShrinkingPair.Horizon
 import Vendor.Whole.Jan01.ShrinkingPair.Thresholds

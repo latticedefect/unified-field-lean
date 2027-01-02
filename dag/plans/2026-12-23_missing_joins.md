@@ -23959,3 +23959,18 @@ Tom: "Derive the spin", and before that on the falling body of join 993: "does i
 **Not here.** The push on a spin in the tide of the others (Mathisson and Papapetrou), and how fast the field of the other of two bodies turns it. A `SpinningBody` in a field that is not flat. That the curve with the trace 0 is the body's own: it is any such curve. That any body is moved by Frobenius: it is the same matrix.
 
 **Triviality.** Papapetrou (1951) and, for a body that shrinks, Gralla and Wald (2008) have the law of the spin; that a free body obeys Euler's equations is Euler's. New in the tree: the spin as a flux for the tree's own Ricci tensor, the equivalence `falls_iff`, and that one half-turn is the flip and Frobenius. The work is `turn_change`, `spin_flux` and `spin_balance`; from the spin that is carried to Euler's equations is a short step.
+
+## 1010. A step of `E₈` is `E₈`: for every similitude `x` of norm `n` and every `ℓ ∣ n` prime to `n/ℓ`, `xE₈ + ℓE₈` is `E₈`, 2027-01-02
+
+Tom: "Prove it", of the walk of join 991 for every prime and degree. `Vendor/Whole/Jan02/StepE8/StepIsE8.lean`, `RH.StepE8`, standard axioms, no `sorry`, checked as one file.
+
+**Used by name.** `RH.WittEight.mordellR8` (Mordell: `E₈` is the only even unimodular lattice of rank 8); `EvenSelfDual` is word for word `RH.GlobalShtuka.IsEvenUnimodular`, its hypothesis.
+
+**Proved.**
+- **`even_unimodular`**: for any whole matrix `A` with 8 rows, the lattice `A ℤ^κ` in `E₈`, with the form divided by `ℓ`, is even and its own dual if `ℓ` divides the products of the columns, `2ℓ` their lengths squared, and `A D Aᵀ G = ℓ` for a whole matrix `D`. The dual is shown to be no larger directly: `ℓ w = A D Aᵀ G w`.
+- `even_quad`, `right_of_left`.
+- **`step_even_unimodular`**, **`step_is_E8`**: for every `xᵀ G x = n G`, `n > 0`, and `ℓ > 0` with `ℓ ∣ n`, `gcd(ℓ, n/ℓ) = 1`, the lattice `xE₈ + ℓE₈` with the form over `ℓ` is even unimodular, and an isometry of `ℝ⁸` carries `E₈` onto it. `D` is from Bézout: `b·x x̄ + a·ℓ² = ℓ`.
+
+**What it teaches.** The walk of join 991 is not a property of 167 or of the 39 matrices found there: every similitude of `E₈` steps `E₈` to `E₈`. What the network adds is which quaternions act.
+
+**Not here.** Why matter goes by the roots, and `1/240`.
