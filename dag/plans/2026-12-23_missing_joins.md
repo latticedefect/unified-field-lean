@@ -24698,3 +24698,13 @@ The port had `6 + 96 = 102` and `114` as numbers. **`horizon_speed`**, **`extrem
 **Two readings** (`two_readings`): with `sinh η` Tom's number, `tanh η = sinθ/√2` is the speed of the boost that the spin makes; his is the horizon's own.
 
 **How.** The 240 roots are not enumerated: 35 parts in space, and how many roots lie over each. **A picture, not a theorem:** that the roots live on a horizon.
+
+## 1068. What space forgets of a braid, and what a spinor keeps, 2027-01-02
+
+The overnight run on the inversion; item A 6 of the derivation chain's list (§3.0.7). `Vendor/Whole/Jan02/NightQuantum/BraidSpinor.lean`, `RH.NightQuantum.BraidSpinor`, standard axioms, built.
+
+**What was there.** The full twist of three strands goes to `−1` (`RH.ThesisCh4.SmallClosures.full_twist_to_SL2`); a braid has the matrix `±1` exactly when it is central (`RH.ThesisCh7.BraidKernel.kernel_iff_centre`); a full turn changes a spinor's sign (`RH.LightVortex.winding_sign`, `one_round_flips`); the kernel of `SU(2) → SO(3)` (ym_gap's `ad_eq_one_iff`; the list had it as missing).
+
+**Proved.** **`moves_nothing_iff`**: a spin matrix moves no event of space-time exactly when it is `1` or `−1`. **`braid_moves_nothing_iff`**: so the braids that move nothing are those of the centre, the powers of the full twist. **`full_twist_sign`**: `k` full twists move no event and multiply a spinor by `(−1)^k`. `same_twist`: it is chapter 4's `Δ²`.
+
+**What it teaches.** Space forgets exactly the full twists of a braid, and the spinor keeps one bit of them, odd or even. **Not claimed:** anything on belts, tethers or `π₁`; the group is that of the sky, with its boosts.

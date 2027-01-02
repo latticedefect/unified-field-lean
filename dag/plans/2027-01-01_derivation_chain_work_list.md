@@ -27,7 +27,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 4. **[looked at 2027-01-02: nothing joins them beyond the bound, `RH.ThesisCh11.Bounds.ramanujan_eq_tsirelson_iff`; every number in the band is a value of some turned frame]** Tsirelson is Ramanujan at `q = 2`: every photon-free eigenvalue of the 2-isogeny network at every odd prime level is a CHSH value `2√2 cos θ` of the
    golden Bell pair; the photon `3 > 2√2` is not (`ihara_rh_every_level`, `chsh_golden`, Mathlib `tsirelson_inequality`).
 5. **[done 2027-01-02: `RH.NightQuantum.CrystalCommutator.no_finite_heisenberg`, `crystal_commutator`, join 1062]** No finite-dimensional `XP − PX = c·1` with `c ≠ 0` (trace); on `ℓ²(ℤ)` the lattice commutator is `iħ cos(ap/ħ)`. Corrects T.9c.7 and §0.
-6. The spinor's sign: `ker(SU(2) → SO(3)) = {±1}`, joined to `RH.ThesisCh4.SmallClosures.full_twist_to_SL2` (§3.0.7).
+6. **[done 2027-01-02: the kernel was there (ym_gap's `ad_eq_one_iff`); with the braid, `RH.NightQuantum.BraidSpinor.full_twist_sign`, join 1068]** The spinor's sign: `ker(SU(2) → SO(3)) = {±1}`, joined to `RH.ThesisCh4.SmallClosures.full_twist_to_SL2` (§3.0.7).
 
 **B. Lattice Maxwell, Dirac, the continuum (§6.2, §8.6.9, §2.3.6, the "Dirac–Maxwell" half of the snap).**
 7. **[done 2027-01-02: `RH.NightLight.LatticeLight.cube_closed`, `cell_charge`, `flow_out`, join 1043]** Lattice Bianchi: for link angles θ, the plaquette curvature `F = dθ` sums to `0 (mod 2π)` over every closed cell, `dF = 0`; and a discrete divergence
@@ -65,13 +65,13 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 22. **[done 2027-01-02: `RH.NightMatter.GoldenNumbers.cof_is_lucas`, `cof_dvd`, join 1048]** The fractal cofactors are the Lucas sequence `U_n(151, 1008)`: `m ∣ n → cof m ∣ cof n` (why 151 returns), on `RH.OpenEnd.Fractal.cof_sum`.
 
 **F. Zeta, the lattice sum, scattering (Ch. 17).**
-23. `Z_Λ = 6ζ·L(χ₋₃)` has no zero with `Re s > ½`: join `RH.EisensteinTorus.hasSum_lattice` / `Leta0` with `RH.riemann_hypothesis` and
+23. **[in the tree: `RH.EisensteinTorus` `hasSum_lattice` with `RH.FieldLines.Eisenstein.leta0_ne_zero`]** `Z_Λ = 6ζ·L(χ₋₃)` has no zero with `Re s > ½`: join `RH.EisensteinTorus.hasSum_lattice` / `Leta0` with `RH.riemann_hypothesis` and
     `RH.generalized_riemann_hypothesis` at `χ₋₃`. Replaces the chain's false "L(s, χ₋₃) ≠ 0 in the strip".
 24. **[done 2027-01-02: `RH.NightLight.HalfPoint.massless_iff`, `golden_loop`, `mirror_spectrum`, join 1044]** SSH at `σ = ½`: `h = cos(k/2)e^{−ik/2}`, `(φ/2)e^{−iπ/5}` at `k = 2π/5`, with a zero exactly when `σ = ½` (at `k = π`); joins
     `RH.OpenEnd.Winding.ssh_winding` with `Shells.gold_two_cos`. The chiral-symmetry spectrum lemma `{H, Γ} = 0 ⇒ spectrum symmetric`.
 25. The impedance `(1 + S)/(1 − S)` is imaginary where `|S| = 1`, applied to the real scattering matrix of `RH.OpenEnd.ArithmeticEcho.echo_mirror` (the
     chain's `ξ(1−s)/ξ(s)` is identically 1).
-26. Weil positivity stated and derived from the proved RH (the chain calls it "unproven").
+26. **[in the tree: `RH.Physics.weil_positive`, `RH.FieldWeilLevels` `weilForm_nonneg`, no hypothesis]** Weil positivity stated and derived from the proved RH (the chain calls it "unproven").
 
 **G. Holes, gravity, cosmology (§2.3, §9, Level 10, App. E–F).**
 27. **[the ergosphere and the radii: done 2027-01-02, `RH.NightSpace.KerrLandmarks.landmarks`, `ergo_axis`, join 1040]** Kerr at `a = M`: ergosphere `2M` at the equator and `M` at the pole; `dJ/dM = 2M`; `Ω_H = 1/(2M)` (the chain's factor 2). Beside
