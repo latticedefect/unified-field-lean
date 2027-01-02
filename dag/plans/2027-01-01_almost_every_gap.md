@@ -42,3 +42,11 @@ Order: A1 and A2 first; A3 as A1 lands; A4 as A2 lands (it needs A1, A2); A5 las
   `singSeries_tail` (in fact `≤ e^{3S} x/Q`, Rankin's trick), standard axioms. A5 started, `bright_integral` pending on A4.
 - **A4 done**: `bright_integral`, standard axioms (disjoint reduced arcs, Hölder's formula `holder`, `|T(β)| ≤ 1/(2|β|)`, A3's Rankin bound).
 - **A5 done** (19:23): `almost_every_gap`, `few_exceptional_gaps`, `prime_pairs_almost_every_gap` (`x₀ = 2⁴¹`), standard axioms. **The target is proved** (join 928).
+
+## On the shtuka of `ℤ` (join 967)
+
+Tom, 2027-01-01: "connec to the stuka of z". `FreyLegs.lean`, standard axioms, built. The sum `n + h = n + h` is the tree's Frey modification
+`freyMod n h (n + h)`; a pair at an even gap is exactly that Frey shtuka with two simple legs off the primes of `h` (`pair_iff_two_simple_legs`), its degree is
+twice the two-leg shtuka of `E₈^{k+1}` plus `log 16h²` (`pair_degree`), and the weight `Λ(n)Λ(n + h)` is the product of the prime measure's atoms, the two closed
+orbits (`pair_weight`). So the main theorem reads on the shtuka (`frey_legs_almost_every_gap`). The twin parity is `(−1)` to the number of legs off `2`
+(`nodeSigns_eq_legs`) and is equidistributed (`legs_parity_average`); it does not separate two legs from four, and that is where a named gap stops.

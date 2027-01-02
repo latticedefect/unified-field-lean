@@ -644,7 +644,12 @@ wave (`bright_fringe`, from the tree's GRH through Gauss sums), and their share 
 `h ≤ x/2` occur among the primes below `x` (`prime_pairs_almost_every_gap`). It does not name a gap: the faint part's phase at one harmonic is the
 parity step.
 
-Open: characteristic 2 in degree `≥ 3`; degree 4 for `q ≡ 1 mod 4`; twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`) and the prime k-tuples conjecture, whose first case it is, of which only `6 ∣ p + 1` past `(3, 5)` is proved
+On the shtuka of `ℤ` (join 967, `FreyLegs`): a pair at an even gap `h` is exactly the Frey shtuka of `n + h = n + h` (`freyMod`) with two simple legs off
+the primes of `h` (`pair_iff_two_simple_legs`); its degree is twice that of the two-leg shtuka of `E₈^{k+1}` plus `log 16h²`, and `Λ(n)Λ(n + h)` is the product
+of the prime measure's atoms at the two closed orbits. The twin parity `μ(n)μ(n + 2)` is `(−1)` to the number of legs off `2` (`nodeSigns_eq_legs`), even as
+often as odd (`legs_parity_average`): the shtuka's sign sees the legs mod 2, and two legs have the sign of four.
+
+Open: characteristic 2 in degree 2 (density `2^{−r}`; the statement is fixed in `dag/plans/2027-01-01_prime_tuples_small_characteristic.md`), degree `≥ 3` being join 927 and degree 4 for `q ≡ 1 mod 4` join 876; twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`) and the prime k-tuples conjecture, whose first case it is, of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`). The whole numbers lack a lower bound for `Σ Λ(n) Λ(n + 2)`: every folder was searched
 for one by the mathematics on 2027-01-01 and none is there (`dag/plans/2027-01-01_twin_primes_next.md`).
 

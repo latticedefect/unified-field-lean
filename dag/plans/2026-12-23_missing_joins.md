@@ -23095,3 +23095,26 @@ Tom: "Build it" (the general `(log u)ᵏ` machinery, `dag/plans/2027-01-01_bubbl
 `Q(n, 3n − 1)`. In the five values `ζ(m)` occurs for `m − 1 ≤ n ≤ 2m − 2`; that range is read off the values, not proved.
 
 **Not this.** The other graphs of `C₃, …, C₇`: this is the one family of them that is a single integral of the tree's loop.
+
+## 967. Prime pairs on the shtuka of `ℤ`: a pair at gap `h` is a Frey shtuka with exactly two simple legs off `h`; the twin parity counts the legs mod 2, 2027-01-01
+
+Tom, 2027-01-01: "connec to the stuka of z". `Vendor/Whole/Jan01/AlmostEveryGap/FreyLegs.lean`, `RH.AlmostEveryGap.FreyLegs`, standard axioms, built, in `Vendor.lean`.
+
+The sum `n + h = n + h` has the tree's Frey modification `RH.AbsoluteShtuka.freyMod n h (n + h)`: the lattice `16 (n h (n + h))² ℤ` below `ℤ`, legs the primes of
+`n h (n + h)`, curve `y² = x(x − n)(x + h)`, at `h = 2` the twin Frey curve `RH.TwinPrime.twinFrey` (`pair_curve_two`).
+
+- **`pair_iff_two_simple_legs`**: for even `h > 0` and `n ≥ 2` prime to `h`, `n` and `n + h` are both prime exactly when the Frey shtuka has two legs off the
+  primes of `h` (`offLegs`) and the discriminant has order `2` at each (`TwoSimpleLegs`).
+- **`pair_degree`**: at a pair, `log [ℤ : 16(nh(n + h))²ℤ] = log 16 + 2 log h + 2 deg`, `deg` the degree of `RH.EveryLeg.rungAll k {n, n + h}`, the shtuka of
+  `E₈^{k+1}` with the two legs. **`pair_weight`**: `Λ(n) + Λ(n + h)` is that degree, and `Λ(n) Λ(n + h)` is the product of constantterm/gln's prime measure's atoms at
+  `log n`, `log (n + h)` (`RH.MeetIntegers.primeMeasure_at_prime`): the two closed orbits of the flow of the integers.
+- **`frey_legs_almost_every_gap`**: past `2⁴¹` all but `C x^{3/4} log¹⁶ x` even `h ≤ x/2` have a Frey shtuka of `n + h = n + h`, `n + h ≤ x`, with two simple legs
+  off `h` (from `prime_pairs_almost_every_gap`, join 928).
+- **`sign_eq_legs`**, **`nodeSigns_eq_legs`**: for odd `n` with `n(n + 2)` squarefree, `μ(n)μ(n + 2) = (−1)^{#legs off 2}`, so FreyChain's node signs of the twin
+  Frey curve (`twin_parity_nodes`, join 542) are `(−1)` to the number of legs of its shtuka off `2`. **`legs_parity_average`**: that number is even as often as
+  odd in the mean over the twin Frey shtukas `(m − 1) + 2 = m + 1` (`RH.TwinParity.twinParityZ`, join 838, OpenAI's two-point Chowla).
+
+What it says: on the shtuka of `ℤ` the pair count at `h` counts Frey shtukas with exactly two simple legs off `h`. At one gap the tree controls that number mod 2
+(its sign, equidistributed) and nothing finer; two legs and four have the same sign, which is Selberg's parity obstruction on the shtuka. Averaged over `h`
+the count is the Hardy–Littlewood count. Over `𝔽_q[t]` the count at one gap comes from Frobenius acting on a cover of the space of `f` (the legs move in a
+family); the tree's shtuka of `ℤ` has a modification for each finite set of legs and no space the legs move in. The bound is join 928's, used by name.
