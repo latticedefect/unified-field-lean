@@ -24354,3 +24354,11 @@ The overnight run; nugget 10. `Vendor/Whole/Jan02/NightMatter/MatterTones.lean`,
 **Proved.** **`tone_field_atom`**: the field of one matter tone has no field strictly between it and `ℚ`. **`wave_value`**: every whole matrix that commutes with the step has, on a matter wave, a value that is rational or generates the whole field of the tone; **`same_on_all`**: in the first case it is the same number on all twelve; **`tells_all_or_none`**: in the second it tells all twelve apart. **`no_sqrt_five`**, `no_golden_value`: `√5` is in none of these fields.
 
 **What it teaches.** The twelve matter tones are one thing and not a composite: nothing made from the network's steps sorts them into pairs, threes, fours or sixes, and they share no number but the rational ones with the golden pair.
+
+## 1032. The one quadratic, under its names, 2027-01-02
+
+The overnight run, on Tom's pattern "frobenius summing and multiplying". `Vendor/Whole/Jan02/NightMatter/OneQuadratic.lean`, `RH.NightMatter.OneQuadratic`, standard axioms (or fewer), built.
+
+**The line with content.** **`frobenius_is_horizon`**: for whole `a` and `q ≥ 0` a complex number `z` is a root of AxiomMath's Frobenius quadratic (`RH.WeilHodge.frobRoots a q`) exactly when `z/2` is a horizon, real or complex, of Kerr's hole with mass `a/4` and spin `√q/2`. **`curve_horizons`**: for an elliptic curve over a finite field both have the size of the spin. One direction for `a² ≤ 4q` was there (`RH.FabricEntropy.complex_horizon`, `RH.HeckeHoles.tempered_horizon`).
+
+**The definitions, compared:** `del_eq`, `kerrHorizon_eq`, `ergo_eq`, `flip_eq` (the hole of the codes is the hole of the step at 2), `kerrDelta_heckeQ`, `ergo_heckeQ`, `heckeQ_eval`, `frobRoots_two` (AxiomMath's roots are constantterm/gln's), `seq_lucas`. All substitution: here so that a theorem about one of them can be used for the others by name.
