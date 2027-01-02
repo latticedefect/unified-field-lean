@@ -24284,3 +24284,15 @@ The overnight run on the balance (`dag/plans/2027-01-02_overnight_four_agents.md
 **What it teaches.** Gauss's law for the zeros: what comes through the edge is what is inside. And the critical line is a line of rest: off it there is no place where the pulls of all the zeros cancel.
 
 **Classical, and said so.** That the zeros of `ξ′` are on the line once those of `ξ` are; `one_plane` is the Riemann hypothesis in other words. **Not said:** that the zeros are bodies in nature.
+
+## 1026. An elliptic curve over `𝔽_p` is a displacement in the crystal of light, and Hasse's bound says it is not faster than light, 2027-01-02
+
+The overnight run, on Tom's pattern "things relativistic equations =, frobenius summing and multiplying". `Vendor/Whole/Jan02/NightLight/CurveBody.lean`, `RH.NightLight.CurveBody`, standard axioms, built.
+
+**What was there.** The crystal of coloured light with its interval and `E² = p² + m²` (`RH.ColourStack.interval`, `RH.MassRule.energy_momentum`), Dirac's equation for light that turns (`RH.TurnCost.pair_is_dirac`), and the degree of an endomorphism with its parallelogram law (the Fermat tree's `d_mul`, `d_para`, `d_eq_zero`), `#E = deg(1 − π)`. `RH.LightVortex.frobenius_mass` had the number `¾(4p − a²)`; no file had a displacement, and none named the crystal and a curve together.
+
+**Proved.** The map `(φ, ψ) ↦ (deg(φ + ψ), deg φ, deg ψ)`. **`degrees_interval`**, **`never_faster`** (its interval is not negative), **`light_iff_dependent`** (zero exactly when `mφ + nψ = 0` for some whole `m`, `n` not both zero), `times_endomorphism`. For `1` and `−π`: **`curve_vector`** (`(#E(𝔽_p), 1, p)`), **`curve_body`** (`4p − a² > 0`), **`hasse_iff_causal`**, `in_crystal_iff` (a place of the crystal exactly when `a` is even; its double always, `double_in_crystal`), `curve_energy` (mass squared is energy squared less momentum squared, in numbers of points), **`one_mass`** (Dirac's mass of the turn by Frobenius is `¾` of this interval), `root_of_mass`.
+
+**What it teaches.** Hasse's bound is a speed limit. Light is two endomorphisms that depend on each other, and a curve over `𝔽_p` has a mass because Frobenius is no whole number.
+
+**Classical, and said so.** The positivity is that of the degree, Hasse's own proof. That a curve moves in the crystal is a reading.
