@@ -24596,3 +24596,13 @@ The overnight run; chapter 5, item 260. `Vendor/Whole/Jan02/NightLight/DiracNorm
 The port defined the seminorm `lip` and found the distance `√(2/3)` with it (`RH.ThesisCh5.DiracTriple.connes_two_eleven`). **`slip_bound_iff`**: for positive weights in detailed balance the commutator `[𝒟, a]` lengthens no state by more than `L` (in squares) exactly when `½Σ_j B_ij(a_i − a_j)² ≤ L` at every place. **`lip_is_norm`**: at 167 `lip a` is the least such `L`. So the seminorm is the norm of the commutator, and the distance is Connes's own.
 
 **What it teaches.** A function on the network is steep as far as it does not commute with Dirac's operator.
+
+## 1057. Light is pulled twice as hard, 2027-01-02
+
+The overnight run; chapter 12, §12.2.4. `Vendor/Whole/Jan02/NightSpace/LightPull.lean`, `RH.NightSpace.LightPull`, standard axioms, built.
+
+**What was there.** The pull on a body at rest in the weak field of Einstein's equations (`RH.GravityLaw.Linearised.newton_acceleration`); the factor two in the cost of the ways (`RH.ThesisDirac`, `light_share`); nothing on a moving body in that metric.
+
+**Proved.** **`moving_acceleration`**: a body that falls in the weak field of `U` with the velocity `v` has the acceleration `−(1 + |v|²)∇U + 2(v·∇U)v`, to first order, and such motions exist for every velocity (`exists_moving`). **`across`**, `along`: across its motion the pull is `1 + |v|²` times Newton's, along it `1 − |v|²` times. **`light_twice`**: for light twice, and along it nothing. **`turn`**, **`turn_light`**: the pull of a mass `M` added along the straight line at the distance `b` is `(2M/b)(1 + 1/s²)` for the speed `s`, `4M/b` for light.
+
+**What it teaches.** One half is from the time part of the field and one from the space part, and they are equal because one function stands in all four places. **Limits:** first order; that the bent ray gives the same is not proved. Classical (Einstein, 1915).
