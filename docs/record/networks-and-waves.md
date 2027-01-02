@@ -568,6 +568,26 @@ there is at most one bound state below the band and one between the band and the
 system (`fk_at_root`, `conv_below`, `conv_above`, `second_bound_state`, `ray_and_network`). At 167 the vacuum is the only bound state at the loop cells
 `0, 12, 14`. "Ramanujan implies only the vacuum is bound" is false, and the edge-sign count replaces it.
 
+## The spanning trees of the supersingular networks (1 January, joins 889, 891, 910)
+
+Kirchhoff's theorem for any network whose rows have one sum (`RH.NetworkTrees.matrix_tree`), on the `ℓ`-isogeny network of the `h` supersingular classes at a prime level `p`, `ℓ ≠ p`:
+
+- their number, summed over the roots, is between `(√ℓ − 1)^{2(h−1)}` and `(√ℓ + 1)^{2(h−1)}` at every prime level (`RH.HoleNetwork.trees_every_level`, no hypothesis). In the photon's Kerr hole, `M = (ℓ + 1)/4` and `a = √ℓ/2`, the two ends are `4(M ∓ a)` to the power `h − 1` (`trees_bounds`), and the walk has no gap
+  exactly when that hole is extremal (`no_gap_iff_opening`);
+- the numerator of the mass divides it (`RH.NetworkTrees.trees_every_level`);
+- at 167 the trees toward each class number 1089 times its mass, `90387 = 83 · 1089` in all, so Mazur's 83 counts trees (`RH.NetworkTrees.Level167.trees_167`, `mazur_counts_trees`).
+
+Lean: [NetworkTrees](../../Vendor/Whole/Jan01/NetworkTrees/), [HoleNetwork](../../Vendor/Whole/Jan01/HoleNetwork/).
+
+## Supersingular curves across a pair of primes (1 January, joins 935, 938)
+
+At a prime `q ≥ 5` they number `(q − 1)/12 + ½[q ≡ 3 (4)] + ⅔[q ≡ 2 (3)]` (`RH.Frobenius163.ssCount_prime`). So from a prime `p` to a prime `p + 4` there is one more (`cousin_places`), and from `p` to `p + 2` as many if `p ≡ 5 (mod 12)` and one fewer if `p ≡ 11` (`twin_places`). Across `p`, `p + 4` the curve
+`j = 0` enters and `j = 1728` keeps its type (`cousin_corners`); across `p`, `p + 2` the curve `j = 0` leaves and `j = 1728` is supersingular at exactly one of the two (`twin_corners`). Lean: [Frobenius163](../../Vendor/Whole/Jan01/Frobenius163/).
+
+## `Tr B(64) = 144` at 167 and 431 (1 January, join 888)
+
+Among all primes `p ≥ 5` the trace of the step of size 64 is 144 at exactly two, 167 and 431 (`RH.CavityPrimes.cavity_primes`, on Eichler's trace formula), and with the genus 14 of `X₀(p)` at 167 alone (`cavity_and_genus`). Lean: [CavityPrimes](../../Vendor/Whole/Jan01/CavityPrimes/).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

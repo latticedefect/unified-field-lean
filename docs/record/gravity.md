@@ -1260,6 +1260,43 @@ step `2` read the twin parity `μ(n)μ(n + 2)` (`twin_parity_epoch`).
 The parity input of the twin prime problem, `(1/x) Σ μ(m² − 1) → 0`, holds exactly when the rank signs of the closed universe's epochs at `u = n/2` average to `0` (`RH.SpinningTop.twinParityZ_iff_epochs`, with the classical local root numbers named).
 Those epochs are the twin Frey curves twisted by `−2`, and the two rank parities differ by a sign read off `n mod 32` (`twin_twist_parity`).
 
+## A horizon is a viscous fluid (1 January, join 894)
+
+Along the generators of a horizon with surface gravity `κ`, Raychaudhuri's equation is the energy balance of a two-dimensional viscous fluid with the surface density `−θ/8π`, the pressure `κ/8π`, the shear viscosity `η = 1/16π` and the bulk viscosity `ζ = −1/16π`
+(`RH.HorizonFluid.horizon_fluid`, Damour's fluid), and no other viscosities make that hold (`viscosities_unique`). With the entropy a quarter of the area `η/s = 1/4π` (`eta_over_s`). Raychaudhuri's equation is the hypothesis. Lean: [HorizonFluid](../../Vendor/Whole/Jan01/HorizonFluid/).
+
+## The holes of a prime are never flat sheets (1 January, join 898)
+
+At fixed mass the second derivative of the free energy of a Myers–Perry hole is one square for each plane of rotation, with the sign of `r² − aᵢ²` (`RH.HoleSheet.form_squares`): a plane becomes unstable when its spin passes the horizon radius. With spins at most the radius the
+size is the only unstable direction (`round_one`). So the hole that Frobenius glues at a prime is round in every even dimension from four on (`frobenius_round`). A hole with one spin in six or more dimensions is warm at every spin and flattens without limit as the spin grows
+(`one_warm`, `one_flattens`); all of it together is `shtuka_holes_never_flat`. Lean: [HoleSheet](../../Vendor/Whole/Jan01/HoleSheet/).
+
+## One action for the electron, light and curvature, and one number in its law (1 January, joins 882, 916)
+
+**The action.** On the lattice whose sites have 24 ways out, put the electron on the sites, an angle on each way and a change of its length. One sum of three terms is at rest against the sites exactly when Dirac's equation holds in these lengths, against the angles when Maxwell's does with the
+electron's current, and against the lengths when on every way the curvature is balanced by what light and the electron press on it (`RH.OneAction.sites_of_whole`, `angles_of_whole`, `lengths_of_whole`). Charge and load are then kept at every site (`charge_kept_in`, `load_kept_in`). For
+light alone and long waves the last equation is `Ric − ½R = (3κ/2a) T` (`light_curves`). Put in: the two strengths `a` and `κ`, and how the costs depend on the lengths to first order. The field is weak.
+
+**The number.** A law of gravity in four dimensions that is a form, turns with the frame and reads the curvature has one strength and one number `Λ`. Its closed empty universe has `Λ = 3H²`; an observer there is warm at `T` exactly if `Λ = 12π²T²`; and, with the stress of the field as its source, an `SU(2)`
+field at rest holds up a universe at rest exactly if `e² = 64π³ G T²` (`RH.OneThread.one_thread`, `rest_is_heat`). The one action is that law for weak fields, in the lattice's time (`one_action_one_law`), and at `Λ = 0` the quantum lattice follows it as `ħ → 0` (`quantum_follows_law`).
+The field is classical. Lean: [OneAction](../../Vendor/Whole/Jan01/OneAction/), [OneThread](../../Vendor/Whole/Jan01/OneThread/).
+
+## The last term of the equation for `α` is a Hecke tower (1 January, joins 947, 949)
+
+In `1/α = 137 + (the steps on the network at 167) + δ` the last term is `δ = (1/240) ∏ₖ Sₖ⁻²` over the 14 cusp modes `k` at 167, where `Sₖ = Σₘ 240^{−m} √2ᵐ χₘ(θₖ)` is the Hecke tower `T_{2^m}` on the mode, each step weighed by `1/240` (`RH.TowerStitch.delta_is_tower`). It is Hecke's identity: the
+generating function of the tower inverts Ihara's matrix, to every order and over every commutative ring (`tower_partial`, `tower_series`), and Ihara's determinant is the product of the modes' factors (`det_tower_factor`). The weight is the chance of one of the 240 roots of `E₈`
+(`weight_is_root_chance`), and the one coupling with this last term between the values of 2018 and 2022 is the minimum of the free energy (`saddle_is_tower`). Lean: [TowerStitch](../../Vendor/Whole/Jan01/TowerStitch/).
+
+## Which `SU(3)` of `E₈` is the colour (1 January, join 885)
+
+The symmetries of the octonions have the twelve roots of the `G₂` that `E₈` shows, and the six long ones are in the `SU(3)` that holds one unit still (`RH.WhichColour.octonion_roots`). A symmetry of `E₈` exchanges the `SU(3)` of the families with that of colour (`exchange_frame`), so `E₈` alone
+does not say which is which. The electric charge does: a symmetry that keeps it, up to sign, takes what has colour to what has colour (`charge_tells`), and none exchanges the two (`no_exchange`). Lean: [WhichColour](../../Vendor/Whole/Jan01/WhichColour/).
+
+## The sunrise diagram and `X₁(6)` (1 January, join 917)
+
+The two-loop sunrise with three equal masses `m` and momentum `p`, `t = p²/m²`, has the graph cubic `(a + b + c)(ab + bc + ca) = t abc`. It maps to `E_t : y² = x³ + (t² − 6t − 3)x² + 16tx`, which is singular exactly at `t = 0, 1, 9`, the Landau points (`RH.Sunrise.singular_iff`). On the shell `t = 1` the
+cubic is three lines (`shell_three_lines`). The point `(4t, 4t(t − 1))` has order 6, so `E_t` with it is a point of the moduli of level 6, and Laporta's four-loop curve is birational to the quotient of `E_t` by a 2-isogeny (`sunrise_is_X1_6`, `c4_to_quotient`). Lean: [Sunrise](../../Vendor/Whole/Jan01/Sunrise/).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

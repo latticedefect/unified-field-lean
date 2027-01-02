@@ -237,6 +237,9 @@
      Riemann hypothesis is a statement about it, and about every genus `g` (`riemannHypothesis_iff_ymTorus`, `riemannHypothesis_iff_genus`). For `g ≥ 2`,
      `ζ(2g − 2)` is the limit of the partition function at zero area and the density of the flat connections
      (`RH.FlatConnections.zeta_from_flat_connections`).
+   - **The smallest `SU(3)` crystal with flux has a gap at weak coupling, in each phase of the centre.** One site in each layer of time: one level on top, and every other at most `θ` times it, for every `θ > (2 − √3)²` once the coupling is weak enough
+     (`RH.CrystalStep.phase_gap`). The top levels of the phases meet as the coupling goes to zero (`levels_meet`).
+   - **Gluons with flux are folded light.** An `SU(3)` field with one unit of flux has the levels of light on a box three times as wide (`RH.FoldedLight.folded_light`), and Wilson's action is that light's action at `β/9` with one changed product (`wilson_folded`).
 - **Hecke waves: the quantum states of a universe near its singularity.**
    - A space-time with two commuting symmetries carries a torus; its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in
      time, and summing a wave over them is the Hecke operator at `p`; over all covers it is the wave times its `L`-function
@@ -290,6 +293,8 @@
    - **Penrose's collapse of the wave function has a distance in it.** He proposes that a body in two places at once settles after `ħ/E`, `E` the gravitational energy of the difference. For bodies with a size, `E` is positive
      for any two different arrangements of masses, and `√E` obeys the triangle inequality, so the rate is the square of a distance (`RH.PenroseCollapse.energy_pos`, `energy_triangle`). A body no smaller than its Schwarzschild radius takes longer than `ħ/mc²`
      (`slower_than_compton`). That nature does this is his proposal, and not a theorem.
+   - **A horizon is a viscous fluid.** Raychaudhuri's equation along it is the energy balance of a fluid with shear viscosity `1/16π` and bulk viscosity `−1/16π`, and no other numbers will do (`RH.HorizonFluid.horizon_fluid`, `viscosities_unique`; Damour). With the entropy a quarter of the area, `η/s = 1/4π`
+     (`eta_over_s`).
 - **Lattices that grow by one rule.**
    - **Scattering particles and the ladder from `E₈` to Leech.** The cluster algebra of the Grassmannian `Gr(3, 8)` is of type `E₈`: six mutations carry its seed to `E₈`'s diagram, with the lattice's 240 roots (`RH.GrassmannCluster.gr38_typeE8`, `gr38_lattice`).
      Six more particles always add the same piece, `E₈` and two hyperbolic planes, to the lattice read off the seed (`penta_split`, `ladder_step`). So `Gr(3, 14)` carries the lattice of an elliptic K3 surface (`frame_chi2`), and `Gr(3, 20)` the
@@ -306,6 +311,7 @@
      (`RH.StrongBSD.density_leading`, `leading_curveL`).
    - Ш is a double, `Ш ≅ M × M`, and its order a square `|e| · |m|`, the two sectors of a toric code, from the alternating perfect pairing
      (`RH.StrongBSD.sha_double`, `sha_card_eq_sq`, `sector_sizes`).
+   - For every abelian variety `A` over every number field the order of `L(A, s)` at `s = 1` is the rank, and Ш is finite (`RH.NumberFieldBSD.rank_eq_order`, `sha_finite`, on OpenAI's theorem over number fields).
 - **On OpenAI's release of 31 December.** Five theorems proved in OpenAI's Lean (`openai/math` at `a2bbc6fd79ca`), stated here word for word. What this tree adds is the joins.
    - **Cosmic censorship fails in vacuum.** For an open set of smooth, asymptotically flat data, gravity alone makes singularities where the curvature is unbounded, every event can be seen from infinity, and the space-time
      extends smoothly past the edge of what the data determine: weak and strong censorship fail together (`RH.VacuumCollapse.CosmicCensorship.CosmicCensorshipFails`; `RH.VacuumCensorship.weak_fails`, `strong_fails`). Joined here with
@@ -483,6 +489,14 @@
    - The zeros of `ζ` as a level set of the Leech lattice: in `0 < Re s < 1` the ratio of the lattice's Epstein zeta function to `L(s, Δ)` equals
      `−65520/691` only on `Re s = ½`; for the Barnes–Wall lattice of rank 32 and `L(s, E₄Δ)` the value is `−16320/3617`
      (`RH.SixteenEuler.leechLockOnLine`, `bwLockOnLine`).
+   - **Prime pairs at almost every gap, with the Hardy–Littlewood constant.** `Σ_{h ≤ x} (Σ_{n ≤ x − h} Λ(n)Λ(n + h) − 𝔖(h)(x − h))² ≤ C x^{11/4} log¹⁶ x`, from the proved Riemann hypothesis for Dirichlet `L`-functions, so all but `C x^{3/4} log¹⁶ x` of the even
+     `h ≤ x/2` are differences of two primes up to `x` (`RH.AlmostEveryGap.almost_every_gap`, `prime_pairs_almost_every_gap`).
+   - **Selberg's `λ ≥ ¼` at every level and character**, for every Maass cusp form of weight 0 on `Γ₀(N)`, on constantterm/gln's theorem (`RH.GLnGalois.Congruence.selberg_quarter`).
+   - **Prime tuples over `𝔽_q[t]` in every characteristic** (Bary-Soroker): the count `qⁿ/nᵐ` with a square-root error, from degree 2 for odd `q` and from degree 3 for even `q` (`RH.PrimeTuples.prime_tuples_odd`, `prime_tuples_char_two`). And infinitely many twin primes `f`, `f + c` over every
+     `𝔽_q[t]` with `q ≥ 7`, for every constant `c` (`RH.TwinFq.twinPrimeStatementFq`).
+   - **Spanning trees of the supersingular isogeny networks.** At every prime level `p` and prime `ℓ ≠ p` the network of the `h` classes has between `(√ℓ − 1)^{2(h−1)}` and `(√ℓ + 1)^{2(h−1)}` of them, summed over their roots (`RH.HoleNetwork.trees_every_level`), and the numerator of its mass divides
+     their number (`RH.NetworkTrees.trees_every_level`), on Kirchhoff's theorem (`matrix_tree`).
+   - **No Landau–Siegel zero:** one `c > 0` with `(1 − β) log q ≥ c` for every real zero `β` of every real primitive character mod `q`, in the words of OpenAI's statement (`RH.ChallengeJoins.exists_absolute_real_zero_gap`).
 - **Classical theorems in the kernel, physics.**
    - **For any finite set of primes, a vacuum black hole whose horizon turns at their logarithms.** For distinct primes `p₁, …, pₙ` there is a Myers–Perry metric in `2n + 2` dimensions, a solution of Einstein's vacuum equations, whose `n` horizon angular velocities are `κ log pᵢ`, and whose horizon flow is dense in the torus
      of its angles, returning near every point at arbitrarily late times (`RH.LightVortex.height_spacetime`, no hypothesis). It rests on Kronecker's and Weyl's theorems for any number of rates, proved here (`visits`, `time_mean`).
@@ -566,6 +580,13 @@
    - Dirac's operator as a hop between the 12 nearest neighbours of the face-centred cubic lattice, with Wilson's term: one massless electron, gauge symmetry
      with a unitary matrix on every link, and Dirac's equation in a field as the lattice gets fine (`RH.ThesisDirac.hop_is_dirac`, `one_massless_wave`,
      `linkHop_gauge`, `minimal_coupling`).
+   - **The gravitational waves of two bodies.** With Newton's bodies on Kepler's circle as the source, Einstein's first-order equations give the quadrupole formula, and the energy carried off is `(32/5)(m₀m₁)²(m₀ + m₁)/r⁵`, each with one constant in the error for every orbit
+     (`RH.PairWaves.einstein_with_source`, `pair_quadrupole`, `pair_loss`). The part of their own field that is odd in time has no source and pulls them together at the rate this energy asks, for the whole fall of a wide circle but its last part (`ownOdd_vacuum`, `own_tide`, `bodies_spiral`).
+   - **Black holes at rest in Einstein's exact equations.** Any number of them on a line is a solution off the axis, none stays at rest by itself, and the force between two is `m₀m₁/(d² − (m₀ + m₁)²)` (`RH.ShrinkingPair.TwoHoles.holes_empty`, `nobody_rests`, `two_push`).
+     With charge equal to mass any number of bodies rest anywhere, with nothing between them (`RH.ShrinkingPair.Balanced.balanced_bodies`, Majumdar and Papapetrou's solution).
+   - **Einstein's static universe and its instability.** A closed universe at rest needs matter (`RH.MatterFlow.static_iff`, `rest_needs_matter`), and a change of its size runs away at the rate `√Λ` for dust and `2√(Λ/3)` for radiation (`dust_runs`, `radiation_runs`).
+   - **Dirac's, Maxwell's and Einstein's weak equations from one action**, on the lattice whose sites have 24 neighbours: vary the electron, light and the lengths (`RH.OneAction.sites_of_whole`, `angles_of_whole`, `lengths_of_whole`, `light_curves`).
+   - **The equal-mass sunrise diagram is the curve of `X₁(6)`**, singular exactly at its Landau points `p² = 0, m², 9m²`, and Laporta's four-loop curve is its quotient by a 2-isogeny (`RH.Sunrise.sunrise_is_X1_6`).
 - **One quadratic and one step at each prime: the other identities.**
    - Weil's form is the networks' energy, and the Riemann hypothesis is a bound on one potential of the primes (`RH.SerreLaw.rh_iff_network`);
    - Connes's Weil distribution is the stationary Weil form of the Levinson door (`RH.FormalConjectures.phi_autocorr_eq_weilS`), and Formal

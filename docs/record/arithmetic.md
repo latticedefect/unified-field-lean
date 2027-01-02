@@ -565,6 +565,10 @@ On the class set of a maximal order in the definite quaternion algebra ramified 
 `Vendor/Whole/Jan01/EichlerTrace`, 40 files). So `Tr B(ℓ) = Σ_{s² ≤ 4ℓ} H_p(4ℓ − s²)` at every prime `ℓ` (`brandt_trace`), `Tr B(ℓ)² = Σ_{s² ≤ 4ℓ²} H_p(4ℓ² − s²) + ℓ h` for `ℓ ≠ p` (`brandt_trace_sq`), and the class number is the case `m = 1` (`card_classSet`).
 The elements of norm `m` are sorted by trace, each trace by conductor, and Eichler's embedding theorem counts them over the classes. At the thesis's levels 167, 197, 263 and 349 the trace of `B₅²` is 136, 124, 178 and 200 (`trace_B5_sq_levels`).
 
+## Birch and Swinnerton-Dyer over number fields (1 January, join 921)
+
+On OpenAI's theorem, named here on this tree's own abelian varieties: for every abelian variety `A` over every number field the order of `L(A, s)` at `s = 1` is the rank of `A`, and Ш is finite (`RH.NumberFieldBSD.rank_eq_order`, `sha_finite`). Lean: [NumberFieldBSD](../../Vendor/Whole/Jan01/NumberFieldBSD/).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

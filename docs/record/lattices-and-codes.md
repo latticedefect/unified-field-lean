@@ -647,6 +647,19 @@ the Poisson summation and `S`-law of `WittSixteen/RankEight/SPn`, the isotropic 
 `q`-expansion `ThetaEveryRank.hasSum_wSeries`, `|L*/L| = covol(L)²`, and Levent Alpöge's `covol_eq_gram`. Drawn on the site: [Theta series of every level](https://latticedefect.github.io/unified-field-lean/leveltheta.html). Lean:
 [LevelTheta](../../Vendor/Whole/Jan01/LevelTheta/); joins 823, 833, 837, 841, 845.
 
+## Two supersingular curves and their rings (1 January, join 875)
+
+**At 167.** In characteristic 167 the endomorphism ring of `y² = x³ − 35x − 98`, `j = −3375`, is exactly the lattice of cell 12 of the network `B₂(167)`, in the algebra `(−7, −167)` (`RH.PlaneSeven.cell_twelve_is_cm7`), and under every such isomorphism the curve's Frobenius is `±π`, `π² = −167`
+(`frobenius_is_pi`). Conjugation by `π` is the Frobenius `z ↦ z¹⁶⁷` of the residue field (`residue_frobenius`).
+
+**At 2.** On the curve 49a1 the complex multiplication `ω`, `ω² − ω + 2 = 0`, is given by a formula with coefficients in `ℤ[α]`. Reduced at one prime over 2 it is the Frobenius, and at the other the Verschiebung (`reduction_is_frobenius`, `reduction_is_verschiebung`).
+
+**At 197.** The endomorphism ring of `y² = x³ + 4x² + 2x`, `j = 8000`, in characteristic 197 is a maximal order of `(−2, −197)` (`cm8_is_cell197`), and its Frobenius is `±π`, the only elements there of norm 197 and trace 0 (`frobenius197_is_pi`, `unique_frob197`). Lean: [PlaneSeven](../../Vendor/Whole/Jan01/PlaneSeven/).
+
+## No theta series of rank 24 is an eigenform of `T₂` (1 January, join 894)
+
+An even unimodular lattice of rank 24 never has `r(2) = (1 + 2¹¹) r(1)`, `r(n)` the number of its vectors of norm `2n` (`RH.ThetaNotEigen.not_eigen_rank24`). Lean: [ThetaNotEigen](../../Vendor/Whole/Jan01/ThetaNotEigen/).
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft

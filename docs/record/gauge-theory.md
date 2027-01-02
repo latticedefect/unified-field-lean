@@ -936,6 +936,26 @@ Cao, Nissim and Sheffield (arXiv:2509.04688), after Durhuus and Fröhlich. Here 
 
 **Where it ends.** The curvature `N/2` does not grow with `β` and the pull does. `40β < N²` is `g²N > 80`: strong coupling. At a fixed `N` and weak coupling this argument says nothing, and the one-box inequality is open.
 
+## The one statement holds at each volume at every coupling (1 January, join 871)
+
+For every `SU(N)`, every side `L` and every `β ≥ 0` there is a `q > 1` at which the transfer operator of the four-dimensional lattice has every state above its vacuum strictly in the band (`RH.VolumeRoot.volume_root`, no hypothesis). The mass gap is one `q` for all large `L`, and that does not follow from a
+`q` for each: there are operators with the first and not the second (`exchange_fails`). Lean: [VolumeRoot](../../Vendor/Whole/Jan01/VolumeRoot/).
+
+## The smallest `SU(3)` crystal with flux (1 January, join 864)
+
+Time runs along `(1, 1, 1, 1)` and each layer has one site. For every `θ > (2 − √3)²` there is a `b₀` such that at every `b ≥ b₀` one step forward and one back has, in each phase of the centre, one level on top and every other at most `θ` times it (`RH.CrystalStep.phase_gap`). The top levels of the phases
+meet as the coupling goes to zero (`levels_meet`), so there is no such gap on all states at once. One point in each layer: it says nothing about a large volume. Lean: [CrystalStep](../../Vendor/Whole/Jan01/CrystalStep/).
+
+## Gluons with flux are folded light (1 January, join 892)
+
+An `SU(3)` field with one unit of flux through the plane of two steps `u`, `v` is one field of light on the box three times as wide in both. The two have the same levels; the field has no trace exactly when the light adds to nothing over the nine places that fold on one (`RH.FoldedLight.folded_light`,
+`colourless_iff`). Wilson's action at `β` is the action of that light at `β/9`, with a product of numbers that carries a third of a turn (`wilson_folded`), and a field of gluons is the sum of four lights, one on each line (`four_lights`). Lean: [FoldedLight](../../Vendor/Whole/Jan01/FoldedLight/).
+
+## Time reflection and `θ` (1 January, join 894)
+
+Time reflection keeps Wilson's law and reverses every charge that is odd under it. So such a charge has mean zero at every coupling, the partition function with `e^{iθQ}` is real and even in `θ`, and reflection carries the law at `θ` to the law at `−θ` (`RH.StrongCP.wilson_odd_zero`,
+`wilson_partition_real`, `wilson_theta_reflects`). Where the charge 1 occurs the angles it keeps are `0` and `π` (`theta_cp_points`); which of the two is not decided by it. Lean: [StrongCP](../../Vendor/Whole/Jan01/StrongCP/).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
