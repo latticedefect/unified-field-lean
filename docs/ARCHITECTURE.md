@@ -232,6 +232,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the rank parity of a rational epoch is the product of its row's bounce factors down to the Schwarzschild epoch; along an era it is a two-point correlation of multiplicative functions at the era's step; the twin Frey curve twisted by `−2` is the epoch at `u = n/2`, so eras of step `2` read the twin parity | `RH.SpinningTop.row_parity`, `era_sequence`, `integer_parity`, `twin_is_epoch`, `twin_parity_epoch` |
 | the parity input of the twin prime problem holds exactly when the rank signs of the closed universe's epochs at `u = n/2` average to `0`; the twin Frey curve and its twist by `−2` have rank parities that multiply to a sign read off `n mod 32` | `RH.SpinningTop.twinParityZ_iff_epochs`, `moebius_eq_epochRankSign`, `twin_twist_parity` |
 | with the factor at `2` read off its rule (`w₂(n, 2) = χ₄(n)`), the twin prime parity input is that the epochs at `u = n/2` have even rank as often as odd: `μ(m² − 1) = −(−1)^rank E_{(m−1)/2}`, and the twin Frey curve and that epoch differ in parity exactly by `χ₈′(n)` | `RH.SpinningTop.moebius_eq_rank`, `twinParityZ_iff_rank_parity`, `twin_twist_chi` |
+| the hole that Frobenius glues at a prime is unstable in its size and in nothing else, in every even dimension; from six on a hole with one large enough spin flattens without limit | `RH.HoleSheet.frobenius_round`, `one_flattens` |
 
 **Physics**
 
@@ -258,6 +259,14 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
 | what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
 | every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0`, on `⌈ħ^(−1/49)⌉` points) | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, `wave_followed` |
+| bodies at rest on a line: Einstein's vacuum equations are Laplace's equation for Newton's potential and a second function that follows from it; any number of black holes is such a solution, none rests by itself, and the force between two is `m₀m₁/(d² − (m₀ + m₁)²)`, Newton's far apart | `RH.ShrinkingPair.Weyl.weyl_vacuum_iff`, `RH.ShrinkingPair.TwoHoles.holes_empty`, `RH.ShrinkingPair.TwoHoles.nobody_rests`, `RH.ShrinkingPair.TwoHoles.two_push`, `RH.ShrinkingPair.TwoHoles.newton_far` |
+| with charge: the force is `(m₀m₁ − q₀q₁)/(d² − (σ₀ + σ₁)²)`, `σ² = m² − q²`, for equal charge on each unit of mass; at charge equal to mass any number of bodies rest anywhere, an exact solution of Einstein's and Maxwell's equations | `RH.ShrinkingPair.ChargedHoles.charged_holes`, `charged_force`, `RH.ShrinkingPair.Balanced.balanced_iff`, `RH.ShrinkingPair.Balanced.balanced_bodies` |
+| any number of bodies side by side at the speed of light is an exact vacuum solution, none pulls another, and space is empty exactly where the force across is holomorphic | `RH.ShrinkingPair.SideBySide.bodies_empty`, `side_by_side`, `empty_iff_holomorphic` |
+| three or more equal bodies in a ring circle for ever under Newton's force and send no quadrupole wave in any direction | `RH.ShrinkingPair.Ring.silent_ring` |
+| Newton's force with a speed limit: six bodies can fly to infinity in finite time exactly when two almost never fall together, that is, when there is no limit | `RH.ShrinkingPair.PairFalls.flight_or_fall`, `fall_iff_limit` |
+| a charge run backward in time is the opposite charge, in every metric and field; near a charged hole a pair costs nothing somewhere outside exactly if the charge times the potential of the edge is more than one rest mass | `RH.ShrinkingPair.PairMaking.backward_is_anti`, `free_somewhere_iff` |
+| Einstein's static universe: a closed universe at rest needs matter, and a change of its size runs away at `√Λ` for dust and `2√(Λ/3)` for radiation; with a fluid, Einstein's equations and the flow of space share one force | `RH.MatterFlow.static_iff`, `rest_needs_matter`, `dust_runs`, `radiation_runs`, `one_force_with_matter` |
+| a horizon is a viscous fluid with shear viscosity `1/16π`, and `η/s = 1/4π` with the entropy a quarter of the area | `RH.HorizonFluid.horizon_fluid`, `eta_over_s` |
 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
@@ -311,6 +320,8 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 | the clog floor on the twisted box: every field with both units of twist costs at least `2 t a l²/P²`, `P` the largest product of two sides (`2` on the cube), so the tunnelling amplitude `Z1 ≤ e^{−β·2tal²/P²}`, the rate `2l²/(ta)` explicit | `RH.ClogBox.fold`, `floor`, `box_action_floor`, `Z1_explicit` |
 | scattering through a barrier on the lattice: the current is kept, `|r|² + |t|² = 1`; the barrier's amplitude exactly; above the band the transmission falls like `e^{−nθ}`, `θ` the rapidity of the barrier's boost, the OS mass: tunnelling is the boost of one step | `RH.Barrier.unitarity`, `barrier_amplitude`, `tunnel_rate`, `tunnelling`, `barrier_is_boost` |
 | in two dimensions the gap at every coupling, for gauge fields and for rotors (`RH.RotorGap.rotorGap2D`) | `RH.TwoDTransfer.uniformGap2D` |
+| an `SU(3)` field with a unit of flux has the levels of light on a box three times as wide, and Wilson's action is that light's at `β/9` with one changed product | `RH.FoldedLight.folded_light`, `wilson_folded` |
+| time reflection takes `θ` to `−θ` in the Wilson law, so the angles it allows are `0` and `π` | `RH.StrongCP.wilson_theta_reflects`, `theta_cp_points` |
 
 **Folders**
 - *the lattice, its transfer operator, ym_gap.* Nov17: `YmGapNewer` · Dec23: `TransferOperator` · Dec24: `OSFields`, `OpenaiLawBridge`, `TransferCluster` · Dec25: `YmGapSupplied` · Jan01: `FixedNetwork` (no fixed network carries the 4D lattice: ym_gap's Hecke step equation is false for every `SU(N)`, join 842)
@@ -336,6 +347,9 @@ The supersingular networks, the one statement for both targets, the quaternion w
 | the tones of the modular surface are the zeros of `ζ`, halved | `RH.WaveSystem.surface_isEigen_iff_zeta` |
 | the spanning trees of the network at 167 toward each class are `1089` times its mass, `90387 = 83 · 1089` in all: Mazur's 83 counts trees (Kirchhoff's theorem, any network with constant row sums) | `RH.NetworkTrees.Level167.trees_167`, `mazur_counts_trees`; `RH.NetworkTrees.matrix_tree` |
 | `Tr B(64) = 144` at exactly two prime levels, 167 and 431; with genus 14, 167 alone among every prime | `RH.CavityPrimes.cavity_primes`, `gross_trace_144`, `cavity_and_genus` |
+| Selberg's `λ ≥ ¼` for every Maass cusp form of weight 0 on `Γ₀(N)`, every level and character, on constantterm/gln | `RH.GLnGalois.Congruence.selberg_quarter` |
+| the spanning trees of the `ℓ`-isogeny network of the `h` supersingular classes, summed over their roots, number between `(√ℓ − 1)^{2(h−1)}` and `(√ℓ + 1)^{2(h−1)}`, at every prime level | `RH.HoleNetwork.trees_every_level` |
+| from a prime `p` to a prime `p + 4` there is one more supersingular curve; from `p` to `p + 2` as many for `p ≡ 5 (mod 12)`, one fewer for `p ≡ 11` | `RH.Frobenius163.cousin_places`, `twin_places` |
 
 **The joins**
 
@@ -389,6 +403,10 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | deep RH on the critical line for every primitive `χ`, proved from one cited input, Conrad's `ψ₀(χ, x) = o(√x log x)`, and equivalent to it, at one nonzero point as at all; the condition holds off a set of finite logarithmic measure, and smoothed over `[x, 2x]` at every height | `RH.DeepLine.DeepEquiv.deepRH_iff`, `AlmostDeep.deepRH_almost_every_primitive`, `TwistedPsi.avgPsiT_littleO_primitive` |
 | Conrad's condition at every `x`, and deep RH on the whole line, from sub-Gaussian moments `∫_X^{X²} (|ψ₀|/√u)^{2k} du/u ≤ log X (Ck)^k` at `k = ⌊log X⌋` (named, open; proved at `k = 1`) | `RH.DeepLine.Moments.psiLittleO_of_subGaussian`, `CharJoin.deepRHChar_of_subGaussian`, `moment_one_le` |
 | the comparator's deep RH for characters (`DRH_for_comparator`) is Conrad's condition for every primitive `χ ≠ 1`, zeros on the line included; it follows from the moments | `RH.DeepLine.CharJoin.deepRHChar_iff`, `deepRHChar_of_subGaussian`, `tail_tendsto` |
+| prime tuples over `𝔽_q[t]` in characteristic 2, every degree `n ≥ 3` | `RH.PrimeTuples.prime_tuples_char_two` |
+| no Landau–Siegel zero: `(1 − β) log q ≥ c` for every real zero of every real primitive character, from the tree's GRH, in the words of OpenAI's statement | `RH.ChallengeJoins.exists_absolute_real_zero_gap` |
+| at least `X/4 − 3/4 − 2√(X + 2)` odd `n ≤ X` have `n(n + 2)` squarefree, so the twin Frey chain holds for infinitely many | `RH.TwinSquarefree.twin_squarefree_count`, `twin_nodes_infinite` |
+| Erdős 978 (ii), (iii): power-free values of irreducible polynomials, and `n⁴ + 2` squarefree infinitely often, on OpenAI's power-free values | `RH.PowerFreeValues.Erdos978.erdos_978_parts_ii`, `erdos_978_parts_iii` |
 
 **The joins**
 
@@ -445,6 +463,7 @@ Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. 
 | the factor at `2` of `EpochRootSign`: PARI's table `w₂E` is `−a₂` at every epoch multiplicative at `2` and `1` at every epoch good at `2`, proved from the Euler factors; `EpochRootSign` is equivalent to its form with `−a₂` and `1` there, so PARI's number is needed only where the reduction at `2` is additive | `RH.SpinningTop.w₂E_mult`, `w₂E_good`, `epochRootSignTwo_iff` |
 | the factor at `2` at the additive classes as a rule in `v₂(P)`, `v₂(Q)`, `v₂(P + Q)` and the odd parts mod `8` (`χ = (−1/·)`): `P, Q` odd: `−1`, or `χ(P)χ((P + Q)')` at `4 ∥ P + Q`; `Q` odd, `P` even: `χ(P'Q)`, `1`, `1`, `−1` for `v₂(P) = 1, 2, 3, ≥ 4`; `Q` even: `χ(PQ')` for `v₂(Q)` odd, `−1` exactly at `PQ' ≡ 5 mod 8` for `v₂(Q) = 2`, `−1` for `v₂(Q) ≥ 4` even; proved equal to PARI's table; `EpochRootSign` restated with it | `RH.SpinningTop.w₂A`, `w₂E_add`, `w₂R`, `w₂R_eq`, `epochRootSignRule_iff` |
 | `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
+| for every abelian variety over a number field the order of `L(A, s)` at `1` is the rank, and `Ш` is finite, on OpenAI's theorem | `RH.NumberFieldBSD.rank_eq_order`, `sha_finite` |
 
 **The joins**
 
@@ -615,6 +634,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | at `2` and `3` every supersingular curve is `j = 0`, with ring the Hurwitz order and `Lam1 0` | `RH.RootTriangle.ss_j_zero_two`, `deuring_two_j`, `deuring_three_j` |
 | the derivation chain's Casimir `240 = 2⁴·3·5` is `2/ζ(−3)`, the roots of E₈, the coefficient of `E₄`, and the largest number dividing `p⁴ − 1` for `p ∉ {2, 3, 5}` | `RH.RootTriangle.casimir_is_zeta`, `casimir_is_e8`, `casimir_is_two_three_five` |
 | the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
+| no theta series of an even unimodular lattice of rank 24 is an eigenform of `T₂` | `RH.ThetaNotEigen.not_eigen_rank24` |
 
 **The joins**
 
@@ -708,6 +728,8 @@ Dirac's matrices on the golden plane at 167, masses, colour. **`α⁻¹ = 137.03
 | The octonions' `SU(3)` in `E₈`: the symmetries of the octonions have the roots of the `G₂` that `E₈` shows; its `SU(3)` is at the families' place, a symmetry of `E₈` exchanges that place with the colour's, and the electric charge tells them apart | `RH.WhichColour.octonion_roots`, `octonion_weights`, `long_is_family`, `exchange_frame`, `branching_either`, `charge_tells`, `no_exchange` | `Vendor/Whole/Jan01/WhichColour/` |
 | Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 | one family of the Standard Model in the roots of `E₈`, each member once with its charges, three times over | `RH.ThesisCh8.gen16_roots`, `one_generation` |
+| the weight `1/240` of the Hecke tower in the last term of the equation for `α` is the chance of one root of `E₈` | `RH.TowerStitch.weight_is_root_chance` |
+| the equal-mass sunrise diagram is the curve of `X₁(6)`, singular exactly at `p² = 0, m², 9m²`; Laporta's four-loop curve is its quotient by a 2-isogeny | `RH.Sunrise.sunrise_is_X1_6` |
 
 **Physics**
 
