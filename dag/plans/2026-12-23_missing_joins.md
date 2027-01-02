@@ -24856,3 +24856,11 @@ The overnight run, second round; chapter 11 joined to the rest of the tree. `Ven
 **Proved.** Put two copies of the levels `E` in the same level `a` with the amplitude `e^(−βE_a/2)`. **`exists_iff_warm`**, `exists_iff_balance`: this is a state exactly when the gas of `E` can be warm at `β`. **`each_side`**, **`near_mean`**: each half by itself is the warm state. `kept`: the near clock forward and the far one back leave it as it is. It is there for the numbers and for the ideals of every number field exactly for `β > 1` (`numbers`, `ideals`), for the quantum lattice of gravity at every `β > 0` (`gravity`), and **for the heights of `ζ`'s zeros never** (**`zeros_never_warm`**): a mirror that turns infinitely many levels round leaves no warm state (`mirror_never_warm`). **`one_mode`**: for one kind of quantum the near half holds as many as `mix_mean` counts at an edge.
 
 **What it teaches.** Warmth need not be a lack of knowledge about the whole: it is how one half of a pair looks by itself. **Whose it is:** the textbooks' thermofield double. **Not claimed:** that a hole's two sides are in this state.
+
+## 1086. The warm golden pair and Bell, 2027-01-02
+
+The overnight run, second round; chapter 11 joined to the rest of the tree. `Vendor/Whole/Jan02/NightQuantum/WarmGolden.lean`, `RH.NightQuantum.WarmGolden`, standard axioms, built.
+
+Join two golden cells so that each by itself is warm at `β` (join before; the amplitudes are the same, `half_is_joined`, without an import). The two energies of the cell are `√5` apart, and their overlap is `k = 1/cosh(√5β/2)` (`overlap_eq`). **`bell_value`**: Bell's sum is `2√(1 + k²)`. **`always_above_two`**: above 2 at every `β`; `at_zero`: `2√2` at `β = 0`, chapter 11's value; **`cold_limit`**: 2 only in the limit of no heat.
+
+**What it teaches.** What the two cells share in Bell's experiment is how little their energies tell the two waves apart. **What it is not:** the pair is pure, and `β` is the warmth of one half; nothing is said of a pair in a bath. That these axes are the best is Horodecki's and not proved here.
