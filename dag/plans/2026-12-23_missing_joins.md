@@ -24846,3 +24846,13 @@ The overnight run, second round; Tom's note of 31 May that the count of prime fl
 At 167, with `π_d` the number of prime walks of length `d`: **`primes_law`**: `d π_d = 3^d` up to `(14 + 15d)(2√2)^d`; **`primes_limit`**: `d π_d/3^d → 1`; `walks_law` for all closed walks. **`thermal_sum`**: the thermal sum `∑ e^(−t(3 − λ))` of the network's waves counts its closed walks with flips at random times, three in a unit of time in the mean (join 1065); **`thermal_limit`**: it goes to 1, light, within `14 e^(−(3 − 2√2)t)`.
 
 **What it teaches.** Light makes the main term and the other waves the error, and the size of the error is Ramanujan's bound, as for the primes it is the place of the zeros. **Which Ramanujan:** the certificate at 167 and the prime 2 (`RH.GapSurvival.ramanujan_two`), not the theorem for every level, whose imports are too many here. The constants are not the best.
+
+## 1085. Two cells in one state, each warm by itself, 2027-01-02
+
+The overnight run, second round; chapter 11 joined to the rest of the tree. `Vendor/Whole/Jan02/NightQuantum/JoinedPair.lean`, `RH.NightQuantum.JoinedPair`, standard axioms, built.
+
+**What was there.** Chapter 11's pair `|00⟩ + |11⟩` (`RH.ThesisCh11.Bell.vecI`), the warm states (`RH.ThermalFlow.exists_kms_iff`), what is seen near (`NoSignalling.near`, join 1061), and the number of pairs at an edge (`RH.GravityLaw.Bogoliubov.mean_number`, `RH.ShrinkingPair.CountsPairs.mix_mean`), but not the state they share.
+
+**Proved.** Put two copies of the levels `E` in the same level `a` with the amplitude `e^(−βE_a/2)`. **`exists_iff_warm`**, `exists_iff_balance`: this is a state exactly when the gas of `E` can be warm at `β`. **`each_side`**, **`near_mean`**: each half by itself is the warm state. `kept`: the near clock forward and the far one back leave it as it is. It is there for the numbers and for the ideals of every number field exactly for `β > 1` (`numbers`, `ideals`), for the quantum lattice of gravity at every `β > 0` (`gravity`), and **for the heights of `ζ`'s zeros never** (**`zeros_never_warm`**): a mirror that turns infinitely many levels round leaves no warm state (`mirror_never_warm`). **`one_mode`**: for one kind of quantum the near half holds as many as `mix_mean` counts at an edge.
+
+**What it teaches.** Warmth need not be a lack of knowledge about the whole: it is how one half of a pair looks by itself. **Whose it is:** the textbooks' thermofield double. **Not claimed:** that a hole's two sides are in this state.
