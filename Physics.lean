@@ -30,6 +30,8 @@ import Vendor.Whole.Jan01.HorizonFluid.HorizonFluid
 import Vendor.Whole.Jan01.StringStitch.RingLight
 import Vendor.Whole.Jan01.StringStitch.StringRipples
 import Vendor.Whole.Jan01.OneThread.Action
+import Vendor.Whole.Jan01.MatterFalls.FreeFall
+import Vendor.Whole.Jan01.WeakMasses.Masses
 
 /-!
 # Physics, on one page
@@ -130,6 +132,8 @@ structure Physics : Prop where
   charge_in_thirds : type_of% @FourColours.charge_forced
   /-- And the charges of one family of sixteen on its roots cancel, in the sums that a gauge theory needs, with `3/8` for the weak mixing where the couplings are one. That nature has these sixteen is from experiment. -/
   charges_cancel : type_of% @ThesisCh8.charges_cancel
+  /-- Light has no mass exactly if what fills empty space has no charge: for any number of Higgs pairs, the mixture of the weak fields and hypercharge that is light costs nothing if and only if each pair is neutral. That empty space is filled, and with what, is put in. -/
+  light_free : type_of% @WeakMasses.light_free_iff.{0}
   -- Gravity
   /-- In four dimensions a law that is a form, turns with the frame and reads the curvature is Einstein's: it is zero exactly if `Ric = c g`. -/
   law_of_gravity : ∀ (i₀ : Fin 4) {Φ : Flux}, IsForm Φ → (∀ M ∈ Lorentz i₀, TurnsForm Φ M) →
@@ -141,6 +145,8 @@ structure Physics : Prop where
   newton : type_of% @ShrinkingPair.einstein_gives_the_pull
   /-- And so two bodies go round each other for ever at the distance `r` exactly if `Ω² r³ = m₀ + m₁`: Kepler's third law. -/
   kepler : type_of% @ShrinkingPair.kepler_third
+  /-- Matter falls freely because Einstein's equation holds: in a stream without pressure that is its source, each grain's path is a geodesic, exactly and in any dimension. The law of motion is not put in beside the law of gravity. For a smooth stream, and not for a single body. -/
+  matter_falls : type_of% @MatterFalls.grain_geodesic
   /-- A universe that is the same everywhere, with radiation in it and a size that never stands still for a while, solves Einstein's equations exactly if its size obeys one equation of the first order: Friedmann's. -/
   universe_grows : type_of% @Friedmann.einstein_iff_turning
   /-- Only in four dimensions can empty space carry a wave while every law that is a form, turns with the frame and reads the curvature has one empty space among those of constant curvature. -/
@@ -284,9 +290,11 @@ theorem physics : Physics where
   alpha_of_waves := @OneLagrangian.alpha_of_waves
   charge_in_thirds := @FourColours.charge_forced
   charges_cancel := @ThesisCh8.charges_cancel
+  light_free := @WeakMasses.light_free_iff
   law_of_gravity := natural_empty
   newton := @ShrinkingPair.einstein_gives_the_pull
   kepler := @ShrinkingPair.kepler_third
+  matter_falls := @MatterFalls.grain_geodesic
   universe_grows := @Friedmann.einstein_iff_turning
   four := @TorsionForms.only_four_lorentz
   no_torsion := @TorsionForms.cartan_empty

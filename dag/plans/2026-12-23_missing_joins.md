@@ -22873,6 +22873,8 @@ Tom: "now mine his open branches". Read: pull requests 4 to 11 and `challenge/ca
 
 **Triviality.** All but the universes and the finite return are textbook results (Einstein and Grommer 1927; Tolman, Oppenheimer and Volkoff 1939; Glashow, Weinberg and Salam); the scalar is Ellis and Madsen's reconstruction (1991). New in the tree: that they stand on its metrics, in any dimension for the free fall, and from the law `Φ`.
 
+**On the front page** (Tom: "add those two to the front page"): `Physics.matter_falls` (`grain_geodesic`) and `Physics.light_free` (`light_free_iff`) in `Physics.lean`; `RH.FrontPage.physics` and `RH.OneTheory.theory` rebuilt, standard axioms.
+
 ## 952. Hecke's operator is a walk that goes out at the speed `(p − 1)/(p + 1)`, and Ramanujan's bound is the time dilation of that speed, 2027-01-01
 
 Tom, 2027-01-01: "Prove it", of the walk of join 945, which was given by its distance alone.
