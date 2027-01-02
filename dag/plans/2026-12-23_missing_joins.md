@@ -24668,3 +24668,15 @@ The overnight run on the inversion. `Vendor/Whole/Jan02/NightQuantum/PairSpinor.
 **Proved.** On the two coordinates of a zero `½ + iγ` and its image `½ − iγ`: **`quat_pair`**: the quaternion is complex conjugation followed by `−crossM`. **`flow_pair`**, **`flow_turns_space`**: the flow of the zeros is the spin matrix that turns space by `2γt` about one axis and keeps the time. `mirror_boost`: the mirror keeps turns and reverses boosts.
 
 **What it teaches.** The `−1` of the quaternion and the `−1` of a spinor's half-turn are one matrix. A zero and its image turn and are not stretched, because the zero is on the line. **Not claimed:** a particle or a field equation; only the algebra and a rate.
+
+## 1065. Energy is the rate of the flips that are missing, 2027-01-02
+
+The overnight run; chapter 5, §5.5.4, and line 5 of the physical picture ("the fabric is flips and their rate"). `Vendor/Whole/Jan02/NightLight/FlipRate.lean`, `RH.NightLight.FlipRate`, standard axioms, built.
+
+**Tom's idea:** energy is flips; light flips at the greatest rate, matter slower, and the energy is what is missing. The port had it as a reading.
+
+**Proved.** **`flips_at_random`**, `network_flips`: `e^(−t(q − B))` is the sum over `n` of the chance of `n` flips at the rate `q` times `(B/q)ⁿ`; at 167 with `q = 3`. **`wave_flips`**: in a wave of the value `λ > 0` the flips have the rate `λ`. **`flips_missing`**: of the `qt` flips of the network `λt` are in the wave and `(q − λ)t`, its energy times the time, are missing. **`light_misses_none`**: at 167 only light misses none, and every other wave misses at least `(√2 − 1)²` in a unit of time. `missing_in_a_turn`: `π` of them for each change of sign.
+
+**What it teaches.** Mass on the network is a rate: how many of its flips a wave misses.
+
+**Beside** `RH.FrobeniusAxes.energy_is_flips` and `flipRate_eq_temp`: there a flip is a change of sign of a phase and the energy counts those that happen; here a flip is a step of the network and the energy counts those that do not. **Limit:** for `λ < 0` the identity holds but is no longer a count.
