@@ -30,7 +30,7 @@ section "new and provable"). Each was searched in the tree by its mathematics an
 **Batch 2 (medium).**
 8. **[done: `FanoTwo.fano_iff_two`, join 1012]** Seven vectors of `K³` with exactly the Fano dependences exist iff `char K = 2` (F N2).
 9. `PG(m, 2)`: two points on one line, `NNᵀ = (2^m − 2)I + J`, the weight-3 words of the Hamming code (G, 77:104–110).
-10. `ℚ(α)` for orbit-b has no proper subfield, from `galois_S12` and the primitivity of `S₁₂` (C 5c).
+10. **[done: `RH.NightMatter.MatterTones.tone_field_atom`, join 1031]** `ℚ(α)` for orbit-b has no proper subfield, from `galois_S12` and the primitivity of `S₁₂` (C 5c).
 11. Kerr's marginal stability at every spin: triple root iff `(r² − 6Mr − 3a²)² = 64Ma²r` (F N4(b)).
 12. **[done: `SpinOff.extremal_spins_on`, join 1012]** No extremal hole with a spin off (A 6), extending `extremal_ratio`.
 13. The travelling photon in ℝ³ solves Navier–Stokes with `p = 0`, infinite energy (D N2).

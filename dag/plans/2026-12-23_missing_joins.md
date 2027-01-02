@@ -24344,3 +24344,13 @@ The overnight run; item G 30 of the derivation chain's list. `Vendor/Whole/Jan02
 **Corrects** chapter 7, line 1770: "The 2/3 itself is the FCC body-diagonal projection". The two are not one projection: one is fixed by the contacts that stay, the other by those that leave, and they meet because the crystal splits evenly.
 
 **What it teaches.** In a crystal alike in all directions with more contacts inside its layers the two numbers would move apart. **Put in, as before:** the shares in Koide's rule, so this derives nothing about the measured masses.
+
+## 1031. A matter tone of 167 is read whole or not at all, 2027-01-02
+
+The overnight run; nugget 10. `Vendor/Whole/Jan02/NightMatter/MatterTones.lean`, `RH.NightMatter.MatterTones`, standard axioms, built.
+
+**What was there.** The step at 2 on the network at 167 has light's tone `3`, the golden pair, and twelve more, the roots of `Q_b` (`RH.ThesisCh4.cpZ_factor`), whose Galois group is all of `S₁₂` (`RH.DedekindGalois.Qb.galois_bijective`).
+
+**Proved.** **`tone_field_atom`**: the field of one matter tone has no field strictly between it and `ℚ`. **`wave_value`**: every whole matrix that commutes with the step has, on a matter wave, a value that is rational or generates the whole field of the tone; **`same_on_all`**: in the first case it is the same number on all twelve; **`tells_all_or_none`**: in the second it tells all twelve apart. **`no_sqrt_five`**, `no_golden_value`: `√5` is in none of these fields.
+
+**What it teaches.** The twelve matter tones are one thing and not a composite: nothing made from the network's steps sorts them into pairs, threes, fours or sixes, and they share no number but the rational ones with the golden pair.
