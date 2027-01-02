@@ -24724,3 +24724,11 @@ The overnight run; items D 17 and §§3.1.4, 3.2.4 of the derivation chain's lis
 **`first_balls`**: the balls about a place hold 1, 13, 19, 43, 55, 79, 87, 135, 141, 177 places, the sums of the tree's shells (`balls_from_shells`, from `RH.ThesisCh9.fccShell`). **`never`**: so none has 137, 144 or 147. `inside_three`: within three steps to a neighbour there are 141, and 36 more at three steps.
 
 **Corrects** the chain's reading of 137 and 144 as such counts ("137 inside, 7 at the edge"). It says nothing against the derivation of `α`, which does not use the count of a ball. **What it teaches.** Growth by steps (join before) and growth by distance agree at 1, 13 and 55 and part at the third layer. Balls about a hole of the crystal are not counted.
+
+## 1071. Twelve neighbours, and the one square that is a Fibonacci number, 2027-01-02
+
+The overnight run; chapter 4, §4.3.6, and item D 18 of the derivation chain's list. `Vendor/Whole/Jan02/NightSpace/SquareTwelve.lean`, `RH.NightSpace.SquareTwelve`, standard axioms (or fewer), built.
+
+**`square_iff`**: `n²` is a Fibonacci number only for `n = 0, 1, 12`, from Cohn's theorem (`RH.FibSquares.fib_isSquare_iff`). **`a_series`**, **`d_series`**: so among the numbers of roots `d(d + 1)` and `2d(d − 1)` of `A_d` and `D_d` only `d = 3` has it; `contacts`: the crystal's twelve contacts do; `eight_not`, `twentyfour_not`: the kissing numbers 240 and 196560 do not.
+
+**What it teaches.** In this family three dimensions are singled out by an old theorem on squares. **Put in:** that the square should be a Fibonacci number. That 12 is the greatest number of contacts in three dimensions is not in the tree, so the statement is on the crystal's.

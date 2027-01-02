@@ -52,7 +52,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
     six layer steps are three `±` pairs; no FCC shell has 35 points.
 17. **[done 2027-01-02: `RH.NightSpace.CrystalGrowth.shell` for every `k`, join 1069; no ball of 137 or 144, `RH.NightSpace.CrystalBalls.never`, the next join]** The Mackay shells `10k² + 2`, cumulative `1, 13, 55, 147`, for every k (generalising `RH.PlaneJoins.origin_shells`); and no FCC ball about a site
     holds 137 or 144 points (from `RH.ThesisCh9.fcc_shells`), which settles "137 interior plus 7".
-18. Three dimensions: in the layered family `A_d` with `d(d+1)` contacts only `d = 3` closes; `Nat.fib k = k² ↔ k ∈ {0, 1, 12}` from `fib_isSquare_iff`;
+18. **[done 2027-01-02 but for the kissing number: `RH.NightSpace.SquareTwelve.a_series`, `square_iff`, join 1071]** Three dimensions: in the layered family `A_d` with `d(d+1)` contacts only `d = 3` closes; `Nat.fib k = k² ↔ k ∈ {0, 1, 12}` from `fib_isSquare_iff`;
     `SpherePacking.kissingNumber 3 = 12` as a named statement (Schütte–van der Waerden).
 19. No lattice has both a 4-fold and a 6-fold rotation (corollary of `RH.ThesisCh9.crystallographic_restriction`); `x² + xy + y² ≠ 2` on
     `HexColour.quad`; only 3, 4, 6 tile the plane.
