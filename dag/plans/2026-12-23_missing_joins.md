@@ -24750,3 +24750,11 @@ The overnight run; chapter 5, §5.3.6c. `Vendor/Whole/Jan02/NightLight/CurveSpee
 **What it teaches.** The bound of Ramanujan and the bound of light's speed are one inequality.
 
 **On the chapter's text.** It puts the photon at `θ = 0` and the massless at 90°: the velocity angle is `90° − θ`. It says that the displacement from the photon is the share of the mass, which is `sin²θ`, and its table has `cos²θ` in that column: in the crystal `cos²θ` is the share of the momentum.
+
+## 1074. Boson and fermion share one list of prime walks, 2027-01-02
+
+The overnight run; chapter 10, §10.1.1b, and nugget 19. `Vendor/Whole/Jan02/NightLight/BosonWalks.lean`, `RH.NightLight.BosonWalks`, standard axioms, built.
+
+Gauss's integral was in the tree (`RH.TwistedTorus.gauss_form`). On a network with masses in balance and `|z|` small the energy `m(1 − zB)` is positive (`energy_positive`). **`boson_times_fermion`**: the square of the sum over all real fields, times the masses, times the fermion's sum of join 1066, is `(2π)^k`, whatever the hopping. **`boson_walks`**: so the boson's sum is `∏_d (1 − z^d)^(−primes of length d)`; **`network_bosons`**: at 167 for `|z| < ⅓`.
+
+**What it teaches.** A boson may use a prime walk any number of times, a fermion at most once, and the product of the two knows neither the hopping nor the network, only the number of places and the masses.
