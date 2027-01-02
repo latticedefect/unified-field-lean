@@ -12,6 +12,7 @@ import Vendor.Whole.Jan01.ZerosBalance.JZero
 import Vendor.Whole.Jan01.ZerosBalance.Instances
 import Vendor.Whole.Jan01.ZerosBalance.Inert
 import Vendor.Whole.Jan01.ZerosBalance.Network
+import Vendor.Whole.Jan01.ZerosBalance.Closing
 
 #print axioms RH.ZerosBalance.arch_eq
 #print axioms RH.ZerosBalance.deg_line
@@ -151,3 +152,6 @@ import Vendor.Whole.Jan01.ZerosBalance.Network
 #print axioms RH.ZerosBalance.Network.degChange_neg
 #print axioms RH.ZerosBalance.Network.no_finite_potential
 #print axioms RH.ZerosBalance.Network.ss_network
+#print axioms RH.ZerosBalance.Closing.freyZ_degChange
+#print axioms RH.ZerosBalance.Closing.legHeight_flag
+#print axioms RH.ZerosBalance.Closing.closing_steps

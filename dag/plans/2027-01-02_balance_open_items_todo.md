@@ -47,6 +47,23 @@ The Brandt diagonal at `2` does not single out `1728` at a general `p` (`8000`, 
   (`frey_arakelov`) as instances of one inequality on one kind of object. Statement to be fixed after reading the four proofs'
   last steps together; written here before any Lean.
 
+### 1, the statement (fixed 2027-01-02, after reading `IntegerLegs`, `OneBalance`, `BealBridge` together)
+
+One object: a modification `E` of `ℤⁿ` (`LegModification (Fin n → ℤ)`, `L` of finite index), read at `∞` by
+`realLat`. Two numbers on it: the Arakelov change `Δ(E) = arDeg(L' ⊗ ℝ) − arDeg(L ⊗ ℝ)` and the leg height
+`ρ(E) = Σ_{p ∈ legs} log p`. `RH.ZerosBalance.Closing.closing_steps`:
+
+- (balance) `Δ(E) = Σ_{p ∈ legs} localChange_p(E)` for every such `E`;
+- (zeros) for `Z ≠ 0`, the total price drop of the one-site tensor `Z` over any finite set of primes is at most `−Δ(quotMod |Z|)`;
+- (rank) `Δ(quotMod N) = −Σ_{p ∈ legs} v_p(N) log p`;
+- (Beal, the flag) `Δ(flagMod F p k) = −k · ρ`;
+- (Beal, the exclusion) a perfect-power triple `A + B = C` (exponents `≥ 3`) has `6 ρ(frey) ≤ Δ(frey)`, and no coprime one exists;
+- (abc) for `ε > 0` there is `K > 0` with `Δ(frey) ≤ (6 + ε) ρ(frey) + log K` for every coprime `A + B = C`.
+
+The one inequality is the position of `Δ` against `ρ`: abc bounds it by the line `(6 + ε) ρ` from above, perfect powers would
+put it on or above `6 ρ`, and the rank and the flag sit exactly on their exponents times `ρ`. Here `frey` is `freyZ`, the Frey
+modification in `ℤ¹`.
+
 ## 2. OpenAI's and Alpöge's product formulas as one statement
 
 - `ColdPrice.ProductFormulaAt` (OpenAI) and Alpöge's `w626813` (the sum over `ℓ` of `log ℓ` times the relative degrees, bounded by
@@ -55,4 +72,4 @@ The Brandt diagonal at `2` does not single out `1728` at a general `p` (`8000`, 
 
 ## Status
 
-- [x] 4a (`LeftOrder.lean`, join 995)  - [x] 4b (`Instances.lean`, join 995)  - [x] 3a (`Inert.lean`, join 1000; every `p = 4m + 3 ≥ 7`)  - [x] 3b (`Network.lean`, join 1005; `down > 1`, the exact `ℓ²` open)  - [ ] 1  - [ ] 2
+- [x] 4a (`LeftOrder.lean`, join 995)  - [x] 4b (`Instances.lean`, join 995)  - [x] 3a (`Inert.lean`, join 1000; every `p = 4m + 3 ≥ 7`)  - [x] 3b (`Network.lean`, join 1005; `down > 1`, the exact `ℓ²` open)  - [x] 1 (`Closing.lean`, join 1008)  - [ ] 2

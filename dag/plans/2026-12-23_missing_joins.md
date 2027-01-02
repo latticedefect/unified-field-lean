@@ -23974,3 +23974,15 @@ Tom: "Prove it", of the walk of join 991 for every prime and degree. `Vendor/Who
 **What it teaches.** The walk of join 991 is not a property of 167 or of the 39 matrices found there: every similitude of `E₈` steps `E₈` to `E₈`. What the network adds is which quaternions act.
 
 **Not here.** Why matter goes by the roots, and `1/240`.
+
+## 1008. The four closing steps as one inequality on one object, 2027-01-02
+
+Tom, 2 January: item 1 of `dag/plans/2027-01-02_balance_open_items_todo.md` ("one statement for the four closing steps"). `Vendor/Whole/Jan01/ZerosBalance/Closing.lean` (namespace `RH.ZerosBalance.Closing`), 3 statements added to `Axioms.lean` (141 in all), standard axioms, no `sorry`, built (64 s).
+
+**Used by name.** `RH.MeetIntegers.IntegerLegs.degChange_eq_arDeg`, `quot_arakelov`, `flag_arakelov`, `freyZ`, `freyZ_index`; `RH.FiveProved.erh_drop_le_degChange`; `RH.BealBridge.beal_on_shtuka` (`freyMod_on_szpiro_line`, `beal_freyMod`); `RH.AbsoluteShtuka.frey_szpiro_legs`, `LegModification.degChange_eq_sum`.
+
+**Proved.** On one object, a modification `E` of `ℤⁿ` read at `∞`, two numbers: the Arakelov change `Δ(E) = arDeg(L' ⊗ ℝ) − arDeg(L ⊗ ℝ)` (`arakelov`) and the leg height `ρ(E) = Σ_{p ∈ legs} log p` (`legHeight`). **`closing_steps`**: `Δ(E) = Σ_legs localChange_p(E)` for every `E` of finite index; the total price drop of the one-site tensor `Z ≠ 0` over any finite set of primes is at most `−Δ(quotMod |Z|)`; `Δ(quotMod N) = −Σ_{p ∣ N} v_p(N) log p`; `Δ(flagMod F p k) = −k ρ` (`legHeight_flag`); a perfect-power triple (exponents `≥ 3`) would have `6 ρ(frey) ≤ Δ(frey)`, and no coprime one exists; for `ε > 0` some `K > 0` has `Δ(frey) ≤ (6 + ε) ρ(frey) + log K` for every coprime `A + B = C`.
+
+**What it teaches.** The four proofs close on one pair of numbers: how far a lattice is moved in Arakelov degree against how many primes move it. abc bounds the move by `(6 + ε)` times the primes from above; a Beal triple would need at least `6` times, so the two meet and Beal's exclusion is the gap; the rank and the flag move by exactly their exponents; the zeros' price drop is bounded by the move.
+
+**Triviality.** Each clause is the tree's theorem read in Arakelov degree through `degChange_eq_arDeg`; new is the single pair `(Δ, ρ)` carrying all six. It is a restatement, not a new bound.
