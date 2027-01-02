@@ -24622,3 +24622,13 @@ The overnight run; chapter 12, item 162 (the list named a `varying_omega` that w
 **`weight_div`**: `∇·(ΩT) = Ω∇·T + T(∇Ω, ·)`. **`full_iff`**: if `T` is kept and has full rank, `ΩT` is kept exactly when `Ω` does not change; so for the metric itself, a cosmological term (**`metric_iff`**). **`ray_iff`**: for one stream `k ⊗ k` exactly when `Ω` does not change along the stream.
 
 **What it teaches.** A share of the whole that varies from place to place needs something else to take up the difference, unless the source is a stream and the change is across it. The constant case was in the tree (`covDiv_smul`). Classical.
+
+## 1060. Light has no partner at any prime level, 2027-01-02
+
+The overnight run; join 1033 at every level. `Vendor/Whole/Jan02/NightQuantum/EveryLevelKO.lean`, `RH.NightQuantum.EveryLevelKO`, standard axioms, built.
+
+**Proved**, for every prime `p` and prime `ℓ ≠ p` on the supersingular curves with the Hecke matrix, with no hypothesis on the network (Ramanujan's bound is `RH.FltInputs.ramanujan_every_level`, its two integrality inputs supplied by name). **`no_grading_every_level`**: no `g` with `g² = 1` turns the step into its negative. **`no_quaternion_every_level`**: no antilinear mirror with square `−1` keeps it. **`only_ko_zero_every_level`**: with three curves or more the network's Dirac operator has KO-dimension 0 and no other. For any network with the bound: `light_alone`, `no_dark_light` (there is no wave of the value `−(q + 1)`).
+
+**What it teaches.** Light is one wave at every prime and has no dark twin, so the mirror done twice is nothing.
+
+**Corrects** item 76 of chapter 11's list, "KO-dimension 6 signs `(+, +, −)`, `W = J`": for the step itself there is no grading of any kind, at 167 or at any level, so the third sign does not exist. What holds of `W` is `W² = 1` and `WB = BW`.
