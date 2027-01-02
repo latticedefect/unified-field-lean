@@ -22824,3 +22824,19 @@ Tom, 2027-01-01: "I think I clocked that pattern and realted it to crystal struc
 **Triviality.** The flows are arithmetic. The drift of the walk on a regular tree is classical; the proof is the harmonic function `q^(−d)`. The mean square is that each of the twelve steps has length² 2.
 
 **Not here.** A reason for the split six to one, which the derivation chain puts in by hand. That the walk given by its distance is the walk on Mathlib's tree, or on the Bruhat–Tits tree of a prime. Any join of the crystal to the prime's network but the number of neighbours. `(5/7)^47` is about 900 times `φ^(−47)`, so they are not one number.
+
+## 947. The last term of the α equation is the Hecke tower at 2 of the network at 167, read with the weight `1/240`, 2027-01-01
+
+Tom: "can you connect this to the dervication of alpha". `Vendor/Whole/Jan01/TowerStitch/AlphaTower.lean`, `RH.TowerStitch`, standard axioms, no `sorry`, built.
+
+**What was there.** The rule `δ = (1/240) det'(1 − zB + 2z²)²`, `z = 1/240` (`RH.CuspDressing.ihara`, `cuspDet`, `deltaRule`, `cusp_coupling`, join of 1 January), and the tower `T_(q^m)` as a grating on every cusp mode (`RH.TowerStitch.tower_is_grating`, join 939). Neither used the other.
+
+**Proved.**
+- **`tower_partial`**: over every commutative ring, `((1 + qz²) − zT) Σ_(m ≤ N) z^m T_(q^m) = 1 − z^(N+1)(T_(q^(N+1)) − qz T_(q^N))`: the generating function of the tower inverts Ihara's matrix to every order. `ihara_tower`: at 167.
+- **`hasSum_heckePow`**, **`tower_series`**: on every cusp mode of a Ramanujan network, for `|z|√q < 1`, `Σ_m z^m √q^m χ_m(θ) = (1 − zλ + qz²)⁻¹`. `photon_series`: `Σ_m z^m σ₁(q^m) = 1/((1 − z)(1 − qz))`.
+- **`det_tower_factor`**: on every such network `det((c) − zB) = ∏_k (c − zλ_k)`, from the spectral theorem for the symmetric Laplacian.
+- **`cuspDet_is_modes`**: at 167 `det'` is the product over the 14 cusp modes of `1 − zλ + 2z²`. **`delta_is_tower`**: `δ = (1/240) ∏_k S_k⁻²`, `S_k = Σ_m (1/240)^m √2^m χ_m(θ_k)`.
+
+**What it teaches.** The determinant in `δ` is the network's Hecke tower at the prime 2, every power `2^m`, each step weighed by `1/240`, inverted: each factor is one cusp mode's grating, summed.
+
+**Triviality.** Hecke's identity `Σ T_(q^m) X^m = (1 − TX + qX²)⁻¹` with the spectral theorem. It rewrites `δ` exactly and adds nothing to why the weight is `1/240`, why the factors are squared, or why the photon is left out.

@@ -17610,4 +17610,5 @@ import Vendor.Whole.Jan01.TwinSquarefree.Count
 import Vendor.Whole.Jan01.TwinSquarefree.Join
 import Vendor.Whole.Jan01.Frobenius163.PlaceCorners
 import Vendor.Whole.Jan01.TowerStitch.Tower
+import Vendor.Whole.Jan01.TowerStitch.AlphaTower
 import Vendor.Whole.Jan01.TowerStitch.Axioms

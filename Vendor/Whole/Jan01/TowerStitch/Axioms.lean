@@ -1,4 +1,5 @@
 import Vendor.Whole.Jan01.TowerStitch.Tower
+import Vendor.Whole.Jan01.TowerStitch.AlphaTower
 
 #print axioms RH.TowerStitch.re_slits
 #print axioms RH.TowerStitch.char_rec
@@ -10,3 +11,11 @@ import Vendor.Whole.Jan01.TowerStitch.Tower
 #print axioms RH.TowerStitch.tower_bound'
 #print axioms RH.TowerStitch.photon_tower
 #print axioms RH.TowerStitch.square_step_recovered
+#print axioms RH.TowerStitch.tower_partial
+#print axioms RH.TowerStitch.hasSum_heckePow
+#print axioms RH.TowerStitch.tower_series
+#print axioms RH.TowerStitch.photon_series
+#print axioms RH.TowerStitch.det_tower_factor
+#print axioms RH.TowerStitch.ihara_tower
+#print axioms RH.TowerStitch.cuspDet_is_modes
+#print axioms RH.TowerStitch.delta_is_tower
