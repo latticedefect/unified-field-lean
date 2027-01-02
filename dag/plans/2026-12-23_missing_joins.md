@@ -22635,7 +22635,7 @@ Tom: "put density function teory on the shutka". `Vendor/Whole/Jan01/DensityShtu
 
 **Triviality.** The one-mode theorems are those of 24 and 28 December at the network's angles; the content is that every cusp mode is in the cone. `sum_cusp` is the trace as the sum of the eigenvalues.
 
-**Not here.** That the whole Kohn–Sham density fixes all the eigenvalues (its higher moments are the traces of `B(ℓⁿ)`). Joining `Tr B` to `RH.EichlerTrace.brandt_trace`, which is for the Brandt matrix of the class set: that needs the supersingular network and the class set to be identified (Čerednik–Drinfeld), which is not used.
+**Not here.** That the whole Kohn–Sham density fixes all the eigenvalues (its higher moments are the traces of `B(ℓⁿ)`); since, join 954. Joining `Tr B` to `RH.EichlerTrace.brandt_trace`, which is for the Brandt matrix of the class set: that needs the supersingular network and the class set to be identified (Čerednik–Drinfeld), which is not used.
 
 ## 935. The shtuka's supersingular places across a pair of primes: one more across every cousin pair, the same or one fewer across twins, 2027-01-01
 
@@ -22894,3 +22894,20 @@ Tom, 2027-01-01: "Prove it", of the walk of join 945, which was given by its dis
 **Triviality.** The drift on a regular tree and the expansion of `T_pⁿ` in spheres are classical; `ramanujan_iff_dilation` is the identity `2√q/(q + 1) = √(1 − v²)`, one direction of which was `RH.BoostRotation.decay_le_time_dilation`. New in the tree: that the walk, the spheres and the speed are one statement about `T_p`.
 
 **Not here.** A proof of Ramanujan's bound for the waves. The lattices one prime step apart as a graph of Mathlib, with its distance equal to the exponent of the primitive cover; the theorems on `T_p` and on trees meet in the walk of the distance. A clock: the time dilation is the formula.
+
+## 954. Hohenberg–Kohn for the shtuka's whole family: the Kohn–Sham density fixes the Satake roots, with ShortCounts, 2027-01-01
+
+Tom: "stich to to next one". `Vendor/Whole/Jan01/DensityShtuka/Family.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
+
+**What was there.** Join 934 left open that the Kohn–Sham density of the shtuka fixes all its eigenvalues. `RH.DensityFabric.integral_cos_mul_poissonK_shift` (every Fourier coefficient of one density). `Dec31/ShortCounts`, which no later folder imported: `RH.ShortCounts.same_values` (power sums from the second on fix every nonzero value with its multiplicity).
+
+**Proved.**
+- `fourier_ks`, `means_eq`: the `n`-th Fourier coefficient of a Kohn–Sham density is `2π r^n` times the family's mean of `cos nα`, so one density at one radius fixes those means for every `n`.
+- **`roots_fixed`**: two families with the same Kohn–Sham density at one radius `0 < r < 1` give every Satake root `e^(±iα)` the same share: `|B| · #(roots of α at l) = |A| · #(roots of β at l)`.
+- **`hohenberg_kohn_family`**: on two Ramanujan networks, the same Kohn–Sham density of the cusp modes at one radius gives every Satake root the same share among their cusp modes; with as many cusp modes, the same roots with multiplicity.
+
+**What it teaches.** The density of the family at one radius is the distribution of the Satake parameters: on one wave it reads one eigenvalue, on the shtuka all of them.
+
+**Triviality.** `integral_cos_mul_poissonK_shift` summed, and `same_values` at the roots, whose power sums are `2 Σ cos nα`.
+
+**Not here.** The limit of that distribution as the level grows (Serre's law).

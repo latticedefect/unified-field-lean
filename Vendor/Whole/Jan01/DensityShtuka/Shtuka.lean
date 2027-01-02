@@ -27,7 +27,9 @@ Here `F` is any `HalfStepFamily` with Ramanujan's bound: the shtuka's network at
 
 **Triviality check.** The one-mode theorems are those of `HohenbergKohn.lean` and `GibbsDensity.lean` at the network's angles; the content is that every mode but the photon is in the cone, which is Ramanujan's bound. `sum_cusp` is the trace of the symmetric Laplacian as the sum of its eigenvalues.
 
-**Not here.** That the whole Kohn–Sham density fixes the multiset of eigenvalues (its Fourier coefficients are `r^n` times the means of `cos nθ`, which are traces of the `B(ℓⁿ)` by Hecke's recursion). `Tr B(ℓ)` as Eichler's class-number sum (`RH.EichlerTrace.brandt_trace`) is for the Brandt matrix of the class set, which is the supersingular network's under Čerednik–Drinfeld; that identification is not used here.
+**Since, in `Family.lean`:** the whole Kohn–Sham density at one radius fixes the share of every Satake root `e^{±iθ_k}` among the cusp modes (`hohenberg_kohn_family`).
+
+**Not here.** `Tr B(ℓ)` as Eichler's class-number sum (`RH.EichlerTrace.brandt_trace`) is for the Brandt matrix of the class set, which is the supersingular network's under Čerednik–Drinfeld; that identification is not used here.
 -/
 
 set_option autoImplicit false
