@@ -23686,3 +23686,26 @@ are Ch. 6's; another combination of `tr B(2)²` and `h` would select another lev
 
 **Triviality.** `twoStep_eq_trace` is two theorems of `RH.EichlerTrace`; the bound is the positivity of each term; the finite part is a
 kernel check of small sums. The content is Eichler's formula at every prime level.
+
+## 992. One algebra on both sides of the 240: `(−1, −167)` turns the roots of `E₈`, and its network counts them, 2027-01-02
+
+Tom: "Join them", of join 990 (`RH.E8Level`) and joins 984–986 (`RH.CuspDressing.CurveOnRoots`).
+
+**What was there.** `curve_and_roots`, `order_on_roots`: the quaternions `ℤ⟨ι, π⟩`, `ι² = −1`, `π² = −167`, `πι = −ιπ`, are endomorphisms
+of `y² = x³ − x` at 167 and act on `E₈` with no element lost; `turn_roots`: the quarter turn permutes the 240 roots and fixes none.
+`e8_roots_fix_the_level` (join 990): `6 tr B(2)² − 4h` is the number of roots of `E₈` exactly at `p = 167`.
+`RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family`: `(−1, −p)` is ramified exactly at `p` for `p ≡ 3 (mod 4)`.
+
+**Proved** (`Vendor/Whole/Jan02/E8Level/Roots.lean`, `RH.E8Level`, 3 theorems, standard axioms, no `sorry`, built).
+- **`ramified_167`**: `(−1, −167)` is ramified exactly at 167 and at infinity.
+- **`network_counts_roots`**: for every maximal order of `(−1, −167)`, `6 tr B(2)² − 4h` is the number of roots of `E₈`.
+- **`roots_on_both_sides`**: the ring of the curve acts on `E₈` and its quarter turn permutes the roots; the algebra is ramified exactly at
+  167; its maximal orders' network counts the roots; no other prime level `p ≥ 5` does.
+
+**What it teaches.** The two links between `E₈` and the network at 167 are one algebra. Its integral quaternions turn the roots; the Hecke
+step on its maximal orders counts them; the count picks out its level.
+
+**What it is not.** Not a map from the walks to the roots. The action alone holds at other primes; the count is what selects 167.
+`ℤ⟨ι, π⟩` is not maximal, and the count is over the maximal orders.
+
+**Triviality.** Three theorems of the tree and one of join 990, on one algebra.

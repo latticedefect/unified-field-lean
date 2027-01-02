@@ -570,6 +570,9 @@ prime level `p ≥ 5` (`RH.E8Level.twoStep_eq_trace`). Every term of Eichler's s
 at least `7(p − 1)/6` (`twoStep_ge`), and below 207 a kernel check leaves one level (`twoStep_small`). So `6 tr B(2)² − 4h` is the number of roots of
 `E₈`, 240, exactly at `p = 167` (`e8_roots_fix_the_level`), where it is the base of α's digits (`alpha_level`). It is a count and not a map from the
 roots to the walks; what it shows is that the root count selects the level. `Vendor/Whole/Jan02/E8Level/`.
+It is one algebra on both sides (join 992): `(−1, −167)`, whose ring `ℤ⟨ι, π⟩` of the curve `y² = x³ − x` acts on `E₈` and turns the roots
+(`RH.CuspDressing.CurveOnRoots.curve_and_roots`, `turn_roots`), and whose maximal orders' network has the count 240
+(`RH.E8Level.network_counts_roots`, `roots_on_both_sides`).
 
 ## Birch and Swinnerton-Dyer over number fields (1 January, join 921)
 
