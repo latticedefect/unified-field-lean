@@ -30,9 +30,9 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 6. The spinor's sign: `ker(SU(2) → SO(3)) = {±1}`, joined to `RH.ThesisCh4.SmallClosures.full_twist_to_SL2` (§3.0.7).
 
 **B. Lattice Maxwell, Dirac, the continuum (§6.2, §8.6.9, §2.3.6, the "Dirac–Maxwell" half of the snap).**
-7. Lattice Bianchi: for link angles θ, the plaquette curvature `F = dθ` sums to `0 (mod 2π)` over every closed cell, `dF = 0`; and a discrete divergence
+7. **[done 2027-01-02: `RH.NightLight.LatticeLight.cube_closed`, `cell_charge`, `flow_out`, join 1043]** Lattice Bianchi: for link angles θ, the plaquette curvature `F = dθ` sums to `0 (mod 2π)` over every closed cell, `dF = 0`; and a discrete divergence
    theorem `Σ_{∂V} E = Σ_{x∈V} div E`. On `RH.ThesisDirac.flux_stays`, `vortex_felt`, `triangles_are_maxwell`, `minimal_coupling`.
-8. The abelian plaquette `Re(1 − e^{i∮A}) = ½a⁴F₁₂² + O(a⁵)`, and the gradient Riemann sum `Σ(φ(x+a) − φ(x))²/a → ∫φ'²`. On `RH.OpenaiLawBridge`,
+8. **[the plaquette: done 2027-01-02, `RH.NightLight.LatticeLight.plaquette`, join 1043]** The abelian plaquette `Re(1 − e^{i∮A}) = ½a⁴F₁₂² + O(a⁵)`, and the gradient Riemann sum `Σ(φ(x+a) − φ(x))²/a → ∫φ'²`. On `RH.OpenaiLawBridge`,
    `Dec31/CurvatureGap/OneLink`, `RH.GravityLaw.FreeString.continuumCore`.
 9. The FCC second moment `Σ_{x∈steps} xᵢxⱼ = 8δᵢⱼ` (the `a²∇²` term), which joins `RH.TurnCost.pow_tendsto_exp`, `many_steps` into lattice → Schrödinger. **[done 2027-01-01: `RH.SchrodingerJoin.twelve`, and lattice → Schrödinger itself, in any potential, `lattice_follows`, `hop_to_schrodinger`, join 819]**
 10. **[the current: done 2027-01-01 for every real potential, `RH.SchrodingerJoin.current`, join 819]** The Noether current `∂ₜ|ψ|² + ∂ₓ j = 0` for the free equation, with the chain's sign corrected (§2.9.8b, T.9a); two transverse polarisations of a

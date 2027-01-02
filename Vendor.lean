@@ -17798,3 +17798,4 @@ import Vendor.Whole.Jan02.NightQuantum.ZeroMirror
 import Vendor.Whole.Jan02.NightSpace.KerrLandmarks
 import Vendor.Whole.Jan02.NightSpace.RadialField
 import Vendor.Whole.Jan02.NightLight.PrimeWalks
+import Vendor.Whole.Jan02.NightLight.LatticeLight

@@ -24474,3 +24474,13 @@ The overnight run; chapter 5's priority 4 (items 4, 139, 140, 224 to 226). `Vend
 **Proved.** **`walk_product`**: for every matrix `B` of whole numbers and `‖z‖‖B‖ < 1`, `det(1 − zB) = ∏_d (1 − z^d)^(N_d/d)`, `N_d` the number of closed walks of length `d` that are no repetition. `network_product`: the network at 167, for `‖z‖ < ⅓`. `prime_walk_product`: with `N_d = dπ_d` the exponent is the whole number `π_d` of closed orbits; that is `BowenLanford.orbitWeight_eq_orbits_of`, named and not imported, as its cone is too large to build on here.
 
 **What it teaches.** The determinant of a network is made from its prime closed walks as `ζ` is made from the primes, with `z^d` for `p^(−s)`. It stands beside `RH.MeetIntegers.scaling_product` (the primes as closed orbits) and Selberg's product for the billiard; nothing here carries one to another.
+
+## 1043. Light on a lattice: nothing begins in a cell, and the cost of a face is the energy of the field, 2027-01-02
+
+The overnight run; items B 7 and B 8 of the derivation chain's list. `Vendor/Whole/Jan02/NightLight/LatticeLight.lean`, `RH.NightLight.LatticeLight`, standard axioms, built.
+
+**Proved**, for any lattice, steps and dimension. **`cube_closed`**, **`cell_closed`**: the angles round the six faces of a cube, and round the four triangles of a tetrahedron, add up to zero (`dF = 0`). **`cell_charge`**: known only up to whole turns they add up to `2πm`, `m` whole. **`flow_out`**: what leaves a region is the sum over the steps that cross its edge, from `RH.ClosedSums.sum_mul_div`. **`plaquette`**: for a smooth potential Wilson's cost of a face over `a⁴` tends to `½F²`; **`wilson_limit`**: over all planes, `½ΣF²`; `triangle_cost`: the same on triangles, `⅛ΣF²` from half the squares.
+
+**What it teaches.** Light's laws without sources say that a boundary has no boundary, and the cost that Wilson chose is the field's energy because an angle is `a²F` and a cosine begins with a square.
+
+**Limits.** At one place, for a given smooth potential: not a limit of the whole sum or of a quantum theory. Beside `RH.ThesisDirac.triangles_are_maxwell` and `RH.OneLagrangian`, whose limit file has too large a cone to import; the formulas are the same.
