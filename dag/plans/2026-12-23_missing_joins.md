@@ -25036,3 +25036,11 @@ Item 5 of the number-field gas list, whose finite half was join 1098. `Vendor/Wh
 **What was used.** OpenAI's bound `|ψ_K(t) − eᵗ| ≤ C e^(t/2) (1 + t)²` for a Galois field (`RH.RankCircuitsRH.psi_effective_galois`, from their `CriticalLine`), their step from prime powers to primes (`Zeta.higher`) and `e f g = n` (`Zeta.factor_count`); Mathlib's `not_dvd_discr_iff_forall_liesOver`. It imports neither `RH.GasCharge.degree_one_primes` nor join 1098: they rest on about 22 GB, this on 6.
 
 **What it teaches.** A Galois field shows each prime all of itself or nothing, and it shows a fixed share of them, `1/n`, with the same error as the primes. **Not here:** a constant that does not depend on `K` (the uniform Chebotarev bound of `RH.InputJoins.ZilberPinkInput.ChebotarevBound`), and the other classes of Frobenius.
+
+## 1106. The split-prime count gives OpenAI's auxiliary prime, 2027-01-02
+
+It joins join 1105 to OpenAI's qualitative Chebotarev (`OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Chebotarev`, in the tree as `RH.InputJoins.RestD9.openai_chebotarev`). `Vendor/Whole/Jan02/SplitPrimes/SplitJoins.lean`, `RH.SplitPrimes`, standard axioms, built.
+
+**Proved**, for every Galois number field `K`: **`splits_iff`**: OpenAI's `Primes.Splits K p`, every place over `p` of degree `e f = 1`, is `RH.SplitPrimes.Splits K p`. **`aux_prime`**: their `auxPrime` field, a split prime with `m² ≤ log p ≤ 2m²` for all large `m`, follows from `split_window`, whose window is of length at most 1 in `log p`. **`split_primes_unbounded`**: for every `N` a prime above `N` splits completely; the tree had it only for `K ⊂ ℂ`, from their Chebotarev.
+
+**What it teaches.** The one thing about the split primes that OpenAI needed from Chebotarev follows from counting them as the primes are counted. Their `band` field, a lower bound for every Frobenius class, does not follow from this: it is about the other classes.

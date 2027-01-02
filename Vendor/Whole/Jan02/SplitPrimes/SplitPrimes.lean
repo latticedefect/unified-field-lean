@@ -141,9 +141,9 @@ theorem split_primes : ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →
   constructor <;> nlinarith
 
 /-- **A split prime in every short window**: for `t` large there is a prime that splits completely with
-`t < log p ≤ t + A (1 + t)² e^{−t/2}`; with `x = eᵗ`, one in `(x, x + A' √x (1 + log x)²]`. -/
-theorem split_window : ∃ A T : ℝ, 0 < A ∧ ∀ t ≥ T, ∃ p : Nat.Primes, Splits K p ∧ t < logp p ∧
-    logp p ≤ t + A * (1 + t) ^ 2 * Real.exp (-(t / 2)) := by
+`t < log p ≤ t + A (1 + t)² e^{−t/2}`, a window of length at most 1; with `x = eᵗ`, one in `(x, x + A' √x (1 + log x)²]`. -/
+theorem split_window : ∃ A T : ℝ, 0 < A ∧ ∀ t ≥ T, A * (1 + t) ^ 2 * Real.exp (-(t / 2)) ≤ 1 ∧
+    ∃ p : Nat.Primes, Splits K p ∧ t < logp p ∧ logp p ≤ t + A * (1 + t) ^ 2 * Real.exp (-(t / 2)) := by
   obtain ⟨C, hC, hb⟩ := split_primes K
   set A := 14 * C with hA
   have hA0 : 0 < A := by positivity
@@ -166,6 +166,7 @@ theorem split_window : ∃ A T : ℝ, 0 < A ∧ ∀ t ≥ T, ∃ p : Nat.Primes,
       _ ≤ A * (4 * (1 / (4 * A) * Real.exp (1 / 2 * t))) * Real.exp (-(t / 2)) := by gcongr; linarith
       _ = Real.exp (1 / 2 * t) * Real.exp (-(t / 2)) := by field_simp
       _ = 1 := e
+  refine ⟨hsmall, ?_⟩
   by_contra hno
   push_neg at hno
   have hsame : splitSum K (t + h) = splitSum K t := by
