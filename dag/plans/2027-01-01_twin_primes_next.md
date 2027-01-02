@@ -171,3 +171,4 @@ Built 2027-01-01 (join 923, `Vendor/Whole/Jan01/Frobenius163/Frob167.lean`, stan
 On the shtuka (join 935, `Frobenius163/PlaceSteps{,Join}.lean`): across every cousin pair the supersingular places go up by exactly one (`cousin_places`); across twins they stay (`p ≡ 5 mod 12`) or drop by one (`p ≡ 11 mod 12`, `twin_places`). At a given pair, no count of pairs.
 By Deuring (join 938, `PlaceCorners.lean`): the place that enters across a cousin pair is the corner `j = 0`; across twins `j = 0` leaves and `j = 1728` changes sides.
 The Frobenius at 167 is `π = −2 + √−163` (join 971, `Frob167Deuring.lean`): `φ² + 4φ + 167 = 0` on the points, `(φ + 2)² = −163`, and Deuring lifts it to characteristic zero.
+The Frobenius at 167 fixes `Ē[2]` and `φ + 3` kills it (join 994, `TwoTorsion167.lean`); left for identifying the lift with 26569.a1: the division by 2, the Deuring-lattice form of the class, `j((1 + √−163)/2) = −640320³`.

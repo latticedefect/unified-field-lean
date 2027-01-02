@@ -9,6 +9,7 @@ import Vendor.Whole.Jan01.ZerosBalance.Three
 import Vendor.Whole.Jan01.ZerosBalance.ThreeCurves
 import Vendor.Whole.Jan01.ZerosBalance.Deuring
 import Vendor.Whole.Jan01.ZerosBalance.JZero
+import Vendor.Whole.Jan01.ZerosBalance.Instances
 
 #print axioms RH.ZerosBalance.arch_eq
 #print axioms RH.ZerosBalance.deg_line
@@ -119,3 +120,13 @@ import Vendor.Whole.Jan01.ZerosBalance.JZero
 #print axioms RH.ZerosBalance.Deuring.conj_eq_leftOrder
 #print axioms RH.ZerosBalance.Deuring.mk_ne_one
 #print axioms RH.ZerosBalance.Deuring.end_eq_leftOrder
+#print axioms RH.ZerosBalance.Deuring.vL_mul_vI
+#print axioms RH.ZerosBalance.Deuring.leftOrder_le_span
+#print axioms RH.ZerosBalance.Deuring.leftOrder_eq_span
+#print axioms RH.ZerosBalance.Deuring.nrd_vL
+#print axioms RH.ZerosBalance.Deuring.units_iff
+#print axioms RH.ZerosBalance.Deuring.unitCount_leftOrder
+#print axioms RH.ZerosBalance.Deuring.unitCount_O
+#print axioms RH.ZerosBalance.Deuring.end_1728
+#print axioms RH.ZerosBalance.Deuring.end_0
+#print axioms RH.ZerosBalance.Deuring.two_curves

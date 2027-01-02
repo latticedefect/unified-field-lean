@@ -345,3 +345,31 @@ hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` fo
   from fibrewise vanishing given base change for the morphism), smooth base change (`SmoothBaseChange/Unconditional.lean`) and local
   acyclicity (`SmoothBaseChange/LocalAcyclicity*`) for the base change hypothesis, `nonempty_stalk_iso_sections_of_isSepClosed`
   (`Purity/AffineLineStalkCount.lean`). Then Leray (`subsingleton_sheafH_of_forall_subsingleton_sheafH_rightDerived`) and induction on `t`.
+- The route for `Hᵠ(𝔸ᵗ) = 0`, fixed 2027-01-02 on the port's statements (the fibre criterion `isZero_rightDerived_…_of_geometricFibres`
+  needs `CohomologyCommutesWithBaseChange`, which is proper base change and fails for `𝔸¹_S → S`, so smooth base change it is):
+  (a) `g : 𝔸¹_k → Spec k`, `k` algebraically closed: `R^q g_* Λ = 0` for `q ≥ 1`. On `Spec k` a map of sheaves is an isomorphism when it is
+      on global sections (`Stacks.EtaleCohomology.isIso_of_isIso_Γ_map_of_isSepClosed`, `ProperBaseChange/ProperPushforwardBaseChange.lean`),
+      so it is enough that `Γ(R^q g_* Λ) = 0`; `Γ` over a strictly henselian local ring is exact
+      (`globalSections_preservesFiniteColimits`, Stacks 03QO, `StrictlyHenselianVanishing.lean`, stated on `SmallEtale.topology B`), so
+      `Γ ∘ R^q g_* ≅ R^q(Γ ∘ g_*) = R^q Γ_{𝔸¹}` (`rightDerivedCompIso`, `Topology/Sheaves/Cohomology/ModuleComparison/SectionsOverAnOpen.lean`;
+      `etaleAbelianDirectImageCompΓIso`), which is `Hᵠ(𝔸¹, Λ) = 0` (`subsingleton_H_affineLine`, through `extForgetSheafHAddEquiv`).
+  (b) the square `𝔸ᵗ → 𝔸¹`, `𝔸ᵗ → 𝔸^{t−1}` over `Spec k`, and smooth base change along the smooth `𝔸^{t−1} → Spec k`
+      (`isIso_higherBaseChangeMapAb_app_of_smooth`): `R^q π_* Λ ≅ f⁻¹ R^q g_* Λ = 0`; degree 0 by `isIso_higherBaseChangeMapAb_zero_of_flat`.
+  (c) Leray (`subsingleton_sheafH_of_forall_subsingleton_sheafH_rightDerived`) and induction on `t`.
+  The work left there is matching the two site formalisms (`Scheme.smallEtaleTopology` and `SmallEtale.topology B`) and the universes.
+- Step (a) done (2027-01-02, `RelativeLine.lean`, standard axioms, built): **`isZero_rightDerived_lineMap`**: `R^q g_* ℤ/ℓ = 0` for every
+  `q ≥ 1`, `g : 𝔸¹_k → Spec k`. `q ≥ 2` from `Purity.isZero_rightDerived_pushforward_of_isSepClosed`; `q = 1` from the five-term sequence
+  (`RightDerivedCoEdge.epi_secondEdge_app_one_of_isZero`) with `H¹(𝔸¹) = 0`, `cd(Spec k) = 0`, and `isIso_of_isIso_Γ_map_of_isSepClosed`.
+  Next: step (b), smooth base change to `π : 𝔸ᵗ → 𝔸^{t−1}`.
+- Step (b) done (2027-01-02, `LineBundleBase.lean`, standard axioms): **`isZero_rightDerived_fst`**: for `f : X → Spec k` smooth, the
+  projection `h : X ×_k 𝔸¹ → X` has `R^q h_*(e⁻¹ ℤ/ℓ) = 0` for `q ≥ 1` (smooth base change, `isIso_higherBaseChangeMapAb_app_of_smooth`, from
+  `isZero_rightDerived_lineMap`). Next, step (c): `h_*(e⁻¹ Λ) ≅ Λ_X` in degree 0 (the unit `Λ_{Spec k} → g_* Λ` is bijective on global
+  sections, `𝔸¹` connected, then `isIso_of_isIso_Γ_map_of_isSepClosed` and degree-0 base change), `e⁻¹ Λ ≅ Λ`, Leray, so that
+  `Hⁿ(X, Λ) = 0 ⇒ Hⁿ(X ×_k 𝔸¹, Λ) = 0` for `n ≥ 1`; then induction from `Spec k` to `𝔸ᵗ`.
+- Step (c), degree 0 done (2027-01-02, `LineBundleBase.lean`, standard axioms): **`isIso_unit_lineMap`**: every abelian sheaf `G` on `Spec k`
+  has `G ≅ g_* g⁻¹ G` (`isIso_Γ_map_etaleAbelianUnit_of_flat`, Stacks 0A3I, with `geometricallyConnected_of_geometricallyIrreducible` from
+  Mathlib's `GeometricallyIrreducible (𝔸(n; S) ↘ S)`, and `isIso_of_isIso_Γ_map_of_isSepClosed`). Left for step (c): the identifications of
+  the constant sheaves (`lineΛ ≅ g⁻¹ Λ_S`, `f⁻¹ Λ_S ≅ Λ_X`, `e⁻¹ lineΛ ≅ Λ_{X ×_k 𝔸¹}`, through `etaleModuleUnderlyingAbelianInverseImageIso`
+  and `inverseImageUnitIso`), the Leray step (`subsingleton_sheafH_of_forall_subsingleton_sheafH_rightDerived` along `h`, the `q = 0` term
+  through the degree-0 smooth base change and `isIso_unit_lineMap`), and the induction from `Spec k`. All pushforwards here are
+  `(smallEtaleBaseChange f).sheafPushforwardContinuous Ab` and all pullbacks `sheafPullback`, under several names.

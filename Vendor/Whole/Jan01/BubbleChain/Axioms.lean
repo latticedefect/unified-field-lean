@@ -5,6 +5,8 @@ import Vendor.Whole.Jan01.BubbleChain.Powers
 import Vendor.Whole.Jan01.BubbleChain.Values
 import Vendor.Whole.Jan01.BubbleChain.Chains
 import Vendor.Whole.Jan01.BubbleChain.Running
+import Vendor.Whole.Jan01.BubbleChain.Planck
+import Vendor.Whole.Jan01.BubbleChain.Growth
 
 /-! Axioms of every theorem of `BubbleChain`. -/
 
@@ -202,3 +204,13 @@ import Vendor.Whole.Jan01.BubbleChain.Running
 #print axioms RH.BubbleChain.chain_nonneg
 #print axioms RH.BubbleChain.family_diverges
 #print axioms RH.BubbleChain.family_in_alpha
+#print axioms RH.BubbleChain.planck_eq
+#print axioms RH.BubbleChain.planck_moment
+#print axioms RH.BubbleChain.log_is_planck
+#print axioms RH.BubbleChain.gas_energy_dim
+#print axioms RH.BubbleChain.gas_energy_one_is_zeta
+#print axioms RH.BubbleChain.heat_three_is_zeta
+#print axioms RH.BubbleChain.moment_is_tree
+#print axioms RH.BubbleChain.shift_moment
+#print axioms RH.BubbleChain.chain_upper
+#print axioms RH.BubbleChain.chain_sharp

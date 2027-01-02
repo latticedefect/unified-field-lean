@@ -21344,6 +21344,7 @@ Tom: "we now know the Hadwiger–Nelson problem requires 7 colours we use 7 how 
 - **At the electron's level 197 (`Electron197.lean`, `Frobenius197.lean`; Tom: "what about 197 for the electron", "Build it at 197").** At 197 the `−7` curve is ordinary (`197 ≡ 1 mod 7`); the curve with `√−2`, `cm8`, `j = 8000`, is supersingular (`197 ≡ 5 mod 8`). **The cell**: `ramified197`, `(−2, −197)` is ramified exactly at 197; `O197`, basis `1, i, (1 + i + j)/2, (2 + 3i + k)/4`, is an order and **maximal** (`maximal197`; `1576n = 394t₀² + 197t₁² + 2V² + W²`, `−2` not a square mod 197). `relations197`: `π = j`, `π² = −197`, `i² = −2`, `πi = −iπ`. **The residue field** `O/πO = 𝔽₁₉₇[s]/(s² + 2) = 𝔽_{197²}`: `rho9` a map of rings with kernel `πO` (`rho9_eq_zero`), `s¹⁹⁷ = −s`, **`residue_frobenius197`**: conjugation by `π` is `z ↦ z¹⁹⁷`. **The half-turn**: **`frobenius197_is_crossM`**: `π/√197` is exactly `crossM`; `sqrt9_is_sheetM`: `√−2/√2 = sheetM`; it exchanges `±√−2` and **makes the electron's pass** (`frobenius197_makes_the_pass`, `the_pass_at_197`). **The curve** (`Frobenius197`): **`cm8_anticomm197`**: on `cm8` in characteristic 197 the Frobenius anticommutes with the tree's `√−2` (`cm8_alpha`, `u¹⁹⁷ = −u`), which kills only 2-torsion; **`natCard_cm8_197`**: `#E(𝔽₁₉₇) = 198`, by `natCard_cm7`'s proof on the 3-adic Tate module; **`frobenius197_relations`**: `π² = −197`, `α² = −2`, `πα = −απ` on the points over `𝔽̄₁₉₇`, the relations of `j` and `i` in `O197`. `electron_level_frobenius` gathers them. Proved after (`Cell197`): `End(cm8) = O197`, and its Frobenius is `±π`.
 - **`End(cm8)` is the `√−2` cell at 197 (`Cell197.lean`; Tom: "prove End(cm8) is the O197 cell").** `j_of_factor_1728`, `j_of_factor_8000`: the first two of `TwoLoops`' three factors are `j = 1728` and `j = 8000` (the third is `j_of_factor`, `−3375`). `sqrt_card_ker197`: an endomorphism of norm 2 with `f² = −2` kills exactly two points (its kernel is among the four of order 2; one point would make `f` injective on them, all four would make `f` twice an endomorphism, of norm `1/2`, `double_of_kills197`, `not_double197`). **`cell197_j`**: every supersingular curve in characteristic 197 with endomorphism ring `O197` has `j = 8000`: its loop `√−2` gives the three factors through `loop_edge`, and `j = 1728` (`schCurve_ordinary`, `197 ≡ 1 mod 4`) and `j = −3375` (`cm7_ordinary`, `−7 ≡ 92²`) are ordinary at 197 (`ordinary_of_j_eq`). **`cm8_is_cell197`**: Deuring's curve for `O197` (`RH.RootTriangle.deuring`) is `cm8`, and the endomorphism ring of `y² = x³ + 4x² + 2x` in characteristic 197 is carried by an isomorphism of rings onto `O197`. `unique_frob197`: `±π` are the only elements of `O197` of norm 197 and trace 0 (`1576 = B² + 394x₂² + 197x₃²` forces `B = 0`). **`frobenius197_is_pi`**: under every such isomorphism the curve's Frobenius is `±π` (`frob_iso_char`). `cm8_cell_and_frobenius`: with the cell's half-turn `π/√197 = crossM`, which makes the electron's pass.
 - **At the muon's level 263 (`Electron263.lean`, `Frobenius263.lean`, `Cell263.lean`; Tom: "prove it at 263 for the muon").** The 197 construction at 263, where `−7 ≡ 16²` (the `−7` curve ordinary) and `263 ≡ 7 mod 8` (`cm8` supersingular). **The cell**: `ramified263`, `(−2, −263)` ramified exactly at 263; `O263`, basis `1, i, (1 + j)/2, (i + k)/4` (the shape for `p ≡ 7 mod 8`), **maximal** (`maximal263`, `2104n = 526t₀² + 263t₁² + 2V² + W²`); `π = j = (−1, 0, 2, 0)`, `π² = −263`, `πi = −iπ`; the residue field `𝔽₂₆₃[s]/(s² + 2)`, kernel `πO`, `s²⁶³ = −s`, conjugation by `π` (`x ↦ (x₀, −x₁, x₂, −x₃)`) is `z ↦ z²⁶³` (`residue_frobenius263`); **`frobenius263_is_crossM`**: `π/√263 = crossM`, which makes the electron's pass (`the_pass_at_263`). **The curve**: `cm8_anticomm263`, `natCard_cm8_263` (`#E(𝔽₂₆₃) = 264`, 3-adic Tate module), **`frobenius263_relations`**: `π² = −263`, `α² = −2`, `πα = −απ`. **The ring**: at 263 the curve `j = 1728` is supersingular too (`263 ≡ 3 mod 4`), so the 197 argument needs one step more: `sch_iota_end`: the quarter turn `(x, y) ↦ (−x, iy)` of `y² = x³ − x` (`exists_sch_iota`) is a rational endomorphism with square `−1`; **`no_sqrt_neg_one263`**: no element of `O263` squares to `−1` (`q² − tq + n = 0`, so `q` is rational or of trace 0 and norm 1, and `8n = B² + 526x₂² + 263x₃²`); `no_quarter_turn263`: so `j = 1728` is not the cell. **`cell263_j`**: `j = 8000` (`−3375` ordinary at 263); **`cm8_is_cell263`**: the endomorphism ring of `cm8` in characteristic 263 is `O263`; `unique_frob263`, **`frobenius263_is_pi`**: its Frobenius is `±π`. `cm8_cell_and_frobenius263` gathers them. So at the electron's and the muon's levels alike the Frobenius of the `j = 8000` curve, normalised, is the half-turn `crossM` of the electron's pass.
+- **At the tau's level 349 (`Electron349.lean`, `Frobenius349.lean`, `Cell349.lean`; Tom: "prove it at 349 for the tau").** `349 ≡ 5 mod 8` as `197` is: `cm8` supersingular, and `O349` has `O197`'s basis `1, i, (1 + i + j)/2, (2 + 3i + k)/4`, **maximal** (`maximal349`, `2792n = 698t₀² + 349t₁² + 2V² + W²`); `π = j = (−1, −1, 2, 0)`, `π² = −349`; residue field `𝔽₃₄₉[s]/(s² + 2)`, `s³⁴⁹ = −s`, **`residue_frobenius349`**; **`frobenius349_is_crossM`**: `π/√349 = crossM`, which makes the electron's pass (`the_pass_at_349`). The curve: `cm8_anticomm349`, `natCard_cm8_349` (`#E(𝔽₃₄₉) = 350`), **`frobenius349_relations`**. The ring: at 349 `j = 1728` is ordinary (`349 ≡ 1 mod 4`) but `j = −3375` is supersingular (`349 ≡ 6 mod 7`), so it is ruled out by its `ω` instead: `norm_trace349` (`16n = 4t² + 2B² + 1396x₂² + 698x₃²`), **`no_omega349`**: no element of `O349` solves `q² − q + 2 = 0`; `no_cm7_349`: the tree's `ω` (`exists_cm7_omega`) would go into `O349`. **`cell349_j`**, **`cm8_is_cell349`**: the endomorphism ring of `cm8` in characteristic 349 is `O349`; `unique_frob349`, **`frobenius349_is_pi`**: its Frobenius is `±π`; `cm8_cell_and_frobenius349`. So at all three lepton levels, 197, 263, 349, the Frobenius of the `j = 8000` curve is a generator of its cell's Frobenius ideal and, normalised, the half-turn `crossM` of the electron's pass; a different curve is excluded at each level (`j = 1728` at 263 by its quarter turn, `j = −3375` at 349 by its `ω`).
 
 **Cited, not built here.** `HadwigerNelson`: OpenAI's `Erdos508.HadwigerNelsonProblem` (2026-12-09, Lean v4.34.1, 610 modules in `OAI/Geometry/PlaneColoring` and generated certificates). From it `six_fail` and `all_seven_used`. Its wheel case ends in `finite_orbit`; the way from a six-colouring to its hypotheses (the skeleton, the voices) is theirs and is not here.
 
@@ -22919,7 +22920,7 @@ Tom: "now mine his open branches". Read: pull requests 4 to 11 and `challenge/ca
 
 **What it teaches.** The law of motion is inside the law of gravity. A scalar field fits almost any universe and so says nothing of it; the `SU(2)` field has no cost to choose and holds up only those of curvature `4Λ` (`RH.OneConstant.field_iff`).
 
-**Not here.** A single small body of any make; a law between pressure and density, so no star is built and no largest mass; whether the cost that is found is bounded below; what fills empty space and how much; the running of the couplings (measured `m_W²/m_Z² = 0.777`, `⅝` is where they are one).
+**Since done (join 993):** a single small body with a field of its own, without spin and shape. **Not here.** A law between pressure and density, so no star is built and no largest mass; whether the cost that is found is bounded below; what fills empty space and how much; the running of the couplings (measured `m_W²/m_Z² = 0.777`, `⅝` is where they are one).
 
 **Triviality.** All but the universes and the finite return are textbook results (Einstein and Grommer 1927; Tolman, Oppenheimer and Volkoff 1939; Glashow, Weinberg and Salam); the scalar is Ellis and Madsen's reconstruction (1991). New in the tree: that they stand on its metrics, in any dimension for the free fall, and from the law `Φ`.
 
@@ -23305,6 +23306,22 @@ Tom, 1 January: "prove π is the Frobenius at 167 by Deuring". `Vendor/Whole/Jan
 
 **Not here.** That the lift is the curve 26569.a1 of join 923 (the lift has complex multiplication by an order containing the lift of `φ`; the tree does not identify it with the given model). The other direction, the given curve's complex multiplication reducing to `φ`, as `RH.PlaneSeven.reduction_is_frobenius` does at `D = −7`: at `−163` Vélu's formula has degree 167.
 
+## 972. The amplituhedron of a segment: its brackets are the light-cone coordinates, positivity is slower than light, and its canonical form is twice the rapidity, 2027-01-01
+
+Tom, 2027-01-01: "amplitudehedron?".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Segment.lean`, `RH.PrimeSpeeds.Segment`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.PrimeSpeeds.spd`, `spd_surj`, `num`, `num_eq`; `RH.BoostRotation.rapidity`. Beside: `RH.PositiveGeometry.bracket_eq_interval`, `RH.ArkaniHamed.loop_eq_interval`.
+
+**Proved.** **`brackets`**: with the ends `(1, ∓1)`, `⟨lo Y⟩ = 1 + v`, `⟨Y hi⟩ = 1 − v`. **`positive_iff`**: positivity is `|v| < 1`; **`boundary`**: the boundary is `v = ±1`. **`doppler_bracket`**: the brackets' ratio is the Doppler factor. **`canonical_form`**: the canonical function `2/(1 − v²)` is `d log ((1 + v)/(1 − v))`; **`canonical_coordinate`**: it is `2η`; **`prime_coordinates`**: the speed of `∏ p^(f p)` sits at `Σ f(p) log p`.
+
+**What it teaches.** The smallest amplituhedron, the segment between two light rays, is the space of speeds, and its canonical coordinate is the logarithm: the primes sit at `log p`.
+
+**Triviality.** Two brackets and `d log`. New in the tree: the join to the speeds.
+
+**Not here.** The amplituhedron beyond the segment.
+
 ## 973. `End(E) ≅ O` for the curve `j = 1728` in characteristic `11`, 2027-01-01
 
 Tom, 1 January: "Prove End(E) ≅ O". `Vendor/Whole/Jan01/ZerosBalance/Deuring.lean`, `RH.ZerosBalance.Deuring`, 7 statements in `Axioms.lean`, standard axioms, no `sorry`, built (50 s, 13.0 GB).
@@ -23318,6 +23335,24 @@ Tom, 1 January: "Prove End(E) ≅ O". `Vendor/Whole/Jan01/ZerosBalance/Deuring.l
 **Triviality.** The content is FLT's Deuring and Čerednik–Drinfeld theorems; the identification of the place uses the counts of `O` and the curve side.
 
 **Not here.** `End(E_0)` as the left order of `I` (same argument needs the conjugate order of the other class); `Algebra (ZMod 11)` and algebraicity of the residue field are instance hypotheses of the statement, not derived.
+
+## 974. The crystal chain's three symmetries in the Taylor expansion: the square and the hexagon never tell ahead from behind, the pentagon first does at the fifth order, `(5/16) cos 5θ`, 2027-01-01
+
+Tom, 2027-01-01: "its cubic, hexagon pentagoal.. we see this taylor expansion from crystalogy that how I clocked it", "Prove it". Of the derivation chain's §3.1.7.1b, the Taylor expansion of a hop to the neighbours.
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Star.lean`, `RH.PrimeSpeeds.Star`, 10 statements in `Axioms.lean`, standard axioms, no `sorry`, built. Mathlib only.
+
+**Proved.** With `mom n k θ = Σ_{j<n} cos(θ + 2πj/n)^k`, the coefficient of `a^k/k!` along `θ` in the expansion over the `n`-fold star:
+- **`mom_eq`**: `mom n k θ = n 2^{−k} Σ_{r ≤ k, n ∣ 2r − k} C(k, r) e^{i(2r − k)θ}` (`cos_pow`, `roots_sum`).
+- **`even_circle`**: for even `k < n`, `mom n k θ = n C(k, k/2)/2^k` in every direction.
+- **`odd_vanish`**: odd moments are zero for even `n` at every order, and below `n` for every star. **`odd_first`**: for odd `n`, `mom n n θ = n cos(nθ)/2^{n−1}`.
+- **`square_hexagon`**: the square and the hexagon have no odd term at all. **`pentagon`**: `0, 5/2, 0, 15/8, (5/16) cos 5θ`; **`pentagon_sides`**: three ahead, two behind along a vertex.
+
+**What it teaches.** Only the pentagonal symmetry lacks `s ↦ −s`, so only it can tell ahead from behind, and the first term that does is at the fifth order. The symmetry that cannot tile space is the one that can give a direction.
+
+**Triviality.** Roots of unity and the binomial theorem; a regular `n`-gon is isotropic to order `n − 1`, classical. New in the tree: the statement, and its reading against `no_diode`.
+
+**Not here.** A pentagonal diode in the chain's crystal, which is cubic; a reason for the pentagon's direction to be time. The icosahedron is symmetric under `s ↦ −s`.
 
 ## 975. The first moment of the shtuka's Kohn–Sham density is a sum of Hurwitz class numbers: the density functional on the quaternion side, 2027-01-01
 
@@ -23418,40 +23453,6 @@ Tom: "chase it with the two sides across different". `Vendor/Whole/Jan01/MatterF
 
 **Not here.** The value of `f` for three different sides (for `X = 1`, `Y = 3`, `W = 0.3` the numbers put `qf²` between `1.8` and `2.6`). Fields along more than one side; a fluid beside the field.
 
-## 972. The amplituhedron of a segment: its brackets are the light-cone coordinates, positivity is slower than light, and its canonical form is twice the rapidity, 2027-01-01
-
-Tom, 2027-01-01: "amplitudehedron?".
-
-**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Segment.lean`, `RH.PrimeSpeeds.Segment`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
-
-**Used by name.** `RH.PrimeSpeeds.spd`, `spd_surj`, `num`, `num_eq`; `RH.BoostRotation.rapidity`. Beside: `RH.PositiveGeometry.bracket_eq_interval`, `RH.ArkaniHamed.loop_eq_interval`.
-
-**Proved.** **`brackets`**: with the ends `(1, ∓1)`, `⟨lo Y⟩ = 1 + v`, `⟨Y hi⟩ = 1 − v`. **`positive_iff`**: positivity is `|v| < 1`; **`boundary`**: the boundary is `v = ±1`. **`doppler_bracket`**: the brackets' ratio is the Doppler factor. **`canonical_form`**: the canonical function `2/(1 − v²)` is `d log ((1 + v)/(1 − v))`; **`canonical_coordinate`**: it is `2η`; **`prime_coordinates`**: the speed of `∏ p^(f p)` sits at `Σ f(p) log p`.
-
-**What it teaches.** The smallest amplituhedron, the segment between two light rays, is the space of speeds, and its canonical coordinate is the logarithm: the primes sit at `log p`.
-
-**Triviality.** Two brackets and `d log`. New in the tree: the join to the speeds.
-
-**Not here.** The amplituhedron beyond the segment.
-
-## 974. The crystal chain's three symmetries in the Taylor expansion: the square and the hexagon never tell ahead from behind, the pentagon first does at the fifth order, `(5/16) cos 5θ`, 2027-01-01
-
-Tom, 2027-01-01: "its cubic, hexagon pentagoal.. we see this taylor expansion from crystalogy that how I clocked it", "Prove it". Of the derivation chain's §3.1.7.1b, the Taylor expansion of a hop to the neighbours.
-
-**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Star.lean`, `RH.PrimeSpeeds.Star`, 10 statements in `Axioms.lean`, standard axioms, no `sorry`, built. Mathlib only.
-
-**Proved.** With `mom n k θ = Σ_{j<n} cos(θ + 2πj/n)^k`, the coefficient of `a^k/k!` along `θ` in the expansion over the `n`-fold star:
-- **`mom_eq`**: `mom n k θ = n 2^{−k} Σ_{r ≤ k, n ∣ 2r − k} C(k, r) e^{i(2r − k)θ}` (`cos_pow`, `roots_sum`).
-- **`even_circle`**: for even `k < n`, `mom n k θ = n C(k, k/2)/2^k` in every direction.
-- **`odd_vanish`**: odd moments are zero for even `n` at every order, and below `n` for every star. **`odd_first`**: for odd `n`, `mom n n θ = n cos(nθ)/2^{n−1}`.
-- **`square_hexagon`**: the square and the hexagon have no odd term at all. **`pentagon`**: `0, 5/2, 0, 15/8, (5/16) cos 5θ`; **`pentagon_sides`**: three ahead, two behind along a vertex.
-
-**What it teaches.** Only the pentagonal symmetry lacks `s ↦ −s`, so only it can tell ahead from behind, and the first term that does is at the fifth order. The symmetry that cannot tile space is the one that can give a direction.
-
-**Triviality.** Roots of unity and the binomial theorem; a regular `n`-gon is isotropic to order `n − 1`, classical. New in the tree: the statement, and its reading against `no_diode`.
-
-**Not here.** A pentagonal diode in the chain's crystal, which is cubic; a reason for the pentagon's direction to be time. The icosahedron is symmetric under `s ↦ −s`.
-
 ## 979. The action of two bodies from Einstein's equations: one order beyond Newton they are three linear equations, any bodies on any paths solve them, being a hole fixes what each one weighs, and the two laws of motion are one, 2027-01-01
 
 Tom: "Derive it", the form `firstL` that join 958 put in. `Vendor/Whole/Jan01/PairWaves/{SecondRicci, BeyondNewton, BodyField, MovedHole, FromEinstein}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
@@ -23478,7 +23479,7 @@ Tom: "Derive it", the form `firstL` that join 958 put in. `Vendor/Whole/Jan01/Pa
 
 **Put in.** That each body moves as a light body does in the field of the other, without its own. That each is a hole of a fixed mass by its own rulers, with no spin and no shape. The form of the metric: rulers the same in every direction at the first order.
 
-**Not here.** That motion for a body with a field of its own, from the field equations at the next order (Einstein, Infeld and Hoffmann's surface integrals). That the field is the only one: waves from elsewhere can be added. The second correction.
+**Since done (join 993):** that motion for a body with a field of its own, from the field equations outside it. **Not here.** That the field is the only one: waves from elsewhere can be added. The second correction.
 
 **Checked before.** The Ricci tensor of the field of two bodies on random paths, by differences at 70 digits, falls off as it should at `ε = 0.02` and `0.01`; the two laws of motion agree to 15 digits in every direction for both bodies. Neither is in a proof.
 
@@ -23687,6 +23688,25 @@ are Ch. 6's; another combination of `tr B(2)²` and `h` would select another lev
 **Triviality.** `twoStep_eq_trace` is two theorems of `RH.EichlerTrace`; the bound is the positivity of each term; the finite part is a
 kernel check of small sums. The content is Eichler's formula at every prime level.
 
+## 991. The network at 167 walks on `E₈`: every step at 2 carries `E₈` to `E₈`, and the table of the steps is `B₂(167)`, 2027-01-02
+
+Tom: "yeah do everything". `Vendor/Whole/Jan01/CuspDressing/NetworkOnE8.lean`, `RH.CuspDressing.NetworkOnE8`, standard axioms, no `sorry`, checked as one file. It goes on from join 984 (one curve on `E₈`).
+
+**Proved**, by the kernel on whole 8×8 matrices.
+- `gram_is_E8`: the lattice is the `E₈` of `e8RootsDbl`, in a basis.
+- `ring_mul`, `ring_adjoint`, **`ring_disc`**: thirteen rings on it, of discriminant `167²`; `place_zero`: the first has `ι² = −1`, `π² = −167`, `πι = −ιπ`, as the curve `y² = x³ − x`.
+- **`step_scale`**, `step_apart`: three steps from each place, with different images, each lengthening every vector of `E₈` by `√2`.
+- **`step_ring`**: behind each step stands the ring of its target.
+- **`table_counts`**, **`table_is_brandt`**: `B₂(167) · merge = merge · table`, `merge` the fifteen curves on the thirteen rings. **`network_walks`**: all of it.
+
+**Computed, not in Lean.** The characteristic polynomial of `B₂(167)` is that of the table times `X² + X − 1`: what is lost where two curves share a ring is the golden pair. The same walk gives `E₈` back at every step at 23, 47, 71, 131 and 163.
+
+**What it teaches.** The network's step is a step on the lattice of the roots. So the two objects of the equation for `α` are not apart.
+
+**Not here.** Why matter goes by the roots, and the price `1/240`. Anything that singles out 167. That the thirteen are all the maximal orders and the endomorphism rings of the curves (Deuring), for these matrices. The actions on `E₈` behind a step need not be the one chosen at its target. The zeta function of `X₀(167)`.
+
+**Triviality.** That an ideal of norm 2 carries an even unimodular lattice to one is known; new is its use here and the table.
+
 ## 992. One algebra on both sides of the 240: `(−1, −167)` turns the roots of `E₈`, and its network counts them, 2027-01-02
 
 Tom: "Join them", of join 990 (`RH.E8Level`) and joins 984–986 (`RH.CuspDressing.CurveOnRoots`).
@@ -23709,3 +23729,60 @@ step on its maximal orders counts them; the count picks out its level.
 `ℤ⟨ι, π⟩` is not maximal, and the count is over the maximal orders.
 
 **Triviality.** Three theorems of the tree and one of join 990, on one algebra.
+
+## 993. A body with a field of its own falls freely because Einstein's vacuum equations hold outside it, and so it moves by the action of two bodies, 2027-01-02
+
+Tom: "Derive it", the last thing that join 979 put in on the motion. `Vendor/Whole/Jan01/PairWaves/{NearEvent, Momentum, FreeBody, FallsNext, OwnFieldLaw, BodyAtRest}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** Free fall of dust from the conservation of its matter (`MatterFalls/FreeFall.lean`, `grain_geodesic`, join 951), the first order of the Ricci tensor on flat space (`linRicci`), the law by which Christoffel symbols and geodesics change with coordinates (`GravityLaw/Covariance`), the retarded field of a source (`ret_wave`). Not there, searched by the mathematics: coordinates of free fall at an event, the first order of the Ricci tensor on a curved metric, a momentum as a flux, the motion of a body with a field of its own.
+
+**Used by name.** `ricci`, `linRicci`, `hasDerivAt_ricci`, `christoffel`, `christoffel_perturb`, `geodesicResidual_pullback`, `IsLocalChange`, `slice_parts`, `ret_wave`, `bodyU`, `bodyV`, `outflow`, `slowMetric`, `first_body`, `nextL_field`, `massNext`.
+
+**The equations near an event.**
+- **`ric_change`**: how the Ricci tensor of `g + s h` changes with `s`, for any two metrics in four dimensions.
+- **`lin_small`**, `normal_sized`: in coordinates of one who falls freely at the event, if `h` on top of `g` changes the Ricci tensor by nothing at the first order, then the Ricci tensor of `h` on flat space is at most `70000 C⁵ (r² n₂ + r n₁ + n₀)`.
+
+**The momentum.**
+- **`balance`**: `2(R_ij − ½δ_ijR) = ∂_0 mom0_ij − Σ_k ∂_k momS_ijk` for every field, with `momS` odd in `j, k`.
+- **`inside_change`**: so the momentum in a shell changes only at the rate of what is left of the field equations. `flux`, `own_mom`: for `2m/r` with the drag `−4m v/r` it is `16π m v`.
+
+**The motion.**
+- **`body_balance`**: in a shell of the size `σ τ`, for the time `τ`, the velocity stays below `C (σ + τ + τ/σ) τ`.
+- **`body_falls`**: no acceleration in the coordinates of free fall. **`body_geodesic`**: a geodesic of the metric of the others, in all coordinates.
+- `body_at_rest`: a body that meets the conditions, for every mass, alone in flat space.
+
+**The link to the action.**
+- **`fall_next`**, **`act_next`**: free fall in `slowMetric`, and the law of the action of a light body, both have the acceleration `∂_iU + ε² nextAcc`, where `nextAcc = (v² − 4U)∂_iU − (3∂_tU + 4v·∇U)v_i + ∂_iψ + 4(∂_tV_i + v_j(∂_jV_i − ∂_iV_j))`.
+- **`own_field_law`**: a small body with a field of its own in the field of the other, and a body that obeys the action of two bodies with the numbers of join 979, at one place with one velocity, have one acceleration up to `o(ε²)`. The metric of the other need only be `slowMetric` up to what this order does not see (`Follows`).
+
+**What it teaches.** Einstein's theory has no law of motion of its own. The field equations outside a body say how it moves, whatever it is made of, and a hole falls as a stone does. The momentum is a charge: it is read on a shell, as Gauss's law reads the electric one, and that it is kept is one of the field equations.
+
+**Put in.** The body's own field to the first order in its mass, with the metric of the others exact. That this field is at most mass over distance: so no spin and no shape. One mass for all times near the event.
+
+**Not here.** A body that spins: that it keeps its spin, and how the field of the others turns it. The pull of a body's own field on itself at the next order in its mass. A `SmallBody` in a field that is not flat: the conditions are met by an example in flat space only. The second correction.
+
+**Checked before.** The identity `balance` on random whole-number second changes, all nine entries exactly nought. It is now a theorem for all of them.
+
+**Triviality.** Einstein and Grommer (1927), Einstein, Infeld and Hoffmann (1938); for a body that shrinks, Gralla and Wald (2008), whose way is near to this one. New in the tree is the theorem itself. The work is `lin_small`, `balance` and `body_balance`.
+
+## 994. The Frobenius at 167 fixes the 2-torsion: `φ + 3` kills `Ē[2]`, 2027-01-02
+
+Tom, 2 January: "Identify the lift", "Prove the 2-torsion piece". `Vendor/Whole/Jan01/Frobenius163/TwoTorsion167.lean`, `RH.Frobenius163`, standard axioms, built (18 s).
+
+**Proved.** `cubic_splits`: in every ring of characteristic 167, `x³ + 87x + 54 = (x − 85)(x − 102)(x − 147)`. `two_torsion_points`, `two_torsion_rational`: a point of order dividing 2 on the curve at 167 (`model167`, join 971) over `𝔽̄₁₆₇` is `0` or `(x, 0)` with `x` one of `85, 102, 147`, numbers of `𝔽₁₆₇`. `frobenius_fixes_two_torsion`: the Frobenius fixes every such point (it is an `𝔽₁₆₇`-algebra map). `frobenius_add_three_kills`: `(φ + 3)P = 4P = 0` on `Ē[2]`.
+
+**What it is for.** With `φ = −2 + √−163` (join 971), `φ + 3 = 2 · (1 + √−163)/2`: this is the step for `(1 + √−163)/2` to be an endomorphism of the reduction, making `End(Ē)` the ring of integers of `ℚ(√−163)`, as for the reduction of 26569.a1.
+
+**Not here.** The division by 2 (an isogeny killing `E[2]` factors through `[2]`), the form of this class in the tree's Deuring lattice, and `j((1 + √−163)/2) = −640320³`: the three inputs that identify join 971's lift with 26569.a1.
+
+## 995. `O_L(I)` with its basis and six units, and the two endomorphism theorems at `11` with every instance derived, 2027-01-02
+
+Tom, 2 January: "close the open items" (items 4a, 4b of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/LeftOrder.lean`, `Instances.lean` (namespace `RH.ZerosBalance.Deuring`), 10 statements added to `Axioms.lean` (119 in all), standard axioms, no `sorry`, built.
+
+**Used by name.** Join 980's `leftOrder`, `vI`, `end_eq_leftOrder`; join 973's `end_eq_O`; `RH.CdBalance.span_vLam1`; `RH.EichlerTrace.unitCount`; FLT's `RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed`; Mathlib's `ValuationSubring.charP_residueField_of_liesOverPrime_def`, `ZMod.algebra`; `RH.BrandtCommute.residue_isAlgebraic`.
+
+**Proved.** **`leftOrder_eq_span`**: `O_L(I) = ⟨−½ + ¼i − ¼k, −1, −½ + i + ½j, 2i⟩` (the inclusion `⊇` by eight products `vL a · vI b` in `I`, `⊆` by the coordinates of `z·vI 1`, `z·vI 3` in `I`). `nrd_vL`: the norm form `c₀² + c₀c₁ + c₁² + c₀c₂ + c₁c₂ + c₀c₃ + 4c₂² + 4c₂c₃ + 4c₃²`. **`units_iff`**: its units of norm `1` are exactly six, `six` injective, from `12F = 3(2c₀+c₁+c₂+c₃)² + (3c₁+c₂−c₃)² + 11(2c₂+c₃)² + 33c₃²`; `unitCount_leftOrder = 6`, `unitCount_O = 4`. **`end_1728`**, **`end_0`**: over the residue field of any valuation subring of `ℚ̄` over `11`, every elliptic curve with `j = 1728` has an injective ring map from its endomorphisms onto `O`, every one with `j = 0` onto `O_L(I)`; algebraic closedness, characteristic `11`, the `ZMod 11`-algebra and algebraicity over `𝔽₁₁` are derived, not assumed. `two_curves` puts both with the unit counts.
+
+**What it teaches.** The two classes of the lattice network at `11` are the two supersingular curves with their automorphism groups: `4` units for `j = 1728`, `6` for `j = 0`, read off the lattices.
+
+**Triviality.** The basis and the units are finite computations on integer certificates; the instance derivation is bookkeeping. The content is joins 973, 980.

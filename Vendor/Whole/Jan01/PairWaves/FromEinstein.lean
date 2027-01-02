@@ -13,7 +13,7 @@ Tom, 2027-01-01: "Derive it". `PairLaw.lean` has the first correction to Newton'
 
 **What it teaches.** `−4 v₀·v₁` is the drag, and `½` of it is given back by the delay of the field, which also brings `−½ (n·v₀)(n·v₁)`: that is how `−7/2` comes. The term `−½ m₀m₁(m₀ + m₁)/r²` has two halves of two kinds: for each body its own clock's second order, and for the other the weight that it loses in the first one's field.
 
-**Put in.** That each body moves as a light body does in the field of the other, with its own field left out. For matter without pressure the tree has it from Einstein's equation (`MatterFalls/FreeFall.lean`, `grain_geodesic`, join 951); for a body with a field of its own it is not proved here. That each body is a hole of a fixed mass by its own rulers, with no spin and no shape. The form of the metric in `slowMetric`.
+**Put in.** That each body moves as a light body does in the field of the other, with its own field left out. For matter without pressure the tree has it from Einstein's equation (`MatterFalls/FreeFall.lean`, `grain_geodesic`, join 951); for a body with a field of its own it is proved since, from the vacuum equations outside it (`FreeBody.lean`, `OwnFieldLaw.lean`). That each body is a hole of a fixed mass by its own rulers, with no spin and no shape. The form of the metric in `slowMetric`.
 **What it is not.** That the field is the only one: waves from elsewhere can be added. The second correction.
 **Triviality check.** The result is that of Lorentz and Droste (1917) and of Einstein, Infeld and Hoffmann (1938), and the way is near to theirs. New here is that each step is a theorem on the tree's `ricci` and `quad`, and that the two laws of motion are one for every path, not only for those that obey Newton.
 -/
