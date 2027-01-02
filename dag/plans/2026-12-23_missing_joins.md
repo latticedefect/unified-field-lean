@@ -24942,3 +24942,11 @@ The overnight run, second round; proposed by two of the agents at once, it joins
 **Proved.** **`universe_on_shell`**: at every place a universe is a point of one mass shell. **`cover_is_boost`**: its cover `(a, b, d)` is that point, at the stretched place, moved by the boost `d/a` and the shear `b/d`. **`rapidity_is_clock`**: the rapidity `log(d/a)` is in size at most the time `log(ad)` by which the cover is early, and equal to it exactly when `a = 1` or `d = 1`: so for each of the `p + 1` covers of a prime both are `log p` (`prime_covers`). **`lor_is_step`**: the same matrix moves the crystal's displacements by the same boost and shear (`ShapePlane`).
 
 **What it teaches.** To cover a universe by a prime is to boost it, by as much as the time it takes. A cover with `a = d` takes time and boosts nothing. **What it is not:** the boost is one of the shapes, in `A₁ ⊕ U`, not of the universe's own space.
+
+## 1096. What light pulls on is the charge's own current, 2027-01-02
+
+The overnight run, last round; §10.4.4. `Vendor/Whole/Jan02/NightQuantum/ChargeCurrent.lean`, `RH.NightQuantum.ChargeCurrent`, standard axioms, built.
+
+Let `H` be a complex matrix on the places of any network with `m_i H_ij` the conjugate of `m_j H_ji`; the phase of `H_ij` is light in the link. **`charge_current`**: for `ψ' = −iHψ` the chance at a place changes only by the current `−2m_i Im(ψ̄_i H_ij ψ_j)` along the ways, balanced on each joined piece (`charge_balanced`). **`frame_free`**: turn the wave at each place by its own phase and the links with it, and the current is the same. **`light_pulls`**: turn one link, and the energy changes with exactly that current as its slope. `real_case`, `network_current_again`: without light it is join 1088.
+
+**What it teaches.** What light pulls on is the same thing that carries the charge from place to place, because the phase of a link can be turned. **What it is not:** the links are given, and light has no law of its own here; that Dirac's hop with links (`RH.ThesisDirac.linkHop_gauge`) is a case is not in Lean. The facts are the textbooks' for a lattice; here they hold on every network.
