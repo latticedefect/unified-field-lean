@@ -24838,3 +24838,11 @@ The overnight run, second round; §5.5.5. `Vendor/Whole/Jan02/NightLight/TreePol
 It joins three pieces of the night: the prime walks (1054), the trees as the first coefficient at the centre (1079) and the bosons (1074). For a network of `k` places with `N` ways out of each and at least one spanning tree: **`primes_count_trees`**: as `z` comes up to `1/N`, `(1 − Nz) ∏_d (1 − z^d)^(−π_d)` goes to `N^(k−1)` over the number of rooted spanning trees. **`pole_167`**: at 167 that is `3¹⁴/90387`. **`bosons_at_light`**: the bosons' sum diverges there by light alone, with the same number in its strength. `det_factor`, `tree_pole` are the algebra.
 
 **What it teaches.** The prime walks know how many trees the network has: a product over primes, a pole at light, and a count in the coefficient, as for a number field (joins 1077, 1078), which stands beside it. Nothing joins the two in Lean.
+
+## 1084. The prime number theorem of the network, 2027-01-02
+
+The overnight run, second round; Tom's note of 31 May that the count of prime flip-orbits behaves as the primes do. `Vendor/Whole/Jan02/NightLight/WalkLaw.lean`, `RH.NightLight.WalkLaw`, standard axioms, built.
+
+At 167, with `π_d` the number of prime walks of length `d`: **`primes_law`**: `d π_d = 3^d` up to `(14 + 15d)(2√2)^d`; **`primes_limit`**: `d π_d/3^d → 1`; `walks_law` for all closed walks. **`thermal_sum`**: the thermal sum `∑ e^(−t(3 − λ))` of the network's waves counts its closed walks with flips at random times, three in a unit of time in the mean (join 1065); **`thermal_limit`**: it goes to 1, light, within `14 e^(−(3 − 2√2)t)`.
+
+**What it teaches.** Light makes the main term and the other waves the error, and the size of the error is Ramanujan's bound, as for the primes it is the place of the zeros. **Which Ramanujan:** the certificate at 167 and the prime 2 (`RH.GapSurvival.ramanujan_two`), not the theorem for every level, whose imports are too many here. The constants are not the best.
