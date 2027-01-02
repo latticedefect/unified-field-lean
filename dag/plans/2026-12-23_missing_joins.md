@@ -24864,3 +24864,11 @@ The overnight run, second round; chapter 11 joined to the rest of the tree. `Ven
 Join two golden cells so that each by itself is warm at `β` (join before; the amplitudes are the same, `half_is_joined`, without an import). The two energies of the cell are `√5` apart, and their overlap is `k = 1/cosh(√5β/2)` (`overlap_eq`). **`bell_value`**: Bell's sum is `2√(1 + k²)`. **`always_above_two`**: above 2 at every `β`; `at_zero`: `2√2` at `β = 0`, chapter 11's value; **`cold_limit`**: 2 only in the limit of no heat.
 
 **What it teaches.** What the two cells share in Bell's experiment is how little their energies tell the two waves apart. **What it is not:** the pair is pure, and `β` is the warmth of one half; nothing is said of a pair in a bath. That these axes are the best is Horodecki's and not proved here.
+
+## 1087. To ask light where it is, 2027-01-02
+
+The overnight run, second round; chapter 11 joined to the rest of the tree. `Vendor/Whole/Jan02/NightQuantum/ReadingLight.lean`, `RH.NightQuantum.ReadingLight`, standard axioms, built.
+
+Energy is the rate of the flips a wave misses (join 1065), and light misses none (`light_free`). **`place_energy`**: a particle surely at the place `v` misses all but those that come straight back, `N − B_vv`. **`reading_light`**: so once light has been asked for its place, its mean energy is `N` less the mean of the loops. **`reading_light_167`**: `228/83` of the 3 flips at 167, summed from the network.
+
+**What it teaches.** Light has no energy on the network only while no one asks where it is. **What it is not:** who pays for it is not modelled.
