@@ -682,3 +682,9 @@ Formal Conjectures' words), on OpenAI's power-free values (`AllDegrees`).
 At least half of the odd `n` have `n(n + 2)` squarefree (`RH.TwinSquarefree.twin_squarefree_count`), and at each of them the twin parity
 `μ(n)μ(n + 2)` is `±1` and is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)` (`twin_nodes_count`); with the
 classical local root numbers it is the parity of that curve's rank for infinitely many `n` (`twin_rank_infinite`).
+
+## Erdős 145, 208, 367, 935 (1 January, join 957)
+
+In Formal Conjectures' words: the moments of the gaps between squarefree numbers converge for every exponent `α ≥ 0` (Erdős 145, open
+there) and the gaps are `≪ s_n^ε` (208 (i)), on Alpöge's project-05 statement; the powerful part of a product of consecutive integers is
+at most `n^{2+o(1)}` (367 (i), 935 (i), (iii)), on the tree's abc with Formal Conjectures' cited abc implications (`RH.AbcErdos`).

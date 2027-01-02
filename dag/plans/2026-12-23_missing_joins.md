@@ -8447,7 +8447,7 @@ exponents at least 7. The other targets were in no folder.
 a sum by the second kind of number, each prime counted once. A factorial is the extreme case of the first kind, so it cannot sit next to another
 number with small primes. The size of abc's constant never enters, only that there is one.
 
-**What is left.** The rows on powerful parts of consecutive numbers (367, 935) and squarefree gaps (145, 208) need abc for the values of a polynomial; power-free values (978) are closed in parts (ii) and (iii) by join 924 (on OpenAI's power-free values, not the tree's abc). These need abc for the
+**What is left.** Closed since: power-free values (978 (ii), (iii)) by join 924, on OpenAI's power-free values; squarefree gaps (145, 208 (i)) and powerful parts of consecutive numbers (367 (i), 935 (i), (iii)) by join 957, on Alpöge's project-05 gap moments and on the tree's abc with Formal Conjectures' cited abc implications. The remaining rows need abc for the
 values of a polynomial, which the tree does not have. Project 05 of the release proves it. Beyond the 2,254 of its modules compiled here, `ExplicitAbcConsequences`
 needs 904 more, and all six of its statements that the page uses (with Goormaghtigh, 672, 978, the short intervals and Büchi) need 2,050.
 
@@ -22930,3 +22930,10 @@ Tom: "chase it with a magnetic field in it". `Vendor/Whole/Jan01/MatterFlow/{Lig
 **Triviality.** One field on a homogeneous universe is known; `rest_with_field_iff` is algebra once the force is known. The work is Maxwell's and Einstein's equations in the tree's coordinates.
 
 **Not here.** Fields along more than one side. Whether the flow brings the universe back to round in the end (numbers say no from one round start: the unevenness grows and settles above zero). Whether the standing universe with light is stable.
+
+## 957. Erdős 145, 208 (i), 367 (i), 935 (i) and (iii), in Formal Conjectures' words, 2027-01-01
+
+Tom, 1 January: "keep mining, do 367 935 145 208". `Vendor/Whole/Jan01/AbcErdos/{SquarefreeGaps, PowerfulParts}.lean`, `RH.AbcErdos`.
+
+**Cited.** `SquarefreeGapMoments`: part 1 of Alpöge's `ExplicitAbcConsequences.Statement` (project 05, `explicitAbcConsequences`; definitions word for word, source not in the tree): the moments of the gaps between squarefree numbers converge, with an explicit rate. `AbcImpliesErdos367`, `AbcImpliesErdos935i`, `AbcImpliesErdos935iii`: Formal Conjectures' `variants.parts_i_of_abc`, `parts_iii_of_abc` (Lean proofs registered at Palomar, not in the tree). **Proved.** **`erdos_145`** (for every `α ≥ 0`, `(1/x) Σ_{s_n ≤ x} (s_{n+1} − s_n)^α` converges; Formal Conjectures marks it open, known for `α < 11/3`) and `erdos_208_parts_i` (`s_{n+1} − s_n ≪ s_n^ε`), by Sutherland's bridge `SquarefreeGapsBridge.lean`, retyped and compiled on our pin; `erdos_367_parts_i`, `erdos_935_parts_i`, `erdos_935_parts_iii`, the abc hypothesis discharged by the tree's `RH.AbcFormalConjectures.fc_abc` (OpenAI's abc). **Triviality.** The 367/935 steps are one line each; their content is the cited implication (de Weger and van de Woestijne). 145's content is project 05's statement.
+
