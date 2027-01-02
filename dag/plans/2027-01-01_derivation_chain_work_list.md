@@ -26,7 +26,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
    and shared-register claims by theorem. Then CKW monogamy.
 4. **[looked at 2027-01-02: nothing joins them beyond the bound, `RH.ThesisCh11.Bounds.ramanujan_eq_tsirelson_iff`; every number in the band is a value of some turned frame]** Tsirelson is Ramanujan at `q = 2`: every photon-free eigenvalue of the 2-isogeny network at every odd prime level is a CHSH value `2√2 cos θ` of the
    golden Bell pair; the photon `3 > 2√2` is not (`ihara_rh_every_level`, `chsh_golden`, Mathlib `tsirelson_inequality`).
-5. No finite-dimensional `XP − PX = c·1` with `c ≠ 0` (trace); on `ℓ²(ℤ)` the lattice commutator is `iħ cos(ap/ħ)`. Corrects T.9c.7 and §0.
+5. **[done 2027-01-02: `RH.NightQuantum.CrystalCommutator.no_finite_heisenberg`, `crystal_commutator`, join 1062]** No finite-dimensional `XP − PX = c·1` with `c ≠ 0` (trace); on `ℓ²(ℤ)` the lattice commutator is `iħ cos(ap/ħ)`. Corrects T.9c.7 and §0.
 6. The spinor's sign: `ker(SU(2) → SO(3)) = {±1}`, joined to `RH.ThesisCh4.SmallClosures.full_twist_to_SL2` (§3.0.7).
 
 **B. Lattice Maxwell, Dirac, the continuum (§6.2, §8.6.9, §2.3.6, the "Dirac–Maxwell" half of the snap).**

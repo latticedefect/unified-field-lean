@@ -24642,3 +24642,11 @@ The overnight run; items A 2 (in part) and A 3 of the derivation chain's list. `
 **Proved**, for any finite systems. `near ρ`, the state seen near; `near_sees`: it gives every reading near. **`near_channel`**: nothing that is done to the far side alone, by any channel, changes it. **`golden_far_reading`**: reading the far golden qubit by `Z` or `X` leaves the near one at `½·1`. **`reading_changes_pair`**: it does change the pair: a chance goes from `0` to `⅕`. **`bell_not_product`**: the pair is no product of two states.
 
 **What it teaches.** What the pair has beyond its halves shows only when the two records are brought together. **Corrects** the chain's Appendix R (an exchange of signals through a shared state); its run is a simulation in which both sides follow one reference, which is not modelled here.
+
+## 1062. Heisenberg's rule on the crystal, 2027-01-02
+
+The overnight run; item A 5 of the derivation chain's list. `Vendor/Whole/Jan02/NightQuantum/CrystalCommutator.lean`, `RH.NightQuantum.CrystalCommutator`, standard axioms, built.
+
+**Proved.** With the momentum of the twelve neighbours (the symmetric choice, put in), **`crystal_commutator`**: `[xᵢ, pⱼ]f(x) = (iħ/8) Σ_v vᵢvⱼ f(x + av)` for every `f`. As `Σ_v vᵢvⱼ = 8δᵢⱼ` (`moment`, from `RH.SchrodingerJoin.twelve`) it is exactly `iħδᵢⱼ` where the wave is the same at a place and its twelve neighbours. **`heisenberg_iff_light`**: among plane waves it is exact for the wave that is the same everywhere and for no other. `slope_has_heisenberg`: it is exact on a linear function too, so the word "plane" is needed. **`no_finite_heisenberg`**: on finitely many states `XP − PX = c` only for `c = 0`.
+
+**What it teaches.** The crystal gives `iħ` times a mean of the wave over its twelve neighbours. **Corrects** the chain's T.9c.7 ("on the lattice `[x̂, p̂] = iħ`, exact").
