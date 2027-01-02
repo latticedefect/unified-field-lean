@@ -50,7 +50,7 @@ def wt (i j : Fin 4) : ℝ := if (i = 0 ∧ j = 1) ∨ (i = 2 ∧ j = 3) then 1 
 theorem flux_zero : ∀ i j : Fin 4, i < j → W2 i * W2 j - eps i j • (W2 j * W2 i) = 0 := by
   intro i j hij
   fin_cases i <;> fin_cases j <;> simp at hij <;>
-    (ext r c; fin_cases r <;> fin_cases c <;> simp [W2, eps, pX, pZ, Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;> simp [Complex.I_sq])
+    (ext r c; fin_cases r <;> fin_cases c <;> simp [W2, eps, pX, pZ])
 
 /-- The size of a matrix, `Σ |X_rc|²`. -/
 def frob (X : M2) : ℝ := ∑ r, ∑ c, ‖X r c‖ ^ 2
@@ -85,13 +85,84 @@ def Qz (a b : Fin 3 → ℝ) : ℝ :=
 theorem norm_sq_eq (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
   rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
 
+/-- The links square to `−1`. -/
+theorem W2_sq (k : Fin 4) : W2 k * W2 k = -1 := by
+  fin_cases k <;> (ext r c; fin_cases r <;> fin_cases c <;> simp [W2, pX, pZ])
+
+theorem W2_comm {i j : Fin 4} (hij : i < j) : W2 i * W2 j = eps i j • (W2 j * W2 i) := sub_eq_zero.1 (flux_zero i j hij)
+
+/-- **A face's first-order change is `W_i W_j D`**, `D = B_j − B_i − W_j A_i W_j + W_i A_j W_i`. -/
+theorem lin_eq {Wi Wj Ai Aj Bi Bj : M2} {e : ℂ} (h0 : Wi * Wi = -1) (h1 : Wj * Wj = -1) (h2 : Wi * Wj = e • (Wj * Wi)) :
+    Wi * Ai * Wj + Wi * Wj * Bj - e • (Wj * Aj * Wi + Wj * Wi * Bi) = Wi * Wj * (Bj - Bi - Wj * Ai * Wj + Wi * Aj * Wi) := by
+  have t1 : Wi * Wj * (Wj * Ai * Wj) = -(Wi * Ai * Wj) := by
+    rw [show Wi * Wj * (Wj * Ai * Wj) = Wi * (Wj * Wj) * Ai * Wj by simp only [Matrix.mul_assoc], h1]; simp
+  have t2 : Wi * Wj * (Wi * Aj * Wi) = -(e • (Wj * Aj * Wi)) := by
+    rw [h2, show e • (Wj * Wi) * (Wi * Aj * Wi) = e • (Wj * (Wi * Wi) * Aj * Wi) by simp only [Matrix.smul_mul, Matrix.mul_assoc], h0]
+    simp
+  have t3 : Wi * Wj * Bi = e • (Wj * Wi * Bi) := by rw [h2, Matrix.smul_mul]
+  rw [Matrix.mul_add, Matrix.mul_sub, Matrix.mul_sub, Matrix.mul_sub, t1, t2, t3, smul_add]
+  abel
+
+/-- The signs of the links on the three colours: `−W A W` for `A` in the colour. -/
+def sg (k : Fin 4) : Fin 3 → ℝ := if k.val < 2 then ![-1, -1, 1] else ![1, -1, -1]
+
+/-- A tangent in the colours, `i Σ_c v_c σ_c`. -/
+def col (v : Fin 3 → ℝ) : M2 := I • ((v 0 : ℂ) • pX + (v 1 : ℂ) • pY + (v 2 : ℂ) • pZ)
+
+theorem col_sub (v w : Fin 3 → ℝ) : col v - col w = col (v - w) := by
+  ext r c; fin_cases r <;> fin_cases c <;> simp [col, pX, pY, pZ] <;> ring
+theorem col_add (v w : Fin 3 → ℝ) : col v + col w = col (v + w) := by
+  ext r c; fin_cases r <;> fin_cases c <;> simp [col, pX, pY, pZ] <;> ring
+
+/-- **`−W_k A W_k` turns each colour by the link's sign.** -/
+theorem conj_col (k : Fin 4) (v : Fin 3 → ℝ) : -(W2 k * col v * W2 k) = col (sg k * v) := by
+  fin_cases k <;> (ext r c; fin_cases r <;> fin_cases c <;> simp [W2, col, sg, pX, pY, pZ, Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;>
+    simp [Complex.I_sq] <;> ring)
+
+/-- **The size of a colour tangent**: `2 |v|²`. -/
+theorem frob_col (v : Fin 3 → ℝ) : frob (col v) = 2 * (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) := by
+  simp only [frob, Fin.sum_univ_two, norm_sq_eq]
+  simp [col, pX, pY, pZ]
+  ring
+
+/-- The products `W_i W_j` keep the size: they are `±1` or `±iσ_y`. -/
+theorem frob_W2 {i j : Fin 4} (hij : i < j) (X : M2) : frob (W2 i * W2 j * X) = frob X := by
+  fin_cases i <;> fin_cases j <;> simp at hij <;>
+    (simp only [frob, Fin.sum_univ_two, norm_sq_eq]; simp [W2, pX, pZ, Matrix.mul_apply, Fin.sum_univ_two]; ring)
+
+/-- The colour components of each link's tangent, the first link fixed. -/
+def cv (v : Fin 3 → Fin 3 → ℝ) : Fin 4 → Fin 3 → ℝ := Fin.cons 0 v
+
+/-- The first-order change of a face in the colours. -/
+def dd (a b : Fin 4 → Fin 3 → ℝ) (i j : Fin 4) : Fin 3 → ℝ := b j - b i + sg j * a i - sg i * a j
+
+theorem tang_col (x y z : Fin 3 → ℝ) (k : Fin 4) : tang x y z k = col (cv (fun m => ![x m, y m, z m]) k) := by
+  refine Fin.cases ?_ (fun m => ?_) k
+  · ext r c; fin_cases r <;> fin_cases c <;> simp [tang, col, cv]
+  · simp [tang, col, cv]
+
+/-- **The faces' cost to second order, in the colours**: `Σ_f w_f · 2 |d_f|²`. -/
+theorem quadL_eq (a b : Fin 3 → Fin 3 → ℝ) :
+    quadL (fun k => col (cv a k)) (fun k => col (cv b k)) =
+      ∑ i : Fin 4, ∑ j ∈ Finset.univ.filter (fun j : Fin 4 => i < j),
+        wt i j * (2 * (dd (cv a) (cv b) i j 0 ^ 2 + dd (cv a) (cv b) i j 1 ^ 2 + dd (cv a) (cv b) i j 2 ^ 2)) := by
+  unfold quadL
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j hj => ?_
+  have hij : i < j := (Finset.mem_filter.1 hj).2
+  congr 1
+  rw [lin, lin_eq (W2_sq i) (W2_sq j) (W2_comm hij), frob_W2 hij,
+    show col (cv b j) - col (cv b i) - W2 j * col (cv a i) * W2 j + W2 i * col (cv a j) * W2 i =
+      col (cv b j) - col (cv b i) + -(W2 j * col (cv a i) * W2 j) - -(W2 i * col (cv a j) * W2 i) by abel,
+    conj_col, conj_col, col_sub, col_add, col_sub, frob_col]
+  rfl
+
 /-- **Linearised at the flux the faces split into the three colours, with no cross terms.** -/
 theorem su2_colours (ax ay az bx by' bz : Fin 3 → ℝ) :
     quadL (tang ax ay az) (tang bx by' bz) = Qx ax bx + Qy ay by' + Qz az bz := by
-  simp only [quadL, frob, Fin.sum_univ_four, Fin.sum_univ_two, norm_sq_eq]
-  simp [Finset.filter, Fin.sum_univ_four, lin, tang, W2, eps, wt, pX, pY, pZ, Matrix.mul_apply, Fin.sum_univ_two, Fin.cons,
-    Fin.cases, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply, Complex.ext_iff]
-  simp only [Qx, Qy, Qz]
+  have hA : tang ax ay az = fun k => col (cv (fun m => ![ax m, ay m, az m]) k) := funext (tang_col ax ay az)
+  have hB : tang bx by' bz = fun k => col (cv (fun m => ![bx m, by' m, bz m]) k) := funext (tang_col bx by' bz)
+  rw [hA, hB, quadL_eq]
+  simp [Fin.sum_univ_four, Finset.filter, dd, cv, sg, wt, Qx, Qy, Qz]
   ring
 
 /-- The integer coordinates of the modes. -/
@@ -145,7 +216,7 @@ theorem flat_y : (∀ a b : Fin 3 → ℝ, Qy a b = pP (a + b)) ∧ (∀ a : Fin
 theorem su2_step_rung : rung (4 / 3) = 2 ∧ stepOf (4 / 3) = 3 - 2 * √2 ∧ stepOf (4 / 3) + 1 / stepOf (4 / 3) = 6 ∧
     stepOf (4 / 3) = tan (WickAngle.wickAngle 2 / 2) := by
   obtain ⟨h1, h2, h3⟩ := su2_step
-  refine ⟨h2, h1, ?_, by rw [h1, h3]⟩
+  refine ⟨h2, h1, ?_, h1.trans h3⟩
   rw [stepOf_add_inv (by norm_num) (by norm_num)]; norm_num
 
 end RH.CrystalMorph
