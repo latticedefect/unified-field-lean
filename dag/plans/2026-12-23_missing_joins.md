@@ -24272,3 +24272,15 @@ Tom, 2 January: "Go on". `Vendor/Whole/Jan02/ClassComparison/{RelCover, FamilyDi
 **Proved.** **`rel_ringKrullDim_cover_le`**: the ordered-root cover over a Noetherian ring `k` has dimension at most `dim k + (N − deg g)` (join 1019 over a base). **`ringKrullDim_family_le`**: the family over `𝔸¹ = Spec F[t]` with `a(t) = (1 − t)a + tb` (`familyA`, `familyRing`) has dimension at most `D + 1`. **`isZero_rightDerived_family`**: for the family `f : X → 𝔸¹_F` and every torsion abelian sheaf `𝓕` on `X_ét`, `R^q f_* 𝓕 = 0` for `q > D + 1`: Lichtman's Artin vanishing step, from the port's Stacks 0F0X (`isZero_rightDerived_etaleAbelianDirectImage_of_lt`) and `Scheme.trdegLESet_eq_univ_of_topologicalKrullDim_le`.
 
 **Not here.** I.5c (the compactification and its boundary strata), I.5d (generic base change), I.5e (equal traces): they need the port extended by geometrically constant and lisse ℓ-adic sheaves.
+
+## 1024. The zeros of `ζ` as bodies: a loop of their force reads `N(T)`, they pull everything to the critical line, and every zero of `ξ′` is on it, 2027-01-02
+
+The overnight run on the balance (`dag/plans/2027-01-02_overnight_four_agents.md`). `Vendor/Whole/Jan02/NightSpace/{ZeroField, ZetaBodies}.lean`, `RH.NightSpace`, standard axioms, built.
+
+**What was there.** Any finite number of bodies side by side at the speed of light as an exact vacuum metric, `RH.ShrinkingPair.SideBySide.bodies_empty`, `empty_iff_holomorphic`, with the force round a loop reading their energy (`Holonomy.loop_reads_energy`) and the places where it is dark (`rest_iff_dark`, `dark_inside`); nothing outside that folder used them. On the other side `RH.LineCount.N_eq_rectIntegral`, `N(T) = (2πi)⁻¹ ∮ ξ′/ξ`, and the Poisson formula `re_logDeriv_xi_poisson`.
+
+**Proved.** `zeroField f = −8 log|f|` for an entire `f`: **`force_zeroField`** (`−8 f′/f`), **`empty_off_zeros`** (Einstein's vacuum equations wherever `f ≠ 0`, also with infinitely many zeros), `zeroField_prod` (a product is the tree's `bodies`), **`still_iff`** (a body at rest stays at rest exactly where `f′ = 0`). For `ξ`: **`loop_reads_count`** (`−16πi N(T)`), **`pull_law`** (the force across the line is `−8(σ − ½) Σ_ρ m_ρ/|ζ − ρ|²`), **`falls_to_line`**, **`still_on_line`** (every zero of `ξ′` has real part `½`), `still_in_strip` (inside the strip, without the Riemann hypothesis), `rh_iff_pull` (Lagarias's criterion read as a force).
+
+**What it teaches.** Gauss's law for the zeros: what comes through the edge is what is inside. And the critical line is a line of rest: off it there is no place where the pulls of all the zeros cancel.
+
+**Classical, and said so.** That the zeros of `ξ′` are on the line once those of `ξ` are; `one_plane` is the Riemann hypothesis in other words. **Not said:** that the zeros are bodies in nature.
