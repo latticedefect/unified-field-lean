@@ -23788,6 +23788,37 @@ Tom, 2 January: "close the open items" (items 4a, 4b of `dag/plans/2027-01-02_ba
 
 **Triviality.** The basis and the units are finite computations on integer certificates; the instance derivation is bookkeeping. The content is joins 973, 980.
 
+## 996. The bubble chain's zeta value of each power of the logarithm is Planck's integral in that many dimensions: the tree's heat gas on a circle and radiation on a three-sphere are its cases `k = 1`, `k = 3`, 2027-01-02
+
+Tom: "keep going, wire and connect more". `Vendor/Whole/Jan01/BubbleChain/Planck.lean`; built through the queue; the folder has
+204 theorems, standard axioms.
+
+**Used by name.** `RH.GravityLaw.RootIILimit.Heat.planck`, `gas_energy_one` (`Vendor/Whole/Dec25/RootIILimit/HeatGas.lean`);
+`RH.GravityLaw.RootIILimit.Planck.heatF`, `bose`; `RH.RadiationEntropy.integral_sq_heat`, `integral_pow_exp`
+(`Vendor/Whole/Dec28/RadiationEntropy/ModeSums.lean`); the chain's `zeta_integral_eta`, `zeta_integral`, `moment`, `zr_two`, `zr_four`.
+
+- **`planck_eq`**: Planck's number `1/(eˣ − 1)` is `e^{−x}/(1 − e^{−x})`, the geometric series the chain sums.
+- **`planck_moment`**: `∫₀^∞ xᵏ/(eˣ − 1) dx = k! ζ(k + 1)` for every `k ≥ 1`. **`log_is_planck`**: `∫₀¹ (−log u)ᵏ/(1 − u) du` is that
+  integral, so the one place a zeta value enters the chain (`rmoment_zeta`) is Planck's integral in `k` dimensions.
+- **`gas_energy_dim`**: `∫₀^∞ Wᵏ/(e^{W/T} − 1) dW = k! ζ(k + 1) T^{k+1}`, the tree's `gas_energy` (`k = 1`) in every dimension.
+- **`gas_energy_one_is_zeta`**: the tree's heat of the gas on a circle, `π²/6`, is `ζ(2)`; **`heat_three_is_zeta`**: the tree's
+  `∫ x²·x/(eˣ − 1) = π⁴/15`, Stefan and Boltzmann's constant, is `6 ζ(4)`; both recovered from the chain's integral and equal to the
+  tree's values. **`moment_is_tree`**: the chain's `moment` is the tree's `integral_pow_exp`.
+
+**What it is not.** A claim that the bubble graphs are a gas. The two are one integral, and nothing more is stated.
+
+## 997. The sharp growth of the bubble chain: `chain n · 2·6ⁿ/n! → e^{−10/3}`, the weight at the kick where the running's straight line starts, 2027-01-02
+
+Tom: "keep going, wire and connect more". Closes the open constant of join 976. `Vendor/Whole/Jan01/BubbleChain/Growth.lean`.
+
+- **`shift_moment`**: `∫_c^∞ e^{−2η} ((η − c)/3)ⁿ dη = e^{−2c} n!/(2·6ⁿ)`.
+- **`chain_upper`**: if `2 loop(η/2) ≤ (η − c)/3` beyond `R`, `0 < c ≤ R`, then `chain n · 2·6ⁿ/n! ≤ (2R)ⁿ/n! + e^{−2c}`.
+- **`chain_sharp`**: `chain n · 2·6ⁿ/n! → e^{−10/3}`. From below by `chain_ge` at every `n`; from above by `chain_upper` with
+  `c = 5/3 − ε` and `R` from `RH.RunningElectron.loop_linear`, for every `ε > 0`.
+
+**What it teaches.** The running's asymptote `2 loop(η/2) ≈ η/3 − 5/9` is a line starting at `η₀ = 5/3`; its slope gives the
+`n!/6ⁿ` and its start the constant `e^{−2η₀} = e^{−10/3}`. So the family's growth is the line of the running alone.
+
 ## 998. The second moment of the shtuka's Kohn–Sham density is Eichler's sum for `Tr B(ℓ)²`, 2027-01-02
 
 Tom: "Second moment". `Vendor/Whole/Jan01/DensityShtuka/SecondMoment.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.

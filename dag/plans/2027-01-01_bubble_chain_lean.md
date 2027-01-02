@@ -53,6 +53,7 @@ on 2027-01-01, part 3 by the split `rest + weight · R` and one recursion in pla
 form from the tree's own loop, the first QED coefficients (of one family) in Lean.
 
 After the six steps (join 976, `Running.lean`): the chain is the `n`-th power of the running of `α` through Dirac's sea, `e^{−10/3} n!/(2·6ⁿ) ≤ chain n ≤ n!/(2·6ⁿ)`, and the family's series in `α` has no sum.
+Then (joins 996, 997): the zeta integral is Planck's in every dimension (`Planck.lean`), and `chain n · 2·6ⁿ/n! → e^{−10/3}` (`Growth.lean`, `chain_sharp`).
 
 Not in reach this way: the rest of `C₄` (the other 890 graphs), `C₅`, `C₇` in full; the rational coefficients in front of the
 periods come from the diagrams, not from number theory.
