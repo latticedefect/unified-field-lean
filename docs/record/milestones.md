@@ -267,6 +267,8 @@
      `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`).
    - Twin primes on the waves: with `p = m − h` and `q = m + h` prime, every odd Hecke wave has `b(p) b(q) = b(m² − h²)`, so a twin pair is read one below
      the square of the number between (`RH.TwinLink.wave_rung_link`, `wave_twin_link`).
+   - **Hohenberg and Kohn's theorem on a supersingular network.** At every prime level the Kohn–Sham density of the network's modes, at one radius, fixes the share of every Satake root among them (`RH.DensityShtuka.hohenberg_kohn_family`), and each mode is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))`
+     (`modes_are_cusp_forms_every_level`).
 - **Light, heat and the horizon.**
    - **A black hole's last light is the whole hole.** Light that a falling body sends from the distance `ε` outside the horizon of a Kerr hole, along the hole's own outgoing rays, arrives later by `(1/κ) log(1/ε)`, and its bearing goes round at the rate `Ω` of the horizon. Together `ε e^{−iφ}` fades as `e^{−(κ + iΩ)u}`, and the one complex number `κ + iΩ` gives back
      the horizon, `r₊ = 1/(2|κ + iΩ|)`, the mass and the spin (`RH.LateHorizon.last_light`, `seen`, `hole_from_light`, no hypothesis). Flashes scaled at the edge arrive as even ticks; at the hole with horizons `p` and `1`, scaled by `p`, the tick is `2p log p / tanh(½ log p)` (`even_ticks`, `prime_ticks`).

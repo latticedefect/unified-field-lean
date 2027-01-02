@@ -588,6 +588,19 @@ At a prime `q ≥ 5` they number `(q − 1)/12 + ½[q ≡ 3 (4)] + ⅔[q ≡ 2 (
 
 Among all primes `p ≥ 5` the trace of the step of size 64 is 144 at exactly two, 167 and 431 (`RH.CavityPrimes.cavity_primes`, on Eichler's trace formula), and with the genus 14 of `X₀(p)` at 167 alone (`cavity_and_genus`). Lean: [CavityPrimes](../../Vendor/Whole/Jan01/CavityPrimes/).
 
+## Density functional theory on the network (1 January, joins 934, 954, 962)
+
+Let `F` be a network with Ramanujan's bound, as the supersingular network is at every prime level `p` and every prime `ℓ ≠ p` (`RH.DensityShtuka.shtuka_every_level`). It has `h` classes and `h − 1` modes beside the constant one (`card_cusp`), each with `λ_k = 2√ℓ cos θ_k` (`cusp_cone`, `heckeVal_eq`).
+
+**One mode.** Give the mode `k` the density `P_r(θ − θ_k)`, Poisson's kernel of a radius `0 < r < 1` turned to its angle. Its eigenvalue is the first moment (`eigenvalue_of_density`), two modes whose densities agree at the angle 0 have the same eigenvalue (`hohenberg_kohn`), and the density is the one minimiser of an entropy in the
+potential of its angle (`mode_minimizes`).
+
+**All of them.** The mean of these densities is the family's Kohn–Sham density. It is the Gibbs state of the effective potential and the one minimiser of its functional (`shtuka_ks`), and its first moment is `2πr (Tr B − (ℓ + 1))/(2√ℓ (h − 1))` (`first_moment`). Its `n`-th Fourier coefficient is `2πrⁿ` times the mean of `cos nθ_k` (`fourier_ks`), so
+at one radius it fixes the share of every Satake root `e^{±iθ_k}` among the modes: two networks with the same density have the same roots in the same proportions, and with as many modes the same multiplicities (`hohenberg_kohn_family`).
+
+**What the modes are.** Each `λ_k` is an eigenvalue of `T_ℓ` on the cusp forms `S₂(Γ₀(p))` (`modes_are_cusp_forms_every_level`, by Jacquet–Langlands). Not proved here: that every eigenvalue of `T_ℓ` is met by a mode, with its multiplicity, and that the density tends to its mean over Serre's law as the level grows. The density of one wave of the
+billiard, and the rank as a density functional, are in [arithmetic](arithmetic.md#the-rank-is-a-density-functional). Lean: [DensityShtuka](../../Vendor/Whole/Jan01/DensityShtuka/).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

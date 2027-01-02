@@ -361,6 +361,7 @@ The supersingular networks, the one statement for both targets, the quaternion w
 |---|---|
 | one statement for the networks, the waves (`rp_iff_root`) and the gap (`uniformGap_iff_root`) | `RH.PastExtremal.every_level_root` |
 | the walk on SU(2) by the Hurwitz quaternions has the Hecke eigenvalues of level 2 | `RH.EichlerLink.eichler_link` |
+| density functional theory on the network: the Kohn–Sham density of its modes at one radius fixes the share of every Satake root among them, its first moment is the trace, and each mode is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` | `RH.DensityShtuka.hohenberg_kohn_family`, `first_moment`, `modes_are_cusp_forms_every_level` |
 
 **Physics**
 
