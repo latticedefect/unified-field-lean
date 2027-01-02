@@ -24950,3 +24950,11 @@ The overnight run, last round; §10.4.4. `Vendor/Whole/Jan02/NightQuantum/Charge
 Let `H` be a complex matrix on the places of any network with `m_i H_ij` the conjugate of `m_j H_ji`; the phase of `H_ij` is light in the link. **`charge_current`**: for `ψ' = −iHψ` the chance at a place changes only by the current `−2m_i Im(ψ̄_i H_ij ψ_j)` along the ways, balanced on each joined piece (`charge_balanced`). **`frame_free`**: turn the wave at each place by its own phase and the links with it, and the current is the same. **`light_pulls`**: turn one link, and the energy changes with exactly that current as its slope. `real_case`, `network_current_again`: without light it is join 1088.
 
 **What it teaches.** What light pulls on is the same thing that carries the charge from place to place, because the phase of a link can be turned. **What it is not:** the links are given, and light has no law of its own here; that Dirac's hop with links (`RH.ThesisDirac.linkHop_gauge`) is a case is not in Lean. The facts are the textbooks' for a lattice; here they hold on every network.
+
+## 1097. Light in a strength that changes, 2027-01-02
+
+The overnight run, last round; §12.2.1a. `Vendor/Whole/Jan02/NightQuantum/LightStrength.lean`, `RH.NightQuantum.LightStrength`, standard axioms, built.
+
+From `RH.ThesisCh12.Maxwell.maxwell_div`, whose use so far was at `Z = 1`. Where Maxwell's equation `∇(ZF) = 0` holds with the strength `Z` in it: **`keeps_iff`**: the stress is kept at the place exactly if `F² = 0` or `Z` has no slope; `equal_iff`: `F² = 0` is where the electric and the magnetic field are equally strong. **`light_keeps`**: so a wave of light loses nothing, whichever way the strength changes; **`rest_loses`**: an electric field alone does wherever it changes. `there_is_one`: there are such fields for every slope.
+
+**What it teaches.** A change of the strength is paid for by what is at rest in the field, not by what runs at the speed of light. Beside `RH.NightSpace.ChangingStrength.ray_iff` (1059), where the stream is given and not its equation. **What it is not:** `F² = 0` holds of other fields than a wave too; flat space, one place; `Z` has no law of its own.
