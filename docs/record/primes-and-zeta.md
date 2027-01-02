@@ -644,3 +644,9 @@ right of `7/8` (`LFunction_ne_zero_of_seven_eighths_lt_re`). Each is a corollary
 OpenAI's strong Birch and Swinnerton-Dyer statement for every abelian variety over every number field is named on the tree's own
 abelian varieties (`RH.NumberFieldBSD.NumberFieldBSDStatement`); from it, `ord_{s=1} L(A, s) = rank A(K)`, Ш finite, and
 `L(A, 1) ≠ 0` exactly when the rank is `0`. The bridge to the tree's elliptic curves over `ℚ` is open.
+
+## Erdős 978 (ii) and (iii) (1 January, join 924)
+
+For every irreducible `f ∈ ℤ[X]` of degree `k > 3`, not a power of 2, with no fixed `(k − 2)`-th power divisor, `f(n)` is `(k − 2)`-power-free
+for infinitely many `n`; and `n⁴ + 2` is squarefree for infinitely many `n` (`RH.PowerFreeValues.Erdos978.erdos_978_parts_ii`, `_iii`, in
+Formal Conjectures' words), on OpenAI's power-free values (`AllDegrees`).

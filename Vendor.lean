@@ -17540,3 +17540,6 @@ import Vendor.Whole.Jan01.Sunrise.Axioms
 import Vendor.Whole.Jan01.NumberFieldBSD.Statement
 import Vendor.Whole.Jan01.NumberFieldBSD.Uses
 import Vendor.Whole.Jan01.NumberFieldBSD.Curve
+import Vendor.Whole.Jan01.PowerFreeValues.Statement
+import Vendor.Whole.Jan01.PowerFreeValues.Uses
+import Vendor.Whole.Jan01.PowerFreeValues.Erdos978
