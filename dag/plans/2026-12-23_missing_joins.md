@@ -24508,3 +24508,17 @@ The overnight run; item C 13 of the derivation chain's list. `Vendor/Whole/Jan02
 **`junction_least`**: a point from which three ends are seen along unit vectors that add up to zero has the least sum of distances (Fermat and Torricelli). **`angle_iff`**: that is 120° between each two. **`colours_at_120`**: the crystal's red, green and blue steps, seen along time, are so. **`colours_meet`**: for ends at `r` red, `g` green and `b` blue steps the least length of the three strings together is `(r + g + b)√(2/3)`, whatever the numbers.
 
 **What it teaches.** The three colours of the crystal are a Y in balance, near `RH.ColourStack.confinement`. **Put in:** that strings cost their length. **A reading:** that these colours are those of quarks. Not proved: that the meeting point is the only best one.
+
+## 1047. Colour acts on the equal-spin hole by isometries: chapter 8's two routes to `SU(3)` are one, 2027-01-02
+
+The overnight run; chapter 8, §8.1.2, and nugget 18. `Vendor/Whole/Jan02/NightMatter/{SpinIsometry, ColourActs}.lean`, `RH.NightMatter`, standard axioms, built.
+
+**What was there.** The rotating hole in every even dimension as an exact solution (`RH.GravityLaw.MyersPerryVacuum.mpMetric_isVacuum`), with the turns of its planes as the only isometries proved (`isKilling_orbit`); and the derivations of the octonions that hold `e₇` still, which are `su(3)` (`RH.ThesisCh8.Sept.stab_eq_su3`). Chapter 8 calls the isometry route and the octonion route to `SU(3)` independent.
+
+**Proved.** **`isKilling_turn`**, `turns_of_the_hole`: near every point, every skew matrix that commutes with the hole's spins and leaves time alone gives a Killing field of the metric, and none is lost. `mixes_only_equal`, **`planes_apart`**: such a turn mixes only planes whose spins have the same size, so with two equal spins and one different a smaller group is left. **`spin_is_e7`**: with three equal spins the hole's own rotation is multiplication by `e₇`. **`colour_acts`**: each derivation of the octonions that kills `e₇` is a Killing field of the eight-dimensional hole with three equal spins.
+
+**What it teaches.** Both routes ask for what commutes with one complex structure on six directions: multiplication by `e₇` for the octonions, its own rotation for the hole; and these are the same matrix.
+
+**What it is not.** That this is the colour of the strong force is a reading. That these are all the Killing fields is not proved, and no global action of the group is built. The thesis puts time on `e₇`; here the real unit is on time and `e₇` on the hole's axis, and all eight leave both alone.
+
+**To fold later:** `mpMetric_local_spins` is the tree's `mpMetric_local` with two conclusions added.
