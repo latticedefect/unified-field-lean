@@ -25059,7 +25059,7 @@ Tom, 2027-01-02: "is this just the dirac belt trick everywehren", "Write the bel
 
 **Proved**, no hypothesis. **`cover_is_covering`**: `SU(2) → SO(3)`, on Mathlib's groups, is a covering of two sheets; `cover_moves`: it is what a spin matrix does to the events of space-time. **`belt_iff`**: `n` full turns can be undone, ends held, exactly if `n` is even. **`twice_undone`** is the trick, in any group of motions: carry the second of two equal turns over by a half-turn, which reverses it; `trick_is_crossover`: that half-turn is `crossM`. **`strings_iff`**: a ball on any number of strings, turned `n` times, can be freed by round shells that turn exactly if `n` is even, and no two strings touch. **`two_kinds`**, **`two_loops`**: every closed way of turning is one of two, `π₁(SO(3))` has two elements; for it `SU(2)` is shown simply connected (`spin_loop_undone`). **`no_third`**: a phase that turning picks up is `±1`, never a third of a turn. **Joins**: the belt can be undone exactly if the spinor is back (`undone_iff_spinor`), the braid's full twists are felt by no spinor (`undone_iff_braid`), light on a loop with the twist `n/2` has a wave without energy (`undone_iff_still`), `n` Möbius waves close as light (`undone_iff_light`), a spinor field can rest on the ring (`undone_iff_rest`); and if it cannot, the field's steps cost `4/L²` (`held_costs`).
 
-**What it teaches.** The mass of the Möbius loop, the price of a twisted ring and the sign of the braid are one thing, a turn that cannot be undone. Colour is not of this kind: no turn of space gives a third.
+**What it teaches.** The mass of the Möbius loop, the price of a twisted ring and the sign of the braid are one thing, a turn that cannot be undone. A body without a symmetry of its own gives no third of a turn. One with a threefold symmetry does: join 1122.
 
 **Not here.** Strings that move freely, each on its own. That the electron is tied to its twelve neighbours, which the chain (§3.0.7) says. That its loop holds one turn: put in.
 
@@ -25082,3 +25082,13 @@ Tom, 2027-01-02: "chase all the possible ways we really are just seeing wave int
 **Triviality check.** Most lines are the square of a sum written out, with a theorem of the tree for the size of the step. `only_four` is classical (1898); no Lean proof of it was found in the tree or in Mathlib.
 
 **Not here.** A physics on the fourth rung: its units do not associate, so they are not links of a gauge field. A gap for the 4D lattice from this: one plaquette has no floor. One dynamics for the four rungs. That nature's steps multiply is put in.
+
+## 1122. A body with a symmetry is the belt doubled over its own turns: the triangle's 6, the racket's 8, the 24 Hurwitz units and the 120 icosians are four values of one theorem, 2027-01-02
+
+Tom, 2027-01-02: "does this lock on to anything the symetry stuff dirac", "Write the join". It joins the belt (join 1112) to `RH.LightVortex.triangle_six`, the half-turns `RH.HalfTurns.crossM`, `sheetM`, `dualM` and `RH.SpinningTop.Qubit.halfTurn`, `hurwitz_from_racket`, and `GoldenIcosian.Uset`. `Vendor/Whole/Jan02/DiracBelt/{Body, Bodies}.lean`, `RH.DiracBelt`, standard axioms, built.
+
+**Proved**, no hypothesis. **`body_loops`**: for a finite group `G` of turns, the closed ways of turning a body that looks the same after each of them, `π₁(SO(3)/G)`, are the spin matrices over `G`, and **`body_count`** there are `2|G|`. `body_phase`: a phase they give has `χ^(2|G|) = 1`. `set_body`: every finite group of quaternions of length one with `−1` in it is such a double. The four: **`triangle_body`** 3 symmetries and 6 ways, which are the pairs of a number modulo three and one modulo two (`triangle_is_colour_and_sign`), with a true sixth of a phase (`triangle_phase`); **`racket_body`** 4 and 8, `±1` and `±` the tree's half-turns (`racket_mem`, `racket_turns`); **`hurwitz_body`** 12 and 24, as many as the node at `2` has turns; **`icosian_body`** 60 and 120.
+
+**What it teaches.** Space gives the sign and the body gives the rest. A third of a turn is closed for a body with a threefold symmetry and not for one without: if colour is a turning, it is the symmetry of a body and not of space. This corrects the line on colour in join 1112.
+
+**Not here.** That a quark is such a body: a reading. That the body with sixty symmetries is the icosahedron. That the 24 are the automorphisms of the curve at `2`: a named input elsewhere.

@@ -21,7 +21,7 @@ Tom, 2027-01-02: "its seems like we have feilds spinning in each other all the t
 
 **What it teaches.** The mass of the Möbius loop, the price of a twisted ring and the sign of the braid are one thing: a turn that cannot be undone. A field that carries it has no state of rest.
 
-**What does not come out.** That the electron's loop holds one turn: that is put in, as in `Mobius.lean`. Colour: its thirds are not turns of space (`no_third` in `Loops.lean`). A mass gap: `4/L²` falls with the ring.
+**What does not come out.** That the electron's loop holds one turn: that is put in, as in `Mobius.lean`. Colour: a body without a symmetry gives no thirds (`no_third` in `Loops.lean`); one with a threefold symmetry does (`Bodies.lean`). A mass gap: `4/L²` falls with the ring.
 
 **Triviality check.** Each join is one parity read twice. The content is `belt_iff`: that this parity is that of the turns which can be undone.
 -/

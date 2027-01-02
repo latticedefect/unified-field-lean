@@ -12,10 +12,10 @@ import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 * **`spin_loop_undone`**, `SU2` is simply connected: every closed way in the spin matrices can be undone. They are the sphere of three dimensions. A closed way on it is moved a little into one given by polynomials; that one sweeps out, from the centre, a surface of two dimensions in four; so
   some direction is missed, and the way is drawn together to the point there.
 * **`two_kinds`**: every closed way of turning can be moved into the belt without a turn or into the belt with one full turn, and into one of the two only.
-* **`no_third`**: so a phase that turning picks up is `1` or `−1`, and never a third of a turn.
+* **`no_third`**: so a phase that turning picks up is `1` or `−1`, and never a third of a turn, for a body without a symmetry.
 * **`two_loops`**: the group of closed ways of turning, `π₁(SO(3))`, has two elements. His document (§3.0.7): "There are exactly TWO topologically distinct classes of rotation paths".
 
-**What it teaches.** The spinor's sign is all there is to know of a closed way of turning. Nothing else is kept, so nothing finer than `−1` can come from a turn of space alone: a third, as for colour, cannot.
+**What it teaches.** The spinor's sign is all there is to know of a closed way of turning. Nothing else is kept, so nothing finer than `−1` can come from turning a body that has no symmetry of its own. With one it can: a body that looks the same after a third of a turn gives sixths (`Body.lean`, `Bodies.lean`).
 
 **Triviality check.** Classical. Mathlib does not have that a sphere is simply connected, nor `π₁(SO(3))`.
 -/
@@ -274,7 +274,7 @@ theorem two_loops : Nat.card (FundamentalGroup SO3 1) = 2 := by
   · exact .inl (Quotient.sound h)
   · exact .inr (Quotient.sound h)
 
-/-- **No third of a turn**: a phase that a closed way of turning picks up, if the phases of two ways done in turn are multiplied, is `1` or `−1`. So a phase whose cube is one, as colour's, is `1`. -/
+/-- **No third of a turn**: a phase that a closed way of turning picks up, if the phases of two ways done in turn are multiplied, is `1` or `−1`. So a phase whose cube is one is `1`. This is for a body without a symmetry; for the others see `body_phase`. -/
 theorem no_third (χ : FundamentalGroup SO3 1 →* ℂˣ) (g : FundamentalGroup SO3 1) : χ g ^ 2 = 1 ∧ (χ g ^ 3 = 1 → χ g = 1) := by
   have h : χ g ^ 2 = 1 := by rw [← map_pow, ← two_loops, pow_card_eq_one', map_one]
   exact ⟨h, fun h3 => by rwa [pow_succ, h, one_mul] at h3⟩

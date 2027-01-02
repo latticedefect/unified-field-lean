@@ -17868,6 +17868,8 @@ import Vendor.Whole.Jan02.SplitPrimes.SplitPrimes
 import Vendor.Whole.Jan02.SplitPrimes.SplitJoins
 import Vendor.Whole.Jan02.DiracBelt.Loops
 import Vendor.Whole.Jan02.DiracBelt.Joins
+import Vendor.Whole.Jan02.DiracBelt.Body
+import Vendor.Whole.Jan02.DiracBelt.Bodies
 import Vendor.Whole.Jan02.FourRungs.OnlyFour
 import Vendor.Whole.Jan02.FourRungs.Law
 import Vendor.Whole.Jan02.FourRungs.Steps
