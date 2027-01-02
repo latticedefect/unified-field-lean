@@ -17515,6 +17515,13 @@ import Vendor.Whole.Jan01.PairWaves.FreeBody
 import Vendor.Whole.Jan01.PairWaves.FallsNext
 import Vendor.Whole.Jan01.PairWaves.OwnFieldLaw
 import Vendor.Whole.Jan01.PairWaves.BodyAtRest
+import Vendor.Whole.Jan01.PairWaves.SpinFlux
+import Vendor.Whole.Jan01.PairWaves.SpinRead
+import Vendor.Whole.Jan01.PairWaves.SpinKept
+import Vendor.Whole.Jan01.PairWaves.SpinCarried
+import Vendor.Whole.Jan01.PairWaves.SpinAtRest
+import Vendor.Whole.Jan01.PairWaves.FallingTop
+import Vendor.Whole.Jan01.PairWaves.RacketFrobenius
 import Vendor.Whole.Jan01.CuspBridge.Completions
 import Vendor.Whole.Jan01.CuspBridge.Adeles
 import Vendor.Whole.Jan01.CuspBridge.HeckeCells

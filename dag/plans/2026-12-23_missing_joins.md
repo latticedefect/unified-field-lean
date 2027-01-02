@@ -23760,7 +23760,7 @@ Tom: "Derive it", the last thing that join 979 put in on the motion. `Vendor/Who
 
 **Put in.** The body's own field to the first order in its mass, with the metric of the others exact. That this field is at most mass over distance: so no spin and no shape. One mass for all times near the event.
 
-**Not here.** A body that spins: that it keeps its spin, and how the field of the others turns it. The pull of a body's own field on itself at the next order in its mass. A `SmallBody` in a field that is not flat: the conditions are met by an example in flat space only. The second correction.
+**Since done (join 1009):** a body that spins, and that it keeps its spin. **Not here.** How the field of the others turns it. The pull of a body's own field on itself at the next order in its mass. A `SmallBody` in a field that is not flat: the conditions are met by an example in flat space only. The second correction.
 
 **Checked before.** The identity `balance` on random whole-number second changes, all nine entries exactly nought. It is now a theorem for all of them.
 
@@ -23927,3 +23927,35 @@ among all prime levels, and the network the chain runs on has that level's count
 same `tr B(2)²` and `h`. The premise that matter goes by the roots of `E₈`, and Ch. 6's coefficients 6 and −4, stay put in.
 
 **Triviality.** Joins 990 and 965 side by side, with the counts at 167 by the kernel.
+
+## 1009. A falling body keeps its spin because Einstein's vacuum equations hold outside it; if it turns as one piece it is Euler's top, and Frobenius with the trace 0 turns it over, 2027-01-02
+
+Tom: "Derive the spin", and before that on the falling body of join 993: "does it tennis racket?", "unless frobius the converts it". `Vendor/Whole/Jan01/PairWaves/{SpinFlux, SpinRead, SpinKept, SpinCarried, SpinAtRest, FallingTop, RacketFrobenius}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** The momentum of a body as a flux (`balance`, join 993), Euler's top with the racket theorem and its Frey curve (`SpinningTop`), Frobenius as a motion of space and time (`LightVortex/FourSpace.lean`), linear equations with a turning coefficient (`GravityLaw/Root/SkewOde.lean`), Kerr's metric (`kerrBL`). Not there, searched by the mathematics: a vector carried along a path, a gyroscope, the angular momentum of a field as a flux, any body with a spin in a field.
+
+**Used by name.** `balance`, `lin_small`, `normal_sized`, `ret_wave`, `slice_parts`, `christoffel_pullback`, `IsLocalChange`, `quad_kerrBL`, `exists_solves`, `SpinningTop.Motion`, `half_period`, `middle_unstable`, `ends_stable`, `frobenius_reads_stability`, `spin_circle`, `boost_event`.
+
+**The spin as a charge.**
+- **`turn_change`**: the turning in a shell, place times momentum and the drag where the cutoff changes, moves only at the rate of what is left of the field equations.
+- **`spin_flux`**: for the drag `−2 S × x/r³` it is `16π S`, for a cutoff of any form and a body anywhere inside. `green`, `dipole`: from the tree's solution of the wave equation with a source.
+- **`kerr_spin`**: to the first order in `a` the metric `kerrBL M a` is changed by the field of the spin `M a`.
+
+**It is kept.**
+- **`spin_balance`**, **`spin_kept`**: in a shell of the size `σ τ`, for the time `τ`, the spin changes by less than `C (σ + τ + τ/σ) τ`; so it has no rate for one who falls freely there.
+- **`spin_carried`**: in all coordinates it changes only along the path, and is at right angles to it. `carry_pullback`, `pair_d`: the change of a vector along a path is a vector, and it keeps lengths and angles.
+- `spin_at_rest`: a body that meets the conditions, with any mass and any spin, alone in flat space.
+
+**The racket.**
+- **`falls_iff`**: the rates of a falling body that turns as one piece with three moments are the motions of Euler's top, all of them and no others.
+- **`falling_racket`**, **`falling_turns_over`**: so with three different moments one turns over from as near as one likes to a steady spin, and every one off the level of its middle axis does so again and again. `falling_keeps`: its energy of turning, its spin's size and its curve are kept along the whole fall.
+- **`falling_read`**: for whole moments Frobenius's sign is `−1` about the two axes that are kept and `+1` about the one that turns over.
+- **`frobenius_turns_over`**: one time `T` for all primes: for every elliptic curve over `𝔽_p` with the trace 0 Frobenius takes the spin of the body to its spin after `T`, stretched as light is by `log p`.
+
+**What it teaches.** A body that spins is a gyroscope because the field equations outside it say so, whatever it is made of. Gravity neither stops nor drives the racket's flip: no field of any others enters Euler's equations, so the curve of a body's moments goes with it through every fall. The turning over is what is left of Frobenius when its trace is nothing; the prime is seen only in the stretch.
+
+**Put in.** The body's field to the first order, the metric of the others exact. No shape: the tide of the others turns a long body, and that is left out with its size. That the body turns as one piece, with a moment for each axis: this is not seen from outside.
+
+**Not here.** The push on a spin in the tide of the others (Mathisson and Papapetrou), and how fast the field of the other of two bodies turns it. A `SpinningBody` in a field that is not flat. That the curve with the trace 0 is the body's own: it is any such curve. That any body is moved by Frobenius: it is the same matrix.
+
+**Triviality.** Papapetrou (1951) and, for a body that shrinks, Gralla and Wald (2008) have the law of the spin; that a free body obeys Euler's equations is Euler's. New in the tree: the spin as a flux for the tree's own Ricci tensor, the equivalence `falls_iff`, and that one half-turn is the flip and Frobenius. The work is `turn_change`, `spin_flux` and `spin_balance`; from the spin that is carried to Euler's equations is a short step.
