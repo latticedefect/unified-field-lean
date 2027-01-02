@@ -233,6 +233,8 @@ The `2/5` is a count. Under the weight `n^(−s)` a prime `p` divides a number a
 
 Without the weight even is not ahead. Up to `N` the even less the odd, `Σ_{n ≤ N} λ(n)`, is the Mertens sums at `N` over the squares (`RH.PrimeSpeeds.Count.L_eq`, join 961), so the tree's Mertens bound gives `|Σ_{n ≤ N} λ(n)| ≤ C N^(½+ε)` for every `ε > 0` (`count_sqrt`), and half the whole numbers have an even number of prime factors (`half`).
 The weighted lead is the product of the primes' speeds; the unweighted one is at most the square root of the Riemann hypothesis. Landau's theorem, classical; new in the tree is the proof from `mertensSqrt`.
+The same product is a ratio of the Grassmannian's levels. Over a finite set `S` of primes the traces of `p ↦ p^{−s}` on the levels `Gr(k, S)` split into even `k` and odd `k`, and `∏_{p ∈ S} spd(p^s) = (E − O)/(E + O)`, the speed of `E/O` (`RH.PrimeSpeeds.Levels.speeds_levels`, join 999); at `s = 2` it tends to `2/5` as `S` grows
+(`levels_two_fifths`). Among the whole numbers the prime factors are counted with repetition, in the levels without.
 
 ## The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros
 

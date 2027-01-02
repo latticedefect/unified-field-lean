@@ -23803,3 +23803,19 @@ Tom: "Second moment". `Vendor/Whole/Jan01/DensityShtuka/SecondMoment.lean`, `RH.
 **Triviality.** `fourier_ks` at `n = 2` with `cos 2θ = λ²/2ℓ − 1`, the spectral theorem, and the route of join 975 with `brandt_trace_sq`.
 
 **Next.** Every moment: `cos nθ` is `U_n`-Chebyshev in `λ/√ℓ`, and `Tr B(ℓⁿ)` is Eichler's sum at `ℓⁿ` by Hecke's recursion (`RH.TowerStitch.tower_is_grating`); the tree has `grossTrace` at every `m` (`eichler_trace_formula`), but the Brandt matrix of `ℓⁿ` as a class-set matrix is not in the tree.
+
+## 999. The primes' speeds are the speed of the Grassmannian's even levels over its odd ones, and at `s = 2` even less odd over all the levels is `2/5`, 2027-01-02
+
+Tom, 2027-01-02: "do we have the sthuka grassmanian and amplitudhedron", "Prove it".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Levels.lean`, `RH.PrimeSpeeds.Levels`, 6 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.GrassmannLevels.eulerDet_eq_sum_trace_compound`, `RH.GrassmannJoin.trace_compound_primeDiag`, `RH.Sections.primeDiag`, `eulerDet`; `RH.PrimeSpeeds.prime_speeds`, `spd`; Mathlib's `Finset.prod_one_add`.
+
+**Proved.** **`all_levels`**: the levels `tr ∧ᵏ(primeDiag S s)` add to `∏ (1 + p^{−s})`. **`even_sub_odd`**, **`even_add_odd`**: `E − O = ∏ (1 − p^{−s})`, `E + O = ∏ (1 + p^{−s})`. **`speeds_levels`**: `∏_{p ∈ S} spd(p^s) = (E − O)/(E + O)`, and (**`speeds_levels_spd`**) that is `spd(E/O)`. **`levels_two_fifths`**: at `s = 2` it tends to `2/5` as `S` grows through the primes.
+
+**What it teaches.** The `2/5` has two readings, even less odd among the whole numbers (join 956) and among the levels `Gr(k, S)` of the primes' Grassmannian; one counts prime factors with repetition and one without.
+
+**Triviality.** `∏ (1 + x) = Σ_T ∏_T x` grouped by `|T|`. New in the tree: the join.
+
+**Not here.** The shtuka's Grassmannian as a moduli space; the amplituhedron's positive part.

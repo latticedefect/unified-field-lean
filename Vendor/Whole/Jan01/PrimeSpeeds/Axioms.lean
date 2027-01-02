@@ -10,6 +10,7 @@ import Vendor.Whole.Jan01.PrimeSpeeds.SpinCrystal
 import Vendor.Whole.Jan01.PrimeSpeeds.SpinHole
 import Vendor.Whole.Jan01.PrimeSpeeds.Segment
 import Vendor.Whole.Jan01.PrimeSpeeds.Star
+import Vendor.Whole.Jan01.PrimeSpeeds.Levels
 
 #print axioms RH.PrimeSpeeds.PrimeSystem.exists_factor
 #print axioms RH.PrimeSpeeds.PrimeSystem.exponents_unique
@@ -111,3 +112,9 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Star
 #print axioms RH.PrimeSpeeds.Star.pentagon
 #print axioms RH.PrimeSpeeds.Star.pentagon_fifth
 #print axioms RH.PrimeSpeeds.Star.pentagon_sides
+#print axioms RH.PrimeSpeeds.Levels.all_levels
+#print axioms RH.PrimeSpeeds.Levels.even_sub_odd
+#print axioms RH.PrimeSpeeds.Levels.even_add_odd
+#print axioms RH.PrimeSpeeds.Levels.speeds_levels
+#print axioms RH.PrimeSpeeds.Levels.speeds_levels_spd
+#print axioms RH.PrimeSpeeds.Levels.levels_two_fifths
