@@ -24958,3 +24958,13 @@ The overnight run, last round; §12.2.1a. `Vendor/Whole/Jan02/NightQuantum/Light
 From `RH.ThesisCh12.Maxwell.maxwell_div`, whose use so far was at `Z = 1`. Where Maxwell's equation `∇(ZF) = 0` holds with the strength `Z` in it: **`keeps_iff`**: the stress is kept at the place exactly if `F² = 0` or `Z` has no slope; `equal_iff`: `F² = 0` is where the electric and the magnetic field are equally strong. **`light_keeps`**: so a wave of light loses nothing, whichever way the strength changes; **`rest_loses`**: an electric field alone does wherever it changes. `there_is_one`: there are such fields for every slope.
 
 **What it teaches.** A change of the strength is paid for by what is at rest in the field, not by what runs at the speed of light. Beside `RH.NightSpace.ChangingStrength.ray_iff` (1059), where the stream is given and not its equation. **What it is not:** `F² = 0` holds of other fields than a wave too; flat space, one place; `Z` has no law of its own.
+
+## 1098. A field's charge at a prime is all or nothing, 2027-01-02
+
+The overnight run, last round; the finite half of items 4 and 5 of the number-field gas list. `Vendor/Whole/Jan02/NightQuantum/SplitPlaces.lean`, `RH.NightQuantum.SplitPlaces`, standard axioms, built.
+
+With `ones K p` the number of places of degree one over `p` (the charge of join 906 is that less one): **`ones_galois`**: for `K` Galois and `p` not ramified it is `[K:ℚ]` if `p` splits completely and 0 if not (`all_or_none` with ramification). For `ℚ(ζ_N)` and `p ∤ N`: **`charge_characters`**: less one, it is the sum of `χ(p)` over `χ ≠ 1`; **`splits_iff`**: `p` splits completely exactly if `p ≡ 1` modulo `N`; **`local_quotient`**: the factor of `ζ_K/ζ` at `p` is the product of those of `L(χ, s)`.
+
+**What it teaches.** Each character sees only a phase of the prime, and the phases add up to the whole or cancel.
+
+**Open.** The primes that split completely counted with the error of a square root, and one in every window `C √x log² x`: short from `ones_galois` and `RH.GasCharge.degree_one_primes`, whose file rests on 21,304 others, over the cap of memory of this run.

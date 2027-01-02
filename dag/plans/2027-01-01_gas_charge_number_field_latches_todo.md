@@ -30,7 +30,7 @@ Tom: "follow the tree what else should this latch on to". `Vendor/Whole/Jan01/Ga
 - With 1: `d₁(p) = 1 + χ₄(p)` = the trace of Frobenius on the rung, so the field's charge is the rung's trace less its trivial part, and the
   field gas of `ℚ(i)` is the rung's gas. The cyclotomic-power rungs `∏ⱼ ζ(s − e j)` are shifted neutral gases, one counterterm each.
 
-## 4. **[the product at `s = 1`: done 2027-01-02, join 1077]** Every cyclotomic field: join 906 is join 886, and the class number formula in `L(1, χ)` (moderate)
+## 4. **[the product at `s = 1`: done 2027-01-02, join 1077; the charge as a sum of characters and the quotient at each prime: join 1098; the product over all primes right of `½` open]** Every cyclotomic field: join 906 is join 886, and the class number formula in `L(1, χ)` (moderate)
 
 - For `p ∤ N`: all places over `p` have norm `p^{ord_N p}` and `#places · ord_N p = φ(N)` (`RH.CyclotomicStitch.absNorm_eq_and_deg_eq`,
   `card_pPlaces_mul_orderOf`), so `d₁(p) = φ(N)[p ≡ 1 (N)]` and `chargeK = Σ_{χ ≠ 1} χ(p)`: the field's charge is the sum of the
@@ -38,7 +38,7 @@ Tom: "follow the tree what else should this latch on to". `Vendor/Whole/Jan01/Ga
 - `H = ∏_{χ ≠ 1} L(χ, ·)` times the finitely many factors over `N`, on all of `Re s > ½`; at `s = 1`, Mathlib's residue of `ℚ(ζ_N)`
   (`2^{r₁}(2π)^{r₂} R h/(w√|D|)`) `= ∏_{χ ≠ 1} L(1, χ) ·` (factors over `N` at `1`). Not in the tree.
 
-## 5. Split primes with square-root error (moderate to heavy)
+## 5. **[the finite half done 2027-01-02, join 1098; the count itself open: its imports are 21,304 files]** Split primes with square-root error (moderate to heavy)
 
 - For Galois `K`, unramified `p`: `d₁(p) = [K:ℚ]` if `p` splits completely, else `0`. So `degree_one_primes` counts the split primes,
   `Σ_{p ≤ x split} log p = x/[K:ℚ] + O(√x log² x)`: a split prime in every `[x, x + C √x log² x]`, against OpenAI's `Chebotarev.auxPrime` (one in
