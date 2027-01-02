@@ -1,6 +1,6 @@
 # The night of 2 January 2027, in plain words
 
-78 pieces, each its own local commit, joins 1024 to 1102 (1025 is another session's). Every one is built, with the standard axioms and no `sorry`. **Nothing is pushed.** Two files are written and not built; they wait for Tom (below).
+79 pieces, each its own local commit, joins 1024 to 1103 (1025 is another session's). Every one is built, with the standard axioms and no `sorry`. **Nothing is pushed.** One file is written and not built (below).
 
 ## The picture that came out
 
@@ -31,7 +31,7 @@ On `α`: nothing is changed, in the value or the wording. The small term beside 
 | 10 | right; the determinant as particles had been left as a reading | fermions and bosons of a network (1066, 1074), light in the links (1096) |
 | 11 | right, and used by nothing outside the thesis until tonight | Born's rule (1076), no signal (1061), and five joins to the rest (1085 to 1089) |
 | 12 | right | light pulled twice as hard (1057), the star (1058), a strength that changes (1059, 1097), the shell of 120 (1072) |
-| 14, `ThesisDirac` | 14's files are joins already; of `ThesisDirac` 24 files were read by title only | the electron's clock is Frobenius at 2 (1050) |
+| 14, `ThesisDirac` | 14's files are joins already; of `ThesisDirac` 24 files were read by title only | the electron's clock is Frobenius at 2 (1050), and its own wave moves so (1103) |
 
 ## Corrections to the texts, each beside the sentence it corrects
 
@@ -49,9 +49,8 @@ On `α`: nothing is changed, in the value or the wording. The small term beside 
 
 ## Stuck, and for Tom to decide
 
-- **Two files written and NOT built, each stopped by the memory cap of 9,000 MB.** They are on disk, marked so, and imported nowhere. One build each with a higher cap would decide them; the cap was set after the panic, so it was not raised.
-  - `NightQuantum/RankMirror.lean`: for an elliptic curve over ℚ, a mirror of square `−1` exactly when the rank is even. Stopped at 9,014 MB.
-  - `NightMatter/ElectronWave.lean`: the electron's own wave at 197 moves by Frobenius at 2. Stopped at 9,059 MB. Until then 1050 has the number and not the wave.
+- **One file written and NOT built:** `NightQuantum/RankMirror.lean`, for an elliptic curve over ℚ a mirror of square `−1` exactly when the rank is even. The memory cap stopped it at 9,014 MB of 9,000 in the night, and at 12,044 MB of 12,000 in the one further try that Tom approved. No Lean error was seen before either stop. It is on disk, marked so, and imported nowhere. It rests on OpenAI's `weakBSD`, whose imports are most of the weight.
+- `NightMatter/ElectronWave.lean`, stopped at 9,059 MB in the night, was built in the same way at 11,096 MB and is committed (1103).
 - **Primes that split completely, counted with the error of a square root:** the finite half is done (1098); the count is a short step behind 21,304 files.
 - The least strength of a knot as an integral over the crystal's waves: not tried. Its value, about 8.92, is in no theorem.
 - Measurement and the Ricci flow as one: not tried, for the size of its imports.
@@ -68,7 +67,7 @@ Comments out of date, left alone because a change rebuilds what stands on them: 
 
 ## What was checked, and what was not
 
-Each file's axioms, from its own build, and each statement read against Tom's idea. No name is declared twice among the 1,377 in the four Night folders. Every file but the two above is imported in `Vendor.lean`. **Not done:** one build that imports all of them together, and the whole `Vendor`.
+Each file's axioms, from its own build, and each statement read against Tom's idea. No name is declared twice among the 1,377 in the four Night folders. Every file but `RankMirror` is imported in `Vendor.lean`. **Not done:** one build that imports all of them together, and the whole `Vendor`.
 
 Two things went wrong in the running of it. MATTER stood idle from 04:30 to 05:06, because the main session had not sent it on. And the mains came back only at 03:42, so the start waited for it.
 
@@ -156,3 +155,4 @@ Usage of the week: 82% at the start (03:45), 85% at the end (05:17). Every list 
 | 1100 | `NightSpace/FlatLayer` | `c2404ccbc` | in one flat layer of the crystal the weakest defect holds a wave, because a walk there comes home too often; the six contacts that leave the layer are what frees it |
 | 1101 | `NightSpace/EvenCrystal` | `067c9c607` | in every even crystal of three or more dimensions a defect holds a wave only above a least strength that is not zero; averaging changes 1/∣x∣ by kappa (3 - m) |
 | 1102 | `NightMatter/Triality` | `fd6f0c5aa` | a quarks and b antiquarks of SU(N) have a colourless state exactly when N divides a - b, for every N; for SU(3) exactly when their electric charge is whole |
+| 1103 | `NightMatter/ElectronWave` | `a7298a0eb3` | the electron's own wave at 197 solves Dirac's operator at rest with a step that is half a root of Frobenius at 2 on its curve; on every network a wave at rest moves so |
