@@ -25142,6 +25142,27 @@ Tom: "what does this tell us about alpha and alpha is similar squred probability
 
 **Triviality.** The mean is Bloch and Nordsieck's (1937) and is in the books. New in the tree is that the count is made from Maxwell's equation with the derived `α`.
 
+## 1121. Half a fibre: the lattice of the surface of nine points is the star's and the walls' after a shift by half the canonical class, 2027-01-02
+
+Tom: "KEEP THINKING", then "Write it". `Vendor/Whole/Jan02/HalfFibre/HalfFibre.lean`, `RH.HalfFibre`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** `I_{1,9}` with `F`, `O` and the frame (`SurfaceMap`), its parity at `n = 1` (`nucleus_odd`, `gompf_one`), the even lattice as Hodge model, star and walls (`e10_hodge`, `wall_latB`). `E8Hodge` and the Hodge record called the even one the lattice of the surface. Not found, searched as half fibre, half canonical, theta characteristic, by `I19` and by the 240 sections: a statement between the two.
+
+**Used by name.** `fibre_section`, `frameB`, `Mbinv`, `latB_apply`, `e10_hodge`, `wall_latB`, `e8_form_pos`, `e8_even_vendored`, `e8_roots_card_vendored`.
+
+**What is proved.** With `evenF D E = D · E + (D · F)(E · F)`:
+- **`half_fibre`**: it is the surface's form on `D + ½(D · F)F`; `no_half_fibre`: `F = −K` is not twice a class.
+- `evenF_even`, **`not_same_lattice`**: it is even, the surface's is odd, and no map onto the classes carries one to the other.
+- **`evenF_latB`**, **`star_class`**, **`walls_class`**: the classes with it are the Hodge model, the star and the walls, one to one and onto (`cls_coord`, `cls_injective`).
+- **`section_iff_null`**, **`sections_equiv`**, **`sections_meet`**, `sections_meet_nonneg`, **`sections_off_O`**: sections are null vectors, the points of `E₈`; two meet `½|v − w|² − 1` times, never a negative number; 240 do not meet `O`.
+- `rr_centred`: `D² − D · K = (D − ½K)²`.
+
+**What it teaches.** The walls see the surface from half a fibre away. What has square `−1` on the surface is light there.
+
+**Not here.** That each section class is a curve: it needs Riemann–Roch and irreducible fibres. The surface itself. That `½K` is for a surface what the critical line is for `ζ` is a resemblance (`chiW_smul` has no linear term either), not a theorem.
+
+**Triviality.** The sections are Shioda's Mordell–Weil lattice, and the arithmetic is Conway's and Sloane's. New in the tree is the join.
+
 ## 1122. A body with a symmetry is the belt doubled over its own turns: the triangle's 6, the racket's 8, the 24 Hurwitz units and the 120 icosians are four values of one theorem, 2027-01-02
 
 Tom, 2027-01-02: "does this lock on to anything the symetry stuff dirac", "Write the join". It joins the belt (join 1112) to `RH.LightVortex.triangle_six`, the half-turns `RH.HalfTurns.crossM`, `sheetM`, `dualM` and `RH.SpinningTop.Qubit.halfTurn`, `hurwitz_from_racket`, and `GoldenIcosian.Uset`. `Vendor/Whole/Jan02/DiracBelt/{Body, Bodies}.lean`, `RH.DiracBelt`, standard axioms, built.

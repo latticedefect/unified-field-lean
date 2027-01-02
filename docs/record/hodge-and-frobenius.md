@@ -182,7 +182,8 @@ theorems (`RH.TieOutFill.Connections.Wire.widen_core_iff_weilHodgeIndex`,
 `RH.TieOutFill.HodgeRealisation.rh_iff_nonempty_hodgeRealisation`; each carries the name of the equivalence it was
 read from). From that property alone, for any form and with no geometry, Castelnuovo and Severi's inequality and
 Weil's bound `(N − q − 1)² ≤ 4g²q` for a curve follow (`castelnuovo_severi`, `weil_bound`). The solved case is the
-lattice `U ⊕ E8(−1)` of a rational elliptic surface: it has the Hodge property, its signature is `(1, 9)`, and its
+lattice `U ⊕ E8(−1)`, which is that of a rational elliptic surface moved by half a fibre (the surface's own is odd,
+`I_{1,9}`: `RH.HalfFibre.star_class`, `not_same_lattice`): it has the Hodge property, its signature is `(1, 9)`, and its
 lattice of sections is `E8` with the height as its form (`lattice_hodgeHyp`, `lattice_signature_1_9`, `shioda_e8`).
 That is the lattice of the step at rank 8, and every neighbour step keeps the form (`latB_nbrIso`). The Hecke operator
 on the windows multiplies the photon by `p + 1`, and the photon of a level carries `ζ(s) ζ(s − 1)(1 − q^{1−s})`

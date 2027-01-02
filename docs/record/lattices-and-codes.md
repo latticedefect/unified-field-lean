@@ -35,6 +35,7 @@ Drawn on the site: [The shtuka over ℚ](https://latticedefect.github.io/unified
 - [The projection is the relative difference of the dimensions](#the-projection-is-the-relative-difference-of-the-dimensions)
 - [The seed: ten glued triangles, shell 55 and spin 11/2](#the-seed-ten-glued-triangles-shell-55-and-spin-112)
 - [Theta series on Γ₀(N): Schoeneberg's theorem, and eleven weight-3 forms at 167](#theta-series-on-γn-schoenebergs-theorem-and-eleven-weight-3-forms-at-167)
+- [Half a fibre: the surface of nine points and the star (2 January, join 1121)](#half-a-fibre-the-surface-of-nine-points-and-the-star-2-january-join-1121)
 - [Objects the tree had written twice](#objects-the-tree-had-written-twice)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
@@ -659,6 +660,18 @@ the Poisson summation and `S`-law of `WittSixteen/RankEight/SPn`, the isotropic 
 ## No theta series of rank 24 is an eigenform of `T₂` (1 January, join 894)
 
 An even unimodular lattice of rank 24 never has `r(2) = (1 + 2¹¹) r(1)`, `r(n)` the number of its vectors of norm `2n` (`RH.ThetaNotEigen.not_eigen_rank24`). Lean: [ThetaNotEigen](../../Vendor/Whole/Jan01/ThetaNotEigen/).
+
+## Half a fibre: the surface of nine points and the star (2 January, join 1121)
+
+The plane blown up at nine points has the odd lattice `I_{1,9}`; the `(2, 3, 7)` star, the Hodge model and the M-theory
+walls have the even one, `U ⊕ E₈` up to sign. No map carries one to the other (`RH.HalfFibre.not_same_lattice`). They
+differ by half a fibre: the even form is `D · E + (D · F)(E · F)`, the surface's form on `D + ½(D · F)F`
+(`half_fibre`), and with it the classes of the surface are the star and the walls (`star_class`, `walls_class`). As
+`F = −K` this is half the canonical class, which the surface does not have (`no_half_fibre`).
+
+A section has square `−1` on the surface and is a null vector of the star (`section_iff_null`). The sections are the
+points of `E₈` (`sections_equiv`), two meet `½|v − w|² − 1` times (`sections_meet`), and 240 do not meet the first
+(`sections_off_O`). Here a section is a class with `P² = −1`, `P · F = 1`; that each is a curve is not in the tree.
 
 ## Objects the tree had written twice
 
