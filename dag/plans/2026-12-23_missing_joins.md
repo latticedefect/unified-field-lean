@@ -24898,3 +24898,11 @@ The overnight run, second round; §4.3.3c, items 67 and 129 of the chapter 4 lis
 **Correction of §4.3.3c, two parts** (the second raised by the session that started this run; the chapter's text is not edited). (1) The icosahedron's values are `3φ²` and `7φ²`, not `7 + 8φ` and `11 + 16φ`, which belong to `t = φ²` (`chapter_numbers`). (2) `4 < 3φ² < 4φ² < 7φ²` (`icosahedron_place`): six vertices between the shells and six beyond, so "beyond Shell 2" in the table and "sends all 12 into one sector" do not stand on that side. At the cuboctahedron's radius all twelve are between, at its edge six just inside the inner shell and six between (`icosahedron_same_radius`, `icosahedron_same_edge`).
 
 **What it teaches.** The fold has one preferred axis in space, that of the layers, and the sign pattern of the chapter is the height. **Not said:** that the axis is time, or that this matrix is the fold of `RH.ThesisCh4.FoldShells`.
+
+## 1091. The clock on the horizon is its speed, squared, 2027-01-02
+
+The overnight run, second round; it joins `KerrLandmarks` (1040) and `HorizonLatitudes` (1067). `Vendor/Whole/Jan02/NightSpace/HorizonClock.lean`, `RH.NightSpace.HorizonClock`, standard axioms, built.
+
+**`clock_is_speed`**: where `r² − 2Mr + a² = 0`, the metric's entry `g_tt` is the square of the speed with which the horizon turns, all read from the same metric. **`touch_iff`**: so the surface where nothing can stand still touches the horizon exactly at the poles, where the horizon does not move. **`fastest_clock`**: on the fastest hole the entry is at most 1, and 1 only on the equator, where at `r = M` a circle of light and a marginal orbit lie too (`equator_meeting`). `root_clock`, `roots_at_touch`: at the latitudes of the roots of `E₈`, 32 are at the touch and 6 on the equator; that roots lie on a horizon is a picture.
+
+**What it teaches.** The speed of the horizon and the depth of the region where nothing stands still are one fact. Near it: `RH.QueensKerr.statF`, `ergo_touch`, `matter_ergosurfaces_meet_iff`, none with a speed.
