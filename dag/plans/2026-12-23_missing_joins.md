@@ -24758,3 +24758,11 @@ The overnight run; chapter 10, §10.1.1b, and nugget 19. `Vendor/Whole/Jan02/Nig
 Gauss's integral was in the tree (`RH.TwistedTorus.gauss_form`). On a network with masses in balance and `|z|` small the energy `m(1 − zB)` is positive (`energy_positive`). **`boson_times_fermion`**: the square of the sum over all real fields, times the masses, times the fermion's sum of join 1066, is `(2π)^k`, whatever the hopping. **`boson_walks`**: so the boson's sum is `∏_d (1 − z^d)^(−primes of length d)`; **`network_bosons`**: at 167 for `|z| < ⅓`.
 
 **What it teaches.** A boson may use a prime walk any number of times, a fermion at most once, and the product of the two knows neither the hopping nor the network, only the number of places and the masses.
+
+## 1075. Light is above every other wave at every step, 2027-01-02
+
+The overnight run; chapter 9, §9.5.10b. `Vendor/Whole/Jan02/NightLight/EveryStep.lean`, `RH.NightLight.EveryStep`, standard axioms, built.
+
+The port had `7² > 36`, `28² > 432` at some composite steps. **`bound_below_light`**: `d(n)√n < σ₁(n)` for every `n > 1`. **`light_above`**: so on any Brandt tower (`RH.BrandtTower`, in which Ramanujan's bound at the primes is a field; `tower167` is one) every wave at right angles to light has at the step `n` a value strictly below light's `σ₁(n)`. **`light_alone`**: for `n` prime to the level a wave with light's value at one step is light.
+
+**What it teaches.** Divisors come in pairs `d`, `n/d`: light adds the two, a wave has at most twice their geometric mean.
