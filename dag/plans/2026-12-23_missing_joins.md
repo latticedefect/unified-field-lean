@@ -24830,3 +24830,11 @@ The overnight run, second round; chapters 6 and 10. `Vendor/Whole/Jan02/NightLig
 **Proved.** With `π_d` the number of prime walks of length `d` and `β > 3`: **`steps_over_primes`**: `steps β = ∑_d d π_d/(β^d − 1)`; **`gas_over_primes`**: the walkers' sum is `∏_d (1 − β^(−d))^(−π_d)`; **`action_over_primes`**, **`full_over_primes`**: the two equations written so; `one_root`: one root above 3. `walks_over_primes` is the identity for every network of whole numbers.
 
 **What it teaches.** Each prime walk of length `d` holds quanta of the energy `d log β`, and how often a walk is repeated is Bose's law. **What it is not:** anything new on the value; it is the same exact term in another order.
+
+## 1083. The class number formula of a network, 2027-01-02
+
+The overnight run, second round; §5.5.5. `Vendor/Whole/Jan02/NightLight/TreePole.lean`, `RH.NightLight.TreePole`, standard axioms, built.
+
+It joins three pieces of the night: the prime walks (1054), the trees as the first coefficient at the centre (1079) and the bosons (1074). For a network of `k` places with `N` ways out of each and at least one spanning tree: **`primes_count_trees`**: as `z` comes up to `1/N`, `(1 − Nz) ∏_d (1 − z^d)^(−π_d)` goes to `N^(k−1)` over the number of rooted spanning trees. **`pole_167`**: at 167 that is `3¹⁴/90387`. **`bosons_at_light`**: the bosons' sum diverges there by light alone, with the same number in its strength. `det_factor`, `tree_pole` are the algebra.
+
+**What it teaches.** The prime walks know how many trees the network has: a product over primes, a pole at light, and a count in the coefficient, as for a number field (joins 1077, 1078), which stands beside it. Nothing joins the two in Lean.
