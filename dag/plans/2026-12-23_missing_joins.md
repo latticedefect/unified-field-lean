@@ -24580,3 +24580,11 @@ The overnight run; completes join 1042. `Vendor/Whole/Jan02/NightLight/PrimeWalk
 **`closed_walks`**: the walks that come back after `n` steps number `tr Mⁿ`. **`weight_counts`**: those of exact length `d` number `d` times the primes of length `d`: a prime walk can start at each of its `d` places. **`prime_product`**: so for a matrix of non-negative whole numbers and `‖z‖‖B‖ < 1`, `det(1 − zB) = ∏_d (1 − z^d)^{#primes of length d}`; **`network_primes`**: at 167 for `‖z‖ < ⅓`, with no hypothesis.
 
 **Noted:** the count is proved a second time in the tree, beside `RH.ThesisCh5.BowenLanford.orbitWeight_eq_orbits_of`, because that file's cone is too large to build on here; the docstring says so.
+
+## 1055. The network with something inside: the squares add, 2027-01-02
+
+The overnight run; chapter 5, item 266. `Vendor/Whole/Jan02/NightLight/ProductTriple.lean`, `RH.NightLight.ProductTriple`, standard axioms, built.
+
+**`product_sq`**: for the network's Dirac operator `D` with its grading `γ` and any `F` inside, `(D ⊗ 1 + γ ⊗ F)² = D² ⊗ 1 + 1 ⊗ F²`. **`network_mass`**: a wave with the value `λ` on the network and `t` inside has the energy squared `(q − λ) + t`; **`light_inside`**: the wave that is the same everywhere has `t` alone.
+
+**What it teaches.** What a wave has from its place in the network and what it has from inside add as squares, and the network gives light nothing. **Not chosen here:** the finite space of Connes, Chamseddine and Marcolli, nor any Standard Model.

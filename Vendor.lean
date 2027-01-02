@@ -17811,3 +17811,4 @@ import Vendor.Whole.Jan02.NightMatter.TimeDirections
 import Vendor.Whole.Jan02.NightMatter.GoldenNorms
 import Vendor.Whole.Jan02.NightMatter.GoldenTurn
 import Vendor.Whole.Jan02.NightLight.PrimeWalkCount
+import Vendor.Whole.Jan02.NightLight.ProductTriple
