@@ -25062,3 +25062,23 @@ Tom, 2027-01-02: "is this just the dirac belt trick everywehren", "Write the bel
 **What it teaches.** The mass of the Möbius loop, the price of a twisted ring and the sign of the braid are one thing, a turn that cannot be undone. Colour is not of this kind: no turn of space gives a third.
 
 **Not here.** Strings that move freely, each on its own. That the electron is tied to its twelve neighbours, which the chain (§3.0.7) says. That its loop holds one turn: put in.
+
+## 1113. Interference on the four rungs: integers, Gaussian integers, quaternions, octavians; and five energies that are one interference, 2027-01-02
+
+Tom, 2027-01-02: "chase all the possible ways we really are just seeing wave interferences for the physics please and stitch everything together", "integers, gaussian integers, quaternions, octavians seems to be the pattern here". `Vendor/Whole/Jan02/FourRungs/` (`OnlyFour`, `Law`, `Steps`, `Heat`, `Units`, `One`), `RH.FourRungs`, standard axioms, no `sorry`, built.
+
+**What was there.** The law of two ways and the fringes (join 835), interference in the primes' densities and Hecke values (873), the pair's waves (870), the ladder of the four rungs with its units `2, 4, 24, 240` (`RH.LadderSeam`), and, apart from all of these, the hopping energy, Wilson's action, the network's energy, the points of a curve, the round of 429 cells, Hawking's radiation of both kinds. No theorem put the ladder and interference together.
+
+**Proved**, no hypothesis.
+
+- **The rungs.** `only_four`: where ways add, steps multiply and the chances follow, `‖xy‖ = ‖x‖‖y‖`, the dimension is 1, 2, 4 or 8 (Hurwitz's theorem; not assumed: that the product commutes, associates, or that the dimension is finite). `steps_iff`: and in those it can be done. `fringes_count_dimension`: the squares of the third terms of the `u` units of the rung `n` add up to `4u/n`.
+- **The law.** For any quadratic strength: `three_ways`, three ways interfere only in pairs; `visibility_le`; `ways_causal`, in whole numbers that bound is that the displacement `(N(x+y), N x, N y)` of the crystal of light is not faster than light, which was known for the endomorphisms of a curve (joins 1026, 1110). `two_lights`, `mass_is_fringes`, `fringes_at_rest`: the squared mass of two rays of light is all third term, and it is the squared wave number of their fringes less the square of their rate.
+- **Energy is what is left of staying against a step**, `‖1 − u‖²`: hopping on the close packing (`hop_is_left`), Wilson's action for every `SU(N)` (`wilson_is_left`), a wave on a network with Ramanujan's bound (`wave_is_left`), the points of a curve over `𝔽_p` (`points_are_left`), the mass of a round of `N` cells (`mass_is_left`, `light_cancels`). `gap_is_unequal`: on the network the step has the size `√q` and staying the size 1, so they never cancel, and `(√q − 1)²` is left.
+- **Heat.** `hole_bright_and_dark`: for every Kerr hole the spin-0 and the spin-½ quanta it gives off are read at the bright and the dark place of one pattern of returns; `heat_balance`: `(1 + 2n)(1 − 2f) = 1`; `hole_reads_prime`: where the energy over the temperature is `σ log p` they are the largest and the smallest value of the density of `p`. `same_is_bright`, `anti_is_dark`: the sign of the exchange is the place.
+- `pattern`: all of it as one statement, and a line of `RH.OneTheory.theory` (`four_rungs`).
+
+**What it teaches.** The third term of a quadratic form is the whole of it. With one sign it is bounded, and the bound is causality; with the Lorentz signs it is mass. The first three rungs are where the tree's energies are: the sign of an exchange, the phase of a hop or a round, the link of `SU(2)`. An energy can be zero where the step has the size of staying, and has a floor where it does not.
+
+**Triviality check.** Most lines are the square of a sum written out, with a theorem of the tree for the size of the step. `only_four` is classical (1898); no Lean proof of it was found in the tree or in Mathlib.
+
+**Not here.** A physics on the fourth rung: its units do not associate, so they are not links of a gauge field. A gap for the 4D lattice from this: one plaquette has no floor. One dynamics for the four rungs. That nature's steps multiply is put in.

@@ -67,6 +67,7 @@ import Vendor.Whole.Jan02.NightLight.PointsAndTrees
 import Vendor.Whole.Jan02.NightLight.FlipRate
 import Vendor.Whole.Jan02.NightQuantum.JoinedPair
 import Vendor.Whole.Jan02.NightQuantum.PlaceEnergy
+import Vendor.Whole.Jan02.FourRungs.One
 
 /-!
 # One theory: number theory, physics, and the theorems that make them one
@@ -267,6 +268,10 @@ structure Bridges : Prop where
   /-- The waves across a field that makes pairs, in a box, are counted by Riemann and Roch's theorem on the whole numbers: their sum is the
   size of the box times `e^{h⁰(−D)}`, `D` the Arakelov divisor whose degree is the logarithm of that size. -/
   pairs_by_riemann_roch : type_of% @RH.ShrinkingPair.HowOften.across_sum
+  /-- Interference on the four rungs, integers, Gaussian integers, quaternions and octavians: ways that add and steps that multiply exist
+  only there; the bound on fringes is causality; and the energy of a hop, Wilson's action, a wave on the network, the points of a curve
+  and the mass of a round are each what is left of staying against a step, `‖1 − u‖²`. -/
+  four_rungs : RH.FourRungs.Pattern
 
 /-- **What follows from accepted Lean not compiled here**, as implications from its named statements. -/
 structure Accepted : Prop where
@@ -376,7 +381,8 @@ theorem theory : Theory where
       light_misses_none := @RH.NightLight.FlipRate.light_misses_none
       zeros_never_warm := @RH.NightQuantum.JoinedPair.zeros_never_warm
       place_energy := @RH.NightQuantum.PlaceEnergy.only_constant_every_level
-      pairs_by_riemann_roch := @RH.ShrinkingPair.HowOften.across_sum }
+      pairs_by_riemann_roch := @RH.ShrinkingPair.HowOften.across_sum
+      four_rungs := RH.FourRungs.pattern }
   accepted :=
     { wave_wilson := @RH.GLnGalois.wilson_of_wave
       wave_ramanujan := @RH.GLnWaves.ramanujan_of_gln
