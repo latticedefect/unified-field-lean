@@ -24766,3 +24766,13 @@ The overnight run; chapter 9, §9.5.10b. `Vendor/Whole/Jan02/NightLight/EverySte
 The port had `7² > 36`, `28² > 432` at some composite steps. **`bound_below_light`**: `d(n)√n < σ₁(n)` for every `n > 1`. **`light_above`**: so on any Brandt tower (`RH.BrandtTower`, in which Ramanujan's bound at the primes is a field; `tower167` is one) every wave at right angles to light has at the step `n` a value strictly below light's `σ₁(n)`. **`light_alone`**: for `n` prime to the level a wave with light's value at one step is light.
 
 **What it teaches.** Divisors come in pairs `d`, `n/d`: light adds the two, a wave has at most twice their geometric mean.
+
+## 1076. The square comes from the adding, 2027-01-02
+
+The overnight run; chapter 11, item 31, and the "uniqueness of `|ψ|²`" that the derivation chain's list had as missing. `Vendor/Whole/Jan02/NightQuantum/BornForced.lean`, `RH.NightQuantum.BornForced`, standard axioms, built.
+
+**What was there.** That a linear rule is `Tr(ρE)` and gives `|⟨m|ψ⟩|²` (`RH.ThesisCh11.Bounds.trace_form`, `born_quadratic`, `born_pure`), with the linearity assumed.
+
+**Proved.** Give each effect `0 ≤ E ≤ 1` a number that is not negative, with 1 for the whole, such that the numbers of two effects that fit together add. **`born_forced`**: then there is exactly one state `ρ` with `f(E) = Tr(ρE)`. **`born_square`**: if it is certain of `ψ`, the chance of `m` is `|⟨m|ψ⟩|²`. **`near_rule`**: on a pair the chances near are those of the state seen near (join 1061).
+
+**What it teaches.** Nothing about waves or squares is put in: the square comes from the adding. Tom's "forced" is true from "the chances of exclusive outcomes add" and nothing less. **Whose it is:** Busch's theorem, not Gleason's: it asks the adding on all effects, and so it holds for one qubit too.

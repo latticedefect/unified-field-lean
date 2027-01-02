@@ -17832,3 +17832,4 @@ import Vendor.Whole.Jan02.NightSpace.OneShell
 import Vendor.Whole.Jan02.NightLight.CurveSpeed
 import Vendor.Whole.Jan02.NightLight.BosonWalks
 import Vendor.Whole.Jan02.NightLight.EveryStep
+import Vendor.Whole.Jan02.NightQuantum.BornForced
