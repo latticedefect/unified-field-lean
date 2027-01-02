@@ -70,6 +70,43 @@ modification in `ℤ¹`.
   the archimedean term) as instances of one statement, through the tree's `RH.PictureJoins.toFlat`. Statement to be fixed after
   reading Alpöge's `P/Framework` definitions whole; written here before any Lean.
 
+### 2, the statement (fixed 2027-01-02, after reading Alpöge's chain in `Ports/AlpogeZeros/AlpogeZeros/P`)
+
+**Alpöge's chain, read.** His product formula `w626813` is a field of the model `v746865` (`P/M32461`): for a flag
+`S 0 ⊂ … ⊂ S n = ⊤` built from the columns of an integer matrix `v`, `Σ_ℓ log ℓ · Σ_i rel_ℓ(S(i + 1), S i ⊔ v_i) ≤ w082968`,
+where `w082968 v w = Σ w·log|v| + Σ negMulLog w` over a coupling `w` of the degrees (`P/M64137`). It is proved for the model
+built from `Z : v359527` (`v359527.w909562`, `P/M52081`), and the models are built in a line:
+
+`w873584` (a flat price, monotone along `w451035`) → `w039973` (`w303269.w549186`, `P/M59042`) → `v827334` (`v452872`,
+`P/M27339`, an ultraproduct) → `w915910` → `w722610` → `v359527` (`w912216`) → `v746865` (`w606551`, with `w626813`).
+
+Alpöge supplies the first link from his tensor-network bound (`w026558.w481863`, `P/M84683`, by contradiction).
+
+**The statement as first fixed (still open; item 2 was closed by the route below).** For every OpenAI cold price `H : ColdPrice ℚ`, the flat
+price `RH.PictureJoins.toFlat H` satisfies Alpöge's `w078039`, that is `v974137 w724855.v233276`:
+for integral nonzero `S`, `T` with `w451035 v233276 S T`,
+`(toFlat H).val (S at y) ≤ (toFlat H).val (T at y)`.
+
+Here `w451035 S T` says that for every `η > 0` and all large `n` there are at most `e^{ηn}` restrictions `A_j` of `T^{⊗n}`,
+scales `2^{−h_j}` and an **integer** tensor `Z` with `|θ S^{⊗n} − Σ_j A_j T^{⊗n} / 2^{h_j} − Z| ≤ e^{−Cn}` (`w186463`).
+With that, Alpöge's chain runs from OpenAI's price in place of his tensor-network bound, and `w626813` holds for the model
+it builds. OpenAI's product formula (`ColdPrice.ProductFormulaAt`, `exists_pf`) is what has to absorb the integer tensor
+`Z`: the price drop a nonzero integer forces at the primes is bounded by its archimedean size.
+
+**What the Lean needs**, beyond the tree: the price of a tensor power (`toFlat`'s `mul`, in `PriceMap`), monotonicity
+under restrictions (`mono_kernel`), the sum bound "maximum plus `log J`" (`Price.val_add_le`), and a new step:
+a cold price does not drop under an `e^{−Cn}`-perturbation by an integer tensor, from `ProductFormulaAt`.
+
+### 2, done (2027-01-02, join 1015), by another route than the one fixed above
+
+The monotonicity of `toFlat H` along `w451035` was not needed. Both proofs rest on one obstruction for one array: Alpöge's
+`w026558` (every one of his 56 targets reaches it) and OpenAI's `NoCrossing` (`Transcendence/Tensor/Diagonal/PatchCrossing`).
+A failure of the first is an instance of OpenAI's `CrossingRule` (`RH.ZerosBalance.Prices.crossingRule_of_not`), so OpenAI's
+proof gives Alpöge's bound (`w026558_openai`), and Alpöge's chain from it gives his model with `w626813`
+(`alpoge_model_of_openai`). `openai_feeds_alpoge` puts it with OpenAI's `ColdPrice.exists_pf`. Still open: that `toFlat H`
+itself is one of Alpöge's monotone points (`w078039`), i.e. that the model can be built from OpenAI's price rather than from
+the common bound.
+
 ## Status
 
-- [x] 4a (`LeftOrder.lean`, join 995)  - [x] 4b (`Instances.lean`, join 995)  - [x] 3a (`Inert.lean`, join 1000; every `p = 4m + 3 ≥ 7`)  - [x] 3b (`Network.lean`, join 1005; `down > 1`, the exact `ℓ²` open)  - [x] 1 (`Closing.lean`, join 1008)  - [ ] 2
+- [x] 4a (`LeftOrder.lean`, join 995)  - [x] 4b (`Instances.lean`, join 995)  - [x] 3a (`Inert.lean`, join 1000; every `p = 4m + 3 ≥ 7`)  - [x] 3b (`Network.lean`, join 1005; `down > 1`, the exact `ℓ²` open)  - [x] 1 (`Closing.lean`, join 1008)  - [x] 2 (`Prices.lean`, join 1015, through the crossing bound)

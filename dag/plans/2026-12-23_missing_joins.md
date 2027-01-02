@@ -24070,3 +24070,17 @@ Tom: "and conection tot he jitterbug", "Write the join". `Vendor/Whole/Jan02/Res
 **What it teaches.** The count of the equation for `α` is made at the one stage of the jitterbug that the tree's theorems on the Grassmannian pick out.
 
 **Not here.** Why the count is made at rest: it uses the cube's 48 moves, which are symmetries of no other stage. The jitterbug gives no strength: its phase on `Gr(3, 6)` is light's U(1), with an angle and no value of `α`.
+
+## 1015. OpenAI's crossing bound is Alpöge's engine: one obstruction under both product formulas, 2027-01-02
+
+Tom, 2 January: "Start it" (item 2 of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/Prices.lean` (namespace `RH.ZerosBalance.Prices`), 10 statements added to `Axioms.lean` (151 in all), standard axioms, no `sorry`, built (14 s; both port cones up to date, 10,626 jobs).
+
+**Used by name.** OpenAI: `Transcendence.Tensor.Diagonal.CrossingRule`, `NoCrossing`, and the public steps of its proof in `ExtendedRiemannHypothesis/Price/TensorHeight` (`NoCrossing.assemblyStep`, `HasPanelCert.assemblyStep`, `PatchImpliesCompression.assemblyStep`, `CompressionImpliesPhaseA.assemblyStep`, …); `ColdPrice.exists_pf`. Alpöge (`Ports/AlpogeZeros`): `w747749` (the crossing), `w737099` (a four-cycle term), `w746401`, `w026558` (`P/M32970`); `w026558.w549186`, `v174784.v452872`, `v827334.w879574`, `w915910.w347637`, `w915910.w457598`, `w722610.w912216`, `v359527.w793857` (the chain of `w883580.w211205`, `P/M44547`).
+
+**Proved.** `abs_v_le`: one of Alpöge's terms is at most `2^{2N}/2^h`. `toTerm`, `toTerm_eq`: Alpöge's sign tables, bonds `p`, `N − p`, scale `2^{−h}`, are OpenAI's terms, `u + v ≤ w`, exponent `KN − h`; `term_err`, `toTerm_small`: past `T = (K + A + 4) N` a term is dropped at cost `2^{K + 2N}/2^T`, and the heights are at most `(2A + 5) N`. **`crossingRule_of_not`**: a failure of `w026558` (at `θ = 2^{−(A+1)N}`, error `2^{−2(A+1)N}`) multiplied by `2^{(A+1)N}` is OpenAI's crossing rule at precision `A`, with modulus `2^{AN}` (`z = 2^N Z`) and `≤ 2^{⌊N/D⌋}` terms. `noCrossing'`: OpenAI's proof of `NoCrossing`, assembled from its public steps. **`w026558_openai`**: Alpöge's bound, by OpenAI's proof. **`alpoge_model_of_openai`**: Alpöge's model `v746865` with `w230002`, built from `w026558_openai` in place of his `w423685`; `w626813`, his product formula, is a field of it. **`openai_feeds_alpoge`**: with OpenAI's cold price and its product formula at every number field.
+
+**What it teaches.** The two proofs of the zeros are one proof at their base: the crossing of two wires on the diagonals of a square cannot be faked, modulo the integers, by few networks on the sides. Each builds its own product formula on that: OpenAI on a cold price, Alpöge on an ultraproduct lattice. Here OpenAI's obstruction runs Alpöge's whole chain.
+
+**Triviality.** The translation is bookkeeping on exponents and the error budget; the content is OpenAI's `NoCrossing` and Alpöge's chain. New is that the engine is one theorem, proved once.
+
+**Not here.** That `toFlat H` is itself one of Alpöge's monotone points (`w078039`): the model built from OpenAI's price, not only from the common bound.

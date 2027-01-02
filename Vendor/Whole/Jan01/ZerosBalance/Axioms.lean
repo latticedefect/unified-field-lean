@@ -13,6 +13,7 @@ import Vendor.Whole.Jan01.ZerosBalance.Instances
 import Vendor.Whole.Jan01.ZerosBalance.Inert
 import Vendor.Whole.Jan01.ZerosBalance.Network
 import Vendor.Whole.Jan01.ZerosBalance.Closing
+import Vendor.Whole.Jan01.ZerosBalance.Prices
 
 #print axioms RH.ZerosBalance.arch_eq
 #print axioms RH.ZerosBalance.deg_line
@@ -155,3 +156,13 @@ import Vendor.Whole.Jan01.ZerosBalance.Closing
 #print axioms RH.ZerosBalance.Closing.freyZ_degChange
 #print axioms RH.ZerosBalance.Closing.legHeight_flag
 #print axioms RH.ZerosBalance.Closing.closing_steps
+#print axioms RH.ZerosBalance.Prices.noCrossing'
+#print axioms RH.ZerosBalance.Prices.abs_v_le
+#print axioms RH.ZerosBalance.Prices.toTerm_eq
+#print axioms RH.ZerosBalance.Prices.term_err
+#print axioms RH.ZerosBalance.Prices.toTerm_small
+#print axioms RH.ZerosBalance.Prices.crossingRule_of_not
+#print axioms RH.ZerosBalance.Prices.w026558_of_noCrossing
+#print axioms RH.ZerosBalance.Prices.w026558_openai
+#print axioms RH.ZerosBalance.Prices.alpoge_model_of_openai
+#print axioms RH.ZerosBalance.Prices.openai_feeds_alpoge

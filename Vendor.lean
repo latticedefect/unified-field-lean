@@ -17698,6 +17698,7 @@ import Vendor.Whole.Jan01.ZerosBalance.Instances
 import Vendor.Whole.Jan01.ZerosBalance.Inert
 import Vendor.Whole.Jan01.ZerosBalance.Network
 import Vendor.Whole.Jan01.ZerosBalance.Closing
+import Vendor.Whole.Jan01.ZerosBalance.Prices
 import Vendor.Whole.Jan01.ZerosBalance.Axioms
 import Vendor.Whole.Jan01.PrimeSpeeds.Factor
 import Vendor.Whole.Jan01.PrimeSpeeds.Speeds
