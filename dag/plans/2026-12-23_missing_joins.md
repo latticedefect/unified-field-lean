@@ -24650,3 +24650,11 @@ The overnight run; item A 5 of the derivation chain's list. `Vendor/Whole/Jan02/
 **Proved.** With the momentum of the twelve neighbours (the symmetric choice, put in), **`crystal_commutator`**: `[xᵢ, pⱼ]f(x) = (iħ/8) Σ_v vᵢvⱼ f(x + av)` for every `f`. As `Σ_v vᵢvⱼ = 8δᵢⱼ` (`moment`, from `RH.SchrodingerJoin.twelve`) it is exactly `iħδᵢⱼ` where the wave is the same at a place and its twelve neighbours. **`heisenberg_iff_light`**: among plane waves it is exact for the wave that is the same everywhere and for no other. `slope_has_heisenberg`: it is exact on a linear function too, so the word "plane" is needed. **`no_finite_heisenberg`**: on finitely many states `XP − PX = c` only for `c = 0`.
 
 **What it teaches.** The crystal gives `iħ` times a mean of the wave over its twelve neighbours. **Corrects** the chain's T.9c.7 ("on the lattice `[x̂, p̂] = iħ`, exact").
+
+## 1063. The quaternion on the zeros of `ζ` is there because nothing sits at the centre, 2027-01-02
+
+The overnight run; join 1039 at `ζ`. `Vendor/Whole/Jan02/NightQuantum/ZetaMirror.lean`, `RH.NightQuantum.ZetaMirror`, standard axioms, built.
+
+**`xi_mirrored`**: `ξ` has its functional equation with the sign `1` and its zeros on the line (the tree's Riemann hypothesis). **`zeta_both`**: so on the zeros with multiplicity there is a mirror of square `1` and one of square `−1` that keep the flow, since `ξ(½) ≠ 0`. **`quat_is_mirror`**: the tree's `RH.MeetIntegers.Quaternion.quat` is such a mirror, on its own space with one coordinate for each zero; the two spaces are not identified.
+
+**What it teaches.** The quaternion on the zeros exists because the centre is empty. It keeps the flow and turns its generator round.
