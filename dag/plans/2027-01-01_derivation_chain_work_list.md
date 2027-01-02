@@ -67,7 +67,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 **F. Zeta, the lattice sum, scattering (Ch. 17).**
 23. `Z_Λ = 6ζ·L(χ₋₃)` has no zero with `Re s > ½`: join `RH.EisensteinTorus.hasSum_lattice` / `Leta0` with `RH.riemann_hypothesis` and
     `RH.generalized_riemann_hypothesis` at `χ₋₃`. Replaces the chain's false "L(s, χ₋₃) ≠ 0 in the strip".
-24. SSH at `σ = ½`: `h = cos(k/2)e^{−ik/2}`, `(φ/2)e^{−iπ/5}` at `k = 2π/5`, with a zero exactly when `σ = ½` (at `k = π`); joins
+24. **[done 2027-01-02: `RH.NightLight.HalfPoint.massless_iff`, `golden_loop`, `mirror_spectrum`, join 1044]** SSH at `σ = ½`: `h = cos(k/2)e^{−ik/2}`, `(φ/2)e^{−iπ/5}` at `k = 2π/5`, with a zero exactly when `σ = ½` (at `k = π`); joins
     `RH.OpenEnd.Winding.ssh_winding` with `Shells.gold_two_cos`. The chiral-symmetry spectrum lemma `{H, Γ} = 0 ⇒ spectrum symmetric`.
 25. The impedance `(1 + S)/(1 − S)` is imaginary where `|S| = 1`, applied to the real scattering matrix of `RH.OpenEnd.ArithmeticEcho.echo_mirror` (the
     chain's `ξ(1−s)/ξ(s)` is identically 1).

@@ -24484,3 +24484,11 @@ The overnight run; items B 7 and B 8 of the derivation chain's list. `Vendor/Who
 **What it teaches.** Light's laws without sources say that a boundary has no boundary, and the cost that Wilson chose is the field's energy because an angle is `a²F` and a cosine begins with a square.
 
 **Limits.** At one place, for a given smooth potential: not a limit of the whole sum or of a quantum theory. Beside `RH.ThesisDirac.triangles_are_maxwell` and `RH.OneLagrangian`, whose limit file has too large a cone to import; the formulas are the same.
+
+## 1044. The chain of two hops loses its mass exactly at one half, 2027-01-02
+
+The overnight run; item F 24 of the derivation chain's list. `Vendor/Whole/Jan02/NightLight/HalfPoint.lean`, `RH.NightLight.HalfPoint`, standard axioms, built.
+
+`RH.OpenEnd.ssh_winding` and `bulk_edge` tell the two phases of the chain with hops `σ` and `1 − σ` apart and leave out the point between. **`energy_momentum`**, **`chain_is_dirac`**: its energy squared is `(1 − 2σ)² + 4σ(1 − σ)cos²(k/2)`, a mass squared and a momentum squared. **`massless_iff`**: it has a wave without energy exactly when `σ = ½`. `half_loop`, **`golden_loop`**: there the loop is `cos(k/2)e^(−ik/2)`, and at `k = 2π/5` it is `(φ/2)e^(−iπ/5)`. **`mirror_spectrum`**: what changes sign under an invertible `Γ` has a spectrum symmetric about zero.
+
+**What it teaches.** The chain's mass is the difference of its two hops, and the one massless chain parts the two phases. **Not said:** anything on the zeros of `ζ`; the chain's text identifies this `σ` with theirs, and nothing joins them.
