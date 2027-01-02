@@ -24978,3 +24978,11 @@ The overnight run, second round; §4.6.3, item 95 of the chapter 4 list. `Vendor
 **Proved**, for every wave with a finite sum of squares: **`held_is_round`**: above `2√q` a held wave falls by one factor with each step from the defect; **`whole_tree`**, `same_as_radial`: there is one exactly for `V > (q − 1)/√q = 2 sinh η`; **`energy`**, `one_level`: at the one level of `bound_state_energy`; **`no_free_wave`**: without a defect none above `2√q`; `line`: for `q = 1` the weakest defect holds. The proof pairs the wave with the tree's exact answer to a push, `YangMills.GoldenTree.greens_function`.
 
 **What it teaches.** On a tree a defect sees only distance. **Not treated:** levels at or below `2√q`, and below `−2√q`. The header of `TreeTrapping.lean` still says "cited"; above `2√q` that is out of date. Classical: Kesten, Cartier.
+
+## 1100. In a flat layer the weakest defect holds a wave, 2027-01-02
+
+The overnight run, second round; §4.3.6 and §4.6.3, beside join 1081. `Vendor/Whole/Jan02/NightSpace/FlatLayer.lean`, `RH.NightSpace.FlatLayer`, standard axioms, built.
+
+Take the six contacts of a place that stay in its layer (`six_steps`, by `RH.ColourStack.height`). **`returns`**: of the `36ⁿ` walks of `2n` steps at least `36ⁿ/(108n)` come home; **`never_finite`**: so the sum that gives the least strength has no limit. **`flat_layer`**: in the layer every `V > 0` holds a wave above 6, at one level, and no `V ≤ 0` does. `weakest` says it for any crystal where that sum is not finite.
+
+**What it teaches.** With the six contacts that leave the layer added, a weak defect holds nothing (`CrystalDefect.defect`): they are what frees it. Classical for the walk (Pólya). One wave, one defect; 108 is not the best constant.
