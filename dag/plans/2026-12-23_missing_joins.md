@@ -25014,3 +25014,15 @@ The overnight run, its last piece. `Vendor/Whole/Jan02/NightMatter/ElectronWave.
 Join 1050 had the number, `(−1 + i)/2`, and a matrix; this puts it on the operator and the field. **`rest_is_frobenius`**: on every network a wave at rest solves `RH.ThesisDirac.oneWilson` with the step `t` in time exactly when `2t`, or `2/t`, solves `X² − λX + 2 = 0` for a value `λ` of the network. **`electron_wave`**: the electron's field at 197 (`RH.ThesisDirac.electron_at_rest`) solves it with a step that is half of a Frobenius root of its curve over the field of two elements, and that step is a zero of the network's determinant. `electron_steps`: both roots, halved, and their inverses are steps of a wave at rest there.
 
 **What it teaches.** The step in time of the electron at rest is read off its curve, from its five points over the field of two elements. **What it is not:** no mass is in it; the network's line and the curve are compared at 2 only, and that the electron is this line is put in.
+
+## 1104. The mirror of a curve's zeros knows whether its rank is even, 2027-01-02
+
+The overnight run; what had been stopped twice by the memory cap. `Vendor/Whole/Jan02/NightQuantum/RankMirror.lean`, `RH.NightQuantum.RankMirror`, standard axioms, built.
+
+For every elliptic curve `E` over `ℚ`, every completed `L`-function `Λ` of it with `Λ(2 − s) = w Λ(s)`, and the space of its zeros with their flow (join 1039), with no hypothesis: **`rest_is_rank`**: what the flow leaves at rest has the dimension of the rank of `E(ℚ)`, one state for each independent point of infinite order; **`sign_is_rank`**: `w = (−1)^rank`; **`curve_mirror`**: there is an antilinear mirror that keeps the flow, with `J² = −1`, exactly when the rank is even, and exactly when `w = 1`. `every_curve`: each curve has such a `Λ`.
+
+It rests on OpenAI's three theorems: the order of `L` at 1 is the rank (`OAI.NumberTheory.BSD.RADCOM.main`), every zero is on the line (`EllipticRank.arithmetic`), there is a completion (`LT.modularity`).
+
+**What it teaches.** The rational points of a curve are what stands still on the side of the zeros, and the quantum rule that a mirror with the sign needs its states in pairs is there the rule that the rank is even. Each half is classical (Kramers; the parity of the order); new is the one statement.
+
+**How it came to build.** The tree's wrapper `WeakBSDApplied` brings in 42,471 files, 14 GB of them by way of `RankJoins`, which the proof does not use; and an ordinary file also loads the private half of OpenAI's compiled modules, 10 GB. As a `module` on OpenAI's theorems it needs neither: 3,026 MB. The same would help other files that rest on a large port.

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # A mirror whose square is `−1` needs its states in pairs
@@ -17,7 +19,7 @@ Kramers' theorem, which is classical: on a complex space of finite dimension an 
 
 set_option autoImplicit false
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace RH.NightQuantum.Kramers
 

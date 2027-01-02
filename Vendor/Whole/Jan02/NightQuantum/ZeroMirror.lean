@@ -1,4 +1,6 @@
-import Vendor.Whole.Jan02.NightQuantum.Kramers
+module
+
+public import Vendor.Whole.Jan02.NightQuantum.Kramers
 
 /-!
 # The mirror on the zeros has the sign `−1` exactly when the zeros at the centre come in pairs
@@ -20,7 +22,7 @@ import Vendor.Whole.Jan02.NightQuantum.Kramers
 
 set_option autoImplicit false
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace RH.NightQuantum.ZeroMirror
 
