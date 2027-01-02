@@ -16,7 +16,7 @@ Tom, 2027-01-01: "the waves from the two bodies and the interference", "chase th
 
 **Triviality check.** The sums are one line once the circle is given; `pair_wave_vacuum` is the work (`Source.lean`).
 
-**Where the rest is.** That Einstein's equations make the bodies send this wave is `pair_quadrupole` and `formula_derived` in `Pair.lean`; here the quadrupole formula is put in. **Not here.** The energy the wave takes, and the orbit's shrinking.
+**Where the rest is.** That Einstein's equations make the bodies send this wave is `pair_quadrupole` and `formula_derived` in `Pair.lean`; here the quadrupole formula is put in. The energy the wave takes is `pair_loss` in `EnergyLoss.lean`, and the orbit's shrinking is in `Inspiral.lean`.
 -/
 
 set_option autoImplicit false

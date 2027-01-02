@@ -21226,7 +21226,7 @@ Tom: "weren't we figuring out the waves from the two bodies and the interferecne
 
 **Triviality.** The sums over the two bodies are a few lines; `dark` and `bright` are `two_ways` with the sizes put in. The work is `source_vacuum`. The physics is known (Einstein 1918; Peters and Mathews 1963).
 
-**Since done (join 895):** the equations with the bodies as source give this wave, factor `2` and all; here the quadrupole formula is put in. **Not here.** The energy the wave takes, so nothing on the orbit's shrinking or the time to the merger. The delay across the orbit.
+**Since done (join 895):** the equations with the bodies as source give this wave, factor `2` and all; here the quadrupole formula is put in. **Since done (join 926):** the energy the wave takes, and the time to the end of the orbit. **Not here.** The delay across the orbit.
 
 ## 871. The one statement holds at each volume at every coupling; what is open is one `q` for all volumes, 2027-01-01
 
@@ -22344,3 +22344,28 @@ Tom, 1 January: "keep mining", "you sure seems like we solved something". `Vendo
 
 **Named.** `RH.PowerFreeValues.AllDegrees`: OpenAI's `ComparatorChallenges/PowerFreeValues.lean` (their result 020), word for word: for irreducible `f ∈ ℤ[X]` of degree `k ≥ 4` with no local obstruction, the `n ≤ X` with `f(n)` `(k − 2)`-free number `cX + o(X)`, `c > 0`. **Proved from it.** `quartic_squarefree` (squarefree values of irreducible quartics at positive density); `infinite_of_density`, `powerFree_infinite`; and, in Formal Conjectures' words (`ErdosProblems/978.lean`, with their `Powerfree`), **`erdos_978_parts_ii`** (`f(n)` `(k − 2)`-power-free infinitely often for irreducible `f`, `k > 3` not a power of 2, no fixed `(k − 2)`-th power divisor) and **`erdos_978_parts_iii`** (`n⁴ + 2` squarefree infinitely often), through Gauss's lemma, `f(n) ≡ f(n mod q)` and Eisenstein at 2. Join 271 had 978 as needing abc for polynomial values. FC credits both parts to OpenAI's model (September 2026); new here is that the tree proves them.
 
+## 926. What the wave of two bodies carries off: the loss is what crosses the sky, `(32/5)(m₀m₁)²(m₀ + m₁)/r⁵` for Kepler's pair, and it is the energy by which the wave bends space, 2027-01-01
+
+Tom: "Energy loss". `Vendor/Whole/Jan01/PairWaves/{Sky, Antenna, EnergyLoss, WaveWeight, Inspiral, Listeners}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. It closes the energy left open in joins 870, 895 and 913.
+
+**Searched first.** Luminosity, radiated power, Peters, inspiral, chirp, Bondi, Isaacson, effective stress of a wave, radiation reaction: no energy loss of bodies to their wave. There were three pieces of it under other names: `RH.ExactRipple` (the ripples of an exact wave become light with their energy), `RH.WaysJoins.mean_ground` (Isaacson's number from Regge's equation at the second order) and `RH.GravityLaw.Identities.covDiv`.
+
+**Used by name.** `ret_wave`, `far_field`, `einstein_with_source`'s `sent`, `bodies_stress`, `stress_is_moment`, `pair_moment`, `pull_scaled`, `kepler_size` (joins 870, 895); `RH.ExactRipple.ricci_rosen`, `einstein_stream`; `RH.GravityLaw.Identities.covDiv_eq_mixedDiv`; `RH.WaysJoins.pair4`; `RH.ShrinkingPair.energy`; `RH.SeedShell.spot`.
+
+**Proved, no hypothesis.**
+- **`radiates`**: for every smooth source that is zero outside a bounded region and repeats, the work on its own retarded field over one period is `(4π)⁻¹` times the square of what arrives, over the whole sky. Exact.
+- **`stress_in_field`**: in every metric the covariant divergence of a symmetric stress is the plain one, with the change of the volume, less `½ T^ab ∂_j g_ab`.
+- **`given_sky`**, **`given_nonneg`**: so what a kept stress loses to its own field in a period is `(2π)⁻¹` times the square of the part across the direction and without trace (`lam`), over the sky; never less than 0. With the signs of the metric the sixteen components and the trace come down to that part by the conservation of the stress alone (`signal_lam`).
+- **`sky_lam`**: over the sky that is `(8π/5)(Σ M_ij² − ⅓(Σ M_ii)²)`: Einstein's `1/5`.
+- **`pair_loss`**, **`pair_loss_limit`**: for Kepler's pair, strings included, `(32/5)(m₀m₁)²(m₀ + m₁)/r⁵` in the mean over a turn, with the error `C Ω³/r` and one `C` for every `r ≥ 1`.
+- **`wave_weighs`**: a plane wave of any strength solves the vacuum equations exactly when its ground, without it, solves them with a stream of light of the energy `(32π)⁻¹ lam(∂h)`. At every instant. **`crossing_arrives`**: far away the pair's wave has that energy. **`lattice_weight`**: its mean is the number of `mean_ground`.
+- **`orbit_energy`**, **`shrink_iff`**, **`inspiral`**, `inspiral_ends`, `inspiral_solves`: an orbit that pays for the wave has `r⁴ = r₀⁴(1 − t/S)`, `S = 5r₀⁴/(256 m₀m₁(m₀ + m₁))`, and none outlasts `S`. **`chirp`**: `Ω' = (96/5)(m₀m₁/(m₀ + m₁)^(1/3)) Ω^(11/3)`. `slow_shrink`: a wide orbit loses a part of its size in one turn that tends to 0.
+- **`twelve_listen`**: the twelve corners of the icosahedron, over `ℤ[φ]` (`RH.SeedShell.spot`), have the mean of the sky for every stress. **`six_axes`**: the lattice's six axes have `5/4` and `5/6` of it for the two halves of the pair's turn.
+
+**What it teaches.** A wave of gravity has no stress of its own in Einstein's equations. The energy is in the exchange: the bodies lose it because the metric they stand in changes, and the ground of the wave has to bend as if light with that energy went by.
+
+**Put in.** That the orbit stays Kepler's circle and that its Newtonian energy pays for the mean loss. The first-order field is put in the law of the second order, which is the leading order of the loss.
+
+**Not here.** The shrinking of the orbit from the motion of the bodies in their own field. The next orders in the speed, orbits that are not circles, the angular momentum. The loss on the lattice. The merger.
+
+**Triviality.** The formulas are known (Einstein 1918, Peters and Mathews 1963, Peters 1964, Isaacson 1968). New here is that they are proved, from Newton's bodies as the source to the time that is left, with a bound for the error. The work is `radiates`.

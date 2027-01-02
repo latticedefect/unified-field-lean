@@ -11,7 +11,7 @@ import Vendor.Whole.Jan01.PairWaves.Bodies
 
 **How.** All Kepler circles of one pair are one circle, scaled (`pull_scaled`): lengths by `r`, times by `1/Ω`. So one bound for one circle does for all.
 
-**What it is not.** The lumps are a fixed share of the separation. The speed of the bodies is assumed small by nothing but the width of the orbit; the next orders in it are not here. Nor is the energy that the wave takes.
+**What it is not.** The lumps are a fixed share of the separation. The speed of the bodies is assumed small by nothing but the width of the orbit; the next orders in it are not here. The energy that the wave takes is in `EnergyLoss.lean`.
 -/
 
 set_option autoImplicit false

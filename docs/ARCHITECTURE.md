@@ -245,6 +245,8 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the same for massless quanta of spin ½: Fermi's law at the temperature `κ/2π` | `RH.Pauli.hole_spin_half` |
 | the first law of Kerr's horizon, every quantity taken from the metric: `dA = (8π/κ)(dM − Ω dJ)` | `RH.GravityLaw.Horizon.first_law_of_metric` |
 | the quadrupole formula from Einstein's first-order equations with Newton's bodies as the source; for Kepler's pair the strain `4m₀m₁/(rR)` at twice the orbit's rate | `RH.PairWaves.einstein_with_source`, `bodies_stress`, `pair_quadrupole` |
+| what two bodies lose to their own wave is what crosses the whole sky, and it is the energy by which the wave bends space in the exact equations; for Kepler's pair `(32/5)(m₀m₁)²(m₀ + m₁)/r⁵`, and an orbit that pays it ends after `5r₀⁴/(256 m₀m₁(m₀ + m₁))` | `RH.PairWaves.given_sky`, `pair_loss`, `stress_in_field`, `wave_weighs`, `inspiral`, `chirp` |
+| twelve directions with coordinates in `ℤ[φ]` measure the whole loss of a wide pair | `RH.PairWaves.twelve_listen` |
 | on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
 | on every odd rung whose number is not 0 both waves are there | `RH.WaysJoins.rung_waves`, `Law.wave_iff` |
 | the third rung has every wave of the first, at the same wave numbers | `RH.WaysJoins.first_and_third`, `gravity_on_three` |
