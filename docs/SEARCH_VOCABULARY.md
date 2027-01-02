@@ -420,7 +420,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 ### @ghost: Four-derivative scalar field; Krein space; Ward identity; Lee–Wick ghosts
 - plain: a field with one negative-norm partner per mode, and a probability rule that still adds up
 - names: `backward` `back_in_time` `backward_weight` `any_light` `bell_poly` `prograde` `retrograde` `backward in time` `trio_det` `pair_form` `pair_is_krein` `negative twin` `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
-- where: Dec28/GhostField, Jan01/Pauli (Twin: the pair is hidden from light), Dec30/TreeStitch (LinksGravity), Nov17 (GhostHost)
+- where: Dec28/GhostField, Jan01/Pauli (Twin: the pair is hidden from light), Dec30/TreeStitch (LinksGravity), Nov17 (GhostHost), Jan01/GhostAsymmetry (the forward/backward time dilation, `mass_product`)
 
 ### @lightreach: Conformal time; particle horizons; the periods of a universe's elliptic curve
 - plain: how far light goes from the bang, or toward it; for Boyle and Turok's round universe it is a period of its curve

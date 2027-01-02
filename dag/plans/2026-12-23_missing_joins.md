@@ -23030,3 +23030,10 @@ Tom: "stitch the next one". `Vendor/Whole/Jan01/DensityShtuka/Forms.lean`, `RH.D
 **Triviality.** `jl_every_level_real` at the modes; new is the passage from the transpose and the sum zero.
 
 **Not here.** The converse and the multiplicities, which `JLEveryLevel` does not have.
+
+## 963. The ghost's time dilation: forward and backward in time differ at the fourth order, by `tr B⁻² = 2038/9`, 2027-01-01
+
+Tom, 1 January: "I think we want to use the idea of the ghost as the weak force", "and then figure out the coupling", "there is slight different fwd backward in time dilation", "Lean the asymmetry". `Vendor/Whole/Jan01/GhostAsymmetry/Asymmetry.lean`, `RH.GhostAsymmetry`, no hypothesis.
+
+**Proved.** On `Pauli/Moving.lean` (the ghost is gravity's wave run backward in time, a wave of `−B`, `B = B₂(167)`): `dilations_product`, `det(forward spread)·det(backward spread) = −(1/729) det(1 − u⁴T⁻²)` exactly, `T = (1 − uB)²B`; `mass_product`, the forward and backward masses multiply to the rung's squared times `√|det(1 − u⁴T⁻²)|`; `vacuum_trace_sq`, `tr B₂(167)⁻² = 2038/9`. So the two dilations are mirror images to order `u²` (`±6u²`, `forward_mass`, `backward_mass`) and differ at `u⁴`, by `−(1019/9)u⁴` to leading order (that limit not stated in Lean). **The coupling, against the weak force (numbers, not Lean).** With `u = α` the defect is `−3.21·10⁻⁷`; `G_F m_e² ≈ 3·10⁻¹²`, `m_e²/M_W² ≈ 4·10⁻¹¹`, `α_W ≈ 1/30`: nothing matches, so this asymmetry is not the Fermi coupling.
+
