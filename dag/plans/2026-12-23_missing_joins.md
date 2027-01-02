@@ -22929,7 +22929,7 @@ Tom: "chase it with a magnetic field in it". `Vendor/Whole/Jan01/MatterFlow/{Lig
 
 **Triviality.** One field on a homogeneous universe is known; `rest_with_field_iff` is algebra once the force is known. The work is Maxwell's and Einstein's equations in the tree's coordinates.
 
-**Not here.** Fields along more than one side. Whether the flow brings the universe back to round in the end (numbers say no from one round start: the unevenness grows and settles above zero). Whether the standing universe with light is stable.
+**Not here.** Fields along more than one side. Whether the flow brings the universe back to round in the end: since done, join 959. (This line said that numbers from one round start say no; that run was stopped too early, and the universe does come back.) Whether the standing universe with light is stable.
 
 ## 957. Erdős 145, 208 (i), 367 (i), 935 (i) and (iii), in Formal Conjectures' words, 2027-01-01
 
@@ -22937,3 +22937,21 @@ Tom, 1 January: "keep mining, do 367 935 145 208". `Vendor/Whole/Jan01/AbcErdos/
 
 **Cited.** `SquarefreeGapMoments`: part 1 of Alpöge's `ExplicitAbcConsequences.Statement` (project 05, `explicitAbcConsequences`; definitions word for word, source not in the tree): the moments of the gaps between squarefree numbers converge, with an explicit rate. `AbcImpliesErdos367`, `AbcImpliesErdos935i`, `AbcImpliesErdos935iii`: Formal Conjectures' `variants.parts_i_of_abc`, `parts_iii_of_abc` (Lean proofs registered at Palomar, not in the tree). **Proved.** **`erdos_145`** (for every `α ≥ 0`, `(1/x) Σ_{s_n ≤ x} (s_{n+1} − s_n)^α` converges; Formal Conjectures marks it open, known for `α < 11/3`) and `erdos_208_parts_i` (`s_{n+1} − s_n ≪ s_n^ε`), by Sutherland's bridge `SquarefreeGapsBridge.lean`, retyped and compiled on our pin; `erdos_367_parts_i`, `erdos_935_parts_i`, `erdos_935_parts_iii`, the abc hypothesis discharged by the tree's `RH.AbcFormalConjectures.fc_abc` (OpenAI's abc). **Triviality.** The 367/935 steps are one line each; their content is the cited implication (de Weger and van de Woestijne). 145's content is project 05's statement.
 
+## 959. Does the flow bring a universe with a field back to round? Three endings, and one number at the start decides, 2027-01-01
+
+Tom: "chase whether the flow brings it back to round". `Vendor/Whole/Jan01/MatterFlow/BackToRound.lean`, `RH.MatterFlow`, 10 theorems, standard axioms, no `sorry`, built through the queue.
+
+**A correction.** Join 950 said that numbers from one round start showed the unevenness settling above zero. That run was stopped too early: the universe there (`q = 0.7`, `X = φ = 1`) does come back to round, slowly (`Y/X` is 1.51 at its greatest, 1.19 at `t = 900`, 1.002 at `t = 2·10⁷`).
+
+**Proved**, for the flow of join 950 with the field as the only source, the two sides across it equal at the start, for a flow that lasts for all of the time `t`; `X`, `Y` are the squares of the sides along and across, `q = κ/e²`.
+- `fieldFlow_iff`: the equations are the flow of the tree's metric with the stress of the field, and the field's own flow. `across_equal`: the two sides across stay equal.
+- **`product_law`**: `1/(XY)` grows at the constant rate `2`, with the field or without it. **`kept`**: `φ` and `X − qφ²` fall by one and the same factor.
+- **`back_to_round`**: `qφ² < X`: back to round. **`on_the_line`**: `qφ² = X`: `Y/X` tends to `2`. **`crushed`**: `qφ² > X`: `Y/X` tends to infinity, the field to `φ₀(1 − X₀/(qφ₀²))`, and `Y` to half of `qφ²` at that value.
+- **`round_again_iff`**: a round universe with a field comes back to round exactly when `qφ² < X` at the start.
+- `own_time_ends`, `own_time_endless`: in the flow's own time the first two end after a finite time, the third never.
+
+**What it teaches.** The line is where the square of the side equals the strength of the field, the quantity of `rest_with_field_iff`. Below it the curvature wins and the universe ends round, as without a field (`RH.HalphenFlow.universe_life`). Above it the field wins: the side along its lines goes to nothing and a sphere of two dimensions is left, held open by the field through it, for ever.
+
+**Triviality.** The system is solved exactly by the two laws; each ending is then a limit of known functions.
+
+**Not here.** Two different sides across the field; a fluid beside it, with which `X − qφ²` is not kept; that the flow lasts for all `t` from every start.

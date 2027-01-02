@@ -330,7 +330,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @ricci: Ricci flow; Perelman's entropy; Poincaré conjecture; one-loop renormalisation
 - plain: a shape smoothing itself out; the same step as the coupling running with scale
-- names: `Ricci flow` `ricciFlow` `RicciFlow` `Perelman` `one_force_two_laws` `universe_life` `purer_iff_mono` `RicciMirror` `Hamilton` `one_force_with_matter` `einstein_fluid_iff` `stiff_same_force` `static_iff` `shape_rings` `dust_runs` `radiation_runs` `maxwell_iff` `field_turns` `strength_kept` `field_flow_iff` `field_breaks_round` `standing_light` (also: magnetic field in a closed universe, Einstein–Maxwell on Bianchi IX, Yang–Mills flow, Ricci–Yang–Mills flow, Einstein's static universe, Eddington's instability, stiff matter, perfect fluid in a closed universe, Ricci flow with matter)
+- names: `Ricci flow` `ricciFlow` `RicciFlow` `Perelman` `one_force_two_laws` `universe_life` `purer_iff_mono` `RicciMirror` `Hamilton` `one_force_with_matter` `einstein_fluid_iff` `stiff_same_force` `static_iff` `shape_rings` `dust_runs` `radiation_runs` `maxwell_iff` `field_turns` `strength_kept` `field_flow_iff` `field_breaks_round` `standing_light` `round_again_iff` `back_to_round` `on_the_line` `crushed` `product_law` (also: magnetic field in a closed universe, Einstein–Maxwell on Bianchi IX, Yang–Mills flow, Ricci–Yang–Mills flow, Einstein's static universe, Eddington's instability, stiff matter, perfect fluid in a closed universe, Ricci flow with matter)
 - where: Dec25/HalphenFlow, Jan01/MatterFlow, Dec29/RicciMirror, Dec30/FiveProved, Dec28/CurvatureBite
 
 ### @knot: Modular knots; Rademacher function; Dedekind sums; Ghys's theorem; Gauss linking integral; Hopf fibration

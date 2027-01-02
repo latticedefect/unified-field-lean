@@ -13,7 +13,7 @@ Tom, 2027-01-01: "chase it with a magnetic field in it". `uneven_with_matter` sa
 
 **Triviality check.** `rest_with_field_iff` is algebra once the force is known. That a magnetic field squeezes a universe along its lines is known for flat ones.
 
-**Not here.** Whether the universe with the field goes back to round in the end under the flow: numbers say that from a round start with `κ/e² = 0.7`, `φ = 1` the unevenness grows and settles at a value above zero, which is not proved. Whether the standing universe with light is stable.
+**Where the rest is.** Whether the flow brings the universe with the field back to round is `BackToRound.lean`: it does exactly when the field is weak. (An earlier note here, from a run stopped too early, said that it does not.) **Not here.** Whether the standing universe with light is stable.
 -/
 
 set_option autoImplicit false
