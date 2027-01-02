@@ -17683,6 +17683,8 @@ import Vendor.Whole.Jan01.ZerosBalance.Deuring
 import Vendor.Whole.Jan01.ZerosBalance.JZero
 import Vendor.Whole.Jan01.ZerosBalance.LeftOrder
 import Vendor.Whole.Jan01.ZerosBalance.Instances
+import Vendor.Whole.Jan01.ZerosBalance.Inert
+import Vendor.Whole.Jan01.ZerosBalance.Network
 import Vendor.Whole.Jan01.ZerosBalance.Axioms
 import Vendor.Whole.Jan01.PrimeSpeeds.Factor
 import Vendor.Whole.Jan01.PrimeSpeeds.Speeds

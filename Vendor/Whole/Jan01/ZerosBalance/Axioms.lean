@@ -10,6 +10,8 @@ import Vendor.Whole.Jan01.ZerosBalance.ThreeCurves
 import Vendor.Whole.Jan01.ZerosBalance.Deuring
 import Vendor.Whole.Jan01.ZerosBalance.JZero
 import Vendor.Whole.Jan01.ZerosBalance.Instances
+import Vendor.Whole.Jan01.ZerosBalance.Inert
+import Vendor.Whole.Jan01.ZerosBalance.Network
 
 #print axioms RH.ZerosBalance.arch_eq
 #print axioms RH.ZerosBalance.deg_line
@@ -130,3 +132,22 @@ import Vendor.Whole.Jan01.ZerosBalance.Instances
 #print axioms RH.ZerosBalance.Deuring.end_1728
 #print axioms RH.ZerosBalance.Deuring.end_0
 #print axioms RH.ZerosBalance.Deuring.two_curves
+#print axioms RH.ZerosBalance.Inert.isOrder_mapE
+#print axioms RH.ZerosBalance.Inert.isMaximalOrder_mapE
+#print axioms RH.ZerosBalance.Inert.algHom_injective
+#print axioms RH.ZerosBalance.Inert.parity_split
+#print axioms RH.ZerosBalance.Inert.half_coords
+#print axioms RH.ZerosBalance.Inert.classify
+#print axioms RH.ZerosBalance.Inert.range_of_equiv
+#print axioms RH.ZerosBalance.Inert.end_eq_Lam1
+#print axioms RH.ZerosBalance.Network.realEmbHom_injective
+#print axioms RH.ZerosBalance.Network.exists_basis
+#print axioms RH.ZerosBalance.Network.stepGen_finish
+#print axioms RH.ZerosBalance.Network.one_lt_stepIdx
+#print axioms RH.ZerosBalance.Network.idl_span
+#print axioms RH.ZerosBalance.Network.card_arr
+#print axioms RH.ZerosBalance.Network.exists_arr
+#print axioms RH.ZerosBalance.Network.down_up
+#print axioms RH.ZerosBalance.Network.degChange_neg
+#print axioms RH.ZerosBalance.Network.no_finite_potential
+#print axioms RH.ZerosBalance.Network.ss_network

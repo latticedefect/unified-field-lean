@@ -23852,6 +23852,18 @@ Tom, 2027-01-02: "do we have the sthuka grassmanian and amplitudhedron", "Prove 
 
 **Not here.** The shtuka's Grassmannian as a moduli space; the amplituhedron's positive part.
 
+## 1000. `End(E₁₇₂₈) ≅ Lam1 m` at every inert prime `p = 4m + 3 ≥ 7`, 2027-01-02
+
+Tom, 2 January: "close the open items" (item 3a of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/Inert.lean` (namespace `RH.ZerosBalance.Inert`), 8 statements added to `Axioms.lean` (127 in all), standard axioms, no `sorry`, built (19 s).
+
+**Used by name.** `RH.FltInputs.OggShtuka.deuringEnd_of_flt` (Deuring, no FLT hypothesis); `RH.FltInputs.OggShtuka.schwarzschild_quaternion_algClosed` (`ι² = −1`, `π² = −p`, `πι = −ιπ` on `y² = x³ − x`); `RH.OggShtuka.exists_rational_iso_of_j_eq`, `conjEnd`, `conj_mem_rationalEndSubring`, `noTorsion_of_j_eq`, `schCurve_supersingular`, `schCurve_isElliptic`; `RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family`; `RH.MaximalLam1.isMaximalOrder_Lam1`, `trd_nrd_int_vendored`, `isIntegral_of_isOrder_vendored`, `dvd_of_sq_add_sq_vendored`, `two_dvd_of_zmod4_vendored`; Mathlib's `QuaternionAlgebra.Basis.liftHom`.
+
+**Proved.** `isOrder_mapE`, `isMaximalOrder_mapE`: an algebra automorphism carries (maximal) orders to (maximal) orders. `algHom_injective`: every algebra endomorphism of the definite `ℍ(−1, −(4m + 3))` is injective, so an automorphism (`equivOf`). `half_coords`, `parity_split`: an element of an order containing `ℤ⟨1, i, j, k⟩` is `½(A + Bi + Cj + Dk)` with `A² + B² + pC² + pD² = 4 nrd`, and its parities are those of `Lam1`, of `(1 + k)/2` or of `(i + j)/2`. **`classify`**: a maximal order containing `i`, `j` is `Lam1 m` or `σ(Lam1 m)`, `σ : i ↦ i, j ↦ k`. `cE`: conjugation along a rational isomorphism as a ring map of endomorphism rings. **`end_eq_Lam1`**: for every prime `p = 4m + 3 ≥ 7` and every elliptic curve with `j = 1728` over an algebraically closed field algebraic over `𝔽_p`, an injective ring map from its endomorphisms onto `Lam1 m`.
+
+**What it teaches.** At `11` the class of `1728` was found by counting loops at `2`; at a general inert prime the counting does not separate it, and the curve's own symmetries do: the quarter turn and Frobenius are `i` and `j` of the algebra, and only two maximal orders hold both.
+
+**Triviality.** The curve side is the tree's (Schwarzschild epoch, Deuring); new is the classification of the maximal orders over `ℤ⟨1, i, j, k⟩` and the automorphism that brings the curve's order there.
+
 ## 1001. Chapter 9's `tr B₅² + 1 = 137` holds at 167 and 191, chapter 8's `tr B₃² = 72` at 167 and 179: only the `E₈` count selects 167, 2027-01-02
 
 Tom: "Start with 137" (`dag/plans/2027-01-02_e8_level_next.md`, item 1).
@@ -23877,3 +23889,17 @@ selects 167. `RH.EichlerTrace.Lepton`'s docstring now says so too (Tom: "Make th
 over primes only had missed it, and the chunk leaves it out.
 
 **Triviality.** Eichler's formula and positivity; the finite part is kernel checks of small sums.
+
+## 1005. The `ℓ`-Hecke network of every supersingular genus, and no finite potential, 2027-01-02
+
+Tom, 2 January: "Build 3b" (item 3b of `dag/plans/2027-01-02_balance_open_items_todo.md`). `Vendor/Whole/Jan01/ZerosBalance/Network.lean` (namespace `RH.ZerosBalance.Network`), 11 statements added to `Axioms.lean` (138 in all), standard axioms, no `sorry`, built (91 s).
+
+**Used by name.** FLT's `ofFiniteIdele_mul_le_of_mem_primeHeckeSet`, `ofFiniteIdele_mul_ne_of_mem_primeHeckeSet` (in the solution `S_CerednikDrinfeld_natCard_subideal_…`); `RH.PlaneJoins.brandt_counts_ideals` (FLT's `IsOrder.heckeKernel_primeHeckeSet_mk_mk_eq_natCard`), `classSetHecke_col_sum`; `RH.OggTheorem.fg_ofFiniteIdele`, `exists_smul_le_ofFiniteIdele`; `RH.CdData.fintypeClassSet`; `RH.CdBalance.realEmbHom`, `realBasis`, `covolume_realBasis_mulLeft`, `nrd_pos_of_ne_zero`; join 942's `step_le`; join 933's `HeckeNetwork`, `degChangeInf_eq_arDeg`.
+
+**Proved.** `realEmbHom_injective`, `span_realBasis_eq_map`: the real lattice of `span v` is its image under an injective map. `exists_basis`: a finitely generated lattice spanning `ℍ[ℚ, a, b]` has a `ℤ`-basis of four elements with nonzero coordinate determinant. `stepGen`: a step of the shtuka with `∞` as a leg of any index, `stepGen_finish` (at `1/nrd γ` the end has the degree of the second lattice), `one_lt_stepIdx` (a strict inclusion has index `> 1`). On FLT's class set of a maximal order `Λ` ramified exactly at `p`: `idl_span`, the lattices `I_X = B ∩ xΛ̂` and their bases; `Arr`, FLT's arrows `J = B ∩ xhΛ̂ = d I_Y`; `card_arr`: as many as the Brandt entry; `exists_arr`: `ℓ + 1` out of each class at `ℓ ≠ p`; `net`, the `HeckeNetwork`; `down_up`, `degChange_neg`: `up = 1`, `down = [I_X : J] > 1`; **`no_finite_potential`**: a potential for the finite changes would decrease strictly along every arrow, and at a class where it is least there is an arrow out; **`ss_network`**.
+
+**What it teaches.** At every level and every good prime the network of the supersingular curves is the one seen at `11`: with `∞` as a leg the degree is a potential, and without it every step goes down, so nothing on the classes alone balances the finite legs. The argument needs no cycle and no count: only that each class has an arrow out and each arrow loses.
+
+**Triviality.** The inclusions and the counts are FLT's; new are the real lattices of the idelic ideals, the step of any index, and the strict-decrease argument.
+
+**Not here.** `down = ℓ²` exactly (the local index `[Λ̂ : hΛ̂] = ℓ²`), which would make each loss `2 log ℓ`.

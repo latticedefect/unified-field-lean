@@ -20,6 +20,27 @@ they change only if a statement is found false, and then the change is written h
   definite algebra ramified at `p`, built on the ideal lattices `I_x = B ∩ x Ô`, is a `HeckeNetwork` whose arrows lose
   `2 log ℓ` at the finite leg, and the finite changes have no potential on the classes (`ss_no_finite_potential`).
 
+### 3a, done (2027-01-02, join 1000)
+
+The Brandt diagonal at `2` does not single out `1728` at a general `p` (`8000`, `−3375`, `255³` can also carry loops at
+`2`). The curve's own symmetries do: `RH.FltInputs.OggShtuka.schwarzschild_quaternion_algClosed` puts `ι`, `π` with
+`ι² = −1`, `π² = −p`, `πι = −ιπ` in `End(y² = x³ − x)`; carried to any curve with `j = 1728` and through Deuring's order,
+`i ↦ θ(ι)`, `j ↦ θ(π)` is an automorphism, and a maximal order containing `i`, `j` is `Lam1 m` or `σ(Lam1 m)`
+(`RH.ZerosBalance.Inert.classify`). `end_eq_Lam1` holds for every `p = 4m + 3 ≥ 7`.
+
+### 3b, the route (fixed 2027-01-02)
+
+- Classes `V = ClassSet U`, `U` the stabilizer of `Λ`; lattice of `x` the real lattice of `I_x = ofFiniteIdele Λ x`.
+- Arrows `x → y`: FLT's set `{J // (∃ h ∈ primeHeckeSet Λ ℓ, J = I_{xh}) ∧ ∃ d : Bˣ, J = d • I_y}`, of cardinality the
+  Brandt entry (`QuaternionAlgebra.IsOrder.heckeKernel_primeHeckeSet_mk_mk_eq_natCard`).
+- Each arrow a step with `∞` as a leg: `L = I_x`, `L' = d I_y`, scale `1/nrd d` (so `finish` holds:
+  `covol(d L) = nrd(d)² covol L`).
+- No finite potential: every class has an arrow (row sum `ℓ + 1`), so a cycle exists; along it `D = d₁ ⋯ d_k` has
+  `D I_x ⊊ I_x`, so `nrd D > 1` and the flux `−log nrd D` is not zero (`no_finite_potential`).
+- The Lean this needs and the tree does not have: (i) `I_{xh} ⊆ I_x` for `h ∈ primeHeckeSet`; (ii) `I_{xh} ≠ I_x`;
+  (iii) a `ℤ`-basis of each `I_x` (`Fin 4 → B`, determinant `≠ 0`); (iv) `covol(d L) = nrd(d)² covol L` for such a basis
+  (from `det_coordMatrix_mulLeft`); (v) for "`2 log ℓ` at the finite leg", the local index `[I_x : I_{xh}] = ℓ²`.
+
 ## 1. One statement for the four closing steps
 
 - The zeros (`zeros_arakelov_field`), the rank (`quot_arakelov`), Beal (`flag_arakelov`, `beal_on_shtuka`), abc
@@ -34,4 +55,4 @@ they change only if a statement is found false, and then the change is written h
 
 ## Status
 
-- [x] 4a (`LeftOrder.lean`, join 995)  - [x] 4b (`Instances.lean`, join 995)  - [ ] 3a  - [ ] 3b  - [ ] 1  - [ ] 2
+- [x] 4a (`LeftOrder.lean`, join 995)  - [x] 4b (`Instances.lean`, join 995)  - [x] 3a (`Inert.lean`, join 1000; every `p = 4m + 3 ≥ 7`)  - [x] 3b (`Network.lean`, join 1005; `down > 1`, the exact `ℓ²` open)  - [ ] 1  - [ ] 2
