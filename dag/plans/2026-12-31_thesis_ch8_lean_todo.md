@@ -28,7 +28,7 @@ After each item: **tree:** what proves it (joined), or **missing**.
 
 ## §8.1.4 Confinement from ℤ₃ triality
 
-10. [done: `Lie.triality`, `Lie.centre_cube_roots`] [L] Triality: quark `1`, meson `1 + 2 ≡ 0`, baryon `1 + 1 + 1 ≡ 0`, diquark `2 ≢ 0` (mod 3); the centre of `SU(3)` is `ωI`, `ω³ = 1`.
+10. [done: `Lie.triality`, `Lie.centre_cube_roots`; both ways on the group itself, for every `SU(N)`: `RH.NightMatter.Triality.closes_iff`, join 1102] [L] Triality: quark `1`, meson `1 + 2 ≡ 0`, baryon `1 + 1 + 1 ≡ 0`, diquark `2 ≢ 0` (mod 3); the centre of `SU(3)` is `ωI`, `ω³ = 1`.
 11. [out] Confinement "is forced by the ℤ₃ centre"; the single quark as a triality-1 defect on the Miller planes.
 12. [done (wire): `RH.ThesisCh8.neutral_iff_orth`, docstring of `Roots`] [L] The centre appears only once an axis is pinned: `G₂` has trivial centre, `SU(3) = Stab(e)` has `ℤ₃`; `E₈ ⊃ (SU(3) × E₆)/ℤ₃`. **tree:** Dec30 `Roots` (the triality grading of the roots, numbers; the counts are item 52).
 

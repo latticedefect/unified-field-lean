@@ -24996,3 +24996,13 @@ A crystal is even when the squares of its steps along a line add up to the same 
 **What it teaches.** With joins 1099 and 1100 it says what the number of dimensions does to a knot: on the line and in the flat layer the weakest one holds a wave, from three dimensions on it needs strength. To the order that decides, averaging changes `1/|x|` by `κ(3 − m)`.
 
 **Not here.** The least strength is not computed. For two dimensions only the hexagonal layer is proved, not every even crystal. The 240 steps of `E₈` satisfy the hypothesis (`RH.ThesisCh4.Leftovers.e8_second_moment`), and that case is not written out, for the 18,421 files behind it.
+
+## 1102. Quarks close exactly when three divides their number, 2027-01-02
+
+The overnight run; §8.1.4. `Vendor/Whole/Jan02/NightMatter/Triality.lean`, `RH.NightMatter.Triality`, standard axioms, built.
+
+**What was there.** One half: an average of `a` quarks and `b` antiquarks over `SU(N)` that is not zero has `N ∣ a − b` (`RH.ChemicalPotential.neutral_charge`, `electric_integral`), and the cases of the meson, the diquark and the baryon (`RH.ColourGlue`).
+
+**Proved**, for every `N`: **`average_is_count`**: the average of the trace of a representation is the number of independent things it leaves alone; **`ways`**: for `a` quarks and `b` antiquarks it is a whole number, positive exactly when `N ∣ a − b`; **`closes_iff`**: so they have a colourless state exactly then. **`closes_iff_integral`**: with the charges `2/3` and `−1/3` put in, quarks can close their colour exactly when their electric charge is whole.
+
+**What it teaches.** The centre of the colour group is the only thing that can forbid a closed combination; whatever passes it closes, out of mesons and baryons alone. **What it is not:** confinement. It says which combinations have a colourless state and nothing of the force.
