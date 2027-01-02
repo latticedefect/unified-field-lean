@@ -24296,3 +24296,15 @@ The overnight run, on Tom's pattern "things relativistic equations =, frobenius 
 **What it teaches.** Hasse's bound is a speed limit. Light is two endomorphisms that depend on each other, and a curve over `𝔽_p` has a mass because Frobenius is no whole number.
 
 **Classical, and said so.** The positivity is that of the degree, Hasse's own proof. That a curve moves in the crystal is a reading.
+
+## 1027. The bounces of a universe are the mirrors of the crystal of light: one form, one lattice `A₁ ⊕ U`, one group of mirrors, 2027-01-02
+
+The overnight run, on the relativistic pattern. `Vendor/Whole/Jan02/NightLight/BouncePaths.lean`, `RH.NightLight.BouncePaths`, standard axioms, built.
+
+**What was there.** The crystal of coloured light with its mass rule `4(rg + gb + br)` (`RH.MassRule`), the billiard's three walls with the DeWitt form `β₁β₂ + β₂β₃ + β₃β₁` of the sides of space (`RH.WallLattice`), and the same walls on `A₁ ⊕ U` (`RH.PlaneJoins.beta3`, `dewitt_beta3`, `reflect3_0`). No file named the crystal beside either of the other two.
+
+**Proved.** **`interval_is_dewitt`**: the interval of a displacement is four times the DeWitt form of its numbers of red, green and blue steps. **`crystal_is_lattice`**, `interval_is_form`: the crystal is the whole lattice `A₁ ⊕ U`, its interval `−2` times the form there. **`bounce_is_wall`**, **`bounce_is_mirror`**: its three mirrors are the billiard's walls and the reflections in the three simple roots. **`causal_is_light_path`**: every place ahead in time and not faster than light is carried by finitely many bounces to the end of a path of coloured light that goes forward in time; **`light_is_one_colour`**: light goes to steps of one colour. `chamber_iff`: the billiard's table is the order `0 ≤ r ≤ g ≤ b` of the colours. **`no_neighbour`**: `A₁` has no neighbour at any prime in Kneser's sense, since one line of space has no direction of light in it.
+
+**What it teaches.** The mirrors of light's crystal are gravity's bounces near a singularity. Up to them there is no motion slower than light that is not made of light.
+
+**Classical, and said so.** The descent is Gauss's reduction of binary forms, in three numbers as Selling and Conway have it. That the colours are the sides of space is a reading. **Not here:** that the end on the table is the only one.
