@@ -24658,3 +24658,13 @@ The overnight run; join 1039 at `ζ`. `Vendor/Whole/Jan02/NightQuantum/ZetaMirro
 **`xi_mirrored`**: `ξ` has its functional equation with the sign `1` and its zeros on the line (the tree's Riemann hypothesis). **`zeta_both`**: so on the zeros with multiplicity there is a mirror of square `1` and one of square `−1` that keep the flow, since `ξ(½) ≠ 0`. **`quat_is_mirror`**: the tree's `RH.MeetIntegers.Quaternion.quat` is such a mirror, on its own space with one coordinate for each zero; the two spaces are not identified.
 
 **What it teaches.** The quaternion on the zeros exists because the centre is empty. It keeps the flow and turns its generator round.
+
+## 1064. A zero and its mirror image are a spinor, 2027-01-02
+
+The overnight run on the inversion. `Vendor/Whole/Jan02/NightQuantum/PairSpinor.lean`, `RH.NightQuantum.PairSpinor`, standard axioms, built.
+
+**What was there.** The quaternion on the zeros of `ζ` (`RH.MeetIntegers.Quaternion.quat`, `J² = −1`) and the half-turns of a spinor, each of square `−1` (`RH.HalfTurns.quaternion_relations`, with Penrose's crossover `crossM`). No file named both.
+
+**Proved.** On the two coordinates of a zero `½ + iγ` and its image `½ − iγ`: **`quat_pair`**: the quaternion is complex conjugation followed by `−crossM`. **`flow_pair`**, **`flow_turns_space`**: the flow of the zeros is the spin matrix that turns space by `2γt` about one axis and keeps the time. `mirror_boost`: the mirror keeps turns and reverses boosts.
+
+**What it teaches.** The `−1` of the quaternion and the `−1` of a spinor's half-turn are one matrix. A zero and its image turn and are not stretched, because the zero is on the line. **Not claimed:** a particle or a field equation; only the algebra and a rate.
