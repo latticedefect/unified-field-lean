@@ -41,7 +41,7 @@ PAGES = ["README.md", "docs/RESULTS.md", "docs/record/open.md", MAP, "docs/recor
 TEXT = {".lean", ".md", ".txt", ".tex", ".py", ".sage", ".sh", ".yaml", ".yml", ".toml", ".json", ".tsv", ".csv", ".js", ".html", ""}
 KINDS = "theorem|lemma|def|structure|abbrev|class|inductive|instance|opaque|axiom"
 DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|public|nonrec|scoped|unsafe|partial)\s+)*(" + KINDS + r")\s+([^\s:({\[]+)")
-LIMIT = 24000  # characters in one answer
+LIMIT = 48000  # characters in one answer
 
 
 class Problem(Exception):
@@ -124,7 +124,7 @@ def section(page, heading):
 # ---- the tools ----
 
 def orient():
-    return absolute(load("AGENTS.md"), "AGENTS.md") + "\n\n# Overview\n\n" + absolute(section("README.md", "Overview"), "README.md")
+    return absolute(load("AGENTS.md"), "AGENTS.md")
 
 
 THEORY = {"theory": "Vendor/Whole/Jan01/OneTheory/Theory.lean", "physics": "Physics.lean"}
@@ -382,7 +382,7 @@ def search_lean(pattern, folder="", limit=40):
 
 S, N = {"type": "string"}, {"type": "integer"}
 TOOLS = [
-    (orient, "Start here: what the repository is, where to begin, and its overview as it stands today.", {}, []),
+    (orient, "Start here: the one idea, how the results hang on it, how the folders are laid out, and where each subject is in the Lean and on the site.", {}, []),
     (one_theory, "The one theory, line by line, from the Lean: every result of number theory and physics and every bridge between them that the single theorem holds. With part 'physics', the physics line by line.",
      {"part": {**S, "enum": list(THEORY), "description": "theory if left out."}}, []),
     (subjects, "The subjects of the repository. With a name (gravity, gauge, zeta, elliptic, lattices, Collatz…), that subject's theorems, their Lean names and folders.",
