@@ -3,7 +3,17 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Speeds
 /-!
 # The amplituhedron of a segment: positivity is slower than light, its canonical form is twice the rapidity, and a prime's speed sits at `log p`
 
-HEADER
+Tom, 2027-01-01: "amplitudehedron?". The tree's amplituhedron (`RH.PositiveGeometry`, `RH.ArkaniHamed`) reads its brackets as intervals of space-time (`bracket_eq_interval`, `loop_eq_interval`). Here is its smallest case, the segment of the projective line, with its two ends at the two light rays.
+
+* **`brackets`**: for the point `Y = (1, v)` between the ends `(1, −1)` and `(1, 1)`, the brackets are `⟨lo Y⟩ = 1 + v`, `⟨Y hi⟩ = 1 − v`: the light-cone coordinates. **`positive_iff`**: `Y` is in the segment, both brackets positive, exactly when `|v| < 1`. **`boundary`**: the boundary is light, `v = ±1`.
+* **`doppler_bracket`**: the ratio of the brackets is the Doppler factor, and its speed (`spd`) is `v`.
+* `canon`, **`canonical_form`**: the canonical function `⟨lo hi⟩/(⟨lo Y⟩⟨Y hi⟩) = 2/(1 − v²)` is the derivative of `log ((1 + v)/(1 − v))`. **`canonical_coordinate`**: that is `2η`, twice the rapidity. **`prime_coordinates`**: the speed of `∏ p^(f p)` sits at the canonical coordinate `Σ f(p) log p`.
+
+**What it teaches.** The segment between the two light rays is a positive geometry, positivity is being slower than light, and its canonical form is `d` of twice the rapidity. So the prime's speeds are points of it, and its canonical coordinate is the logarithm: the primes sit at `log p`, and a whole number's place is the sum of its primes' places.
+
+**Triviality check.** Two brackets of the projective line and `d log`. The canonical form of a segment is Arkani-Hamed, Bai and Lam's; the speed map is a Cayley transform. New in the tree: the join to the speeds.
+
+**What it is not.** The amplituhedron for `k ≥ 1`, `m = 4`, or loops; only the segment, `k = 1`, `m = 1`, `n = 2`.
 -/
 
 set_option autoImplicit false

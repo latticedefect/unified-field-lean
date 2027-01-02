@@ -23402,3 +23402,37 @@ Tom: "chase it with the two sides across different". `Vendor/Whole/Jan01/MatterF
 **Triviality.** With `q = 0` it is the known fact that the sides of this flow end equal (`RH.HalphenFlow.universe_life`). With `Y = W` it is join 959. New is the window and that nothing else can happen.
 
 **Not here.** Which starts inside the window end which way; in numbers both happen (sides with `X = 1`, `Y = 3`, `W = 0.3` and `φ = 1`: round at `q = 1.8`, crushed at `q = 2.6`). That for given sides only one field ends on the line. Fields along more than one side; a fluid beside the field.
+
+## 972. The amplituhedron of a segment: its brackets are the light-cone coordinates, positivity is slower than light, and its canonical form is twice the rapidity, 2027-01-01
+
+Tom, 2027-01-01: "amplitudehedron?".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Segment.lean`, `RH.PrimeSpeeds.Segment`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.PrimeSpeeds.spd`, `spd_surj`, `num`, `num_eq`; `RH.BoostRotation.rapidity`. Beside: `RH.PositiveGeometry.bracket_eq_interval`, `RH.ArkaniHamed.loop_eq_interval`.
+
+**Proved.** **`brackets`**: with the ends `(1, ∓1)`, `⟨lo Y⟩ = 1 + v`, `⟨Y hi⟩ = 1 − v`. **`positive_iff`**: positivity is `|v| < 1`; **`boundary`**: the boundary is `v = ±1`. **`doppler_bracket`**: the brackets' ratio is the Doppler factor. **`canonical_form`**: the canonical function `2/(1 − v²)` is `d log ((1 + v)/(1 − v))`; **`canonical_coordinate`**: it is `2η`; **`prime_coordinates`**: the speed of `∏ p^(f p)` sits at `Σ f(p) log p`.
+
+**What it teaches.** The smallest amplituhedron, the segment between two light rays, is the space of speeds, and its canonical coordinate is the logarithm: the primes sit at `log p`.
+
+**Triviality.** Two brackets and `d log`. New in the tree: the join to the speeds.
+
+**Not here.** The amplituhedron beyond the segment.
+
+## 974. The crystal chain's three symmetries in the Taylor expansion: the square and the hexagon never tell ahead from behind, the pentagon first does at the fifth order, `(5/16) cos 5θ`, 2027-01-01
+
+Tom, 2027-01-01: "its cubic, hexagon pentagoal.. we see this taylor expansion from crystalogy that how I clocked it", "Prove it". Of the derivation chain's §3.1.7.1b, the Taylor expansion of a hop to the neighbours.
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Star.lean`, `RH.PrimeSpeeds.Star`, 10 statements in `Axioms.lean`, standard axioms, no `sorry`, built. Mathlib only.
+
+**Proved.** With `mom n k θ = Σ_{j<n} cos(θ + 2πj/n)^k`, the coefficient of `a^k/k!` along `θ` in the expansion over the `n`-fold star:
+- **`mom_eq`**: `mom n k θ = n 2^{−k} Σ_{r ≤ k, n ∣ 2r − k} C(k, r) e^{i(2r − k)θ}` (`cos_pow`, `roots_sum`).
+- **`even_circle`**: for even `k < n`, `mom n k θ = n C(k, k/2)/2^k` in every direction.
+- **`odd_vanish`**: odd moments are zero for even `n` at every order, and below `n` for every star. **`odd_first`**: for odd `n`, `mom n n θ = n cos(nθ)/2^{n−1}`.
+- **`square_hexagon`**: the square and the hexagon have no odd term at all. **`pentagon`**: `0, 5/2, 0, 15/8, (5/16) cos 5θ`; **`pentagon_sides`**: three ahead, two behind along a vertex.
+
+**What it teaches.** Only the pentagonal symmetry lacks `s ↦ −s`, so only it can tell ahead from behind, and the first term that does is at the fifth order. The symmetry that cannot tile space is the one that can give a direction.
+
+**Triviality.** Roots of unity and the binomial theorem; a regular `n`-gon is isotropic to order `n − 1`, classical. New in the tree: the statement, and its reading against `no_diode`.
+
+**Not here.** A pentagonal diode in the chain's crystal, which is cubic; a reason for the pentagon's direction to be time. The icosahedron is symmetric under `s ↦ −s`.

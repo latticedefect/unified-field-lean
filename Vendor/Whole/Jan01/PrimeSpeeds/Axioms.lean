@@ -8,6 +8,8 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Diode
 import Vendor.Whole.Jan01.PrimeSpeeds.DiodeTree
 import Vendor.Whole.Jan01.PrimeSpeeds.SpinCrystal
 import Vendor.Whole.Jan01.PrimeSpeeds.SpinHole
+import Vendor.Whole.Jan01.PrimeSpeeds.Segment
+import Vendor.Whole.Jan01.PrimeSpeeds.Star
 
 #print axioms RH.PrimeSpeeds.PrimeSystem.exists_factor
 #print axioms RH.PrimeSpeeds.PrimeSystem.exponents_unique
@@ -91,3 +93,21 @@ import Vendor.Whole.Jan01.PrimeSpeeds.SpinHole
 #print axioms RH.PrimeSpeeds.Diode.kerr_up_down
 #print axioms RH.PrimeSpeeds.Diode.kerr_hand
 #print axioms RH.PrimeSpeeds.Diode.push_is_boost
+#print axioms RH.PrimeSpeeds.Segment.brackets
+#print axioms RH.PrimeSpeeds.Segment.positive_iff
+#print axioms RH.PrimeSpeeds.Segment.boundary
+#print axioms RH.PrimeSpeeds.Segment.doppler_bracket
+#print axioms RH.PrimeSpeeds.Segment.canon_eq
+#print axioms RH.PrimeSpeeds.Segment.canonical_form
+#print axioms RH.PrimeSpeeds.Segment.canonical_coordinate
+#print axioms RH.PrimeSpeeds.Segment.prime_coordinates
+#print axioms RH.PrimeSpeeds.Star.roots_sum
+#print axioms RH.PrimeSpeeds.Star.cos_pow
+#print axioms RH.PrimeSpeeds.Star.mom_eq
+#print axioms RH.PrimeSpeeds.Star.odd_vanish
+#print axioms RH.PrimeSpeeds.Star.even_circle
+#print axioms RH.PrimeSpeeds.Star.odd_first
+#print axioms RH.PrimeSpeeds.Star.square_hexagon
+#print axioms RH.PrimeSpeeds.Star.pentagon
+#print axioms RH.PrimeSpeeds.Star.pentagon_fifth
+#print axioms RH.PrimeSpeeds.Star.pentagon_sides
