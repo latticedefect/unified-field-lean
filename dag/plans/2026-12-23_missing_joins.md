@@ -23581,7 +23581,7 @@ Tom: "please go for it", of a link between the network at 167 and the roots of `
 
 Tom: "Yes, go", to the rate in a charged hole's own field, which join 982 left open. `Vendor/Whole/Jan01/ShrinkingPair/{HalfTurn, ThroatWave, Throat}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue.
 
-**What was there.** Bodies with as much charge as mass, one function `V` for the metric and the field (`Balanced.balanced_iff`). The uniform field (`HowOften.share`, join 982). The border for pairs at no cost (`PairMaking.free_somewhere_iff`, join 944). The Gamma integral with a complex rate (`Bogoliubov.gammaLaplace`). Looked for and not found: the space at the edge (Bertotti and Robinson), a charged wave equation, Whittaker's functions off the Bessel case, the number for a charged hole.
+**What was there.** Bodies with as much charge as mass, one function `V` for the metric and the field (`Balanced.balanced_iff`). The uniform field (`HowOften.share`, join 982). The border for pairs at no cost (`PairMaking.free_somewhere_iff`, join 944). The same effect at a spinning hole at its fastest: more comes back than was sent, without the number (`RH.GravityLaw.Greybody.extremal_gain`, `extremal_norm_R`). A throat of one dimension, the flow of scales and its tower (`Vendor/Nov01/Throat.lean`, `RH.JacobiThroat.jacobi_throat`). Looked for and not found: the space at the edge of a charged hole (Bertotti and Robinson), a charged wave equation, Whittaker's functions off the Bessel case, the number for a charged hole.
 
 **Proved.**
 - **`Throat.throat_exact`**: `V = M/r`, the space at the edge of such a hole, is an exact solution of Einstein's and Maxwell's equations by itself.

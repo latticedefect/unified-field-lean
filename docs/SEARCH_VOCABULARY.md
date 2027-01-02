@@ -407,7 +407,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - plain: the space at the edge of a charged hole, and how many pairs its own field makes
 - names: `HalfTurn` `arc` `ThroatWave` `far_end` `comes_back` `number` `Throat` `throat_exact` `ChargedWave` `at_rest_iff` `throat_wave` `round_every` `hole_makes` `border` `large_hole` `flat_limit` `rate_there` `waves_exist`
 - formulas: `V = M/r` `1/4 + u² = (qM)² − (mM)² − n(n + 1)` `(e^(−2π(L − u)) − e^(−2π(L + u)))/(1 + e^(−2π(L + u)))`
-- where: Jan01/ShrinkingPair (HalfTurn, ThroatWave, Throat, Balanced, HowOften), Dec24/GravityLaw/Bogoliubov (Gamma), Dec24/GravityLaw/Greybody (the same for a spinning hole)
+- where: Jan01/ShrinkingPair (HalfTurn, ThroatWave, Throat, Balanced, HowOften), Dec24/GravityLaw/Bogoliubov (Gamma), Dec24/GravityLaw/Greybody (the same for a spinning hole; `Extremal.lean` at its fastest); the throat of scales is `@throat`
 
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
