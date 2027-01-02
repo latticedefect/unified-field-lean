@@ -6,6 +6,7 @@ import Vendor.Whole.Jan01.ShrinkingPair.Halting
 import Vendor.Whole.Jan01.ShrinkingPair.LightLimit
 import Vendor.Whole.Jan01.ShrinkingPair.FlightWaves
 import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
+import Vendor.Whole.Jan01.ShrinkingPair.PairFalls
 import Vendor.Whole.Jan01.ShrinkingPair.Ring
 import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
 import Vendor.Whole.Jan01.ShrinkingPair.ChargedHoles
@@ -59,6 +60,9 @@ Also the test that OpenAI's Newtonian modules can be imported beside the rest of
 #print axioms RH.ShrinkingPair.LimitEnds.limit_every_start
 #print axioms RH.ShrinkingPair.LimitEnds.limit_ends_iff
 #print axioms RH.ShrinkingPair.LimitEnds.limit_lasts
+#print axioms RH.ShrinkingPair.PairFalls.pair_falls
+#print axioms RH.ShrinkingPair.PairFalls.fall_iff_limit
+#print axioms RH.ShrinkingPair.PairFalls.flight_or_fall
 #print axioms RH.ShrinkingPair.SideBySide.empty_iff_holomorphic
 #print axioms RH.ShrinkingPair.SideBySide.bodies_force
 #print axioms RH.ShrinkingPair.SideBySide.bodies_empty
