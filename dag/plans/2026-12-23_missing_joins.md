@@ -24500,3 +24500,11 @@ The overnight run; nugget 13. `Vendor/Whole/Jan02/NightLight/TravellingPhoton.le
 **`photon_flows`**: for `ε` across `k`, the wave `e^(−ν|k|²t) cos(⟨k, x⟩ − c|k|t) ε`, carried along `k` with the speed `c`, solves the Navier–Stokes equation in space with pressure zero, for every viscosity and every `c`; `photon_keeps_volume`, `photon_smooth`. **`photon_is_light`**: without viscosity each component solves the wave equation.
 
 **What it teaches.** Light changes along its way and points across it, so it does not push itself: the term that makes fluids hard is zero. **Limit, said in the file:** its energy is infinite, so it is not a solution in the sense of `RH.ColeyProblems.IsNavierStokesSolution`.
+
+## 1046. Three colours meet at 120°, 2027-01-02
+
+The overnight run; item C 13 of the derivation chain's list. `Vendor/Whole/Jan02/NightLight/Junction.lean`, `RH.NightLight.Junction`, standard axioms, built.
+
+**`junction_least`**: a point from which three ends are seen along unit vectors that add up to zero has the least sum of distances (Fermat and Torricelli). **`angle_iff`**: that is 120° between each two. **`colours_at_120`**: the crystal's red, green and blue steps, seen along time, are so. **`colours_meet`**: for ends at `r` red, `g` green and `b` blue steps the least length of the three strings together is `(r + g + b)√(2/3)`, whatever the numbers.
+
+**What it teaches.** The three colours of the crystal are a Y in balance, near `RH.ColourStack.confinement`. **Put in:** that strings cost their length. **A reading:** that these colours are those of quarks. Not proved: that the meeting point is the only best one.

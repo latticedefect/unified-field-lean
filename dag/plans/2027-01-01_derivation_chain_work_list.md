@@ -42,7 +42,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 11. The su(3) structure constants `[λa, λb] = 2i f_abc λc` (`f₁₂₃ = 1`, `f₄₅₈ = f₆₇₈ = √3/2`, …) on `RH.ThesisCh8.Sept.gm`, `gm_orth`, `jacobi`.
 12. [done 01-01, corrected: `RH.StrongCP.wilson_odd_zero` (odd charges have mean zero), `wilson_theta_reflects` (reflection sends `θ` to `−θ`), `theta_cp_points` (`θ ∈ πℤ`, so `0` and `π`), on ym_gap's vendored lattice; join 894] Strong CP as a theorem: under a reflection-invariant Wilson law, every observable odd under the reflection (the topological charge) has expectation
     zero. On `RH.OpenaiLawBridge` (`reflectConfig`, `wilsonExpectation`), `RH.ThesisCh8.Sept.Oh_facts`.
-13. The Y-junction at 120° (Fermat–Torricelli), beside `RH.ColourStack.pair_energy`, `confinement`; `sin θ + sin(θ+2π/3) + sin(θ+4π/3) = 0` and the
+13. **[done 2027-01-02: `RH.NightLight.Junction.colours_meet`, join 1046]** The Y-junction at 120° (Fermat–Torricelli), beside `RH.ColourStack.pair_energy`, `confinement`; `sin θ + sin(θ+2π/3) + sin(θ+4π/3) = 0` and the
     chain's cross-colour sum in §16.2 is identically zero (its coupling does nothing), on `RH.Stacking.om_cube`.
 14. **[done 2027-01-02: `RH.NightMatter.Jarlskog.two_none`, `three_do`, `commutator_det`, join 1029]** Jarlskog: a CP-odd invariant vanishes for two families and not for three, beside `RH.TurnCost.loop_product`.
 15. Asymptotic freedom `0 < 33 − 2n ↔ n ≤ 16` (the chain's 49.5 is wrong), beside `RH.ThesisCh8.Sept.betaZero`.

@@ -17801,3 +17801,4 @@ import Vendor.Whole.Jan02.NightLight.PrimeWalks
 import Vendor.Whole.Jan02.NightLight.LatticeLight
 import Vendor.Whole.Jan02.NightLight.HalfPoint
 import Vendor.Whole.Jan02.NightLight.TravellingPhoton
+import Vendor.Whole.Jan02.NightLight.Junction
