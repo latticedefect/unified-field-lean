@@ -195,3 +195,6 @@ end RH.NightSpace.ZetaBodies
 #print axioms RH.NightSpace.ZetaBodies.still_on_line
 #print axioms RH.NightSpace.ZetaBodies.still_in_strip
 #print axioms RH.NightSpace.ZetaBodies.centre_still
+#print axioms RH.NightSpace.ZetaBodies.zero_half
+#print axioms RH.NightSpace.ZetaBodies.one_plane
+#print axioms RH.NightSpace.ZetaBodies.still_xi_iff

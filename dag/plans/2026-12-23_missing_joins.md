@@ -24308,3 +24308,15 @@ The overnight run, on the relativistic pattern. `Vendor/Whole/Jan02/NightLight/B
 **What it teaches.** The mirrors of light's crystal are gravity's bounces near a singularity. Up to them there is no motion slower than light that is not made of light.
 
 **Classical, and said so.** The descent is Gauss's reduction of binary forms, in three numbers as Selling and Conway have it. That the colours are the sides of space is a reading. **Not here:** that the end on the table is the only one.
+
+## 1028. What the field of whole bodies costs is paid at the primes, and a ring of `N` bodies reads `Λ(N)`, 2027-01-02
+
+The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/WholeNumbers.lean`, `RH.NightSpace.WholeNumbers`, standard axioms, built.
+
+**What was there.** The modification `quotMod N` whose legs are the primes of `N`, with its change of degree `−Σ v_p(N) log p` (`RH.BsdRank.quotMod_degChange_eq_sum`, `quotInf_balancedInf_iff`), and the exact field of bodies at the speed of light (`RH.ShrinkingPair.SideBySide`, `RH.NightSpace.ZeroField`). No file joined a field of bodies to a whole number.
+
+**Proved.** Bodies at the roots of `F ∈ ℤ[X]`, with the multiplicities as energies (`field_is_bodies`). **`field_difference`**: between two whole numbers the field differs by `8(Δ(F(n)) − Δ(F(m)))`, `Δ` the change of degree at the primes, whatever the free function of `u` in the metric (`gauge_force`). **`between_eq`**, **`between_comm`**: the field of the roots of `F` summed over the roots of `G` is `8Δ(Res(F, G))`. **`free_iff`**: it is zero exactly when no prime divides the resultant. **`two_constellations`**: the difference for two constellations of one degree, free of the choice. **`ring_reads_prime_powers`**: with a body at each primitive `N`-th root of one, the field at `1` less the field at the centre is `−8Λ(N)`: `−8 log p` if `N` is a power of `p`, and nothing otherwise.
+
+**What it teaches.** The place at infinity of the arithmetic is the value of a gravitational field, and the product formula says that the primes pay for it.
+
+**Classical, and said so.** The product formula for the resultant, and `Φ_N(1) = p` or `1`. New is that the archimedean side is an exact field of bodies. **Not said:** that bodies in nature stand at algebraic numbers.
