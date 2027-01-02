@@ -1,10 +1,15 @@
 -- module Vendor/Whole/Dec31/LatticeWork/Clock.lean 0e976234d6e08f53
 -- module Vendor/Whole/Dec31/LatticeWork/HeckeForced.lean 3678773b0c57d47f
 -- module Vendor/Whole/Dec31/LatticeWork/Labels.lean b07e26b137279647
-'RH.LatticeWork.axes_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeWork.ways_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeWork.weights_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeWork.hecke_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeWork.hecke_forced_many' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeWork.gravity_forces_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeWork.axes_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeWork.labels_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeWork.space_forces_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeWork.gas_is_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeWork.work_follows_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeWork.one_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7942 MB, largest Lean process 7670 MB, 25 s compiling, done
+memguard: lowest available 21629 MB, largest Lean process 7930 MB, 6 s compiling, done

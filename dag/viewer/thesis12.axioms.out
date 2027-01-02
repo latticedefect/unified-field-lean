@@ -1,9 +1,141 @@
+-- module Vendor/Whole/Dec24/GravityLaw/Friedmann.lean 177a50ff7050d010
+-- module Vendor/Whole/Dec24/GravityLaw/Linearised/Newton.lean 70eb80a09471fc45
+-- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 77790aaaf17ae9e1
+-- module Vendor/Whole/Dec28/RadiationEntropy/ExactEnergy.lean e9298d8cd618526c
+-- module Vendor/Whole/Dec28/RadiationEntropy/RadiationEntropy.lean 1ee04934b5072a95
+-- module Vendor/Whole/Dec28/RadiationEntropy/SphereModes.lean b09a8e26d1790c78
+-- module Vendor/Whole/Dec28/TwistedTime/GravitationalEntropy.lean 1de4d2c65836de42
+-- module Vendor/Whole/Dec28/TwistedTime/Loop.lean e48f5fbd957e4ae3
+-- module Vendor/Whole/Dec28/TwistedTime/Periods.lean 6d690ad2f358ab99
+-- module Vendor/Whole/Dec28/TwistedTime/TwistedTime.lean 2b923455b419d79e
+-- module Vendor/Whole/Dec29/TorsionBounce/Metric.lean 4976026e69db04d1
+-- module Vendor/Whole/Dec29/TorsionBounce/TorsionBounce.lean ac436b7973702180
+-- module Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean 7ec7d3d07c50fb26
+-- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
+-- module Vendor/Whole/Dec30/WaysJoins/RungFrobenius.lean 14a92f2d664cfcbe
+-- module Vendor/Whole/Dec30/WaysJoins/WaveSpeed.lean a38d70ae3a87f04e
+-- module Vendor/Whole/Dec31/ExactRipple/ExactRipple.lean 28cd709ec1a5ed6b
+-- module Vendor/Whole/Dec31/OneLoop/UniverseTransfer.lean 4b13c37a14b03922
+-- module Vendor/Whole/Dec31/SpinningTop/Root.lean 0dce4489455ba237
+-- module Vendor/Whole/Dec31/SpinningTop/Row.lean 7d0a7968665480b0
+-- module Vendor/Whole/Dec31/SpinningTop/Rows.lean 71860acea2470bc4
+-- module Vendor/Whole/Dec31/SpinningTop/TwinEpochs.lean 32fe51fb53f1863f
+-- module Vendor/Whole/Dec31/SpinningTop/Universe.lean 43732dd3122397b8
+-- module Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean bf076f9e03a7f1a5
+-- module Vendor/Whole/Jan01/Barrier/Geometry.lean 78c9c8c343bc9ce7
+-- module Vendor/Whole/Jan01/DeltaUniverse/DeltaUniverse.lean e30c003536663628
+-- module Vendor/Whole/Jan01/DeltaUniverse/Flat.lean 84f86a4529f6a84f
+-- module Vendor/Whole/Jan01/FromSymmetry/FluxEmpty.lean 6475866375022939
+-- module Vendor/Whole/Jan01/OneConstant/UniverseHorizon.lean 28c285e2f2ef0129
+-- module Vendor/Whole/Jan01/OneTheory/CurveRoot.lean bf9d4baa9b1346ee
+-- module Vendor/Whole/Jan01/Pauli/Moving.lean 08601271bbe57274
+-- module Vendor/Whole/Jan01/ShrinkingPair/Einstein.lean 7b9caece13958c7a
+-- module Vendor/Whole/Jan01/ShrinkingPair/VacuumPush.lean 4f4bd82e28721375
+-- module Vendor/Whole/Jan01/SphereField/ClosedWorld.lean 36e9913868790eb0
+-- module Vendor/Whole/Jan01/SphereField/Observer.lean 31449b1208cfc8fa
+-- module Vendor/Whole/Jan01/SphereWaves/LightGraviton.lean 0f647a15d7a5a8d8
 -- module Vendor/Whole/Jan01/ThesisCh12/Bounce.lean 16f43cab6daf8a12
--- module Vendor/Whole/Jan01/ThesisCh12/FieldEq.lean 827d79ca8f78afe6
 -- module Vendor/Whole/Jan01/ThesisCh12/FreeFloor.lean 71de92cafe0a83a7
 -- module Vendor/Whole/Jan01/ThesisCh12/KreinGas.lean 06fae77228e56379
 -- module Vendor/Whole/Jan01/ThesisCh12/Stiffness.lean 4b0a517467ab0596
 -- module Vendor/Whole/Jan01/ThesisCh12/TimeMirror.lean 2e85d7ecf7982d49
+-- module Vendor/Whole/Jan01/ThesisCh12/TreeJoins.lean da707b725cecc340
+-- module Vendor/Whole/Jan01/TorsionForms/Bounce.lean e6fea95a55ddaf6b
+-- module Vendor/Whole/Jan01/TorsionForms/Electron.lean 574af55c0f1f69d6
+-- module Vendor/Whole/Jan01/TorsionForms/Field.lean c7b565f60e5c8998
+-- module Vendor/Whole/Jan01/TorsionForms/Turns.lean 60dc5125f4d89710
+-- module Vendor/Whole/Jan01/TwinParity/Close.lean 9367dc752fbd720c
+'RH.ShrinkingPair.einstein_gives_the_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.kepler_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Linearised.inverse_square_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.kepler_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.no_circle_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FromSymmetry.natural_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.turns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.wall_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.curve_no_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.curv_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.graviton_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.four_spins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.graviton_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExactRipple.ripples_become_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.waves_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.split_is_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.close_to_flat_universe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.close_to_flat_universe_iff_no_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.static_universe_iff_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.modes_are_twisted_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.potential_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.recollapse_iff_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Propagator.photon_recollapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsAeon.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsAeon.end_of_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsAeon.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.life_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.life_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsComplexUniverse.half_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.twisted_iff_never_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.entropy_eq_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.entropy_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.tendsto_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.entropy_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.entropy_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.modes_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.modes_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.scalar_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.cub_eq_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.radEntropy_curv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.never_turns_iff_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.delta_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.eisenstein_recollapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.delta_universes_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.lehmer_iff_never_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.never_flat_below_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeltaUniverse.flat_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.einstein_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.euc_is_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.golden_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.one_growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.flip_is_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.euc_bkl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.squares_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.row_ends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.golden_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.rates_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.row_is_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.row_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.twinParityZ_iff_epochs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinParity.twinParityZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.sheared_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.dust_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.dust_hdot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.turning_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.bianchi_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.bianchi_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.Bounce.ratio_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.scalar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.TreeJoins.curvature_is_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.spin_bounce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.spin_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.aligned_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.electron_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionForms.field_no_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.radiation_free_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh12.FreeFloor.bounce_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.empty_is_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.entropy_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.two_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.empty_is_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.hole_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereField.observer_warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereField.not_a_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereField.closed_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_isEigen_iff_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.EinsteinLimit.rootIIVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.UniverseMix.superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.Stiffness.rung_stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.Stiffness.electron_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.Stiffness.proper_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11,18 +143,8 @@
 'RH.ThesisCh12.TimeMirror.sector_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.TimeMirror.photon_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.TimeMirror.cross_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.FieldEq.conj_reverses_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.KreinGas.first_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.KreinGas.never_condense' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh12.KreinGas.occupation_sign_167' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.KreinGas.golden_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.dust_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.dust_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.dust_hdot' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.turning_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.bounce_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.curvature_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.bianchi_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.Bounce.bianchi_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh12.FreeFloor.bounce_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27868 MB, largest Lean process 7925 MB, 19 s compiling, done
+'RH.ThesisCh12.KreinGas.never_condense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Pauli.forward_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- each line is read off the log of the build that printed it, off another page’s record of the same module, or was printed from the compiled module (2027-01-01)

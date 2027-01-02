@@ -145,3 +145,25 @@ the trace at the fibre `n² + 2n + 4 = 0` as the cubic Jacobi sum.
 ## Built this pass (join 848)
 
 `Vendor/Whole/Jan01/TwinFq/Infinite.lean`, `Vendor/Whole/Jan01/BoundedGaps/Polignac.lean`: standard axioms, built.
+
+## The waves at `h = 2`, and the Frobenius phase of 163 and 167 (Tom, 2027-01-01: "apply the waves interference and new math to twin primes", "has something to do with phase of the forbenius 163 167")
+
+**The interference route is being built** in `Vendor/Whole/Jan01/AlmostEveryGap/` (another session, same day; plan `2027-01-01_almost_every_gap.md`): the pair count at gap `h`
+is the `h`-th harmonic of `|S|²` (`harmonic_eq`), the bright fringes give `𝔖(h)` (`singSeries_even`), GRH makes the rest faint, and Parseval gives every gap but
+`C x^{3/4} log¹⁶ x`. At one named gap it stops: the faint part carries energy `x log x`, the signal at `h = 2` is `x`, and nothing known sets the phase of the faint
+part at `h = 2`. Among even gaps `h = 2` has the smallest singular series (`𝔖(h) = 2C₂ ∏_{p ∣ h, p > 2} (p − 1)/(p − 2) ≥ 2C₂`, equality exactly at powers of 2):
+of all even gaps, the twin gap gets the least help from the clocks.
+
+**The Frobenius phase of 163 at 167** (computed 2027-01-01, point count over `𝔽_q`, not Lean). On the curve with CM by `ℚ(√−163)`, `j = −640320³`, the trace of
+Frobenius at `167` is `a = 4`: `a² − 4·167 = −4·163`, so Frobenius is `π = 2 + √−163`, `|π|² = 167`, phase `cos θ = 2/√167`. The pair `163, 167` is one Frobenius:
+the gap `4 = 2²` is `(Re π)²`. The law (Deuring; class number one): for `D ∈ {3, 7, 11, 19, 43, 67, 163}` and a prime `q = D + h²`, Frobenius at `q` is `h ± √−D`,
+trace `±2h`. At Euler's primes `n² + n + 41` the same curve has `4q = (2n + 1)² + 163`, trace `±(2n + 1)` (computed at `41, 43, 47, …, 373`).
+
+**What it gives twins.** The gap `2` is not a square, so no twin pair is of that form. The nearest reading is `2(p + 2) = |2 + √−2p|²` in `ℤ[√−2p]`: Frobenius at
+`p + 2` in the ring class field of `ℚ(√−2p)` is the class of the ramified prime over `2`. That holds for every `n` with `n + 2` prime, `n` prime or not: the phase
+is read off after the pair is given, and it does not say that `p` is prime (as every structural reading so far). Within one CM field two twin Frobenius traces
+satisfy `t′² − t² = 8 − D(u′² − u²)`; at `u = u′ = 1`, `D = 163` the only solution is `41, 43`.
+
+Open, as before: infinitely many `n` with both prime; the phase would have to act on the pair, not be read from it.
+
+Built 2027-01-01 (join 923, `Vendor/Whole/Jan01/Frobenius163/Frob167.lean`, standard axioms): `RH.Frobenius163.trace_eq` (`a₁₆₇ = −4` on LMFDB 26569.a1), `twist_trace_eq` (`+4` on its twist by `−1`), `frobenius_root` (`π = −2 + √−163`).

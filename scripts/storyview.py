@@ -17,7 +17,7 @@ OUT, AXF = P('dag', 'viewer', 'story.html'), P('dag', 'viewer', 'story.axioms.ou
 CITED = [('Dec18/TurokCmHartnollMp/HeckeHoles', ['hole_two_horizons_iff', 'hole_no_horizon_iff']), ('Dec29/WeilModel/WeilModel', ['hasse']), ('Dec24/PrimeLayer/DecayCone', ['cone_iff_local_rh']),
          ('Dec27/PastExtremal/Root', ['every_level_root']), ('Dec30/ThesisCh5/EveryLevel', ['photon_first_every_level']), ('Dec30/WaveSystem/ModularSpectrum', ['surface_isEigen_iff_zeta', 'surface_rh_iff_vertical']),
          ('Dec24/AlpogePortErh/PortErh', ['riemann_hypothesis']), ('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec30/EinsteinLimit/Vacuum', ['rootIIVacuum']), ('Jan01/UnfoldedMomentum/JointVac', ['rootIIVacuumUnfolded']),
-         ('Dec31/RipplesLight/RootIILight', ['rootII_light']), ('Dec31/CurvatureGap/Gap', ['gap_ranges', 'gap_every_coupling']), ('Dec31/CurvatureGap/Loop', ['wilson_loop_area']), ('Dec31/AlphaNetwork/FromNetwork', ['alpha_from_network'])]
+         ('Dec31/RipplesLight/RootIILight', ['rootII_light']), ('Dec31/CurvatureGap/Gap', ['gap_ranges', 'gap_every_coupling']), ('Dec31/CurvatureGap/Loop', ['wilson_loop_area']), ('Jan01/OneLagrangian/Between', ['light_between'])]
 
 
 def main():
@@ -122,7 +122,7 @@ BODY = r'''
     <a href="chapter11.html"><i>11</i><b>What happens when you look?</b><span>Asking one question flips the answers to another, and nobody keeps count.</span></a>
     <a href="thesis12.html"><i>12</i><b>What is gravity?</b><span>The cell is soft to a twist and stiff to a squeeze, and a universe can turn back.</span></a>
   </div>
-  <p class="big">One number to take away. The strength of light is measured as one part in 137.035999. From the table of this net comes 137.035999083999997850… ({{alpha_from_network}}). Every step from the table to that number is proved. Why its parts stand where they do is not known yet.</p>
+  <p class="big">One number to take away. The strength of light is measured as one part in 137.035999. From this net, and the 240 roots of a lattice called <span class="mono">E₈</span>, comes 137.0359991494… ({{light_between}}). Every step to that number is proved, and no digit was put in. Why matter goes by those roots is not known yet.</p>
   <p class="big">Be clear about what is what. The mathematics on those nine pages is checked. That nature is built like this is the thesis’s claim, and no proof can settle that. Only measurements can.</p>
   <p class="big doors">Further in: <a href="thirds.html">Why do quarks have a third of a charge?</a> · <a href="quarks.html">The quarks</a></p>
 </section>

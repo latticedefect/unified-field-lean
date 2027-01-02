@@ -3,10 +3,11 @@
 -- module Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean 32d26f3d5c53b07a
 -- module Vendor/Whole/Dec31/DedekindGalois/QbGalois.lean 3aa401ebcb1ec22a
 -- module Vendor/Whole/Dec31/ThesisCh4/CharPoly.lean e5016a415f93d76b
--- module Vendor/Whole/Dec31/ThesisCh4/GoldenCore.lean 3170beffe6e9e55c
 -- module Vendor/Whole/Dec31/ThesisCh5/DiracKernel.lean 865db0e00db5f36f
 -- module Vendor/Whole/Dec31/ThesisCh5/FrameworkPorts.lean a3d13e634cb5abe0
+-- module Vendor/Whole/Dec31/ThesisCh5/GoldenSurface.lean 5172165fd0648191
 -- module Vendor/Whole/Dec31/ThesisCh5/GraphTriple.lean 14287235710eae7e
+-- module Vendor/Whole/Dec31/ThesisCh5/SmallEigenvalue.lean a9fff71fede813f9
 -- module Vendor/Whole/Dec31/ThesisCh5/VacuumPrime.lean 91618d20cd2b35d4
 -- module Vendor/Whole/Dec31/ThesisCh5/Wires.lean 3a1f11db5e5347cc
 -- module Vendor/Whole/Dec31/ThesisCh5/Wires2.lean 3c2efbd0c6b46185
@@ -15,23 +16,22 @@
 'RH.ThesisCh5.Wires2.network_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.Triple.brandt_dstar_mul_incid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.Triple.brandt_dirac_sq_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh5.Triple.brandt_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.Triple.grading_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Thesis.Framework.Brandt.Ch5.photon_zero_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.Triple.brandt_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.Triple.ker_dE' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.Triple.dirac_zero_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.Ch5.photon_zero_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh4.charpoly_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh4.golden_off_cm' depends on axioms: [propext]
 'RH.DedekindGalois.Qb.galois_S12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.SmallEigenvalue.smallest_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.frobenius_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.golden_is_frobenius_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Framework.Substrate.SpinlessBootstrap.frobenius_odd_eigenvectors' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Framework.Substrate.SpinlessBootstrap.no_conjugate_edge_no_phi' does not depend on any axioms
 'Framework.Substrate.SpinlessBootstrap.two_pair_odd_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.GoldenSurface.golden_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.Wires.cusp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.photon_first_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.gap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9.gap_floor_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.VacuumPrime.vacuum_prime_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27902 MB, largest Lean process 10606 MB, 23 s compiling, done
+memguard: lowest available 10580 MB, largest Lean process 10281 MB, 57 s compiling, done

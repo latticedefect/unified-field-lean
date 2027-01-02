@@ -1,35 +1,178 @@
+-- module Vendor/Whole/Dec14/TreeTrapping/TreeTrapping.lean a8a9e7553926f505
+-- module Vendor/Whole/Dec23/FltInputs/EveryLevel.lean f7999fc9b54a18a2
+-- module Vendor/Whole/Dec25/RootIILimit/HeatWave.lean 9a1f9f745e170ca8
+-- module Vendor/Whole/Dec26/DiracTwistor/Maxwell.lean fef9abeabc2a39db
+-- module Vendor/Whole/Dec29/CircuitPrice/Gates.lean 7364d6924ca0519a
+-- module Vendor/Whole/Dec29/CircuitPrice/Pairs.lean 638a419a734e696a
+-- module Vendor/Whole/Dec29/CircuitPrice/Swap.lean c2a9e524347a4880
+-- module Vendor/Whole/Dec29/CircuitPrice/Teleport.lean b03a663914829fd5
+-- module Vendor/Whole/Dec29/CircuitPrice/UnitarySwap.lean 1da5bbbf7fc258c8
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
--- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean 625773b532daaa01
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean 668b925c6d1ce83d
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/Readout.lean 24e685f9bafeeeb3
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
+-- module Vendor/Whole/Dec30/OneRule/Rule.lean 0bd3686f483200e5
 -- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 0da1aad4f5a6d91e
--- module Vendor/Whole/Dec31/ThesisCh4/CharPoly.lean e5016a415f93d76b
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 2124c47ba1f24787
+-- module Vendor/Whole/Dec31/EnergyTime/EnergyTime.lean 6a406c506abe46d7
+-- module Vendor/Whole/Dec31/SpinningTop/CoupledTops.lean a18594e86292f9f7
+-- module Vendor/Whole/Dec31/SpinningTop/QubitAxes.lean 1151b33b805be664
+-- module Vendor/Whole/Dec31/ThesisCh10/Spacetime.lean 7fda18a3171a125c
+-- module Vendor/Whole/Dec31/UniverseMix/UniverseMix.lean bf076f9e03a7f1a5
+-- module Vendor/Whole/Jan01/Barrier/Barrier.lean 8facbca850477880
+-- module Vendor/Whole/Jan01/Barrier/Geometry.lean 78c9c8c343bc9ce7
+-- module Vendor/Whole/Jan01/CurveSatoTate/Curves.lean 917225a821279272
+-- module Vendor/Whole/Jan01/FrictionJoin/Arrow.lean 005f1e026edba422
+-- module Vendor/Whole/Jan01/InterferenceStitch/Frobenius.lean 068a7a26cf15bdbf
+-- module Vendor/Whole/Jan01/InterferenceStitch/Readout.lean a1bc31c18a0976a6
+-- module Vendor/Whole/Jan01/InterferenceStitch/Returns.lean 33f42f6ed0b28365
+-- module Vendor/Whole/Jan01/InterferenceStitch/Satake.lean 5a9d6773bcb913ca
 -- module Vendor/Whole/Jan01/OneConstant/Record.lean 8db5ccdabb58b0e6
+-- module Vendor/Whole/Jan01/OneLagrangian/Action.lean ae7a30ef4631a9d2
+-- module Vendor/Whole/Jan01/OneLagrangian/Light.lean 418f7f18ae536dd5
+-- module Vendor/Whole/Jan01/OneLagrangian/Limit.lean b744b288a2500e0b
+-- module Vendor/Whole/Jan01/OneTheory/CurveRoot.lean bf9d4baa9b1346ee
+-- module Vendor/Whole/Jan01/Pauli/Exclusion.lean 54977e44e2b7d340
+-- module Vendor/Whole/Jan01/Pauli/Primes.lean 783599112ab9f77e
+-- module Vendor/Whole/Jan01/Pauli/Stable.lean 990054a729fab6c5
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Box.lean d6d6feda47878c93
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Clock.lean 6b4ab8f9402d7f5d
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Current.lean 71c7b17a27601833
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Free.lean 0123e44aba7b7901
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Interference.lean a003b08b32740b2d
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Slow.lean 24f90050e150e3d8
+-- module Vendor/Whole/Jan01/SchrodingerJoin/Washes.lean fd6c3e2889612f59
+-- module Vendor/Whole/Jan01/ShrinkingPair/QuantumProved.lean dbb99c200739df7f
+-- module Vendor/Whole/Jan01/Snap/Snap.lean 14b5224e7d882fd7
 -- module Vendor/Whole/Jan01/ThesisCh11/Bell.lean 895489b646a625cc
+-- module Vendor/Whole/Jan01/ThesisCh11/Bounds.lean 6333b41b5744627f
+-- module Vendor/Whole/Jan01/ThesisCh11/Closes.lean 6b09e6ef34d8cc16
 -- module Vendor/Whole/Jan01/ThesisCh11/QM.lean 0116a494f4a83182
-'RH.MeasurementFrobenius.golden_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeasurementFrobenius.definite_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeasurementFrobenius.uncertainty_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh11.Bell.galois_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh11.Bell.local_chsh' depends on axioms: [propext, Quot.sound]
-'RH.ThesisCh11.Bell.local_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh11.Bell.chsh_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh11.Bell.no_signalling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.all_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.no_fringes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.two_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.fringes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.lattice_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.hop_to_schrodinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.hop_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.hop_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.hop_is_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.one_massless_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.dirac_to_schrodinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh10.Spacetime.fcc_is_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.dirac_of_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.maxwell_of_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.charge_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.charge_kept_electron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.maxwell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.feel_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.maxwell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.unitarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.tunnel_is_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.prime_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.circle_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.hyperbola_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.wall_is_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.turns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.wall_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.wall_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Barrier.prime_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.ramanujan_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TreeTrapping.bound_state_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TreeTrapping.no_bound_state_in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TreeTrapping.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TreeTrapping.binds_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TreeTrapping.vacuum_bound_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Friction.hops_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.Heat.uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.snap_idem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.snapCoeff_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.snap_blurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.snap_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.snap_of_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.readout_z2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.dirac_snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Snap.vortex_of_unsnapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyTime.half_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyTime.half_quantum_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.coupled_controlled_halfTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.ising_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.cz_to_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Quantum.six_entangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Quantum.no_product_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.run_unitary_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.wire_triangle_of_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.run_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.run_teleport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.price_teleport_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.Pairs.pairs_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.curve_strictRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneRule.hasse_is_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InterferenceStitch.hecke_is_two_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurveSatoTate.curve_second_moment_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InterferenceStitch.density_is_fringes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.Z_anticomm_X' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.readout_of_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.H_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.H_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.chsh_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.galois_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.coev_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.sync_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.sync_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.local_chsh' depends on axioms: [propext, Quot.sound]
+'RH.ThesisCh11.Bell.local_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bell.no_signalling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.uncertainty_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.definite_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.two_torsion_toPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinningTop.Qubit.pauli_comm_symp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.readout_eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.readout_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.monitor_monitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.write_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.told_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.record_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.record_is_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.many_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneConstant.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MeasurementFrobenius.Tp_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InterferenceStitch.readout_is_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InterferenceStitch.odd_is_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.time_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.time_is_snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SchrodingerJoin.phase_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.readout_trivial_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Tp_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InterferenceStitch.frobenius_keeps_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.golden_is_frobenius_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.is_isogeny_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bounds.trace_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bounds.born_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bounds.chsh_expectation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bounds.ramanujan_eq_tsirelson_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Bounds.ell_not_chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.run_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.price_bell_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.no_bell_from_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.bell_needs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Closes.flip_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.Closes.flip_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh11.detailed_balance' depends on axioms: [propext, Quot.sound]
+'RH.Thesis.Framework.QuantumMechanics.born_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh11.round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh11.born_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Thesis.Framework.QuantumMechanics.born_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh11.detailed_balance' depends on axioms: [propext, Quot.sound]
-'RH.ThesisCh4.charpoly_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27733 MB, largest Lean process 10362 MB, 24 s compiling, done
+'RH.Pauli.no_two_in_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Pauli.two_kinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Pauli.electron_is_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Pauli.prime_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.UniverseMix.superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.UniverseMix.not_one_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.UniverseMix.rootII_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- each line is read off the log of the build that printed it, off another page’s record of the same module, or was printed from the compiled module (2027-01-01)

@@ -1,32 +1,149 @@
+-- module Vendor/Whole/Dec25/AbcStacking/ColourStack.lean 2607f2ef87575218
+-- module Vendor/Whole/Dec27/ColourTime/ColourTime.lean 596c38963b81c866
+-- module Vendor/Whole/Dec30/MassRule/TurnCost.lean 17bc76ff5b9dd2a2
+-- module Vendor/Whole/Dec30/MassRule/TurnHand.lean 345f24e9dec6090d
 -- module Vendor/Whole/Dec30/ThesisCh8/Generations.lean 852897cfaf263cfa
 -- module Vendor/Whole/Dec30/ThesisCh8/Octonion.lean 3c2c255d93998df9
 -- module Vendor/Whole/Dec30/ThesisCh8/Roots.lean 7e0de7da76542dd3
+-- module Vendor/Whole/Dec31/FamilyCoupling/Broken.lean 82ba307c78d2ba50
+-- module Vendor/Whole/Dec31/FamilyCoupling/Masses.lean be9b9bafe0db419a
+-- module Vendor/Whole/Dec31/FamilyCoupling/OneCoupling.lean 29813b24cc1b2b44
 -- module Vendor/Whole/Dec31/ThesisCh8/Cell.lean ae85e96a1e07bcc9
 -- module Vendor/Whole/Dec31/ThesisCh8/Counts.lean 9727271c6586f898
 -- module Vendor/Whole/Dec31/ThesisCh8/DerOct.lean 9a3af413cd2d0095
+-- module Vendor/Whole/Dec31/ThesisCh8/F4G2.lean a196ffc9ee0d3bec
 -- module Vendor/Whole/Dec31/ThesisCh8/Fano.lean b849d84afd88538c
+-- module Vendor/Whole/Dec31/ThesisCh8/Lie.lean eb2eebccc8721e1a
 -- module Vendor/Whole/Dec31/ThesisCh8/Su3Stab.lean c64b633ee0d199b9
+-- module Vendor/Whole/Jan01/ExceptionalSplits/E8Colour.lean c4883bfcc30c5513
+-- module Vendor/Whole/Jan01/FourColours/FamilyShape.lean cd8fa7733715d071
+-- module Vendor/Whole/Jan01/FourColours/Frame.lean e3a71cca5a76017f
+-- module Vendor/Whole/Jan01/FourColours/Legs.lean c82dfd496bc82e9c
+-- module Vendor/Whole/Jan01/FourColours/Seven.lean 1e8b67bb970cac66
+-- module Vendor/Whole/Jan01/Leptons/Fields.lean b0e86c405d75a1d2
+-- module Vendor/Whole/Jan01/Leptons/Neutral.lean cb1cf8d89672fe65
+-- module Vendor/Whole/Jan01/Leptons/Relation.lean 559c03d5f36bccb5
+-- module Vendor/Whole/Jan01/LightVortex/Confinement.lean 00302c789c4949c6
+-- module Vendor/Whole/Jan01/LightVortex/ThreeLeptons.lean 56026d9649a00b96
+-- module Vendor/Whole/Jan01/LightVortex/WaveMasses.lean 1c381338a8bedc57
+-- module Vendor/Whole/Jan01/PlaneSeven/Joins.lean 04831a782c16d32d
+-- module Vendor/Whole/Jan01/PlaneSeven/Seven.lean 5012991096591566
+-- module Vendor/Whole/Jan01/WhichColour/Exchange.lean 64f37e121976d774
+'RH.ColourStack.word_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.twelve_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.over_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.colour_eq_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.baryon_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.word_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.slip_keeps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.pair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.nbr_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.invariant_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh8.Sept.trace_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnHand.crystal_no_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnHand.mirror_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnHand.mass_is_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.fano_is_pg22' depends on axioms: [propext]
+'RH.ThesisCh8.Sept.hamming_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.assoc_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.hurwitz_lines_meet_at_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.colour_complex_structure' depends on axioms: [propext, Quot.sound]
 'RH.ThesisCh8.colour_frame' depends on axioms: [propext]
-'RH.ThesisCh8.hurwitz_lines_meet_at_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PlaneSeven.corners_are_fano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PlaneSeven.corners_give_e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.adQ_in_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.finrank_der' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.finrank_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.e7_images' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh8.Sept.adQ_in_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.Sept.stab_eq_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh8.Sept.colour_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh8.neutral_iff_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh8.gen16_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.gluon_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.trace_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.scalar_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExceptionalSplits.card_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExceptionalSplits.matter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ExceptionalSplits.matter_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.placeRoot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.digits_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.matter_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.card_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.card_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.fractional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.charge_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.colour_never_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.where_states_are' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.generation_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.one_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.gen16_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.colour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.su2L_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.exotics' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.singlet_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh8.charges_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26364 MB, largest Lean process 5667 MB, 3 s compiling, done
+'RH.ThesisCh8.Sept.colour_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.Sept.phiG_root_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.octonion_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.tor_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.all_of_them' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.octonion_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.long_is_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.others_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.branching_either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.long_is_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.charge_tells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.exchange_lat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.exchange_ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.exchange_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WhichColour.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.tri_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.lift_dot_node_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.hand_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.hand_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.tri_keeps_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.not_colour_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.triality_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.kept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.roots_weigh_the_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.states_are_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.confined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.elec_closes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.elec_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.elec_is_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.line_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.leptons_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.third_is_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.same_levels_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnCost.sum_over_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnCost.pair_is_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnCost.dirac_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnCost.fair_turns_no_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.one_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.one_of_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.seven_couplings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.massMatrix_vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.vol_makes_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.three_masses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.vol_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.vol_is_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.turn_is_vol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.koide_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FamilyCoupling.koide_of_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.up_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.up_quarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourColours.down_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.electron_is_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.same_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.product_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.neutral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Leptons.three_massless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.tau_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightVortex.electron_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh8.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- each line is read off the log of the build that printed it (2027-01-01); the lines of WhichColour/Octonion are of the build of 15:55, and its module has to be built again before --axioms can renew them

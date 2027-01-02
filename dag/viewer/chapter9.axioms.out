@@ -1,29 +1,122 @@
 -- module Vendor/Whole/Dec14/HorizonFreeEnergy/HorizonFreeEnergy.lean 642917dfeb3307aa
 -- module Vendor/Whole/Dec14/HorizonHecke/HorizonHecke.lean 75ea6c4ff34382fc
 -- module Vendor/Whole/Dec18/SethWilsonNotes/WilsonLoops.lean 000fe3d6d402b9e5
--- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
--- module Vendor/Whole/Dec29/YMLight/PatchEnds.lean c8dcbb85b870f90d
+-- module Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean 9bd0f40ec81a9e3f
+-- module Vendor/Whole/Dec24/TwoDTransfer/WilsonSlice.lean 073641e42c4f563c
+-- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzFourD.lean 10879e19004b9044
+-- module Vendor/Whole/Dec25/HurwitzGauge/ObsGeneric.lean 4e7e2fb869ec1d02
+-- module Vendor/Whole/Dec27/ColourClimb/StringAllN.lean e46d1f5e725e4140
+-- module Vendor/Whole/Dec27/ColourOrbits/ColourMass.lean 89ae908a953f7a1f
+-- module Vendor/Whole/Dec27/PastExtremal/CarryOver.lean e03bd3020515db5b
+-- module Vendor/Whole/Dec27/PastExtremal/Root.lean 037525ea644c1419
+-- module Vendor/Whole/Dec28/CurvatureBite/Flat.lean 89498020be84da31
+-- module Vendor/Whole/Dec28/CurvatureBite/SharpStep.lean 7d51c52bb7ab8687
+-- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
+-- module Vendor/Whole/Dec29/GLnGalois/LatticeParameter.lean 903ed977f380580e
+-- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
+-- module Vendor/Whole/Dec29/ZeroFree/Coupling.lean d35e3b9908b577f4
+-- module Vendor/Whole/Dec30/ThesisCh9/Blocked.lean 8b1ff49b1446594a
+-- module Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean 846935b6ccf07855
 -- module Vendor/Whole/Dec30/ThesisCh9/Checks.lean 8a3eab324805c88b
 -- module Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean 32d26f3d5c53b07a
+-- module Vendor/Whole/Dec30/ThesisCh9/Joint.lean 58d7731babb5022f
 -- module Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean ba14c8f5fd0afa03
 -- module Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean f16b99641a360222
+-- module Vendor/Whole/Dec30/ThesisCh9/Tiling.lean 12cd8c4932d2c84a
+-- module Vendor/Whole/Dec31/CurvatureGap/Frame.lean bc854462b55c1388
 -- module Vendor/Whole/Dec31/CurvatureGap/Gap.lean c671aba9b198ce87
 -- module Vendor/Whole/Dec31/CurvatureGap/Loop.lean 6e51ace59d058748
-'RH.ThesisCh9.fractions_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- module Vendor/Whole/Dec31/CurvatureGap/MixStrip.lean 9a3b62b4e92499dc
+-- module Vendor/Whole/Dec31/CurvatureGap/OneLink.lean cfd2c2eef8bd3e2f
+-- module Vendor/Whole/Dec31/CurvatureGap/Poincare.lean 392411152f4f1932
+-- module Vendor/Whole/Dec31/PrimePlaquette/PrimePlaquette.lean 4ff82ed8fc1d428c
+-- module Vendor/Whole/Dec31/ThesisCh9/Graphs.lean 4b5e23f381820bb8
+-- module Vendor/Whole/Jan01/CrystalStep/PhaseGap.lean 18ee4c5da125483e
+-- module Vendor/Whole/Jan01/CurveSatoTate/Curves.lean 917225a821279272
+-- module Vendor/Whole/Jan01/FixedNetwork/NoFixedNetwork.lean a186aa69b04b9c0d
+-- module Vendor/Whole/Jan01/FoldedLight/Boxes.lean c53c616581d623d7
+-- module Vendor/Whole/Jan01/FoldedLight/Fold.lean cc8f1697629ae7fc
+-- module Vendor/Whole/Jan01/OneTheory/CurveRoot.lean bf9d4baa9b1346ee
+-- module Vendor/Whole/Jan01/OneTheory/DeltaRoot.lean 0206f90ce8ac9ed3
+-- module Vendor/Whole/Jan01/OneTheory/Everywhere.lean 0e967ccd6bfb1d5c
+-- module Vendor/Whole/Jan01/QuarkFirst/EveryCoupling.lean 466b1b6fea5072a8
+-- module Vendor/Whole/Jan01/VolumeRoot/VolumeRoot.lean 0d8a2578c4144a8e
+'RH.OneTheory.band_iff_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.curve_strictRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.curve_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.four_instances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.delta_strictRoot_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.wave_root_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.vacuum_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.lattice_root_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTheory.open_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurveSatoTate.curve_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.wilson_of_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WilsonLoops.wilson_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.returns_are_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.exact_tension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePlaquette.network_is_even_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.lattice_yangMills_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.curvature_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.lipInfl_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.mean_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.poincare_every_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureGap.wilson_loop_area' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.PatchWide.endLoss_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.endForget_of_endLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourClimb.string_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureGap.gap_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureGap.gap_every_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.noZeros_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourOrbits.mass_four_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuarkFirst.one_quark_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuarkFirst.first_orbit_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuarkFirst.excited_le_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoDTransfer.uniformGap2D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTorus.twisted_torus_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTorus.twisted_torus_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalStep.phase_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CrystalStep.levels_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ZeroFree.gap_of_noZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.floor_is_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9.gap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9.gap_floor_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh9.floor_is_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.floor_ratio_gt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.strictRoot_iff_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9.tower_ratio_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh9.surface_gap_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.joint_floor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.pair_decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9Sept.Graphs.t210_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonFreeEnergy.deriv_offShell_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonFreeEnergy.offShell_monotoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.r1_couplingStar_eq_temp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonHecke.freeEnergy_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonHecke.matter_le_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonHecke.degree_int' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 28502 MB, largest Lean process 10458 MB, 28 s compiling, done
+'RH.PastExtremal.link_is_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PastExtremal.every_level_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PastExtremal.uniformGap_iff_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PastExtremal.Step.strictRoot_iff_no_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.exists_block_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.blocked_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FixedNetwork.no_fixed_network_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VolumeRoot.volume_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VolumeRoot.exchange_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.flow_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.running_block_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.ricci_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.running_fewer_doublings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.mk_block_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.fractions_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.not_sum_three_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.fcc_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh9.tiling_iff_ads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureBite.peak_step_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureBite.light_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeTurns.light_and_gluons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeTurns.su2_angle_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldedLight.folded_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldedLight.lowest_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzGauge.hurwitz_fourD_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzGauge.one_point_fourD_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- each line is read off the log of the build that printed it, off another page’s record of the same module, or was printed from the compiled module (2027-01-01)

@@ -9,4 +9,3 @@
 'RH.LateHorizon.hole_from_light' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LateHorizon.prime_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LateHorizon.prime_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8207 MB, largest Lean process 5460 MB, 17 s compiling, done

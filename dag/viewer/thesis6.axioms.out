@@ -1,6 +1,7 @@
 -- module Vendor/Whole/Dec14/AlphaDigits/AlphaDigits.lean 5cd339528294883b
 -- module Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean c6155a4c9f720cd2
 -- module Vendor/Whole/Dec31/ThesisCh6/Degree16.lean 397e99286273d292
+-- module Vendor/Whole/Dec31/ThesisCh6/DegreeAlpha.lean 49cf3726fdd11780
 -- module Vendor/Whole/Dec31/ThesisCh6/DigitStructure.lean f8f38efe393e2885
 -- module Vendor/Whole/Dec31/ThesisCh6/EtaCharacter.lean 2febcbdcad932580
 -- module Vendor/Whole/Dec31/ThesisCh6/FrameworkAlpha.lean 6ccade391beb41fb
@@ -8,6 +9,12 @@
 -- module Vendor/Whole/Dec31/ThesisCh6/Open.lean fe126885eb907380
 -- module Vendor/Whole/Dec31/ThesisCh6/Sectors.lean 8480a5ce16f2d3fe
 -- module Vendor/Whole/Dec31/ThesisCh6/Weil.lean 161f61773c6a1e8b
+-- module Vendor/Whole/Jan01/CuspDressing/CuspDressing.lean 924172d4165f5e03
+-- module Vendor/Whole/Jan01/CuspDressing/Price.lean 0ed303fc04292840
+-- module Vendor/Whole/Jan01/CuspDressing/Returns.lean 8f4d6326b17220db
+-- module Vendor/Whole/Jan01/CuspDressing/Sea.lean 6383b51bccea9949
+-- module Vendor/Whole/Jan01/OneLagrangian/Between.lean 4c16eedfa399d7b6
+-- module Vendor/Whole/Jan01/OneLagrangian/Cell.lean 2706fa9b26805a7f
 'RH.AlphaDigits.backbone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlphaDigits.digits_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh6.Sectors.cavity_by_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,12 +23,32 @@
 'RH.Thesis.Framework.Alpha.Ch6.full_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh6.Open.iterate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh6.Open.geometry_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh6.Degree16.geometry_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh6.InterlaceAlpha.alpha_interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh6.DigitStructure.balanced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh6.Weil.corner_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh6.EtaCharacter.abelianization_SL2Z' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh6.EtaCharacter.etaAb_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.InterlaceAlpha.alpha_root_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.Degree16.geometry_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.DegreeAlpha.alpha_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlphaNetwork.digits_from_network' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlphaNetwork.alpha_from_network' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 29183 MB, largest Lean process 10602 MB, 24 s compiling, done
+'RH.ThesisCh6.DigitStructure.smith_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.DigitStructure.integer_solution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.DigitStructure.balanced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.DigitStructure.balanced_norm_24404' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.DigitStructure.smaller_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.EtaCharacter.abelianization_SL2Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.EtaCharacter.etaAb_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh6.Weil.corner_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.cusp_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.first_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.one_full_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.sea_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.sea_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.rule_is_sea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.chance_240' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.delta_from_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.light_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CuspDressing.matter_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.light_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.two_deltas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.dark_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneLagrangian.light_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- each line is read off the log of the build that printed it, off another page’s record of the same module, or was printed from the compiled module (2027-01-01)

@@ -8,5 +8,6 @@
 'RH.CascadeBoxes.one_observer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CascadeBoxes.curvature_source' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CascadeBoxes.no_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CascadeBoxes.rate_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CascadeBoxes.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8123 MB, largest Lean process 2278 MB, 10 s compiling, done
+memguard: lowest available 25983 MB, largest Lean process 2268 MB, 3 s compiling, done

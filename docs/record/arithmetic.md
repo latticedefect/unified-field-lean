@@ -479,7 +479,9 @@ proofs gives one of Alpöge's (`toFlat`); that the two are one engine is claim 6
 The closing steps of the zeros, the rank, abc and Beal are stated on one object, a lattice changed at finitely many places, in one theorem (`RH.FiveProved.one_balance`). Its
 change of degree is the sum of the local changes and is zero exactly when every place balances. The total price drop in OpenAI's proof for the zeros is at most minus the change
 of degree of the quotient modification at `|Z|` (`erh_drop_le_degChange`, new here); the other clauses are theorems of the tree put beside it. They are not one inequality: abc and
-Beal are the two sides of Szpiro's line on the Frey modification, and the zeros' bound is on another one.
+Beal are the two sides of Szpiro's line on the Frey modification, and the zeros' bound is on another one. At many sites the product formula of OpenAI's proof for the zeros, over `ℚ`, is a bound by the
+Arakelov degree of the line through the tensor (`RH.ZerosBalance.zeros_arakelov`), and multiplying by a whole number the price lost at the primes is exactly the degree lost (`scalar_balance`). The same holds over every number field `K`, with the line `𝓞_K · T`
+as a lattice of `ℝ^{r₁} × ℂ^{r₂}` (`RH.ZerosBalance.Fields.zeros_arakelov_field`, `field_balance`: the loss is `log |N(a)| / [K : ℚ]`).
 
 ## The Monster
 

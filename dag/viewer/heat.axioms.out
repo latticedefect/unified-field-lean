@@ -4,14 +4,32 @@
 -- module Vendor/Whole/Jan01/LeadJoins/Collisions.lean 1b7509c3475a37c5
 -- module Vendor/Whole/Jan01/LeadJoins/Counts.lean 33e53d83ad6e3fde
 -- module Vendor/Whole/Jan01/LeadJoins/Twins.lean 9073eac2ce3476a1
+-- module Vendor/Whole/Jan01/TwoWorlds/Apart.lean 0ac68c1c2f107638
+-- module Vendor/Whole/Jan01/TwoWorlds/Clocks.lean 9d7dc6e2d78af2a8
+-- module Vendor/Whole/Jan01/TwoWorlds/Divide.lean 9b67332181c10fa6
+-- module Vendor/Whole/Jan01/TwoWorlds/Gravity.lean 7a9f2333566ffdab
+-- module Vendor/Whole/Jan01/TwoWorlds/Quanta.lean 2c032934fd54d7f9
 'RH.ThermalFlow.Kms.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThermalFlow.kms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThermalFlow.exists_kms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThermalFlow.kms_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThermalFlow.exists_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.heat_fixes_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.heat_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThermalFlow.primes_kms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThermalFlow.gravity_kms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.apart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.gravity_apart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.mean_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.divides_apart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.gas_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoWorlds.gas_part' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeadJoins.primes_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeadJoins.primes_one_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.primes_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeadJoins.sums_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeadJoins.counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeadJoins.primes_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeadJoins.twins_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeadJoins.gravity_not_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 20537 MB, largest Lean process 6002 MB, 8 s compiling, done
+memguard: lowest available 17021 MB, largest Lean process 10566 MB, 57 s compiling, done

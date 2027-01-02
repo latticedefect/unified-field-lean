@@ -192,7 +192,7 @@ with Frobenius acting on it. For all of ℚ at once we know of no published defi
 degree with infinity as a place, with a Frobenius equation. Read on the loops of the primes, the balance says that the lattice comes back to its place: each change at a prime is
 a turn of the loops, infinity is the flow that runs along them, and when the change is balanced the two cancel on every loop at once (`RH.MeetIntegers.ArakelovTime.balancedInf_seat`).
 Three of the big proofs end on this one quantity, the arithmetic degree of a lattice: the flag in Beal, the common quotient in the rank of an elliptic curve, and Frey's lattice in abc, where Szpiro's inequality is a bound on it
-(`RH.MeetIntegers.IntegerLegs.flag_arakelov`, `quot_arakelov`, `frey_arakelov`). The last step for the zeros of `ζ` is a price on tensors, and is not joined to them.
+(`RH.MeetIntegers.IntegerLegs.flag_arakelov`, `quot_arakelov`, `frey_arakelov`). For the zeros of `ζ` the product formula that OpenAI's proof runs on is, over `ℚ`, a bound by the same quantity: what a tensor loses at the primes is at most minus the degree of the line through it, on any number of sites and over every number field (`RH.ZerosBalance.zeros_arakelov`, `RH.ZerosBalance.Fields.zeros_arakelov_field`, `field_balance`).
 
 **One table.** Near a singularity a universe moves as a ball on the modular table `PGL₂(ℤ)\ℍ`. Its quantum states are the Hecke waves of number theory,
 and the Hecke operator at `p` is a sum over the covers of degree `p` of a solution of Einstein's equations.

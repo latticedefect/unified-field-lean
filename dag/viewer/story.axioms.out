@@ -7,10 +7,10 @@
 -- module Vendor/Whole/Dec30/EinsteinLimit/Vacuum.lean 7ec7d3d07c50fb26
 -- module Vendor/Whole/Dec30/ThesisCh5/EveryLevel.lean 64267cdac9bda6b9
 -- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
--- module Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean c6155a4c9f720cd2
 -- module Vendor/Whole/Dec31/CurvatureGap/Gap.lean c671aba9b198ce87
 -- module Vendor/Whole/Dec31/CurvatureGap/Loop.lean 6e51ace59d058748
 -- module Vendor/Whole/Dec31/RipplesLight/RootIILight.lean 4c1337e9b0cd3104
+-- module Vendor/Whole/Jan01/OneLagrangian/Between.lean 4c16eedfa399d7b6
 -- module Vendor/Whole/Jan01/UnfoldedMomentum/JointVac.lean e5d8ae496cc00949
 'RH.HeckeHoles.hole_two_horizons_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,5 +28,5 @@
 'RH.CurvatureGap.gap_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureGap.gap_every_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureGap.wilson_loop_area' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.AlphaNetwork.alpha_from_network' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 25342 MB, largest Lean process 10731 MB, 9 s compiling, done
+'RH.OneLagrangian.light_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- each line is read off the log of the build that printed it, off another page’s record of the same module, or was printed from the compiled module (2027-01-01)

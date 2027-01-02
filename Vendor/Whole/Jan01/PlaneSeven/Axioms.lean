@@ -10,6 +10,7 @@ import Vendor.Whole.Jan01.PlaneSeven.FrobeniusTwo
 import Vendor.Whole.Jan01.PlaneSeven.ReductionTwo
 import Vendor.Whole.Jan01.PlaneSeven.VerschiebungTwo
 import Vendor.Whole.Jan01.PlaneSeven.ResidueFrobenius
+import Vendor.Whole.Jan01.PlaneSeven.FrobeniusPass
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -175,3 +176,12 @@ import Vendor.Whole.Jan01.PlaneSeven.ResidueFrobenius
 #print axioms RH.PlaneSeven.frobenius_acts_as_frobenius
 #print axioms RH.PlaneSeven.rho_kernel_is_shtuka
 #print axioms RH.PlaneSeven.reduction_is_shtuka_frobenius
+#print axioms RH.PlaneSeven.lp_ne_lm
+#print axioms RH.PlaneSeven.loop_diag
+#print axioms RH.PlaneSeven.frobenius_is_crossM
+#print axioms RH.PlaneSeven.sqrt_neg_seven_is_sheetM
+#print axioms RH.PlaneSeven.sheet_frobenius
+#print axioms RH.PlaneSeven.frobenius_exchanges
+#print axioms RH.PlaneSeven.frobenius_half_turn
+#print axioms RH.PlaneSeven.frobenius_makes_the_pass
+#print axioms RH.PlaneSeven.the_pass_is_frobenius

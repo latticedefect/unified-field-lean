@@ -21291,6 +21291,26 @@ Tom: "now stitch the rest of the older work to the newer stuff / wave cancelinga
 
 **Not here.** That `five_interference` (Collatz at the prime 5) is of this kind: its phases are in `𝔽₅`, where there is no strength. The cancellation in the sums of `RH.TowerCancellation`. Older folders still without a user: `dag/plans/2027-01-01_unused_older_folders.md`.
 
+## 874. Several bodies in Einstein's exact equations: empty space exactly where the force is holomorphic; its holonomy is the energy, what cancels, and the gravitational wave, 2027-01-01
+
+Tom: "so why don't you look don't serach narrowly for a solution", "the wave interfence we have that directed from the body and it holomoprhic holomony". `Vendor/Whole/Jan01/ShrinkingPair/{SideBySide, Holonomy, Ring}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 846 had said that nothing in the tree is about several bodies in general relativity.
+
+**What was there.** The Kerr–Schild form, in which Einstein's equations are linear, used for one hole at a time (`RH.GravityLaw.MyersPerryVacuum.ricci_ks_eq_zero`, 24 December); each hole as the residue of one holomorphic function, along its own light (`RH.DiracTwistor.hole_only_middle`, `hole_strength`, 26 December); the waves of two bodies and what cancels in them (`RH.PairWaves`, join 870). Looked for and not found, under any name: an exact field of two or more bodies.
+
+**Proved, no hypothesis.**
+- **`empty_iff_holomorphic`**: for a field `H = Φ(t − z, x + iy)` along one direction of light the whole Ricci tensor is `−½ ΔΦ k k` (`ricci_const`, `ricci_beam`), so the space is empty exactly where the force `∂_x Φ − i ∂_y Φ` is a holomorphic function of `x + iy`.
+- **`bodies_empty`**, `bodies_force`: any number of bodies side by side at the speed of light, each with an energy of any shape in time, is an exact solution everywhere off them, with the force `−8 Σ μ_j/(ζ − a_j)`. The waves of the bodies add, exactly.
+- **`push`**, `push_zero_iff`, `clock_constant`: who falls in it is pushed across by half the force times the square of the speed against the light; who goes with the light feels nothing. **`side_by_side`**: so each body falls freely in the field of the others and keeps its place for ever.
+- **`holonomy`**: `∮ ζⁿ Σ m_j/(ζ − a_j) dζ = 2πi Σ m_j a_jⁿ` over the bodies inside. **`loop_reads_energy`**: order `0` is the energy inside the loop. **`pair_turns`**: order `1` is `first_cancels`, order `2` is `second_adds`. **`strain_is_holonomy`**: for any number of bodies on any smooth paths both polarisations of `RH.PairWaves.sourceWave`, seen from above, are the second change of the order `2`, over the distance. This is the part of the source with its trace taken out, which `FlightWaves` had left open.
+- `dark_inside`, `dark_count`, `dark_two`, **`rest_iff_dark`**: the places where the force is zero lie inside the hull of the bodies, at most `N − 1` of them, and a body at rest beside steady beams stays at rest exactly there.
+- **`ring_turn`**, **`silent_ring`**: in a ring of `N` equal bodies the orders `1` to `N − 1` cancel and the order `N` turns `N` times as fast as the ring. The ring is a motion under Newton's pull that lasts for ever (`ring_moves`), and from three bodies on it sends no quadrupole wave in any direction.
+
+**What it teaches.** The energy, the cancelling at the orbit's rate and the wave at twice the rate are the orders `0`, `1`, `2` of one holonomy of one holomorphic function.
+
+**Triviality.** One such beam is Bonnor's, one such point Aichelburg and Sexl's, and that they add is known. `holonomy` is Cauchy's formula. The ring is Maxwell's. New in the tree: the "only if" of `empty_iff_holomorphic`, and that the three facts of join 870 are one integral.
+
+**Not here.** Bodies slower than light, or going different ways: there the equations are not linear, and the exact field of two at rest is join 920. For slow bodies the holomorphic function is that of their places seen from above, not of their field. The quadrupole formula is put in, as in join 870. Nothing joins this to the interference of the primes (`RH.InterferenceStitch`).
+
 ## 875. The seven colours of the plane are the seven points of the Fano plane, 2027-01-01
 
 Tom: "we now know the Hadwiger–Nelson problem requires 7 colours we use 7 how can we solve this". `Vendor/Whole/Jan01/PlaneSeven/{Seven, Wheel, Curvature, Closing, Joins, Frustration, Loop, Maximal, TwoLoops, CellCurve, WilsonValues, CubeShadow, Stairs, Winding, Holonomy, TwoFrobenius, FrobeniusShtuka}.lean`, `RH.PlaneSeven`, standard axioms, no `sorry`, built.
@@ -21318,6 +21338,7 @@ Tom: "we now know the Hadwiger–Nelson problem requires 7 colours we use 7 how 
 - **The reduction of `ω` at 2 is the Frobenius (`ReductionTwo.lean`; Tom: "prove the reduction of ω at 2 is the Frobenius").** The tree's `ω` is Vélu's 2-isogeny of `cm7` with kernel `(t, 0)` and a scaling by `u` (`RH.OggShtuka.cm7_omega`); with `t = α − 4`, `u = α`, `α² − α + 2 = 0`, written on 49a1 it is `x ↦ ᾱ²(x² − α)/w`, `y ↦ ᾱ³(y(2x² + (3 − α)x + 2α) + ᾱ(x³ + x² − 2x − 1))/w²`, `w = 4x + 3 − α`, `ᾱ = 1 − α`: coefficients in `ℤ[α]`, no 2 in a denominator. **`omega_formula`**: over every algebraically closed field with `2 ≠ 0`, for either root `α`, the tree's `ω` is this formula; `4α²(wX − Xₙ)` and `8α³(w²Y − Yₙ)` are exact combinations of Vélu's equations and `α² − α + 2`. `formula_map`: the formula commutes with maps of rings; `ZAlpha = ℤ[X]/(X² − X + 2)`, `red2 : ℤ[α] → 𝔽₂`, `α ↦ 0`, kernel `(2, α)` (`red2_prime`). **`omega_reduces_to_frobenius`**: in characteristic 2 the formula at `α = 0` is `w = 1`, `(x², y²)`, and `WeilPos.frobeniusPoint` is that map on 49a1. **`reduction_is_frobenius`** gathers them with `frobenius_two`. At the other prime `(2, ᾱ)` the formula of `ω` is `0/0`; there `ω̄ = 1 − ω`, the same formula at the root `ᾱ`, reduces to the Frobenius. **The sign** (Tom: "prove the sign s is +1"): the tree gives `ω² − sω + 2 = 0`, `s = ±1`, and `omega_formula` proves `s = +1`: at `P = (√−7, y₀) = (2α − 1, y₀)` on `cm7`, `y₀² = −28(3α + 2)`, Vélu's formula gives `ωP = −P`, so `s = −1` would make `2P = 0`, `y₀ = 0`, and `28 = 9(α² − α + 2) − (3α − 5)(3α + 2) = 0`; points of 2-power order cannot decide `s`, which is odd. So `ω² − ω + 2 = 0` in every characteristic but 2 and 7, agreeing with `a₂ = 1` at the Frobenius it reduces to. The reduction is of the formula with integral coefficients; no Néron model is built.
 - **At the other prime over 2 the reduction of `ω` is the Verschiebung (`VerschiebungTwo.lean`; Tom: "prove the reduction at the other prime is the Verschiebung").** At `(2, ᾱ)`, `α ↦ 1`, the formula of `ReductionTwo` is `0/0`. Dividing out `ᾱ` twice (`2 = αᾱ`, `α + 1 = ᾱ(α − 1)`) gives the same `ω` with denominator `D = α²x + α − 1`: `x ↦ (x² − α)/D`, `y ↦ (y(αx² + (α + 1)x + α²) + x³ + x² − 2x − 1)/D²`. `forms_agree`: `w = ᾱ²D`, `Xn = ᾱ²Xp`, `Yn = ᾱ⁴Yp` modulo `α² − α + 2`; **`omega_formula'`**: the tree's `ω` in this form, in every characteristic but 2. `red2'`: `ℤ[α] → 𝔽₂`, `α ↦ 1`, kills `ᾱ` and 2. `verschiebung = 1 − π` on 49a1 in characteristic 2; **`verschiebung_dual`**: `Vπ = πV = 2`. **`verschiebung_formula`**: for `x ≠ 0`, `V(x, y)` is the point given by the form at `α = 1`, `x ↦ (x² + 1)/x`, `y ↦ (y(x² + 1) + x³ + x² + 1)/x²`: by Mathlib's chord through `(x, y)` and `−π(x, y) = (x², y² + x²)` for `x ≠ 1`, and the tangent at `(1, y)` for `x = 1`, where `−πP = P` and `VP = 2P = (0, 1)`; each identity an exact combination of the slope, the curve and `2 = 0`. `verschiebung_kernel`: at `x = 0`, `D = 0`, the point is `(0, 1)` and `V` kills it. **`reduction_is_verschiebung`** gathers them. So the two primes over 2 see `ω` as the two factors of `2 = πV`.
 - **The reduction of `π` at 167 is the shtuka's Frobenius (`ResidueFrobenius.lean`; Tom: "prove the reduction of π at 167 is the shtuka's Frobenius").** `F167 = 𝔽₁₆₇[X]/(X² − X + 2) = 𝔽_{167²}`, root `r`; **`rr_pow_167`**: `r¹⁶⁷ = 1 − r` (eleven squarings and products, each exact modulo `r² − r + 2` and 167). **`rho`**: the residue map `O → 𝔽_{167²}`, `x ↦ 84(A − 24B) + 24B·r`, `A = −2x₀ − x₁ − x₃`, `B = 7x₁ − 2x₂ + x₃`; `rho_mul`, `rho_add`, `rho_one`: a map of rings, `rho_loop`: `λ ↦ r`. **`rho_eq_zero`**: its kernel is `πO`, the shtuka's Frobenius ideal (`rho_kernel_is_shtuka`: the image under `θ` of the Fermat tree's kernel ideal of Frobenius). **`pi_conj`**: `πx = x^σπ`, `x^σ = (x₀ + x₁, −x₁, −x₂ + x₃, x₃)`, unique (`conj_unique`); **`residue_frobenius`**: `ρ(x^σ) = ρ(x)¹⁶⁷`; `loop_frobenius`: `λ^σ = λ̄` and `ρ(λ̄) = r¹⁶⁷ = 1 − r`. **`frobenius_acts_as_frobenius`**: for the curve's Frobenius `F` (`±π` by `frobenius_is_pi`) and endomorphisms with `Fφ = φ'F`, `ρ(θφ') = ρ(θφ)¹⁶⁷` under every map of rings `θ` onto `O`. `reduction_is_shtuka_frobenius` gathers them. So the Frobenius at 167 is the uniformiser of the ramified prime, its ideal is the shtuka's, and it acts on the residue field `𝔽_{167²}` as `z ↦ z¹⁶⁷`.
+- **The Frobenius at 167 makes the electron's pass (`FrobeniusPass.lean`; Tom: "okay so what is the electron then and how to this connect to everything", "Prove the join").** In the 2×2 picture the loop is `diag(λ₊, λ₋)`, `λ± = (1 ± √−7)/2`, and its reverse `diag(λ₋, λ₊)` (`loop_diag`). **`frobenius_is_crossM`**: the normalised Frobenius `π/√167` is `−crossM = [[0, 1], [−1, 0]]`, the tree's half-turn `w ↦ −1/w` (`RH.HalfTurns`), up to sign; `sqrt_neg_seven_is_sheetM`: `√−7/√7 = sheetM`; `sheet_frobenius`: their product is `dualM`: the algebra `(−7, −167)` of cell 12, normalised, is the tree's three half-turns. **`frobenius_exchanges`**: it exchanges the loop's two characters with determinant 1, so by `RH.LightVortex.FlipTurn` it squares to `−1`, its fourth power is 1, and it is the turn by `180°` in some frame (`frobenius_half_turn`). **`frobenius_makes_the_pass`**: it makes the pass `(z, z¹²) ↦ (z¹², z)` for every `z` with `z¹⁴³ = 1`, the electron's `roundTurn 428` among them, where the `−1` is forced (`electron_forced`). `the_pass_is_frobenius` gathers them with `residue_frobenius` (on `𝔽_{167²}` the same `π` is `z ↦ z¹⁶⁷`, `λ ↦ λ̄`) and `frobenius_is_pi`. Not joined: the exponent, 12 against 167; what is one is the matrix that makes the exchange. This closes the gap `FlipTurn` left open ("no curve is given") at `p = 167`.
 
 **Cited, not built here.** `HadwigerNelson`: OpenAI's `Erdos508.HadwigerNelsonProblem` (2026-12-09, Lean v4.34.1, 610 modules in `OAI/Geometry/PlaneColoring` and generated certificates). From it `six_fail` and `all_seven_used`. Its wheel case ends in `finite_orbit`; the way from a six-colouring to its hypotheses (the skeleton, the voices) is theirs and is not here.
 
@@ -21535,6 +21556,26 @@ line, the charged gas over the pair of squares. For the curve the value is finit
 
 **Not here.** Unconditional convergence for `σ ≤ 1` (false). The centre itself (`RH.DeepCentre`). That the limit on `½ < σ ≤ 1` equals `densityL` there
 (both continue the same product from `σ > 1`; not proved here). Which families of densities come from a wave.
+
+## 885. Which `SU(3)` of `E₈` is the octonions', and what tells colour from family, 2027-01-01
+
+`Vendor/Whole/Jan01/WhichColour/` (`RH.WhichColour`: `Exchange`, `Octonion`), standard axioms, no `sorry`. Tom: "fix and stich if you need to"; found while reading chapter 8's Lean whole. The gap: `RH.ThesisCh8.Sept.stab_eq_su3` is an `SU(3)` of matrices on the octonions, which the thesis calls
+colour; `F4G2.branching` shows a `G₂` in `E₈` whose long roots are at the places 0, 1, 2, which `RH.FourColours` and `Generations` call the families. No theorem joined the two or said what decides.
+
+**Used by name.** `RH.ThesisCh8.Sept.derB`, `der`, `stab`, `stab_eq_su3`, `finrank_der`, `coordIx`, `phiG`, `shortG`, `projG`, `projF`, `weights248`, `branching`, `e8List`; `RH.ThesisCh8.colourA2`; `RH.FourColours.placeRoot`, `placeRoot_split`, `digit_eq`, `charge`, `fractional_iff`; `RH.Leptons.leps`.
+
+**Proved.**
+- **The octonions' symmetries are the `G₂` that `E₈` shows.** `tor a b` turns the planes `{e₁, e₆}`, `{e₂, e₅}`, `{e₃, e₄}` at the rates `a`, `b`, `−a − b` (`tor_turns`). For each of the twelve roots of `phiG` there is a pair of derivations it turns at that root's rate (**`octonion_roots`**), in `su(3)` for the long ones; the two of the torus and the six pairs are
+  fourteen and independent (**`all_of_them`**). The six units beside `e₇` move at the rates of `shortG` (**`octonion_weights`**): the `7` of `branching` is the seven imaginary units.
+- **Its place.** The long roots are the `SU(3)` at the places 0, 1, 2 (`long_is_family`), and colour, left and right are at right angles to this `G₂` (`others_zero`).
+- **The exchange.** Places 0, 1, 2 with 5, 6, 7 is a symmetry of `E₈` that carries family to colour and back (**`exchange_frame`**, `exchange_digits`). After it `E₈` splits under `F₄ × G₂` in the same way, with the long roots the colour's (**`branching_either`**, `long_is_colour`).
+- **What decides.** What keeps the electric charge up to its sign takes the coloured to the coloured (**`charge_tells`**), so nothing that keeps the charge exchanges the two (`no_exchange`). `other_charge`: without it there is a second charge as good, fractional for what has a family.
+
+**What it teaches.** `E₈` has two threes that it cannot tell apart. Colour and family are two names until the charge is fixed.
+
+**Triviality.** That `Der 𝕆` has the roots of `G₂` is classical, and the exchange is a permutation of coordinates. New is that the tree's two `SU(3)`s are the same one or the other by a choice, and that the charge makes it.
+
+**Not here.** `F₄ × G₂` as a subgroup of `E₈`, and the construction of Tits: this is the torus and its weights. That nature's colour is the octonions'.
 
 ## 886. Every cyclotomic field is one neutral gas and `φ(N) − 1` charged gases, right of the line, 2027-01-01
 
@@ -21971,6 +22012,22 @@ A load on one cell of the class `8_v` with the numbers `c` on its crosses has th
 
 **Not proved.** Why a site has a network inside, and why its walks of six steps should be as many as the patterns of its cell: two numbers agree, and no map is known. That a step inside costs `α`. And `δ`. With the fifteen places as further ways the equation has `152.03` (computed), which is excluded.
 
+## 903. The geometry of tunnelling: a free hop turns the hyperbolic plane about a point, a hop inside a wall walks along a line in it, and the chance to get through is `e` to the minus the distance; the length of a prime is such a distance, 2027-01-01
+
+`Vendor/Whole/Jan01/Barrier/Geometry.lean` (`RH.Barrier`), standard axioms, no `sorry`, built. Tom: "I think a geometry explination of quantum tunneling would be amazing".
+
+**Used by name.** `RH.Barrier.tunnel_rate`; `RH.OneLoop.Tm`, `tm_det`. Beside it: `barrier_is_boost` (the trace), `RH.OneLoop.handle_boost` ((`ℓ` + 1)/√`ℓ` as a boost), `RH.OneRule.turn`, `boost`.
+
+**Proved.**
+- **Circle and hyperbola** (`step_turns`, `circle_kept`, `step_boosts`, `hyperbola_kept`, `wall_is_imaginary`): for `a = 2 cos θ` the hop `ψ(j + 1) = aψ(j) − ψ(j − 1)` turns the pair `(ψ(j) − cos θ ψ(j − 1), sin θ ψ(j − 1))` by `θ`; for `a = 2 cosh θ` it is the boost by `θ`; the one is the other at the angle `iθ`.
+- **The plane** (`turns_iff`, `wall_moves`, `wall_line`): the hop leaves a point of the hyperbolic plane in place exactly when `|a| < 2`; inside a wall `n` hops move every point by at least `2n log y`, and the points of one line by exactly that.
+- **The chance** (`tunnel_is_distance`): behind a wall of `n` points `|t|² ≤ (4(y − y⁻¹)/(y − 1))² e^(−d)`, `d` that distance.
+- **A prime** (`prime_distance`, `prime_turns`): at the prime `ℓ` the constant wave moves the plane by `log ℓ`; a note turns it about a point exactly when `|λ| < 2√ℓ`.
+
+**What it teaches.** The exponent of tunnelling is a length. Ramanujan's bound says that every wave of a prime's network but one turns, and the one that walks goes the length of the prime at each hop.
+
+**Not here.** A wall that changes from point to point. That the plane of this page is the one of the modular surface: the same plane and the same kind of matrix, and no theorem joins a wall to a closed line there.
+
 ## 904. The sea's step weighs `1/240` because every step has one price, and the price is the chance of one way in `E₈`: `δ` with no number put in, 2027-01-01
 
 Tom: "Chase the 1/240 step". `Vendor/Whole/Jan01/CuspDressing/Price.lean`, `RH.CuspDressing`, standard axioms, no `sorry`. It goes on from join 899 and is matter's side of joins 901 and 902.
@@ -22203,26 +22260,6 @@ folders, `PairWaves` and `ShrinkingPair`, hold uncommitted work of another sessi
 `l² ≤ 4q` exactly when its local factor has its zeros on the line. Every curve over `ℚ` satisfies it at every prime, as the supersingular
 networks do at every level (`RH.SpectralShtuka.brandt_local_rh`); for `Δ` at every prime it is Deligne's bound.
 
-## 874. Several bodies in Einstein's exact equations: empty space exactly where the force is holomorphic; its holonomy is the energy, what cancels, and the gravitational wave, 2027-01-01
-
-Tom: "so why don't you look don't serach narrowly for a solution", "the wave interfence we have that directed from the body and it holomoprhic holomony". `Vendor/Whole/Jan01/ShrinkingPair/{SideBySide, Holonomy, Ring}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 846 had said that nothing in the tree is about several bodies in general relativity.
-
-**What was there.** The Kerr–Schild form, in which Einstein's equations are linear, used for one hole at a time (`RH.GravityLaw.MyersPerryVacuum.ricci_ks_eq_zero`, 24 December); each hole as the residue of one holomorphic function, along its own light (`RH.DiracTwistor.hole_only_middle`, `hole_strength`, 26 December); the waves of two bodies and what cancels in them (`RH.PairWaves`, join 870). Looked for and not found, under any name: an exact field of two or more bodies.
-
-**Proved, no hypothesis.**
-- **`empty_iff_holomorphic`**: for a field `H = Φ(t − z, x + iy)` along one direction of light the whole Ricci tensor is `−½ ΔΦ k k` (`ricci_const`, `ricci_beam`), so the space is empty exactly where the force `∂_x Φ − i ∂_y Φ` is a holomorphic function of `x + iy`.
-- **`bodies_empty`**, `bodies_force`: any number of bodies side by side at the speed of light, each with an energy of any shape in time, is an exact solution everywhere off them, with the force `−8 Σ μ_j/(ζ − a_j)`. The waves of the bodies add, exactly.
-- **`push`**, `push_zero_iff`, `clock_constant`: who falls in it is pushed across by half the force times the square of the speed against the light; who goes with the light feels nothing. **`side_by_side`**: so each body falls freely in the field of the others and keeps its place for ever.
-- **`holonomy`**: `∮ ζⁿ Σ m_j/(ζ − a_j) dζ = 2πi Σ m_j a_jⁿ` over the bodies inside. **`loop_reads_energy`**: order `0` is the energy inside the loop. **`pair_turns`**: order `1` is `first_cancels`, order `2` is `second_adds`. **`strain_is_holonomy`**: for any number of bodies on any smooth paths both polarisations of `RH.PairWaves.sourceWave`, seen from above, are the second change of the order `2`, over the distance. This is the part of the source with its trace taken out, which `FlightWaves` had left open.
-- `dark_inside`, `dark_count`, `dark_two`, **`rest_iff_dark`**: the places where the force is zero lie inside the hull of the bodies, at most `N − 1` of them, and a body at rest beside steady beams stays at rest exactly there.
-- **`ring_turn`**, **`silent_ring`**: in a ring of `N` equal bodies the orders `1` to `N − 1` cancel and the order `N` turns `N` times as fast as the ring. The ring is a motion under Newton's pull that lasts for ever (`ring_moves`), and from three bodies on it sends no quadrupole wave in any direction.
-
-**What it teaches.** The energy, the cancelling at the orbit's rate and the wave at twice the rate are the orders `0`, `1`, `2` of one holonomy of one holomorphic function.
-
-**Triviality.** One such beam is Bonnor's, one such point Aichelburg and Sexl's, and that they add is known. `holonomy` is Cauchy's formula. The ring is Maxwell's. New in the tree: the "only if" of `empty_iff_holomorphic`, and that the three facts of join 870 are one integral.
-
-**Not here.** Bodies slower than light, or going different ways: there the equations are not linear, and the exact field of two at rest is join 920. For slow bodies the holomorphic function is that of their places seen from above, not of their field. The quadrupole formula is put in, as in join 870. Nothing joins this to the interference of the primes (`RH.InterferenceStitch`).
-
 ## 915. The hole, the crystal and the `ℤ²` shtuka rung are number-field gases: the charge is `χ` when `ζ_K = ζ · L(χ)`, 2027-01-01
 
 Tom: "Build 1–3" (`dag/plans/2027-01-01_gas_charge_number_field_latches_todo.md`, items 1–3).
@@ -22290,13 +22327,6 @@ What it does not say: the lattice part is weak fields, light the same everywhere
 
 **On the front page** (Tom: "Add them"): `Physics.one_number` and `Physics.action_is_law` in `Physics.lean`; `RH.FrontPage.physics` and `RH.OneTheory.theory` rebuilt, standard axioms.
 
-## 918. Three of OpenAI's comparator statements in their own words: RH for every L(E, s), no Landau–Siegel zero, no Dirichlet zero right of 7/8, 2027-01-01
-
-Tom, 1 January: "keep mining". `Vendor/Whole/Jan01/ChallengeJoins/Zeros.lean`, `RH.ChallengeJoins`, no hypothesis. OpenAI's `lean/ComparatorChallenges/` at `a2bbc6fd79ca`, each statement word for word.
-
-**Proved.** `riemann_hypothesis` (their `EllipticCurveRiemannHypothesis`): for every elliptic curve over ℚ, `L(E, s)` is entire, equals `E.LSeries` right of `3/2`, and `Λ(s) = (√N/2π)^s Γ(s) L(s)` has `Λ(2 − s) = ±Λ(s)` and every zero on `Re s = 1`; from `RH.DensityFunctional.curveL_completion`, `curveL_eq_lSeries`, `completion_zero_re_eq_one`, with `completion_factor` for `(√N/2π)^s = N^(s/2)(2π)^(−s)`. `exists_absolute_real_zero_gap`, `dirichletRealZeroBound_proof` (their `SiegelZeros`): `c ≤ (1 − β) log q` with `c = ½ log 3`, since GRH (`RH.AlpogePortTargets.dirichletCriticalLine`) puts every real zero in `(0, 1)` at `½`. `LFunction_ne_zero_of_seven_eighths_lt_re` (their `DirichletSevenEighths`). **Triviality.** Each is a short corollary of what the tree had; the content is that OpenAI's statements are now theorems here in their words. The `ζ` case of 7/8 was already in (`Vendor/Nov05/Wire.lean`).
-
-
 ## 917. The equal-mass sunrise is the curve of `X₁(6)`, singular at its Landau points, three lines on the electron's shell; Laporta's four-loop curve is its 2-isogenous quotient, 2027-01-01
 
 Tom: "build the sunrise X₁(6) join" (fresh_start 57:74, 58:156–168; ledger `2027-01-01_fresh_start_second_reading.md` item 9;
@@ -22328,6 +22358,46 @@ the `C₄` curve, "2-isogenous at equal `s`" and "`j_C4(s) = j_BV((s − 9)/(s �
 as periods and L-values of `f = (η₁η₂η₃η₆)²` (the October numerics). The extremal-Kerr ISCO product `(r² − 6Mr − 3M²)² − 64M³r =
 (r − M)³(r − 9M)` factors like `Δ`; nothing joins them.
 
+## 918. Three of OpenAI's comparator statements in their own words: RH for every L(E, s), no Landau–Siegel zero, no Dirichlet zero right of 7/8, 2027-01-01
+
+Tom, 1 January: "keep mining". `Vendor/Whole/Jan01/ChallengeJoins/Zeros.lean`, `RH.ChallengeJoins`, no hypothesis. OpenAI's `lean/ComparatorChallenges/` at `a2bbc6fd79ca`, each statement word for word.
+
+**Proved.** `riemann_hypothesis` (their `EllipticCurveRiemannHypothesis`): for every elliptic curve over ℚ, `L(E, s)` is entire, equals `E.LSeries` right of `3/2`, and `Λ(s) = (√N/2π)^s Γ(s) L(s)` has `Λ(2 − s) = ±Λ(s)` and every zero on `Re s = 1`; from `RH.DensityFunctional.curveL_completion`, `curveL_eq_lSeries`, `completion_zero_re_eq_one`, with `completion_factor` for `(√N/2π)^s = N^(s/2)(2π)^(−s)`. `exists_absolute_real_zero_gap`, `dirichletRealZeroBound_proof` (their `SiegelZeros`): `c ≤ (1 − β) log q` with `c = ½ log 3`, since GRH (`RH.AlpogePortTargets.dirichletCriticalLine`) puts every real zero in `(0, 1)` at `½`. `LFunction_ne_zero_of_seven_eighths_lt_re` (their `DirichletSevenEighths`). **Triviality.** Each is a short corollary of what the tree had; the content is that OpenAI's statements are now theorems here in their words. The `ζ` case of 7/8 was already in (`Vendor/Nov05/Wire.lean`).
+
+
+## 919. LateHorizon, CarterHecke, DatedLeg and WavePowers joined: a prime's factor is a hole's last light, light round the network's holes, and the powers of a wave as gratings, 2027-01-01
+
+Tom: "stitch the next unused older folders on the list". `Vendor/Whole/Jan01/LightStitch/{LastLight, ModeHoles, Grating}.lean`, `RH.LightStitch`, standard axioms, no `sorry`, built.
+
+**What was there.** Four folders of 31 December that no later folder imported. From 1 January: `RH.InterferenceStitch` (join 873), `RH.HoleNetwork.mode_sq_le` (join 910).
+
+**Proved.**
+- **`factor_is_last_light`**, `tick_is_return`: for every prime `p` and `σ > 0` there is a Kerr hole for which light from a falling body at the distances `ε p^(−σn)` arrives in ticks that tend to `T = σ log p/κ`, and the density of `p` at the photon's angle is `1 − p^(−2σ)` times the strength of the sum of its last light `e^(−(κ + iΩ)nT)`.
+- **`mode_light`**, `mode_no_horizon`: round the hole of every mode of a Ramanujan network but the photon, `(Σ ṙ)² ≤ P²`; **`photon_light`**, `photon_cannot_turn`: round the photon's, between `½` and `q/2`, the other way, so nothing there stops in `r`. `nearest_is_darkness`: the least value of Hecke's quadratic is `q sin²θ`. `mass_is_horizons`: the network's mass at `p` is `(r₊ − r₋)/12` of the prime's hole.
+- **`grating`**, **`powers_are_gratings`**, `products_are_gratings`: the Hecke value of the `m`-th power of a wave is a grating of `m + 1` slits, `sin((m + 1)θ)/sin θ`, and each is one cusp form (on constantterm/gln's four named statements, as `wave_powers`).
+
+**Triviality.** Substitutions and a geometric sum; the hole of `factor_is_last_light` is chosen to fit, and `mass_is_horizons` is `(p − 1)/12` read twice.
+
+**Not here, and what it needs.** The Riemann hypothesis for `Sym^m ψ₁ × Sym^n ψ₂`. `wave_pair` (join 867) has `m = n = 1` and its record says that gln gives the powers only as `L`-functions. `wave_powers` gives them as cusps of `GL_(m+1)`. What is missing is one local statement: that at an unramified place the `roots` of a gln cusp, defined by the local `L`-factor, are the eigenvalues of Hecke's operators (`Sat`), for `GL_n` (`LFactorTate.lean` stopped before it at `n = 1`).
+
+## 920. Two black holes at rest in Einstein's exact equations: an angle that does not close, and the exact force `m₀m₁/(d² − (m₀ + m₁)²)`, 2027-01-01
+
+Tom: "now go after two slow bodies". `Vendor/Whole/Jan01/ShrinkingPair/{Weyl, Rods, TwoHoles}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 874 had several bodies at the speed of light and left two slow ones open.
+
+**What was there.** The Ricci tensor of every diagonal metric (`RH.GravityLaw.Calculus.ricci_diagExp`, 24 December), used for Kasner's, Friedmann's and the static holes; Newton's potential of several bodies and its pull to first order (`RH.ShrinkingPair.others_vacuum`, `einstein_gives_the_pull`). Looked for and not found, under any name: a static field of two bodies, an axis with an angle that does not close, a charged hole.
+
+**Proved, no hypothesis.**
+- **`weyl_vacuum_iff`**: for bodies at rest on a line, with the metric `−e^(2ψ) dt² + e^(2γ−2ψ)(dρ² + dz²) + ρ² e^(−2ψ) dφ²`, the space is empty exactly if `ψ` solves Laplace's equation and the slopes of `γ` are `ρ(ψ_ρ² − ψ_z²)` and `2ρψ_ρψ_z`. So Newton's potentials add exactly. `still_iff`: a small body hangs at rest exactly where the slope of `ψ` is zero.
+- **`holes_empty`**: any number of black holes of any masses at rest on a line is an exact solution everywhere off the axis. **`one_hole`**: one of them is Schwarzschild's.
+- **`axis_angle`**, `outside_closes`, **`between_open`**, **`nobody_rests`**: a small circle round the axis is `2π e^G` times its distance from it. Beyond the holes `G = 0`. Between any two `G > 0`, so no two or more holes stay at rest by themselves.
+- **`two_push`**: read as a force, `(angle/2π − 1)/4`, what holds two holes apart pushes with exactly `m₀m₁/(d² − (m₀ + m₁)²)`. **`newton_far`**: far apart this is Newton's inverse square. `above_newton`, `blows_up`: it is always more, and passes every bound as the horizons come together. `cross_ratio`: the angle is the cross-ratio of the four ends of the two horizons on the axis.
+
+**What it teaches.** The pull between two bodies at rest is a holonomy: go round the axis between them and the circle does not close, by the force. Join 874 had this for bodies at the speed of light, where the force round a loop is the energy inside and none pulls another. At rest what is left on the axis is the pull itself, and Newton's law is its first term.
+
+**Triviality.** Weyl, 1917; Bach and Weyl, 1922; Israel and Khan, 1964. `γ` has one function for each pair of ends (`slope_S`), which makes the proof short. New in the tree: an exact field of two slow bodies, and the force from it.
+
+**Not here.** That `(angle/2π − 1)/4` is a force is put in (Israel's reading of an angle that does not close); `newton_far` says that it has the right factor. That the rods are horizons is shown for one hole only. Two holes that move: they fall, and no exact solution of that is known. With charge the angle could close (Majumdar and Papapetrou): not done.
+
 ## 921. OpenAI's strong BSD for every abelian variety over every number field, named on the tree's abelian varieties, 2027-01-01
 
 Tom, 1 January: "keep mining", "Commit, then bridge". `Vendor/Whole/Jan01/NumberFieldBSD/{Statement, Uses}.lean`. OpenAI's `ComparatorChallenges/NumberFieldBSD.lean` (solution `OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer`).
@@ -22340,11 +22410,36 @@ Tom, 1 January: "Commit, then bridge", "just cite it". `Vendor/Whole/Jan01/Numbe
 
 **Cited.** `CurveAbelian`: every elliptic curve over ℚ is an abelian variety `A : Points ℚ` with `A(ℚ) ≃+ E(ℚ)` and the tree's `curveL E` as a Hasse–Weil `L`-function: OpenAI's accepted comparison in the ERH port (`BSD/Common/Cubic/{Compat, Basic}`, `BSD/Comparator/Elliptic/{Factors, Fresh, EulerProduct}`), stated in the challenge's terms, not word for word (their group schemes' cone does not build on our pin). **Proved from it and join 921's `NumberFieldBSDStatement`.** `curve_order` (`ord_{s=1} curveL E = rank E(ℚ)`, agreeing with `order_curveL_eq_finrank`), `curve_sha_finite`, `curve_leading` (`curveL^{(r)}(1)/r!` is the BSD quotient of every choice of data). **Not here.** The quotient `X.B` against `RH.StrongBSD`'s `Ω R |Ш| ∏c_p / |tors|²`.
 
+
+## 923. The pair 163, 167 is one Frobenius: `a₁₆₇ = −4` on the curve with complex multiplication by `ℚ(√−163)`, 2027-01-01
+
+Tom, 1 January: "has something to do with phase of the forbenius 163 167", "Prove a₁₆₇ = 4". `Vendor/Whole/Jan01/Frobenius163/Frob167.lean`, `RH.Frobenius163`, standard axioms, built (28 s, 5.6 GB, Mathlib only).
+
+**Proved.** `E : y² + y = x³ − 2174420x + 1234136692` over `ℤ` (LMFDB 26569.a1) has `Δ = −163³` (`E_Δ`) and `c₄³ = −640320³ Δ` (`E_j`); good reduction at `167` (`E167_good`); over `𝔽₁₆₇` its equation is `y² + y = x³ + 87x + 12` (`equation_iff`), with `171` affine points (`card_affine`, by the kernel), so **`trace_eq`: `a₁₆₇ = −4`**. Its twist by `−1` (`short_iff`, `twist_iff`, `neg_one_not_square`) has `163` affine points, **`twist_trace_eq`: `a₁₆₇ = +4`**. `disc_eq`: `a² − 4·167 = −4·163`; `frobenius_root`: `π = −2 + √−163` is a root of `T² − a₁₆₇T + 167` in `ℤ[√−163]`, `π π̄ = 167` (`frobenius_norm`), `π + π̄ = a₁₆₇` (`frobenius_trace`). So the gap `4 = 2²` of the pair is `(Re π)²` and the phase has `cos θ = −2/√167`.
+
+**Joined.** The same pair's Kuznetsov phase is `RH.TwinLink.rung_phase_163` (rung 2, middle 165), named in the header, not imported (Mathlib-only file). The twins ledger's last section says what it gives twins: the gap `2` is not a square, so no twin pair is a Frobenius in this way.
+
+**Not here.** That `π` is the Frobenius endomorphism, not only a root of its characteristic polynomial: Deuring's theory of complex multiplication.
+
 ## 924. Erdős 978 (ii) and (iii): power-free values of polynomials and squarefree `n⁴ + 2`, on OpenAI's power-free values, 2027-01-01
 
 Tom, 1 January: "keep mining", "you sure seems like we solved something". `Vendor/Whole/Jan01/PowerFreeValues/{Statement, Uses, Erdos978}.lean`.
 
 **Named.** `RH.PowerFreeValues.AllDegrees`: OpenAI's `ComparatorChallenges/PowerFreeValues.lean` (their result 020), word for word: for irreducible `f ∈ ℤ[X]` of degree `k ≥ 4` with no local obstruction, the `n ≤ X` with `f(n)` `(k − 2)`-free number `cX + o(X)`, `c > 0`. **Proved from it.** `quartic_squarefree` (squarefree values of irreducible quartics at positive density); `infinite_of_density`, `powerFree_infinite`; and, in Formal Conjectures' words (`ErdosProblems/978.lean`, with their `Powerfree`), **`erdos_978_parts_ii`** (`f(n)` `(k − 2)`-power-free infinitely often for irreducible `f`, `k > 3` not a power of 2, no fixed `(k − 2)`-th power divisor) and **`erdos_978_parts_iii`** (`n⁴ + 2` squarefree infinitely often), through Gauss's lemma, `f(n) ≡ f(n mod q)` and Eisenstein at 2. Join 271 had 978 as needing abc for polynomial values. FC credits both parts to OpenAI's model (September 2026); new here is that the tree proves them.
+
+## 925. The zeros' product formula over `ℚ` is a bound by an Arakelov degree, 2027-01-01
+
+Tom, 1 January: "where are we with the balance", "seems like that should be a huge focal point". `Vendor/Whole/Jan01/ZerosBalance/ZerosBalance.lean`, `RH.ZerosBalance`, standard axioms, no hypothesis, built.
+
+**Used by name.** OpenAI's `ColdPrice.exists_pf`, `ProductFormulaAt`, `Price.arch` (the ERH port); `RH.OpenAIERH.Tensor.log_padic_int`; `RH.MeetIntegers.IntegerLegs.quot_arakelov`, `flag_arakelov`, `frey_arakelov` (join 746); `RH.BsdRank.quotMod_degChange_eq_sum`; Alpöge's `Formalism.F.deg`, `covolBasic` (row0b), which is `arDeg` in full rank (`allSubHN_full`, join 797).
+
+**Proved.** `deg_line`: the line `ℤT` of a tensor `T` over `ℚ` has Arakelov degree `−arch T`. **`zeros_arakelov`**: one cold price serves every nonzero integral tensor over `ℚ` on any layout in the plane; its total drop at any finite set of primes is at most `t` times minus that degree. `drop_smul`, **`scalar_balance`**: multiplying by `Z ≠ 0` the price lost at the primes of `Z`, the degree the line loses, and the degree `ℤ²` loses to the common quotient mod `|Z|` are one number. `four_arakelov`: this beside the rank's, Beal's and abc's steps.
+
+**What it teaches.** The price at the finite places and the length at infinity balance for the zeros as they do for the rank: `arch` was the degree of a line all along. It closes the "Not here" of join 746 over `ℚ`.
+
+**Triviality.** `deg_line` is `covol (ℤv) = ‖v‖`; the content is `exists_pf`.
+
+**Not here.** Number fields other than `ℚ`, which the proof of ERH uses. One inequality for the four: the lattices differ. One statement for OpenAI's and Alpöge's product formulas.
 
 ## 926. What the wave of two bodies carries off: the loss is what crosses the sky, `(32/5)(m₀m₁)²(m₀ + m₁)/r⁵` for Kepler's pair, and it is the energy by which the wave bends space, 2027-01-01
 
@@ -22391,6 +22486,7 @@ generic line is Morse in the characteristic-2 sense (one double root at a time, 
 **Not here.** Degree 2 in characteristic 2: there the density is `2^{−r}`, `r = Σ_α (1 + dim_{𝔽₂} span{βᵢ − βⱼ : αᵢ = αⱼ = α})`, not `2^{−k}`
 (four constant shifts with `β₄ = β₁ + β₂ + β₃` give `q²/8`); the statement `prime_tuples_quadratic_two` is fixed (route file), its proof was stopped.
 
+
 ## 928. Prime pairs at almost every gap, with the Hardy–Littlewood constant, from the primes' interference pattern and the tree's GRH, 2027-01-01
 
 Tom, 2027-01-01: "Almost-every-gap pairs", "I think you're not seeing the heck waves and interference", "you're stuck on old etablished roads
@@ -22419,20 +22515,30 @@ over all gaps.
 **Not here.** A named gap. The faint part carries energy `x log x`, more than the signal `x` at one gap, and nothing fixes its phase at `h = 2`:
 that is the parity step (`2027-01-01_twin_primes_next.md`). `Λ = μ * log` is not a Hecke wave; the `μ` is the sign.
 
-## 920. Two black holes at rest in Einstein's exact equations: an angle that does not close, and the exact force `m₀m₁/(d² − (m₀ + m₁)²)`, 2027-01-01
+## 929. The zeros' product formula over every number field is a bound by an Arakelov degree, 2027-01-01
 
-Tom: "now go after two slow bodies". `Vendor/Whole/Jan01/ShrinkingPair/{Weyl, Rods, TwoHoles}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 874 had several bodies at the speed of light and left two slow ones open.
+Tom, 1 January: "Do number fields". `Vendor/Whole/Jan01/ZerosBalance/Fields.lean`, `RH.ZerosBalance.Fields`, 11 statements in `Axioms.lean`, standard axioms, no `sorry`, built (45 s, 12.8 GB).
 
-**What was there.** The Ricci tensor of every diagonal metric (`RH.GravityLaw.Calculus.ricci_diagExp`, 24 December), used for Kasner's, Friedmann's and the static holes; Newton's potential of several bodies and its pull to first order (`RH.ShrinkingPair.others_vacuum`, `einstein_gives_the_pull`). Looked for and not found, under any name: a static field of two bodies, an axis with an angle that does not close, a charged hole.
+**Used by name.** OpenAI's `ColdPrice.exists_pf`, `ProductFormula`, `Price.arch`, `Price.archEu`, `Place.product_formula`, `Place.finsum_split`, `Place.hasFiniteMulSupport`, `Place.weight`; Mathlib's `mixedEmbedding.latticeBasis`, `span_latticeBasis`, `volume_fundamentalDomain_latticeBasis`, `ZSpan.map_fundamentalDomain`, `Measure.addHaar_image_linearMap`, `LinearMap.det_prodMap`, `det_pi`, `InfinitePlace.prod_eq_abs_norm`; join 925's `zeros_arakelov`; join 746's `quot_arakelov`, `flag_arakelov`, `frey_arakelov`.
 
-**Proved, no hypothesis.**
-- **`weyl_vacuum_iff`**: for bodies at rest on a line, with the metric `−e^(2ψ) dt² + e^(2γ−2ψ)(dρ² + dz²) + ρ² e^(−2ψ) dφ²`, the space is empty exactly if `ψ` solves Laplace's equation and the slopes of `γ` are `ρ(ψ_ρ² − ψ_z²)` and `2ρψ_ρψ_z`. So Newton's potentials add exactly. `still_iff`: a small body hangs at rest exactly where the slope of `ψ` is zero.
-- **`holes_empty`**: any number of black holes of any masses at rest on a line is an exact solution everywhere off the axis. **`one_hole`**: one of them is Schwarzschild's.
-- **`axis_angle`**, `outside_closes`, **`between_open`**, **`nobody_rests`**: a small circle round the axis is `2π e^G` times its distance from it. Beyond the holes `G = 0`. Between any two `G > 0`, so no two or more holes stay at rest by themselves.
-- **`two_push`**: read as a force, `(angle/2π − 1)/4`, what holds two holes apart pushes with exactly `m₀m₁/(d² − (m₀ + m₁)²)`. **`newton_far`**: far apart this is Newton's inverse square. `above_newton`, `blows_up`: it is always more, and passes every bound as the horizons come together. `cross_ratio`: the angle is the cross-ratio of the four ends of the two horizons on the axis.
+**Proved.** `archEu_smul`: `|aT|_w = w(a) |T|_w`, so the line `𝓞_K · T` with the metric of `T` is `𝓞_K` in the mixed space stretched at `w` by `|T|_w` (`lineLattice`, `mem_lineLattice`, `span_lineBasis`, `cell_line`). `det_stretch`: the stretch has determinant `∏_w |T|_w^{m_w}`. `lineDeg` (the Arakelov degree, `𝓞_K` at `0`, `χ = −log covol`); **`lineDeg_eq`**: `−[K : ℚ] · arch T`. **`zeros_arakelov_field`**: one cold price on `ℚ̄`, every number field `K ⊂ ℚ̄`, every nonzero integral tensor on any layout: the weighted drop at any finite set of finite places is at most `t · (−lineDeg T)/[K : ℚ]`. **`field_balance`**: for `a ∈ Kˣ` and a price at each finite place, the weighted drops over all finite places equal the degree lost over `[K : ℚ]`, which is `log |N(a)| / [K : ℚ]`. `four_arakelov_field`.
 
-**What it teaches.** The pull between two bodies at rest is a holonomy: go round the axis between them and the circle does not close, by the force. Join 874 had this for bodies at the speed of light, where the force round a loop is the energy inside and none pulls another. At rest what is left on the axis is the pull itself, and Newton's law is its first term.
+**What it teaches.** OpenAI's archimedean term is the degree of a hermitian line over every number field, not only over `ℚ`; the finite prices and that degree balance by the product formula of `K`.
 
-**Triviality.** Weyl, 1917; Bach and Weyl, 1922; Israel and Khan, 1964. `γ` has one function for each pair of ends (`slope_S`), which makes the proof short. New in the tree: an exact field of two slow bodies, and the force from it.
+**Triviality.** The covolume of `𝓞_K` cancels; the content of the bound is `exists_pf`; `field_balance` is the scalar law with the product formula.
 
-**Not here.** That `(angle/2π − 1)/4` is a force is put in (Israel's reading of an angle that does not close); `newton_far` says that it has the right factor. That the rods are horizons is shown for one hole only. Two holes that move: they fall, and no exact solution of that is known. With charge the angle could close (Majumdar and Papapetrou): not done.
+**Not here.** The saturation of `𝓞_K · T` in `𝓞_K^X`, whose degree is larger by the log of an index. One inequality for the four closing steps. One statement for OpenAI's and Alpöge's product formulas. The arithmetic balance and Gauss's law (`RH.ClosedSums.current_iff`) as cases of one theorem.
+
+## 930. The balance of the places is Gauss's law on the network of the legs, 2027-01-01
+
+Tom, 1 January: "Join the physics". `Vendor/Whole/Jan01/ZerosBalance/Gauss.lean`, `RH.ZerosBalance.Gauss`, 10 statements in `Axioms.lean`, standard axioms, no `sorry`, built (62 s, 12.8 GB).
+
+**Used by name.** `RH.ClosedSums.current_iff`, `balanced_iff_sum`, `div`, `Joined` (join 796, Gauss's law on any network), `su_colour`, `momentum_closes`; `RH.CdBalance.InfModification`, `balancedInf_iff`, `degChangeInf`; `RH.AbsoluteShtuka.LegModification.degChange_eq_sum`, `localChange`; join 929's `field_balance`, `drop_smul`, `lineDeg`; OpenAI's `Place.product_formula`, `finsum_split`, `hasFiniteMulSupport`.
+
+**Proved.** The star: the legs and `∞`, one arrow from each leg to `∞` (`src`, `tgt`); joined (`star_joined`); Gauss's law there is that the source sums to zero (`star_law`), and the current is forced, equal on each arrow to the source at its leg (`star_div`, `star_current`). **`shtuka_gauss`**: `BalancedInf` of a lattice modification is exactly a current on the star of its legs for the source `localChange p` at `p` and `−(n/2) log c` at `∞`; **`shtuka_current`**: the current on the leg `p` is its change of degree. **`zeros_gauss`**: over every number field, for `a ∈ Kˣ` and `S ⊇` the finite places of `a`, the prices lost at the places of `S` and minus the line's lost degree over `[K : ℚ]` at `∞` are the outflow of a current, the price lost at `v` on the arrow of `v`. **`divisor_gauss`**: the product formula of `K` the same way. **`one_law`**: `current_iff` with these, `su_colour` and `momentum_closes` as its cases.
+
+**What it teaches.** The product formula, the shtuka's balance at `∞` and the zeros' price balance are the law that the tree already had for charge, colour and the momentum of a Gowdy circle: what the legs change is carried along them to `∞`.
+
+**Triviality.** On a joined network Gauss's law is exactly the sum condition, so each case gives nothing beyond its own sum (`degChangeInf = 0`, `field_balance`, the product formula). The network adds the forced current. The physical cases are on other networks with other charges.
+
+**Not here.** A network whose arrows come from the arithmetic (the Hecke network of `family_source`, the loops of the primes) carrying the shtuka's degree. A physical reading of `∞` as a place of a lattice.

@@ -1,6 +1,8 @@
 -- module Vendor/Whole/Dec31/GaugeUniverse/Coupled.lean 3bbab314a7d312d6
 -- module Vendor/Whole/Dec31/GaugeUniverse/Field.lean 98ed6b60f3414c72
 -- module Vendor/Whole/Dec31/GaugeUniverse/Frame.lean dee36911a0d7aac5
+-- module Vendor/Whole/Jan01/OneConstant/Universes.lean 7e984a1c62fcb4f0
+-- module Vendor/Whole/Jan01/SphereWaves/GaugeWaves.lean 8750322ab4ec9a7d
 'RH.GaugeUniverse.same_group' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GaugeUniverse.yangMills_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GaugeUniverse.stress_is_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -14,4 +16,14 @@
 'RH.GaugeUniverse.pulse_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GaugeUniverse.pulse_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GaugeUniverse.pulse_same_universe' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26877 MB, largest Lean process 5907 MB, 4 s compiling, done
+'RH.OneConstant.gauge_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneConstant.field_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.low_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.low_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.low_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.waves_make_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.pure_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.field_is_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.waves_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SphereWaves.share_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 17264 MB, largest Lean process 10460 MB, 65 s compiling, done

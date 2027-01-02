@@ -5,17 +5,54 @@
 -- module Vendor/Whole/Dec31/VacuumCensorship/Tensors.lean 14bcc40bd9c8a233
 -- module Vendor/Whole/Dec31/VacuumCensorship/TwoFailures.lean 780700ec1b19062d
 -- module Vendor/Whole/Jan01/EchoRay/EchoRay.lean dd3898ae2e729531
+-- module Vendor/Whole/Jan01/ShrinkingPair/Einstein.lean 7b9caece13958c7a
 -- module Vendor/Whole/Jan01/ShrinkingPair/Energy.lean 06f9dc623b5bfa15
 -- module Vendor/Whole/Jan01/ShrinkingPair/EveryStart.lean 44b3644c8d91e013
+-- module Vendor/Whole/Jan01/ShrinkingPair/FiveBodies.lean ef59bb943b06e880
+-- module Vendor/Whole/Jan01/ShrinkingPair/Halting.lean b99d03584f366568
 -- module Vendor/Whole/Jan01/ShrinkingPair/Horizon.lean 4d6d66771de188fb
+-- module Vendor/Whole/Jan01/ShrinkingPair/LightLimit.lean dde6629ccbfdefd6
 -- module Vendor/Whole/Jan01/ShrinkingPair/Quantum.lean e765d3360ba9299e
+-- module Vendor/Whole/Jan01/ShrinkingPair/QuantumProved.lean dbb99c200739df7f
 -- module Vendor/Whole/Jan01/ShrinkingPair/SixFly.lean f365ac638a73fd1d
+-- module Vendor/Whole/Jan01/ShrinkingPair/Thresholds.lean 876b6456e9de4339
 -- module Vendor/Whole/Jan01/ShrinkingPair/VacuumPush.lean 4f4bd82e28721375
-'RH.EchoRay.finite_length' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.EchoRay.remaining_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.EchoRay.curvature_is_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.EchoRay.kretschmann_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.EchoRay.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SixBodies.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.every_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.almost_every_motion_lasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.six_fly_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.lasts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.simon_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.painleve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.count_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.explosive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.outrun_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.any_lifetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.pair_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.pair_closes_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.free_fall_is_too_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.floor_stops_it' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.speeds_diverge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.leaves_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.horizon_stops_it' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.LightLimit.flight_iff_no_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Quantum.quantum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Quantum.orders_agree_iff_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.einstein_gives_the_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Halting.gaussian_halting_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Halting.survival_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Halting.survival_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Halting.computable_iff_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.Halting.known_from_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.isEinstein_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.two_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.hole_is_hotter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeSitterHole.deSitter_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.kepler_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.no_circle_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShrinkingPair.light_circles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.ricci_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.k_eq_kretschmann' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.kerr_in_their_language' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,26 +61,10 @@
 'RH.VacuumCensorship.weyl_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.overspun_ray_not_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.VacuumCensorship.two_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.DeSitterHole.isEinstein_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.DeSitterHole.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.DeSitterHole.two_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.DeSitterHole.hole_is_hotter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.DeSitterHole.deSitter_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SixBodies.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.any_lifetime' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.pair_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.floor_stops_it' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.every_start' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.leaves_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.horizon_stops_it' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.kepler_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.light_circles' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.Quantum.quantum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.six_fly_off' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.simon_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.painleve' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ShrinkingPair.lasts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.finite_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.curvature_is_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.kretschmann_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EchoRay.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluidBreakdown.breakdown_every_viscosity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluidBreakdown.not_navierStokesA_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 32612 MB, largest Lean process 5513 MB, 2 s compiling, done
+memguard: lowest available 19436 MB, largest Lean process 7025 MB, 15 s compiling, done
