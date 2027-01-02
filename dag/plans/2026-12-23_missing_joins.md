@@ -23305,6 +23305,20 @@ Tom, 1 January: "prove π is the Frobenius at 167 by Deuring". `Vendor/Whole/Jan
 
 **Not here.** That the lift is the curve 26569.a1 of join 923 (the lift has complex multiplication by an order containing the lift of `φ`; the tree does not identify it with the given model). The other direction, the given curve's complex multiplication reducing to `φ`, as `RH.PlaneSeven.reduction_is_frobenius` does at `D = −7`: at `−163` Vélu's formula has degree 167.
 
+## 973. `End(E) ≅ O` for the curve `j = 1728` in characteristic `11`, 2027-01-01
+
+Tom, 1 January: "Prove End(E) ≅ O". `Vendor/Whole/Jan01/ZerosBalance/Deuring.lean`, `RH.ZerosBalance.Deuring`, 7 statements in `Axioms.lean`, standard axioms, no `sorry`, built (50 s, 13.0 GB).
+
+**Used by name.** FLT's `WeierstrassCurve.exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` (Deuring) and `CerednikDrinfeld.exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` (the matching, with `End(W) ≅ conjByFiniteIdele Λ x` at the place of `mk x`); `RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family`, `finite_classSet_of_isOrder`; `RH.EichlerTrace.heckeKernel_diag`, `PartB.isUnitOf_iff`, `D3.conj_mul_stab`, `D3.mem_conj_diag_mul_iff`; `RH.CdBalance.conjByFiniteIdele_one`, `nrd_mul`; `RH.HeckeMatchLevelOne.heckeAlphaC_heckeBetaC_isIntegral`; join 953's `placeEquiv`, `hecke_entry`, `B11`; the lattice `O` (`vO`, `span_vLam1`, `maximal`).
+
+**Proved.** `hdef11`: `ℍ(−1, −11)` definite, ramified exactly at `11`. `normTwo_iff`, `normOne_iff`: the elements of `O` of norm `2` are `±1 ± i`, of norm `1` are `±1, ±i`. `conj_of_mk_one`, `card_conj`: every representative of the class of `1` has order `δOδ⁻¹`, with the same counts. **`diag_one`**: FLT's Brandt diagonal at the class of `1` at `2` is `4/4 = 1`. **`end_eq_O`**: over the residue field of a place of `ℚ̄` over `11`, every elliptic curve with `j = 1728` has an injective ring map from its endomorphisms onto `O = Lam1 2` (the place of `mk 1` is `j = 1728`, as the Hecke diagonal at `2` is `1` there and `0` at `j = 0`).
+
+**What it teaches.** The order the network is built on is the endomorphism ring of the curve with a `2`-isogeny to itself; its units `±1, ±i` are the curve's automorphisms, and the count `4/4` that decides it is the lattice count of `O`.
+
+**Triviality.** The content is FLT's Deuring and Čerednik–Drinfeld theorems; the identification of the place uses the counts of `O` and the curve side.
+
+**Not here.** `End(E_0)` as the left order of `I` (same argument needs the conjugate order of the other class); `Algebra (ZMod 11)` and algebraicity of the residue field are instance hypotheses of the statement, not derived.
+
 ## 975. The first moment of the shtuka's Kohn–Sham density is a sum of Hurwitz class numbers: the density functional on the quaternion side, 2027-01-01
 
 Tom: "the shutka and this should have joins or what are we diong to prove things", "Prove it". `Vendor/Whole/Jan01/DensityShtuka/ClassNumbers.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
@@ -23468,3 +23482,17 @@ Tom: "Derive it", the form `firstL` that join 958 put in. `Vendor/Whole/Jan01/Pa
 **Checked before.** The Ricci tensor of the field of two bodies on random paths, by differences at 70 digits, falls off as it should at `ε = 0.02` and `0.01`; the two laws of motion agree to 15 digits in every direction for both bodies. Neither is in a proof.
 
 **Triviality.** The result is Lorentz and Droste's of 1917 and Einstein, Infeld and Hoffmann's of 1938. New in the tree is the second order of its Ricci tensor and the whole way from it to the action, with limits and equivalences. The work is `ricci_second`, `hole_moved` and `gap_obeys`.
+
+## 980. `End(E) ≅ O_L(I)` for the curve `j = 0` in characteristic `11`, 2027-01-01
+
+Tom, 1 January: "Do j = 0". `Vendor/Whole/Jan01/ZerosBalance/JZero.lean` (namespace `RH.ZerosBalance.Deuring`), 9 statements in `Axioms.lean`, standard axioms, no `sorry`, built (67 s, 13.0 GB).
+
+**Used by name.** FLT's `IsMaximalOrder.exists_ofFiniteIdele_eq_of_forall_mul_mem`, `IsMaximalOrder.conjByFiniteIdele`, `Submodule.ofFiniteIdele_diagonal_mul`, `ofFiniteIdele_eq_ofFiniteIdele_iff`, `ofFiniteIdele_one`, `mem_ofFiniteIdele_iff`, `mem_conjByFiniteIdele_iff`, Deuring and Čerednik–Drinfeld as in join 973; join 973's `hdef11`, `diag_one`, `isOrder`; the lattice network's `vI`, `I_ideal`, `I_sub_O`, `two_classes`, `mul_mem_span`, `hecke_entry`, `placeEquiv`.
+
+**Proved.** `I_rideal`, `I_le_O`, `two_O`: `I` is a right `O`-ideal of `O` containing `2 O`; `exists_idele`: `I = B ∩ x Ô` for a finite idele `x`. `leftOrder` `= {z : z I ⊆ I}`, `leftOrder_isOrder` (`2 O ⊆ O_L(I) ⊆ ½ O`). `box_mul`: the box of `O` is closed under products; `conj_le_leftOrder`; **`conj_eq_leftOrder`**: `B ∩ x Ô x⁻¹ = O_L(I)` (the left order contains the maximal order of the class). **`mk_ne_one`**: the class of `x` is not the class of `1`, else `I = δ O`, against `two_classes`. **`end_eq_leftOrder`**: over the residue field of a place of `ℚ̄` over `11`, every elliptic curve with `j = 0` has an injective ring map from its endomorphisms onto `O_L(I)`.
+
+**What it teaches.** The two classes of the lattice network are the two supersingular curves down to their endomorphism rings: `O` for `j = 1728`, the left order of the non-principal ideal `I` for `j = 0`.
+
+**Triviality.** FLT's theorems carry the weight; new is that the tree's lattice `I` is the class of `j = 0`, by maximality and the two-class argument.
+
+**Not here.** An explicit `ℤ`-basis of `O_L(I)` and its six units; the residue field's `ZMod 11`-algebra instances are hypotheses.

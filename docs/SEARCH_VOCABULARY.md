@@ -592,7 +592,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @balance: Product formula; Arakelov degree; Gauss's law; conservation of charge
 - plain: change something at a few places, and the changes over all places add to zero
-- names: `one_balance` `product formula` `flux_sum` `balance_shear` `HalfBalance` `Arakelov` `Gauss.s law` `cd_ladder_two` `zeros_arakelov` `zeros_arakelov_field` `field_balance` `shtuka_gauss` `zeros_gauss` `divisor_gauss` `one_law` `current_iff` `HeckeNetwork` `kirchhoff` `no_finite_potential` `supersingular_loops` `two_classes` `stepMod` `eleven` `classify` `exhaustive` `classes_are_curves` `fibre_sj` `hecke_entry` `exhaustive3` `classes_are_curves3` `lineDeg` `scalar_balance` `balancedInf_seat` `every_kept_load`
+- names: `one_balance` `product formula` `flux_sum` `balance_shear` `HalfBalance` `Arakelov` `Gauss.s law` `cd_ladder_two` `zeros_arakelov` `zeros_arakelov_field` `field_balance` `shtuka_gauss` `zeros_gauss` `divisor_gauss` `one_law` `current_iff` `HeckeNetwork` `kirchhoff` `no_finite_potential` `supersingular_loops` `two_classes` `stepMod` `eleven` `classify` `exhaustive` `classes_are_curves` `fibre_sj` `hecke_entry` `exhaustive3` `classes_are_curves3` `end_eq_O` `diag_one` `end_eq_leftOrder` `leftOrder` `lineDeg` `scalar_balance` `balancedInf_seat` `every_kept_load`
 - where: Dec14/CdBalance, Dec27/HalfBalance, Dec30/FiveProved, Dec23/CubeGlue, Dec31/MeetIntegers, Jan01/ZerosBalance, Jan01/PairWaves (the load of a site)
 
 ### @shtuka: Shtukas; Čerednik–Drinfeld uniformisation; Langlands correspondence; global Galois representation

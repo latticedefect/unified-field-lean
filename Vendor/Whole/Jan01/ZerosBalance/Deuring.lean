@@ -30,7 +30,8 @@ ring of endomorphisms isomorphic to `O = Lam1 2 = ⟨1, i, (1 + j)/2, (i + k)/2�
 **Triviality check.** The content is FLT's Deuring and Čerednik–Drinfeld theorems, used by name, and the identification of the
 place, which uses the lattice counts of `O` and the curve side of `Curves.lean`.
 
-**Not here.** The same for `j = 0` and the left order of `I`; an explicit isomorphism (the statement is through FLT's `θ`).
+**Not here.** `j = 0` and the left order of `I`: `JZero.lean` (`end_eq_leftOrder`). An explicit isomorphism (the statement is
+through FLT's `θ`).
 -/
 
 set_option autoImplicit false
