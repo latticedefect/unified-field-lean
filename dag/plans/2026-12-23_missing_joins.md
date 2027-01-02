@@ -24614,3 +24614,11 @@ The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/HeldStar.lean`,
 `RH.MatterFalls.balance` has the balance of Tolman, Oppenheimer and Volkoff, `P′ = −(ρ + P)ν′`, from three of Einstein's equations. **`fluid_iff`**: it is the same as `∇·T = 0` for the star's matter in the star's own metric, without Einstein's equations. **`held_iff`**: with a pressure `S` across and `P` along the radius it is `P′ = −(ρ + P)ν′ − 2(P − S)/r`. `dust_cannot_rest`: matter without pressure stays only where nothing pulls; **`side_holds`**: pressure across alone can hold it. `three_kept` joins the two routes.
 
 **What it teaches.** The balance of a star is not a law of gravity: it is what goes in comes out, in the metric that it has. Classical.
+
+## 1059. Where the strength of a source may change, 2027-01-02
+
+The overnight run; chapter 12, item 162 (the list named a `varying_omega` that was not in Lean). `Vendor/Whole/Jan02/NightSpace/ChangingStrength.lean`, `RH.NightSpace.ChangingStrength`, standard axioms, built.
+
+**`weight_div`**: `∇·(ΩT) = Ω∇·T + T(∇Ω, ·)`. **`full_iff`**: if `T` is kept and has full rank, `ΩT` is kept exactly when `Ω` does not change; so for the metric itself, a cosmological term (**`metric_iff`**). **`ray_iff`**: for one stream `k ⊗ k` exactly when `Ω` does not change along the stream.
+
+**What it teaches.** A share of the whole that varies from place to place needs something else to take up the difference, unless the source is a stream and the change is across it. The constant case was in the tree (`covDiv_smul`). Classical.
