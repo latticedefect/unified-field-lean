@@ -573,6 +573,8 @@ mean, the hole's size (`hole_time`, `doubling`, `time_doubles`, `time_flip`, `st
 and Gauss are classical). The faces of a closed universe make a hole whose `a/M` rises along the Ricci flow, and for
 the modular universes its time is the universe's height (`universe_hole_flow`, `universe_hole_time`).
 
+**With matter in it** ([MatterFlow](../../Vendor/Whole/Jan01/MatterFlow/), join 943). Fill the closed universe with a fluid at rest and a `Λ`: Einstein's equations and the flow of space with the same source still share one force, the empty universe's plus one push for all three sides (`RH.MatterFlow.einstein_fluid_iff`, `one_force_with_matter`), and the stiffest matter does not push at all (`stiff_same_force`). Matter lets the universe stand still (`static_iff`, `rest_needs_matter`), and there every rate of the flow is the square of a rate of gravity (`square_of_the_rate`): a change of shape rings under gravity and dies away under the flow (`shape_rings`, `shape_fades`), and a change of size runs away under both, for dust at the rate `√Λ` and for radiation, the matter of `RH.GaugeUniverse`'s universe at rest, at `2√(Λ/3)` (`size_runs`, `dust_runs`, `radiation_runs`; Einstein's universe and Eddington's instability, to first order).
+
 The Ricci flow's four-dimensional vacuum is one of Penrose's nonlinear gravitons: one half of its connection is the
 constant `−1` along the flow, so it has curvature of one hand only, and that curvature vanishes exactly when the
 universe is round (`RH.HalphenFlow.self_dual`, `flat_iff_round`, `modular_graviton`; known, Atiyah–Hitchin). In a

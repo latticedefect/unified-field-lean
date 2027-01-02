@@ -41,6 +41,7 @@ Each line is a theorem: the two are one object, or one statement.
 | Frey curve | quotient of the time torus of Boyle and Turok's universe by its two sheets | the curve of a sum is a universe folded in half | `RH.InversionPath.frey_is_sheet_quotient` |
 | Rademacher function of a modular geodesic | linking number of the billiard's cycle with the trefoil | a closed bounce is a knot | `RH.GhysLink.ghys` |
 | Einstein's vacuum equations for Bianchi IX | Ricci flow of its space, in imaginary time | one force, two laws | `RH.HalphenFlow.one_force_two_laws` |
+| Einstein's equations for Bianchi IX with a perfect fluid and `Λ` | the flow of its space with the same source | one force, two laws, with matter; rates of the flow are squares of rates of gravity | `RH.MatterFlow.one_force_with_matter`, `square_of_the_rate` |
 | Euler's equations of a free top (tennis racket theorem, Dzhanibekov effect) | even motion on the Frey curve of `A + B = C`, one term to each axis | a spinning body walks round a curve; the axis that flips is the one where the curve crosses itself | `RH.SpinningTop.on_curve`, `moves_evenly`, `split_iff_unstable` |
 | stability of a steady spin of a top | sign of Frobenius at a node, at the primes `ℓ ≡ −1 (mod 4N)` | Frobenius knows which axis flips | `RH.SpinningTop.frobenius_reads_stability` |
 | Euler factor of a moving top at a prime dividing `off` of an axis | `1 − (reading·mo/p) X`, `reading` the class of the growth rate, `mo` the squared angular momentum | a prime reads the flip only where it sees the spin as steady | `RH.SpinningTop.factor_mid`, `factor_mid_steady`, `factor_mid_moving`, `racket_in_factors` |
@@ -323,8 +324,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @ricci: Ricci flow; Perelman's entropy; Poincaré conjecture; one-loop renormalisation
 - plain: a shape smoothing itself out; the same step as the coupling running with scale
-- names: `Ricci flow` `ricciFlow` `RicciFlow` `Perelman` `one_force_two_laws` `universe_life` `purer_iff_mono` `RicciMirror` `Hamilton`
-- where: Dec25/HalphenFlow, Dec29/RicciMirror, Dec30/FiveProved, Dec28/CurvatureBite
+- names: `Ricci flow` `ricciFlow` `RicciFlow` `Perelman` `one_force_two_laws` `universe_life` `purer_iff_mono` `RicciMirror` `Hamilton` `one_force_with_matter` `einstein_fluid_iff` `stiff_same_force` `static_iff` `shape_rings` `dust_runs` `radiation_runs` (also: Einstein's static universe, Eddington's instability, stiff matter, perfect fluid in a closed universe, Ricci flow with matter)
+- where: Dec25/HalphenFlow, Jan01/MatterFlow, Dec29/RicciMirror, Dec30/FiveProved, Dec28/CurvatureBite
 
 ### @knot: Modular knots; Rademacher function; Dedekind sums; Ghys's theorem; Gauss linking integral; Hopf fibration
 - plain: a closed bounce of the billiard is a knot, and the discriminant counts how often it goes round the trefoil

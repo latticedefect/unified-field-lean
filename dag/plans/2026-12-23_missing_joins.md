@@ -22762,3 +22762,21 @@ Tom, 1 January: "Build several classes". `Vendor/Whole/Jan01/ZerosBalance/Eleven
 **Triviality.** The memberships are certificates; `two_classes` and the potential are arguments. The Brandt matrix is read off the arrows built, not derived.
 
 **Not here.** That these are all the sub-ideals of index `4` (their number `ℓ + 1` is FLT's `classSetHecke_col_sum`, not joined to these lattices) and that they are distinct; other `ℓ`; the two classes as the curves `j = 0`, `1728` through `classSet_ssPlaces`.
+
+## 943. One force, two laws, with matter in the universe: what rings under gravity dies away under the flow, 2027-01-01
+
+Tom: "chase it from one_force_two_laws with matter in it". `Vendor/Whole/Jan01/MatterFlow/{OneForce, Rest}.lean`, `RH.MatterFlow`, 17 theorems, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** `RH.HalphenFlow.one_force_two_laws` (25 December): in the empty closed universe `wallForce` is the acceleration of the sides in Einstein's equations and their velocity in the Ricci flow. The perfect fluid of `RH.GravityLaw.Friedmann.perfectFluid`, used for round universes. No closed universe with three different sides and matter in it was found.
+
+**Proved, no hypothesis.**
+- **`einstein_fluid_iff`**: for a fluid at rest of any `ρ(t)`, `P(t)` and any `Λ`, `G + Λg = κT` on the tree's Bianchi IX metric is `bᵢ'' = wallForce b i + push` and a constraint, with one `push = e^(2Σb) (κ(ρ − P)/2 + Λ)` for all three sides. **`flow_fluid_iff`**, **`one_force_with_matter`**: the flow `∂g = −2(Ric − S)`, `S` the space part of `κ(T − ½ tr T g) + Λg` (`source_of_fluid`), is `bᵢ' = wallForce b i + push`.
+- **`stiff_same_force`**: for `P = ρ`, `Λ = 0` the push is zero: the accelerations are the empty universe's, the flow is the Ricci flow, and matter is in the constraint only. **`uneven_with_matter`**: along the flow the unevenness of the sides never grows, whatever the fluid.
+- **`static_iff`**: a closed universe that does not change is a solution exactly when it is round, `κ(ρ + P) = ½ e^(−2a)` and `κρ + Λ = ¾ e^(−2a)` (Einstein's static universe); `rest_is_round`; `rest_needs_matter`: `κ(ρ + P) > 0`.
+- **`force_first_order`**: near rest, for `P = wρ`, one table of first changes for both laws. **`square_of_the_rate`**: so every rate of the flow is the square of a rate of gravity. `shape_rings`, `shape_fades`: a change of shape is `cos(√2 e^(2a) t)` under gravity and `e^(−2e^(4a) t)` under the flow. `size_runs`: for `w > −1/3` the size runs away under both. `dust_runs`: for dust at the rate `√Λ` in the universe's own time (Eddington 1930). **`radiation_runs`**: for radiation at `2√(Λ/3)`, which is also what the tree's Friedmann equation gives (`friedmann_agrees`, `RH.GravityLaw.Friedmann.SecondOrder`). `RH.GaugeUniverse.static_iff` has that universe, held up by an `SU(2)` field, and its file left the instability open; this is it, to first order. `shape_tone`: the square of the tone of a change of shape is `4/3` of the scalar curvature of space, whatever the matter.
+
+**What it teaches.** The flow is gravity with the acceleration read as a velocity, matter included. What makes space round under the flow makes it ring under gravity. Matter is what lets the universe stand still, and there the two can be compared rate by rate.
+
+**Triviality.** That both laws are the Ricci tensor with one source beside it is known once the source is written as `T − ½ tr T g`; the work is the ten equations of the metric with the fluid. `square_of_the_rate` is `x'' = Mx` beside `y' = My`, for any `M`. The flow with matter is chosen to have Einstein's space equations as its law; it is Hamilton's Ricci flow only where the push is zero.
+
+**Not here.** Fields with a direction, like a magnetic field, which push the sides unequally; waves that change from place to place; that the full motion near rest follows the first order. The changes of shape are not proved to be the lowest gravitons of `RH.SphereWaves.graviton_count` (five for one hand, counted in empty space). Nothing joins this to the falling pair of join 846.
