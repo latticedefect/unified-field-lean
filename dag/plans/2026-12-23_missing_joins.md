@@ -24588,3 +24588,11 @@ The overnight run; chapter 5, item 266. `Vendor/Whole/Jan02/NightLight/ProductTr
 **`product_sq`**: for the network's Dirac operator `D` with its grading `γ` and any `F` inside, `(D ⊗ 1 + γ ⊗ F)² = D² ⊗ 1 + 1 ⊗ F²`. **`network_mass`**: a wave with the value `λ` on the network and `t` inside has the energy squared `(q − λ) + t`; **`light_inside`**: the wave that is the same everywhere has `t` alone.
 
 **What it teaches.** What a wave has from its place in the network and what it has from inside add as squares, and the network gives light nothing. **Not chosen here:** the finite space of Connes, Chamseddine and Marcolli, nor any Standard Model.
+
+## 1056. Steep is not commuting: chapter 5's distance is Connes's, 2027-01-02
+
+The overnight run; chapter 5, item 260. `Vendor/Whole/Jan02/NightLight/DiracNorm.lean`, `RH.NightLight.DiracNorm`, standard axioms, built.
+
+The port defined the seminorm `lip` and found the distance `√(2/3)` with it (`RH.ThesisCh5.DiracTriple.connes_two_eleven`). **`slip_bound_iff`**: for positive weights in detailed balance the commutator `[𝒟, a]` lengthens no state by more than `L` (in squares) exactly when `½Σ_j B_ij(a_i − a_j)² ≤ L` at every place. **`lip_is_norm`**: at 167 `lip a` is the least such `L`. So the seminorm is the norm of the commutator, and the distance is Connes's own.
+
+**What it teaches.** A function on the network is steep as far as it does not commute with Dirac's operator.
