@@ -19,6 +19,7 @@ Drawn on the site: [Zeros and the Weil form](https://latticedefect.github.io/uni
 - [The two sets of proofs count one thing](#the-two-sets-of-proofs-count-one-thing)
 - [One engine under two families of proofs](#one-engine-under-two-families-of-proofs)
 - [Over the rationals every prime is its own clock, and the angles are independent of the circle](#over-the-rationals-every-prime-is-its-own-clock-and-the-angles-are-independent-of-the-circle)
+- [The primes as boosts: every rational speed, and the product 2/5](#the-primes-as-boosts-every-rational-speed-and-the-product-25-1-january-join-931)
 - [The zeros of ζ as eigenvalues, and Hilbert–Pólya as the question of simple zeros](#the-zeros-of-ζ-as-eigenvalues-and-hilbertpólya-as-the-question-of-simple-zeros)
 - [The operator side: Berry and Keating's H = ½(xp + px)](#the-operator-side-berry-and-keatings-h--xp--px)
 - [One half: the leg balanced at ∞, the critical line, and the sphere between the horizons](#one-half-the-leg-balanced-at--the-critical-line-and-the-sphere-between-the-horizons)
@@ -206,6 +207,13 @@ golden rung it is the regulator of `ℚ(√5)` (`golden_touch_eq_regulator`). Th
 linearly independent over `ℚ` together with `π`, whenever Ramanujan's bound holds and `p^m ∤ t²` at each
 (`heckeAngles_linearIndependent`, and for `Δ`, `deltaAngles_linearIndependent_of`): the boosts of different primes and
 the rotations inside them share no period.
+
+## The primes as boosts: every rational speed, and the product `2/5` (1 January, join 931)
+
+Give a positive number `n` the speed `(n − 1)/(n + 1)` of light, the tree's `velocity n 1`. To multiply numbers is then to add speeds by Einstein's rule, and every rational speed below
+that of light is one combination of prime boosts (`RH.PrimeSpeeds.rational_speed`). At the squares, where the time dilation is rational too (`rational_dilation_iff`), the primes `2, 3, 5, 7` have
+the speeds `3/5, 4/5, 12/13, 24/25`, and the speeds of all the primes multiply to `ζ(4)/ζ(2)² = 2/5` (`prime_speeds`), the box purity of the primon gas at `σ = 1`. In `ℚ(√5)` there is one more boost, the
+unit `φ`: every speed there is one combination of `φ` and the primes of `ℤ[φ]` (`Golden.golden_speed`). These are classical facts, unique factorisation and Euler's product, read on one function.
 
 ## The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros
 

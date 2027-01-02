@@ -22542,3 +22542,24 @@ Tom, 1 January: "Join the physics". `Vendor/Whole/Jan01/ZerosBalance/Gauss.lean`
 **Triviality.** On a joined network Gauss's law is exactly the sum condition, so each case gives nothing beyond its own sum (`degChangeInf = 0`, `field_balance`, the product formula). The network adds the forced current. The physical cases are on other networks with other charges.
 
 **Not here.** A network whose arrows come from the arithmetic (the Hecke network of `family_source`, the loops of the primes) carrying the shtuka's degree. A physical reading of `∞` as a place of a lattice.
+
+## 931. Every rational speed is one combination of prime boosts, the speeds of all the primes multiply to `2/5`, and `φ` is the one more boost of `ℚ(√5)`, 2027-01-01
+
+Tom, 2027-01-01: "there is something deep here worht exploring", "that ratio is all over the map here in the calculations its how I derived this", "its the oridigntla phi exponent formauls", "Write it up".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/`: `Factor`, `Speeds`, `Golden`, `Axioms` (19 statements), `RH.PrimeSpeeds`, standard axioms, no `sorry`, built.
+
+**Used by name.** `YangMills.SurfaceGravity.velocity`; `RH.BoostRotation.rapidity`, `tanh_rapidity`; `RH.DensityFabric.hasProd_tanh`, `totalDefect_eq_doubling`, `primonZ`; `RH.GoldenResidue.classNumber_K`, `unit_eq`; `RH.PhaseIndependence.tanh_log_goldenRatio`.
+
+**Proved.** With `spd n = (n − 1)/(n + 1)`, the tree's `velocity n 1`:
+- **`rational_speed`**: every rational `v` with `|v| < 1` is `spd (∏ p^(f p))` for exactly one choice of whole exponents `f`; **`boosts_add`**: the exponents add when speeds compose by Einstein's rule.
+- **`rational_dilation_iff`**: `1 − v²` is a rational square exactly for `v = (k² − 1)/(k² + 1)`; `textbook`: `3/5, 4/5, 12/13, 24/25` at `k = 2, 3, 5, 7`.
+- **`prime_speeds`**: `∏_p (p² − 1)/(p² + 1) = 2/5`, the value of the primon gas's box purity at `σ = 1`.
+- **`recoil`**: a body of mass `M` at rest that becomes a body of mass `m` and light: the body moves at `velocity (M²) (m²) = tanh (log (M/m))`. **`ladder_recoil`**: `n log φ` for `M = m φⁿ`.
+- **`Golden.golden_speed`**: every speed below light in `ℚ(√5)` is that of `φⁿ ∏ π^(f π)` for exactly one `n` and one `f` at the primes of `ℤ[φ]`. `phi_speeds`: `φ` has the speed `φ⁻³`, `φ²` the speed `1/√5`.
+
+**What it teaches.** The ratio `(x − y)/(x + y)` is at the horizons, the gap, the vacuum at a prime and the projection because a ratio of two positive numbers is a boost. The ladder of `φ` and the primes are two parts of one list of boosts: `φ` is the unit, the part of a number that no prime sees. Along one line the primes do not meet; with a second direction there are `p + 1` boosts at each (Hecke), and Ramanujan's bound turns them into rotations (`velocitySq_nonpos_iff_ramanujan`).
+
+**Triviality.** `spd_mul` is `log mn = log m + log n` through `tanh`; `rational_speed` and `golden_speed` are unique factorisation through a bijection; the product is Euler's `ζ(4)/ζ(2)²`; `recoil` is the kinematics of a decay. All classical. New in the tree: the statements, and that they are about one function.
+
+**Not here.** A reason for the masses to be powers of `φ`: `ladder_recoil` holds at every real exponent, so for any two masses. Anything on the zeros of `ζ`. The step from one line to two as a theorem that starts from these speeds.

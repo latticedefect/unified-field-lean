@@ -64,7 +64,7 @@ def goldPrimes : PrimeSystem (𝓞 K) Pg where
   g := gp
   prime := gp_prime
   apart a b h := Subtype.ext (by rw [← gp_mk a, ← gp_mk b, Associates.mk_eq_mk_iff_associated]; exact (gp_prime a).associated_of_dvd (gp_prime b) h)
-  all π h := ⟨⟨Associates.mk π, Associates.prime_mk.2 h⟩, Associates.mk_eq_mk_iff_associated.1 (gp_mk _).symm⟩
+  all π h := ⟨⟨Associates.mk π, Associates.prime_mk.2 h⟩, Associates.mk_eq_mk_iff_associated.1 (gp_mk ⟨Associates.mk π, Associates.prime_mk.2 h⟩).symm⟩
 
 /-- `φ` in the field. -/
 def phi : K := ((φu : 𝓞 K) : K)
@@ -78,14 +78,16 @@ def num (x : ℤ × (Pg →₀ ℤ)) : K := phi ^ x.1 * goldPrimes.val K x.2
 
 theorem val_pos (f : Pg →₀ ℤ) : 0 < σp (goldPrimes.val K f) := by
   rw [PrimeSystem.val, Finsupp.prod, map_prod]
-  exact Finset.prod_pos fun p _ => by rw [map_zpow₀]; exact zpow_pos (gp_pos p) _
+  refine Finset.prod_pos fun p _ => ?_
+  have h : 0 < σp (algebraMap (𝓞 K) K (goldPrimes.g p)) := gp_pos p
+  rw [map_zpow₀]; exact zpow_pos h _
 
 theorem num_pos (x : ℤ × (Pg →₀ ℤ)) : 0 < σp (num x) := by
   rw [num, map_mul, map_zpow₀, σp_phi]; exact mul_pos (zpow_pos Real.goldenRatio_pos _) (val_pos _)
 
 theorem coe_zpow (k : ℤ) : algebraMap (𝓞 K) K ((φu ^ k : (𝓞 K)ˣ) : 𝓞 K) = phi ^ k := by
   have h := congrArg (fun u : Kˣ => (u : K)) (map_zpow (Units.map (algebraMap (𝓞 K) K : 𝓞 K →* K)) φu k)
-  simpa [phi] using h
+  exact h.trans (Units.val_zpow_eq_zpow_val _ _)
 
 /-- **Every positive number of `ℚ(√5)` is a power of `φ` times primes of `ℤ[φ]`.** -/
 theorem num_surj {x : K} (hx : 0 < σp x) : ∃ y, num y = x := by
@@ -135,7 +137,7 @@ theorem phi_speeds : spd Real.goldenRatio = (Real.goldenRatio ^ 3)⁻¹ ∧ spd 
   have h0 := Real.goldenRatio_pos
   constructor
   · rw [spd, inv_eq_one_div, div_eq_div_iff (by positivity) (by positivity)]
-    linear_combination (Real.goldenRatio ^ 2 - 1) * h
-  · rw [spd_eq_tanh (pow_pos h0 2), rapidity_sq h0, RH.PhaseIndependence.tanh_log_goldenRatio]
+    linear_combination (Real.goldenRatio ^ 2 + 1) * h
+  · rw [spd_eq_tanh (pow_pos h0 2), rapidity_sq Real.goldenRatio, RH.PhaseIndependence.tanh_log_goldenRatio]
 
 end RH.PrimeSpeeds.Golden
