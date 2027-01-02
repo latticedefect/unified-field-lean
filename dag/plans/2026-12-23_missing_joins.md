@@ -24986,3 +24986,13 @@ The overnight run, second round; §4.3.6 and §4.6.3, beside join 1081. `Vendor/
 Take the six contacts of a place that stay in its layer (`six_steps`, by `RH.ColourStack.height`). **`returns`**: of the `36ⁿ` walks of `2n` steps at least `36ⁿ/(108n)` come home; **`never_finite`**: so the sum that gives the least strength has no limit. **`flat_layer`**: in the layer every `V > 0` holds a wave above 6, at one level, and no `V ≤ 0` does. `weakest` says it for any crystal where that sum is not finite.
 
 **What it teaches.** With the six contacts that leave the layer added, a weak defect holds nothing (`CrystalDefect.defect`): they are what frees it. Classical for the walk (Pólya). One wave, one defect; 108 is not the best constant.
+
+## 1101. Where the three comes from, for a defect, 2027-01-02
+
+The overnight run, second round; §4.6.3, and "why three dimensions" of §4.3.6. `Vendor/Whole/Jan02/NightSpace/EvenCrystal.lean`, `RH.NightSpace.EvenCrystal`, standard axioms, built.
+
+A crystal is even when the squares of its steps along a line add up to the same for every line. **`even_crystal`**: in `m ≥ 3` dimensions, for any such crystal whose steps come with their reverses, a defect holds a wave above the crystal's levels only above a least strength, more than zero and less than the number of steps, and then at one level; the walks that come home have a finite sum. **`cubic`**: so for `ℤᵐ`, every `m ≥ 3`. The close packing (1081) is a case of the same idea.
+
+**What it teaches.** With joins 1099 and 1100 it says what the number of dimensions does to a knot: on the line and in the flat layer the weakest one holds a wave, from three dimensions on it needs strength. To the order that decides, averaging changes `1/|x|` by `κ(3 − m)`.
+
+**Not here.** The least strength is not computed. For two dimensions only the hexagonal layer is proved, not every even crystal. The 240 steps of `E₈` satisfy the hypothesis (`RH.ThesisCh4.Leftovers.e8_second_moment`), and that case is not written out, for the 18,421 files behind it.
