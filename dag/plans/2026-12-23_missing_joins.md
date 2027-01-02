@@ -23576,3 +23576,28 @@ Tom: "please go for it", of a link between the network at 167 and the roots of `
 `Vendor/Whole/Jan01/CuspDressing/Degree.lean`, `RH.CuspDressing.Degree`, standard axioms, no `sorry`, checked as one file.
 
 - **`headline_degree`**, `headline`, **`headline_irrational`**: the one solution of the equation with the rule for `δ` has degree 16 over `ℚ`, and is irrational. Before, only the thesis's older value had this (`RH.ThesisCh6.DegreeAlpha.alpha_degree`, join 778). The method is that file's, Rabin's test, here modulo 67.
+
+## 989. How often pairs form in a charged hole's own field: exact at the edge of a hole with as much charge as mass, and the uniform field is its limit, 2027-01-02
+
+Tom: "Yes, go", to the rate in a charged hole's own field, which join 982 left open. `Vendor/Whole/Jan01/ShrinkingPair/{HalfTurn, ThroatWave, Throat}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** Bodies with as much charge as mass, one function `V` for the metric and the field (`Balanced.balanced_iff`). The uniform field (`HowOften.share`, join 982). The border for pairs at no cost (`PairMaking.free_somewhere_iff`, join 944). The Gamma integral with a complex rate (`Bogoliubov.gammaLaplace`). Looked for and not found: the space at the edge (Bertotti and Robinson), a charged wave equation, Whittaker's functions off the Bessel case, the number for a charged hole.
+
+**Proved.**
+- **`Throat.throat_exact`**: `V = M/r`, the space at the edge of such a hole, is an exact solution of Einstein's and Maxwell's equations by itself.
+- **`at_rest_iff`**, **`throat_wave`**: the wave equation of a particle of charge `q` and mass `m`, written in any metric, is there `φ'' + (1 − 2qM/x + (1/4 + u²)/x²) φ = 0` with `x = M²w/r` and `1/4 + u² = (qM)² − (mM)² − n(n + 1)`, for every number of turns `n` (`round_every`) and the frequency `−w`.
+- **`ThroatWave.far_end`**: every solution that is simple at the edge has two exact sizes far out.
+- **`hole_makes`**, `comes_back`: a wave below zero energy that falls in at the edge comes back `1 + N` times as large as it was sent, `N = (e^(−2π(qM − u)) − e^(−2π(qM + u)))/(1 + e^(−2π(qM + u)))`. `waves_exist`.
+- **`border`**, `large_hole`: it needs `(qM)² > (mM)² + (n + 1/2)²`, so more charge than mass, and then every large hole does it.
+- **`flat_limit`**: with the force `ε` at the edge held, `N → e^(−π(m² + p²)/ε)`: the law of join 982.
+- **`rate_there`**: from within `r₀`, `q r₀/(2πM) · Σ (2n + 1) N` pairs for each time.
+
+**The proof.** One solution, as a function of a complex distance, is followed half-way round (`HalfTurn.arc`). At the two ends it is the wave for the charge and the wave for the opposite charge, each simple at the edge, where what flows is known. Near the far end both are made of the same two parts, each turned by `e^(±πu)`. Two equations give the two sizes; no value of `Γ` is used.
+
+**What it teaches.** The uniform field is the face of this law for a hole large against the particle's wave. The border is the one of join 944 with the wave's own size added: a particle whose wave does not fit is not made, however large its charge over its mass. And the number comes from half a turn in the distance, as Hawking's does (`RH.HawkingRungs.hawking_continuation`).
+
+**Put in.** The particle has no spin. That what comes back beyond what was sent is the number of pairs made when nothing is sent, as for a quantised field without spin. The space at the edge in place of the whole hole. The waves of a long time `T` are `2π/T` apart.
+
+**Triviality.** The number is Chen's, Kim's, Lin's, Sun's and Wu's (2012, arXiv:1202.3224), by Whittaker's functions. New in the tree: the wave from the metric, the proof by half a turn, and the limit.
+
+**Not here.** Electrons, which have spin. The hole's whole field, from the edge to far away. Holes with less charge than mass, which are warm. What the lost charge does to the hole.

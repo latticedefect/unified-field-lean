@@ -17452,6 +17452,9 @@ import Vendor.Whole.Jan01.ShrinkingPair.LightPays
 import Vendor.Whole.Jan01.ShrinkingPair.OneWave
 import Vendor.Whole.Jan01.ShrinkingPair.ElectronWave
 import Vendor.Whole.Jan01.ShrinkingPair.HowOften
+import Vendor.Whole.Jan01.ShrinkingPair.HalfTurn
+import Vendor.Whole.Jan01.ShrinkingPair.ThroatWave
+import Vendor.Whole.Jan01.ShrinkingPair.Throat
 import Vendor.Whole.Jan01.PairWaves.Source
 import Vendor.Whole.Jan01.PairWaves.Interference
 import Vendor.Whole.Jan01.PairWaves.Fringes
