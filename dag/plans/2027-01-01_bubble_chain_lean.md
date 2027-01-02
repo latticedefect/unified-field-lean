@@ -52,5 +52,7 @@ Cost as planned: part 1 about an hour; part 2 a few hours; part 3 the real work,
 on 2027-01-01, part 3 by the split `rest + weight · R` and one recursion in place of a Taylor bound per power. Yield: the chain members of `C₂` to `C₇` proved in closed
 form from the tree's own loop, the first QED coefficients (of one family) in Lean.
 
+After the six steps (join 976, `Running.lean`): the chain is the `n`-th power of the running of `α` through Dirac's sea, `e^{−10/3} n!/(2·6ⁿ) ≤ chain n ≤ n!/(2·6ⁿ)`, and the family's series in `α` has no sum.
+
 Not in reach this way: the rest of `C₄` (the other 890 graphs), `C₅`, `C₇` in full; the rational coefficients in front of the
 periods come from the diagrams, not from number theory.

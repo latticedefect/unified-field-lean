@@ -4,6 +4,7 @@ import Vendor.Whole.Jan01.BubbleChain.One
 import Vendor.Whole.Jan01.BubbleChain.Powers
 import Vendor.Whole.Jan01.BubbleChain.Values
 import Vendor.Whole.Jan01.BubbleChain.Chains
+import Vendor.Whole.Jan01.BubbleChain.Running
 
 /-! Axioms of every theorem of `BubbleChain`. -/
 
@@ -185,3 +186,19 @@ import Vendor.Whole.Jan01.BubbleChain.Chains
 #print axioms RH.BubbleChain.rmoment_6_17
 #print axioms RH.BubbleChain.rmoment_6_18
 #print axioms RH.BubbleChain.rmoment_6_19
+#print axioms RH.BubbleChain.zr_six
+#print axioms RH.BubbleChain.chain_four_pi
+#print axioms RH.BubbleChain.chain_five_pi
+#print axioms RH.BubbleChain.chain_six_pi
+#print axioms RH.BubbleChain.two_loop_running
+#print axioms RH.BubbleChain.chain_running
+#print axioms RH.BubbleChain.chain_sea
+#print axioms RH.BubbleChain.chain_light
+#print axioms RH.BubbleChain.exp_cubic
+#print axioms RH.BubbleChain.loop_above
+#print axioms RH.BubbleChain.six_pow
+#print axioms RH.BubbleChain.chain_le
+#print axioms RH.BubbleChain.chain_ge
+#print axioms RH.BubbleChain.chain_nonneg
+#print axioms RH.BubbleChain.family_diverges
+#print axioms RH.BubbleChain.family_in_alpha

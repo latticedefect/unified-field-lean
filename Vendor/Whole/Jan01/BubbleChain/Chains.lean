@@ -1,4 +1,5 @@
 import Vendor.Whole.Jan01.BubbleChain.Values
+import Vendor.Whole.Dec21.FrontierDeSitter.ReferencePotential
 
 /-!
 # The bubble chain, steps 5 and 6: `chain 2, …, chain 6` in closed form
@@ -169,6 +170,28 @@ theorem chain_two_pi : chain 2 = -943 / 324 - 4 / 135 * π ^ 2 + 8 / 3 * zr 3 :=
 /-- **Laporta's set 17 in `π`: `chain 3 = 151849/40824 + (32/63) ζ(3) − (2/45) π⁴`.** -/
 theorem chain_three_pi : chain 3 = 151849 / 40824 + 32 / 63 * zr 3 - 2 / 45 * π ^ 4 := by
   rw [chain_three, zr_four]; ring
+
+/-- **`ζ(6) = π⁶/945`**, from the tree's `RH.ReferenceWell.zeta_six` (the Casimir constant of the reference well). -/
+theorem zr_six : zr 6 = π ^ 6 / 945 := by
+  have h := zr_eq_riemannZeta (s := 6) (by norm_num)
+  rw [show ((6 : ℕ) : ℂ) = 6 by norm_num, RH.ReferenceWell.zeta_six] at h
+  exact_mod_cast h
+
+/-- **`chain 4` in `π`.** -/
+theorem chain_four_pi :
+    chain 4 = -3689383 / 656100 - 128 / 675 * zr 3 - 21928 / 1403325 * π ^ 4 + 64 / 9 * zr 5 := by
+  rw [chain_four, zr_four]; ring
+
+/-- **`chain 5` in `π`.** -/
+theorem chain_five_pi :
+    chain 5 = 428632663 / 42987672 + 19672 / 1607445 * π ^ 4 + 83360 / 22113 * zr 5 - 80 / 5103 * π ^ 6 := by
+  rw [chain_five, zr_four, zr_six]; ring
+
+/-- **`chain 6` in `π`.** -/
+theorem chain_six_pi :
+    chain 6 = -23973913987 / 1169170200 - 256 / 637875 * π ^ 4 - 1119488 / 280665 * zr 5 -
+      3027328 / 260513253 * π ^ 6 + 320 / 9 * zr 7 := by
+  rw [chain_six, zr_four, zr_six]; ring
 
 end RH.BubbleChain
 

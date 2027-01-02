@@ -23322,3 +23322,30 @@ Tom: "the shutka and this should have joins or what are we diong to prove things
 **Put in.** The algebra, its maximal order and the residue field's structure, as instance arguments, as in `RH.EichlerTrace` and `RH.ZerosBalance.Deuring`.
 
 **Next.** The second moment with `brandt_trace_sq` (`Tr B(ℓ)² = Σ H_p(4ℓ² − s²) + ℓ h`).
+
+## 976. The bubble chain is the running of `α`, through Dirac's sea; the graphs grow like `n!/6ⁿ`, and the family has no sum, 2027-01-01
+
+Tom: "keep going, wire and connect more". `Vendor/Whole/Jan01/BubbleChain/Running.lean`, and `zr_six` with the `π` forms in
+`Chains.lean`; built through the queue; the folder has 194 theorems, standard axioms.
+
+**Used by name.** `RH.RunningElectron.invAlpha`, `loop_eq`, `loop_le`, `loop_linear` (through `loop_above`), `rate`, `ends`;
+`RH.SpinSlip.running_proved`, `seen`, `restShift`, `running_from_light`, `speed`; `RH.RunningElectron.bend`, `rate_is_zeta`;
+`RH.ReferenceWell.zeta_six`.
+
+- **`chain_running`**: `chain n = ∫₀^∞ e^{−2η} (π (a − 1/α(η)))ⁿ dη` for every value `a` at rest: one bubble is one power of how far
+  `1/α` has run. **`chain_sea`**: the same with `1/α(η)` the limit of what Dirac's sea lets be seen at the kick's momentum, the cut
+  taken away (`running_proved`), so `chain 1, …, chain 6` are theorems on the sea's screening. **`chain_light`**: the same in the light
+  the kick gives off and the electron's speed.
+- **`loop_above`**: `φ/3 − 5/18 ≤ loop φ` for `φ ≥ 0`, the asymptote of `loop_linear`, by `e^x` to its cubic Taylor polynomial.
+- **`chain_le`**, **`chain_ge`**: `e^{−10/3} n!/(2·6ⁿ) ≤ chain n ≤ n!/(2·6ⁿ)`; the `6` is the weight `e^{−2η}` times the running's rate
+  `1/3` in the rapidity, which `rate_is_zeta` writes as `2ζ(2)/π³`.
+- **`family_diverges`**, **`family_in_alpha`**: `Σ chain n xⁿ` converges for no `x ≠ 0`; the family's part of the electron's moment,
+  `Σ chain n (α/π)ⁿ⁺¹`, has no sum for any `α ≠ 0`.
+- **`zr_six`**: `ζ(6) = π⁶/945` from the tree's `zeta_six` (the reference well's Casimir constant); **`chain_four_pi`**, **`chain_five_pi`**,
+  **`chain_six_pi`**: the even zeta values of `chain 4, 5, 6` in `π`.
+
+**What it teaches.** Each graph of the family is a finite sum of zeta values; the family is not a convergent series. Its `n!` comes
+from hard kicks, where the running is the straight line that also takes `1/α` to zero at a finite kick (`ends`).
+
+**Not this.** The sharp constant. The estimate at hard kicks gives `chain n · 2·6ⁿ/n! → e^{−10/3} = 0.0357`, and the values
+`0.051, 0.045, 0.041` at `n = 4, 5, 6` fall toward it; not proved here.
