@@ -24792,3 +24792,11 @@ The overnight run; item 6 of the number-field gas list. `Vendor/Whole/Jan02/Nigh
 With the energy `log N(I)` on the ideals of a number field `K`: **`warm_iff`**: a partition function exactly for `β > 1`; **`part_eq_zeta`**: it is `ζ_K(β)`; **`freezes`**: it breaks down at `β = 1` at the rate of the class number formula. **`over_numbers`**: divided by that of the whole numbers it stays finite there, with that number as its limit; for `ℚ(ζ_p)` it is `∏_{χ ≠ 1} L(1, χ)` (`over_numbers_prime`, join before).
 
 **What it teaches.** All number fields break down at one temperature, as `RH.FrontPage` `primes_warm` has it for the numbers, and there one number tells them apart, with the class number and the regulator in it.
+
+## 1079. The first coefficient at the centre counts the trees, 2027-01-02
+
+The overnight run; item 14 of the OpenAI list, its finite case. `Vendor/Whole/Jan02/NightQuantum/LeadingTrees.lean`, `RH.NightQuantum.LeadingTrees`, standard axioms, built.
+
+For a matrix `B` with row sums `N`, `det((X + N)·1 − B)` is zero at `0`. **`leading_is_trees`**: its first coefficient is the number of rooted spanning trees, by Kirchhoff's theorem in the tree (`RH.NetworkTrees.matrix_tree`) and `RH.ShtukaMassLaw.charpoly_coeff_one`; `leading_is_cuspDet`. **`one_light`**, **`order_one`**: if there are trees, light is single and the order at the centre is one.
+
+**What it teaches.** On a network the order at the centre is the one light, and the coefficient is the trees. **Not claimed:** nothing joins it to the leading coefficient of `RH.StrongBSD`, and nothing is said of a network with several lights.
