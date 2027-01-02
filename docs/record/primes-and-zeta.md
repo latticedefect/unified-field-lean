@@ -221,6 +221,12 @@ back, and no closed loop has the speed `(q − 1)/(q + 1)` (`walk_speed`). On th
 That walk is Hecke's operator. `T_p/(p + 1)`, one step to a cover chosen at random, moves the means over the Hecke spheres exactly as the walk moves its distance (`RH.PrimeSpeeds.Network.hecke_walk`, join 952), so it goes out at the speed `v = (p − 1)/(p + 1)` (`hecke_speed`), as the plain walk does on
 every tree with `p + 1` neighbours (`tree_speed`). Ramanujan's bound `|λ| ≤ 2√p` says that a step leaves of a wave at most the share `√(1 − v²)` (`ramanujan_iff_dilation`). This is a reading of the bound and not a proof of it.
 
+The `2/5` is a count. Under the weight `n^(−s)` a prime `p` divides a number an even number of times more often than an odd number, by the speed of `p^s` (`RH.PrimeSpeeds.Parity.one_prime`, join 956), and over all the primes the speeds multiply to the share of the numbers with an even number of prime factors less that with an odd one
+(`speeds_are_parity`). At `1/n²` the shares are `7/10` and `3/10` (`seven_tenths`). As `s → 1`, at the pole of `ζ`, they balance (`balance`). This is Liouville's function, classical; the share up to `N` without a weight is not here.
+
+Without the weight even is not ahead. Up to `N` the even less the odd, `Σ_{n ≤ N} λ(n)`, is the Mertens sums at `N` over the squares (`RH.PrimeSpeeds.Count.L_eq`, join 961), so the tree's Mertens bound gives `|Σ_{n ≤ N} λ(n)| ≤ C N^(½+ε)` for every `ε > 0` (`count_sqrt`), and half the whole numbers have an even number of prime factors (`half`).
+The weighted lead is the product of the primes' speeds; the unweighted one is at most the square root of the Riemann hypothesis. Landau's theorem, classical; new in the tree is the proof from `mertensSqrt`.
+
 ## The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros
 
 Laugesen's scalar operator (arXiv:2612.37040) is momentum dressed by Pólya's kernel, `T = Φ ∘ (−i d/dt) ∘ Φ⁻¹`; on the

@@ -22955,3 +22955,62 @@ Tom: "chase whether the flow brings it back to round". `Vendor/Whole/Jan01/Matte
 **Triviality.** The system is solved exactly by the two laws; each ending is then a limit of known functions.
 
 **Not here.** Two different sides across the field; a fluid beside it, with which `X − qφ²` is not kept; that the flow lasts for all `t` from every start.
+
+## 956. The product of the primes' speeds is even less odd: seven tenths of the whole numbers, at the weight `1/n²`, have an even number of prime factors, 2027-01-01
+
+Tom, 2027-01-01: "okay keep going where else is this".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Parity.lean`, `RH.PrimeSpeeds.Parity`, 9 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.PrimeSpeeds.prime_speeds`; `RH.DensityFabric.hasProd_tanh`, `totalDefect_eq_doubling`, `primonZ`; `YangMills.SurfaceGravity.velocity`; Mathlib's `ArithmeticFunction.cardFactors`, `EulerProduct.eulerProduct_completely_multiplicative_hasProd`, `tendsto_sub_mul_tsum_nat_rpow`.
+
+**Proved.**
+- **`one_prime`**: under the weight `n^(−s)` the chance that `p` divides an even number of times less the chance of an odd number is the speed of `p^s`.
+- **`speeds_are_parity`**: for every `s > 1`, `∏_p spd (p^s)` is the share of the numbers with an even number of prime factors less the share with an odd number. **`two_fifths`**, **`seven_tenths`**: at `s = 2`, `7/10 − 3/10 = 2/5`.
+- **`parity_eq`**: it is `ζ(2s)/ζ(s)²`. **`balance`**: it goes to zero as `s → 1`.
+- `two_states`: the excess of the lower of two states with the gap `log x` at the temperature 1 is `spd x`. **`mirror`**: a border between the media `a` and `b` sends back `velocity a b`.
+
+**What it teaches.** The `2/5` of join 931 is a count: each prime pushes a number towards an even number of factors by its speed, and the pushes are independent.
+
+**Triviality.** Liouville's function has the series `ζ(2s)/ζ(s)`; `mirror` is Fresnel's formula, `two_states` Gibbs's law. All classical. New in the tree: the count, and that it is the product of the speeds.
+
+**Not here.** The share up to `N` without a weight, whose balance is the prime number theorem and whose rate is the Riemann hypothesis. The same sign at `n` and `n + 2` together (`TwinParityZ`, join 838). A join of the mirror to the primes but the formula.
+
+## 960. The speed of a prime at the hole, the Wick angle, the duality of the cells, the universes, and the supersingular networks at every level, 2027-01-01
+
+Tom, 2027-01-01: "are you making the lean joines".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Joins.lean`, `RH.PrimeSpeeds.Joins`, 7 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.KerrCFT.photon_velocity`; `RH.LateHorizon.prime_kappa`; `WickAngle.sin_wickAngle`; `RH.ThroatLattice.kramers_wannier`; `RH.LatticeWork.shape_way`, `RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`, `RH.BilliardBound.heckeOp_eq_sum`; `YangMills.HalfStepFamily.Ramanujan`; `RH.FltInputs.ramanujan_every_level`, `modularCurve_heckeAlphaCIntegral_unconditional`, `modularCurve_heckeBetaCIntegral_unconditional`.
+
+**Proved.**
+- **`kerr_speed`**, **`horizon_speed`**: `T_R/T_L` of the prime's Kerr hole and `2p κ₊` of the hole with horizons `p`, `1` are `spd`.
+- **`wick_speed`**: `sin (wickAngle q) = spd q`. **`duality_speed`**: Kramers–Wannier sends the odds `O/E` to `spd (E/O)`.
+- **`universe_step`**: on a Gowdy universe the mean of a function of the shape over its `p + 1` covers is one step of Hecke's walk at the universe `log p` later.
+- **`family_dilation`**, **`supersingular_dilation`**: with Ramanujan's bound one averaged half-step leaves a function of weighted mean zero at most `1 − spd(q)²` of its weighted square; at every prime level `p` and every `ℓ ≠ p` the supersingular curves have it, with no hypothesis.
+
+**What it teaches.** The readings of the one number named in the records are now theorems that use it. At every prime level the walk of the supersingular curves contracts each observable of mean zero by the time dilation of the speed of `ℓ`.
+
+**Triviality.** The first five are rewriting; `family_dilation` is Ramanujan's bound over `(q + 1)²`. The content of `supersingular_dilation` is `ramanujan_every_level`.
+
+**Not here.** The same for the Hecke waves of the modular surface, whose bound is open.
+
+## 961. Even less odd up to `N`, with no weights, is at most `C N^(½+ε)`, from the tree's Mertens bound: half the whole numbers have an even number of prime factors, 2027-01-01
+
+Tom, 2027-01-01: "I want to solve the math".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Count.lean`, `RH.PrimeSpeeds.Count`, 7 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.PrimeErrors.mertensSqrt` (on `RH.riemann_hypothesis`), `RH.Thesis.MoebiusDoor.mertens`; Mathlib's `liouville`, `isMultiplicative_liouville`, `coe_zeta_mul_moebius`, `sum_Ioc_mul_eq_sum_sum`, `Nat.sum_divisors_prime_pow`.
+
+**Proved.**
+- **`sq_prime_pow`**, **`sq_square`**: `λ * ζ` is `[k even]` at `p^k`, in `[0, 1]`, and zero off the squares. **`sq_mul_moebius`**: `λ = (λ * ζ) * μ`. **`L_eq`**: `L(N) = Σ_{b ≤ N} (λ * ζ)(b) M(N/b)`.
+- **`count_sqrt`**: for every `ε > 0` there is `C` with `|Σ_{n ≤ N} λ(n)| ≤ C N^(½+ε)` for all `N ≥ 1`.
+- `L_evens`: `L(N) = 2·evens(N) − N`. **`half`**: `evens(N)/N → ½`.
+
+**What it teaches.** With the weight `1/n²` even leads `7/10` to `3/10`, by the product of the primes' speeds (join 956). Counted up to `N` it leads by at most `N^(½+ε)`: the weighted lead is the primes' speeds, and the unweighted one is the square root of the Riemann hypothesis.
+
+**Triviality.** Landau: `L(x) = O(x^(½+ε))` on RH, through `λ = Σ_{d²∣n} μ(n/d²)`. New in the tree: the proof, from `mertensSqrt`, with no hypothesis left.
+
+**Not here.** The sign of `L(N)` (Pólya's question, false). The same sign at `n` and `n + 2` together.

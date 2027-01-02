@@ -1,6 +1,9 @@
 import Vendor.Whole.Jan01.PrimeSpeeds.Golden
 import Vendor.Whole.Jan01.PrimeSpeeds.Crystal
 import Vendor.Whole.Jan01.PrimeSpeeds.Network
+import Vendor.Whole.Jan01.PrimeSpeeds.Parity
+import Vendor.Whole.Jan01.PrimeSpeeds.Joins
+import Vendor.Whole.Jan01.PrimeSpeeds.Count
 
 #print axioms RH.PrimeSpeeds.PrimeSystem.exists_factor
 #print axioms RH.PrimeSpeeds.PrimeSystem.exponents_unique
@@ -46,3 +49,26 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Network
 #print axioms RH.PrimeSpeeds.Network.tree_step
 #print axioms RH.PrimeSpeeds.Network.tree_walk
 #print axioms RH.PrimeSpeeds.Network.tree_speed
+#print axioms RH.PrimeSpeeds.Parity.one_prime
+#print axioms RH.PrimeSpeeds.Parity.two_states
+#print axioms RH.PrimeSpeeds.Parity.mirror
+#print axioms RH.PrimeSpeeds.Parity.even_add_odd
+#print axioms RH.PrimeSpeeds.Parity.speeds_are_parity
+#print axioms RH.PrimeSpeeds.Parity.two_fifths
+#print axioms RH.PrimeSpeeds.Parity.seven_tenths
+#print axioms RH.PrimeSpeeds.Parity.parity_eq
+#print axioms RH.PrimeSpeeds.Parity.balance
+#print axioms RH.PrimeSpeeds.Joins.kerr_speed
+#print axioms RH.PrimeSpeeds.Joins.horizon_speed
+#print axioms RH.PrimeSpeeds.Joins.wick_speed
+#print axioms RH.PrimeSpeeds.Joins.duality_speed
+#print axioms RH.PrimeSpeeds.Joins.universe_step
+#print axioms RH.PrimeSpeeds.Joins.family_dilation
+#print axioms RH.PrimeSpeeds.Joins.supersingular_dilation
+#print axioms RH.PrimeSpeeds.Count.sq_prime_pow
+#print axioms RH.PrimeSpeeds.Count.sq_square
+#print axioms RH.PrimeSpeeds.Count.sq_mul_moebius
+#print axioms RH.PrimeSpeeds.Count.L_eq
+#print axioms RH.PrimeSpeeds.Count.count_sqrt
+#print axioms RH.PrimeSpeeds.Count.L_evens
+#print axioms RH.PrimeSpeeds.Count.half
