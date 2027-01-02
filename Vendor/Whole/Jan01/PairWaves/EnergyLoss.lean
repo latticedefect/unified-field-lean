@@ -16,7 +16,7 @@ Tom, 2027-01-01: "Energy loss". `Pair.lean` has the wave of Kepler's pair from E
 
 **Triviality check.** `32/5` is known (Peters and Mathews, 1963), and so is Einstein's `1/5`. Here they come from `einstein_with_source` with Newton's bodies as the source, strings included, and with a bound for the error.
 
-**What it is not.** The stress is the one that Newton's force keeps, so the loss is a rate and the orbit does not shrink in this file (`Inspiral.lean`). The first-order field is used in the law of the second order, as it must be for the loss to begin with. That the same energy is what the wave bends space by is in `WaveWeight.lean`.
+**What it is not.** The stress is the one that Newton's force keeps, so the loss is a rate and the orbit does not shrink in this file (`Inspiral.lean`, and `Spiral.lean` from the bodies' own motion). The first-order field is used in the law of the second order, as it must be for the loss to begin with. That the same energy is what the wave bends space by is in `WaveWeight.lean`.
 -/
 
 set_option autoImplicit false

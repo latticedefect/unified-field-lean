@@ -2,9 +2,19 @@ import Vendor.Whole.Jan01.PairWaves.EnergyLoss
 import Vendor.Whole.Dec24.GravityLaw.Linearised.Gauge
 
 /-!
-# The tide of their own field
+# The tide that a stress has in its own field
 
-placeholder
+For `OwnTide.lean` and `Spiral.lean`. A field that runs out of a source is the sum of two halves: one that is even in time, which is Newton's pull and its reversible corrections, and one that is odd.
+
+* `half`: half of the field that runs out less the one that runs in. **`half_wave`**: it has no source, not even where the source of the whole field is. **`ownOdd_vacuum`**: so the odd half of the field of a kept stress solves Einstein's vacuum equations to first order everywhere, inside the bodies too.
+* **`half_near`**: near the source it is a sum over the source at the same time, with even powers of the distance, and a bound for the rest. `odd_chain`, `taylor_chain`: from Taylor's formula.
+* `tideOf`: the part `R_0i0j` of the curvature of a weak field. **`tide_gauge`**: no change of coordinates has one.
+* `mass_kept`, `first_kept`, `second_kept`, `second_second`: what the conservation of the stress says of its moments.
+* **`own_tide_near`**: for every kept stress the tide of the odd half is `(2/5)(Q⁽⁵⁾_ij − ⅓ δ_ij Q⁽⁵⁾_kk)`, `Q` the second moment, at every place where the source is, with a bound by the changes of the seventh order.
+
+**What it teaches.** The pull that drags a source is no push of a wave that leaves. It is a free wave, smooth where the bodies are, and its tide is the same for all of them.
+
+**Triviality check.** The result is Burke's and Thorne's (1969 to 1971), in the gauge where the field has one entry. Here it is the tide, so no gauge is chosen; the five sums with `1/120`, `1/6`, `1/3`, `1/2` come to `2/5` and `2/15`.
 -/
 
 set_option autoImplicit false
@@ -526,6 +536,7 @@ theorem sum_d (hT : Stress T) (x : Coord 3) (i j : Fin 3) (t : ℝ) : ∑ k ∈ 
   have L : late 1 (coordPartial 0 (coordPartial 0 fun q => T q i.succ j.succ)) = late 3 fun q => T q i.succ j.succ := rfl
   rw [q5, Finset.sum_range_one]
   simp only [pow_zero, one_mul, mul_zero, zero_add, L]; norm_num [Nat.factorial]
+  show slice (late 3 fun q => T q i.succ j.succ) t = _; ring
 
 theorem sum_e (hT : Stress T) (x : Coord 3) (i j k : Fin 3) (t : ℝ) : ∑ l ∈ Finset.range 2, ((2 * l + 1).factorial : ℝ)⁻¹ * slice (fun q => dist2 (x - space q) ^ l * late (2 * l + 1) (coordPartial i.succ (coordPartial j.succ fun q => T q k.succ k.succ)) q) t = 1 / 6 * one3 i j * quint T k k t := by
   have s := hT.src k.succ k.succ

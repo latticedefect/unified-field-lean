@@ -17443,6 +17443,10 @@ import Vendor.Whole.Jan01.PairWaves.EnergyLoss
 import Vendor.Whole.Jan01.PairWaves.WaveWeight
 import Vendor.Whole.Jan01.PairWaves.Inspiral
 import Vendor.Whole.Jan01.PairWaves.Listeners
+import Vendor.Whole.Jan01.PairWaves.Reaction
+import Vendor.Whole.Jan01.PairWaves.Fall
+import Vendor.Whole.Jan01.PairWaves.Spiral
+import Vendor.Whole.Jan01.PairWaves.OwnTide
 import Vendor.Whole.Jan01.CuspBridge.Completions
 import Vendor.Whole.Jan01.CuspBridge.Adeles
 import Vendor.Whole.Jan01.CuspBridge.HeckeCells

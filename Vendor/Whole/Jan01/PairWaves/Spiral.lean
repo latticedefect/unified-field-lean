@@ -5,7 +5,19 @@ import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
 /-!
 # Two bodies in the tide of their own field spiral together
 
-placeholder
+Tom, 2027-01-01: "Derive it". `Inspiral.lean` shrinks the orbit by taking the energy of the wave from it, and puts in that it stays a circle. Here nothing is taken from the orbit by hand. The two bodies move by Newton's force and by the tide of their own field, `ownPull`, and that the orbit stays a circle and shrinks at that rate is the theorem.
+
+**The tide.** `(2/5)` of the fifth change of their second moment without its trace. `OwnTide.lean` derives it from the field that they send out, for Kepler's pair at every size (`own_pull`), and it is the work of `Reaction.lean`. The fifth change is taken by Newton's law at the present places and velocities (`fifth`, `kepler_fifth`), so the law is an equation of the second order.
+
+* `tide_drag`: on the line between the two the tide is a drag, `tideA` along the line and `tideB` along the velocity. **`d_turn2`**, **`turn2_pos`**: only the second turns the angular momentum down, by its own size, and never to nothing.
+* `falls_slow`: the four numbers of a motion obey the equations of `Fall.lean`. **`falls_near`**: so from a circle it keeps to a circle. **`falls_exist`**: there are such motions, for longer than any part `1 − δ` of the fall (`RH.ShrinkingPair.LimitEnds.longest`).
+* `law_units`, `falls_units`: the strength of the tide is a matter of units; for a wide pair it is small. `spirals_line`, `line_spirals`: two bodies, and the line between them.
+* **`bodies_spiral`**: for all masses, every `δ > 0` and every circle of a size `r₀ ≥ R`: a motion of the two bodies exists for more than `(1 − δ) S`, `S = lifetime m r₀`, and every such motion has, up to `(1 − δ) S`, the distance `r₀ (1 − t/S)^(1/4)` up to `C Ω`, and a speed along the line of at most `C Ω²`.
+
+**What it teaches.** The energy argument is right, and why: what the tide feeds into the swing of the orbit it takes back in the same turn. What it takes from the angular momentum it keeps.
+
+**Put in.** Of the bodies' own field only Newton's pull and the leading part of its odd half are in the law. The even half has more: corrections of the relative size `1/r`, which are larger than the tide and turn with time, so they take no energy at their order. They are not here, and neither is the part `(Ω r)²` of the tide that `own_pull` leaves over.
+**What it is not.** The last part `δ` of the fall, and the merger. Orbits that start as ellipses.
 -/
 
 set_option autoImplicit false

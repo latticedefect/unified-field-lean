@@ -12,7 +12,7 @@ import Vendor.Whole.Jan01.ShrinkingPair.Energy
 * **`chirp`**: the tone rises by `Ω' = (96/5) (m₀m₁/(m₀ + m₁)^(1/3)) Ω^(11/3)`. So the wave alone, by its tone and how fast that rises, tells one number of the two masses, and not the two (**`chirp_reads`**).
 * **`slow_shrink`**: in one turn the orbit loses a part of its size that tends to 0 as the pair gets wide. That is why it may be taken as a circle at each time.
 
-**Put in.** That the orbit stays Kepler's circle while it shrinks, and that its Newtonian energy pays for the whole mean loss. Both are right to leading order for a wide pair, and neither is derived here from the motion of the bodies in their own field.
+**Put in, and where it is derived.** That the orbit stays Kepler's circle while it shrinks, and that its Newtonian energy pays for the whole mean loss. Both are put in here. In `Spiral.lean` they are a theorem, `bodies_spiral`, for two bodies that move by Newton's force and the tide of their own field.
 
 **What it teaches.** The flight of six bodies to infinity (`RH.ShrinkingPair`) is paid for by a pair that closes, and Newton's law lets it close for ever at no cost. Once the wave is paid too, a pair closes by itself, as the fourth root of the time that is left.
 

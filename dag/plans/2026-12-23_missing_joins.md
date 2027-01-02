@@ -22466,7 +22466,7 @@ Tom: "Energy loss". `Vendor/Whole/Jan01/PairWaves/{Sky, Antenna, EnergyLoss, Wav
 
 **Put in.** That the orbit stays Kepler's circle and that its Newtonian energy pays for the mean loss. The first-order field is put in the law of the second order, which is the leading order of the loss.
 
-**Not here.** The shrinking of the orbit from the motion of the bodies in their own field. The next orders in the speed, orbits that are not circles, the angular momentum. The loss on the lattice. The merger.
+**Since done (join 940):** the shrinking of the orbit from the motion of the bodies in their own field. **Not here.** The next orders in the speed, orbits that are not circles, the angular momentum. The loss on the lattice. The merger.
 
 **Triviality.** The formulas are known (Einstein 1918, Peters and Mathews 1963, Peters 1964, Isaacson 1968). New here is that they are proved, from Newton's bodies as the source to the time that is left, with a bound for the error. The work is `radiates`.
 
@@ -22671,3 +22671,30 @@ Tom, 1 January: "yes do it we've come a long way here". `Vendor/Whole/Jan01/Twin
 
 **Proved.** `twin_squarefree_count`: at least `X/4 − 3/4 − 2√(X + 2)` odd `n ≤ X` have `n(n + 2)` squarefree (at least half the odd numbers; the true share is `∏_{p odd} (1 − 2/p²) ≈ 0.65`); `twin_squarefree_infinite`. Finite and elementary: for odd `n`, `n` and `n + 2` are coprime; a failure has an odd prime `p ≤ √(X + 2)` with `p²` dividing one of them; odd multiples of `p²` up to `Y` number `≤ Y/(2p²) + 1`; `Σ_{k ≥ 1} 1/(2k + 1)² ≤ ¼`. Mathlib and the tree had no count of squarefree values of any polynomial. **Joined.** To the twin Frey chain (`Dec30/FreyChain`, `E_n : y² = x(x − n)(x + 2)`): `twin_nodes_count`, `twin_nodes_infinite` (the twin parity `μ(n)μ(n + 2)` is the product of `E_n`'s node signs and `±1` on that set, no hypothesis); `twin_rank_infinite` (on `TwinFreySign`, the twin parity is `−(−2/n)(−1)^rank E_n(ℚ)` for infinitely many `n`). Before, the chain held at each `n` with `n(n + 2)` squarefree, with no count of those `n`. Also: join 271's "What is left" now marks Erdős 978 (ii), (iii) closed (join 924).
 
+## 940. Two bodies fall together by the tide of their own field: the half of it that is odd in time has no source, and with Newton's force it leaves a circle a circle and shrinks it as the energy of the wave asks, 2027-01-01
+
+Tom: "Derive it". `Vendor/Whole/Jan01/PairWaves/{Reaction, Fall, Spiral, OwnTide}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. Join 926 took the energy of the wave from the orbit by hand and put in that the orbit stays a circle.
+
+**Searched first.** Radiation reaction, Burke, Thorne, tide, geodesic deviation, advanced field, adiabatic, averaging: none of these for a field and its source, in the tree or in Mathlib. What there was: `RH.ShrinkingPair.LimitEnds.longest` (the longest motion under a law), `RH.GravityLaw.Linearised.linRiemann_symGrad` (a change of coordinates has no curvature).
+
+**Used by name.** `ret_wave`, `ret_d`, `lorenz_vacuum`, `bodies_stress`, `bodies_moment`, `pull_scaled`, `second_adds` (joins 870, 895), `lifetime` (join 926), `LimitEnds.longest`, `hasDeriv_inv_norm`, `linRiemann_symGrad`.
+
+**The tide, proved with no hypothesis.**
+- **`half_wave`**, **`ownOdd_vacuum`**: half of the field that runs out less the one that runs in has no source anywhere; for a kept stress it solves Einstein's vacuum equations to first order, inside the bodies too.
+- **`half_near`**: where the source is, it is a sum over the source at the same time with even powers of the distance, with a bound.
+- **`own_tide_near`**: for every kept stress the tide `R_0i0j` of that half is `(2/5)(Q⁽⁵⁾_ij − ⅓δ_ij Q⁽⁵⁾_kk)`, the same at every place where the source is, up to changes of the seventh order. **`tide_gauge`**: no change of coordinates has a tide.
+- **`kepler_fifth`**: `Q⁽⁵⁾` along every motion under Newton's pull, ellipses too, as a number of the place and the velocity. **`own_tide`**, **`own_pull`**: for Kepler's pair at every size the tide pulls as `ownPull`, up to the part `(Ω r)²`. **`tide_metric`**: the field with one entry that has this tide.
+- **`pull_pays`**: on the circle the work of this pull is minus `(32/5)(m₀m₁)²(m₀ + m₁)/r⁵`.
+
+**The motion.**
+- **`slow_near`**: what the orbit has above a circle, `½p² + ½(L/r − 1/L)²`, is fed at the first order in the strength `ε` of the tide, too much over a time `1/ε`. But it is fed by a change along the motion, and with that taken off it grows only at the third order (`grow`). So it stays at `C ε²`, and `L⁸` falls evenly up to `C ε`.
+- **`falls_exist`**: motions exist for longer than any part `1 − δ` of the fall.
+- **`bodies_spiral`**: for all masses and every `δ > 0`, from every circle of a size `r₀ ≥ R`: two bodies under Newton's force and `ownPull` have the distance `r₀(1 − t/S)^(1/4)` up to `C Ω` until `(1 − δ)S`, and a speed along the line of at most `C Ω²`. There is such a motion, and every such motion does it.
+
+**What it teaches.** What drags the two bodies together is not the wave that leaves. It is a free wave, smooth where they are, and it has one tide for both. The swing that it feeds into the orbit it takes back in the same turn; the turn that it takes it keeps.
+
+**Put in, and by hand.** That slow bodies, seen from the centre, move by the tide of the field they are in (`tide_metric` with `tide_gauge`). That the fifth change in the law is the one by Newton's law at the present state, so that the tide of a circle that shrinks slowly is the tide of the circle it is on. Of the even half of the field only Newton's pull: its next parts are of the relative size `1/r`, larger than the tide, and take no energy at their order.
+
+**Not here.** Those parts of the even half. The part `(Ω r)²` of the tide. The last part `δ` of the fall, and the merger. A start from an ellipse.
+
+**Triviality.** The pull is Burke's and Thorne's, known since 1969 to 1971, and the shrinking is Peters' of 1964. New here is the proof: the tide from the field of the two bodies with a bound for the error, and the circle over the whole time of the fall. The work is `own_tide_near` and `grow`.
