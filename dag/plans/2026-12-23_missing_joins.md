@@ -24572,3 +24572,11 @@ The overnight run; chapter 6, items 46 and 47. `Vendor/Whole/Jan02/NightMatter/G
 The port had `Δ₊Δ₋ = 41` as numbers. **`P_irreducible`**: `X⁴ + X³ + 3X² + 2X + 4`, the Frobenius polynomial of join 1038 (`walk_root`), does not split over `ℚ`, so a root generates a field of degree four (`four`), with `√5` inside (`sqrt_five_inside`). **`both_turn`**: every root has the size `√2`, is not real, and has the sum `−φ` or `φ − 1` with its conjugate. **`forty_one`**: 41 is the norm of `z² − 8`.
 
 **What it teaches.** The two golden values are one Frobenius seen in the two real places of `ℚ(√5)`, and it is a turn in both; the golden surface is not two elliptic curves side by side at 2. **Limit:** it is about the polynomial; the surface is not in the tree.
+
+## 1054. The prime walks of a network, counted, 2027-01-02
+
+The overnight run; completes join 1042. `Vendor/Whole/Jan02/NightLight/PrimeWalkCount.lean`, `RH.NightLight.PrimeWalkCount`, standard axioms, built.
+
+**`closed_walks`**: the walks that come back after `n` steps number `tr Mⁿ`. **`weight_counts`**: those of exact length `d` number `d` times the primes of length `d`: a prime walk can start at each of its `d` places. **`prime_product`**: so for a matrix of non-negative whole numbers and `‖z‖‖B‖ < 1`, `det(1 − zB) = ∏_d (1 − z^d)^{#primes of length d}`; **`network_primes`**: at 167 for `‖z‖ < ⅓`, with no hypothesis.
+
+**Noted:** the count is proved a second time in the tree, beside `RH.ThesisCh5.BowenLanford.orbitWeight_eq_orbits_of`, because that file's cone is too large to build on here; the docstring says so.
