@@ -42,7 +42,7 @@ section "new and provable"). Each was searched in the tree by its mathematics an
 17. Knill–Laflamme for the Hecke algebra at 167 forces rank ≤ 1 (G).
 18. **[done: `RH.NightMatter.ColourActs.colour_acts`, join 1047]** `su(3)` acts on the equal-spin cell by Killing fields (F N1).
 19. Ihara's zeta as a Gaussian partition function with the links held (D N3).
-20. The FCC defect threshold `V_c = 12/W` (item 4).
+20. **[done but for the integral: `RH.NightSpace.CrystalDefect.defect`, join 1081]** The FCC defect threshold `V_c = 12/W` (item 4).
 21. Inside items 1–3: `W` at weight 4; `Tr B(64) = Tr p₆(B(2))` at every level; `Σ 1/width = (p − 1)/12` on the supersingular places.
 
 ## What the open ones need

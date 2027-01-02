@@ -24808,3 +24808,15 @@ The overnight run; the sector counts of chapter 8 that had been left to Python. 
 Split a vector `x` in the space of `E₈` into its part `c` in the plane of colour and the rest `p`. **`neutral_share`**: the fourth moment of the 72 colourless roots at `x` is `18|p|⁴`; **`colour_share`**: that of the six colour roots `9|c|⁴`; **`matter_share`**: of the 162 matter roots what is left of `36|x|⁴`. **`matter_root`**: for a matter root `|p|² = 4/3`, `|c|² = 2/3`, so its 144 is `32 + 4 + 108`: the chapter's `32 + 112`, with its reason. **`weights`**: 27 matter roots over each of the six weights of `3 ⊕ 3̄`; **`triality`**: 78 roots of triality 0 and 81 of each other.
 
 **What it teaches.** What the colourless roots see of a vector is one number, how much of it lies outside colour. **Not said:** that a quark is confined. The header of `Dec30/ThesisCh8/Roots.lean` ("Not in Lean here") is out of date: `colour_split`, `three_references`, `not_a_duality`, `neutral_to_coloured` and this file have closed it.
+
+## 1081. A knot in the crystal holds a wave only above a least strength, 2027-01-02
+
+The overnight run; nugget 20. `Vendor/Whole/Jan02/NightSpace/{DefectLevel, CrystalDefect}.lean`, `RH.NightSpace`, standard axioms, built.
+
+**What was there.** The law on the tree of a prime (`RH.TreeTrapping.bound_state_iff_green`). Nothing for the crystal.
+
+**Proved**, for hopping on any commutative group with finitely many steps: **`bound_iff`**: a wave with a finite sum of squares sits at the level `E` above the band on a defect of strength `V` exactly when `V · G_E(0) = 1`; **`least`**, `one_level`: if there is a positive function that averaging does not raise, and lowers at the defect, there is a least strength `V_c > 0`, and above it one level. **For the crystal, with no hypothesis** (**`defect`**): such a wave is there exactly for `V > V_c`, and one; `V_c` is the inverse of `Σ_n (walks of n steps that come home)/12^(n+1)`, a finite sum (**`walks_home`**), and `12 − 8√2 ≤ V_c < 12` (`Vc_bounds`). The function is `1/√(|x|² + 16)`.
+
+**What it teaches.** The least strength of a defect and the sum of the walks that come home are one number: in three dimensions a walk need not come home, and so a weak knot holds nothing.
+
+**Not here:** `V_c` as the integral over the waves of the crystal, and its value, which stays numerical. The tree's law is cited and not joined in Lean.
