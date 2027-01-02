@@ -24056,3 +24056,17 @@ Tom: "Derive it", how fast the other body turns the spin (not in join 1009). `Ve
 **Checked before.** The turning of a vector in the metric of a mass that moves and spins, at 50 digits, agrees with the rate up to an error that is a quarter at half of `ε`, in every direction. Not in the proof.
 
 **Triviality.** De Sitter (1916), Lense and Thirring (1918), Thomas (1927), Schiff (1960); for two bodies Barker and O'Connell (1975). New in the tree is the theorem, from the equations outside the body. The work is `symbols_turn` and `spin_turns`.
+
+## 1016. The cell of the equation for `α` is the jitterbug at rest, 2027-01-02
+
+Tom: "and conection tot he jitterbug", "Write the join". `Vendor/Whole/Jan02/RestCell/RestCell.lean`, `RH.RestCell`, standard axioms, no `sorry`, checked as one file.
+
+**What was there, not joined.** The cell of the 137 (`RH.DrumWalls.Ct`, the vectors of `{−1, 0, 1}³` of length `√2`; `RH.OneLagrangian.light_137`). Fuller's jitterbug `RH.Jitterbug.P t`. On `Gr(3, 6)`: `RH.JitterbugPhase.resonance` (the one pole of the six-gluon amplitude along the jitterbug is at `t = 1`), `copies_six` (three copies of light count six only at `t = 1`), `rest_selected` (the crease selects `τ = 0`, `t = e^{βτ}`).
+
+**Proved.**
+- **`rest_iff`**: the twelve contacts of the cell are the twelve points of the jitterbug at `t = 1`.
+- **`alpha_cell_is_rest`**: the 137 patterns are counted on that stage, and it is the pole, the stage of six copies and the one the crease selects.
+
+**What it teaches.** The count of the equation for `α` is made at the one stage of the jitterbug that the tree's theorems on the Grassmannian pick out.
+
+**Not here.** Why the count is made at rest: it uses the cube's 48 moves, which are symmetries of no other stage. The jitterbug gives no strength: its phase on `Gr(3, 6)` is light's U(1), with an angle and no value of `α`.
