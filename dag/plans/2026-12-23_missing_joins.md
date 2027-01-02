@@ -24922,3 +24922,13 @@ The overnight run, second round; it joins `FlipRate` (1065), `ElectronClock` (10
 **`flips_are_points`**: on a network with `p + 1` ways out of each place, a wave whose value is the trace of Frobenius of a curve over the field of `p` elements has for its energy, the flips it misses, the number of points of the curve; `kept`: so it keeps `e^(−#E t)`. `electron_misses_five`: for the value `−2` at 2, five. **`trees_are_points`**: the 90387 trees at 167 are `J · 8217`, where `2J = N₁² + N₂ − 2·2` with the golden curve's numbers of points over the fields of 2 and 4 elements: the classical count of points of its Jacobian, and so the 11.
 
 **What it teaches.** Where a wave has a curve, the flips it misses are a whole number. **What it is not:** it uses the match at 2 only; modularity is not in it, and the Jacobian is not in the tree.
+
+## 1094. Colour closes as `su(3)` on the hole, 2027-01-02
+
+The overnight run, second round; §8.1.2. It completes `RH.NightMatter.ColourActs.colour_acts` (1047). `Vendor/Whole/Jan02/NightLight/ColourCloses.lean`, `RH.NightLight.ColourCloses`, standard axioms, built.
+
+**What was there.** Each derivation of the octonions that kills `e₇` is a Killing field of the eight-dimensional hole with three equal spins, and these derivations are `su(3)` (`RH.ThesisCh8.Sept.stab_eq_su3`, `finrank_su3Q`). How two of the fields combine was not there.
+
+**`colour_closes`**: near every point of the hole's domain there is a family `F(A)` of Killing fields, `A` in the colour algebra, zero only for `A = 0`, with `[F(A), F(B)] = F(AB − BA)`. The sign is exact: `F(A)` is the field of `q ↦ −A q`. `carried_bracket`: a change of coordinates carries commutators to commutators.
+
+**What it teaches.** The octonions' rule for which two gluons make a third is the rule by which the symmetries of this hole combine. **What it is not:** a table of structure constants, all of the hole's Killing fields, or a global action.
