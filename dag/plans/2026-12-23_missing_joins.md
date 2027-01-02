@@ -24528,3 +24528,13 @@ The overnight run; chapter 8, §8.1.2, and nugget 18. `Vendor/Whole/Jan02/NightM
 The overnight run; items E 20 (in part) and E 22 of the derivation chain's list. `Vendor/Whole/Jan02/NightMatter/GoldenNumbers.lean`, `RH.NightMatter.GoldenNumbers`, standard axioms, built.
 
 **`cof_is_lucas`**: the cofactors of `RH.OpenEnd.Fractal` are the Lucas sequence with the sum 151 and the product 1008, the same law as Frobenius's. So **`cof_dvd`**: `m ∣ n` gives `cof m ∣ cof n`, and **`returns_151`**: 151 divides every second one. It says nothing special of 144 and 7: any two numbers in their place do the same. `never_closes`: no power of 144 is a multiple of 137. Beside them the golden identities, exactly: `φ¹² = 161 + 72√5`, `φ²⁷ = (439204 + 196418√5)/2`, `144 − 89φ = −φ⁻¹¹`, `φ³ + φ⁻³ = 2√5`, `29/8 − (2 + φ) = φ⁻⁶/8`. Numbers, so that the wrong ones cannot come back.
+
+## 1049. Eight and one: how many turns a hole has, 2027-01-02
+
+The overnight run; chapter 8, §8.1.4b (items 15, 102). `Vendor/Whole/Jan02/NightMatter/TurnCount.lean`, `RH.NightMatter.TurnCount`, standard axioms, built.
+
+**Tom's idea:** the group of the cell is `U(3)` and not `SU(3)`; the ninth is the singlet and is the photon. The port had `3² − 1 = 8`.
+
+**Proved.** The turns of join 1047 (skew, commuting with the spins, nothing on time) of a rotating hole with `n` planes form a space of dimension **`n` when the spins all differ** (`different_spins`) and **`n²` when they are equal** (`equal_spins`). For three equal spins that is the octonions' eight and the hole's own rotation, and the two have nothing in common (**`eight_and_one`**); the ninth is no derivation of the octonions (`ninth_not_octonion`).
+
+**What it teaches.** Nine is eight and one because equal spins leave that much free, and not by a choice of a group. In 8, 16 and 24 dimensions `3, 7, 11` become `9, 49, 121`. **A reading:** that the ninth is the photon. Not proved: that the hole has no other Killing fields.
