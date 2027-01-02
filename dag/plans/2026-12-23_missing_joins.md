@@ -24440,3 +24440,15 @@ The overnight run on the inversion. `Vendor/Whole/Jan02/NightQuantum/ZeroMirror.
 **What it teaches.** Off the centre every zero has a partner that can carry the sign. At the centre the mirror leaves every zero where it is, and what the flow leaves at rest must pair off by itself (join 1033, Kramers). So the kind of the mirror is decided at one point.
 
 **Which mirror.** It keeps the flow and turns its generator round: of the kind of charge conjugation. Tom's `J_B` on the network keeps the generator and turns the flow round: time reversal. **Classical, and said so:** both halves; the one statement is new.
+
+## 1040. The radii 1, 2, 4, 9 of the fastest Kerr hole, on one metric; and where an orbit is marginal at every spin, 2027-01-02
+
+The overnight run; chapter 4, §4.1.5, nugget 11 and item G 27 of the derivation chain's list. `Vendor/Whole/Jan02/NightSpace/KerrLandmarks.lean`, `RH.NightSpace.KerrLandmarks`, standard axioms, built.
+
+**What was there.** The horizon and light's orbits at `a = M` (`extremal_meet_vendored`, `extremal_retrograde_vendored`), the last stable orbit of a hole at rest (`RH.GravityLaw.KerrGeodesic.isco`, `6M`), the radial equation (`radial_equation`), and in chapter 8's port the two numbers 1 and 9 put into a closed formula, with no orbit in it (`isco_extremal`).
+
+**Proved.** **`equator_radial`**: on the equator `(r² ṙ)²` is the radial function of the metric. **`marginal_iff`**: at every spin some energy and angular momentum make `r` a triple root of it exactly when `(r² − 6Mr − 3a²)² = 64Ma²r` and `2M ≤ 3r`; `marginal_rest`: `6M` without spin. **`extremal_marginal`**: `M` and `9M` at `a = M`, the 9 against the spin (`extremal_signs`). `extremal_light`: light's circles are null geodesics of the metric at `M` and `4M` and nowhere else. **`landmarks`**: all four radii on the one metric: the horizon 1, the static limit on the equator 2, light 1 and 4, the marginal orbits 1 and 9.
+
+**What it teaches.** Chapter 4's four numbers are radii of one hole. **Beside Tom's sentence** ("exactly four distinct circular-orbit radii"): they are landmarks among a range of circular orbits, as his September text says, and 2 is where the static limit cuts the equator, not an orbit.
+
+**What it is not.** Stability of nearby motions, which `isco` has for a hole at rest: marginal is the triple root. Nothing joins these radii to numbers of the same size on the networks. The quartic is Bardeen, Press and Teukolsky's.

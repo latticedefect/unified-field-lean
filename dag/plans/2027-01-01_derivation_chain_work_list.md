@@ -74,7 +74,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 26. Weil positivity stated and derived from the proved RH (the chain calls it "unproven").
 
 **G. Holes, gravity, cosmology (§2.3, §9, Level 10, App. E–F).**
-27. Kerr at `a = M`: ergosphere `2M` at the equator and `M` at the pole; `dJ/dM = 2M`; `Ω_H = 1/(2M)` (the chain's factor 2). Beside
+27. **[the ergosphere and the radii: done 2027-01-02, `RH.NightSpace.KerrLandmarks.landmarks`, `ergo_axis`, join 1040]** Kerr at `a = M`: ergosphere `2M` at the equator and `M` at the pole; `dJ/dM = 2M`; `Ω_H = 1/(2M)` (the chain's factor 2). Beside
     `RH.TurnHand.node_rate`, `ErgoTemp.surface_gravity_extremal`.
 28. Newton's `1/r`: radial harmonic functions on `ℝ³ ∖ 0` are `a + b/r`.
 29. `Ω_Λ = 13/19` at level 167 as one statement (`sector_dims`, `self_loops`), and on `RH.GravityLaw.Friedmann` that `Ω_Λ(t)` passes each value of
