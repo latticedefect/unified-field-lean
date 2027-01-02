@@ -23370,7 +23370,7 @@ Tom: "the shutka and this should have joins or what are we diong to prove things
 
 **Put in.** The algebra, its maximal order and the residue field's structure, as instance arguments, as in `RH.EichlerTrace` and `RH.ZerosBalance.Deuring`.
 
-**Next.** The second moment with `brandt_trace_sq` (`Tr B(ℓ)² = Σ H_p(4ℓ² − s²) + ℓ h`).
+**Next.** The second moment with `brandt_trace_sq`; since, join 998.
 
 ## 976. The bubble chain is the running of `α`, through Dirac's sea; the graphs grow like `n!/6ⁿ`, and the family has no sum, 2027-01-01
 
@@ -23786,3 +23786,20 @@ Tom, 2 January: "close the open items" (items 4a, 4b of `dag/plans/2027-01-02_ba
 **What it teaches.** The two classes of the lattice network at `11` are the two supersingular curves with their automorphism groups: `4` units for `j = 1728`, `6` for `j = 0`, read off the lattices.
 
 **Triviality.** The basis and the units are finite computations on integer certificates; the instance derivation is bookkeeping. The content is joins 973, 980.
+
+## 998. The second moment of the shtuka's Kohn–Sham density is Eichler's sum for `Tr B(ℓ)²`, 2027-01-02
+
+Tom: "Second moment". `Vendor/Whole/Jan01/DensityShtuka/SecondMoment.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
+
+**Used by name.** `RH.DensityShtuka.fourier_ks` (join 954); FLT's Deuring theorem and Čerednik–Drinfeld at level one, as in join 975; `RH.EichlerTrace.brandt_trace_sq`; Mathlib's spectral theorem for the symmetric Laplacian (`RH.HoleNetwork.symLap`).
+
+**Proved.**
+- **`sum_sq_heckeVal`**: on every network `Σ_k λ_k² = Tr B²`.
+- **`trace_sq_is_class_numbers`**: on the supersingular places, `Tr B(ℓ)² = Σ_(s² ≤ 4ℓ²) H_p(4ℓ² − s²) + ℓ Σ_(s² ≤ 4) H_p(4 − s²)`, every prime `p ≥ 5` and `ℓ ≠ p`.
+- **`second_moment_is_class_numbers`**: the second Fourier coefficient of the Kohn–Sham density of the shtuka's cusp modes is `2π r² ((E(ℓ²) + ℓ E(1) − (ℓ + 1)²)/(2ℓ) − (h − 1))/(h − 1)`, `E(m) = Σ_(s² ≤ 4m) H_p(4m − s²)`.
+
+**What it teaches.** The second harmonic reads the class numbers at `ℓ²`, the two-step walks back to a class, and `ℓ h`, the walks out and straight back, whose count `E(1)` is the class number.
+
+**Triviality.** `fourier_ks` at `n = 2` with `cos 2θ = λ²/2ℓ − 1`, the spectral theorem, and the route of join 975 with `brandt_trace_sq`.
+
+**Next.** Every moment: `cos nθ` is `U_n`-Chebyshev in `λ/√ℓ`, and `Tr B(ℓⁿ)` is Eichler's sum at `ℓⁿ` by Hecke's recursion (`RH.TowerStitch.tower_is_grating`); the tree has `grossTrace` at every `m` (`eichler_trace_formula`), but the Brandt matrix of `ℓⁿ` as a class-set matrix is not in the tree.

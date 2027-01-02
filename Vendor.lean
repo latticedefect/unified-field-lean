@@ -17704,6 +17704,8 @@ import Vendor.Whole.Jan01.DensityShtuka.Forms
 import Vendor.Whole.Jan01.DensityShtuka.AxiomsForms
 import Vendor.Whole.Jan01.DensityShtuka.ClassNumbers
 import Vendor.Whole.Jan01.DensityShtuka.AxiomsClassNumbers
+import Vendor.Whole.Jan01.DensityShtuka.SecondMoment
+import Vendor.Whole.Jan01.DensityShtuka.AxiomsSecondMoment
 import Vendor.Whole.Jan01.Frobenius163.PlaceSteps
 import Vendor.Whole.Jan01.Frobenius163.PlaceStepsJoin
 import Vendor.Whole.Jan01.TwinSquarefree.Count
