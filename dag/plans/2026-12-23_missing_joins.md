@@ -22825,6 +22825,22 @@ Tom, 2027-01-01: "I think I clocked that pattern and realted it to crystal struc
 
 **Not here.** A reason for the split six to one, which the derivation chain puts in by hand. That the walk given by its distance is the walk on Mathlib's tree, or on the Bruhat–Tits tree of a prime. Any join of the crystal to the prime's network but the number of neighbours. `(5/7)^47` is about 900 times `φ^(−47)`, so they are not one number.
 
+## 946. The bubble chain on the tree's loop, step 1: the graph with `n` bubbles converges, Schwinger's `½`, and `u = e^{−η}`, 2027-01-01
+
+Tom: "Derive them", "Do step 1, then stop" (`dag/plans/2027-01-01_bubble_chain_lean.md`). `Vendor/Whole/Jan01/BubbleChain/Chain.lean`,
+13 theorems, standard axioms, built through the queue.
+
+- **`chain n`** `= ∫₀^∞ e^{−2η} (2·loop(η/2))ⁿ dη` on the tree's `RH.RunningElectron.loop` (chapter 9's page's formula for the graph
+  with `n` vacuum-polarisation bubbles). **`chain_zero`**: `½`, Schwinger's term.
+- **`loop_nonneg`**, **`loop_le`**: `0 ≤ loop φ ≤ φ/3` for `φ ≥ 0`, from the definition.
+- **`chainF_continuousOn`**, **`chainF_integrable`**: through `loop_eq`, the integrand is continuous on `η > 0` and bounded by
+  `(1/3)ⁿηⁿe^{−2η}`: every graph of the chain converges.
+- **`two_loop_eq`**, **`chain_eq_u`**, **`u_integrable`**: with `u = e^{−η}`, `2·loop(η/2) = A(u) + B(u) log u`,
+  `A = c²/3 − 8/9`, `B = c(c² − 3)/6`, `c = (1 + u)/(1 − u)`, and `chain n = ∫₀¹ u (A + B log u)ⁿ du`, integrable on `(0, 1)`.
+
+The closed forms these integrals take, found numerically the same day (orders 2–7 in `1, ζ(2), …, ζ(n + 1)`; order 4 is Laporta's
+set 17), are in the plan; steps 2–6 prove them.
+
 ## 947. The last term of the α equation is the Hecke tower at 2 of the network at 167, read with the weight `1/240`, 2027-01-01
 
 Tom: "can you connect this to the dervication of alpha". `Vendor/Whole/Jan01/TowerStitch/AlphaTower.lean`, `RH.TowerStitch`, standard axioms, no `sorry`, built.
@@ -22911,6 +22927,23 @@ Tom: "stich to to next one". `Vendor/Whole/Jan01/DensityShtuka/Family.lean`, `RH
 **Triviality.** `integral_cos_mul_poissonK_shift` summed, and `same_values` at the roots, whose power sums are `2 Σ cos nα`.
 
 **Not here.** The limit of that distribution as the level grows (Serre's law).
+
+## 955. The bubble chain, steps 2–4: the moments, `∫₀¹ (−log u)ᵏ/(1 − u) = k! ζ(k + 1)`, and the one-bubble graph `119/36 − π²/3` from the tree's loop, 2027-01-01
+
+Tom: "Do these steps in order, then stop: 2 … 6" (`dag/plans/2027-01-01_bubble_chain_lean.md`). `Vendor/Whole/Jan01/BubbleChain/`
+(`Moments.lean`, `One.lean`), built through the queue; the folder has 45 theorems, standard axioms.
+
+- **`moment`**: `∫₀^∞ ηᵏ e^{−mη} dη = k!/m^{k+1}`. **`zeta_integral_eta`**, **`zeta_integral`**: `∫₀^∞ ηᵏ e^{−η}/(1 − e^{−η}) dη =
+  ∫₀¹ (−log u)ᵏ/(1 − u) du = k! ζ(k + 1)` for `k ≥ 1`, the geometric series summed term by term; `zr_eq_riemannZeta`, `zr_two`, `zr_four`.
+- **`split_one`**: the one-bubble integrand is `(4/3)R₁₃ − (10/3)R₁₂ + 2R₁₁ + 7/9 + (5/9)(1 − u) + (1/3)u log u`, with the regular pieces
+  `R₁ᵢ = (log u + Σ_{m<i} (1 − u)ᵐ/m)/(1 − u)ⁱ`; the poles of `u A` and `u B log u` cancel exactly. **`negR1_hasSum`**,
+  **`R1_integrable`**, **`integral_R1`**: `−R₁ᵢ = Σⱼ (1 − u)ʲ/(j + i)`, integrable, `∫ R₁ᵢ = −Σⱼ 1/((j + 1)(j + i))`: `−ζ(2)`, `−1`, `−3/4`.
+- **`chain_one`**, **`chain_one_pi`**: `chain 1 = 119/36 − 2ζ(2) = 119/36 − π²/3`, Petermann's one-bubble term of `C₂`, from
+  `RH.RunningElectron.loop` alone.
+
+**Not yet.** Steps 5 and 6 (two to six bubbles, orders 3–7): the pieces carry `(log u)ᵏ`, `k ≥ 2`, with poles to order `3n`;
+their values need a Taylor bound for `(log u)ᵏ` at `u = 1` and the integration by parts
+`V(k, i) = −(k/(i − 1)) Σ_{j<i} V(k − 1, j) + ∫ P_{k,i}` (checked on `k = 1`). The closed forms themselves are found (the plan).
 
 ## 950. A field along one side of the closed universe: it turns under gravity and fades under the flow at exactly the square of the rate, it breaks the roundness, and it holds up a universe out of round, 2027-01-01
 
@@ -23037,3 +23070,28 @@ Tom, 1 January: "I think we want to use the idea of the ghost as the weak force"
 
 **Proved.** On `Pauli/Moving.lean` (the ghost is gravity's wave run backward in time, a wave of `−B`, `B = B₂(167)`): `dilations_product`, `det(forward spread)·det(backward spread) = −(1/729) det(1 − u⁴T⁻²)` exactly, `T = (1 − uB)²B`; `mass_product`, the forward and backward masses multiply to the rung's squared times `√|det(1 − u⁴T⁻²)|`; `vacuum_trace_sq`, `tr B₂(167)⁻² = 2038/9`. So the two dilations are mirror images to order `u²` (`±6u²`, `forward_mass`, `backward_mass`) and differ at `u⁴`, by `−(1019/9)u⁴` to leading order (that limit not stated in Lean). **The coupling, against the weak force (numbers, not Lean).** With `u = α` the defect is `−3.21·10⁻⁷`; `G_F m_e² ≈ 3·10⁻¹²`, `m_e²/M_W² ≈ 4·10⁻¹¹`, `α_W ≈ 1/30`: nothing matches, so this asymmetry is not the Fermi coupling.
 
+## 964. The bubble chain, steps 5 and 6: every power of the logarithm by one recursion, and the graphs with two to six bubbles in closed form, `chain 3` Laporta's set 17, 2027-01-01
+
+Tom: "Build it" (the general `(log u)ᵏ` machinery, `dag/plans/2027-01-01_bubble_chain_lean.md`). `Vendor/Whole/Jan01/BubbleChain/`
+(`Powers.lean`, `Values.lean`, `Chains.lean`), built through the queue; the folder has 178 theorems, standard axioms.
+
+- **`loop_split`**: the tree's loop with its poles cancelled once for all `n`: `A + B log u = rest s + weight s · R₁₃`, `s = 1 − u`,
+  `rest = 4/9 − s/3 − s²/6`, `weight = 4/3 − 2s + s³/3`, with `R₁₃ = (log u + s + s²/2)/s³`. So `chain n` is a rational combination of
+  the moments `Q(k, a) = ∫₀¹ R₁₃ᵏ sᵃ du` (**`rmoment`**, **`chain_list`**).
+- **`abs_R3_le`**, **`Rpow_mul_integrable`**: `|R₁₃| ≤ 1 − log u`, so `R₁₃ᵏ g` is integrable for every `g` continuous on `[0, 1]`.
+  **`hasDerivAt_R3`**: `R₁₃′ = (1/u + 3R₁₃)/s`.
+- **`byparts_core`**, **`rmoment_up`**, **`rmoment_down`**: by parts against `(s^{3k} − s^{a+1})/(a + 1 − 3k)`, with the boundary terms
+  gone at both ends: `Q(k, a) = −(k/(a + 1 − 3k)) Σ_{b=3k−1}^{a} Q(k − 1, b)` for `a ≥ 3k`, `−(k/(3k − 1 − a)) Σ_{b=a}^{3k−2} Q(k − 1, b)`
+  for `a ≤ 3k − 2`; `rmoment_zero`: `Q(0, a) = 1/(a + 1)`.
+- **`rmoment_zeta`**: at the one index left, `Q(k, 3k − 1) = (−1)ᵏ k! ζ(k + 1) + ` moments of lower rows, from `zeta_integral`. Every zeta
+  value enters there and nowhere else.
+- `Values.lean`: the 105 moments with `k ≥ 1` that `chain 2, …, chain 6` use, each one step of the recursion, checked by `norm_num`
+  (generated by the same recursion, `intake/raw/plans_2027-01-01/bubble_chain/gen_moments.py`).
+- **`chain_two`** … **`chain_six`**: `chain 2 = −943/324 − (8/45)ζ(2) + (8/3)ζ(3)`; **`chain_three`**, **`chain_three_pi`**:
+  `chain 3 = 151849/40824 + (32/63)ζ(3) − 4ζ(4)`, Laporta's set 17; `chain 4`, `chain 5`, `chain 6` as in the plan's table, the
+  members of `C₅`, `C₆`, `C₇`. All seven values found at 170 digits are now theorems of `RH.RunningElectron.loop`.
+
+**What it teaches.** The top zeta value `ζ(n + 1)` of `chain n` comes from the top power of the logarithm alone, through
+`Q(n, 3n − 1)`. In the five values `ζ(m)` occurs for `m − 1 ≤ n ≤ 2m − 2`; that range is read off the values, not proved.
+
+**Not this.** The other graphs of `C₃, …, C₇`: this is the one family of them that is a single integral of the tree's loop.
