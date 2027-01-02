@@ -24872,3 +24872,11 @@ The overnight run, second round; chapter 11 joined to the rest of the tree. `Ven
 Energy is the rate of the flips a wave misses (join 1065), and light misses none (`light_free`). **`place_energy`**: a particle surely at the place `v` misses all but those that come straight back, `N − B_vv`. **`reading_light`**: so once light has been asked for its place, its mean energy is `N` less the mean of the loops. **`reading_light_167`**: `228/83` of the 3 flips at 167, summed from the network.
 
 **What it teaches.** Light has no energy on the network only while no one asks where it is. **What it is not:** who pays for it is not modelled.
+
+## 1088. Chance goes along the isogenies, 2027-01-02
+
+The overnight run, second round; chapter 11 joined to the rest of the tree. `Vendor/Whole/Jan02/NightQuantum/NetworkCurrent.lean`, `RH.NightQuantum.NetworkCurrent`, standard axioms, built.
+
+Chapter 11 has that the whole chance is kept (`RH.ThesisCh11.flip_born`). Here is the law at each place, for every real `H` with `m_i H_ij = m_j H_ji` and `ψ' = −iHψ`. **`network_current`**: `m_i|ψ_i|²` changes only by a current along the ways, `−2m_i H_ij Im(ψ̄_i ψ_j)`, opposite from the other end (`flux_back`); **`network_balanced`**: by `RH.ClosedSums.balanced_div` the changes add to zero on each joined piece; **`flip_current`**: the chapter's motion at 167 obeys it.
+
+**What it teaches.** A particle on the network cannot leave one curve and be at another without going along the isogenies between them, and the masses make what leaves one end arrive at the other. Beside it `RH.NightSpace.HopCurrent.hop_current` (join 1037), the same law on the crystal, not derived from this one in Lean.
