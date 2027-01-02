@@ -21444,6 +21444,25 @@ the edge of the primon gas.
 
 **Not here.** The centre itself (`RH.DeepCentre`, `RH.CurveSatoTate`). The densities of the curve right of the centre (`RH.DensityFabric`).
 
+## 882. One action for the electron, light and the curvature of the 24 ways, 2027-01-01
+
+`Vendor/Whole/Jan01/OneAction/` (`RH.OneAction`: `Curved`, `Whole`, `EinsteinMaxwell`), standard axioms, no `sorry`. Tom: "fix and stich if you need to". Join 879 ends on "Not here: the two with gravity in one action."
+
+**Used by name.** `RH.OneLagrangian.action`, `hop`, `both_ends`, `corners_split`, `round_shift`, `feel_closed` (the electron and light); `RH.ThesisDirac.wayCurv`, `wayCurv_kept`, `wayCurv_back`, `rule_symm`, `weights_of_metric`, `ways_weak_einstein`, `triangles_are_maxwell`.
+
+**Proved.**
+- **The curvature is a slope** (`bend_pair`, `curving_varied`): on any closed lattice with these ways `wayCurv` is symmetric, so half the sum of every change of a length times its curvature is an action, and its slope is the curvature.
+- **Light in lengths that change** (`light_lengths`, `light_angles`, `feelIn_closed`): a triangle costs less for longer sides and more for more volume (`hold`).
+- **The one action** (`whole`): against the sites it is Dirac's equation (`sites_of_whole`), against the angles Maxwell's with the electron's current (`angles_of_whole`), against the lengths the curvature of every way balanced by what light and the electron press on it (**`lengths_of_whole`**). With no change of the lengths it is the action of join 879 (`whole_flat`).
+- **What is kept** (`charge_kept_in`, **`load_kept_in`**): where light is at rest charge is kept at every site, where the curvature is at rest the load is, both exactly on the lattice and with nothing asked of the electron.
+- **Long waves** (**`light_is_stress`**, **`light_curves`**, `light_and_matter`): an even field of light presses on each of the 24 ways by its stress `F Fᵀ − ¼|F|²`, exactly; and the equation of the lengths is `Ric − ½ R = (3κ/2a) T`, with the `κ` of Maxwell's equation.
+
+**What it teaches.** The network inside a cell does not feel light, so what it does to matter is no gravity (`WhatPulls.lean`). The ways do, and what they feel is the stress tensor.
+
+**Put in.** The strength `a` of the curvature beside `κ`; how the costs depend on the lengths, to first order. The action of the curvature is to second order, so the field is weak. Time is one of four alike directions. The action is not positive, as Einstein's is not.
+
+**Not here.** A value of `a` against `κ`, which is the strength of gravity against that of charge. Strong fields on the lattice. A step that leads to this rest.
+
 ## 883. The prime k-tuples conjecture over `𝔽_q[t]` in every degree (Bary-Soroker): `nᵐ N = qⁿ + O(q^{n−1/2})` for `p > n` and distinct shifts of degree `< n`, 2027-01-01
 
 Tom, 2027-01-01: "Do these steps in order, then stop: 1. 2b+2c: the family's cover, its Frobenius lift, twisted counts as Frobenius classes at
