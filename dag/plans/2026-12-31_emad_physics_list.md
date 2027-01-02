@@ -110,3 +110,21 @@ His `main` is still at `09ff338` (seven open pull requests and the branch `chall
 49. **[done 2027-01-01, `RH.OneLagrangian`, join 879] Light, charge and force.** His start from a spin equation on the three-sphere (`Cascade/Maxwell`) and from Hamilton's equations (`Limits.trajectory_iff`), in two places. Ours from one action on the 24 ways, and on the front page.
 50. **[done 2027-01-01] The third law on the front page**: `RH.CascadeBoxes.third_law`.
 51. **[done 2027-01-01, on the front page] Newton, Kepler, Friedmann and the charges**: `RH.ShrinkingPair.einstein_gives_the_pull`, `kepler_third` (join 846), `RH.GravityLaw.Friedmann.einstein_iff_turning`, `RH.FourColours.charge_forced`, `RH.ThesisCh8.charges_cancel`.
+
+## C7. The seventh round: his open pull requests (Tom, 2027-01-01: "now mine his open branches")
+
+Read: pull requests 4 to 11 and the branch `challenge/cascade`, statements and docstrings of every new Lean file, not every proof, not built here. Searched here by object before marking. Marks as above.
+
+52. **[done, `RH.MatterFalls.grain_geodesic`, `light_goes_straight`, `pressure_pushes`, `law_falls`, join 951] Matter falls freely because Einstein's equation holds, exactly.** `DustMotion` (PR 10). Ours has it to first order only (`newton_acceleration`, `einstein_gives_the_pull`). Target: any dimension, dust, light and a fluid with pressure, and from the law `Φ` of `OneThread`.
+53. **[done, `RH.MatterFalls.weigh_alike`, join 951] One coupling for all matter that trades energy.** `CommonCoupling`, `MassExchange`. Ours has the conservation (`source_conserved`, `constant_iff`).
+54. **[done, `RH.WeakMasses.masses`, `light_free_iff`, join 951] The masses of `W` and `Z`, and light without one.** `ElectroweakMass`. Ours has the charges of `E₈`'s two Higgs doublets (`gen10`, `exotics`) and `SU(2)` on the torus (`HiggsTorus`). Target: any number of doublets.
+55. **[done, `RH.MatterFalls.every_universe`, `carries_iff`, join 951] A scalar field that holds up a universe.** `MassCosmos`, `StablePotential`: one potential made for one solution. Target: which universes a scalar can hold up at all.
+56. **[done, `RH.MatterFalls.star_mass`, `lighter`, and the other two equations, `star_iff`, `balance`, join 951] The mass of a star is what is inside it, and less than its parts.** `ActiveMass`. Ours has the outside (`isEinstein_hole`, `lapse_forced`).
+57. **[done, `RH.WeakMasses.warm_group`, `charge_from_warmth`, join 951] The gauge group is the symmetry of a warm state.** `BeforeProjection.ThermalGauge` (`challenge/cascade`). Ours has the group as what commutes with hypercharge (`commutes_iff`) and Fermi's law (`shy_filled`).
+58. **[done, `RH.EightReflection.pair_returns_iff`, join 951] Eight from a finite return.** PR 7 (by mxcl): a pair reversed and the mirror of the average come back only at width eight. Ours: `keeps_iff`, from the lattice.
+59. **[have] One mass from three readings.** PR 5, `any_three`. Ours: `Leptons/OneMass.lean`.
+60. **[have] The horizons of a hole with `Λ`, three cases.** PR 4, `horizons`. Ours: `static_iff`, `two_horizons`, `RH.TurningLambda.three_horizons_iff`.
+61. **[have] Bell's inequality broken.** PR 10, `VacuumBell`, `1 + √2` in the field's vacuum. Ours: `2√2`, `chsh_golden`, in an entangled state on the network at 167. In the vacuum of a field: not here, and no use seen yet.
+62. **[have] Only four, for spacetimes of any dimension.** PR 11: the public statement no longer types the spacetime as `ℝ⁴`. This closes the gap of `DimCheck.type_fixes_dimension` (`checks_2027-01-01/`), which holds for `main` and `challenge/cascade`. Ours: `only_four_lorentz`.
+63. **[leave] His limits of his own law** (PR 10, `docs/Necessity.md`, `docs/SharedMass.md`): family masses, the mixing angle and the scalar's dependence are free. Same for ours: `RH.FamilyCoupling`, `FourColours`.
+64. **[leave] His eight modes and signed kernel**: `FamilyTrace`, `KineticNormalization`, `BeatCalibration`, `ScalarPulse`, `ScalarFluctuation`, `RadialFreedom`, `MassResponse`, `SharedDoublet`; the score's other metrics and the rank 59 of PR 4; the shorter proofs of PR 8; the scope review of PR 6.

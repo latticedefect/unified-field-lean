@@ -16898,6 +16898,7 @@ import Vendor.Whole.Jan01.CompressionJoin.Points
 import Vendor.Whole.Jan01.CompressionJoin.Axioms
 import Vendor.Whole.Jan01.EightReflection.Mirror
 import Vendor.Whole.Jan01.EightReflection.FourTwice
+import Vendor.Whole.Jan01.EightReflection.FiniteReturn
 import Vendor.Whole.Jan01.CascadeScout.Returns
 import Vendor.Whole.Jan01.CascadeScout.Worlds
 import Vendor.Whole.Jan01.CascadeScout.Axioms
@@ -17577,6 +17578,13 @@ import Vendor.Whole.Jan01.OneThread.Every
 import Vendor.Whole.Jan01.OneThread.Quantum
 import Vendor.Whole.Jan01.OneThread.Action
 import Vendor.Whole.Jan01.OneThread.Axioms
+import Vendor.Whole.Jan01.MatterFalls.FreeFall
+import Vendor.Whole.Jan01.MatterFalls.Scalar
+import Vendor.Whole.Jan01.MatterFalls.Star
+import Vendor.Whole.Jan01.MatterFalls.Axioms
+import Vendor.Whole.Jan01.WeakMasses.Masses
+import Vendor.Whole.Jan01.WeakMasses.WarmGroup
+import Vendor.Whole.Jan01.WeakMasses.Axioms
 import Vendor.Whole.Jan01.Sunrise.Sunrise
 import Vendor.Whole.Jan01.Sunrise.Axioms
 import Vendor.Whole.Jan01.ChallengeJoins.Zeros

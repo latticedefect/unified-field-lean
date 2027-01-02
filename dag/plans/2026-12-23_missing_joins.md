@@ -22852,3 +22852,23 @@ Tom: "did you link to the saddle?", "Join the saddle". `Vendor/Whole/Jan01/Tower
 **What it teaches.** The network's fifteen modes enter the saddle twice: as hops in the free energy, and in the last term as their Hecke tower at 2.
 
 **Triviality.** `delta_is_tower` put into `cusp_coupling`, `coupling_is_minimum` and `full_deriv`. **`weight_is_root_chance`**: the tower's weight is the chance of one root of `E₈` (`RH.CuspDressing.chance_240`). The square is the two spins of matter's sea and the photon is left out because light is not matter's (`RH.CuspDressing.sea_det`). `α` is derived.
+
+## 951. Matter falls freely because Einstein's equation holds; a star is lighter than its parts; light is free exactly if empty space is neutral: from his open branches, 2027-01-01
+
+Tom: "now mine his open branches". Read: pull requests 4 to 11 and `challenge/cascade` of github.com/emad-ii/physics; the list with what we had is `2026-12-31_emad_physics_list.md`, C7. Seven were real and not here; each is proved on the tree's objects and wider than the lead. `Vendor/Whole/Jan01/MatterFalls/{FreeFall, Scalar, Star}.lean`, `WeakMasses/{Masses, WarmGroup}.lean`, `EightReflection/FiniteReturn.lean`, standard axioms, no `sorry`, built through the queue.
+
+**Used by name.** `covDeriv_metric`, `source_conserved`, `ricci_diagExp`, `einsteinTensor_flrw`, `hasDerivAt_along`; `RH.OneThread.Number`; `RH.ThesisCh8.gen10`, `t3`, `hyp`; `RH.Pauli.shy_filled`; `RH.CascadeBoxes.commutes_iff`; `RH.EightReflection.avgMirror`.
+
+**Proved.**
+- **`grain_geodesic`**, `dust_falls`: any dimension, any metric with three derivatives: under Einstein's equation with the source `ρ u u` each grain's path is a geodesic and none is lost. **`light_goes_straight`**: with `k` null, along light rays. **`pressure_pushes`**: Euler's equation. **`law_falls`**: from any law `Φ` of join 916. **`weigh_alike`**: two kinds of matter that trade energy have one strength. Before, free fall from Einstein's equation was to first order only.
+- **`star_iff`**: a fluid at rest in a round body: three equations in `r`, any `Λ`. **`balance`** (Tolman, Oppenheimer, Volkoff), **`star_mass`** `M = ∫ 4π r² ρ`, **`lighter`** `M < ∫ 4π r² ρ/√(1 − 2m/r)`, **`no_dust_star`**.
+- **`carries_iff`**, **`every_universe`**, `scalar_wave`: near each moment where `2(a′/a)² − a″/a + K > 0`, every universe, with any `Λ`, is held up by some scalar field with some cost.
+- **`light_free_iff`**, **`masses`**, `only_light`, `ratio_one_coupling`, **`e8_neutral`**: for any number of Higgs pairs. Of `E₈`'s ten exactly two have no charge.
+- **`warm_group`**, **`charge_from_warmth`**: the gauge group and hypercharge from how full five places are, at any temperature.
+- **`pair_returns_iff`**, `return_divides`, `one_never`: a pair of signs and the mirror of the average come back, for more than four numbers, only at eight.
+
+**What it teaches.** The law of motion is inside the law of gravity. A scalar field fits almost any universe and so says nothing of it; the `SU(2)` field has no cost to choose and holds up only those of curvature `4Λ` (`RH.OneConstant.field_iff`).
+
+**Not here.** A single small body of any make; a law between pressure and density, so no star is built and no largest mass; whether the cost that is found is bounded below; what fills empty space and how much; the running of the couplings (measured `m_W²/m_Z² = 0.777`, `⅝` is where they are one).
+
+**Triviality.** All but the universes and the finite return are textbook results (Einstein and Grommer 1927; Tolman, Oppenheimer and Volkoff 1939; Glashow, Weinberg and Salam); the scalar is Ellis and Madsen's reconstruction (1991). New in the tree: that they stand on its metrics, in any dimension for the free fall, and from the law `Φ`.
