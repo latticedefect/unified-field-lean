@@ -17477,6 +17477,7 @@ import Vendor.Whole.Jan01.PlaneSeven.FrobeniusShtuka
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusTwo
 import Vendor.Whole.Jan01.PlaneSeven.ReductionTwo
 import Vendor.Whole.Jan01.PlaneSeven.VerschiebungTwo
+import Vendor.Whole.Jan01.PlaneSeven.ResidueFrobenius
 import Vendor.Whole.Jan01.PlaneSeven.Axioms
 import Vendor.Whole.Jan01.GasCharge.Neutral
 import Vendor.Whole.Jan01.GasCharge.Pair

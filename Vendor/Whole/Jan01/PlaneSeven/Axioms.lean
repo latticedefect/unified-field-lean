@@ -9,6 +9,7 @@ import Vendor.Whole.Jan01.PlaneSeven.FrobeniusShtuka
 import Vendor.Whole.Jan01.PlaneSeven.FrobeniusTwo
 import Vendor.Whole.Jan01.PlaneSeven.ReductionTwo
 import Vendor.Whole.Jan01.PlaneSeven.VerschiebungTwo
+import Vendor.Whole.Jan01.PlaneSeven.ResidueFrobenius
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -157,3 +158,20 @@ import Vendor.Whole.Jan01.PlaneSeven.VerschiebungTwo
 #print axioms RH.PlaneSeven.verschiebung_formula
 #print axioms RH.PlaneSeven.verschiebung_dual
 #print axioms RH.PlaneSeven.reduction_is_verschiebung
+#print axioms RH.PlaneSeven.rr_sq
+#print axioms RH.PlaneSeven.char167
+#print axioms RH.PlaneSeven.rr_pow_167
+#print axioms RH.PlaneSeven.frob_F
+#print axioms RH.PlaneSeven.F167_eq_zero
+#print axioms RH.PlaneSeven.rho_one
+#print axioms RH.PlaneSeven.rho_loop
+#print axioms RH.PlaneSeven.rho_add
+#print axioms RH.PlaneSeven.rho_mul
+#print axioms RH.PlaneSeven.rho_eq_zero
+#print axioms RH.PlaneSeven.pi_conj
+#print axioms RH.PlaneSeven.conj_unique
+#print axioms RH.PlaneSeven.residue_frobenius
+#print axioms RH.PlaneSeven.loop_frobenius
+#print axioms RH.PlaneSeven.frobenius_acts_as_frobenius
+#print axioms RH.PlaneSeven.rho_kernel_is_shtuka
+#print axioms RH.PlaneSeven.reduction_is_shtuka_frobenius
