@@ -24452,3 +24452,15 @@ The overnight run; chapter 4, §4.1.5, nugget 11 and item G 27 of the derivation
 **What it teaches.** Chapter 4's four numbers are radii of one hole. **Beside Tom's sentence** ("exactly four distinct circular-orbit radii"): they are landmarks among a range of circular orbits, as his September text says, and 2 is where the static limit cuts the equator, not an orbit.
 
 **What it is not.** Stability of nearby motions, which `isco` has for a hole at rest: marginal is the triple root. Nothing joins these radii to numbers of the same size on the networks. The quartic is Bardeen, Press and Teukolsky's.
+
+## 1041. The field of one body, in space and on the tree of a prime: one family, 2027-01-02
+
+The overnight run; item G 28 of the derivation chain's list (§9.2.4). `Vendor/Whole/Jan02/NightSpace/RadialField.lean`, `RH.NightSpace.RadialField`, standard axioms, built.
+
+**What was there.** That `1/r` is such a field in space (`RH.GravityLaw.Linearised.laplacian_pointMass`) and for small cells on the 24 ways (`RH.ThesisDirac.newton`); the photon's kernel on the tree of `q` (`photon_greens_function`); a prime's Euler factor as the field of a charge in four dimensions (`RH.SphereWaves.euler_charge`). That there are no others was open.
+
+**Proved.** **`radial_space`**: in `n ≥ 3` dimensions a field without source off one point and alike in all directions is `a + b/r^(n−2)`. **`radial_tree`**: on the tree with `q + 1` neighbours, where Hecke's operator steps, it is `a + b/q^k`. **`space_to_tree`**, **`tree_from_space`**: read the first at the distances `1, ℓ, ℓ², …` with `ℓ^(n−2) = q` and it is the second, and every one comes so from exactly one. **`one_fall`**: Newton's potential at `q^k` in three dimensions, the charge at `√q^k` in four and the photon's kernel after `k` steps, side by side.
+
+**What it teaches.** A step on the tree of `q` takes the potential down by `q`, and that is all it fixes: in three dimensions it is a factor `q` in distance, in four a factor `√q`, the length of the Euler factor. So the tree does not pick out three dimensions.
+
+**Limits.** It joins the two families of fields, not the two spaces. Tom's computation of chapter 11 on a ball of 3,589 places did not show `1/r` (its own verdict).
