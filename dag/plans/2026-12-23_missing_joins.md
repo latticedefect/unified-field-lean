@@ -8447,7 +8447,7 @@ exponents at least 7. The other targets were in no folder.
 a sum by the second kind of number, each prime counted once. A factorial is the extreme case of the first kind, so it cannot sit next to another
 number with small primes. The size of abc's constant never enters, only that there is one.
 
-**What is left.** The rows on powerful parts of consecutive numbers (367, 935), squarefree gaps (145, 208) and power-free values (978) need abc for the
+**What is left.** The rows on powerful parts of consecutive numbers (367, 935) and squarefree gaps (145, 208) need abc for the values of a polynomial; power-free values (978) are closed in parts (ii) and (iii) by join 924 (on OpenAI's power-free values, not the tree's abc). These need abc for the
 values of a polynomial, which the tree does not have. Project 05 of the release proves it. Beyond the 2,254 of its modules compiled here, `ExplicitAbcConsequences`
 needs 904 more, and all six of its statements that the page uses (with Goormaghtigh, 672, 978, the short intervals and Büchi) need 2,050.
 
@@ -22661,3 +22661,10 @@ Tom: "Add charge next". `Vendor/Whole/Jan01/ShrinkingPair/{StaticLight, ChargedH
 **Triviality.** Reissner and Nordström, 1916, 1918; Weyl, 1917; Majumdar and Papapetrou, 1947; the boost is Harrison's. New in the tree: a charged hole at all, and its joins to the gauge field of `GaugeUniverse` and to Newton's potentials.
 
 **Not here.** Two holes with different charge for each unit of mass (Alekseev and Belinski). That the places of the balanced bodies are horizons (Hartle and Hawking). That an angle is a force is put in, as in join 920. Nothing in nature is known with as much charge as mass: an electron has `2 · 10²¹` times more.
+
+## 937. Half the odd numbers have `n(n + 2)` squarefree, and the twin Frey chain holds there, 2027-01-01
+
+Tom, 1 January: "yes do it we've come a long way here". `Vendor/Whole/Jan01/TwinSquarefree/{Count, Join}.lean`, `RH.TwinSquarefree`, no hypothesis beyond the chain's.
+
+**Proved.** `twin_squarefree_count`: at least `X/4 − 3/4 − 2√(X + 2)` odd `n ≤ X` have `n(n + 2)` squarefree (at least half the odd numbers; the true share is `∏_{p odd} (1 − 2/p²) ≈ 0.65`); `twin_squarefree_infinite`. Finite and elementary: for odd `n`, `n` and `n + 2` are coprime; a failure has an odd prime `p ≤ √(X + 2)` with `p²` dividing one of them; odd multiples of `p²` up to `Y` number `≤ Y/(2p²) + 1`; `Σ_{k ≥ 1} 1/(2k + 1)² ≤ ¼`. Mathlib and the tree had no count of squarefree values of any polynomial. **Joined.** To the twin Frey chain (`Dec30/FreyChain`, `E_n : y² = x(x − n)(x + 2)`): `twin_nodes_count`, `twin_nodes_infinite` (the twin parity `μ(n)μ(n + 2)` is the product of `E_n`'s node signs and `±1` on that set, no hypothesis); `twin_rank_infinite` (on `TwinFreySign`, the twin parity is `−(−2/n)(−1)^rank E_n(ℚ)` for infinitely many `n`). Before, the chain held at each `n` with `n(n + 2)` squarefree, with no count of those `n`. Also: join 271's "What is left" now marks Erdős 978 (ii), (iii) closed (join 924).
+

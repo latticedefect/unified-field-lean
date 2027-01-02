@@ -670,3 +670,9 @@ abelian varieties (`RH.NumberFieldBSD.NumberFieldBSDStatement`); from it, `ord_{
 For every irreducible `f ∈ ℤ[X]` of degree `k > 3`, not a power of 2, with no fixed `(k − 2)`-th power divisor, `f(n)` is `(k − 2)`-power-free
 for infinitely many `n`; and `n⁴ + 2` is squarefree for infinitely many `n` (`RH.PowerFreeValues.Erdos978.erdos_978_parts_ii`, `_iii`, in
 Formal Conjectures' words), on OpenAI's power-free values (`AllDegrees`).
+
+## Half the odd numbers carry the twin Frey chain (1 January, join 937)
+
+At least half of the odd `n` have `n(n + 2)` squarefree (`RH.TwinSquarefree.twin_squarefree_count`), and at each of them the twin parity
+`μ(n)μ(n + 2)` is `±1` and is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)` (`twin_nodes_count`); with the
+classical local root numbers it is the parity of that curve's rank for infinitely many `n` (`twin_rank_infinite`).
