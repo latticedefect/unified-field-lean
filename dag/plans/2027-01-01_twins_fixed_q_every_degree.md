@@ -373,3 +373,36 @@ hyperplane section of an arrangement complement is again one (as `φ⁻¹(0)` fo
   and `inverseImageUnitIso`), the Leray step (`subsingleton_sheafH_of_forall_subsingleton_sheafH_rightDerived` along `h`, the `q = 0` term
   through the degree-0 smooth base change and `isIso_unit_lineMap`), and the induction from `Spec k`. All pushforwards here are
   `(smallEtaleBaseChange f).sheafPushforwardContinuous Ab` and all pullbacks `sheafPullback`, under several names.
+- Step (c) done, and the base (2027-01-02, `LerayStep.lean`, standard axioms, built): **`subsingleton_sheafH_pullback`**: for `f : X → Spec k`
+  smooth, `Hⁿ(X, ℤ/ℓ) = 0` for all `n ≥ 1` gives the same on `X ×_k 𝔸¹` (Leray along `h : X ×_k 𝔸¹ → X`, `R^q h_* = 0` for `q ≥ 1`, and
+  `R⁰h_*(e⁻¹Λ) ≅ f⁻¹ g_* Λ ≅ f⁻¹ Λ ≅ Λ_X` from degree-0 base change and `isIso_unit_lineMap`). **`subsingleton_H_affT`**: `Hⁿ(𝔸ᵗ_k, ℤ/ℓ) = 0`
+  for every `n ≥ 1` and every `t`, with `𝔸ᵗ = affT k t` the iterated fibre product `Spec k ×_k 𝔸¹ ×_k ⋯ ×_k 𝔸¹` (smooth over `k`). Next:
+  `#H⁰(𝔸ᵗ_k, ℤ/ℓ) = ℓ` (the same Leray iso in degree zero, `natCard_sheafH_zero_directImage`, and `H⁰(Spec k, μ_ℓ)`), then the induction
+  over arrangements, `#Hᵠ(U_M) ≤ ℓ^{C(M, q)}`, from the Gysin step.
+- **Lemma 1, in the deletion form: proved** (2027-01-02, `Induction.lean`, standard axioms, built). **`natCard_H_affT_zero`**:
+  `#H⁰(𝔸ᵗ_k, ℤ/ℓ) = ℓ` (the degree-zero Leray isomorphism `rightDerivedZeroFstIso`, `natCard_sheafH_zero_directImage`, down to
+  `H⁰(Spec k, μ_ℓ) = μ_ℓ(k)`, `natCard_sheafH_zero_rootsOfUnity`). **`hIsoEquiv`**: `Hᵠ` is unchanged under an isomorphism of schemes
+  (`bijective_etaleCohomologyRestrictionMap_of_isIso`). **`IsArrangement k M X`**: `X` comes from some `𝔸ᵗ_k` by at most `M` cuts, each removing
+  from `X'` the zero fibre `T` of a smooth `φ : X' → 𝔸¹_k`, with `T` itself at most `M − 1` cuts (up to isomorphism).
+  **`card_H_le_of_isArrangement`**: `Hᵠ(X, ℤ/ℓ)` is finite with `#Hᵠ(X, ℤ/ℓ) ≤ ℓ^{C(M, q)}`, so `dim_{𝔽_ℓ} Hᵠ ≤ C(M, q)` (Gysin step and Pascal).
+  Left for Lemma 1 as Lemma 3 uses it: the complement `Spec k[x₁,…,x_t][1/∏ L_j]` of `M` affine hyperplanes is an `IsArrangement k M`
+  (cut along `L_M` after an affine change of coordinates making it `x₁`; the zero fibre is `Spec k[x₂,…,x_t][1/∏ L̄_j]`).
+- **The cut along a coordinate, in rings: proved** (2027-01-02, `Cut.lean`, standard axioms, built). `R = k[t]`, `h ∈ R[σ]`, `σ` finite:
+  `cutMap h : Spec R[σ]_h → 𝔸¹_k` is smooth (`smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial`); its zero fibre is
+  `Spec k[σ]_{h(0)}` (**`isPullback_fibre`**, from the pushout `k ⊗_R R[σ]_h = k[σ]_{h(0)}`: `CommRingCat.isPushout_of_isPushout` for the
+  polynomials, `isPushout_of_isLocalization`, pasted); the complement `φ⁻¹(𝔾_m)` is `Spec R[σ]_{h t}` (**`complementIso`**,
+  `preimage_basicOpen_top`, `basicOpenIsoSpecAway`, `R_{h t} = (R_h)_t`). **`isArrangement_cut`**: `Spec R[σ]_h` and `Spec k[σ]_{h(0)}` at
+  most `M` cuts ⇒ `Spec R[σ]_{h t}` at most `M + 1`. Left for Lemma 1 as Lemma 3 uses it: for affine forms `L_1, …, L_M` over `k`,
+  `Spec k[x₁,…,x_t][1/(c ∏ L_j)]` is an `IsArrangement k M` (the base `k[x]_c ≅ k[x]`, `Spec k[x₁,…,x_t] ≅ affT k t`; the step: an affine
+  change of coordinates and `k[x₁,…,x_{s+1}] ≅ R[x₂,…,x_{s+1}]` with `L_M ↦ t`, then `isArrangement_cut`, the restricted forms `L̄_j` being
+  constants, zero (empty fibre) or again affine forms).
+- **Lemma 1 for the complement of `M` affine hyperplanes: proved** (2027-01-02, standard axioms, built). `AffineForms.lean` (Mathlib only):
+  affine forms as the span of `1` and the variables (`affineSub`), substitution keeps them (`aeval_mem_affineSub`, `algHom_mem_affineSub`), the
+  pivot `pivotEquiv` with `p ↦ x_{i₀}`, `theta : k[x₀,…,x_s] ≃ₐ[k] k[t][x₁,…,x_s]` with `Θ p = t` (`theta_form`), restriction to `t = 0`
+  keeps forms affine (`restrict_theta_mem`). `Induction.lean`: the base on `Spec k[x₁,…,x_s]` itself (**`subsingleton_H_mv`**,
+  **`natCard_H_mv_zero`**, through `mvSuccIso : 𝔸^{s+1} ≅ 𝔸ˢ ×_k 𝔸¹` from the polynomial pushout and the Leray step), and the constructors
+  `affineSpec`, `empty`. `Hyperplanes.lean`: **`isArrangement_hyperplanes`** (induction on `M`: constant forms are units, otherwise `Θ` and
+  `isArrangement_cut`, the fibre empty when a restricted form is `0`) and **`card_H_hyperplanes`**: `Hᵠ(Spec k[x₁,…,x_t][1/∏ p_j], ℤ/ℓ)` is finite
+  with at most `ℓ^{C(M, q)}` elements. Left for (II) (`ArrangementCohomology`): the quadratic Kummer sheaf on `U` (mod 2 it is `ℤ/2`, so
+  Lemma 1 bounds it), Nakayama to `ℤ₂`, Poincaré duality to `H_c`, Weil II and the trace formula on `U` and on the punctured lines `W`, and
+  the identification of `U` over `F̄_q` with the arrangement of `shortSum_eq_arrangement` (the norm forms split into linear forms over `F̄_q`).
