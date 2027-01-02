@@ -22911,3 +22911,22 @@ Tom: "stich to to next one". `Vendor/Whole/Jan01/DensityShtuka/Family.lean`, `RH
 **Triviality.** `integral_cos_mul_poissonK_shift` summed, and `same_values` at the roots, whose power sums are `2 Σ cos nα`.
 
 **Not here.** The limit of that distribution as the level grows (Serre's law).
+
+## 950. A field along one side of the closed universe: it turns under gravity and fades under the flow at exactly the square of the rate, it breaks the roundness, and it holds up a universe out of round, 2027-01-01
+
+Tom: "chase it with a magnetic field in it". `Vendor/Whole/Jan01/MatterFlow/{Light, OutOfRound}.lean`, `RH.MatterFlow`, 15 theorems more, standard axioms, no `sorry`, built through the queue. Join 943 had only matter that is the same in all directions.
+
+**Used by name.** `RH.GaugeUniverse.strength`, `raised`, `IsYangMillsOn`, `gaugeStress` with one of the three colours on, which is Maxwell's light (as in `RH.ShrinkingPair.StaticLight`); `mpartial_coframe`, `ricci_bianchiNine`; join 943's `einstein_weights`, `still_deriv_iff`. No field on a closed universe with three different sides was found.
+
+**Proved, no hypothesis.** The potential is `φ(t) σ¹`, along the first side, `X = e^(2b₀)` the square of that side, `π = φ'/X`.
+- **`maxwell_iff`**, **`field_turns`**: Maxwell's equations are `φ' = Xπ`, `π' = −Xφ`, a clock with the rate `X` between the magnetic part `φ` and the electric part `π`. **`strength_kept`**: `φ² + π²` never changes, whatever the universe does.
+- **`einstein_light_iff`**: with a fluid and `Λ` beside it, the field pulls its own side in and pushes the other two out by the same amount `κ X (φ² + π²)/(2e²)`. **`flow_light_iff`**: the flow of space with the same source has that force as its velocity, with the magnetic part alone.
+- **`field_flow_iff`**: the field's own flow `∂A = D F` is `φ' = −X²φ`. So the field turns at the rate `X` under gravity and fades at `X²` under the flow: the square of join 943, here exactly and at every moment.
+- **`field_breaks_round`**: with a field a round universe does not stay round under the flow, so `uneven_with_matter` fails for it.
+- **`rest_with_field_iff`**: the force is zero exactly when the two sides across are equal and `Y − X = κ(φ² + π²)/e²`, the strength of the field. **`standing_light`**, **`out_of_round_rests`**: for every `Y > X` there is a universe that stands still out of round while the field turns in it for ever, a solution of Einstein's and Maxwell's equations.
+
+**What it teaches.** A fluid holds up a round universe; a field holds up one that is shorter along its lines, and by how much is the strength of the field.
+
+**Triviality.** One field on a homogeneous universe is known; `rest_with_field_iff` is algebra once the force is known. The work is Maxwell's and Einstein's equations in the tree's coordinates.
+
+**Not here.** Fields along more than one side. Whether the flow brings the universe back to round in the end (numbers say no from one round start: the unevenness grows and settles above zero). Whether the standing universe with light is stable.
