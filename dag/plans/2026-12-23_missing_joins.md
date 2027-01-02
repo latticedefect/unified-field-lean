@@ -23401,13 +23401,14 @@ The floors at 24 and 32 need the touch for `Δ` and `E₄Δ`, a hypothesis where
 
 ## 978. A closed universe with a field and three different sides: the two sides across always meet, and a window decides the ending, 2027-01-01
 
-Tom: "chase it with the two sides across different". `Vendor/Whole/Jan01/MatterFlow/{Uneven, EveryShape}.lean`, `RH.MatterFlow`, 16 theorems printed, standard axioms, no `sorry`, built through the queue. Join 959 had the endings only for two equal sides across the field.
+Tom: "chase it with the two sides across different". `Vendor/Whole/Jan01/MatterFlow/{Uneven, EveryShape, Race, OneField}.lean`, `RH.MatterFlow`, 30 theorems printed, standard axioms, no `sorry`, built through the queue. Join 959 had the endings only for two equal sides across the field.
 
 **Proved**, for every flow of join 959 with a field along one side, from any three sides; `X` is the square of the side along the field, `Y` and `W` of the two across it, `qφ²` the strength of the field.
 - **`FieldFlow.three_endings`**: there are three endings and no others: round, on the line, crushed along the field.
 - **`FieldFlow.across_meet`**: the two sides across always draw together, whatever the field.
 - **The window** is from `X` to `X(Y + W)²/(4YW)`, and it is shut when `Y = W`. **`ends_round`**: the strength once below it: round. **`ends_crushed`**: once above it: the field tends to some `f ≠ 0`, `Y` and `W` both to `qf²/2`, and the side along the field goes to nothing beside them. **`ends_on_line`**: in it for ever: `Y/X` and `W/X` tend to `2`.
 - **`every_shape`**: for any three sides and any `q > 0` each of the three endings happens for some field. **`some_field_on_line`**: the one that stays in the window for ever. The fields that end round and the fields that end crushed are two open sets that do not meet (`near`: the flow depends continuously on its start), and an interval is not the union of two such sets.
+- **`critical_field`** (Tom: "Chase it", whether only one field ends on the line for each shape): for any three sides and any `q > 0` there is one number `f > 0`, and every flow from these sides ends round exactly when the field is weaker than `f`, on the line exactly when it is `f`, crushed exactly when it is stronger. So which starts inside the window end which way is settled by one number for each shape. **`one_field`**: two flows from one shape that both stay in the window for ever have the same strength. They are compared not at equal times but at equal values of a quantity that only grows along each (`reclock`, `race`): `−log(Y/W)` when `Y + W ≥ X` (`same_shape`), on which alone the window depends, and `log(YW/X²)` when `Y + W < X` (`long_side`). The ratio of the strengths can then only grow, and in the window for ever it must tend to `1`.
 
 **What it teaches.** In the even case one number, `X − qφ²`, decides at the start. With uneven sides that number is no longer kept, and the line opens into a window. What closes the window is that the two sides across meet: `1/W − 1/Y` can only fall, and the field makes it fall faster.
 
@@ -23415,7 +23416,7 @@ Tom: "chase it with the two sides across different". `Vendor/Whole/Jan01/MatterF
 
 **Triviality.** With `q = 0` it is the known fact that the sides of this flow end equal (`RH.HalphenFlow.universe_life`). With `Y = W` it is join 959. New is the window and that nothing else can happen.
 
-**Not here.** Which starts inside the window end which way; in numbers both happen (sides with `X = 1`, `Y = 3`, `W = 0.3` and `φ = 1`: round at `q = 1.8`, crushed at `q = 2.6`). That for given sides only one field ends on the line. Fields along more than one side; a fluid beside the field.
+**Not here.** The value of `f` for three different sides (for `X = 1`, `Y = 3`, `W = 0.3` the numbers put `qf²` between `1.8` and `2.6`). Fields along more than one side; a fluid beside the field.
 
 ## 972. The amplituhedron of a segment: its brackets are the light-cone coordinates, positivity is slower than light, and its canonical form is twice the rapidity, 2027-01-01
 
