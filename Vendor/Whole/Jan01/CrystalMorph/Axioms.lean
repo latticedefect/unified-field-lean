@@ -1,4 +1,4 @@
-import Vendor.Whole.Jan01.CrystalMorph.Hessian
+import Vendor.Whole.Jan01.CrystalMorph.Shtuka
 
 #print axioms RH.CrystalMorph.sin_rung
 #print axioms RH.CrystalMorph.stepOf_eq_tan
@@ -43,3 +43,24 @@ import Vendor.Whole.Jan01.CrystalMorph.Hessian
 #print axioms RH.CrystalMorph.frob_face
 #print axioms RH.CrystalMorph.end_hessian
 #print axioms RH.CrystalMorph.colour_morph
+#print axioms RH.CrystalMorph.one_lt_rung
+#print axioms RH.CrystalMorph.stepOf_pos
+#print axioms RH.CrystalMorph.tanh_half
+#print axioms RH.CrystalMorph.strength_is_velocity
+#print axioms RH.CrystalMorph.recursion_iff_velocity
+#print axioms RH.CrystalMorph.step_is_half_rapidity
+#print axioms RH.CrystalMorph.step_doubles_to_boost
+#print axioms RH.CrystalMorph.step_is_speed
+#print axioms RH.CrystalMorph.recursion_iff_circle
+#print axioms RH.CrystalMorph.step_eq_cayley
+#print axioms RH.CrystalMorph.step_floor
+#print axioms RH.CrystalMorph.step_window
+#print axioms RH.CrystalMorph.ihara_norm
+#print axioms RH.CrystalMorph.cayley_inv_sqrt
+#print axioms RH.CrystalMorph.tower_floor_is_step
+#print axioms RH.CrystalMorph.slow_links_are_T3_floor
+#print axioms RH.CrystalMorph.su2_end_is_T2_floor
+#print axioms RH.CrystalMorph.alpha_network_crystal
+#print axioms RH.CrystalMorph.alpha_spectrum_crystal
+#print axioms RH.CrystalMorph.colour_network_crystal
+#print axioms RH.CrystalMorph.morph_ends_on_shtuka

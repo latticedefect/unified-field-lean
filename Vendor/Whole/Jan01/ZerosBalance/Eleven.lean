@@ -37,9 +37,9 @@ as a leg (`stepMod`): `L` the lattice of `I_x`, `L'` that of `γ I_y`, one leg `
 elements with integer coefficients, found with Sage and checked here). `two_classes` is a real argument: the covolume
 forces `nrd γ = 2`, and a parity form rules out `±1 ± i`.
 
-**Not here.** That the three arrows out of each class are all its sub-ideals of index `4` (their number, `ℓ + 1`, is FLT's
-column sum `RH.PlaneJoins.classSetHecke_col_sum`, not joined to these lattices), and that they are distinct. Other primes
-`ℓ`. The identification of the two classes with the curves `j = 0, 1728`.
+**Not here.** That the three arrows out of each class are all its sub-ideals of index `4`, and that they are distinct: that
+is `Exhaust.lean` (`exhaustive`). The two classes as the curves `j = 1728`, `0`: `Curves.lean` (`classes_are_curves`). Other
+primes `ℓ`.
 -/
 
 set_option autoImplicit false

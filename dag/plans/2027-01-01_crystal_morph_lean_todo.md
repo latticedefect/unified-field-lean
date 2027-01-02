@@ -16,7 +16,10 @@ vacuum has a modulus. So the SU(2) end is the `q = 2` rung for the colours with 
 | S4 | the SU(2) end's Gaussian step: second-order expansion at `(iσ_z, −iσ_z, iσ_x, −iσ_x)`, colour by colour; `σ_x`, `σ_z` are `GaussChain`'s chain at `s = 4/3` plus a change of axes; `σ_y` has a flat direction | `su2_colours`, `modes_x`, `modes_z`, `flat_y`, `face_hessian`, `end_hessian` | proved (`SU2End.lean`, `Hessian.lean`) at the Gaussian order; the quantum step (Haar, Laplace) not done |
 | S5 | the held colour's own mode: with the links at the flux its hopping matrix `Σ W_i` has eigenvalues `1 + √3`, `−2`, `1 − √3`; the mode on `−2` has `f + 1/f = 1 + √3` | `hop_top`, `hop_mid`, `hop_low`, `held_pair`, `held_step` | proved (`Ends.lean`) |
 | S6 | the path between (the split of the gluons, the jump of the classical layer, where a branch meets `θ_W`) | numerics only | no closed form; not a Lean target |
+| S7 | on the shtuka (Tom: "connect to the shutrka and the derivation of alpha"): the crystal's recursion is the Ihara circle under Cayley and Einstein's addition as a boost; the step times `q − 1` is the Ramanujan floor; the tower's `T₃` and `T₂` floors are the slow step (twice) and the `SU(2)` end's step; at 167 the cusp spectrum of `B₂(167)` and `B₃(167)` | `recursion_iff_circle`, `step_is_speed`, `step_floor`, `tower_floor_is_step`, `slow_links_are_T3_floor`, `su2_end_is_T2_floor`, `alpha_network_crystal`, `alpha_spectrum_crystal`, `colour_network_crystal`, `morph_ends_on_shtuka` | proved (`Shtuka.lean`), join 970 |
 
 Order: S1, S3, S2, S5 (one file, `Ends.lean`), then S4 (`SU2End.lean`, the large one: the expansion as `ChainForm.lean` does it for SU(3)).
 
 **Status, 2027-01-01.** S1–S5 proved: 43 theorems, `#print axioms` standard (`Vendor/Whole/Jan01/CrystalMorph/Axioms.lean`), join 932. `colour_morph` states the whole path.
+
+**Status, 2027-01-01 (later).** S7 proved: 21 theorems in `Shtuka.lean`, 64 in the folder, `#print axioms` standard, join 970.

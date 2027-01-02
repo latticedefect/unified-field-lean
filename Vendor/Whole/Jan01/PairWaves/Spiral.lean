@@ -16,7 +16,7 @@ Tom, 2027-01-01: "Derive it". `Inspiral.lean` shrinks the orbit by taking the en
 
 **What it teaches.** The energy argument is right, and why: what the tide feeds into the swing of the orbit it takes back in the same turn. What it takes from the angular momentum it keeps.
 
-**Put in.** Of the bodies' own field only Newton's pull and the leading part of its odd half are in the law. The even half has more: corrections of the relative size `1/r`, which are larger than the tide and turn with time, so they take no energy at their order. They are not here, and neither is the part `(Ω r)²` of the tide that `own_pull` leaves over.
+**Put in.** Of the bodies' own field only Newton's pull and the leading part of its odd half are in the law. The even half has more: corrections of the relative size `1/r`, which are larger than the tide and turn with time, so they take no energy at their order. They are not here, and neither is the part `(Ω r)²` of the tide that `own_pull` leaves over. Since done: `PairLaw.lean` has the first of them, `PairFall.lean` and `PairMotion.lean` have the spiral with it in the law, and `AnyFall.lean` with any of them.
 **What it is not.** The last part `δ` of the fall, and the merger. Orbits that start as ellipses.
 -/
 

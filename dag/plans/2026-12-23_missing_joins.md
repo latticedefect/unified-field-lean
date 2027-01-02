@@ -22723,7 +22723,7 @@ Tom: "Derive it". `Vendor/Whole/Jan01/PairWaves/{Reaction, Fall, Spiral, OwnTide
 
 **Put in, and by hand.** That slow bodies, seen from the centre, move by the tide of the field they are in (`tide_metric` with `tide_gauge`). That the fifth change in the law is the one by Newton's law at the present state, so that the tide of a circle that shrinks slowly is the tide of the circle it is on. Of the even half of the field only Newton's pull: its next parts are of the relative size `1/r`, larger than the tide, and take no energy at their order.
 
-**Not here.** Those parts of the even half. The part `(Ω r)²` of the tide. The last part `δ` of the fall, and the merger. A start from an ellipse.
+**Since done (join 958):** those parts of the even half, the first with its numbers and any of them for the rate. **Not here.** The part `(Ω r)²` of the tide. The last part `δ` of the fall, and the merger. A start from an ellipse.
 
 **Triviality.** The pull is Burke's and Thorne's, known since 1969 to 1971, and the shrinking is Peters' of 1964. New here is the proof: the tide from the field of the two bodies with a bound for the error, and the circle over the whole time of the fall. The work is `own_tide_near` and `grow`.
 
@@ -22857,6 +22857,20 @@ Tom: "can you connect this to the dervication of alpha". `Vendor/Whole/Jan01/Tow
 
 **Triviality.** Hecke's identity `Σ T_(q^m) X^m = (1 − TX + qX²)⁻¹` with the spectral theorem. It rewrites `δ` exactly. The weight `1/240` is derived in the tree as the chance of one root of `E₈` (`chance_240`), the square as the two spins and the left-out photon as light not being matter's (`sea_det`); `α` is derived. Correction of 2027-01-01: the first version of this entry called those three put in.
 
+## 948. At `11` the arrows at `2` are all the ideals: every right ideal between `2 I` and `I` is `2 I`, `I` or one of them, 2027-01-01
+
+Tom, 1 January: "Prove exhaustiveness". `Vendor/Whole/Jan01/ZerosBalance/Exhaust.lean` (namespace `RH.ZerosBalance.Eleven`), 14 statements in `Axioms.lean`, standard axioms, no `sorry`, built (92 s, 14.8 GB). Tables found with Sage (inline, nothing saved), every entry checked in Lean; the combinatorics of `{0, 1}⁴` by `decide +kernel`.
+
+**Used by name.** Join 942's `bas`, `g`, `src`, `tgt`, `g_mem`, `g_idx`, `g_pos`, `hbas`, `I_ideal`, `coords_of_mem`, `real_span`, `step_relIndex`, `brandt`; `RH.CdBalance.realBasis`, `range_realBasis`, `det_coordMatrix_mulLeft`, `nrd_eq_def`.
+
+**Proved.** `reduce`: every element of `L x` is `S_ε = Σ ε_m v_m`, `ε ∈ {0, 1}⁴`, modulo `2 L x`; `S_xor`: `S_ε + S_δ ≡ S_{ε ⊕ δ}`. `kind`: in each class six nonzero `ε` generate `L x` with `2 L x` (`unit_mem`), three lie on each arrow and generate its ideal (`line_mem`, `in_mem`); `kind_close` (decided). `Je_ideal`, `two_le_Je`, `Je_le_L`; `not_L_le_Je` (index `4`), `Je_ne_two` (`4` against `16`). **`classify`**: every right `O`-ideal `J` with `2 L x ⊆ J ⊆ L x` is `2 L x`, `L x` or `J_e` for an arrow `e` out of `x`. **`arrows_distinct`**. **`exhaustive`**: with `brandt`, the Brandt matrix `[[1, 2], [3, 0]]` counts all the right ideals strictly between `2 I_x` and `I_x`, each once.
+
+**What it teaches.** The supersingular network at `11` at the prime `2` is now complete as lattices: its arrows are exactly the `ℓ`-neighbours, as `O/2O ≅ M₂(𝔽₂)` says, with the right ideals `0`, the whole and the three lines.
+
+**Triviality.** Certificates and a finite decision; the theorem is classical (the right ideals of `M₂(𝔽₂)`). New is that the tree's lattices are exactly these.
+
+**Not here.** Other `ℓ`; the classes as the curves `j = 0`, `1728` (FLT's `classSet_ssPlaces`); that the Brandt matrix here is FLT's `classSetHeckeMatrix`.
+
 ## 949. The saddle of the α equation with its last term the Hecke tower, 2027-01-01
 
 Tom: "did you link to the saddle?", "Join the saddle". `Vendor/Whole/Jan01/TowerStitch/Saddle.lean`, `RH.TowerStitch`, standard axioms, no `sorry`, built.
@@ -22868,6 +22882,25 @@ Tom: "did you link to the saddle?", "Join the saddle". `Vendor/Whole/Jan01/Tower
 **What it teaches.** The network's fifteen modes enter the saddle twice: as hops in the free energy, and in the last term as their Hecke tower at 2.
 
 **Triviality.** `delta_is_tower` put into `cusp_coupling`, `coupling_is_minimum` and `full_deriv`. **`weight_is_root_chance`**: the tower's weight is the chance of one root of `E₈` (`RH.CuspDressing.chance_240`). The square is the two spins of matter's sea and the photon is left out because light is not matter's (`RH.CuspDressing.sea_det`). `α` is derived.
+
+## 950. A field along one side of the closed universe: it turns under gravity and fades under the flow at exactly the square of the rate, it breaks the roundness, and it holds up a universe out of round, 2027-01-01
+
+Tom: "chase it with a magnetic field in it". `Vendor/Whole/Jan01/MatterFlow/{Light, OutOfRound}.lean`, `RH.MatterFlow`, 15 theorems more, standard axioms, no `sorry`, built through the queue. Join 943 had only matter that is the same in all directions.
+
+**Used by name.** `RH.GaugeUniverse.strength`, `raised`, `IsYangMillsOn`, `gaugeStress` with one of the three colours on, which is Maxwell's light (as in `RH.ShrinkingPair.StaticLight`); `mpartial_coframe`, `ricci_bianchiNine`; join 943's `einstein_weights`, `still_deriv_iff`. No field on a closed universe with three different sides was found.
+
+**Proved, no hypothesis.** The potential is `φ(t) σ¹`, along the first side, `X = e^(2b₀)` the square of that side, `π = φ'/X`.
+- **`maxwell_iff`**, **`field_turns`**: Maxwell's equations are `φ' = Xπ`, `π' = −Xφ`, a clock with the rate `X` between the magnetic part `φ` and the electric part `π`. **`strength_kept`**: `φ² + π²` never changes, whatever the universe does.
+- **`einstein_light_iff`**: with a fluid and `Λ` beside it, the field pulls its own side in and pushes the other two out by the same amount `κ X (φ² + π²)/(2e²)`. **`flow_light_iff`**: the flow of space with the same source has that force as its velocity, with the magnetic part alone.
+- **`field_flow_iff`**: the field's own flow `∂A = D F` is `φ' = −X²φ`. So the field turns at the rate `X` under gravity and fades at `X²` under the flow: the square of join 943, here exactly and at every moment.
+- **`field_breaks_round`**: with a field a round universe does not stay round under the flow, so `uneven_with_matter` fails for it.
+- **`rest_with_field_iff`**: the force is zero exactly when the two sides across are equal and `Y − X = κ(φ² + π²)/e²`, the strength of the field. **`standing_light`**, **`out_of_round_rests`**: for every `Y > X` there is a universe that stands still out of round while the field turns in it for ever, a solution of Einstein's and Maxwell's equations.
+
+**What it teaches.** A fluid holds up a round universe; a field holds up one that is shorter along its lines, and by how much is the strength of the field.
+
+**Triviality.** One field on a homogeneous universe is known; `rest_with_field_iff` is algebra once the force is known. The work is Maxwell's and Einstein's equations in the tree's coordinates.
+
+**Not here.** Fields along more than one side. Whether the flow brings the universe back to round in the end: since done, join 959. (This line said that numbers from one round start say no; that run was stopped too early, and the universe does come back.) Whether the standing universe with light is stable.
 
 ## 951. Matter falls freely because Einstein's equation holds; a star is lighter than its parts; light is free exactly if empty space is neutral: from his open branches, 2027-01-01
 
@@ -22911,6 +22944,20 @@ Tom, 2027-01-01: "Prove it", of the walk of join 945, which was given by its dis
 
 **Not here.** A proof of Ramanujan's bound for the waves. The lattices one prime step apart as a graph of Mathlib, with its distance equal to the exponent of the primitive cover; the theorems on `T_p` and on trees meet in the walk of the distance. A clock: the time dilation is the formula.
 
+## 953. The two classes at `11` are the curves `j = 1728` and `j = 0`, 2027-01-01
+
+Tom, 1 January: "Join the curves". `Vendor/Whole/Jan01/ZerosBalance/Curves.lean`, `RH.ZerosBalance.Curves`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built (45 s, 12.9 GB). The pattern of `RH.JL167` (the bridge at `167`).
+
+**Used by name.** FLT's `ModularPolynomialData.phi_eq_phiTwo`, `phiTwo`, `ssJSet_eq_ssJSetHasse`, `ofNat1728_mem_ssJSetHasse_iff`, `mem_ssJSet_of_mem_roots_fibrePoly`, `card_eq_of_ssJSet`, `ssJSet_finite`, `nonempty_modularPolynomialData`; `RH.PastExtremal.EntryMult.entry_eq_rootMult`, `HeckeMatrix.exists_ssPlace`, `jv_mem`, `TraceBound.ss_evalAt_injOn`; `RH.JL167.rootMult_prod_pow`; join 948's lattice arrows (`brandt`, `exhaustive`).
+
+**Proved.** `fibre_phiTwo`; **`fibre_sj`**: for every modular polynomial of level `2`, in characteristic `11`, `Φ₂(1728, Y) = (Y − 1728) Y²` and `Φ₂(0, Y) = (Y − 1728)³` (certificates in `11`). **`sj_mem`**: `1728` (as `11 ≡ 3 mod 4`) and `0` (a root of `Φ₂(1728, Y)`) are supersingular. **`placeEquiv`**: they are all the supersingular places (FLT's count `11/12 + 1 + 1 = 2`). **`hecke_entry`**: FLT's supersingular Hecke matrix at `(11, 2)` is `[[1, 2], [3, 0]]`, transposed, on `(1728, 0)`. **`classes_are_curves`**: the lattice arrows from class `x` to class `y` are as many as FLT's supersingular entry at `(j_y, j_x)`, with `O ↦ 1728`, `I ↦ 0`; **`matching_unique`**: no other matching does this.
+
+**What it teaches.** The supersingular network at `11` is now one object from the lattices to the curves: the two ideal classes and their six arrows at `2` are the two supersingular curves and their `2`-isogenies, the class with a loop (`O`, units `±1, ±i`) the curve `j = 1728` with a `2`-isogeny to itself.
+
+**Triviality.** The supersingularity of `0` is carried from `1728` along `Φ₂`; the matching is by the Hecke structure at `2`, forced because the matrix has one loop.
+
+**Not here.** `End(E_{1728}) ≅ O` through the lattices (Deuring is in the tree on FLT's adelic class set, `classSet_ssPlaces`, with no map to these lattices); other `ℓ`; the Hecke entries at `ℓ = 3, 5, …`.
+
 ## 954. Hohenberg–Kohn for the shtuka's whole family: the Kohn–Sham density fixes the Satake roots, with ShortCounts, 2027-01-01
 
 Tom: "stich to to next one". `Vendor/Whole/Jan01/DensityShtuka/Family.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
@@ -22945,30 +22992,64 @@ Tom: "Do these steps in order, then stop: 2 … 6" (`dag/plans/2027-01-01_bubble
 their values need a Taylor bound for `(log u)ᵏ` at `u = 1` and the integration by parts
 `V(k, i) = −(k/(i − 1)) Σ_{j<i} V(k − 1, j) + ∫ P_{k,i}` (checked on `k = 1`). The closed forms themselves are found (the plan).
 
-## 950. A field along one side of the closed universe: it turns under gravity and fades under the flow at exactly the square of the rate, it breaks the roundness, and it holds up a universe out of round, 2027-01-01
+## 956. The product of the primes' speeds is even less odd: seven tenths of the whole numbers, at the weight `1/n²`, have an even number of prime factors, 2027-01-01
 
-Tom: "chase it with a magnetic field in it". `Vendor/Whole/Jan01/MatterFlow/{Light, OutOfRound}.lean`, `RH.MatterFlow`, 15 theorems more, standard axioms, no `sorry`, built through the queue. Join 943 had only matter that is the same in all directions.
+Tom, 2027-01-01: "okay keep going where else is this".
 
-**Used by name.** `RH.GaugeUniverse.strength`, `raised`, `IsYangMillsOn`, `gaugeStress` with one of the three colours on, which is Maxwell's light (as in `RH.ShrinkingPair.StaticLight`); `mpartial_coframe`, `ricci_bianchiNine`; join 943's `einstein_weights`, `still_deriv_iff`. No field on a closed universe with three different sides was found.
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Parity.lean`, `RH.PrimeSpeeds.Parity`, 9 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
 
-**Proved, no hypothesis.** The potential is `φ(t) σ¹`, along the first side, `X = e^(2b₀)` the square of that side, `π = φ'/X`.
-- **`maxwell_iff`**, **`field_turns`**: Maxwell's equations are `φ' = Xπ`, `π' = −Xφ`, a clock with the rate `X` between the magnetic part `φ` and the electric part `π`. **`strength_kept`**: `φ² + π²` never changes, whatever the universe does.
-- **`einstein_light_iff`**: with a fluid and `Λ` beside it, the field pulls its own side in and pushes the other two out by the same amount `κ X (φ² + π²)/(2e²)`. **`flow_light_iff`**: the flow of space with the same source has that force as its velocity, with the magnetic part alone.
-- **`field_flow_iff`**: the field's own flow `∂A = D F` is `φ' = −X²φ`. So the field turns at the rate `X` under gravity and fades at `X²` under the flow: the square of join 943, here exactly and at every moment.
-- **`field_breaks_round`**: with a field a round universe does not stay round under the flow, so `uneven_with_matter` fails for it.
-- **`rest_with_field_iff`**: the force is zero exactly when the two sides across are equal and `Y − X = κ(φ² + π²)/e²`, the strength of the field. **`standing_light`**, **`out_of_round_rests`**: for every `Y > X` there is a universe that stands still out of round while the field turns in it for ever, a solution of Einstein's and Maxwell's equations.
+**Used by name.** `RH.PrimeSpeeds.prime_speeds`; `RH.DensityFabric.hasProd_tanh`, `totalDefect_eq_doubling`, `primonZ`; `YangMills.SurfaceGravity.velocity`; Mathlib's `ArithmeticFunction.cardFactors`, `EulerProduct.eulerProduct_completely_multiplicative_hasProd`, `tendsto_sub_mul_tsum_nat_rpow`.
 
-**What it teaches.** A fluid holds up a round universe; a field holds up one that is shorter along its lines, and by how much is the strength of the field.
+**Proved.**
+- **`one_prime`**: under the weight `n^(−s)` the chance that `p` divides an even number of times less the chance of an odd number is the speed of `p^s`.
+- **`speeds_are_parity`**: for every `s > 1`, `∏_p spd (p^s)` is the share of the numbers with an even number of prime factors less the share with an odd number. **`two_fifths`**, **`seven_tenths`**: at `s = 2`, `7/10 − 3/10 = 2/5`.
+- **`parity_eq`**: it is `ζ(2s)/ζ(s)²`. **`balance`**: it goes to zero as `s → 1`.
+- `two_states`: the excess of the lower of two states with the gap `log x` at the temperature 1 is `spd x`. **`mirror`**: a border between the media `a` and `b` sends back `velocity a b`.
 
-**Triviality.** One field on a homogeneous universe is known; `rest_with_field_iff` is algebra once the force is known. The work is Maxwell's and Einstein's equations in the tree's coordinates.
+**What it teaches.** The `2/5` of join 931 is a count: each prime pushes a number towards an even number of factors by its speed, and the pushes are independent.
 
-**Not here.** Fields along more than one side. Whether the flow brings the universe back to round in the end: since done, join 959. (This line said that numbers from one round start say no; that run was stopped too early, and the universe does come back.) Whether the standing universe with light is stable.
+**Triviality.** Liouville's function has the series `ζ(2s)/ζ(s)`; `mirror` is Fresnel's formula, `two_states` Gibbs's law. All classical. New in the tree: the count, and that it is the product of the speeds.
+
+**Not here.** The share up to `N` without a weight, whose balance is the prime number theorem and whose rate is the Riemann hypothesis. The same sign at `n` and `n + 2` together (`TwinParityZ`, join 838). A join of the mirror to the primes but the formula.
 
 ## 957. Erdős 145, 208 (i), 367 (i), 935 (i) and (iii), in Formal Conjectures' words, 2027-01-01
 
 Tom, 1 January: "keep mining, do 367 935 145 208". `Vendor/Whole/Jan01/AbcErdos/{SquarefreeGaps, PowerfulParts}.lean`, `RH.AbcErdos`.
 
 **Cited.** `SquarefreeGapMoments`: part 1 of Alpöge's `ExplicitAbcConsequences.Statement` (project 05, `explicitAbcConsequences`; definitions word for word, source not in the tree): the moments of the gaps between squarefree numbers converge, with an explicit rate. `AbcImpliesErdos367`, `AbcImpliesErdos935i`, `AbcImpliesErdos935iii`: Formal Conjectures' `variants.parts_i_of_abc`, `parts_iii_of_abc` (Lean proofs registered at Palomar, not in the tree). **Proved.** **`erdos_145`** (for every `α ≥ 0`, `(1/x) Σ_{s_n ≤ x} (s_{n+1} − s_n)^α` converges; Formal Conjectures marks it open, known for `α < 11/3`) and `erdos_208_parts_i` (`s_{n+1} − s_n ≪ s_n^ε`), by Sutherland's bridge `SquarefreeGapsBridge.lean`, retyped and compiled on our pin; `erdos_367_parts_i`, `erdos_935_parts_i`, `erdos_935_parts_iii`, the abc hypothesis discharged by the tree's `RH.AbcFormalConjectures.fc_abc` (OpenAI's abc). **Triviality.** The 367/935 steps are one line each; their content is the cited implication (de Weger and van de Woestijne). 145's content is project 05's statement.
+
+## 958. The corrections to Newton's pull: every orbit round a hole drifts by a whole turn over Gauss's mean, two bodies drift by the same whatever their masses, and no correction that keeps an energy changes the rate at which they spiral together, 2027-01-01
+
+Tom: "Chase them", and "we have this". `Vendor/Whole/Jan01/PairWaves/{Drift, Laps, AnyLap, PairLap, AnySpiral, AnyFall, PairFall, PairLaw, PairMotion}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue. Join 940 had only Newton's pull and the tide in the law and named these corrections as missing.
+
+**What was there.** The exact motion of a body round a hole (`GravityLaw/KerrGeodesic`: `EqMotion`, `energy_equation`, `isco`). Gauss's theorem on the mean (`RH.GaussMean.gauss_circle`, join on the aeons). The drift as a number, in `docs/DERIVATION_CHAIN_CLEAN.md`. Two holes at rest, exactly (`TwoHoles`, join 920). Not there, searched by the mathematics: a theorem on the closest point, a law for two bodies beyond Newton's, its effect on the spiral.
+
+**Used by name.** `EqMotion.energy_equation`, `angMomZ_const`, `isGeodesicAt_iff_momentum`, `force_zero`, `quad_zero`, `gauss_circle`, `mean_pos`, `dragA`, `dragB`, `swingG`, `stays`, `from_zero`, `size_near`, `tide_drag`, `law_units`, `lifetime`, `LimitEnds.longest`.
+
+**One body round a hole, exactly.**
+- **`every_orbit`**: a geodesic of unit mass on the equator that turns at two different distances is at every time at `p/(1 + e cos χ)`, where the swing `χ` belongs to the angle by `dφ = dχ/√(1 − 6μ − 2μe cos χ)`, `μ = M/p`. Nothing more is asked: that it stays outside the unstable circle is proved (`outer`).
+- **`lap_mean`**, **`every_lap`**: it is back at its closest exactly after whole laps, and a lap is `2π/agm(√(1 − (6 + 2e)μ), √(1 − (6 − 2e)μ))`. **`exists_orbit`**: each of these orbits is there, for all time.
+- **`lap_lower`**, **`lap_upper`**: `2π + 6πμ ≤ lap ≤ 2π + 6πμ + 64πμ²`, the second for `16μ ≤ 1`. `mercury`: with the measured numbers, `42.98″` in a hundred years to within `0.01″`.
+
+**Two bodies.**
+- **`hole_first`**, `hole_round`: the action of a body round the hole to the first order beyond Newton, in the places in which the hole is round.
+- **`forced`**: the first correction to the action of two bodies, in the form `firstL` with five free numbers. A light body does what a body round the hole does and the centre of the energy goes straight, exactly when they are `3/2, −7/2, −1/2, 0, 1/2`.
+- **`pairE_rest`**, `line_drives`, `bodies_line`, `line_bodies`: with no momentum left over the two are one body of the reduced mass whose law knows the masses only through `ν`, and every motion of that line is one of two bodies.
+- **`any_lap`**: for any smooth correction `η U` to Newton's energy, the next closest point is at `2π + η · onward U` up to `C η²`. **`pair_onward`**, **`bodies_drift`**: for two bodies that is `6πη/ℓ²`, whatever `ν` is.
+
+**The spiral.**
+- **`slow_nearU`**: with any smooth correction that keeps an energy, of the strength `η`, in the tide of the strength `ε`: the orbit is a circle and `L⁸` falls evenly, up to `C(η + ε)`, over the whole fall but its last part. The two strengths are free of each other. **`growU`**: the energy above the circle changes by `ε` times terms with two small factors each.
+- **`two_bodies_spiral`**: for the two bodies, with the first correction in the law: from every distance `r₀ ≥ R` such motions exist, and every one keeps within a fixed length `C` of `r₀(1 − t/S)^(1/4)`.
+
+**What it teaches.** The correction is larger than the tide by the factor `r^(3/2)`, and it does not change the rate: it turns the orbit and takes nothing from it. The drift of Mercury and the edge of the stable orbits are one formula: at `p = 6M`, `e = 0` both numbers in the mean are nought and the lap has no end.
+
+**Put in, and by hand.** The form of the correction for two bodies, `firstL`. The measured numbers in `mercury`. The tide in the corrected law is that of join 940, with the momentum per reduced mass for the velocity. The numerical checks that came first (the integral against the orbit, the drift for `ν = 0, 0.1, 0.25`, the spiral) are in no proof.
+
+**The six.** In this derivation the `6` in `6πM/p` is twice three: the three inverse distances at which the orbit could turn enter evenly, `1 − 2M(u₁ + u₂ + u)`. In the derivation chain it is `K₂ = 6`, the neighbours. Nothing here joins the two.
+
+**Not here.** That Einstein's equations give two bodies an action of the form `firstL`. The second correction and its numbers. The last part `δ` of the fall, and the merger. A value for `C`.
+
+**Triviality.** All the values are known: Einstein 1915, Darwin 1959 for the swing, Robertson 1938 for two bodies, Peters 1964 for the spiral. New here are the proofs: the lap as Gauss's mean for every geodesic that turns twice, the two-body law from two conditions on a stated form, and one bound for the whole fall under any correction that keeps an energy. The work is `outer`, `second_order` and `growU`.
 
 ## 959. Does the flow bring a universe with a field back to round? Three endings, and one number at the start decides, 2027-01-01
 
@@ -22989,26 +23070,6 @@ Tom: "chase whether the flow brings it back to round". `Vendor/Whole/Jan01/Matte
 **Triviality.** The system is solved exactly by the two laws; each ending is then a limit of known functions.
 
 **Not here.** The endings for two different sides across the field; a fluid beside it, with which `X − qφ²` is not kept.
-
-## 956. The product of the primes' speeds is even less odd: seven tenths of the whole numbers, at the weight `1/n²`, have an even number of prime factors, 2027-01-01
-
-Tom, 2027-01-01: "okay keep going where else is this".
-
-**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/Parity.lean`, `RH.PrimeSpeeds.Parity`, 9 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
-
-**Used by name.** `RH.PrimeSpeeds.prime_speeds`; `RH.DensityFabric.hasProd_tanh`, `totalDefect_eq_doubling`, `primonZ`; `YangMills.SurfaceGravity.velocity`; Mathlib's `ArithmeticFunction.cardFactors`, `EulerProduct.eulerProduct_completely_multiplicative_hasProd`, `tendsto_sub_mul_tsum_nat_rpow`.
-
-**Proved.**
-- **`one_prime`**: under the weight `n^(−s)` the chance that `p` divides an even number of times less the chance of an odd number is the speed of `p^s`.
-- **`speeds_are_parity`**: for every `s > 1`, `∏_p spd (p^s)` is the share of the numbers with an even number of prime factors less the share with an odd number. **`two_fifths`**, **`seven_tenths`**: at `s = 2`, `7/10 − 3/10 = 2/5`.
-- **`parity_eq`**: it is `ζ(2s)/ζ(s)²`. **`balance`**: it goes to zero as `s → 1`.
-- `two_states`: the excess of the lower of two states with the gap `log x` at the temperature 1 is `spd x`. **`mirror`**: a border between the media `a` and `b` sends back `velocity a b`.
-
-**What it teaches.** The `2/5` of join 931 is a count: each prime pushes a number towards an even number of factors by its speed, and the pushes are independent.
-
-**Triviality.** Liouville's function has the series `ζ(2s)/ζ(s)`; `mirror` is Fresnel's formula, `two_states` Gibbs's law. All classical. New in the tree: the count, and that it is the product of the speeds.
-
-**Not here.** The share up to `N` without a weight, whose balance is the prime number theorem and whose rate is the Riemann hypothesis. The same sign at `n` and `n + 2` together (`TwinParityZ`, join 838). A join of the mirror to the primes but the formula.
 
 ## 960. The speed of a prime at the hole, the Wick angle, the duality of the cells, the universes, and the supersingular networks at every level, 2027-01-01
 
@@ -23111,6 +23172,26 @@ Tom: "we need to look up the derivation of alpha and tighten it up everywhere". 
 
 **Triviality.** Four named theorems end to end. It adds no evidence for the value: the form of `δ` was found by a search with the needed size known (`CuspDressing.lean`).
 
+## 966. The crystal has no diode: no axis puts six neighbours ahead and one behind; the split six to one is forced only on a network of seven neighbours with no closed loop, 2027-01-01
+
+Tom, 2027-01-01: "The crystal's 6-to-1 split", of the derivation chain's §9.1.4 (seven boundary holes, six downstream and one upstream, "discovered via simulation") and §D.5.3A (net flow `5/7`).
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/{Diode, DiodeTree}.lean`, `RH.PrimeSpeeds.Diode`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `Thermo47.cuboct`; `RH.PrimeSpeeds.Network.tree_speed`, `nearer_unique`, `nearer_exists`; `RH.PrimeSpeeds.Crystal.crystal_flow`.
+
+**Proved.**
+- **`no_diode`**: for every axis, as many of the crystal's twelve neighbours lie ahead as behind (`s` and `−s`). **`no_six_one`**: no axis splits them six to one.
+- **`time_axis`**, **`across_hexagon`**: along `[111]` three ahead, six across in a hexagon, three behind: the chain's hexagonal ring of six is across time. `cube_axis`: four, four, four.
+- **`first_shell`**: from a start each first neighbour has one way back, four across, seven out. **`second_shell`**: at distance two the ways back are one, two or four by place.
+- **`six_one_on_a_tree`**: on a network with seven neighbours everywhere and no closed loop the walk goes out at `5/7`.
+
+**What it teaches.** Six to one is the geometry of no loops, not of the crystal: the seventh neighbour is the way back. The crystal is the same from `s` and from `−s`, so a diode needs something that tells them apart. In the chain that is the spin along `[111]`, put in with the simulation.
+
+**Triviality.** `no_diode` is the symmetry `s ↦ −s`; the counts are finite checks.
+
+**Not here.** The prism cell and its seven holes, which are not in the tree. A reason for a spin.
+
 ## 967. Prime pairs on the shtuka of `ℤ`: a pair at gap `h` is a Frey shtuka with exactly two simple legs off `h`; the twin parity counts the legs mod 2, 2027-01-01
 
 Tom, 2027-01-01: "connec to the stuka of z". `Vendor/Whole/Jan01/AlmostEveryGap/FreyLegs.lean`, `RH.AlmostEveryGap.FreyLegs`, standard axioms, built, in `Vendor.lean`.
@@ -23134,25 +23215,19 @@ What it says: on the shtuka of `ℤ` the pair count at `h` counts Frey shtukas w
 the count is the Hardy–Littlewood count. Over `𝔽_q[t]` the count at one gap comes from Frobenius acting on a cover of the space of `f` (the legs move in a
 family); the tree's shtuka of `ℤ` has a modification for each finite set of legs and no space the legs move in. The bound is join 928's, used by name.
 
-## 966. The crystal has no diode: no axis puts six neighbours ahead and one behind; the split six to one is forced only on a network of seven neighbours with no closed loop, 2027-01-01
+## 968. The network at `11` at the prime `3`: eight ideal arrows, all of them, and they are the `3`-isogenies between `j = 1728` and `j = 0`, 2027-01-01
 
-Tom, 2027-01-01: "The crystal's 6-to-1 split", of the derivation chain's §9.1.4 (seven boundary holes, six downstream and one upstream, "discovered via simulation") and §D.5.3A (net flow `5/7`).
+Tom, 1 January: "Do ℓ = 3". `Vendor/Whole/Jan01/ZerosBalance/Three.lean` (namespace `RH.ZerosBalance.Eleven`) and `ThreeCurves.lean` (`RH.ZerosBalance.Curves`), 16 statements in `Axioms.lean`, standard axioms, no `sorry`, built (466 s and 18 s, 19.5 GB). Tables found with Sage, inline, every entry checked in Lean; the combinatorics of `{0, 1, 2}⁴` by `decide +kernel`, with a witness table for the closure.
 
-**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/{Diode, DiodeTree}.lean`, `RH.PrimeSpeeds.Diode`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+**Used by name.** Join 953's `placeEquiv`, `sj`, `h11`; the joins before it at `2` (`stepMod`, `stepMod_finish`, `mem_of_certN`, `coords_of_mem`, `real_le`, `bas_ideal`, `mul_mem_span`, `L`, `IsRightIdeal`); FLT's `ModularPolynomialData.phi_eq_phiThree`, `phiThree`; `entry_eq_rootMult`; `RH.JL167.rootMult_prod_pow`.
 
-**Used by name.** `Thermo47.cuboct`; `RH.PrimeSpeeds.Network.tree_speed`, `nearer_unique`, `nearer_exists`; `RH.PrimeSpeeds.Crystal.crystal_flow`.
+**Proved.** Eight arrows `J_e = γ_e I_y ⊆ I_x` of index `9` (`g3_mem`, `g3_idx`): at `O` two loops and two to `I`, at `I` three to `O` and a loop; **`brandt3`**: `[[2, 2], [3, 1]]`. `net3`, **`three_no_potential`**: Kirchhoff with `∞`, every finite change `−log 9`, no finite potential. `reduce3`, `S_add3`; in each class `48` residues generate `L x` with `3 L x`, `8` lie on each arrow (`kind3`, `unit_mem3`, `line_mem3`, `in_mem3`, `kind3_close`). **`classify3`**, **`arrows_distinct3`**, **`exhaustive3`**: the right ideals between `3 L x` and `L x` are `3 L x`, `L x` and the four arrows, all different. **`fibre3_sj`**: `Φ₃(1728, Y) = (Y − 1728)² Y²`, `Φ₃(0, Y) = (Y − 1728)³ Y` in characteristic `11`; **`hecke_entry3`**; **`classes_are_curves3`**: the lattice arrows at `3` are FLT's `3`-isogenies, with the matching `O ↦ 1728`, `I ↦ 0` found at `2`.
 
-**Proved.**
-- **`no_diode`**: for every axis, as many of the crystal's twelve neighbours lie ahead as behind (`s` and `−s`). **`no_six_one`**: no axis splits them six to one.
-- **`time_axis`**, **`across_hexagon`**: along `[111]` three ahead, six across in a hexagon, three behind: the chain's hexagonal ring of six is across time. `cube_axis`: four, four, four.
-- **`first_shell`**: from a start each first neighbour has one way back, four across, seven out. **`second_shell`**: at distance two the ways back are one, two or four by place.
-- **`six_one_on_a_tree`**: on a network with seven neighbours everywhere and no closed loop the walk goes out at `5/7`.
+**What it teaches.** The matching of classes and curves is not a fit to one prime: fixed at `2`, it carries the Hecke structure at `3` too. Detailed balance `¼ · 2 = ⅙ · 3` is the unit groups `4` (`±1, ±i`) and `6` of the two classes.
 
-**What it teaches.** Six to one is the geometry of no loops, not of the crystal: the seventh neighbour is the way back. The crystal is the same from `s` and from `−s`, so a diode needs something that tells them apart. In the chain that is the spin along `[111]`, put in with the simulation.
+**Triviality.** Certificates and finite decisions; `O/3O ≅ M₂(𝔽₃)`. New is that the tree's lattices are exactly these at `3`.
 
-**Triviality.** `no_diode` is the symmetry `s ↦ −s`; the counts are finite checks.
-
-**Not here.** The prism cell and its seven holes, which are not in the tree. A reason for a spin.
+**Not here.** `ℓ = 5, 7, …`; `End(E_{1728}) ≅ O` through the lattices.
 
 ## 969. A spin is a hand and does not tell ahead from behind: the split six to one is a push along the time axis with the Doppler factor six, not a spin, 2027-01-01
 
@@ -23173,3 +23248,58 @@ Tom, 2027-01-01: "Derive the spin", of the derivation chain's §9.1.4: "The grav
 **Triviality.** Bilinearity of the cross product; the pairing `s ↔ −s`; `sin(π − θ) = sin θ`. The content is which kind of vector the chain's split needs.
 
 **Not here.** A source for the push along `[111]`, or for the factor six.
+
+## 970. The colour morph on the shtuka: the crystal's steps are the Ihara circles of `T₃` and `T₂`, and the `SU(2)` end bounds the spectrum α is read from, 2027-01-01
+
+Tom: "connect to the shutrka and the derivation of alpha".
+
+**What was there.** `RH.CrystalMorph` (join 932): a link of strength `s` steps by `stepOf s`, the root of `f + 1/f = 8/s`, `tan` of half
+the Wick turn of the rung `q = (4 + s)/(4 − s)`; the slow links of `SU(3)` are `s = 2`, `q = 3`, the `SU(2)` end `s = 4/3`, `q = 2`. On the
+shtuka the Frobenius at `ℓ` is the Brandt step `T_ℓ` of the supersingular network: the greatest lower bound of its gaps over the tower is
+`(√ℓ − 1)²` (`RH.ThesisCh9.gap_floor_isGLB`, Serre's law); at 167 the kernel certificates give Ramanujan for `B₂(167)` and `B₃(167)`
+(`RH.GapSurvival.ramanujan_two`, `ramanujan_three_sq`) and the Ihara circle `|u|² = 1/2` (`brandt167_ihara_rh`). `RH.BoostRotation` reads
+`T_q` as a boost of rapidity `½ log q`; join 960 names the speed `spd q = (q − 1)/(q + 1)`. `RH.AlphaNetwork.alpha_from_network` reads
+`α⁻¹` from `B₂(167)`, and `RH.OneLagrangian.alpha_chain` (join 965) sums light's walk on it over its spectrum `spec167`.
+
+**Proved** (`Vendor/Whole/Jan01/CrystalMorph/Shtuka.lean`, `RH.CrystalMorph`, 21 theorems, standard axioms, no `sorry`, built).
+- **`recursion_iff_velocity`**, `strength_is_velocity`, `step_is_half_rapidity`, `step_doubles_to_boost`, **`step_is_speed`**: `f + 1/f = 8/s`
+  is Einstein's addition `f ⊕ f = s/4`; `s/4 = tanh η_q = spd q` and the step is `tanh(η_q/2) = spd √q`. Two crystal steps added
+  relativistically are the boost of `T_q` (`spd_mul` at `√q · √q = q`).
+- **`recursion_iff_circle`**, **`step_eq_cayley`**: under the Cayley map `c(x) = (1 − x)/(1 + x)` the recursion is `c(f)² = 1/q`, the Ihara
+  circle of `T_q`; the step is `c(1/√q)`, the image of the Ihara zero at the band edge.
+- **`step_floor`**, **`step_window`**: `stepOf s · (q − 1) = (√q − 1)²`, the Ramanujan floor of `T_q`, and `stepOf s · s/4 = 1 − sech η_q`
+  (`RH.GapSurvival.gap_floor_eq`). `RH.CrystalStep.slow_factor` and `RH.WalkAngle.gap_three` (read back on 2026-10-29 as "a q = 3
+  coincidence") are its case `s = 2`, where `q − 1 = 2`; `RH.WalkAngle.magic_angle` is its case `s = 4/3`, where `q − 1 = 1`.
+- **`tower_floor_is_step`**: at every prime `ℓ`, with `s_ℓ = 4 spd ℓ`, the greatest lower bound of the `ℓ`-gaps of the supersingular tower
+  is `(ℓ − 1) · stepOf s_ℓ`. **`slow_links_are_T3_floor`**: twice the step of the crystal's slow links is the `T₃` floor.
+  **`su2_end_is_T2_floor`**: the `SU(2)` end's step `3 − 2√2` is the `T₂` floor.
+- **`ihara_norm`**: for `λ² ≤ 4q` every root of `q u² − λu + 1` has `‖u‖ = 1/√q`. **`alpha_network_crystal`**, **`alpha_spectrum_crystal`**:
+  every cusp eigenvalue of `B₂(167)`, in particular every `spec167 i ≠ 3`, lies at least `stepOf (4/3)` below the photon's `3`, and the
+  zeros of its Ihara factor `2u² − λu + 1` have `c(‖u‖) = stepOf (4/3)`. **`colour_network_crystal`**: the same on `B₃(167)` with the
+  slow step `stepOf 2`. **`morph_ends_on_shtuka`**: the whole.
+
+**What it teaches.** The crystal's recursion and the shtuka's floor are one function of the rung. Under Cayley the crystal's transfer
+equation is the Ihara circle; read as a boost, the crystal's step is half the Brandt step's rapidity. The colour morph runs from the Ihara
+circle of `T₃` (the slow links of `SU(3)`) to that of `T₂` (the `SU(2)` end), and `T₂` at 167 is the network α is read from. The factor
+`2` in `2 − √3 = (√3 − 1)²/2` is `q − 1`, so October's coincidence is the case `q = 3` of an identity at every rung.
+
+**What does not join.** The identities are algebra in `q`; the Wick ladder is a translation, not a construction. They do not make the
+Wilson step a Brandt step (`RH.FixedNetwork.no_fixed_network_su3`). The crystal meets the α network only at the edge of its band, where
+the gap floor sits; α's value is read at `β ≈ 137`, far above the band's `2√2`, with `δ` at `z = 1/240`, far inside the Ihara circle
+`|z| = 1/√2`. `alpha_from_network` gets the number from `B₂(167)` with no hypothesis, and the digits are the unique solution of the
+network's corner system; the two readings left, which invariant sits at which corner and that the number is the measured `α⁻¹`, are not
+touched here. The fast links (`s = 1`, `q = 5/3`) and the held colour (`s = 4(√3 − 1)`, `q = 3 + 2√3`) sit at no Hecke degree. Nothing
+places the Weinberg angle.
+
+**Triviality.** The identities are algebra. What they join carries the content: Serre's law for the tower (`gap_floor_isGLB`), the kernel
+certificates at 167, and the crystal's steps from the Gaussian chain (`RH.CrystalStep`, `rr_eq`).
+
+## 971. `π = −2 + √−163` is the Frobenius at 167, by Deuring, 2027-01-01
+
+Tom, 1 January: "prove π is the Frobenius at 167 by Deuring". `Vendor/Whole/Jan01/Frobenius163/Frob167Deuring.lean`, `RH.Frobenius163`, standard axioms, built (46 s, 14 GB: the DeuringQ cone).
+
+**Used.** `RH.DeuringQ.frobShiftF_charPoly` (FLT's `frobCharEqOnPoints`: Frobenius satisfies `σ² − aσ + q = 0` on points) and `RH.DeuringQ.exists_liftAtF` (FLT's Deuring lifting `DeuringLocal.main_at`), with the FLT `traceOfFrobenius`.
+
+**Proved.** `model167`: the curve at 167 as `y² = x³ + 87x + 54` over `𝔽₁₆₇` (join 923's `short_iff`); `trace_model`: its trace of Frobenius is `−4` (171 affine points, by the kernel). `frobenius_equation`: the Frobenius `φ : (x, y) ↦ (x¹⁶⁷, y¹⁶⁷)` on the points over `𝔽̄₁₆₇` satisfies `φ² + 4φ + 167 = 0`. `sqrt_neg_163`: `ρ = φ + 2` has `ρ² = −163`. `frobenius_is_pi`: `φ = ρ − 2`, the image of `π = ⟨−2, 1⟩ ∈ ℤ[√−163]`. `frobenius_lifts`: by Deuring, the reduced curve with `φ + n` lifts to characteristic zero (a curve with good reduction over the place over 167 and an endomorphism reducing to `φ + n`).
+
+**Not here.** That the lift is the curve 26569.a1 of join 923 (the lift has complex multiplication by an order containing the lift of `φ`; the tree does not identify it with the given model). The other direction, the given curve's complex multiplication reducing to `φ`, as `RH.PlaneSeven.reduction_is_frobenius` does at `D = −7`: at `−163` Vélu's formula has degree 167.

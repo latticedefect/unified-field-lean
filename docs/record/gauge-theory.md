@@ -1025,3 +1025,16 @@ first order: on the flux its overlap reaches `1 + √3`, on the vacua of the oth
 (`su2_colours`): `σ_x` and `σ_z` are `GaussChain`'s chain at strength `4/3`, the rung `q = 2`, step `3 − 2√2` (`modes_x`, `modes_z`,
 `su2_step_rung`), and `σ_y` is flat (`flat_y`), because the flux on the four clock–shift faces has Pfaffian `0` mod 2. The path between
 the two ends is numerics (`dag/plans/2027-01-01_crystal_colour_morph.md`): it crosses the Weinberg angle without singling it out.
+
+**The colour morph on the shtuka** (`Vendor/Whole/Jan01/CrystalMorph/Shtuka.lean`, 2027-01-01, join 970). The crystal's
+transfer equation `f + 1/f = 8/s` is, through the Cayley map `c(x) = (1 − x)/(1 + x)`, the Ihara circle `c(f)² = 1/q` of the Brandt
+step `T_q` at the rung `q = (4 + s)/(4 − s)` (`RH.CrystalMorph.recursion_iff_circle`, `step_eq_cayley`), and as a boost it is
+Einstein's addition of two half-steps: `s/4 = spd q`, the step is `spd √q` (`step_is_speed`, `step_is_half_rapidity`). The step times
+`q − 1` is the Ramanujan floor `(√q − 1)²` (`step_floor`), so at every prime the greatest lower bound of the gaps of the supersingular
+tower is a crystal step (`tower_floor_is_step`): twice the slow step of the `SU(3)` crystal at `ℓ = 3`, the step of the `SU(2)` end at
+`ℓ = 2` (`slow_links_are_T3_floor`, `su2_end_is_T2_floor`). At 167 every cusp eigenvalue of `B₂(167)`, the network α is read from,
+lies at least the `SU(2)` end's step below the photon, and the zeros of its Ihara factor are the Cayley preimage of that step
+(`alpha_network_crystal`, `alpha_spectrum_crystal`); on `B₃(167)` the same with the slow step (`colour_network_crystal`). So the colour
+morph runs from the Ihara circle of `T₃` to that of `T₂` (`morph_ends_on_shtuka`). It is one function of the rung on both sides, the
+Wick ladder read as a translation: it does not make the Wilson step a Brandt step (`RH.FixedNetwork.no_fixed_network_su3`), and it
+meets α's network only at the edge of its band, far from where α's value is read.
