@@ -24906,3 +24906,11 @@ The overnight run, second round; it joins `KerrLandmarks` (1040) and `HorizonLat
 **`clock_is_speed`**: where `r² − 2Mr + a² = 0`, the metric's entry `g_tt` is the square of the speed with which the horizon turns, all read from the same metric. **`touch_iff`**: so the surface where nothing can stand still touches the horizon exactly at the poles, where the horizon does not move. **`fastest_clock`**: on the fastest hole the entry is at most 1, and 1 only on the equator, where at `r = M` a circle of light and a marginal orbit lie too (`equator_meeting`). `root_clock`, `roots_at_touch`: at the latitudes of the roots of `E₈`, 32 are at the touch and 6 on the equator; that roots lie on a horizon is a picture.
 
 **What it teaches.** The speed of the horizon and the depth of the region where nothing stands still are one fact. Near it: `RH.QueensKerr.statF`, `ergo_touch`, `matter_ergosurfaces_meet_iff`, none with a speed.
+
+## 1092. The body at the centre, the sign and the mirror, 2027-01-02
+
+The overnight run, second round; it joins `ZeroField` (1024) and `ZeroMirror` (1039). `Vendor/Whole/Jan02/NightSpace/CentreBody.lean`, `RH.NightSpace.CentreBody`, standard axioms, built.
+
+For every `Λ` with `Λ(2c − s) = w Λ(s)`, its zeros taken as bodies: **`pull_odd`**: the pulls on the two sides of the centre are opposite; **`centre_body`**: at the centre there is one body whose mass is the order of the zero; **`sign_is_parity`**: `w = (−1)^m`; `minus_has_body`; **`mirror_iff_sign`**: the zeros have an antilinear mirror that keeps the flow, with `J² = −1`, exactly when `w = 1`; `centre_rest`: with no body there, a body at rest at the centre stays.
+
+**What it teaches.** The sign of the equation, the mass at the centre and the kind of the mirror are three readings of one parity. `RH.DensityFunctional.sign_eq_neg_one_pow_order` is the case of the centre 1. Nothing is said of what the order is for a given function.
