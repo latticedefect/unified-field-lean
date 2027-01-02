@@ -4,7 +4,18 @@ import Vendor.Whole.Jan01.PairWaves.PairLaw
 /-!
 # The action of two bodies, from Einstein's equations
 
-placeholder
+Tom, 2027-01-01: "Derive it". `PairLaw.lean` has the first correction to Newton's action of two bodies from two conditions, on a form that it puts in. Here the form comes out.
+
+* `own_mass`, **`mass_fixed`**: the number `μ` that the vacuum leaves free (`BodyField.lean`) is fixed by what the body is. The field near it is that of a hole that goes by where the other has its potential (`hole_moved`) for `μ = m (3/2 v² − c)` and for no other. `hole_tree`: that hole is the tree's `kerrBL M 0`.
+* `root_next`, **`light_action`**: the action of a light body in the field of slow bodies: `⅛v⁴ + (3/2)U v² − 4V·v − ½U² + ψ` beyond `½v² + U`. `nextL_field`, `oneL_field`: the same in the field of the other of the two.
+* `Obeys`: the law of motion of an action, in every direction. **`gap_obeys`**: the action of two bodies and that of one as a light body in the field of the other differ by what every path obeys: a change along the motion, and a part whose pull is nought where the body is. **`first_body`**: so they have one law of motion, on every path, with nothing said of how the bodies do move.
+* **`from_einstein`**: the three together, for two bodies on any smooth paths that do not meet. The action is `firstL` with `3/2, −7/2, −1/2, 0, 1/2`, the numbers of `forced`.
+
+**What it teaches.** `−4 v₀·v₁` is the drag, and `½` of it is given back by the delay of the field, which also brings `−½ (n·v₀)(n·v₁)`: that is how `−7/2` comes. The term `−½ m₀m₁(m₀ + m₁)/r²` has two halves of two kinds: for each body its own clock's second order, and for the other the weight that it loses in the first one's field.
+
+**Put in.** That each body moves as a light body does in the field of the other, with its own field left out. For matter without pressure the tree has it from Einstein's equation (`MatterFalls/FreeFall.lean`, `grain_geodesic`, join 951); for a body with a field of its own it is not proved here. That each body is a hole of a fixed mass by its own rulers, with no spin and no shape. The form of the metric in `slowMetric`.
+**What it is not.** That the field is the only one: waves from elsewhere can be added. The second correction.
+**Triviality check.** The result is that of Lorentz and Droste (1917) and of Einstein, Infeld and Hoffmann (1938), and the way is near to theirs. New here is that each step is a theorem on the tree's `ricci` and `quad`, and that the two laws of motion are one for every path, not only for those that obey Newton.
 -/
 
 set_option autoImplicit false
@@ -13,10 +24,16 @@ noncomputable section
 
 namespace RH.PairWaves
 
-open Set Filter Topology RH.ShrinkingPair RH.ColeyProblems RH.GravityLaw RH.GravityLaw.Linearised RH.GravityLaw.Calculus
+open Set Filter Topology RH.ShrinkingPair RH.ColeyProblems RH.GravityLaw RH.GravityLaw.Linearised RH.GravityLaw.Calculus RH.GravityLaw.Horizon
 open scoped InnerProductSpace ContDiff
 
 /-! ## 1. What the vacuum leaves free, the hole fixes -/
+
+/-- **The hole of `MovedHole.lean` is the tree's**, in the round places of `hole_round`. -/
+theorem hole_tree {M ρ : ℝ} (hM : 0 < M) (hρ : M / 2 < ρ) (t θ φ a b c : ℝ) :
+    quad (kerrBL M 0) ![t, ρ * (1 + M / (2 * ρ)) ^ 2, θ, φ] ![1, (1 - (M / (2 * ρ)) ^ 2) * a, b, c] = -holeN M ρ⁻¹ + holeR M ρ⁻¹ * (a ^ 2 + ρ ^ 2 * (b ^ 2 + Real.sin θ ^ 2 * c ^ 2)) := by
+  have e : M * ρ⁻¹ / 2 = M / (2 * ρ) := by rw [div_eq_mul_inv, div_eq_mul_inv, mul_inv]; ring
+  rw [(hole_round hM hρ t θ φ a b c).2, holeN, holeR, e]
 
 /-- The place `x` at the time `t`. -/
 def at' (t : ℝ) (x : Coord 3) : Coord 4 := ![t, x 0, x 1, x 2]
@@ -68,10 +85,8 @@ theorem own_mass {m : κ → ℝ} {μ : κ → ℝ → ℝ} {z : κ → ℝ → 
   have pos : 0 < dot3 y y := by
     have : y ≠ 0 := hy
     obtain ⟨i, hi⟩ := Function.ne_iff.1 this
-    have hi' : 0 < y i * y i := mul_self_pos.2 hi
-    unfold dot3
-    have := mul_self_nonneg (y 0); have := mul_self_nonneg (y 1); have := mul_self_nonneg (y 2)
-    fin_cases i <;> simp at hi' <;> nlinarith
+    have e : dot3 y y = ∑ i, y i * y i := by simp [dot3, Fin.sum_univ_three]
+    rw [e]; exact Finset.sum_pos' (fun i _ => mul_self_nonneg _) ⟨i, Finset.mem_univ i, mul_self_pos.2 hi⟩
   have s : z a t + y - z a t = y := add_sub_cancel_left _ _
   rw [fieldR, ← Finset.add_sum_erase _ _ (Finset.mem_univ a), bodyR_at (hz a) (by rw [s]; exact pos), s, holeψ]
   have r0 : √(dot3 y y) ≠ 0 := (Real.sqrt_pos.2 pos).ne'
@@ -143,13 +158,16 @@ theorem norm_dot (x : E3) : ‖x‖ ^ 2 = dot3 x x ∧ ‖x‖ = √(dot3 x x) :
 
 theorem inner_dot (x y : E3) : ⟪x, y⟫_ℝ = dot3 x y := by rw [PiLp.inner_apply, Fin.sum_univ_three]; simp [dot3]; ring
 
+theorem e3_d {f : ℝ → E3} {f' : E3} {t : ℝ} (h : HasDerivAt f f' t) (i : Fin 3) : HasDerivAt (fun t => f t i) (f' i) t :=
+  ((EuclideanSpace.proj i : E3 →L[ℝ] ℝ).hasFDerivAt (x := f t)).comp_hasDerivAt t h
+
 /-- **It is the action of a light body in the field of the other**, the field that solves Einstein's equations. -/
 theorem nextL_field {m₁ : ℝ} {μ : ℝ → ℝ} {q v a : ℝ → E3} (hq : ContDiff ℝ ∞ fun t => (q t : Coord 3)) (dq : ∀ t, HasDerivAt q (v t) t) (dv : ∀ t, HasDerivAt v (a t) t) {t : ℝ} {x : E3} (hx : x ≠ q t) (w : E3) :
     dot3 w w ^ 2 / 8 + 3 / 2 * bodyU m₁ (fun t => q t) (at' t x) * dot3 w w - 4 * (bodyV m₁ (fun t => q t) 1 (at' t x) * w 0 + bodyV m₁ (fun t => q t) 2 (at' t x) * w 1 + bodyV m₁ (fun t => q t) 3 (at' t x) * w 2) -
       bodyU m₁ (fun t => q t) (at' t x) ^ 2 / 2 + bodyR m₁ μ (fun t => q t) (at' t x) = nextL m₁ (μ t) (v t) (a t) (x - q t) w := by
   have c : ∀ i, (fun t => q t i) = fun t => q t i := fun i => rfl
-  have d1 : ∀ i t, HasDerivAt (fun t => q t i) (v t i) t := fun i t => (hasDerivAt_euclidean.1 (dq t)) i
-  have d2 : ∀ i t, HasDerivAt (fun t => v t i) (a t i) t := fun i t => (hasDerivAt_euclidean.1 (dv t)) i
+  have d1 : ∀ i t, HasDerivAt (fun t => q t i) (v t i) t := fun i t => e3_d (dq t) i
+  have d2 : ∀ i t, HasDerivAt (fun t => v t i) (a t i) t := fun i t => e3_d (dv t) i
   have V : ∀ i, (deriv fun t => q t i) = fun t => v t i := fun i => funext fun t => (d1 i t).deriv
   have e : dot3 ((x : Coord 3) - (q t : Coord 3)) ((x : Coord 3) - (q t : Coord 3)) = dot3 (x - q t : E3) (x - q t : E3) := rfl
   have pos : 0 < dot3 (x - q t : E3) (x - q t : E3) := by rw [← (norm_dot _).1]; have := sub_ne_zero.2 hx; positivity
@@ -234,7 +252,6 @@ theorem gap_obeys (apart : ∀ s, q₀ s ≠ q₁ s) (d0 : ∀ s, HasDerivAt q�
     simp only [r0, inner_sub_left, inner_sub_right, inner_zero_left, inner_zero_right, real_inner_self_eq_norm_sq, real_inner_comm w (v₀ t), real_inner_comm w (v₁ t)]
     push_cast
     generalize ‖q₀ t - q₁ t‖⁻¹ = k
-    simp only [real_inner_comm (q₀ t) w, real_inner_comm (q₁ t) w, real_inner_comm (q₀ t) (v₀ t), real_inner_comm (q₀ t) (v₁ t), real_inner_comm (q₁ t) (v₀ t), real_inner_comm (q₁ t) (v₁ t)]
     ring
 
 /-- **The first body moves by the action of two bodies exactly when it moves as a light body in the field of the second**, at the first order beyond Newton and on every path of the two. -/
@@ -251,10 +268,87 @@ theorem twoL_swap (q₀ v₀ : ℝ → E3) (t : ℝ) (x v : E3) : twoL m₁ m₀
   simp only [twoL, firstL, n, inner_smul_left, i, real_inner_comm v (v₀ t)]; simp; ring
 end motion
 
+/-! ## 5. Together -/
+
+/-- Two bodies on given paths, which never meet. -/
+structure TwoPaths (q v a : Fin 2 → ℝ → E3) : Prop where
+  smooth : ∀ k, ContDiff ℝ ∞ fun t => (q k t : Coord 3)
+  dq : ∀ k t, HasDerivAt (q k) (v k t) t
+  dv : ∀ k t, HasDerivAt (v k) (a k t) t
+  apart : ∀ t, q 0 t ≠ q 1 t
+
+/-- The paths in coordinates. -/
+def paths (q : Fin 2 → ℝ → E3) (k : Fin 2) (t : ℝ) : Coord 3 := q k t
+
+section capstone
+variable {q v a : Fin 2 → ℝ → E3} {m : Fin 2 → ℝ}
+
+theorem TwoPaths.apart' (h : TwoPaths q v a) (t : ℝ) {k l : Fin 2} (hkl : l ≠ k) : q l t ≠ q k t := by
+  have := h.apart t
+  fin_cases k <;> fin_cases l
+  · exact absurd rfl hkl
+  · exact fun e => this e.symm
+  · exact this
+  · exact absurd rfl hkl
+
+theorem far_at (z : ℝ → E3) (t : ℝ) (x : E3) : far2 (fun t => (z t : Coord 3)) (at' t x) = ‖x - z t‖ ^ 2 ∧ farK (fun t => (z t : Coord 3)) (at' t x) = ‖x - z t‖⁻¹ := by
+  have h : far2 (fun t => (z t : Coord 3)) (at' t x) = ‖x - z t‖ ^ 2 := by rw [far2_at, (norm_dot _).1]; rfl
+  exact ⟨h, by rw [farK, h, Real.sqrt_sq (norm_nonneg _)]⟩
+
+/-- The number of each body, in the other's distance. -/
+theorem massNext_two (h : TwoPaths q v a) (k l : Fin 2) (hkl : l ≠ k) (t : ℝ) : massNext m (paths q) k t = m k * (3 / 2 * ‖v k t‖ ^ 2 - m l * ‖q k t - q l t‖⁻¹) := by
+  have vv : goV (paths q k) t = (v k t : Coord 3) := funext fun i => (e3_d (h.dq k t) i).deriv
+  have er : Finset.univ.erase k = {l} := by fin_cases k <;> fin_cases l <;> simp_all <;> decide
+  have o : others m (paths q) k t = m l * ‖q k t - q l t‖⁻¹ := by rw [others, er, Finset.sum_singleton]; rw [show farK (paths q l) (at' t (paths q k t)) = _ from (far_at (q l) t (q k t)).2]
+  rw [massNext, vv, ← (norm_dot _).1, o]
+
+theorem massNext_smooth (h : TwoPaths q v a) (k : Fin 2) : ContDiff ℝ ∞ (massNext m (paths q) k) := by
+  have hq : ∀ k, ContDiff ℝ ∞ (q k) := fun k => contDiff_euclidean.2 fun i => (contDiff_apply ℝ ℝ i).comp (h.smooth k)
+  have hv : ∀ k, ContDiff ℝ ∞ (v k) := fun k => by
+    have : v k = deriv (q k) := funext fun t => (h.dq k t).deriv.symm
+    rw [this]; exact (contDiff_infty_iff_deriv.1 (hq k)).2
+  obtain ⟨l, hl⟩ : ∃ l, l ≠ k := ⟨k + 1, by fin_cases k <;> decide⟩
+  have e : massNext m (paths q) k = fun t => m k * (3 / 2 * ‖v k t‖ ^ 2 - m l * ‖q k t - q l t‖⁻¹) := funext fun t => massNext_two h k l hl t
+  rw [e]
+  have n : ContDiff ℝ ∞ fun t => ‖q k t - q l t‖⁻¹ := (((hq k).sub (hq l)).norm ℝ fun t => sub_ne_zero.2 (h.apart' t hl.symm)).inv fun t => norm_ne_zero_iff.2 (sub_ne_zero.2 (h.apart' t hl.symm))
+  exact contDiff_const.mul ((contDiff_const.mul ((hv k).norm_sq ℝ)).sub (contDiff_const.mul n))
+
+/-- **The action of two bodies, from Einstein's equations.** Let two bodies go on any two smooth paths that never meet.
+
+1. With the numbers `massNext` their field solves Einstein's vacuum equations one order beyond Newton, everywhere away from them.
+2. Near each of them it is the field of a hole of its mass, that goes by with its velocity where the other has its potential; and no other numbers do that.
+3. Each of them moves as a light body in the field of the other if and only if it moves by the one action `½m₀v₀² + ½m₁v₁² + m₀m₁/r + η firstL (3/2, −7/2, −1/2, 0, 1/2)`. -/
+theorem from_einstein (h : TwoPaths q v a) :
+    (∀ p : Coord 4, (∀ k, far2 (paths q k) p ≠ 0) → VacuumNext (slowMetric (fieldU m (paths q)) (fieldR m (massNext m (paths q)) (paths q)) (fieldV m (paths q))) (spotAt p)) ∧
+    (∀ k t, ∀ μ : Fin 2 → ℝ → ℝ, (∀ k, ContDiff ℝ ∞ (μ k)) → (Tendsto (fun y : Coord 3 => √(dot3 y y) * (fieldR m μ (paths q) (at' t (paths q k t + y)) - holeψ (m k) (others m (paths q) k t) (goV (paths q k) t) y)) (𝓝[≠] 0) (𝓝 0) ↔ μ k t = massNext m (paths q) k t)) ∧
+    ∀ η t, (Obeys (twoL (m 0) (m 1) η (q 1) (v 1)) (q 0) (v 0) t ↔ Obeys (oneL (m 0) (m 1) η (q 0) (q 1) (v 1) (a 1)) (q 0) (v 0) t) ∧
+      (Obeys (twoL (m 1) (m 0) η (q 0) (v 0)) (q 1) (v 1) t ↔ Obeys (oneL (m 1) (m 0) η (q 1) (q 0) (v 0) (a 0)) (q 1) (v 1) t) := by
+  refine ⟨fun p hp => bodies_vacuum m h.smooth (massNext_smooth h) hp, fun k t μ hμ => mass_fixed h.smooth hμ k fun b hb => ?_, fun η t => ⟨first_body h.apart (h.dq 0) (h.dq 1) (h.dv 1), first_body (fun s e => h.apart s e.symm) (h.dq 1) (h.dq 0) (h.dv 0)⟩⟩
+  have : far2 (paths q b) (at' t (paths q k t)) = ‖q k t - q b t‖ ^ 2 := (far_at (q b) t (q k t)).1
+  change far2 (paths q b) (at' t (paths q k t)) ≠ 0
+  rw [this]; exact pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.apart' t hb.symm)))
+
+/-- **And the action of a light body in the field of the other is what `oneL` says**: the limit of `light_action` for the field of the second body alone, with its number `massNext`. -/
+theorem oneL_field (h : TwoPaths q v a) {k l : Fin 2} (hkl : l ≠ k) (t : ℝ) (w : E3) :
+    Tendsto (fun ε => ((1 - √(-quad (slowMetric (bodyU (m l) (paths q l)) (bodyR (m l) (massNext m (paths q) l) (paths q l)) (bodyV (m l) (paths q l)) ε) (spotAt (at' t (q k t)) ε) ![1, ε * w 0, ε * w 1, ε * w 2])) / ε ^ 2 - (‖w‖ ^ 2 / 2 + m l * ‖q k t - q l t‖⁻¹)) / ε ^ 2) (𝓝[≠] 0)
+      (𝓝 (nextL (m l) (m l * (3 / 2 * ‖v l t‖ ^ 2 - m k * ‖q k t - q l t‖⁻¹)) (v l t) (a l t) (q k t - q l t) w)) := by
+  have r := light_action (bodyU (m l) (paths q l)) (bodyR (m l) (massNext m (paths q) l) (paths q l)) (bodyV (m l) (paths q l)) (at' t (q k t)) w
+  have e := nextL_field (m₁ := m l) (μ := massNext m (paths q) l) (h.smooth l) (h.dq l) (h.dv l) (t := t) (x := q k t) (h.apart' t hkl.symm) w
+  have u : bodyU (m l) (paths q l) (at' t (q k t)) = m l * ‖q k t - q l t‖⁻¹ := by rw [bodyU]; rw [show farK (paths q l) (at' t (q k t)) = _ from (far_at (q l) t (q k t)).2]
+  have mm : massNext m (paths q) l t = m l * (3 / 2 * ‖v l t‖ ^ 2 - m k * ‖q k t - q l t‖⁻¹) := by rw [massNext_two h l k hkl.symm, norm_sub_rev]
+  rw [mm] at e
+  rw [u, ← (norm_dot w).1] at r
+  refine r.trans (le_of_eq ?_)
+  rw [← e, ← (norm_dot w).1]
+  congr 1
+  rw [show bodyU (m l) (fun t => (q l t : Coord 3)) (at' t (q k t)) = _ from u]; rfl
+end capstone
+
 end RH.PairWaves
 
 end
 
+#print axioms RH.PairWaves.hole_tree
 #print axioms RH.PairWaves.own_mass
 #print axioms RH.PairWaves.mass_fixed
 #print axioms RH.PairWaves.light_action
@@ -263,3 +357,5 @@ end
 #print axioms RH.PairWaves.gap_obeys
 #print axioms RH.PairWaves.first_body
 #print axioms RH.PairWaves.twoL_swap
+#print axioms RH.PairWaves.from_einstein
+#print axioms RH.PairWaves.oneL_field

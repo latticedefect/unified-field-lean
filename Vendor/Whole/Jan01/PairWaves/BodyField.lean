@@ -5,7 +5,13 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # The field of moving bodies, one order beyond Newton
 
-placeholder
+The solution of `NewtonNext` (`BeyondNewton.lean`) for bodies on any paths.
+
+* `farS`, `farK`: the distance from a moving point, and one over it, as numbers of time and place. `lapl_far`: `Δ(1/r) = 0` and `Δr = 2/r`. **`lapl_dist`**: so `½∂_t²r` has `∂_t²(1/r)` for its source. `dist_tt`: what it is in the velocity and the acceleration.
+* `bodyU = m/r`, `bodyV = m v/r`, `bodyR = μ/r + ½m ∂_t²r`. `outflow`: the drag's outflow makes up for the change of the potential. **`body_next`**: they solve the three equations on every path, with any number `μ` of the time.
+* `next_sum`: fields add. **`bodies_vacuum`**: any number of bodies, on any smooth paths: Einstein's vacuum equations hold one order beyond Newton, everywhere away from the bodies.
+
+**What it teaches.** At this order the vacuum does not say how the bodies move, and it leaves one number free for each, `μ`. `MovedHole.lean` and `FromEinstein.lean` have what fixes it. The acceleration comes in through `½∂_t²r` only: it is the field's delay, the same forward and backward in time.
 -/
 
 set_option autoImplicit false

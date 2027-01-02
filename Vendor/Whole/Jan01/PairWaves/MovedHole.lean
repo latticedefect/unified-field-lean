@@ -4,7 +4,14 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # A hole that moves, in the field of another body
 
-placeholder
+What is the field near a body that moves, where another body has the potential `c`? The body is a hole of the mass `m`, and the answer is the exact hole, seen by other clocks and rulers.
+
+* `toOwn`: the change to the body's own coordinates: first to the clocks and rulers of the place, which the other body has slowed and stretched, then to those that go with it (Lorentz). `lorentz_sq`, **`seen`**: what a metric with one rate for clocks and one for rulers looks like from the place, exactly. `own_far`: how far a place is from the body by its own rulers.
+* `roundHole`, `movedHole`: the hole at rest in round places, and its pullback. `moved_eq`.
+* **`hole_moved`**: to the order that is asked its metric is that of `slowMetric` for `U = c + m/r`, `V = m v/r` and `ψ = m (2v² − ½(n·v)² − c)/r`.
+
+**What it teaches.** The term `−c m/r` in `ψ` is no new force. The hole has its own mass by its own rulers, and the rulers there are longer: seen from far away it weighs less, by the share of the other's potential. That is the energy between the two, in the field.
+**Triviality check.** An exact change of coordinates and one expansion. That a potential that is the same everywhere can be taken away by clocks and rulers is the principle of equivalence, here without acceleration.
 -/
 
 set_option autoImplicit false

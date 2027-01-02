@@ -12,7 +12,7 @@ The first correction to Newton's law for two bodies (Lorentz and Droste 1917; Ei
 
 **What it teaches.** The term that no single hole can show, `−7/2 v₀·v₁ − ½ (n·v₀)(n·v₁)`, is there so that what is between the two bodies has its share in the centre.
 
-**Put in: the form.** One term `m₀m₁/r` with two velocities in it, the same for both bodies, one term `m₀m₁(m₀ + m₁)/r²`, and nothing else; and the places are those in which the hole is round. That this form is what Einstein's equations give for two bodies is not proved here. The tree has them exactly for two at rest (`ShrinkingPair/TwoHoles`).
+**Put in: the form.** One term `m₀m₁/r` with two velocities in it, the same for both bodies, one term `m₀m₁(m₀ + m₁)/r²`, and nothing else; and the places are those in which the hole is round. That this form is what Einstein's equations give for two bodies is not proved here. Since done: `FromEinstein.lean` (`from_einstein`). The tree has them exactly for two at rest (`ShrinkingPair/TwoHoles`).
 -/
 
 set_option autoImplicit false

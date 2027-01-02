@@ -3,7 +3,16 @@ import Vendor.Whole.Jan01.PairWaves.SecondRicci
 /-!
 # Einstein's equations, one order beyond Newton
 
-placeholder
+Tom, 2027-01-01: "Derive it", the form of the correction for two bodies that `PairLaw.lean` puts in. The metric of slow bodies, for light of the speed `1/ε`, has three parts: Newton's potential `U`, a drag `V` and the next term `ψ` of the rate of clocks.
+
+* `slowMetric`: `−(1 − 2ε²U + 2ε⁴(U² − ψ)) dx₀² − 8ε³ V_i dx₀ dx_i + (1 + 2ε²U) dx_i²`, all of them in the time `t = ε x₀` of the bodies.
+* `slow_second`: its Ricci tensor to the second order, from `ricci_second`. `lin_time`, `lin_mixed`, `lin_space`: the first order, exactly. **`quad_iso`**: the second order, in the entry of time, is `−2|∇U|²` where `U` has no source.
+* **`limits`**: the first term of every entry. **`beyond_newton`**: the vacuum equations hold at this order if and only if `ΔU = 0`, `ΔV_j = ∂_j(∂_tU + ∂·V)` and `Δψ = −3∂_t²U − 4∂_t ∂·V` (`NewtonNext`).
+
+**What it teaches.** With the rate of clocks written as `e^{−2ε²(U + ε²ψ)}` the field does not act on itself at this order: `−2U²` in the metric takes up the whole of `quad_iso`. So the fields of several bodies add, and that is why the action of two bodies has one term for each pair of masses.
+
+**Triviality check.** The three equations are in every book on the motion of planets (Einstein, Infeld and Hoffmann 1938; Chandrasekhar 1965). Here they are an equivalence with the tree's own `ricci`, with limits and not with dropped terms.
+**What it is not.** The metric has this form by assumption: rulers the same in every direction, and no other part at this order.
 -/
 
 set_option autoImplicit false

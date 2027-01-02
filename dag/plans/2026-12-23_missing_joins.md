@@ -23048,7 +23048,7 @@ Tom: "Chase them", and "we have this". `Vendor/Whole/Jan01/PairWaves/{Drift, Lap
 
 **The six.** In this derivation the `6` in `6πM/p` is twice three: the three inverse distances at which the orbit could turn enter evenly, `1 − 2M(u₁ + u₂ + u)`. In the derivation chain it is `K₂ = 6`, the neighbours. Nothing here joins the two.
 
-**Not here.** That Einstein's equations give two bodies an action of the form `firstL`. The second correction and its numbers. The last part `δ` of the fall, and the merger. A value for `C`.
+**Since done (join 979):** that Einstein's equations give two bodies an action of the form `firstL`. **Not here.** The second correction and its numbers. The last part `δ` of the fall, and the merger. A value for `C`.
 
 **Triviality.** All the values are known: Einstein 1915, Darwin 1959 for the swing, Robertson 1938 for two bodies, Peters 1964 for the spiral. New here are the proofs: the lap as Gauss's mean for every geodesic that turns twice, the two-body law from two conditions on a stated form, and one bound for the whole fall under any correction that keeps an energy. The work is `outer`, `second_order` and `growU`.
 
@@ -23436,3 +23436,35 @@ Tom, 2027-01-01: "its cubic, hexagon pentagoal.. we see this taylor expansion fr
 **Triviality.** Roots of unity and the binomial theorem; a regular `n`-gon is isotropic to order `n − 1`, classical. New in the tree: the statement, and its reading against `no_diode`.
 
 **Not here.** A pentagonal diode in the chain's crystal, which is cubic; a reason for the pentagon's direction to be time. The icosahedron is symmetric under `s ↦ −s`.
+
+## 979. The action of two bodies from Einstein's equations: one order beyond Newton they are three linear equations, any bodies on any paths solve them, being a hole fixes what each one weighs, and the two laws of motion are one, 2027-01-01
+
+Tom: "Derive it", the form `firstL` that join 958 put in. `Vendor/Whole/Jan01/PairWaves/{SecondRicci, BeyondNewton, BodyField, MovedHole, FromEinstein}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** The Ricci tensor and its first order (`GravityLaw/Defs.lean`, `Linearised/Variation.lean`), Schwarzschild's metric (`kerrBL M 0`) and its round places (`hole_round`), free fall of dust from Einstein's equation (`MatterFalls`, join 951), two bodies at rest exactly (join 920). Not there, searched by the mathematics: the second order of the Ricci tensor, a metric of bodies that move, the action of two bodies from the field equations.
+
+**Used by name.** `ricci`, `ricci_perturb`, `linRicci`, `hasDerivAt_ricci`, `coordPartial_symC`, `coordPartial_comm`, `quad`, `pullback`, `hole_round`, `firstL`, `hasDeriv_inv_norm`.
+
+**The equations.**
+- **`ricci_second`**: in any dimension, along a family `E + ε²h_ε` whose field and first two changes have a limit, the Ricci tensor beyond its first order is `ε⁴` times `quadRicci`.
+- **`beyond_newton`**: for the metric `−(1 − 2ε²U + 2ε⁴(U² − ψ))dx₀² − 8ε³V_i dx₀dx_i + (1 + 2ε²U)dx_i²` the vacuum equations hold at this order if and only if `ΔU = 0`, `ΔV_j = ∂_j(∂_tU + ∂·V)`, `Δψ = −3∂_t²U − 4∂_t ∂·V`.
+
+**The field.**
+- **`bodies_vacuum`**: `U = Σ m/r`, `V = Σ m v/r`, `ψ = Σ (μ/r + ½m ∂_t²r)` solve them for any number of bodies on any smooth paths, with any numbers `μ` of the time.
+- **`hole_moved`**: the exact hole, seen from a place where the others have the potential `c` and that it goes by with the velocity `v`, has to this order `U = c + m/r`, `V = m v/r`, `ψ = m(2v² − ½(n·v)² − c)/r`.
+- **`mass_fixed`**: the field of the bodies is that near a body if and only if `μ = m(3/2 v² − c)`.
+
+**The motion.**
+- **`light_action`**: the action of a light body in such a field, `⅛v⁴ + (3/2)U v² − 4V·v − ½U² + ψ` beyond Newton's.
+- **`first_body`**, `gap_obeys`: on every path of the two, with nothing said of how they do move, each one obeys the law of a light body in the field of the other exactly when it obeys the law of the one action with `firstL (3/2, −7/2, −1/2, 0, 1/2)`.
+- **`from_einstein`**: all of it for two bodies. The five numbers are those that `forced` (join 958) has from the light body and the centre of the energy.
+
+**What it teaches.** One order beyond Newton the field does not act on itself, if the rate of clocks is written as an exponential: so the fields add, and the action has one term for each pair of masses. `−7/2` is `−4` from the drag and `+½` from the delay of the field. The term `−½m₀m₁(m₀ + m₁)/r²` has two halves of two kinds: the second order of a body's own clock, and the weight that the other one loses in its field.
+
+**Put in.** That each body moves as a light body does in the field of the other, without its own. That each is a hole of a fixed mass by its own rulers, with no spin and no shape. The form of the metric: rulers the same in every direction at the first order.
+
+**Not here.** That motion for a body with a field of its own, from the field equations at the next order (Einstein, Infeld and Hoffmann's surface integrals). That the field is the only one: waves from elsewhere can be added. The second correction.
+
+**Checked before.** The Ricci tensor of the field of two bodies on random paths, by differences at 70 digits, falls off as it should at `ε = 0.02` and `0.01`; the two laws of motion agree to 15 digits in every direction for both bodies. Neither is in a proof.
+
+**Triviality.** The result is Lorentz and Droste's of 1917 and Einstein, Infeld and Hoffmann's of 1938. New in the tree is the second order of its Ricci tensor and the whole way from it to the action, with limits and equivalences. The work is `ricci_second`, `hole_moved` and `gap_obeys`.

@@ -17472,6 +17472,11 @@ import Vendor.Whole.Jan01.PairWaves.AnyFall
 import Vendor.Whole.Jan01.PairWaves.PairFall
 import Vendor.Whole.Jan01.PairWaves.PairLaw
 import Vendor.Whole.Jan01.PairWaves.PairMotion
+import Vendor.Whole.Jan01.PairWaves.SecondRicci
+import Vendor.Whole.Jan01.PairWaves.BeyondNewton
+import Vendor.Whole.Jan01.PairWaves.BodyField
+import Vendor.Whole.Jan01.PairWaves.MovedHole
+import Vendor.Whole.Jan01.PairWaves.FromEinstein
 import Vendor.Whole.Jan01.CuspBridge.Completions
 import Vendor.Whole.Jan01.CuspBridge.Adeles
 import Vendor.Whole.Jan01.CuspBridge.HeckeCells

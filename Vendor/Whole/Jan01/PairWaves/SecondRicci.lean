@@ -3,7 +3,12 @@ import Vendor.Whole.Dec24.GravityLaw.Linearised.Variation
 /-!
 # The Ricci tensor to the second order
 
-placeholder
+`GravityLaw/Linearised/Variation.lean` has the first order of the Ricci tensor about a constant metric. Einstein's equations for slow bodies need the next: the field of two bodies acts on itself at the order at which they first differ from Newton's.
+
+* `quadRicci E h`: the second-order Ricci tensor of `E + s h`, in `h` and its first two changes. `lin_mid`: the first-order part is the tree's `linRicci`.
+* **`ricci_second`**: for a family `E + ε² h_ε` at places `p_ε`, where `h_ε` and its first two changes tend to those of a field `h₀`, what the Ricci tensor has beyond its first order is `ε⁴` times `quadRicci` of `h₀`. The field may itself change with `ε`, which is what a slow body's does: its changes in time are smaller than those in space.
+
+**Triviality check.** It is the next term of an expansion, in any dimension, with the limit proved. The inverse metric is never expanded: `inv_step` takes one small factor out of it, exactly.
 -/
 
 set_option autoImplicit false
