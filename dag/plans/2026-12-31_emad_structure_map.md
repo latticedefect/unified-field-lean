@@ -114,3 +114,26 @@ Tom: "do all of it". `Vendor/Whole/Dec31/ThermalFlow/`, `Vendor/Whole/Dec31/Casc
 
 ## The last four, 2027-01-01 (join 757)
 Tom: "Go after them". `one_observer`, `evolution`, `sphere_one_pole`, `only_four_all`. No box of "The boxes where he has more" is left open. What his repository still has alone: step 1 (the finite patterns of yes and no), his eight modes and what hangs on them, and the responses that detect torsion.
+
+## The proof path itself, read again 2027-01-01
+Tom: "lets look at the cascade repo again with fresh eyes and pin down the their proof path and see how we compare on top of it". Read whole: `Formulation.lean`, `CASCADE.md`, `Musings.md`; in part: `Determination.lean`, `Derivations.lean`, `Cascade/Equations.lean`, `Dimension/Uniqueness.lean`, the branches. His Lean was not built here. `main` is still `09ff338d7`, CI green. "No new Lean" in the list is true of `main` only: branch `challenge/cascade` (`23ac93a1e`) and seven open pull requests hold new Lean, with no CI run found on their last commits.
+
+**The path.** `Physics.oneLaw` ← `Palomar.oneLaw_iff` ← `commonLaw` ← `exact_answer` ← six equations, each with one solution:
+
+| Joint | What is put in | What is proved | Ours |
+|---|---|---|---|
+| inference → patterns | one bit: a consistent inference exists (`MU`) | all yes/no patterns occur | none, and no physics in it |
+| patterns → pairing | squared error, equal weights | the identity matrix and the reflection `1 − 2J/n` | none |
+| → four dimensions | a class of laws for each dimension | one vacuum set only in four | `only_four_lorentz` |
+| → Einstein | the Lorentz form; zero on curvature `H²` | vacuum is `Ric = 3H² g`, no torsion | `natural_empty`, `cartan_empty`: the constant comes out |
+| → scalar field | the unit four-sphere, a polynomial of its Laplacian | reflection positive only for one pole | `sphere_positive`, `sphere_one_pole` |
+| → commutator | boosts scaled by `H` | its coefficient is `−H²` | none as a joint |
+| assembly | Weyl's equation on the three-sphere | one evolution, one vacuum, one thermal state for each `β` | `weyl_complete`, `kms_iff` |
+
+**Three things seen in it.**
+1. *The law is a product.* `Determination.splice` (`Independent`): at one `H` every geometry occurs with every scalar field, report and thermal state. `H` is the only thing they share. No matter acts on geometry in `oneLaw`.
+2. *In the standalone statement the types fix the dimension.* `starts` asks that the field be equal (`HEq`) to a patch of `ℝ⁴`; no other dimension's field type has as many elements. In Lean against his `Formulation.lean`, standard axioms: `DimCheck.type_fixes_dimension` (`checks_2027-01-01/CascadeTypeDim.lean`). So the count of vacuum sets excludes nothing there. His separate theorems do carry it: `vacuumDimension`, and better `uniform_only_four`, one class for every dimension. In `vacuumDimension` three is excluded because every predicate counts as a law there.
+3. *His own review says much the same of the first steps*: `Supplement/CascadeReview.lean` (PR 6), `withoutWords`, `residualIndex`.
+
+**New on the branches.** PR 10: the limits of the law, by his own theorems (`docs/Necessity.md`): any three family masses, any mixing angle, `3/8` only by a choice of normalisation. Not found here by search: exact geodesics from conserved dust (`DustMotion.geodesic`; ours is to first order), the `W`, `Z` and photon masses of a doublet (`ElectroweakMass`), one scalar, one spinor and a universe solved together (`MassCosmos`, its potential made for the solution). `challenge/cascade`: the gauge group and the charges read from a thermal two-point matrix (`ThermalGauge`). Bell in the field's vacuum, `1 + √2` (`VacuumBell`); ours is `2√2`, `chsh_golden`, on the network at 167.
+Where his is wider: `kms_iff` is for every state of the fermion algebra; ours is for states that live on the levels, in any world.

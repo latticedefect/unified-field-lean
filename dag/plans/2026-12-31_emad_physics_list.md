@@ -105,7 +105,7 @@ His repository is at `09ff338`, guides only since the copy read; no new Lean. Ab
 
 ## C6. The fifth round: his subjects against our front page (Tom, 2027-01-01: "keep mining the cascade repo", "so wire them up")
 
-His repository is still at `09ff338`. His table of subjects was set beside `Physics.lean`. On it and not on our page: Maxwell's equations, charge conservation, the Lorentz force, the third law; Newton, Kepler and Friedmann; the charges of one family. We had all of them, in different folders.
+His `main` is still at `09ff338` (seven open pull requests and the branch `challenge/cascade` hold new Lean: see the last section of `2026-12-31_emad_structure_map.md`). His table of subjects was set beside `Physics.lean`. On it and not on our page: Maxwell's equations, charge conservation, the Lorentz force, the third law; Newton, Kepler and Friedmann; the charges of one family. We had all of them, in different folders.
 
 49. **[done 2027-01-01, `RH.OneLagrangian`, join 879] Light, charge and force.** His start from a spin equation on the three-sphere (`Cascade/Maxwell`) and from Hamilton's equations (`Limits.trajectory_iff`), in two places. Ours from one action on the 24 ways, and on the front page.
 50. **[done 2027-01-01] The third law on the front page**: `RH.CascadeBoxes.third_law`.

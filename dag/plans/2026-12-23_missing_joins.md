@@ -22239,6 +22239,35 @@ corners' gases.
 **Not here.** `Res ζ_{ℚ(i)} = π/4` (the computation of `residue_three` with `h = 1`, `w = 4`, `D = −4`); the Artin representation `Ind 1 − 1` of a
 non-abelian field as a rung.
 
+## 916. One number through gravity, heat and a field: the law's `Λ`, `Λ = 12π²T²`, `e² = 64π³ G T²`, 2027-01-01
+
+Tom: "Write the join", after the cascade repository was set beside ours (`2026-12-31_emad_structure_map.md`, last section): there one parameter runs through a list of parts that do not act on each other; here the parts act on each other and had no common parameter. `Vendor/Whole/Jan01/OneThread/{Thread, Every, Quantum, Action}.lean`, `RH.OneThread`, standard axioms, no `sorry`, built through the queue.
+
+**Used by name.** `natural_einstein`, `star_zero_iff`, `ricG_pull`, `ricG_curv`, `hasSigns_lz`, `conj_cancel`, `zero_iff`; `observer_sees`, `observer_warm`; `field_iff`; `static_iff`, `isGaugeUniverse_iff`; `exists_universe`, `deSitter_closed_isEinstein`; `lovelock_there`, `toFlux_star`, `ric_bent`; `rootIIVacuum`, `gowdy_isMetricOn`.
+
+**Proved, no hypothesis.** `Φ` is a law in four dimensions that is a form, turns with the frame under special relativity, and reads the curvature.
+- **`exists_number`**, **`number_unique`**: `Φ` has one strength `N` and one number `Λ`; with any source it is Einstein's equation with `Λ`. **`every_number`**: for each real `Λ` there is such a law.
+- **`heat_iff`**: an observer in its empty space, `Λ = 3H² > 0`, is warm at `T` exactly if `Λ = 12π²T²`.
+- **`rest_is_heat`**: if the observer is warm at `T`, an `SU(2)` field at rest holds up a universe at rest by the same law exactly if `e² = 64π³ G T²`.
+- **`one_thread`**: these for one `Φ`, with the empty universe and the universes a moving field can hold up.
+- **`quantum_follows_law`**: if `Λ = 0`, the quantum lattices of tables follow every Gowdy metric that obeys `Φ`, as `ħ → 0`, and only such.
+
+**What it teaches.** The law reads the field's stress, so field and geometry cannot be chosen apart, and the charge that stands still is fixed by the heat of the space with nothing in it.
+
+**Not here.** The field is classical; `G`, `e` and the strength `8πG` of the source are put in by `Thread.lean` (from the action: below). That the observer's sphere of radius `1/H` is the imaginary time of the empty universe is classical and not proved. `quantum_follows_law` is for `Λ = 0`, where there is no heat: no theorem here has the quantum lattice and the heat at one `Λ`. The universe at rest is not stable, not proved here.
+
+**Triviality.** Given the parts, `e² = 64π³ G T²` is `2Λκ = 3e²` with `Λ = 12π²T²`. The new steps are the law with a source, that its two numbers are unique, and that every `Λ` occurs.
+
+**Joined to join 882, the one action** (Tom: "are you aware of the other work", "Join them"). The entry above was written without `RH.OneAction`, which already had matter and gravity in one action. `Action.lean`:
+- **`any_signs`**: the lattice's time is one of four alike directions and the law's is not. A law that turns with every frame of the same volume has the same strength and the same number for all signs, because constant curvature with its indices up does not know them (`cu_bent`).
+- **`lengths_with_number`**: give each site the cost `16 a Λ` times its volume. Then the action against the lengths has one more load, `(4/3) a Λ`, the same on each way.
+- **`action_is_law`**: for long waves and an even field of light that is the law `Φ` itself, for every `Λ`, with the stress of light as its source and `3κ/2a` times its strength. At `Λ = 0` it is `light_curves`.
+- **`rest_in_action`**, **`heat_in_action`**: with that strength an `SU(2)` field at rest holds up a universe at rest exactly if `Λ > 0` and `Λκ = a`; by the heat, `a = 12π²T² κ`. **`one_action_one_law`**: all for one law.
+
+What it does not say: the lattice part is weak fields, light the same everywhere, turned time; the universe at rest is exact, in real time, with an `SU(2)` field. They share the law and the strength, and no theorem puts that universe on the lattice. The cost of volume is put in; `a`, `κ`, `Λ` stay free. `Λκ = a` is `2Λκ′ = 3e²` at `κ′ = 3κ/2a`, `e = 1`; the new step is `any_signs`.
+
+**On the front page** (Tom: "Add them"): `Physics.one_number` and `Physics.action_is_law` in `Physics.lean`; `RH.FrontPage.physics` and `RH.OneTheory.theory` rebuilt, standard axioms.
+
 ## 918. Three of OpenAI's comparator statements in their own words: RH for every L(E, s), no Landau–Siegel zero, no Dirichlet zero right of 7/8, 2027-01-01
 
 Tom, 1 January: "keep mining". `Vendor/Whole/Jan01/ChallengeJoins/Zeros.lean`, `RH.ChallengeJoins`, no hypothesis. OpenAI's `lean/ComparatorChallenges/` at `a2bbc6fd79ca`, each statement word for word.

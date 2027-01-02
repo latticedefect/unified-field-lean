@@ -29,6 +29,7 @@ import Vendor.Whole.Jan01.FoldedLight.Fold
 import Vendor.Whole.Jan01.HorizonFluid.HorizonFluid
 import Vendor.Whole.Jan01.StringStitch.RingLight
 import Vendor.Whole.Jan01.StringStitch.StringRipples
+import Vendor.Whole.Jan01.OneThread.Action
 
 /-!
 # Physics, on one page
@@ -178,6 +179,10 @@ structure Physics : Prop where
   electron_at_horizon : type_of% @Pauli.electron_at_horizon
   /-- Empty space that expands at the rate `H` is warm at `H/2π`: what one observer sees of a free field is in heat balance there and at no other temperature, for every mass and dimension. -/
   space_is_warm : type_of% @SphereField.observer_warm
+  /-- One number runs through the law of gravity. A law that is a form, turns with the frame and reads the curvature is, with any source, Einstein's equation with one number `Λ`; an observer in its empty space is warm at `T` exactly if `Λ = 12π²T²`; and an `SU(2)` field at rest holds up a universe at rest, by the same law, exactly if `e² = 64π³ G T²` at such a `T`. The field is classical, and `G` and `e` are put in. -/
+  one_number : type_of% @OneThread.one_thread
+  /-- The source of that law is in the action of the electron, light and the lengths on the 24 ways. For weak fields and long waves, with time as one of four alike directions, the action with the cost of volume `Λ` is at rest against the lengths exactly if the law reads the stress of light with the strength `3κ/2a`; with that strength a universe at rest asks `Λκ = a`. The three strengths are put in, and that the lattice carries that universe is not proved. -/
+  action_is_law : type_of% @OneThread.one_action_one_law
   /-- A horizon is a viscous fluid: Raychaudhuri's equation along it is the energy balance of a fluid with shear viscosity `η = 1/16π` and bulk viscosity `ζ = −1/16π` (Damour). -/
   horizon_fluid : type_of% @HorizonFluid.horizon_fluid
   /-- With the entropy a quarter of the area, its shear viscosity over its entropy density is `η/s = 1/4π`. -/
@@ -300,6 +305,8 @@ theorem physics : Physics where
   hole_spin_half := @Pauli.hole_spin_half
   electron_at_horizon := @Pauli.electron_at_horizon
   space_is_warm := @SphereField.observer_warm
+  one_number := @OneThread.one_thread
+  action_is_law := @OneThread.one_action_one_law
   horizon_fluid := @HorizonFluid.horizon_fluid
   eta_over_s := @HorizonFluid.eta_over_s
   one_point := Root.RootI

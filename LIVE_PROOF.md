@@ -657,7 +657,7 @@ factor, `hecke_horizon_of_einstein`).
   arithmetic. No rectangle wider than one, no tension as `T → ∞` at fixed `k`, no trace formula joining loop and gap. The
   half of C7 on a dynamical metric has its first theorems, classical ones (2026-12-31, `Vendor/Whole/Dec31/GaugeUniverse/`): one `SU(2)` field, the same
   at every point of space, solves the Yang–Mills equations on the metric of a closed universe and is the source in Einstein's equations. No quantum
-  field on such a metric, and nothing on its gap. C7 stays open.
+  field on such a metric, and nothing on its gap. Since 2027-01-01 the law of gravity there is any law that is a form and turns with the frame, and its number is the heat of its empty space (`RH.OneThread.one_thread`). C7 stays open.
 
 ## 4. The proved inputs, and what each feeds
 
