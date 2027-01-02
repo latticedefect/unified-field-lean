@@ -23542,3 +23542,37 @@ Tom: "are there missing joins on alpha", "Write it". `Vendor/Whole/Jan01/CuspDre
 **Triviality.** Jacquet–Langlands at 167 does the work, and it was there. New is its use here.
 
 **Not here.** It proves none of the premises of `alpha_chain`, and does not explain `1/240`. That these are the numerator and the denominator of the zeta function of `X₀(167)` over the field with two elements (Eichler–Shimura) is not stated in Lean.
+
+## 984. A supersingular curve of the network at 167 acts on the lattice of matter's roots, 2027-01-02
+
+Tom: "please go for it", of a link between the network at 167 and the roots of `E₈`. `Vendor/Whole/Jan01/CuspDressing/CurveOnRoots.lean`, `RH.CuspDressing.CurveOnRoots`, standard axioms, no `sorry`, checked as one file.
+
+**What was there, not joined.** The quarter turn `ι` and Frobenius `π` of `y² = x³ − x` at `p ≡ 3 (mod 4)`, `ι² = −1`, `π² = −p`, `πι = −ιπ` (`RH.FltInputs.OggShtuka.schwarzschild_quaternion_algClosed`); the 240 roots that `α`'s equation uses (`e8RootsDbl`); `E₈` as octonions (`RH.Connect.Octavians`), from which the formulas are taken.
+
+**Proved.**
+- `turn_sq`, `frob_sq`, `frob_turn`: the same three relations between maps of `E₈` to itself, left multiplications by octonions, for `p = (2a+1)² + (2b+1)² + (2c+1)² + 4(x² + y² + z²)`; `half_add_half`: `(1 + π)/2` keeps the lattice.
+- **`turn_roots`**: the quarter turn carries the 240 roots to the 240 roots, and none to itself.
+- **`order_on_roots`**: `ℤ⟨ι, π⟩` acts on `E₈`, and only `0` acts as `0`.
+- **`curve_and_roots`**: at 167 that one ring acts on the curve and on `E₈`.
+
+**What it teaches.** The two objects of the equation for `α`, the network and the roots, have a ring in common: the endomorphisms of one of the network's fifteen curves.
+
+**Not here.** Why matter goes by the roots. The step `B₂(167)` on the roots. Anything that singles out 167: 167 is one of many such `p`. The other fourteen curves. The choice of `ι` and `π` in `E₈`.
+
+**Triviality.** That a definite quaternion order acts on `E₈` is known; the join is new.
+
+## 985. One number: no light lost, one unit in a cell, the least free energy; and matter's law in the derivation of `α`, 2027-01-02
+
+`Vendor/Whole/Jan01/OneLagrangian/OneNumber.lean`, `RH.OneLagrangian`, standard axioms, no `sorry`, checked as one file.
+
+- **`alpha_from_laws`**: `alpha_chain` with "nothing of matter is lost" (`RH.CuspDressing.matter_law`) in the place of "the chances add up to one".
+- **`one_number`**: the number at which nothing of light is lost is the one at which a cell holds one unit (`CellHoldsOne`, so that of `light_between`, with Maxwell's equation), and there `free (137 + δ)` is least.
+- **`events`**: the fourth premise of `alpha_chain`, that `δ` stands beside the 137, in the form that matter's hops are independent events on the length `log β` (`gas_of_events`).
+
+**Triviality.** Named theorems end to end. No premise is proved.
+
+## 986. `1/α = 137.0359991494…` is algebraic of degree exactly 16, 2027-01-02
+
+`Vendor/Whole/Jan01/CuspDressing/Degree.lean`, `RH.CuspDressing.Degree`, standard axioms, no `sorry`, checked as one file.
+
+- **`headline_degree`**, `headline`, **`headline_irrational`**: the one solution of the equation with the rule for `δ` has degree 16 over `ℚ`, and is irrational. Before, only the thesis's older value had this (`RH.ThesisCh6.DegreeAlpha.alpha_degree`, join 778). The method is that file's, Rabin's test, here modulo 67.
