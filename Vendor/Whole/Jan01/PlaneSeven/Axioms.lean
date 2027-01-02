@@ -14,6 +14,9 @@ import Vendor.Whole.Jan01.PlaneSeven.FrobeniusPass
 import Vendor.Whole.Jan01.PlaneSeven.Electron197
 import Vendor.Whole.Jan01.PlaneSeven.Frobenius197
 import Vendor.Whole.Jan01.PlaneSeven.Cell197
+import Vendor.Whole.Jan01.PlaneSeven.Electron263
+import Vendor.Whole.Jan01.PlaneSeven.Frobenius263
+import Vendor.Whole.Jan01.PlaneSeven.Cell263
 
 #print axioms RH.PlaneSeven.same_colour_far
 #print axioms RH.PlaneSeven.neighbours
@@ -227,3 +230,32 @@ import Vendor.Whole.Jan01.PlaneSeven.Cell197
 #print axioms RH.PlaneSeven.frob8_mem
 #print axioms RH.PlaneSeven.frobenius197_is_pi
 #print axioms RH.PlaneSeven.cm8_cell_and_frobenius
+#print axioms RH.PlaneSeven.ramified263
+#print axioms RH.PlaneSeven.maximal263
+#print axioms RH.PlaneSeven.relations263
+#print axioms RH.PlaneSeven.ss_pow_263
+#print axioms RH.PlaneSeven.rho263_mul
+#print axioms RH.PlaneSeven.rho263_eq_zero
+#print axioms RH.PlaneSeven.residue_frobenius263
+#print axioms RH.PlaneSeven.frobenius263_is_crossM
+#print axioms RH.PlaneSeven.sqrt263_is_sheetM
+#print axioms RH.PlaneSeven.frobenius263_exchanges
+#print axioms RH.PlaneSeven.frobenius263_makes_the_pass
+#print axioms RH.PlaneSeven.the_pass_at_263
+#print axioms RH.PlaneSeven.cm8_anticomm263
+#print axioms RH.PlaneSeven.natCard_cm8_263
+#print axioms RH.PlaneSeven.cm8_trace263
+#print axioms RH.PlaneSeven.frobenius263_sq
+#print axioms RH.PlaneSeven.frobenius263_relations
+#print axioms RH.PlaneSeven.muon_level_frobenius
+#print axioms RH.PlaneSeven.emb263_square
+#print axioms RH.PlaneSeven.norm_trace_zero263
+#print axioms RH.PlaneSeven.unique_frob263
+#print axioms RH.PlaneSeven.no_sqrt_neg_one263
+#print axioms RH.PlaneSeven.sch_iota_end
+#print axioms RH.PlaneSeven.no_quarter_turn263
+#print axioms RH.PlaneSeven.sqrt_card_ker263
+#print axioms RH.PlaneSeven.cell263_j
+#print axioms RH.PlaneSeven.cm8_is_cell263
+#print axioms RH.PlaneSeven.frobenius263_is_pi
+#print axioms RH.PlaneSeven.cm8_cell_and_frobenius263

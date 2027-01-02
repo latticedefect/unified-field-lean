@@ -6,7 +6,7 @@ import Vendor.Whole.Jan01.PlaneSeven.Frobenius197
 
 Tom, 2027-01-01: "prove it at 263 for the muon".
 
-`Frobenius263.lean` at 263, word for word: at 263, `−2` is not a square (`263 ≡ 7 mod 8`), so `u²⁶³ = −u` for `u² = −2`, and the Frobenius turns the tree's `√−2` (`cm8_alpha`)
+`Frobenius197.lean` at 263, word for word: at 263, `−2` is not a square (`263 ≡ 7 mod 8`), so `u²⁶³ = −u` for `u² = −2`, and the Frobenius turns the tree's `√−2` (`cm8_alpha`)
 round.
 
 **Proved here**, no hypothesis.

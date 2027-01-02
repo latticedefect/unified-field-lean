@@ -7,15 +7,15 @@ import Vendor.Whole.Dec31.RootTriangle.NodeSymmetry
 
 Tom, 2027-01-01: "prove it at 263 for the muon".
 
-`Cell263.lean` at 263, with one step more. At 263 the curves `j = 1728` and `j = −3375` are both ordinary, and the loop `√−2` leaves only `j = 8000`. At 263, `263 ≡ 3 mod 4`, the
+`Cell197.lean` at 263, with one step more. At 197 the curves `j = 1728` and `j = −3375` are both ordinary, and the loop `√−2` leaves only `j = 8000`. At 263, `263 ≡ 3 mod 4`, the
 curve `j = 1728` is supersingular too, and it is ruled out by its quarter turn instead.
 
-**Used by name.** As in `Cell263`, with `RH.OggShtuka.exists_sch_iota` (the quarter turn `(x, y) ↦ (−x, iy)` of `y² = x³ − x`) and `rational_of_formula`.
+**Used by name.** As in `Cell197`, with `RH.OggShtuka.exists_sch_iota` (the quarter turn `(x, y) ↦ (−x, iy)` of `y² = x³ − x`) and `rational_of_formula`.
 
 **Proved here**, no hypothesis.
 * `emb263_square`: every element of `O263` solves `q² − tq + n = 0`. **`no_sqrt_neg_one263`**: no element of `O263` squares to `−1`: it would be rational, or of trace 0 and
   norm 1, and `8n = B² + 526x₂² + 263x₃²` has no such solution.
-* `sch_iota_rational`, `sch_iota_sq`: the quarter turn is a rational endomorphism, and twice it is `−1`.
+* `sch_iota_end`: the quarter turn is a rational endomorphism, and twice it is `−1`; `no_quarter_turn263`: so a curve with `j = 1728` does not have `O263` for its ring.
 * **`cell263_j`**: every supersingular curve in characteristic 263 with endomorphism ring `O263` has `j = 8000`: the loop `√−2` gives the three factors; `j = −3375` is ordinary at 263
   (`−7 ≡ 16²`); and `j = 1728` would put the quarter turn, a square root of `−1`, into `O263`.
 * **`cm8_is_cell263`**: the endomorphism ring of `y² = x³ + 4x² + 2x` in characteristic 263 is carried by an isomorphism of rings onto `O263`.
