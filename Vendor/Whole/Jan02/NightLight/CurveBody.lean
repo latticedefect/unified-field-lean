@@ -188,6 +188,17 @@ theorem curve_body : interval (curveVec W) = 4 * p - W.traceOfFrobenius ^ 2 ∧ 
     rw [hb] at h
     exact (Nat.prime_iff_prime_int.1 hp.out).not_isSquare ⟨b, by linarith⟩
 
+/-- **Hasse's bound, derived from causality.** The degrees of `1` and `−π` are the displacement `(#E(𝔽_p), 1, p)`, no two endomorphisms
+are faster than light because the degree is a positive form (`never_faster`), and the curve is not light (`curve_body`); so
+`|#E(𝔽_p) − (p + 1)| < 2√p`. -/
+theorem hasse_from_causality : |(W.card : ℝ) - (p + 1)| < 2 * √(p : ℝ) := by
+  have hs : √(p : ℝ) ^ 2 = p := Real.sq_sqrt (Nat.cast_nonneg p)
+  have e : ((interval (curveVec W) : ℤ) : ℝ) = (2 * √(p : ℝ)) ^ 2 - ((W.card : ℝ) - (p + 1)) ^ 2 := by
+    rw [curveVec, interval_points]; push_cast; rw [mul_pow, hs]; ring
+  have h : (0 : ℝ) < ((interval (curveVec W) : ℤ) : ℝ) := by exact_mod_cast (curve_body W).2
+  rw [e, sub_pos] at h
+  exact abs_lt_of_sq_lt_sq h (by positivity)
+
 /-- **The displacement is a place of the crystal exactly if the trace is even.** -/
 theorem in_crystal_iff : Fcc (curveVec W) ↔ Even W.traceOfFrobenius := by
   have h := card_eq W
@@ -263,3 +274,4 @@ end RH.NightLight.CurveBody
 #print axioms RH.NightLight.CurveBody.curve_energy
 #print axioms RH.NightLight.CurveBody.one_mass
 #print axioms RH.NightLight.CurveBody.root_of_mass
+#print axioms RH.NightLight.CurveBody.hasse_from_causality

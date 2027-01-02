@@ -25044,3 +25044,11 @@ It joins join 1105 to OpenAI's qualitative Chebotarev (`OAI.NumberTheory.Extende
 **Proved**, for every Galois number field `K`: **`splits_iff`**: OpenAI's `Primes.Splits K p`, every place over `p` of degree `e f = 1`, is `RH.SplitPrimes.Splits K p`. **`aux_prime`**: their `auxPrime` field, a split prime with `m² ≤ log p ≤ 2m²` for all large `m`, follows from `split_window`, whose window is of length at most 1 in `log p`. **`split_primes_unbounded`**: for every `N` a prime above `N` splits completely; the tree had it only for `K ⊂ ℂ`, from their Chebotarev.
 
 **What it teaches.** The one thing about the split primes that OpenAI needed from Chebotarev follows from counting them as the primes are counted. Their `band` field, a lower bound for every Frobenius class, does not follow from this: it is about the other classes.
+
+## 1110. Hasse's bound, derived from causality, 2027-01-02
+
+`Vendor/Whole/Jan02/NightLight/CurveBody.lean`, `RH.NightLight.CurveBody.hasse_from_causality`, standard axioms, built; a line of `RH.OneTheory.theory` in place of `hasse_is_causal`.
+
+**Proved**, for every elliptic curve over `𝔽_p`: `|#E(𝔽_p) − (p + 1)| < 2√p`, from three steps of join 1026 put together: no two endomorphisms of a curve are faster than light, because the degree is a positive form (`never_faster`); the degrees of `1` and `−π` are `(#E, 1, p)` (`curve_vector`); and the curve is not light, because `p` is not a square (`curve_body`).
+
+**What it is.** Hasse's own proof, read in the crystal of light: the bound is the speed limit of the degree form. Join 1026's `hasse_iff_causal` was only the identity between the two statements; this is the bound itself, derived. Tom 2027-01-02: "chase it".

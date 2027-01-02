@@ -247,8 +247,9 @@ structure Bridges : Prop where
   round_hole : type_of% @RH.HoleSheet.frobenius_round
   /-- The corners of the plane's seven colours are the prime ladder at 7, and their lattice is `E₈` with 240 roots. -/
   corners_e8 : type_of% @RH.PlaneSeven.corners_give_e8
-  /-- Hasse's bound is causality: a curve over `𝔽_q` is a displacement `(#E, 1, q)` of the crystal of light, never faster than light. -/
-  hasse_is_causal : type_of% @RH.NightLight.CurveBody.hasse_iff_causal
+  /-- Hasse's bound, derived from causality: the degrees of two endomorphisms of a curve are a displacement of the crystal of light that
+  is never faster than light, because the degree is a positive form; for `1` and `−π` it is `(#E(𝔽_p), 1, p)`, and it is not light. -/
+  hasse_from_causality : type_of% @RH.NightLight.CurveBody.hasse_from_causality
   /-- Hecke's step at a prime is a Lorentz boost of the crystal of light by `log p`, with a shear and a scale. -/
   hecke_is_boost : type_of% @RH.NightLight.HeckeBoost.hecke_is_boost
   /-- A Hecke cover of a Gowdy universe is a boost and a shear of its shape at every place ... -/
@@ -263,6 +264,9 @@ structure Bridges : Prop where
   zeros_never_warm : type_of% @RH.NightQuantum.JoinedPair.zeros_never_warm
   /-- At every prime level only what is the same at every supersingular curve commutes with the Hecke step. -/
   place_energy : type_of% @RH.NightQuantum.PlaceEnergy.only_constant_every_level
+  /-- The waves across a field that makes pairs, in a box, are counted by Riemann and Roch's theorem on the whole numbers: their sum is the
+  size of the box times `e^{h⁰(−D)}`, `D` the Arakelov divisor whose degree is the logarithm of that size. -/
+  pairs_by_riemann_roch : type_of% @RH.ShrinkingPair.HowOften.across_sum
 
 /-- **What follows from accepted Lean not compiled here**, as implications from its named statements. -/
 structure Accepted : Prop where
@@ -364,14 +368,15 @@ theorem theory : Theory where
       monster_clock := @RH.InterferenceStitch.frobenius_keeps_iff_monster
       round_hole := @RH.HoleSheet.frobenius_round
       corners_e8 := @RH.PlaneSeven.corners_give_e8
-      hasse_is_causal := @RH.NightLight.CurveBody.hasse_iff_causal
+      hasse_from_causality := @RH.NightLight.CurveBody.hasse_from_causality
       hecke_is_boost := @RH.NightLight.HeckeBoost.hecke_is_boost
       cover_is_boost := @RH.NightLight.CoverBoost.cover_is_boost
       cover_rapidity := @RH.NightLight.CoverBoost.rapidity_is_clock
       flips_are_points := @RH.NightLight.PointsAndTrees.flips_are_points.{0}
       light_misses_none := @RH.NightLight.FlipRate.light_misses_none
       zeros_never_warm := @RH.NightQuantum.JoinedPair.zeros_never_warm
-      place_energy := @RH.NightQuantum.PlaceEnergy.only_constant_every_level }
+      place_energy := @RH.NightQuantum.PlaceEnergy.only_constant_every_level
+      pairs_by_riemann_roch := @RH.ShrinkingPair.HowOften.across_sum }
   accepted :=
     { wave_wilson := @RH.GLnGalois.wilson_of_wave
       wave_ramanujan := @RH.GLnWaves.ramanujan_of_gln
