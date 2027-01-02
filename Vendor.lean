@@ -17530,3 +17530,4 @@ import Vendor.Whole.Jan01.Sunrise.Sunrise
 import Vendor.Whole.Jan01.Sunrise.Axioms
 import Vendor.Whole.Jan01.NumberFieldBSD.Statement
 import Vendor.Whole.Jan01.NumberFieldBSD.Uses
+import Vendor.Whole.Jan01.NumberFieldBSD.Curve

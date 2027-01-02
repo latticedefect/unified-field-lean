@@ -22282,3 +22282,9 @@ Tom, 1 January: "keep mining", "Commit, then bridge". `Vendor/Whole/Jan01/Number
 
 **Named.** `RH.NumberFieldBSD.NumberFieldBSDStatement`: for every abelian variety `A` over every number field `K`, `A(K)` finitely generated, every Ш finite, arithmetic data and a Hasse–Weil `L` exist, `ord_{s=1} L = rank A(K)` and `L^{(r)}(1)/r!` is the BSD quotient of every choice of data. Their lines 1–154 (`Points`, `IsAV`, the Euler product, the Tate module) are word for word the tree's `BSDSpec.Abelian.StatementsAbelianEuler` (ERH port, used by `Dec27/GLnPolarized`, `Dec28/WeilDischarge`) and are imported; lines 155–636 copied word for word in their namespaces. **Proved from it.** `mordellWeil`, `sha_finite`, `rank_eq_order`, `leading_eq`, `L_one_ne_zero_iff` (`L(A, 1) ≠ 0 ↔ rank A(K) = 0`). **Not here.** The bridge from a `WeierstrassCurve` over ℚ to `Points ℚ`, which would identify this with `weakBSD_rat` and `RH.StrongBSD.StrongBSD`.
 
+## 922. An elliptic curve over ℚ in OpenAI's number-field BSD: the order and the leading coefficient of `curveL`, 2027-01-01
+
+Tom, 1 January: "Commit, then bridge", "just cite it". `Vendor/Whole/Jan01/NumberFieldBSD/Curve.lean`, `RH.NumberFieldBSD.Curve`.
+
+**Cited.** `CurveAbelian`: every elliptic curve over ℚ is an abelian variety `A : Points ℚ` with `A(ℚ) ≃+ E(ℚ)` and the tree's `curveL E` as a Hasse–Weil `L`-function: OpenAI's accepted comparison in the ERH port (`BSD/Common/Cubic/{Compat, Basic}`, `BSD/Comparator/Elliptic/{Factors, Fresh, EulerProduct}`), stated in the challenge's terms, not word for word (their group schemes' cone does not build on our pin). **Proved from it and join 921's `NumberFieldBSDStatement`.** `curve_order` (`ord_{s=1} curveL E = rank E(ℚ)`, agreeing with `order_curveL_eq_finrank`), `curve_sha_finite`, `curve_leading` (`curveL^{(r)}(1)/r!` is the BSD quotient of every choice of data). **Not here.** The quotient `X.B` against `RH.StrongBSD`'s `Ω R |Ш| ∏c_p / |tors|²`.
+
