@@ -579,6 +579,24 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - ym_gap: `SliceRatio` `RatioBaseAt` `PeriodRate` `OwnStart` `HasMassGap` `WordLossContraction` `CompressionAt` `DoublingBoundAt`
 - where: Dec23/OneBox, Dec25/PatchGap, Dec25/SpectralWeight, Dec29/PatchBox, Dec29/PatchWide, Dec29/SU3Floor, Dec28/OneTorusChain, Dec28/BoundedExcess, Dec27/Condensation, Dec27/OwnTorus, Dec25/YmChainJoins, Dec25/YmGapSupplied, Dec29/YMLight, Dec25/IndexFlow, Dec31/CurvatureGap, Jan01/Bottleneck
 
+### @onepoint: Yang–Mills quantum mechanics; constant gauge fields, zero modes, `x²y²` model; flat directions; Simon's theorem; Rellich–Kondrachov compactness; Perron–Frobenius
+- plain: the colour field at one point of space, held by what does not commute, and light, which is not held
+- names: `ColourPoint` `colour_at_one_point` `commutator_holds` `gap_scaling` `gap_pos` `level_scaling` `vacuum_colourless` `light_no_levels` `compact_form` `Confines` `first_lt_second` `potential_is_strength`
+- formulas: `−(g²/2) Δ + (1/2g²) Σ |A_i × A_j|²` `g^(2/3)`
+- where: Jan02/ColourPoint, Dec31/GaugeUniverse (the classical field)
+
+### @colourroot: Einstein–Yang–Mills, Bianchi IX with an SU(2) field; electric and magnetic walls of the cosmological billiard; quantum cosmology with matter; Wheeler–DeWitt with a gauge field
+- plain: the colour field at one point of a universe that moves: near the singularity the table does not feel it
+- names: `ColourRoot` `gravity_and_colour_at_one_point` `walls_with_colour` `einstein_colour_iff` `yangMills_colour_iff` `field_wall` `tendsto_with_weight` `alongAll` `mag` `loadA` `joint` `sol`
+- formulas: `e^(2b_i) (π_i² + B_i²)` `φ_i − φ_j φ_k` `½ e^(4b_i)`
+- where: Jan02/ColourRoot, Jan02/ColourPoint, Jan01/MatterFlow (one colour), Dec31/GaugeUniverse, Dec24/GravityLaw/QuantumWalls (gravity alone)
+
+### @lightcircle: Einstein–Maxwell Gowdy metrics; Bonnor transformation; electromagnetic field on T³; sigma model for electrovacuum; Root II with light
+- plain: light is gravity's second polarisation, and the quantum circle of tables follows it
+- names: `LightCircle` `lit_iff_vacuum` `partP` `partL` `backP` `backL` `rootIILight` `EveryLit` `OnlyLit` `LitPair` `one_state` `place` `light_is_followed`
+- formulas: `(τ − P)/2` `(λ + τ − 2P)/4` `ψ + i e^((P − τ)/2)`
+- where: Jan02/LightCircle, Dec31/RipplesLight (streams of light), Jan01/ShrinkingPair (`IsLit`), Dec24/GravityLaw/Gowdy
+
 ### @block: Renormalisation group; block-spin transformation; Migdal–Kadanoff recursion
 - plain: look at the grid from twice as far away
 - names: `Purer` `PurityStep` `MKPurity` `mkStep` `mkIter` `OneStepAbove` `MoveRateAbove` `DoublingStep` `RunStep` `twLoss` `decimation` `defB` `CompressionAt` `bond.?moving` `D_sandwich` `ShellDrop` `Migdal` `Kadanoff` `blocking` `renormali[sz]ation` `coarse box` `same table`

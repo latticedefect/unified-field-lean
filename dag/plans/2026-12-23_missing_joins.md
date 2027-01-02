@@ -25206,3 +25206,68 @@ Tom: "Yes, prove it", item 1 of `2027-01-02_folder_comparison.md`. `Vendor/Whole
 **Triviality.** Deligne's bound in weight two through the toric part of `J₀(Lp)`. The proof is that of level 1 with the level changed.
 
 **Not here.** `ℓ ∣ L`, where the step is `U_ℓ` and has no `ℓ + 1` out of every place. The count of places at a given level. One instance written out, such as the 42 places of the Eichler order of level 2 at 167 (`RH.JLEveryLevel.card_places`).
+
+## 1115. Colour at one point of space: what does not commute is held, with a gap at every coupling, and light is not, 2027-01-02
+
+Tom, 2027-01-02: "should we build up from the basics", "Colour at one point". `Vendor/Whole/Jan02/ColourPoint/` (`Form`, `Compact`, `Colour`, `Light`, `Levels`, `Positive`, `Vacuum`, `OnePoint`, `Join`), `RH.ColourPoint`, standard axioms, no `sorry`, built.
+
+**What was there.** Gravity has a theory at one point (Root I) and on a circle (Root II). On the gauge side the tree began at the four-dimensional lattice; the classical `SU(2)` field on a closed universe is `RH.GaugeUniverse`. No Rellich theorem in the tree or in Mathlib.
+
+**Proved**, no hypothesis, for `H_g = -(g²/2) Δ + (1/2g²) Σ |A_i × A_j|²` on `L²(ℝ⁹)`, `SU(2)` fields constant in space.
+
+- **It is the tree's field.** `potential_is_strength`: the potential is `(1/4g²) Σ F²` of `RH.GaugeUniverse.strength` for a potential that is the same everywhere.
+- **The inequality.** `commutator_holds`: `2 Σ_j ∫ ρ_j |f|² ≤ ∫ |∇f|² + ∫ Σ |A_i × A_j|² |f|²`, `ρ_j ≥ |A_j| − 1`. At right angles to `A` the field is an oscillator of rate `|A|`.
+- **Levels.** `compact_form` (Rellich on `ℝⁿ` for a confining energy), `exists_levels`, `level_pos`: at every `g > 0` a basis of levels going to infinity, all above zero.
+- **Scaling.** `level_scaling`: `λ_n(g) = g^(2/3) λ_n(1)`, exactly.
+- **The gap.** `gap_pos`, `gap_scaling`: `λ₁(g) − λ₀(g) = g^(2/3) (λ₁(1) − λ₀(1)) > 0`, at every coupling. `first_lt_second`: for every energy of this kind with motion and a list of levels.
+- **The vacuum.** `vacuum_colourless`: one state, positive almost everywhere, unchanged when the colours are turned.
+- **Light.** `light_low`, `light_no_levels`: with one colour there are infinitely many orthonormal states of energy at most any `ε > 0`, and no list of levels. `flat`: classically colour too is free, along fields that line up.
+- `colour_at_one_point`: the gap, the scaling and light in one statement.
+
+**What it teaches.** The gap at one point is quantum and comes only from what does not commute. It is there at weak coupling as at strong, and it goes to zero with the coupling as a power, `g^(2/3)`.
+
+**Triviality check.** Discreteness is B. Simon's theorem (1983) and the scaling is a change of variable; the work is the Lean.
+
+**Not here.** Any volume. It gives no bound on `SmallBox` at large `β` and nothing on `ℝ⁴`. Gravity: the next rung is the same field at one point of a universe that moves (Root I with colour).
+
+## 1124. Gravity and colour at one point of space: near the singularity the table does not feel the colour, 2027-01-02
+
+Tom, 2027-01-02: "Next step", after join 1115. `Vendor/Whole/Jan02/ColourRoot/` (`AddWeight`, `Joint`, `Walls`, `Classical`, `FieldMotion`, `Root`), `RH.ColourRoot`, standard axioms, no `sorry`, built.
+
+**What was there.** Root I: the quantum states of a closed universe near its singularity are the Hecke waves, the walls from the real potential (`QuantumWalls.dirichlet_walls`). The field: one colour along one side, classical (`RH.MatterFlow.einstein_light_iff`), or one function for all three (`RH.GaugeUniverse.isGaugeUniverse_iff`). The quantum field without gravity, at one point (join 1115). Nothing quantum with both.
+
+**Proved**, no hypothesis, for `A = Σ φ_i(t) σ^i T_i`, each colour along its own side.
+
+- **Einstein's equations.** `einstein_colour_iff`: the constraint has `2κ Σ e^(2b_i) (π_i² + B_i²)/(2e²)`, `B_i = φ_i − φ_j φ_k`; each colour pulls its own side in and pushes the other two out. `stress_all`: the stress is diagonal.
+- **The field's equations.** `yangMills_colour_iff`, and `field_hamilton`: they are the motion of the energy in the constraint. `mag_commutator`: `B_i` is the side's own term and the commutator of `RH.ColourPoint`.
+- **The wall.** `field_wall`: `e^(2b_i)` times something not negative, on the plane `b_i = 0` of gravity's `½ e^(4b_i)`, half as steep.
+- **The quantum limit.** `walls_with_colour`: for every strength of the field, a wave `f` of the geometry and a state `χ` of the field unchanged when the colours are permuted, the joint solution with the source `f ⊗ χ` tends to `u ⊗ χ`, `u` gravity's own limit: zero beyond the walls, `L u = f − (1 + η) u` on the tile, `L` with the Hecke waves. The energy of the field tends to zero.
+- **Why.** `tendsto_with_weight`, for any two Hilbert spaces: what only adds energy, and weighs nothing in the limit on a total set, does not change the limit.
+- `gravity_and_colour_at_one_point`: all of it in one statement.
+
+**What it teaches.** Near the singularity gravity rules: the colour's wall stands where gravity's stands, so the table is the same triangle and the waves on it are the Hecke waves, whatever the strength of the colour. The colour is carried along in the state it had. Number theory at the singularity survives matter of this kind.
+
+**Triviality check.** That a Yang–Mills field gives walls on gravity's own planes in four dimensions is known (Damour, Henneaux, Nicolai). New is the limit as a theorem about operators, and the Lean.
+
+**Not here.** States of the field that change when the colours are permuted: the geometry's part is then not odd, and the waves of the larger triangle come in. A field whose colours are turned against the sides. The quantisation of the field's part on a slice is put in, `π_i → −i ∂_i`; gravity's part is `quantum_polar`. One point: nothing on the four-dimensional gap.
+
+## 1129. Light on the circle: light is gravity's second polarisation, and the quantum circle of tables follows it, 2027-01-02
+
+Tom, 2027-01-02: "Light on the circle", after joins 1115 and 1124. `Vendor/Whole/Jan02/LightCircle/` (`OneColour`, `Dictionary`, `Quantum`), `RH.LightCircle`, standard axioms, no `sorry`, built.
+
+**What was there.** Root II: the quantum lattices of tables follow every vacuum Gowdy metric and only those (`rootIIVacuumUnfolded`), two polarisations `P`, `Q`. Light as a source on the circle, as streams without a field (`RH.RipplesLight.rootII_light`). Light as one colour of the gauge field on any metric, for the hole that turns and has a charge (join 1118; its general lemmas are repeated in `OneColour`). No electromagnetic field on a Gowdy metric.
+
+**Proved**, no hypothesis.
+
+- **The dictionary.** `lit_iff_vacuum`: the Gowdy metric with the one polarisation `P`, `λ`, and light with the potential `ψ dσ`, solves Einstein's equations with the stress of light, and light Maxwell's, exactly if `((τ − P)/2, ψ, (λ + τ − 2P)/4)` is a vacuum Gowdy metric. Every open set, all `C²` functions, coefficient of `ψ` one. `combine`: at each point the one set of equations is a combination of the other.
+- **Root II with light.** `rootIILight`: one choice of observables, evolutions and numbers of points with which the quantum lattice follows every vacuum metric and every such metric with light (no relabelling fixes it as a whole at any time; the walls are met in a null set), and what its states follow, without ripples and with momentum zero, solves Einstein's and Maxwell's equations.
+- `place`: the table's point is `z = ψ + i e^((P − τ)/2)`. `partner_lit`, `one_state`: the same states follow a vacuum metric and its partner with light.
+- **Light is in it.** `flight_lit`, `flight_shines`, `light_is_followed`: an electric field along one circle, `ψ = 1/4 + 2 tanh(τ/20)`, changing in time, and followed.
+
+**What it teaches.** The quantum circle of tables does not know whether it is gravity with two polarisations or gravity with one and light: light and the second polarisation are one wave, read by two dictionaries. No new quantum theory was needed for light on the circle.
+
+**Correction.** I expected the table to become the complex hyperbolic plane. For one polarisation with light along one circle it stays the same hyperbolic plane. On paper, the general case, both polarisations and both potentials, has the complex hyperbolic plane, with this one in it.
+
+**Triviality check.** The transformation is Bonnor's (1954, 1961). New: the theorem on the tree's metric for every open set, and its use for the quantum lattice.
+
+**Not here.** Both polarisations together with light; light along both circles. The walls of the table for light are put in: `ψ ↦ −ψ` is the conjugation of charge, `ψ ↦ ψ + 1` a shift by the unit of the circle's holonomy, the inversion mixes the metric and light. Colour on the circle. A fixed `ħ`.
