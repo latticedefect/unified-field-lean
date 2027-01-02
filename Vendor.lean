@@ -17442,6 +17442,10 @@ import Vendor.Whole.Jan01.ShrinkingPair.Balanced
 import Vendor.Whole.Jan01.ShrinkingPair.SmallMoves
 import Vendor.Whole.Jan01.ShrinkingPair.MergeOrPass
 import Vendor.Whole.Jan01.ShrinkingPair.PairMaking
+import Vendor.Whole.Jan01.ShrinkingPair.LightPays
+import Vendor.Whole.Jan01.ShrinkingPair.OneWave
+import Vendor.Whole.Jan01.ShrinkingPair.ElectronWave
+import Vendor.Whole.Jan01.ShrinkingPair.HowOften
 import Vendor.Whole.Jan01.PairWaves.Source
 import Vendor.Whole.Jan01.PairWaves.Interference
 import Vendor.Whole.Jan01.PairWaves.Fringes

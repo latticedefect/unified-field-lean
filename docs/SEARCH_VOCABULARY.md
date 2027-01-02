@@ -397,6 +397,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - formulas: `2/V` `(e + 1)/(e − 1)` `M(e − 1)/2` `q/r₊ = tanh (α/2)` `|μ| < ε`
 - where: Jan01/ShrinkingPair (PairMaking, Balanced, ChargedHoles), Dec23/ChemicalPotential (ChargedGas, HawkingPotential), Dec24/PenroseProcess, Jan01/LightVortex (EnergySpin, Winding), docs/DERIVATION_CHAIN_CLEAN.md §2.3.9
 
+### @howoften: Schwinger pair production rate; Landau–Zener formula, adiabatic transition; parabolic cylinder (Weber) function; Dirac equation in a constant electric field; vacuum persistence; Breit–Wheeler, threshold of pair production (1.022 MeV)
+- plain: how often an electron and a positron come out of an electric field; what energy light needs to make them; neutrinos made at the big bang
+- names: `OneWave` `chance` `Wave` `middle` `ElectronWave` `electron_chance` `dirac_plane` `sea_to_air` `levels` `bang_chance` `HowOften` `how_often` `made_eq` `across_sum` `none_at_all` `no_mass` `edge_exponent` `LightPays` `light_pays_iff` `light_must_bring` `two_rays` `rest_gives_two` `tunnelling through the gap` `Dirac sea`
+- formulas: `e^(−πκ²)` `ε²/(4π³) · e^(−πm²/ε)` `2m + 2m²/M` `Σ e^(−jπm²/ε)/j²` `ε²/(24π)` `e^(−πp²/γ)`
+- where: Jan01/ShrinkingPair (LightPays, OneWave, ElectronWave, HowOften, PairMaking), Dec24/GravityLaw/Bogoliubov (Gamma, Spectral), Nov08/ThetaOrbits (`hasSum_lattice`), docs/DERIVATION_CHAIN_CLEAN.md §2.3.9, literature/papers/boyle2018neutrinodm.md
+
 ### @interference: Interference; superposition; sum over paths; path integral; decoherence; visibility; which-way record; dephasing
 - plain: two ways to one place add as amplitudes; a record or a long look takes the fringes away
 - names: `all_paths` `two_ways` `fringes` `seen` `visibility` `no_fringes` `pattern_follows` `fringes_wash` `time_reads` `time_is_snap` `path_sum` `sum_over_paths` `told_alone` `record_iff` `readout` `snap` `superposition` `born_conservation` `round_trip` `pair_min` `density_is_fringes` `wave_is_two_ways` `readout_is_time` `grating` `slits` `powers_are_gratings` `factor_is_last_light`

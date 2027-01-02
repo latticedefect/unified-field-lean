@@ -270,7 +270,7 @@ I read `docs/DERIVATION_CHAIN_CLEAN.md` lines 4531–10526 in full. I also read 
 | 2.3.7 (5756) | Type I (W = 0) E = ℏω; Type II (W ≠ 0) E = mc² | `RH.MassRule.light_iff`, `one_colour_is_light` | PARTLY | On the tree's crystal, light is one colour repeated. |
 | 2.3.8 (5784) | absorbing a photon at extremality needs L = 2GME/c³ | — | OPEN | The derivative of J = GM²/c: dJ/dM = 2GM/c. One line. |
 | 2.3.8 (5803) | Ω_H = c³/(2GM) = c/ℓ_P at M_P | `RH.TurnHand.node_rate`: Ω_H = 1/(2M) | PROVED / WRONG | At M_P it is c/(2ℓ_P), not c/ℓ_P. R12-30: "twice too big". |
-| 2.3.9 (5948) | pair production: windings +1 + (−1) = 0; threshold 2m_e | — | FIT | — |
+| 2.3.9 (5948) | pair production: windings +1 + (−1) = 0; threshold 2m_e | `ShrinkingPair.LightPays.light_pays_iff`, `PairMaking.backward_is_anti` | the energy and the two directions of time PROVED (joins 944, 982); the cells a reading | the exact threshold at a nucleus of mass M is `2m + 2m²/M` |
 | 2.3.9 (5990) | annihilation 428 + 428 → 2 × 429 | — | WRONG | 856 ≠ 858. |
 | 2.3.9 (6012) | electron shell distribution [1, 54, 194, 179] | — | FIT | It sums to 428; nothing derives it. |
 | 2.4.1a (6060) | pc/E = sin θ_v, mc²/E = cos θ_v; E² = p²c² + m²c⁴; γ = sec θ_v | `RH.MassRule.energy_momentum`: 3·interval = 4(height² − Nhex) | PROVED (on the crystal) | — |

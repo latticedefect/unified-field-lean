@@ -23496,3 +23496,29 @@ Tom, 1 January: "Do j = 0". `Vendor/Whole/Jan01/ZerosBalance/JZero.lean` (namesp
 **Triviality.** FLT's theorems carry the weight; new is that the tree's lattice `I` is the class of `j = 0`, by maximality and the two-class argument.
 
 **Not here.** An explicit `ℤ`-basis of `O_L(I)` and its six units; the residue field's `ZMod 11`-algebra instances are hypotheses.
+
+## 982. How often pairs form, and what the light must bring: `ε²/(4π³) · e^(−πm²/ε)` for each volume and time, the waves counted by Riemann and Roch on the whole numbers; `2m + 2m²/M` at a nucleus, 2027-01-01
+
+Tom: "now prove how often pairs form", and "prove you need the energy requreiments I think we did this in the derivation chain". `Vendor/Whole/Jan01/ShrinkingPair/{LightPays, OneWave, ElectronWave, HowOften}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 944 had the price of a pair and no rate.
+
+**What was there.** §2.3.9 of `docs/DERIVATION_CHAIN_CLEAN.md`: `E ≥ 2 m_e c² = 1.022 MeV`, the excess is motion, a nucleus takes the momentum, and back again two rays of 0.511 MeV. The Gamma integral of Hawking's radiation (`RH.GravityLaw.Bogoliubov.gammaSq_eq`, `integrableOn_rpow_exp`). The theta sum over `cℤ` as `h⁰` of an Arakelov divisor and its Riemann–Roch (`RH.JacobianSpecZ.hasSum_lattice`, `h0_scale`, `RH.RiemannRochAttack.arakelov_rr`). Looked for and not found: Landau–Zener, Schwinger's rate, Weber's functions, Dirac's equation in a field; `literature/papers/boyle2018neutrinodm.md` names their (125) as lacking.
+
+**What the light must bring** (`LightPays`), at any place near the bodies of join 936:
+- **`light_pays_iff`**: a ray of energy `E` can make a pair of masses `m` at a nucleus of mass `M` at rest if and only if `E ≥ 2m + 2m²/M`. So always more than `2m` (`more_than_two`), and `2m` for a heavy nucleus (`heavy_nucleus`): 1.022001 MeV at lead, 1.022045 at carbon, 2.044 at another electron (`at_an_electron`).
+- `excess_is_motion`; `two_rays`: two rays need `E E' ≥ m²`; **`rest_gives_two`**: a pair at rest gives two rays of the energy `m`, opposite.
+
+**How often** (`OneWave`, `ElectronWave`, `HowOften`), in a uniform field that pulls with the force `ε`, `ħ = c = 1`:
+- **`OneWave.chance`**: for `i a' = xa + κb`, `i b' = κa − xb`, every solution that starts wholly in the lower level is above at the end with the share `e^(−πκ²)`, exactly.
+- **`ElectronWave.dirac_plane`**, **`electron_chance`**: Dirac's equation for one momentum is that law, and the share is `e^(−π(m² + p₁² + p₂²)/ε)`. `levels`: the two levels are never nearer than two rest masses.
+- **`HowOften.made_eq`**, **`how_often`**: the number of pairs in a box of side `L` in the time `T`, exactly, and for each volume and time **`ε²/(4π³) · e^(−πm²/ε)`** as the box grows. The sum over the momenta across is `e^(h⁰(D))` with `deg D = log (L√ε/2π)`, and Riemann and Roch's theorem splits off the size of the box (`across_sum`).
+- **`none_at_all`**: the chance of none falls as `e^(−w · volume · time)`, `w = ε²/(4π³) · Σ e^(−jπm²/ε)/j²`; without mass the sum is `ζ(2)` (`no_mass`).
+
+**Joined.** *To the hole of join 944:* with the field at its edge the exponent is `π (m r₊)/(eΦ)` (`edge_exponent`), `m r₊` the radius in lengths of the electron's wave; where pairs are free they can still be rare (`free_not_often`). *To the big bang:* the same theorem with the mass `γt` and no field gives `e^(−πp²/γ)`, the neutrinos of Boyle, Finn and Turok, their (125) (`ElectronWave.bang_chance`).
+
+**What it teaches.** The energy says whether, the wave says how often. No path turns round in time (`PairMaking.never_turns`), a wave does, and its chance is read off in the middle, where the two levels are nearest, from `|Γ(1 + iν)|²` and `|Γ(1/2 + iν)|²`. That first number is the one behind Hawking's radiation. And electrons in a box are counted as the sections of a divisor on the whole numbers.
+
+**Put in.** The field is uniform and holds still; each level below is full, and each electron that comes up is a pair, two for each momentum, each wave for itself. At a hole it holds for radii large against `3.9 · 10⁻¹³` m.
+
+**Triviality.** The results are Landau's, Zener's, Majorana's and Stückelberg's (1932), Schwinger's (1951) and Nikishov's (1969); the threshold is from 1934. The proof is new here: one integral that goes to zero at one end, and the symmetry `x → −x`, in place of Weber's asymptotics.
+
+**Not here.** The pairs' own field, and the force between the two. The exact rate in the field of a hole, which is not uniform. How often light does it at a nucleus (Bethe and Heitler). Anything about the 428 cells.

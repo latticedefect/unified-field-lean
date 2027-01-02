@@ -18,7 +18,9 @@ Tom, 2027-01-01: "this is like pair production in positron", of two charged bodi
 
 **Triviality check.** Stueckelberg and Feynman for the backward path, Klein and Sauter for the crossing of the bands, Denardo and Ruffini for the places of negative energy near a charged hole. The proof of the first is that the force of a field is odd in the velocity and that of the metric even. New in the tree: the potential in the gas of pairs, which was a free number, is that of the hole.
 
-**Not here.** How often pairs are made: the turn in time that `never_turns` forbids is a wave's passage through the gap (Schwinger). That an electron is such a small body, or has the cells of §2.3.9. And two holes that part are not a pair: their charges are equal, not opposite.
+**Elsewhere.** What light must bring: `LightPays.lean`. How often pairs are made: the turn in time that `never_turns` forbids to a path is a wave's passage through the gap, `OneWave.lean`, `ElectronWave.lean`, `HowOften.lean`.
+
+**Not here.** That an electron is such a small body, or has the cells of §2.3.9. And two holes that part are not a pair: their charges are equal, not opposite.
 -/
 
 set_option autoImplicit false

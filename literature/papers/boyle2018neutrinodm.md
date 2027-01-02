@@ -99,3 +99,5 @@ statement about vacua. What the tree does prove, the odd background through `a =
 input the paper takes from 1803.08928. The proved join therefore stops at the metric. Formalising the Bogoliubov
 classification (40) would be a short piece of `SL₂` linear algebra; formalising (125) needs parabolic cylinder asymptotics,
 which neither Mathlib nor the tree has.
+
+**2027-01-01, join 982.** The exact coefficient (125) for spin ½ is now a theorem: `RH.ShrinkingPair.ElectronWave.bang_chance`, `|β|² = e^(−πp²/γ)`, for every solution that starts in the lower level. Proved without the asymptotics of the parabolic cylinder functions (`OneWave.lean`). Still not in the tree: spin 0, the CPT-invariant vacuum (126) and the yield.
