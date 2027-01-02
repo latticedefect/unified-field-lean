@@ -17807,3 +17807,4 @@ import Vendor.Whole.Jan02.NightMatter.ColourActs
 import Vendor.Whole.Jan02.NightMatter.GoldenNumbers
 import Vendor.Whole.Jan02.NightMatter.TurnCount
 import Vendor.Whole.Jan02.NightMatter.ElectronClock
+import Vendor.Whole.Jan02.NightMatter.TimeDirections

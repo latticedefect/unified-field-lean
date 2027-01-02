@@ -24550,3 +24550,11 @@ The overnight run; chapter 6, item 114. `Vendor/Whole/Jan02/NightMatter/Electron
 **What it teaches.** A wave at rest moves in time by Frobenius at 2, and the minus sign after four steps is the fourth power of that Frobenius. It is so at the prime 2 alone; at `q` the step is `2/q` of the horizon (`q_step`).
 
 **Limits.** That the network's line at 197 belongs to this curve at every prime is not in the tree: they are compared at 2. Nothing about a mass.
+
+## 1051. The octonions single out no direction of time, 2027-01-02
+
+The overnight run; chapter 8, §8.1.2 (item 4). `Vendor/Whole/Jan02/NightMatter/TimeDirections.lean`, `RH.NightMatter.TimeDirections`, standard axioms, built.
+
+**`reach`**: the values at `e₇` of the derivations of the octonions are exactly the vectors with no part along `1` and none along `e₇`. The port had `14 − 8 = 6`.
+
+**Corrects** the sentence that the direction of time is "forced (proven, not chosen)": the octonions can turn `e₇` towards every imaginary direction at right angles to it, so they single out none. What can select it is something beside the octonions: on the equal-spin hole it is the hole's own rotation (`RH.NightMatter.ColourActs.spin_is_e7`). **Limit:** the tangent directions, not the statement for the group `G₂`.
