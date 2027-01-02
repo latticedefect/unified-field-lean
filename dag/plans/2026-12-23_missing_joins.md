@@ -24732,3 +24732,11 @@ The overnight run; chapter 4, §4.3.6, and item D 18 of the derivation chain's l
 **`square_iff`**: `n²` is a Fibonacci number only for `n = 0, 1, 12`, from Cohn's theorem (`RH.FibSquares.fib_isSquare_iff`). **`a_series`**, **`d_series`**: so among the numbers of roots `d(d + 1)` and `2d(d − 1)` of `A_d` and `D_d` only `d = 3` has it; `contacts`: the crystal's twelve contacts do; `eight_not`, `twentyfour_not`: the kissing numbers 240 and 196560 do not.
 
 **What it teaches.** In this family three dimensions are singled out by an old theorem on squares. **Put in:** that the square should be a Fibonacci number. That 12 is the greatest number of contacts in three dimensions is not in the tree, so the statement is on the crystal's.
+
+## 1072. One shell of 120 is the same in every direction, 2027-01-02
+
+The overnight run; chapter 12, item 177, the part left. `Vendor/Whole/Jan02/NightSpace/OneShell.lean`, `RH.NightSpace.OneShell`, standard axioms (or fewer), built.
+
+**What was there.** The 240 roots of `E₈` in two shells of 120 in the golden shadow of four dimensions (`two_shells`), even in all directions together. **`second`**, **`fourth`**: for each shell by itself `Σ⟨x, u⟩² = 30|x|²|u|²` and `Σ⟨x, u⟩⁴ = 15|x|⁴|u|⁴`. **`no_direction`**: so two directions of one length cannot be told apart by these sums. `shell_size`: the two shells have the squared sizes `1 ± 1/√5` in the tree's scale, and change places across the shadow.
+
+**What it teaches.** The shadow of `E₈` looks alike in every direction already from one shell. **Limit:** the second and fourth powers only; that the shell is even to the eleventh is classical and not here. Nothing on the lattice of places.
