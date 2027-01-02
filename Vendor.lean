@@ -17618,6 +17618,10 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Network
 import Vendor.Whole.Jan01.PrimeSpeeds.Parity
 import Vendor.Whole.Jan01.PrimeSpeeds.Joins
 import Vendor.Whole.Jan01.PrimeSpeeds.Count
+import Vendor.Whole.Jan01.PrimeSpeeds.Diode
+import Vendor.Whole.Jan01.PrimeSpeeds.DiodeTree
+import Vendor.Whole.Jan01.PrimeSpeeds.SpinCrystal
+import Vendor.Whole.Jan01.PrimeSpeeds.SpinHole
 import Vendor.Whole.Jan01.PrimeSpeeds.Axioms
 import Vendor.Whole.Jan01.DensityShtuka.Shtuka
 import Vendor.Whole.Jan01.DensityShtuka.Axioms

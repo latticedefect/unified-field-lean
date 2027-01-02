@@ -23119,3 +23119,43 @@ What it says: on the shtuka of `ℤ` the pair count at `h` counts Frey shtukas w
 (its sign, equidistributed) and nothing finer; two legs and four have the same sign, which is Selberg's parity obstruction on the shtuka. Averaged over `h`
 the count is the Hardy–Littlewood count. Over `𝔽_q[t]` the count at one gap comes from Frobenius acting on a cover of the space of `f` (the legs move in a
 family); the tree's shtuka of `ℤ` has a modification for each finite set of legs and no space the legs move in. The bound is join 928's, used by name.
+
+## 966. The crystal has no diode: no axis puts six neighbours ahead and one behind; the split six to one is forced only on a network of seven neighbours with no closed loop, 2027-01-01
+
+Tom, 2027-01-01: "The crystal's 6-to-1 split", of the derivation chain's §9.1.4 (seven boundary holes, six downstream and one upstream, "discovered via simulation") and §D.5.3A (net flow `5/7`).
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/{Diode, DiodeTree}.lean`, `RH.PrimeSpeeds.Diode`, 8 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `Thermo47.cuboct`; `RH.PrimeSpeeds.Network.tree_speed`, `nearer_unique`, `nearer_exists`; `RH.PrimeSpeeds.Crystal.crystal_flow`.
+
+**Proved.**
+- **`no_diode`**: for every axis, as many of the crystal's twelve neighbours lie ahead as behind (`s` and `−s`). **`no_six_one`**: no axis splits them six to one.
+- **`time_axis`**, **`across_hexagon`**: along `[111]` three ahead, six across in a hexagon, three behind: the chain's hexagonal ring of six is across time. `cube_axis`: four, four, four.
+- **`first_shell`**: from a start each first neighbour has one way back, four across, seven out. **`second_shell`**: at distance two the ways back are one, two or four by place.
+- **`six_one_on_a_tree`**: on a network with seven neighbours everywhere and no closed loop the walk goes out at `5/7`.
+
+**What it teaches.** Six to one is the geometry of no loops, not of the crystal: the seventh neighbour is the way back. The crystal is the same from `s` and from `−s`, so a diode needs something that tells them apart. In the chain that is the spin along `[111]`, put in with the simulation.
+
+**Triviality.** `no_diode` is the symmetry `s ↦ −s`; the counts are finite checks.
+
+**Not here.** The prism cell and its seven holes, which are not in the tree. A reason for a spin.
+
+## 969. A spin is a hand and does not tell ahead from behind: the split six to one is a push along the time axis with the Doppler factor six, not a spin, 2027-01-01
+
+Tom, 2027-01-01: "Derive the spin", of the derivation chain's §9.1.4: "The gravitomagnetic dipole (spin along [111]) creates this asymmetry".
+
+**Lean.** `Vendor/Whole/Jan01/PrimeSpeeds/{SpinCrystal, SpinHole}.lean`, `RH.PrimeSpeeds.Diode`, 7 statements in `Axioms.lean`, standard axioms, no `sorry`, built.
+
+**Used by name.** `Thermo47.cuboct`, `RH.PrimeSpeeds.Diode.neg_mem`, `dot`; Mathlib's `crossProduct`; `RH.GravityLaw.Horizon.kerrBL`, `Sig`, `Del`; `RH.PrimeSpeeds.spd_eq_tanh`. Beside: `RH.MassRule.TurnHand.every_turn`, `mass_is_rate`; `RH.GravityLaw.KerrWhole` (`θ ↦ π − θ` keeps the fields).
+
+**Proved.**
+- **`spin_even`**: `(−r) × (−p) = r × p`; **`no_drift`**: a weight on the crystal's steps that the inversion `s ↦ −s` keeps has mean step zero along every axis.
+- **`push_drifts`**: the weight `e^{β s·a}`, a push along `a`, drifts along `a` for every `β > 0`.
+- **`six_one_push`**: along `[111]` the push makes the weight ahead `e^{4β}` times that behind; six to one at `e^{4β} = 6`, and then the net flow is `5/7`. **`push_is_boost`**: it is `spd 6 = tanh(½ log 6)`, `4β = log 6`.
+- **`kerr_up_down`**: the Kerr metric is unchanged by `θ ↦ π − θ`. **`kerr_hand`**: `a ↦ −a` flips the time–angle component and keeps the diagonal.
+
+**What it teaches.** A spin gives the crystal a hand, a sense of turning about the time axis (`TurnHand`), and the spinning hole is the same at both poles: so the spin does not make the diode, and §9.1.4's source for it does not hold. What makes six to one is a push along the axis, a polar thing, with the Doppler factor six across one step.
+
+**Triviality.** Bilinearity of the cross product; the pairing `s ↔ −s`; `sin(π − θ) = sin θ`. The content is which kind of vector the chain's split needs.
+
+**Not here.** A source for the push along `[111]`, or for the factor six.

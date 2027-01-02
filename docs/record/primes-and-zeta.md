@@ -218,6 +218,11 @@ unit `φ`: every speed there is one combination of `φ` and the primes of `ℤ[�
 The ratio was in the derivation chain as a flow through a crystal: six channels forward and one back, `5/7` (19 January 2026), the speed of 6 (`RH.PrimeSpeeds.Crystal.crystal_flow`, join 945). It is what goes forward less what comes back. A walk with `q + 1` neighbours, one of them the way
 back, and no closed loop has the speed `(q − 1)/(q + 1)` (`walk_speed`). On the crystal itself, with twelve neighbours and closed loops, the walk comes to rest (`crystal_stops`). What the crystal shares with the network of the prime 11 is the number of neighbours, and nothing more is proved.
 
+The chain's split of six forward and one back is not in the crystal. Along every axis as many of the twelve neighbours lie ahead as behind, because `s` and `−s` are both neighbours (`RH.PrimeSpeeds.Diode.no_diode`, join 966); along the time axis `[111]` it is three ahead, a hexagon of six across, three behind (`time_axis`, `across_hexagon`). Six to one is forced on a network of seven neighbours with
+no closed loop, where the seventh is the way back and the walk goes out at `5/7` (`six_one_on_a_tree`). A diode in the crystal needs something that tells `s` from `−s`, such as the chain's spin along `[111]`, which is not derived.
+A spin cannot be that thing: it is unchanged when every step is turned round (`RH.PrimeSpeeds.Diode.spin_even`, join 969), so any rule that keeps it has no drift (`no_drift`), and a spinning hole is the same at both poles (`kerr_up_down`). A push along the axis does drift (`push_drifts`), and the chain's six to one is the push whose Doppler factor across
+one step is six, with the net flow `5/7 = spd 6` (`six_one_push`, `push_is_boost`). What pushes along `[111]`, and why by six, is open.
+
 That walk is Hecke's operator. `T_p/(p + 1)`, one step to a cover chosen at random, moves the means over the Hecke spheres exactly as the walk moves its distance (`RH.PrimeSpeeds.Network.hecke_walk`, join 952), so it goes out at the speed `v = (p − 1)/(p + 1)` (`hecke_speed`), as the plain walk does on
 every tree with `p + 1` neighbours (`tree_speed`). Ramanujan's bound `|λ| ≤ 2√p` says that a step leaves of a wave at most the share `√(1 − v²)` (`ramanujan_iff_dilation`). This is a reading of the bound and not a proof of it.
 

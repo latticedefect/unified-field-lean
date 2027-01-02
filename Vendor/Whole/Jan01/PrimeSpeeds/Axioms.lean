@@ -4,6 +4,10 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Network
 import Vendor.Whole.Jan01.PrimeSpeeds.Parity
 import Vendor.Whole.Jan01.PrimeSpeeds.Joins
 import Vendor.Whole.Jan01.PrimeSpeeds.Count
+import Vendor.Whole.Jan01.PrimeSpeeds.Diode
+import Vendor.Whole.Jan01.PrimeSpeeds.DiodeTree
+import Vendor.Whole.Jan01.PrimeSpeeds.SpinCrystal
+import Vendor.Whole.Jan01.PrimeSpeeds.SpinHole
 
 #print axioms RH.PrimeSpeeds.PrimeSystem.exists_factor
 #print axioms RH.PrimeSpeeds.PrimeSystem.exponents_unique
@@ -72,3 +76,18 @@ import Vendor.Whole.Jan01.PrimeSpeeds.Count
 #print axioms RH.PrimeSpeeds.Count.count_sqrt
 #print axioms RH.PrimeSpeeds.Count.L_evens
 #print axioms RH.PrimeSpeeds.Count.half
+#print axioms RH.PrimeSpeeds.Diode.no_diode
+#print axioms RH.PrimeSpeeds.Diode.no_six_one
+#print axioms RH.PrimeSpeeds.Diode.time_axis
+#print axioms RH.PrimeSpeeds.Diode.across_hexagon
+#print axioms RH.PrimeSpeeds.Diode.cube_axis
+#print axioms RH.PrimeSpeeds.Diode.first_shell
+#print axioms RH.PrimeSpeeds.Diode.second_shell
+#print axioms RH.PrimeSpeeds.Diode.six_one_on_a_tree
+#print axioms RH.PrimeSpeeds.Diode.spin_even
+#print axioms RH.PrimeSpeeds.Diode.no_drift
+#print axioms RH.PrimeSpeeds.Diode.push_drifts
+#print axioms RH.PrimeSpeeds.Diode.six_one_push
+#print axioms RH.PrimeSpeeds.Diode.kerr_up_down
+#print axioms RH.PrimeSpeeds.Diode.kerr_hand
+#print axioms RH.PrimeSpeeds.Diode.push_is_boost
