@@ -15,7 +15,7 @@ Tom, 2027-01-01: "chase that the flow runs for all time". The three endings of `
 
 **Triviality check.** That a smooth law with bounded solutions runs for ever is the textbook theorem. The content is the bound. `heron` says that sixteen times the square of the area of a triangle with the sides `x`, `y`, `w` is at most `2xyw(x + y + w)`, and it is proved for any three numbers `≥ 0` as a sum of squares.
 
-**Not here.** The endings for three different sides.
+The endings for three different sides are in `Uneven.lean`.
 -/
 
 set_option autoImplicit false

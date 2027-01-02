@@ -18,7 +18,7 @@ Tom, 2027-01-01: "chase whether the flow brings it back to round". The flow of `
 
 **Triviality check.** The system is solved exactly by the two laws, so each ending is a limit of known functions. The laws themselves are two lines once they are seen.
 
-**Where the rest is.** That there is such a flow for all of the time `t` from every start, and only one, is `ForAllTime.lean`. In that time `t` the own time runs at the rate `e^{2Σb}`. **Not here.** The endings for two different sides across the field; a fluid beside the field, with which `X − qφ²` is not kept.
+**Where the rest is.** That there is such a flow for all of the time `t` from every start, and only one, is `ForAllTime.lean`. In that time `t` the own time runs at the rate `e^{2Σb}`. The endings for two different sides across the field are in `Uneven.lean`. **Not here.** A fluid beside the field, with which `X − qφ²` is not kept.
 -/
 
 set_option autoImplicit false

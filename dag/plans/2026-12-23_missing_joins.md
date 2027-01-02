@@ -23070,7 +23070,7 @@ Tom: "chase whether the flow brings it back to round". `Vendor/Whole/Jan01/Matte
 
 **Triviality.** The system is solved exactly by the two laws; each ending is then a limit of known functions.
 
-**Not here.** The endings for two different sides across the field; a fluid beside it, with which `X − qφ²` is not kept.
+**Not here.** A fluid beside the field, with which `X − qφ²` is not kept. The endings for two different sides across the field are join 978.
 
 ## 960. The speed of a prime at the hole, the Wick angle, the duality of the cells, the universes, and the supersingular networks at every level, 2027-01-01
 
@@ -23384,3 +23384,21 @@ The floors at 24 and 32 need the touch for `Δ` and `E₄Δ`, a hypothesis where
 
 **Triviality.** §1 and §3 are algebra (`spd_mul`, the band); §2 is named counts equal to 240. What they join carries the content:
 `Θ_E₈ = E₄`, the compression of the photon's representation, `thetaBW_eq`, and α's corner system.
+
+## 978. A closed universe with a field and three different sides: the two sides across always meet, and a window decides the ending, 2027-01-01
+
+Tom: "chase it with the two sides across different". `Vendor/Whole/Jan01/MatterFlow/{Uneven, EveryShape}.lean`, `RH.MatterFlow`, 16 theorems printed, standard axioms, no `sorry`, built through the queue. Join 959 had the endings only for two equal sides across the field.
+
+**Proved**, for every flow of join 959 with a field along one side, from any three sides; `X` is the square of the side along the field, `Y` and `W` of the two across it, `qφ²` the strength of the field.
+- **`FieldFlow.three_endings`**: there are three endings and no others: round, on the line, crushed along the field.
+- **`FieldFlow.across_meet`**: the two sides across always draw together, whatever the field.
+- **The window** is from `X` to `X(Y + W)²/(4YW)`, and it is shut when `Y = W`. **`ends_round`**: the strength once below it: round. **`ends_crushed`**: once above it: the field tends to some `f ≠ 0`, `Y` and `W` both to `qf²/2`, and the side along the field goes to nothing beside them. **`ends_on_line`**: in it for ever: `Y/X` and `W/X` tend to `2`.
+- **`every_shape`**: for any three sides and any `q > 0` each of the three endings happens for some field. **`some_field_on_line`**: the one that stays in the window for ever. The fields that end round and the fields that end crushed are two open sets that do not meet (`near`: the flow depends continuously on its start), and an interval is not the union of two such sets.
+
+**What it teaches.** In the even case one number, `X − qφ²`, decides at the start. With uneven sides that number is no longer kept, and the line opens into a window. What closes the window is that the two sides across meet: `1/W − 1/Y` can only fall, and the field makes it fall faster.
+
+**How.** Three identities, one `ring` each: with `e = 1/W − 1/Y` and `p = Y + W − X`, `e' = −e(qXφ² + p²)`; `(X(Y − W))' = −4YW · X(Y − W)`; and for the upper edge less the strength, `N = X(Y + W)²/(4YW) − qφ²`, `N' = −X²N + ¼eX(Y − W)(X(X − qφ²) − p²)`. The endings are then comparisons.
+
+**Triviality.** With `q = 0` it is the known fact that the sides of this flow end equal (`RH.HalphenFlow.universe_life`). With `Y = W` it is join 959. New is the window and that nothing else can happen.
+
+**Not here.** Which starts inside the window end which way; in numbers both happen (sides with `X = 1`, `Y = 3`, `W = 0.3` and `φ = 1`: round at `q = 1.8`, crushed at `q = 2.6`). That for given sides only one field ends on the line. Fields along more than one side; a fluid beside the field.
