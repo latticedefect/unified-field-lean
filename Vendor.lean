@@ -17523,6 +17523,9 @@ import Vendor.Whole.Jan01.PairWaves.SpinCarried
 import Vendor.Whole.Jan01.PairWaves.SpinAtRest
 import Vendor.Whole.Jan01.PairWaves.FallingTop
 import Vendor.Whole.Jan01.PairWaves.RacketFrobenius
+import Vendor.Whole.Jan01.PairWaves.SpinNext
+import Vendor.Whole.Jan01.PairWaves.SpinTurns
+import Vendor.Whole.Jan01.PairWaves.Gyroscope
 import Vendor.Whole.Jan01.CuspBridge.Completions
 import Vendor.Whole.Jan01.CuspBridge.Adeles
 import Vendor.Whole.Jan01.CuspBridge.HeckeCells

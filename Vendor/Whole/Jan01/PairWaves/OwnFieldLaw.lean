@@ -124,11 +124,11 @@ theorem two_numbers {m₀ m₁ ε t : ℝ} {Y Y' q₁ v₁ a₁ : ℝ → E3} {b
   have fn : far2 (fun t => (q₁ t : Coord 3)) (at' t (Y t)) ≠ 0 := by rw [(far_at q₁ t (Y t)).1]; exact pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (apart t)))
   have sm := body_smooth (m := m₁) s1 hμ fn
   rw [first_body apart dY d1 e1, ← light_obeys dY ddY (sm.1.differentiableAt (by simp)) (sm.2.1.differentiableAt (by simp)) fun i => (sm.2.2 i).differentiableAt (by simp)]
-  have key : ∀ s (x w : E3), x ≠ q₁ s → oneL m₀ m₁ (ε ^ 2) Y q₁ v₁ a₁ s x w = m₀ * lightL (bodyU m₁ fun t => q₁ t) (bodyR m₁ μ fun t => q₁ t) (bodyV m₁ fun t => q₁ t) (ε ^ 2) s x w +
+  have key : ∀ s (x w : E3), x ≠ q₁ s → soloL m₀ m₁ (ε ^ 2) Y q₁ v₁ a₁ s x w = m₀ * lightL (bodyU m₁ fun t => q₁ t) (bodyR m₁ μ fun t => q₁ t) (bodyV m₁ fun t => q₁ t) (ε ^ 2) s x w +
       m₀ * ε ^ 2 * ((m₁ * (3 / 2 * ‖v₁ s‖ ^ 2 - m₀ * ‖Y s - q₁ s‖⁻¹) - μ s) * ‖x - q₁ s‖⁻¹) := fun s x w hx => by
     have n := nextL_field (m₁ := m₁) (μ := μ) s1 d1 e1 hx w
     have u : bodyU m₁ (fun t => (q₁ t : Coord 3)) (at' s x) = m₁ * ‖x - q₁ s‖⁻¹ := by rw [bodyU, (far_at q₁ s x).2]
-    rw [lightL, n, u, oneL, (norm_dot w).1]; simp only [nextL]; ring
+    rw [lightL, n, u, soloL, (norm_dot w).1]; simp only [nextL]; ring
   refine obeys_congr hm (fun s => ⟨_, fun w => key s (Y s) w (apart s)⟩) ?_
   have o : ∀ᶠ x in 𝓝 (Y t), x ≠ q₁ t := isOpen_ne.mem_nhds (apart t)
   filter_upwards [o] with x hx

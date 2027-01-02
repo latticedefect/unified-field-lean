@@ -203,7 +203,7 @@ def twoL (m₀ m₁ η : ℝ) (q₁ v₁ : ℝ → E3) (t : ℝ) (x v : E3) : �
   m₀ * ‖v‖ ^ 2 / 2 + m₁ * ‖v₁ t‖ ^ 2 / 2 + m₀ * m₁ * ‖x - q₁ t‖⁻¹ + η * firstL (3 / 2) (-(7 / 2)) (-(1 / 2)) 0 (1 / 2) m₀ m₁ ‖x - q₁ t‖⁻¹ (‖x - q₁ t‖⁻¹ • (x - q₁ t)) v (v₁ t)
 
 /-- **The action of the first body as a light body in the field of the second**, where the second has the number `m₁ (3/2 v₁² − m₀/r₀₁)` that the hole fixes. -/
-def oneL (m₀ m₁ η : ℝ) (q₀ q₁ v₁ a₁ : ℝ → E3) (t : ℝ) (x v : E3) : ℝ :=
+def soloL (m₀ m₁ η : ℝ) (q₀ q₁ v₁ a₁ : ℝ → E3) (t : ℝ) (x v : E3) : ℝ :=
   m₀ * (‖v‖ ^ 2 / 2 + m₁ * ‖x - q₁ t‖⁻¹ + η * nextL m₁ (m₁ * (3 / 2 * ‖v₁ t‖ ^ 2 - m₀ * ‖q₀ t - q₁ t‖⁻¹)) (v₁ t) (a₁ t) (x - q₁ t) v)
 
 section motion
@@ -214,8 +214,8 @@ def gapL (m₀ m₁ η : ℝ) (q₀ q₁ v₁ a₁ : ℝ → E3) (t : ℝ) (x v 
   m₁ * ‖v₁ t‖ ^ 2 / 2 + η * (m₁ * (‖v₁ t‖ ^ 2) ^ 2 / 8) + η * (m₀ * m₁ / 2) * (‖x - q₁ t‖⁻¹ * ⟪v, v₁ t⟫_ℝ - ‖x - q₁ t‖⁻¹ ^ 3 * ⟪x - q₁ t, v⟫_ℝ * ⟪x - q₁ t, v₁ t⟫_ℝ - ‖x - q₁ t‖⁻¹ * ‖v₁ t‖ ^ 2 + ‖x - q₁ t‖⁻¹ ^ 3 * ⟪x - q₁ t, v₁ t⟫_ℝ ^ 2 + ‖x - q₁ t‖⁻¹ * ⟪x - q₁ t, a₁ t⟫_ℝ) +
     η * (m₀ ^ 2 * m₁) * (‖q₀ t - q₁ t‖⁻¹ * ‖x - q₁ t‖⁻¹ - ‖x - q₁ t‖⁻¹ ^ 2 / 2)
 
-theorem two_one (t : ℝ) (x v : E3) : twoL m₀ m₁ η q₁ v₁ t x v = oneL m₀ m₁ η q₀ q₁ v₁ a₁ t x v + gapL m₀ m₁ η q₀ q₁ v₁ a₁ t x v := by
-  simp only [twoL, oneL, gapL, nextL, firstL, inner_smul_left, real_inner_comm v (v₁ t)]
+theorem two_one (t : ℝ) (x v : E3) : twoL m₀ m₁ η q₁ v₁ t x v = soloL m₀ m₁ η q₀ q₁ v₁ a₁ t x v + gapL m₀ m₁ η q₀ q₁ v₁ a₁ t x v := by
+  simp only [twoL, soloL, gapL, nextL, firstL, inner_smul_left, real_inner_comm v (v₁ t)]
   simp
   generalize ⟪x - q₁ t, v⟫_ℝ = xv
   generalize ⟪x - q₁ t, v₁ t⟫_ℝ = xu
@@ -256,8 +256,8 @@ theorem gap_obeys (apart : ∀ s, q₀ s ≠ q₁ s) (d0 : ∀ s, HasDerivAt q�
 
 /-- **The first body moves by the action of two bodies exactly when it moves as a light body in the field of the second**, at the first order beyond Newton and on every path of the two. -/
 theorem first_body (apart : ∀ s, q₀ s ≠ q₁ s) (d0 : ∀ s, HasDerivAt q₀ (v₀ s) s) (d1 : ∀ s, HasDerivAt q₁ (v₁ s) s) (e1 : ∀ s, HasDerivAt v₁ (a₁ s) s) :
-    Obeys (twoL m₀ m₁ η q₁ v₁) q₀ v₀ t ↔ Obeys (oneL m₀ m₁ η q₀ q₁ v₁ a₁) q₀ v₀ t := by
-  have e : twoL m₀ m₁ η q₁ v₁ = fun t x v => oneL m₀ m₁ η q₀ q₁ v₁ a₁ t x v + gapL m₀ m₁ η q₀ q₁ v₁ a₁ t x v := by funext t x v; exact two_one t x v
+    Obeys (twoL m₀ m₁ η q₁ v₁) q₀ v₀ t ↔ Obeys (soloL m₀ m₁ η q₀ q₁ v₁ a₁) q₀ v₀ t := by
+  have e : twoL m₀ m₁ η q₁ v₁ = fun t x v => soloL m₀ m₁ η q₀ q₁ v₁ a₁ t x v + gapL m₀ m₁ η q₀ q₁ v₁ a₁ t x v := by funext t x v; exact two_one t x v
   rw [e]; exact obeys_add (gap_obeys apart d0 d1 e1)
 
 /-- The action of the two knows no first and second body. -/
@@ -321,14 +321,14 @@ theorem massNext_smooth (h : TwoPaths q v a) (k : Fin 2) : ContDiff ℝ ∞ (mas
 theorem from_einstein (h : TwoPaths q v a) :
     (∀ p : Coord 4, (∀ k, far2 (paths q k) p ≠ 0) → VacuumNext (slowMetric (fieldU m (paths q)) (fieldR m (massNext m (paths q)) (paths q)) (fieldV m (paths q))) (spotAt p)) ∧
     (∀ k t, ∀ μ : Fin 2 → ℝ → ℝ, (∀ k, ContDiff ℝ ∞ (μ k)) → (Tendsto (fun y : Coord 3 => √(dot3 y y) * (fieldR m μ (paths q) (at' t (paths q k t + y)) - holeψ (m k) (others m (paths q) k t) (goV (paths q k) t) y)) (𝓝[≠] 0) (𝓝 0) ↔ μ k t = massNext m (paths q) k t)) ∧
-    ∀ η t, (Obeys (twoL (m 0) (m 1) η (q 1) (v 1)) (q 0) (v 0) t ↔ Obeys (oneL (m 0) (m 1) η (q 0) (q 1) (v 1) (a 1)) (q 0) (v 0) t) ∧
-      (Obeys (twoL (m 1) (m 0) η (q 0) (v 0)) (q 1) (v 1) t ↔ Obeys (oneL (m 1) (m 0) η (q 1) (q 0) (v 0) (a 0)) (q 1) (v 1) t) := by
+    ∀ η t, (Obeys (twoL (m 0) (m 1) η (q 1) (v 1)) (q 0) (v 0) t ↔ Obeys (soloL (m 0) (m 1) η (q 0) (q 1) (v 1) (a 1)) (q 0) (v 0) t) ∧
+      (Obeys (twoL (m 1) (m 0) η (q 0) (v 0)) (q 1) (v 1) t ↔ Obeys (soloL (m 1) (m 0) η (q 1) (q 0) (v 0) (a 0)) (q 1) (v 1) t) := by
   refine ⟨fun p hp => bodies_vacuum m h.smooth (massNext_smooth h) hp, fun k t μ hμ => mass_fixed h.smooth hμ k fun b hb => ?_, fun η t => ⟨first_body h.apart (h.dq 0) (h.dq 1) (h.dv 1), first_body (fun s e => h.apart s e.symm) (h.dq 1) (h.dq 0) (h.dv 0)⟩⟩
   have : far2 (paths q b) (at' t (paths q k t)) = ‖q k t - q b t‖ ^ 2 := (far_at (q b) t (q k t)).1
   change far2 (paths q b) (at' t (paths q k t)) ≠ 0
   rw [this]; exact pow_ne_zero 2 (norm_ne_zero_iff.2 (sub_ne_zero.2 (h.apart' t hb.symm)))
 
-/-- **And the action of a light body in the field of the other is what `oneL` says**: the limit of `light_action` for the field of the second body alone, with its number `massNext`. -/
+/-- **And the action of a light body in the field of the other is what `soloL` says**: the limit of `light_action` for the field of the second body alone, with its number `massNext`. -/
 theorem oneL_field (h : TwoPaths q v a) {k l : Fin 2} (hkl : l ≠ k) (t : ℝ) (w : E3) :
     Tendsto (fun ε => ((1 - √(-quad (slowMetric (bodyU (m l) (paths q l)) (bodyR (m l) (massNext m (paths q) l) (paths q l)) (bodyV (m l) (paths q l)) ε) (spotAt (at' t (q k t)) ε) ![1, ε * w 0, ε * w 1, ε * w 2])) / ε ^ 2 - (‖w‖ ^ 2 / 2 + m l * ‖q k t - q l t‖⁻¹)) / ε ^ 2) (𝓝[≠] 0)
       (𝓝 (nextL (m l) (m l * (3 / 2 * ‖v l t‖ ^ 2 - m k * ‖q k t - q l t‖⁻¹)) (v l t) (a l t) (q k t - q l t) w)) := by

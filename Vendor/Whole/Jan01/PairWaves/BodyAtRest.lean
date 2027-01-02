@@ -25,46 +25,46 @@ open scoped ContDiff
 def atRest : ℝ → Coord 3 := fun _ => 0
 
 /-- The place, without the time. -/
-def spot (a : Fin 4) (q : Coord 4) : ℝ := if a = 0 then 0 else q a
+def inSpace (a : Fin 4) (q : Coord 4) : ℝ := if a = 0 then 0 else q a
 
 theorem rest_smooth : ContDiff ℝ ∞ atRest := contDiff_const
 
-theorem spot_d (a b : Fin 4) (q : Coord 4) : coordPartial b (spot a) q = if a ≠ 0 ∧ b = a then 1 else 0 := by
+theorem spot_d (a b : Fin 4) (q : Coord 4) : coordPartial b (inSpace a) q = if a ≠ 0 ∧ b = a then 1 else 0 := by
   by_cases h : a = 0
-  · have : spot a = fun _ => 0 := by funext q; simp [spot, h]
+  · have : inSpace a = fun _ => 0 := by funext q; simp [inSpace, h]
     rw [this, coordPartial_const]; simp [h]
-  · have : spot a = fun q => q a := by funext q; simp [spot, h]
+  · have : inSpace a = fun q => q a := by funext q; simp [inSpace, h]
     rw [this, coordPartial_coord]; simp [h]
 
 section rest
 variable {q : Coord 4}
 
-theorem rest_half (a : Fin 4) (q : Coord 4) : coordPartial a (far2 atRest) q / 2 = spot a q := by
+theorem rest_half (a : Fin 4) (q : Coord 4) : coordPartial a (far2 atRest) q / 2 = inSpace a q := by
   obtain ⟨e1, e2, e3, e0⟩ := far2_half rest_smooth q
   have v : ∀ i, velC atRest i q = 0 := fun i => by simp [velC, atRest]
   fin_cases a
-  · exact e0.trans (by simp [onto, v, spot])
-  · exact e1.trans (by simp [off, atRest, spot])
-  · exact e2.trans (by simp [off, atRest, spot])
-  · exact e3.trans (by simp [off, atRest, spot])
+  · exact e0.trans (by simp [onto, v, inSpace])
+  · exact e1.trans (by simp [off, atRest, inSpace])
+  · exact e2.trans (by simp [off, atRest, inSpace])
+  · exact e3.trans (by simp [off, atRest, inSpace])
 
 /-- The first and the second changes of `1/r`. -/
-theorem rest_d1 (h : far2 atRest q ≠ 0) (a : Fin 4) : coordPartial a (farK atRest) q = -(farK atRest q ^ 3 * spot a q) := by rw [(far_d rest_smooth h a).2, rest_half]
+theorem rest_d1 (h : far2 atRest q ≠ 0) (a : Fin 4) : coordPartial a (farK atRest) q = -(farK atRest q ^ 3 * inSpace a q) := by rw [(far_d rest_smooth h a).2, rest_half]
 
-theorem rest_d2 (h : far2 atRest q ≠ 0) (b a : Fin 4) : coordPartial b (coordPartial a (farK atRest)) q = 3 * farK atRest q ^ 5 * spot a q * spot b q - farK atRest q ^ 3 * (if a ≠ 0 ∧ b = a then 1 else 0) := by
+theorem rest_d2 (h : far2 atRest q ≠ 0) (b a : Fin 4) : coordPartial b (coordPartial a (farK atRest)) q = 3 * farK atRest q ^ 5 * inSpace a q * inSpace b q - farK atRest q ^ 3 * (if a ≠ 0 ∧ b = a then 1 else 0) := by
   have K := (farK_smooth rest_smooth h).differentiableAt (by simp)
-  have O : DifferentiableAt ℝ (spot a) q := by unfold spot; split_ifs <;> fun_prop
-  have ev : coordPartial a (farK atRest) =ᶠ[𝓝 q] fun q => -1 * (farK atRest q * (farK atRest q * farK atRest q) * spot a q) := by
+  have O : DifferentiableAt ℝ (inSpace a) q := by unfold inSpace; split_ifs <;> fun_prop
+  have ev : coordPartial a (farK atRest) =ᶠ[𝓝 q] fun q => -1 * (farK atRest q * (farK atRest q * farK atRest q) * inSpace a q) := by
     filter_upwards [far_open rest_smooth h] with y hy; rw [rest_d1 hy]; ring
   rw [Covariance.coordPartial_congr b ev, coordPartial_const_mul, Covariance.coordPartial_mul b (K.fun_mul (K.fun_mul K)) O, Covariance.coordPartial_mul b K (K.fun_mul K), Covariance.coordPartial_mul b K K, rest_d1 h, spot_d]; ring
 
 /-- No place is farther off in one direction than in all. -/
-theorem spot_le (h : far2 atRest q ≠ 0) (a : Fin 4) : 0 < farK atRest q ∧ |farK atRest q * spot a q| ≤ 1 := by
+theorem spot_le (h : far2 atRest q ≠ 0) (a : Fin 4) : 0 < farK atRest q ∧ |farK atRest q * inSpace a q| ≤ 1 := by
   have p : 0 < farK atRest q := by rw [farK]; exact inv_pos.2 (Real.sqrt_pos.2 (lt_of_le_of_ne (far2_nonneg q) h.symm))
   refine ⟨p, abs_le_one_iff_mul_self_le_one.2 ?_⟩
   have k := K_sq h
-  have s : spot a q ^ 2 ≤ far2 atRest q := by
-    fin_cases a <;> simp [spot, far2, off, atRest] <;> nlinarith [sq_nonneg (q 1), sq_nonneg (q 2), sq_nonneg (q 3)]
+  have s : inSpace a q ^ 2 ≤ far2 atRest q := by
+    fin_cases a <;> simp [inSpace, far2, off, atRest] <;> nlinarith [sq_nonneg (q 1), sq_nonneg (q 2), sq_nonneg (q 3)]
   have := mul_le_mul_of_nonneg_left s (sq_nonneg (farK atRest q))
   nlinarith
 end rest
@@ -113,19 +113,19 @@ theorem body_at_rest (m : ℝ) : SmallBody (fun _ => eta 4) (fun q => Matrix.of 
       by_cases e : x = y
       · subst e; rfl
       · rw [if_neg fun c => e c.2, if_neg fun c => e c.2.symm]; ring
-    exact iso_ricci (fun x y => coordPartial x (coordPartial y (farK atRest)) q) (2 * m) sym (fun x => by show coordPartial 0 (coordPartial x (farK atRest)) q = 0; rw [rest_d2 hq]; by_cases e : x = 0 <;> simp [spot, e, eq_comm]) lap k j
+    exact iso_ricci (fun x y => coordPartial x (coordPartial y (farK atRest)) q) (2 * m) sym (fun x => by show coordPartial 0 (coordPartial x (farK atRest)) q = 0; rw [rest_d2 hq]; by_cases e : x = 0 <;> simp [inSpace, e, eq_comm]) lap k j
   · show |ownField m atRest a b q| ≤ _
     rw [F]; refine cut (by positivity) ?_
     have := pow (x := farK atRest q) (n := 1) (by rw [pow_one, abs_of_pos K]; linarith); rwa [pow_one] at this
   · rw [d1]; refine cut (by positivity) (pow ?_)
-    rw [rest_d1 hq, show -(farK atRest q ^ 3 * spot c q) = -(farK atRest q ^ 2 * (farK atRest q * spot c q)) by ring, abs_neg, abs_mul, abs_of_pos (by positivity : 0 < farK atRest q ^ 2)]
+    rw [rest_d1 hq, show -(farK atRest q ^ 3 * inSpace c q) = -(farK atRest q ^ 2 * (farK atRest q * inSpace c q)) by ring, abs_neg, abs_mul, abs_of_pos (by positivity : 0 < farK atRest q ^ 2)]
     have := mul_le_mul_of_nonneg_left (S c) (by positivity : 0 ≤ farK atRest q ^ 2); have p : 0 < farK atRest q ^ 2 := by positivity
     linarith
   · rw [d2]; refine cut (by positivity) (pow ?_)
     have p : 0 < farK atRest q ^ 3 := by positivity
-    have e : coordPartial c (coordPartial d (farK atRest)) q = farK atRest q ^ 3 * (3 * ((farK atRest q * spot d q) * (farK atRest q * spot c q)) - if d ≠ 0 ∧ c = d then 1 else 0) := by rw [rest_d2 hq]; ring
-    have u : |(farK atRest q * spot d q) * (farK atRest q * spot c q)| ≤ 1 := by rw [abs_mul]; exact mul_le_one₀ (S d) (abs_nonneg _) (S c)
-    have w : |3 * ((farK atRest q * spot d q) * (farK atRest q * spot c q)) - if d ≠ 0 ∧ c = d then 1 else 0| ≤ 4 := by
+    have e : coordPartial c (coordPartial d (farK atRest)) q = farK atRest q ^ 3 * (3 * ((farK atRest q * inSpace d q) * (farK atRest q * inSpace c q)) - if d ≠ 0 ∧ c = d then 1 else 0) := by rw [rest_d2 hq]; ring
+    have u : |(farK atRest q * inSpace d q) * (farK atRest q * inSpace c q)| ≤ 1 := by rw [abs_mul]; exact mul_le_one₀ (S d) (abs_nonneg _) (S c)
+    have w : |3 * ((farK atRest q * inSpace d q) * (farK atRest q * inSpace c q)) - if d ≠ 0 ∧ c = d then 1 else 0| ≤ 4 := by
       have := abs_le.1 u; rw [abs_le]; split_ifs <;> constructor <;> linarith [this.1, this.2]
     rw [e, abs_mul, abs_of_pos p]; have := mul_le_mul_of_nonneg_left w p.le; linarith
   · have e : (fun p => (Matrix.of fun a b => ownField m atRest a b p : Matrix (Fin 4) (Fin 4) ℝ) a b - ownField m atRest a b p) = fun _ => 0 := funext fun p => sub_self _

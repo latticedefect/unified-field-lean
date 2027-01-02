@@ -35,13 +35,13 @@ section rest
 variable {q : Coord 4}
 
 theorem rest_d3 (h : far2 atRest q ≠ 0) (c b a : Fin 4) : coordPartial c (coordPartial b (coordPartial a (farK atRest))) q =
-    -(15 * farK atRest q ^ 7 * spot a q * spot b q * spot c q) + 3 * farK atRest q ^ 5 * (del a c * spot b q + del b c * spot a q + del a b * spot c q) := by
+    -(15 * farK atRest q ^ 7 * inSpace a q * inSpace b q * inSpace c q) + 3 * farK atRest q ^ 5 * (del a c * inSpace b q + del b c * inSpace a q + del a b * inSpace c q) := by
   have K := (farK_smooth rest_smooth h).differentiableAt (by simp)
-  have O : ∀ a, DifferentiableAt ℝ (spot a) q := fun a => by unfold spot; split_ifs <;> fun_prop
+  have O : ∀ a, DifferentiableAt ℝ (inSpace a) q := fun a => by unfold inSpace; split_ifs <;> fun_prop
   have k2 := K.fun_mul K
   have k3 := K.fun_mul k2
   have k5 := k3.fun_mul k2
-  have ev : coordPartial b (coordPartial a (farK atRest)) =ᶠ[𝓝 q] fun q => 3 * (farK atRest q * (farK atRest q * farK atRest q) * (farK atRest q * farK atRest q) * (spot a q * spot b q)) - del a b * (farK atRest q * (farK atRest q * farK atRest q)) := by
+  have ev : coordPartial b (coordPartial a (farK atRest)) =ᶠ[𝓝 q] fun q => 3 * (farK atRest q * (farK atRest q * farK atRest q) * (farK atRest q * farK atRest q) * (inSpace a q * inSpace b q)) - del a b * (farK atRest q * (farK atRest q * farK atRest q)) := by
     filter_upwards [far_open rest_smooth h] with y hy; rw [rest_d2 hy, del]; ring
   rw [Covariance.coordPartial_congr c ev, coordPartial_sub ((k5.fun_mul ((O a).fun_mul (O b))).const_mul 3) (k3.const_mul _), coordPartial_const_mul, coordPartial_const_mul, Covariance.coordPartial_mul c k5 ((O a).fun_mul (O b)), Covariance.coordPartial_mul c k3 k2,
     Covariance.coordPartial_mul c K k2, Covariance.coordPartial_mul c K K, Covariance.coordPartial_mul c (O a) (O b), rest_d1 h, spot_d, spot_d]
@@ -55,16 +55,16 @@ theorem rest_sizes (h : far2 atRest q ≠ 0) : (∀ a, |coordPartial a (farK atR
   have S := fun a => (spot_le h a).2
   have D := del_le
   refine ⟨fun a => ?_, fun b a => ?_, fun c b a => ?_⟩
-  · rw [rest_d1 h, show -(farK atRest q ^ 3 * spot a q) = -(farK atRest q ^ 2 * (farK atRest q * spot a q)) by ring, abs_neg, abs_mul, abs_of_pos (by positivity : 0 < farK atRest q ^ 2)]
+  · rw [rest_d1 h, show -(farK atRest q ^ 3 * inSpace a q) = -(farK atRest q ^ 2 * (farK atRest q * inSpace a q)) by ring, abs_neg, abs_mul, abs_of_pos (by positivity : 0 < farK atRest q ^ 2)]
     have := mul_le_mul_of_nonneg_left (S a) (by positivity : 0 ≤ farK atRest q ^ 2); linarith
-  · have e : coordPartial b (coordPartial a (farK atRest)) q = farK atRest q ^ 3 * (3 * ((farK atRest q * spot a q) * (farK atRest q * spot b q)) - del a b) := by rw [rest_d2 h, del]; ring
-    have w : |3 * ((farK atRest q * spot a q) * (farK atRest q * spot b q)) - del a b| ≤ 3 * (1 * 1) + 1 := bsub (by rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; exact mul_le_mul_of_nonneg_left (bmul (S a) (S b)) (by norm_num)) (D a b)
+  · have e : coordPartial b (coordPartial a (farK atRest)) q = farK atRest q ^ 3 * (3 * ((farK atRest q * inSpace a q) * (farK atRest q * inSpace b q)) - del a b) := by rw [rest_d2 h, del]; ring
+    have w : |3 * ((farK atRest q * inSpace a q) * (farK atRest q * inSpace b q)) - del a b| ≤ 3 * (1 * 1) + 1 := bsub (by rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; exact mul_le_mul_of_nonneg_left (bmul (S a) (S b)) (by norm_num)) (D a b)
     rw [e, abs_mul, abs_of_pos (by positivity : 0 < farK atRest q ^ 3)]
     have := mul_le_mul_of_nonneg_left w (by positivity : 0 ≤ farK atRest q ^ 3); linarith
-  · have e : coordPartial c (coordPartial b (coordPartial a (farK atRest))) q = farK atRest q ^ 4 * (-(15 * ((farK atRest q * spot a q) * ((farK atRest q * spot b q) * (farK atRest q * spot c q)))) +
-        3 * (del a c * (farK atRest q * spot b q) + del b c * (farK atRest q * spot a q) + del a b * (farK atRest q * spot c q))) := by rw [rest_d3 h]; ring
-    have w1 : |-(15 * ((farK atRest q * spot a q) * ((farK atRest q * spot b q) * (farK atRest q * spot c q))))| ≤ 15 * (1 * (1 * 1)) := by rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 15)]; exact mul_le_mul_of_nonneg_left (bmul (S a) (bmul (S b) (S c))) (by norm_num)
-    have w2 : |3 * (del a c * (farK atRest q * spot b q) + del b c * (farK atRest q * spot a q) + del a b * (farK atRest q * spot c q))| ≤ 3 * (1 * 1 + 1 * 1 + 1 * 1) := by
+  · have e : coordPartial c (coordPartial b (coordPartial a (farK atRest))) q = farK atRest q ^ 4 * (-(15 * ((farK atRest q * inSpace a q) * ((farK atRest q * inSpace b q) * (farK atRest q * inSpace c q)))) +
+        3 * (del a c * (farK atRest q * inSpace b q) + del b c * (farK atRest q * inSpace a q) + del a b * (farK atRest q * inSpace c q))) := by rw [rest_d3 h]; ring
+    have w1 : |-(15 * ((farK atRest q * inSpace a q) * ((farK atRest q * inSpace b q) * (farK atRest q * inSpace c q))))| ≤ 15 * (1 * (1 * 1)) := by rw [abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 15)]; exact mul_le_mul_of_nonneg_left (bmul (S a) (bmul (S b) (S c))) (by norm_num)
+    have w2 : |3 * (del a c * (farK atRest q * inSpace b q) + del b c * (farK atRest q * inSpace a q) + del a b * (farK atRest q * inSpace c q))| ≤ 3 * (1 * 1 + 1 * 1 + 1 * 1) := by
       rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; exact mul_le_mul_of_nonneg_left (badd (badd (bmul (D _ _) (S _)) (bmul (D _ _) (S _))) (bmul (D _ _) (S _))) (by norm_num)
     rw [e, abs_mul, abs_of_pos (by positivity : 0 < farK atRest q ^ 4)]
     have := mul_le_mul_of_nonneg_left (badd w1 w2) (by positivity : 0 ≤ farK atRest q ^ 4); linarith
@@ -74,7 +74,7 @@ theorem rest_third (h : far2 atRest q ≠ 0) (a : Fin 4) : coordPartial 1 (coord
   have s : far2 atRest q = q 1 ^ 2 + q 2 ^ 2 + q 3 ^ 2 := by simp [far2, off, atRest]
   rw [s] at k
   simp only [rest_d3 h]
-  fin_cases a <;> simp [del, spot] <;> first | linear_combination (-(15 * farK atRest q ^ 5 * q 1)) * k | linear_combination (-(15 * farK atRest q ^ 5 * q 2)) * k | linear_combination (-(15 * farK atRest q ^ 5 * q 3)) * k
+  fin_cases a <;> simp [del, inSpace] <;> first | linear_combination (-(15 * farK atRest q ^ 5 * q 1)) * k | linear_combination (-(15 * farK atRest q ^ 5 * q 2)) * k | linear_combination (-(15 * farK atRest q ^ 5 * q 3)) * k
 end rest
 
 /-! ## 2. The field of a spin solves the first-order equations -/
@@ -170,12 +170,12 @@ theorem restField_ricci (m : ℝ) (s : Coord 3) (h : far2 atRest q ≠ 0) (k j :
   change (1 / 2 : ℝ) * ∑ a, ∑ b, (eta 4)⁻¹ a b * (coordPartial a (coordPartial k (restField m s b j)) q + coordPartial a (coordPartial j (restField m s b k)) q - coordPartial a (coordPartial b (restField m s k j)) q - coordPartial k (coordPartial j (restField m s a b)) q) = 0
   have lap : coordPartial 1 (coordPartial 1 (farK atRest)) q + coordPartial 2 (coordPartial 2 (farK atRest)) q + coordPartial 3 (coordPartial 3 (farK atRest)) q = 0 := (lapl_far rest_smooth h).1
   have sym : ∀ x y, coordPartial x (coordPartial y (farK atRest)) q = coordPartial y (coordPartial x (farK atRest)) q := fun x y => Covariance.coordPartial_comm ((farK_smooth rest_smooth h).of_le two_inf) x y
-  have I := iso_ricci (fun x y => coordPartial x (coordPartial y (farK atRest)) q) (2 * m) sym (fun x => by show coordPartial 0 (coordPartial x (farK atRest)) q = 0; rw [rest_d2 h]; by_cases e : x = 0 <;> simp [spot, e, eq_comm]) lap k j
+  have I := iso_ricci (fun x y => coordPartial x (coordPartial y (farK atRest)) q) (2 * m) sym (fun x => by show coordPartial 0 (coordPartial x (farK atRest)) q = 0; rw [rest_d2 h]; by_cases e : x = 0 <;> simp [inSpace, e, eq_comm]) lap k j
   have W2 : ∀ x c, coordPartial x (coordPartial c (dragW s 0)) q = 0 := fun x c => by
     rw [show coordPartial c (dragW s 0) = fun _ => 0 from funext fun q => (coordPartial_const _ _ _ : coordPartial c (fun _ : Coord 4 => (0 : ℝ)) q = 0)]; exact coordPartial_const _ _ _
   have D := drag_ricci (fun x y a => coordPartial x (coordPartial y (coordPartial a (farK atRest))) q) s (fun x y a => Covariance.coordPartial_comm (contDiffAt_coordPartial (farK_smooth rest_smooth h) (m := 2) (by exact le_inf 3) a) x y)
     (fun x y a => Covariance.coordPartial_congr x ((far_open rest_smooth h).mono fun p hp => Covariance.coordPartial_comm ((farK_smooth rest_smooth hp).of_le two_inf) y a))
-    (fun x y => by show coordPartial 0 _ q = 0; rw [rest_d3 h]; simp [spot, del, eq_comm]) (fun a => rest_third h a) (D := fun x y a => coordPartial x (coordPartial y (dragW s a)) q) W2 (fun x y => dragW_dd s h x y 0) (fun x y => dragW_dd s h x y 1) (fun x y => dragW_dd s h x y 2)
+    (fun x y => by show coordPartial 0 _ q = 0; rw [rest_d3 h]; simp [inSpace, del, eq_comm]) (fun a => rest_third h a) (D := fun x y a => coordPartial x (coordPartial y (dragW s a)) q) W2 (fun x y => dragW_dd s h x y 0) (fun x y => dragW_dd s h x y 1) (fun x y => dragW_dd s h x y 2)
     (M := fun x y a b => if a = 0 then (if b = 0 then 0 else coordPartial x (coordPartial y (dragW s b)) q) else if b = 0 then coordPartial x (coordPartial y (dragW s a)) q else 0) (fun x y a b => rfl) k j
   have E : ∀ x y a b, coordPartial x (coordPartial y (restField m s a b)) q = (if a = b then 2 * m * coordPartial x (coordPartial y (farK atRest)) q else 0) +
       if a = 0 then (if b = 0 then 0 else coordPartial x (coordPartial y (dragW s b)) q) else if b = 0 then coordPartial x (coordPartial y (dragW s a)) q else 0 := fun x y a b => by rw [restField_dd m s h]; split_ifs <;> ring
@@ -266,7 +266,7 @@ theorem spin_at_rest (m : ℝ) (s : Coord 3) : SpinningBody (fun _ => eta 4) (fu
   · have e : coordPartial c (fun p => restField m s a b p - spinField (fun _ => s) atRest a b p) q = 0 := by
       rw [dif, coordPartial_const_mul]
       rcases hc with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
-      · rw [h, rest_d1 hq]; simp [spot]
+      · rw [h, rest_d1 hq]; simp [inSpace]
       · rw [if_neg (by rw [h1]; exact fun e => h2 e.symm), zero_mul]
       · rw [if_neg (by rw [h2]; exact h1), zero_mul]
     show |coordPartial c (fun p => restField m s a b p - spinField (fun _ => s) atRest a b p) q| ≤ _
@@ -288,7 +288,7 @@ theorem kerr_spin {M r : ℝ} (hr : 0 < r) (hD : r ^ 2 - 2 * M * r ≠ 0) (t θ 
   have fn : far2 atRest p ≠ 0 := by rw [f2]; positivity
   have k : farK atRest p = r⁻¹ := by rw [farK, f2, Real.sqrt_sq hr.le]
   have w : ∀ i : Fin 3, spinField (fun _ => ![0, 0, M]) atRest i.succ 0 p = -(2 * r⁻¹ ^ 3 * ((![0, 0, M] : Fin 3 → ℝ) (i + 1) * p (i + 2).succ - (![0, 0, M] : Fin 3 → ℝ) (i + 2) * p (i + 1).succ)) := fun i => by
-    rw [(spinField_eq _ _ i 0 p).1, whirl, rest_d1 fn, rest_d1 fn, k, spot, spot, if_neg (Fin.succ_ne_zero _), if_neg (Fin.succ_ne_zero _)]; ring
+    rw [(spinField_eq _ _ i 0 p).1, whirl, rest_d1 fn, rest_d1 fn, k, inSpace, inSpace, if_neg (Fin.succ_ne_zero _), if_neg (Fin.succ_ne_zero _)]; ring
   have w1 := w 0; have w2 := w 1; have w3 := w 2
   simp only [show (0 : Fin 3) + 1 = 1 from rfl, show (0 : Fin 3) + 2 = 2 from rfl, show (1 : Fin 3) + 1 = 2 from rfl, show (1 : Fin 3) + 2 = 0 from rfl, show (2 : Fin 3) + 1 = 0 from rfl, show (2 : Fin 3) + 2 = 1 from rfl,
     show (0 : Fin 3).succ = 1 from rfl, show (1 : Fin 3).succ = 2 from rfl, show (2 : Fin 3).succ = 3 from rfl] at w1 w2 w3

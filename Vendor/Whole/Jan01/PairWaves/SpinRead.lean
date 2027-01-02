@@ -5,7 +5,7 @@ import Vendor.Whole.Jan01.PairWaves.SpinFlux
 
 Tom, 2027-01-02: "Derive the spin".
 
-* **`green`**: `1/r` from the place of the body picks out the value there of every function that stands still and is flat but in the shell. It comes from `ret_wave`, the tree's solution of the wave equation with a source. **`dipole`**: the slope of `1/r` picks out the slope.
+* **`green_shell`**: `1/r` from the place of the body picks out the value there of every function that stands still and is flat but in the shell. It comes from `ret_wave`, the tree's solution of the wave equation with a source. **`dipole`**: the slope of `1/r` picks out the slope.
 * `whirl s k`: the drag `2 s × ∇k` of a spin `s`; for `k = 1/r` it is `−2 s × x/r³`. `half_turning`: its turning in a shell is the sum of the drag against `Δ(F x_l)`.
 * **`spin_flux`**: that is `16π s`.
 
@@ -49,7 +49,7 @@ section shell
 variable {z : ℝ → Coord 3} {ρ τ t : ℝ}
 
 /-- **`1/r` picks out the value where the body is**, for every field that stands still and is flat but in the shell. -/
-theorem green (hz : ContDiff ℝ ∞ z) (hρ : 0 < ρ) (ht : |t| < 2 * τ) (hτ : 0 < τ) {L : Coord 4 → ℝ} (hL : Src L) (still : ∀ q, coordPartial 0 L q = 0)
+theorem green_shell (hz : ContDiff ℝ ∞ z) (hρ : 0 < ρ) (ht : |t| < 2 * τ) (hτ : 0 < τ) {L : Coord 4 → ℝ} (hL : Src L) (still : ∀ q, coordPartial 0 L q = 0)
     (shell : ∀ q : Coord 4, ‖space q‖ < ρ ∨ 2 * ρ < ‖space q‖ → ∀ i : Fin 3, coordPartial i.succ (coordPartial i.succ L) q = 0) :
     slice (fun q => lap3 L q * (annul ρ τ q * farK z q)) t = -(4 * Real.pi * L (ev t (z t))) := by
   rw [← ret_box hL (ev t (z t)), ret_at]
@@ -102,7 +102,7 @@ theorem dipole (hz : ContDiff ℝ ∞ z) (hρ : 0 < ρ) (ht : |t| < 2 * τ) (hτ
       filter_upwards [h.eventuallyEq_nhds] with y hy
       rw [Covariance.coordPartial_congr _ hy, coordPartial_const]
     rw [Covariance.coordPartial_congr _ e1, coordPartial_const]
-  have G := green hz hρ ht hτ (X.d b.succ) (still_d X.smooth Xs b.succ) fun q hq i => by
+  have G := green_shell hz hρ ht hτ (X.d b.succ) (still_d X.smooth Xs b.succ) fun q hq i => by
     rcases hq with h | h
     · refine nil q (if b.succ = l.succ then 1 else 0) ?_ i
       filter_upwards [space_cont.continuousAt.eventually (gt_mem_nhds h)] with y hy
@@ -178,7 +178,7 @@ end RH.PairWaves
 
 end
 
-#print axioms RH.PairWaves.green
+#print axioms RH.PairWaves.green_shell
 #print axioms RH.PairWaves.dipole
 #print axioms RH.PairWaves.half_turning
 #print axioms RH.PairWaves.spin_flux

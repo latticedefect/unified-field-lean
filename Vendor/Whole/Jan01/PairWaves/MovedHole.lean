@@ -51,12 +51,12 @@ section change
 variable {ε c : ℝ} {v : Fin 3 → ℝ}
 
 /-- What is small enough. -/
-structure Small (ε c : ℝ) (v : Fin 3 → ℝ) : Prop where
+structure SmallO (ε c : ℝ) (v : Fin 3 → ℝ) : Prop where
   a : 0 < 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2
   b : 0 < 1 + 2 * ε ^ 2 * c
   v : ε ^ 2 * ((1 + 2 * ε ^ 2 * c) * dot3 v v) < 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2
 
-theorem small_ev (c : ℝ) (v : Fin 3 → ℝ) : ∀ᶠ ε in 𝓝 (0 : ℝ), Small ε c v := by
+theorem small_ev (c : ℝ) (v : Fin 3 → ℝ) : ∀ᶠ ε in 𝓝 (0 : ℝ), SmallO ε c v := by
   have h1 : ContinuousAt (fun ε : ℝ => 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2) 0 := by fun_prop
   have h2 : ContinuousAt (fun ε : ℝ => 1 + 2 * ε ^ 2 * c) 0 := by fun_prop
   have h3 : ContinuousAt (fun ε : ℝ => 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2 - ε ^ 2 * ((1 + 2 * ε ^ 2 * c) * dot3 v v)) 0 := by fun_prop
@@ -64,12 +64,12 @@ theorem small_ev (c : ℝ) (v : Fin 3 → ℝ) : ∀ᶠ ε in 𝓝 (0 : ℝ), Sm
     h3.eventually (lt_mem_nhds (by norm_num : (0 : ℝ) < 1 - 2 * 0 ^ 2 * c + 2 * 0 ^ 4 * c ^ 2 - 0 ^ 2 * ((1 + 2 * 0 ^ 2 * c) * dot3 v v)))] with ε a b d
   exact ⟨a, b, by linarith⟩
 
-theorem rate_sq (h : Small ε c v) : 0 < rateA (ε ^ 2) c ∧ rateA (ε ^ 2) c ^ 2 = 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2 ∧ 0 < rateB (ε ^ 2) c ∧ rateB (ε ^ 2) c ^ 2 = 1 + 2 * ε ^ 2 * c := by
+theorem rate_sq (h : SmallO ε c v) : 0 < rateA (ε ^ 2) c ∧ rateA (ε ^ 2) c ^ 2 = 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2 ∧ 0 < rateB (ε ^ 2) c ∧ rateB (ε ^ 2) c ^ 2 = 1 + 2 * ε ^ 2 * c := by
   have e : 1 - 2 * ε ^ 2 * c + 2 * (ε ^ 2) ^ 2 * c ^ 2 = 1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2 := by ring
   unfold rateA rateB; rw [e]
   exact ⟨Real.sqrt_pos.2 h.a, Real.sq_sqrt h.a.le, Real.sqrt_pos.2 h.b, Real.sq_sqrt h.b.le⟩
 
-theorem lorentz_sq (h : Small ε c v) : 0 < lorentz (ε ^ 2) c v ∧ lorentz (ε ^ 2) c v ^ 2 * (1 - ε ^ 2 * dot3 (own (ε ^ 2) c v) (own (ε ^ 2) c v)) = 1 := by
+theorem lorentz_sq (h : SmallO ε c v) : 0 < lorentz (ε ^ 2) c v ∧ lorentz (ε ^ 2) c v ^ 2 * (1 - ε ^ 2 * dot3 (own (ε ^ 2) c v) (own (ε ^ 2) c v)) = 1 := by
   obtain ⟨a0, a2, b0, b2⟩ := rate_sq h
   have e : dot3 (own (ε ^ 2) c v) (own (ε ^ 2) c v) = (1 + 2 * ε ^ 2 * c) * dot3 v v / (1 - 2 * ε ^ 2 * c + 2 * ε ^ 4 * c ^ 2) := by
     rw [← a2, ← b2]; unfold dot3 own; field_simp
@@ -79,7 +79,7 @@ theorem lorentz_sq (h : Small ε c v) : 0 < lorentz (ε ^ 2) c v ∧ lorentz (ε
   rw [lorentz, inv_pow, Real.sq_sqrt p.le, inv_mul_cancel₀ p.ne']
 
 /-- The entries of a metric with two rates, seen from the place. -/
-theorem seen (h : Small ε c v) (N R : ℝ) : (toOwn ε c v)ᵀ * twoRates N R * toOwn ε c v = Matrix.of fun a b : Fin 4 =>
+theorem seen (h : SmallO ε c v) (N R : ℝ) : (toOwn ε c v)ᵀ * twoRates N R * toOwn ε c v = Matrix.of fun a b : Fin 4 =>
     let α := rateA (ε ^ 2) c; let β := rateB (ε ^ 2) c; let γ := lorentz (ε ^ 2) c v; let u : Fin 4 → ℝ := ![α, -(ε * β * own (ε ^ 2) c v 0), -(ε * β * own (ε ^ 2) c v 1), -(ε * β * own (ε ^ 2) c v 2)]
     R * (if a = b then (if a = 0 then -α ^ 2 else β ^ 2) else 0) + (R - N) * (γ ^ 2 * (u a * u b)) := by
   obtain ⟨g0, g2⟩ := lorentz_sq h
@@ -109,7 +109,7 @@ theorem seen (h : Small ε c v) (N R : ℝ) : (toOwn ε c v)ᵀ * twoRates N R *
   | linear_combination (R * β ^ 2 * κ * ε ^ 2 * w 2 * w 2) * k1 + (R * β ^ 2 * ε ^ 2 * w 2 * w 2) * k2
 
 /-- The place `x` from the body, at the time at which it is there, in its own rulers: how far it is. -/
-theorem own_far (h : Small ε c v) (x : Fin 3 → ℝ) : (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 1 ^ 2 + (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 2 ^ 2 + (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 3 ^ 2 =
+theorem own_far (h : SmallO ε c v) (x : Fin 3 → ℝ) : (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 1 ^ 2 + (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 2 ^ 2 + (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 3 ^ 2 =
     rateB (ε ^ 2) c ^ 2 * (dot3 x x + ε ^ 2 * (lorentz (ε ^ 2) c v ^ 2 * dot3 (own (ε ^ 2) c v) x ^ 2)) := by
   obtain ⟨g0, g2⟩ := lorentz_sq h
   have g1 : lorentz (ε ^ 2) c v + 1 ≠ 0 := by positivity
@@ -196,7 +196,7 @@ theorem conts (hx : 0 < dot3 x x) : ContinuousAt (KK c v x) 0 ∧ ContinuousAt (
   exact ⟨cK, cu, cQ, cR, ((continuousAt_const.mul ck).sub cn).add (cQ.mul cv), cp, K0⟩
 
 /-- What the numbers of the change of coordinates are. -/
-theorem own_nums {ε : ℝ} (h : Small ε c v) (hx : 0 < dot3 x x) : lorentz (ε ^ 2) c v ^ 2 = aa c ε / pp c v ε ∧ 0 < pp c v ε ∧ 0 < ee c v x ε ∧
+theorem own_nums {ε : ℝ} (h : SmallO ε c v) (hx : 0 < dot3 x x) : lorentz (ε ^ 2) c v ^ 2 = aa c ε / pp c v ε ∧ 0 < pp c v ε ∧ 0 < ee c v x ε ∧
     (√((toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 1 ^ 2 + (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 2 ^ 2 + (toOwn ε c v *ᵥ ![0, x 0, x 1, x 2]) 3 ^ 2))⁻¹ = KK c v x ε := by
   obtain ⟨a0, a2, b0, b2⟩ := rate_sq h
   obtain ⟨g0, g2⟩ := lorentz_sq h
@@ -234,7 +234,7 @@ theorem hole_moved (hx : 0 < dot3 x x) :
     simp only [partZ, partK, u0, K0, ← hk, Q0, b0, p0, e0]; rw [d]; field_simp; ring
   have cb : ContinuousAt (bb c) 0 := by unfold bb; fun_prop
   have ca : ContinuousAt (aa c) 0 := by unfold aa; fun_prop
-  have ev : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), Small ε c v ∧ 1 + uu' m c v x ε ≠ 0 ∧ ε ≠ 0 := by
+  have ev : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), SmallO ε c v ∧ 1 + uu' m c v x ε ≠ 0 ∧ ε ≠ 0 := by
     have n : ∀ᶠ ε in 𝓝 (0 : ℝ), 1 + uu' m c v x ε ≠ 0 := (continuousAt_const.add cu).eventually_ne (by show 1 + uu' m c v x 0 ≠ 0; rw [u0]; norm_num)
     filter_upwards [nhdsWithin_le_nhds (small_ev c v), nhdsWithin_le_nhds n, self_mem_nhdsWithin] with ε a b d using ⟨a, b, d⟩
   -- the entries, by the parts
@@ -253,7 +253,7 @@ theorem hole_moved (hx : 0 < dot3 x x) :
     have e : ε ^ 2 * m * KK c v x ε / 2 = uu' m c v x ε := rfl
     have e' : ε ^ 2 * partR m c v x ε = uu' m c v x ε * (4 + 6 * uu' m c v x ε + 4 * uu' m c v x ε ^ 2 + uu' m c v x ε ^ 3) := by simp only [partR]; nth_rewrite 4 [uu']; ring
     rw [holeR, e, e']; ring
-  have K1 : ∀ {ε : ℝ}, Small ε c v → KK c v x ε = k + ε ^ 2 * partK c v x ε := fun {ε} h => by
+  have K1 : ∀ {ε : ℝ}, SmallO ε c v → KK c v x ε = k + ε ^ 2 * partK c v x ε := fun {ε} h => by
     obtain ⟨-, P, E, -⟩ := own_nums h hx
     have hB : 0 < bb c ε := h.b
     have Kp : 0 < KK c v x ε := by unfold KK; positivity
@@ -270,7 +270,7 @@ theorem hole_moved (hx : 0 < dot3 x x) :
     have hy : y = (z ^ 2)⁻¹ := eq_inv_of_mul_eq_one_right Ksq
     have hr : dot3 x x = (k ^ 2)⁻¹ := eq_inv_of_mul_eq_one_right k2
     rw [hy, hr]; field_simp; ring
-  have en : ∀ {ε : ℝ}, Small ε c v → ∀ a b, movedHole ε m c v ![0, x 0, x 1, x 2] a b = holeR (ε ^ 2 * m) (KK c v x ε) * (if a = b then (if a = 0 then -rateA (ε ^ 2) c ^ 2 else rateB (ε ^ 2) c ^ 2) else 0) +
+  have en : ∀ {ε : ℝ}, SmallO ε c v → ∀ a b, movedHole ε m c v ![0, x 0, x 1, x 2] a b = holeR (ε ^ 2 * m) (KK c v x ε) * (if a = b then (if a = 0 then -rateA (ε ^ 2) c ^ 2 else rateB (ε ^ 2) c ^ 2) else 0) +
       (holeR (ε ^ 2 * m) (KK c v x ε) - holeN (ε ^ 2 * m) (KK c v x ε)) * (lorentz (ε ^ 2) c v ^ 2 *
         ((![rateA (ε ^ 2) c, -(ε * rateB (ε ^ 2) c * own (ε ^ 2) c v 0), -(ε * rateB (ε ^ 2) c * own (ε ^ 2) c v 1), -(ε * rateB (ε ^ 2) c * own (ε ^ 2) c v 2)] : Fin 4 → ℝ) a *
           (![rateA (ε ^ 2) c, -(ε * rateB (ε ^ 2) c * own (ε ^ 2) c v 0), -(ε * rateB (ε ^ 2) c * own (ε ^ 2) c v 1), -(ε * rateB (ε ^ 2) c * own (ε ^ 2) c v 2)] : Fin 4 → ℝ) b)) := fun {ε} h a b => by

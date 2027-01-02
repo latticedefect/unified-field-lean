@@ -23760,7 +23760,7 @@ Tom: "Derive it", the last thing that join 979 put in on the motion. `Vendor/Who
 
 **Put in.** The body's own field to the first order in its mass, with the metric of the others exact. That this field is at most mass over distance: so no spin and no shape. One mass for all times near the event.
 
-**Since done (join 1009):** a body that spins, and that it keeps its spin. **Not here.** How the field of the others turns it. The pull of a body's own field on itself at the next order in its mass. A `SmallBody` in a field that is not flat: the conditions are met by an example in flat space only. The second correction.
+**Since done (join 1009):** a body that spins, and that it keeps its spin. **Since done (join 1014):** how the field of the others turns it. **Not here.** The pull of a body's own field on itself at the next order in its mass. A `SmallBody` in a field that is not flat: the conditions are met by an example in flat space only. The second correction.
 
 **Checked before.** The identity `balance` on random whole-number second changes, all nine entries exactly nought. It is now a theorem for all of them.
 
@@ -23938,7 +23938,7 @@ Tom: "Derive the spin", and before that on the falling body of join 993: "does i
 
 **The spin as a charge.**
 - **`turn_change`**: the turning in a shell, place times momentum and the drag where the cutoff changes, moves only at the rate of what is left of the field equations.
-- **`spin_flux`**: for the drag `−2 S × x/r³` it is `16π S`, for a cutoff of any form and a body anywhere inside. `green`, `dipole`: from the tree's solution of the wave equation with a source.
+- **`spin_flux`**: for the drag `−2 S × x/r³` it is `16π S`, for a cutoff of any form and a body anywhere inside. `green_shell`, `dipole`: from the tree's solution of the wave equation with a source.
 - **`kerr_spin`**: to the first order in `a` the metric `kerrBL M a` is changed by the field of the spin `M a`.
 
 **It is kept.**
@@ -23956,7 +23956,7 @@ Tom: "Derive the spin", and before that on the falling body of join 993: "does i
 
 **Put in.** The body's field to the first order, the metric of the others exact. No shape: the tide of the others turns a long body, and that is left out with its size. That the body turns as one piece, with a moment for each axis: this is not seen from outside.
 
-**Not here.** The push on a spin in the tide of the others (Mathisson and Papapetrou), and how fast the field of the other of two bodies turns it. A `SpinningBody` in a field that is not flat. That the curve with the trace 0 is the body's own: it is any such curve. That any body is moved by Frobenius: it is the same matrix.
+**Since done (join 1014):** how fast the field of the other of two bodies turns it. **Not here.** The push on a spin in the tide of the others (Mathisson and Papapetrou). A `SpinningBody` in a field that is not flat. That the curve with the trace 0 is the body's own: it is any such curve. That any body is moved by Frobenius: it is the same matrix.
 
 **Triviality.** Papapetrou (1951) and, for a body that shrinks, Gralla and Wald (2008) have the law of the spin; that a free body obeys Euler's equations is Euler's. New in the tree: the spin as a flux for the tree's own Ricci tensor, the equivalence `falls_iff`, and that one half-turn is the flip and Frobenius. The work is `turn_change`, `spin_flux` and `spin_balance`; from the spin that is carried to Euler's equations is a short step.
 
@@ -24025,3 +24025,34 @@ Kerr's Kepler law with spin, the five golden shells of E₈ and the A₂ count w
 **Not here** (in the work list, with what each needs): `PG(m, 2)` in general, `ℚ(α)` without subfields, Kerr's marginal stability at
 every spin, the travelling photon in ℝ³, the jitterbug's volume; and the larger: the mod-12 table at every `p ≥ 13`, Knill–Laflamme,
 `su(3)` Killing fields on the cell, Ihara as a Gaussian, the FCC defect threshold, and the three pieces inside items 1–3.
+
+## 1014. The field of the other body turns the spin of one that falls in it: the three parts of a gyroscope's turning from Einstein's vacuum equations outside it, half an orbit's own advance in a lap, 6.60″ a year above the Earth, 2027-01-02
+
+Tom: "Derive it", how fast the other body turns the spin (not in join 1009). `Vendor/Whole/Jan01/PairWaves/{SpinNext, SpinTurns, Gyroscope}.lean`, `RH.PairWaves`, standard axioms, no `sorry`, built through the queue.
+
+**What was there.** The spin of a falling body, carried along its path in all coordinates (`spin_carried`, join 1009), the metric of slow bodies (`slowMetric`, join 979), metrics that follow it (`Follows`, join 993), the advance of an orbit (`bodies_drift`, join 958). Not there, searched by the mathematics: a gyroscope, the turning of a vector in a field, the curl of the drag.
+
+**Used by name.** `spin_carried`, `pair_d`, `carry`, `lowS_eq`, `slow_inv`, `inv_step`, `christoffel_perturb`, `Follows`, `bodyU`, `bodyV`, `spinV`, `whirl_d`, `far_d`, `TwoPaths`.
+
+**The rate.**
+- **`symbols_turn`**: the symbols of slow bodies between a slow path and a vector of space are `ε³` times `(∂_tU + v·∇U) b + v (b·∇U) − 2 (b·∇V − ∇(b·V)) − ∇U (β + v·b)`.
+- **`arrow_length`**: the numbers `b + ε²(U b − ½ (v·b) v)` of a vector at right angles to the path have its true length, up to less than `ε²`; so one with the body reads them along axes at right angles.
+- **`spin_turns`**: the arrow of the spin turns at the rate `ε² Ω`, `Ω = 3/2 v × ∇U + 2 ∇ × V − ½ v × (a − ∇U)`, for metrics that are those of slow bodies up to what this order does not see. `ψ` has no part in it.
+
+**Two bodies.**
+- **`spin_curl`**: the curl of a spin's drag is the field of a magnet, `(3 (S·n) n − S)/r³`.
+- **`two_spins_turn`**: each spin turns at `ε² [(m/r³) d × (3/2 v − 2 v') + (3 (J·n) n − J)/r³]`.
+- **`one_lap`**: on a circle round a mass at rest `3π M/r` in one lap, half of the `6π M/p` of `bodies_drift`. `polar_mean`: over the poles the drag of a spin gives `J/(2r³)` in the mean.
+- **`gravity_probe`**: 642 km above the Earth, between `6.60″` and `6.61″` in a year. Gravity Probe B measured `6.602″ ± 0.018″` (Everitt and others, 2011); the number is not used.
+
+**What it teaches.** That a gyroscope turns in an orbit needs no law for gyroscopes: the field equations outside it carry its spin, and the metric of the others says how that looks from far away. The racket of join 1009 is not changed by it: the turning is that of the axes in which the far stars stand, and no rate `ω` of the body about its own axes has a part in it.
+
+**Put in.** What join 1009 has: the body's field to the first order, no shape. That the paths of the family have one place and one velocity at the time, and that their accelerations go to a limit; in `two_spins_turn` that is Newton's, so the push on the spin is taken to be small.
+
+**Not here.** The push on a spin in the tide of the others. A spinning body built in a field that is not flat. That other axes give the same turning over a closed path.
+
+**Mended in passing.** Four names of this folder stood twice, each new one from joins 979, 993 and 1009: `Small`, `oneL`, `spot`, `green`. The later ones are now `SmallO`, `soloL`, `inSpace`, `green_shell`. Before that no file could import both, and so not `Vendor` as a whole. Nothing that was proved is changed; all files that use them are built anew.
+
+**Checked before.** The turning of a vector in the metric of a mass that moves and spins, at 50 digits, agrees with the rate up to an error that is a quarter at half of `ε`, in every direction. Not in the proof.
+
+**Triviality.** De Sitter (1916), Lense and Thirring (1918), Thomas (1927), Schiff (1960); for two bodies Barker and O'Connell (1975). New in the tree is the theorem, from the equations outside the body. The work is `symbols_turn` and `spin_turns`.
