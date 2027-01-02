@@ -17735,4 +17735,5 @@ import Vendor.Whole.Jan01.GhostAsymmetry.Asymmetry
 import Vendor.Whole.Jan01.Frobenius163.Frob167Deuring
 import Vendor.Whole.Jan02.E8Level.Level
 import Vendor.Whole.Jan02.E8Level.Roots
+import Vendor.Whole.Jan02.E8Level.Readings
 import Vendor.Whole.Jan01.Frobenius163.TwoTorsion167

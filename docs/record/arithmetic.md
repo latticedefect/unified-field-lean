@@ -573,6 +573,10 @@ roots to the walks; what it shows is that the root count selects the level. `Ven
 It is one algebra on both sides (join 992): `(−1, −167)`, whose ring `ℤ⟨ι, π⟩` of the curve `y² = x³ − x` acts on `E₈` and turns the roots
 (`RH.CuspDressing.CurveOnRoots.curve_and_roots`, `turn_roots`), and whose maximal orders' network has the count 240
 (`RH.E8Level.network_counts_roots`, `roots_on_both_sides`).
+Over all prime levels the chapters' other two readings are not exclusive (join 1001): `tr B(5)² ≥ (p − 1)/2` and `tr B(3)² ≥ (p − 1)/3`, and
+chapter 9's `tr B(5)² + 1 = 137` holds exactly at 167 and 191 (`RH.E8Level.plus_one_137_iff`), chapter 8's `tr B(3)² = 72` exactly at
+167 and 179 (`trace_B3_sq_iff`). The check against the lepton levels above is right; at 191 the identity holds as well. Of the three
+counts only the `E₈` one selects 167 (`readings_at_167`).
 
 ## Birch and Swinnerton-Dyer over number fields (1 January, join 921)
 

@@ -23851,3 +23851,29 @@ Tom, 2027-01-02: "do we have the sthuka grassmanian and amplitudhedron", "Prove 
 **Triviality.** `∏ (1 + x) = Σ_T ∏_T x` grouped by `|T|`. New in the tree: the join.
 
 **Not here.** The shtuka's Grassmannian as a moduli space; the amplituhedron's positive part.
+
+## 1001. Chapter 9's `tr B₅² + 1 = 137` holds at 167 and 191, chapter 8's `tr B₃² = 72` at 167 and 179: only the `E₈` count selects 167, 2027-01-02
+
+Tom: "Start with 137" (`dag/plans/2027-01-02_e8_level_next.md`, item 1).
+
+**What was there.** Chapter 9 §9.3.8 reads `tr B₅² + 1 = 137` at 167 and calls the trace-squared identities 167-exclusive;
+`RH.EichlerTrace.trace_B5_sq_levels` checked it against the lepton levels 197, 263, 349. Chapter 8 §8.3.1 reads `tr B₃(167)² = 72` as the
+72 colour-neutral roots of `E₆`. Join 990: `6 tr B(2)² − 4h = 240` at exactly 167. Eichler's `brandt_trace_sq` at every prime level.
+
+**Proved** (`Vendor/Whole/Jan02/E8Level/Readings.lean`, `RH.E8Level`, 20 theorems, standard axioms, no `sorry`, built).
+- **`sq5_ge`**, **`sq3_ge`**: `tr B(5)² = E_p(25) + 5E_p(1) ≥ (p − 1)/2`, `tr B(3)² = E_p(9) + 3E_p(1) ≥ (p − 1)/3` (`eichlerSumP_25`, `eichlerSumP_9`).
+- **`sq5_eq_136_iff`**, **`trace_B5_sq_iff`**, **`plus_one_137_iff`**: for every prime level `p ≥ 7`, every definite algebra ramified exactly at
+  `p` and every maximal order, `tr B(5)² + 1 = 137` exactly when `p ∈ {167, 191}`.
+- **`sq3_eq_72_iff`**, **`trace_B3_sq_iff`**: for every prime level `p ≥ 5`, `tr B(3)² = 72` exactly when `p ∈ {167, 179}`.
+- **`readings_at_167`**: the `E₈` count alone selects 167; at 179 and 191 it is not 240 (`twoStep_179`, `twoStep_191`); the two trace
+  readings together select 167 alone.
+- Kernel checks in five chunks (`sq3_small_a`, `_b`, `sq5_small_a`, `_b`, `_c`); `prime_mod_six`.
+
+**What it changes.** Chapter 9's "167-exclusive" is right against the lepton levels and wrong against all levels: at 191 the network of
+2-isogenies has `tr B(5)² = 136` too. Chapter 8's `72` is shared with 179. Of the three trace readings only the root count of `E₈`
+selects 167. `RH.EichlerTrace.Lepton`'s docstring ("the chapter's claim is right") is left as written; it is a claim about the four levels.
+
+**Found on the way.** In the range the kernel checks, 143 = 11·13 is not prime and still has `E_p(9) + 3E_p(1) = 72`; the first check
+over primes only had missed it, and the chunk leaves it out.
+
+**Triviality.** Eichler's formula and positivity; the finite part is kernel checks of small sums.
