@@ -24606,3 +24606,11 @@ The overnight run; chapter 12, §12.2.4. `Vendor/Whole/Jan02/NightSpace/LightPul
 **Proved.** **`moving_acceleration`**: a body that falls in the weak field of `U` with the velocity `v` has the acceleration `−(1 + |v|²)∇U + 2(v·∇U)v`, to first order, and such motions exist for every velocity (`exists_moving`). **`across`**, `along`: across its motion the pull is `1 + |v|²` times Newton's, along it `1 − |v|²` times. **`light_twice`**: for light twice, and along it nothing. **`turn`**, **`turn_light`**: the pull of a mass `M` added along the straight line at the distance `b` is `(2M/b)(1 + 1/s²)` for the speed `s`, `4M/b` for light.
 
 **What it teaches.** One half is from the time part of the field and one from the space part, and they are equal because one function stands in all four places. **Limits:** first order; that the bent ray gives the same is not proved. Classical (Einstein, 1915).
+
+## 1058. A star stands because its stress is kept, 2027-01-02
+
+The overnight run on the balance. `Vendor/Whole/Jan02/NightSpace/HeldStar.lean`, `RH.NightSpace.HeldStar`, standard axioms, built.
+
+`RH.MatterFalls.balance` has the balance of Tolman, Oppenheimer and Volkoff, `P′ = −(ρ + P)ν′`, from three of Einstein's equations. **`fluid_iff`**: it is the same as `∇·T = 0` for the star's matter in the star's own metric, without Einstein's equations. **`held_iff`**: with a pressure `S` across and `P` along the radius it is `P′ = −(ρ + P)ν′ − 2(P − S)/r`. `dust_cannot_rest`: matter without pressure stays only where nothing pulls; **`side_holds`**: pressure across alone can hold it. `three_kept` joins the two routes.
+
+**What it teaches.** The balance of a star is not a law of gravity: it is what goes in comes out, in the metric that it has. Classical.

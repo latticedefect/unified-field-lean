@@ -17814,3 +17814,4 @@ import Vendor.Whole.Jan02.NightLight.PrimeWalkCount
 import Vendor.Whole.Jan02.NightLight.ProductTriple
 import Vendor.Whole.Jan02.NightLight.DiracNorm
 import Vendor.Whole.Jan02.NightSpace.LightPull
+import Vendor.Whole.Jan02.NightSpace.HeldStar
