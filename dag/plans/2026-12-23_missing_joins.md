@@ -24740,3 +24740,13 @@ The overnight run; chapter 12, item 177, the part left. `Vendor/Whole/Jan02/Nigh
 **What was there.** The 240 roots of `E₈` in two shells of 120 in the golden shadow of four dimensions (`two_shells`), even in all directions together. **`second`**, **`fourth`**: for each shell by itself `Σ⟨x, u⟩² = 30|x|²|u|²` and `Σ⟨x, u⟩⁴ = 15|x|⁴|u|⁴`. **`no_direction`**: so two directions of one length cannot be told apart by these sums. `shell_size`: the two shells have the squared sizes `1 ± 1/√5` in the tree's scale, and change places across the shadow.
 
 **What it teaches.** The shadow of `E₈` looks alike in every direction already from one shell. **Limit:** the second and fourth powers only; that the shell is even to the eleventh is classical and not here. Nothing on the lattice of places.
+
+## 1073. The speed of a curve, and the constant wave as a boost, 2027-01-02
+
+The overnight run; chapter 5, §5.3.6c. `Vendor/Whole/Jan02/NightLight/CurveSpeed.lean`, `RH.NightLight.CurveSpeed`, standard axioms, built.
+
+**`curve_shares`**, **`curve_speed`**: for an elliptic curve over `𝔽_p`, with its displacement in the crystal of light (join 1026), the energy squared is `4p`, the momentum `a`, the mass squared `4p − a²`; its speed `a/(2√p)` is strictly below light's. **`wave_speed`**: for a wave of a network the bound of Ramanujan, `|λ| ≤ 2√q`, is that it is not faster than light; **`edge`**: it is as fast only at `λ² = 4q`. **`constant_wave`**, `one_formula`: the constant wave has `(q + 1)/(2√q) = cosh(½ log q)`, above 1: no angle, but the rapidity `½ log q`.
+
+**What it teaches.** The bound of Ramanujan and the bound of light's speed are one inequality.
+
+**On the chapter's text.** It puts the photon at `θ = 0` and the massless at 90°: the velocity angle is `90° − θ`. It says that the displacement from the photon is the share of the mass, which is `sin²θ`, and its table has `cos²θ` in that column: in the crystal `cos²θ` is the share of the momentum.
