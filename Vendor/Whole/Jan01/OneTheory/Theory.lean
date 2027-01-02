@@ -289,6 +289,10 @@ structure Accepted : Prop where
   everywhere : type_of% @RH.OneTheory.everywhere
   /-- On AxiomMath's accepted Lean: primes at most `246` apart, past every `n₀`. -/
   bounded_gaps : type_of% @RH.BoundedGaps.prime_gap_le_246
+  /-- On constantterm/gln: the points of the Leech lattice at a prime are what is left of staying against the Frobenius of `Δ`, times `65520/691`. -/
+  leech_is_mass : type_of% @RH.FourRungs.leech_is_mass_gln
+  /-- On constantterm/gln: a code of length 24 at a prime is light, weighted by its roots, and the mass of `Δ`. -/
+  code24_split : type_of% @RH.FourRungs.code24_split_gln
 
 /-- **One theory.** -/
 structure Theory : Prop where
@@ -390,7 +394,9 @@ theorem theory : Theory where
       delta_root := @RH.OneTheory.delta_strictRoot_gln
       wave_root := @RH.OneTheory.wave_root_gln
       everywhere := @RH.OneTheory.everywhere
-      bounded_gaps := @RH.BoundedGaps.prime_gap_le_246 }
+      bounded_gaps := @RH.BoundedGaps.prime_gap_le_246
+      leech_is_mass := @RH.FourRungs.leech_is_mass_gln
+      code24_split := @RH.FourRungs.code24_split_gln }
 
 end RH.OneTheory
 

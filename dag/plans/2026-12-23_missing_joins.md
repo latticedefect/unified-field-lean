@@ -25271,3 +25271,78 @@ Tom, 2027-01-02: "Light on the circle", after joins 1115 and 1124. `Vendor/Whole
 **Triviality check.** The transformation is Bonnor's (1954, 1961). New: the theorem on the tree's metric for every open set, and its use for the quantum lattice.
 
 **Not here.** Both polarisations together with light; light along both circles. The walls of the table for light are put in: `ψ ↦ −ψ` is the conjugation of charge, `ψ ↦ ψ + 1` a shift by the unit of the circle's holonomy, the inversion mixes the metric and light. Colour on the circle. A fixed `ħ`.
+
+## 1117. A code is a pattern of signs, its dual is where the pattern is bright, and the bright points count the primes, 2027-01-02
+
+Tom, 2027-01-02: "so is number theory like interference of the codes and relativistic compression really just hiding there deep", "Join the codes". `Vendor/Whole/Jan02/FourRungs/Codes.lean`, `RH.FourRungs`, standard axioms, no `sorry`, built; three lines of `RH.FourRungs.pattern`, and by it of `RH.OneTheory.theory`.
+
+**What was there.** MacWilliams' identity for every binary code and the throat's code duality (`RH.ThroatLattice.macwilliams`, `throat_code_duality`, Dec29); the theta function of every doubly-even self-dual code as a modular form (`RH.PlaneJoins.thetaMF`, Dec24); the shadow of `E₈` that counts the primes (`RH.LightVortex.prime_iff_shell`); interference on the four rungs (join 1113). None of the first three was stated as interference, and the theta function of the code of length 8 was not identified.
+
+**Proved**, no hypothesis. Every word of a code is a way, with the sign `(−1)^(word · u)` at the place `u`.
+
+- **Any binary code.** `bright_or_dark`: at each place the ways all agree or cancel to nothing, and they agree exactly on the dual code. `code_energy`: what is left of staying against the signs is 0 on the dual code and `2 · 2ᵏ` everywhere else. `ways_times_places`: for independent rows, the number of bright places times the number of ways is `2ⁿ`. `macwilliams_is_fringes`; `squeezed_code`: a code at the width `1/s` is its own pattern at the width `s`.
+- **Doubly-even self-dual codes.** `self_bright`: the bright places are the code's own words; `lattice_is_bright`: the lattice made from it is the whole points at which every way agrees.
+- **Length 8.** `bright_shell`: `240 σ₃(m)` bright points of squared length `4m`; `bright_counts_primes`, `hamming_counts_primes`: `n ≥ 2` is prime exactly if at `240 (n³ + 1)` points of eight whole numbers, of squared length `4n`, all sixteen signs of Hamming's code agree.
+
+**What it teaches.** The first rung makes the lattice of the last: sixteen signs give `E₈`, and `E₈` counts the primes. So from interference to the primes there is one chain of theorems.
+
+**Triviality check.** `bright_or_dark` is the orthogonality of characters; `bright_shell` is that there is one modular form of weight 4 with constant term 1. New is the one statement from signs to primes.
+
+**Not here.** That all of number theory is this. That the width `s` of a cell is a boost of space-time: Hecke's step is one (`RH.NightLight.HeckeBoost.hecke_is_boost`), and nothing joins the two. Codes over other fields.
+
+## 1123. Compression by a prime: the pattern of eight is all light, and at twenty-four the mass of Δ enters, 2027-01-02
+
+Tom, 2027-01-02: "interference of the codes and relativistic compression", "keep chasing this". `Vendor/Whole/Jan02/FourRungs/Mass.lean`, `RH.FourRungs`, standard axioms, no `sorry`, built; `bright_compress` and `leech_at_prime` are lines of `RH.FourRungs.pattern`, and `leech_is_mass_gln`, `code24_split_gln` lines of the `Accepted` part of `RH.OneTheory.theory`.
+
+**What was there.** The bright points of a code of length 8 count the primes (join 1117). For a code of length 24 the shells are Leech's plus the roots times `τ` (`RH.PlaneJoins.rA_twentyfour`), Leech's are `(65520/691)(σ₁₁ − τ)` (`RH.LeechLock.leech_coeff`). The record's `τ` is the coefficient of `Δ` (`RH.EtaExpansion.tauLink`). Deligne's bound on gln (`RH.GLnGalois.deligneBound_of_gln`). Hecke's matrices as boosts (`RH.NightLight.HeckeBoost.hecke_is_boost`).
+
+**Proved.**
+
+- `sigma_hecke`: `σ_k(pm) + p^k σ_k(m/p) = (1 + p^k) σ_k(m)`, the second term when `p ∣ m`. **`bright_compress`**: for every doubly-even self-dual code of length 8, Hecke's step at every prime gives the bright pattern back times `1 + p³`. No hypothesis.
+- **`leech_at_prime`**: the Leech lattice has `(65520/691)(1 + p¹¹ − τ(p))` vectors in the `p`-th shell. No hypothesis.
+- **`leech_is_mass`** (with Deligne's bound; `_gln` on gln's statements): that is `(65520/691)‖1 − α‖²`, `α` the Frobenius of `Δ` with `‖α‖² = p¹¹`, so it lies between `(65520/691)(p^{11/2} − 1)²` and `(65520/691)(p^{11/2} + 1)²`.
+- **`code24_split`**, `golay_split`: a code of length 24 with `r` roots has `r (1 + p¹¹) + (65520/691 − r) ‖1 − α‖²` vectors in the `p`-th shell; for Golay's, `r = 48`.
+
+**What it teaches.** Below weight 12 there is no cusp form, so the patterns of 8 and 16 are light only, and every prime's compression returns them. At 24 there is one, `Δ`, and it enters as a mass: a step of size `p^{11/2}` that never cancels against staying, the same law as the points of a curve. Leech's lattice, with no roots, is that mass alone.
+
+**Triviality check.** `sigma_hecke` is the multiplicativity of `σ`; the rest is `rA_twentyfour` and `leech_coeff` with `τ(p) = 2 Re α`.
+
+**Not here.** That Hecke's operator on the coefficients is the boost of `hecke_is_boost` acting on the lattice. The Hecke relation at 24, with `τ(p)` as the mass's eigenvalue.
+
+## 1128. The boosts of a prime, acting on the theta function of a code of length 8, give it back: its shears interfere, 2027-01-02
+
+Tom, 2027-01-02: "Chase the boost link". `Vendor/Whole/Jan02/FourRungs/Boost.lean`, `RH.FourRungs`, standard axioms, no `sorry`, built; `shears_interfere` and `boost_link` are lines of `RH.FourRungs.pattern`, and by it of `RH.OneTheory.theory`.
+
+**What was there.** Hecke's `p + 1` matrices `(1 j; 0 p)`, `(p 0; 0 1)` as a boost of rapidity `log p`, a shear and a scale of the crystal of light (`RH.NightLight.HeckeBoost.hecke_is_boost`). Hecke's relation on the bright counts of a code of length 8 (`bright_compress`, join 1123), a statement on numbers in which the matrices did not act.
+
+**Proved**, no hypothesis beyond the code. With `M τ = (aτ + b)/(cτ + d)` (`mob`):
+
+- **`shears_interfere`**: the `p` sheared copies `e^{2πin(τ + j)/p}` add to `p e^{2πi(n/p)τ}` when `p ∣ n` and cancel otherwise.
+- **`heckeSum_coeff`**: for any function with a series `Σ a(m) qᵐ`, `p^{k−1} f(pτ) + (1/p) Σ_j f((τ + j)/p)`, the sum over the `p + 1` matrices, has the series `Σ (a(pm) + p^{k−1} a(m/p)) qᵐ`.
+- **`theta_boost`**: for every doubly-even self-dual code of length 8, every prime `p` and every `τ` in the upper half plane, that sum of its theta function is `(1 + p³)` times the theta function.
+- **`boost_link`**: `hecke_is_boost` for these matrices, their action on `τ`, and `theta_boost`, as one statement.
+
+**What it teaches.** A prime compresses the pattern one way and shears it `p` ways; the shears interfere, and only the shells `p` divides survive them. What is left is the pattern again, times light's value: Hecke's eigenvalue is the outcome of that interference.
+
+**Triviality check.** The sum of roots of unity, and the textbook computation of `T_p` on a `q`-series; new is that it is done with `hecke_is_boost`'s matrices by name, on the tree's theta function.
+
+**Not here.** That the action on the crystal and the action on `τ` are one action (a binary form moved with its root). The same for the pattern of 24.
+
+## 1135. One action: a prime moves a body of the crystal and its point of the mass shell together, 2027-01-02
+
+Tom, 2027-01-02: "Chase the one action". `Vendor/Whole/Jan02/FourRungs/OneAction.lean`, `RH.FourRungs`, standard axioms, no `sorry`, built; `mass_shell`, `one_action` and `one_action_pattern` are lines of `RH.FourRungs.pattern`, and by it of `RH.OneTheory.theory`.
+
+**What was there.** A displacement of the crystal of light as a form `a u² + b uv + c v²`, moved by substitution (`RH.NightLight.CrystalMotion.lor`, `interval_lor`). Hecke's matrices as boosts of the crystal (`hecke_is_boost`) and, separately, acting on the upper half plane and giving the pattern of eight back (`boost_link`, join 1128). Nothing joined the two actions.
+
+**Proved**, no hypothesis. `Future x`: the interval `4ac − b²` is positive and `a > 0`.
+
+- **`mass_shell`**: every future massive displacement has exactly one root in the upper half plane. The upper half plane is the shell of the crystal's masses; light, with interval zero, is its edge.
+- **`form_moves`**: `form (lor M x) z 1 = (cz + d)² · form x (Mz) 1`. **`one_action`**: for `det M > 0`, moving a future massive body by `M` keeps it future and massive, and `M` sends the root of the moved body to the root of the first.
+- `back_shear`, `back_scale`: the steps back `(p −j; 0 1)`, `(1 0; 0 p)` undo Hecke's steps up to `p²`. **`hecke_one_action`**: each point `Mτ` at which Hecke's sum reads a function is the root of the body `y` moved one step back along `M`, `τ` the root of `y`.
+- **`one_action_pattern`**: with `theta_boost`: for every code of length 8, the pattern read at the roots of the `p + 1` bodies one step back from `y`, with Hecke's weights, is `1 + p³` times the pattern at the root of `y`.
+
+**What it teaches.** A body of the crystal and a point of the upper half plane are one thing seen twice, the point being the body's root. So the boosts of a prime on the crystal and its matrices on the upper half plane are one action. Hecke's sum is the pattern read over the bodies that the prime's steps come from.
+
+**Triviality check.** That a positive definite binary form has one root in the upper half plane and moves with it is Gauss's; `mob_im` is the formula for `Im(Mτ)`. New is the join of the crystal, the boosts and the pattern by it.
+
+**Not here.** The steps back are not the matrices of `hecke_is_boost`: each is a boost backward times `p²`. The pattern of 24 read this way. That a body is a particle.
