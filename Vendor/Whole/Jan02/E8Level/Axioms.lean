@@ -1,5 +1,6 @@
 import Vendor.Whole.Jan02.E8Level.Roots
 import Vendor.Whole.Jan02.E8Level.Readings
+import Vendor.Whole.Jan02.E8Level.Alpha
 
 #print axioms RH.E8Level.twoStep_eq_trace
 #print axioms RH.E8Level.eichlerSym_le_one
@@ -38,3 +39,6 @@ import Vendor.Whole.Jan02.E8Level.Readings
 #print axioms RH.E8Level.twoStep_179
 #print axioms RH.E8Level.twoStep_191
 #print axioms RH.E8Level.readings_at_167
+#print axioms RH.E8Level.counts_167
+#print axioms RH.E8Level.tree_has_the_levels_counts
+#print axioms RH.E8Level.alpha_at_root_level

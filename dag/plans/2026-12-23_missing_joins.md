@@ -23903,3 +23903,27 @@ Tom, 2 January: "Build 3b" (item 3b of `dag/plans/2027-01-02_balance_open_items_
 **Triviality.** The inclusions and the counts are FLT's; new are the real lattices of the idelic ideals, the step of any index, and the strict-decrease argument.
 
 **Not here.** `down = ℓ²` exactly (the local index `[Λ̂ : hΛ̂] = ℓ²`), which would make each loss `2 log ℓ`.
+
+## 1007. α at the level the roots of `E₈` pick: the network of the derivation is the one whose two-step count is the root count, 2027-01-02
+
+Tom: "Make the level an output of α's derivation: alpha_chain at the prime whose count is E₈'s roots" (`dag/plans/2027-01-02_e8_level_next.md`,
+item 2).
+
+**What was there.** `RH.OneLagrangian.alpha_chain` (join 965): four premises, the first that a site has the network at 167 inside (`goesOut`, on
+`spec167` of the tree's `B₂(167)`), the second that matter goes by the roots of `E₈`. Join 990: `6 tr B(2)² − 4h` is the number of roots of `E₈`
+exactly at the prime level 167 (`e8_roots_fix_the_level`). Ch. 6: the tree's `B₂(167)` has `σ₂ = 50`, `H = 15`, `6σ₂ − 4H = 240`.
+
+**Proved** (`Vendor/Whole/Jan02/E8Level/Alpha.lean`, `RH.E8Level`, 3 theorems, standard axioms, no `sorry`, built).
+- **`counts_167`**: at the level 167 Eichler gives `tr B(2)² = E(4) + 2E(1) = 50` and `h = E(1) = 15`.
+- **`tree_has_the_levels_counts`**: the tree's `B₂(167)` has those counts, and `6σ₂ − 4H` is the number of roots of `E₈`.
+- **`alpha_at_root_level`**: for every prime level `p ≥ 5`, every definite algebra ramified exactly at `p` and every maximal order whose network has
+  `6 tr B(2)² − 4h` equal to the number of roots of `E₈`: `p = 167`, and for every chance on the roots that treats them alike and loses nothing,
+  light on the network of that level has exactly one `b > 3` at which nothing is lost, `137.035999149400900 < b < 137.035999149400901`.
+
+**What it changes.** The first premise of the derivation named a level; the level is now selected by the second, the roots matter goes by,
+among all prime levels, and the network the chain runs on has that level's counts.
+
+**What it is not.** That the tree's matrix `B₂(167)` is FLT's class set at 167 up to the order of the classes is not proved; the two have the
+same `tr B(2)²` and `h`. The premise that matter goes by the roots of `E₈`, and Ch. 6's coefficients 6 and −4, stay put in.
+
+**Triviality.** Joins 990 and 965 side by side, with the counts at 167 by the kernel.

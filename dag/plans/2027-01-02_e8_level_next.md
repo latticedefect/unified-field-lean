@@ -31,3 +31,16 @@ Checked first, in Sage (`BrandtModule`, primes below 800) and with the tree's ow
    section; joins 970 and 977 are already on the Yang–Mills and shtuka pages.
 
 **Done, 2 January:** item 1, `Vendor/Whole/Jan02/E8Level/Readings.lean`, join 1001 (`plus_one_137_iff`, `trace_B3_sq_iff`, `readings_at_167`). Lepton.lean's docstring now says the claim holds against the lepton levels and, over all prime levels, at 167 and 191. In the range the kernel checks, 143 = 11·13, which is not prime, also has `E_p(9) + 3E_p(1) = 72`.
+
+**Done, 2 January:** item 2, `Vendor/Whole/Jan02/E8Level/Alpha.lean`, join 1007 (`alpha_at_root_level`, `tree_has_the_levels_counts`). That the tree's `B₂(167)` is FLT's class set at 167 up to the order of the classes is not proved; the two have the same `tr B(2)²` and `h`.
+
+**Item 3, tested, 2 January (Python on the matrices of `RH.CuspDressing.NetworkOnE8`; no Lean, as planned).**
+* *Holds at all 13 places.* Each 2-step carries the 240 roots onto the 240 norm-4 vectors lying over one 15-point totally singular
+  4-space of `E₈/2E₈`; that much follows from `step_scale` and `step_back` alone. What is not automatic: the three such 4-spaces at a place
+  meet only in 0, so the three steps carry the roots onto 720 distinct norm-4 vectors, a third of the 2160. The 135 singular classes are
+  the 135 Kneser 2-neighbours of `E₈`.
+* *Does not survive.* Counting, over the 47 closed two-step walks of `table`, the roots that the composite sends into `2E₈` gives 240 on 12
+  walks, 48 on 11, 16 on 14, 0 on 10, total 3632. No weighting found gives `6 tr B(2)² − 4h = 240`, and the count depends on the action
+  chosen behind each step (`NetworkOnE8`: "the rings agree, and the actions may differ"). The 39 steps give 37 distinct 4-spaces, covering
+  134 of the 135 classes; also choice-dependent.
+* *Open.* Whether the three 4-spaces at a place lie in a spread of nine (`9 · 15 = 135`, and `2160 = 9 · 240`, `9 = σ₃(2)`). Not tested.

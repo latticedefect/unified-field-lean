@@ -577,6 +577,9 @@ Over all prime levels the chapters' other two readings are not exclusive (join 1
 chapter 9's `tr B(5)² + 1 = 137` holds exactly at 167 and 191 (`RH.E8Level.plus_one_137_iff`), chapter 8's `tr B(3)² = 72` exactly at
 167 and 179 (`trace_B3_sq_iff`). The check against the lepton levels above is right; at 191 the identity holds as well. Of the three
 counts only the `E₈` one selects 167 (`readings_at_167`).
+So the level of α's derivation is an output (join 1007): a prime level whose network has `6 tr B(2)² − 4h` equal to the number of roots
+of `E₈` is 167, and `alpha_chain` holds on its network (`RH.E8Level.alpha_at_root_level`); the tree's `B₂(167)`, on which the chain is
+read, has that level's counts `tr B(2)² = 50` and `h = 15` (`tree_has_the_levels_counts`).
 
 ## Birch and Swinnerton-Dyer over number fields (1 January, join 921)
 
