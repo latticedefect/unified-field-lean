@@ -24800,3 +24800,11 @@ The overnight run; item 14 of the OpenAI list, its finite case. `Vendor/Whole/Ja
 For a matrix `B` with row sums `N`, `det((X + N)·1 − B)` is zero at `0`. **`leading_is_trees`**: its first coefficient is the number of rooted spanning trees, by Kirchhoff's theorem in the tree (`RH.NetworkTrees.matrix_tree`) and `RH.ShtukaMassLaw.charpoly_coeff_one`; `leading_is_cuspDet`. **`one_light`**, **`order_one`**: if there are trees, light is single and the order at the centre is one.
 
 **What it teaches.** On a network the order at the centre is the one light, and the coefficient is the trees. **Not claimed:** nothing joins it to the leading coefficient of `RH.StrongBSD`, and nothing is said of a network with several lights.
+
+## 1080. What the colourless roots see of a vector, 2027-01-02
+
+The overnight run; the sector counts of chapter 8 that had been left to Python. `Vendor/Whole/Jan02/NightLight/SectorShares.lean`, `RH.NightLight.SectorShares`, standard axioms, built.
+
+Split a vector `x` in the space of `E₈` into its part `c` in the plane of colour and the rest `p`. **`neutral_share`**: the fourth moment of the 72 colourless roots at `x` is `18|p|⁴`; **`colour_share`**: that of the six colour roots `9|c|⁴`; **`matter_share`**: of the 162 matter roots what is left of `36|x|⁴`. **`matter_root`**: for a matter root `|p|² = 4/3`, `|c|² = 2/3`, so its 144 is `32 + 4 + 108`: the chapter's `32 + 112`, with its reason. **`weights`**: 27 matter roots over each of the six weights of `3 ⊕ 3̄`; **`triality`**: 78 roots of triality 0 and 81 of each other.
+
+**What it teaches.** What the colourless roots see of a vector is one number, how much of it lies outside colour. **Not said:** that a quark is confined. The header of `Dec30/ThesisCh8/Roots.lean` ("Not in Lean here") is out of date: `colour_split`, `three_references`, `not_a_duality`, `neutral_to_coloured` and this file have closed it.
