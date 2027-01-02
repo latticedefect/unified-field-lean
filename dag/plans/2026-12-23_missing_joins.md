@@ -23986,3 +23986,42 @@ Tom, 2 January: item 1 of `dag/plans/2027-01-02_balance_open_items_todo.md` ("on
 **What it teaches.** The four proofs close on one pair of numbers: how far a lattice is moved in Arakelov degree against how many primes move it. abc bounds the move by `(6 + ε)` times the primes from above; a Beal triple would need at least `6` times, so the two meet and Beal's exclusion is the gap; the rank and the flag move by exactly their exponents; the zeros' price drop is bounded by the move.
 
 **Triviality.** Each clause is the tree's theorem read in Arakelov degree through `degChange_eq_arDeg`; new is the single pair `(Δ, ρ)` carrying all six. It is a restatement, not a new bound.
+
+## 1012. fresh_start's small nuggets, ten in Lean: every split of E₈, `Tr M² ≡ Tr M`, the Fano plane only in characteristic 2, no extremal hole with a spin off, the network's clock, the odd A₂ modes, Bose ± Fermi, Schwinger's turn, the jitterbug's square faces, the ergoregion at 2, 2027-01-02
+
+Tom: "anything else we missed from fresh derivation", "there was a lot of little nuggets", "can't you run through them and see".
+Every nugget of the readers' "new and provable" sections was searched in the tree first (`dag/plans/2027-01-02_fresh_start_nuggets.md`):
+Kerr's Kepler law with spin, the five golden shells of E₈ and the A₂ count were already in Lean. `Vendor/Whole/Jan02/FreshNuggets/`
+(`Small`, `A2Mirrors`, `SpinOff`, `Clock`, `FanoTwo`), built through the queue; 29 theorems, standard axioms.
+
+**Used by name.** `RH.ThesisCh12.Stencil.mixed_sq`, `e8Roots`; `RH.Jitterbug.P`; `RH.JitterbugPhase.magnet`, `RH.SpinSlip.magnet`,
+`angle_at_rest`; `RH.GravityLaw.RootIILimit.Planck.bose`, `RH.RadiationEntropy.fermi`; `RH.GapSurvival.spec167`,
+`RH.OpenEnd.Resonances.cusp_ramanujan`, `RH.ErgoTemp.ergo_outside_iff_ramanujan`; `RH.Thesis.Framework.YangMills.a2Times24`, `a2_count`;
+`RH.Connect.Octavians.fanoLines`, `RH.ThesisCh8.Sept.fano_is_pg22`.
+
+- **`e8_split`**, **`e8_split_scaled`** (reader A 3): for unit `eᵢ` orthogonal to unit `fⱼ` in ℝ⁸, `Σ_roots (Σ(x·eᵢ)²)(Σ(x·fⱼ)²) = 12km`;
+  for a `k`-plane and its complement `Σ|Px|²|(1 − P)x|² = 12k(8 − k)`. Frames of squared lengths `s, t` give `12kmst`; note 00's golden
+  frames have `st = 5`, hence its `960 = 5·192`. The 4-design property alone; `φ` does not enter.
+- **`trace_sq_mod_two`**, **`no_trace_one_sq_neg_two`** (C 5b): `Tr M² ≡ Tr M (mod 2)` for every integer matrix, so none has `Tr M = 1`,
+  `Tr M² = −2` (Frobenius over `𝔽₂`).
+- **`fano_iff_two`** (F N2): seven vectors of `K³` dependent exactly on the Fano lines exist iff `2 = 0` in `K`: the binary labels over
+  `𝔽₂` carried to `K`; conversely a frame `e₁, e₂, e₃, (α, β, γ)` and the diagonal points force `2αγP₂Q₃R₂ = 0`. `isLine_iff_fanoLines`:
+  the xor rule is the tree's `fanoLines`. Note 56's seven colours drawn with straight lines live only in characteristic 2.
+- **`extremal_spins_on`** (A 6): if `∏(r² + aᵢ²) − μrᵖ` and its derivative (`hasDerivAt_prod`) vanish at `r > 0`, with `p = 1`, or
+  `p = 2` and `N ≥ 2`, every `aᵢ ≠ 0`; extends `RH.ThesisCh4.extremal_ratio` from equal spins. An extremal hole turns in every plane.
+- **`clock_sync`**, **`clock_linear`**, **`clock_decay`** (B N4): the Kuramoto–Sakaguchi flow `θᵢ′ = KΣBᵢⱼ sin(θⱼ − θᵢ − α)` on a network
+  with rows `q + 1` beats as one at `−(q + 1)K sin α`, and a wave of value `λ` falls back at `K cos α (q + 1 − λ) ≥ K cos α (√q − 1)²` under
+  Ramanujan's bound: the clocks' slowest return is Ramanujan's gap.
+- **`even_vanishes`**, **`odd_not_blocked`**, **`six_modes_mirrors`** (D N1): `f(σv) = (−1)ˡ⁺¹ f(v)` on the six diagonal mirrors; an even
+  A₂ mode vanishes there, `xyz` (odd) does not. Of `a2_count`'s six modes only `l = 6, 10` are blocked, so the note's "six blocked" is two.
+- **`kernel_bose_fermi`**, **`kernel_odd_bose_fermi`** (G, 77:88–91): `e^{±x/2}/(eˣ − e^{−x}) = ¼(csch ± sech)(x/2) = ½e^{x/2}(bose ± fermi)(x)`
+  on the tree's `bose` and `fermi`; the note's `ρ(−x) = ½(B − F)` has the wrong sign.
+- **`schwinger_is_turn`** (E N3): `JitterbugPhase.magnet (−α/4) = SpinSlip.magnet α`: Schwinger's `2(1 + α/2π)` is the jitterbug turned by
+  `−α/4` (`α` an input).
+- **`square_faces`** (B N5): the contacts `(1, ±t, 0)`, `(t, 0, ±1)` of `P t` span the volume `4t(1 − t)`: coplanar iff `t ∈ {0, 1}`.
+- **`matter_in_ergoregion`** (F N6): every eigenvalue `λ ≠ 3` of the network at 167 puts the ergosurface of the hole of 2 at or outside
+  its horizon.
+
+**Not here** (in the work list, with what each needs): `PG(m, 2)` in general, `ℚ(α)` without subfields, Kerr's marginal stability at
+every spin, the travelling photon in ℝ³, the jitterbug's volume; and the larger: the mod-12 table at every `p ≥ 13`, Knill–Laflamme,
+`su(3)` Killing fields on the cell, Ihara as a Gaussian, the FCC defect threshold, and the three pieces inside items 1–3.
