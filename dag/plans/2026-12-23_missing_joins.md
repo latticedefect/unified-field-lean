@@ -25026,3 +25026,13 @@ It rests on OpenAI's three theorems: the order of `L` at 1 is the rank (`OAI.Num
 **What it teaches.** The rational points of a curve are what stands still on the side of the zeros, and the quantum rule that a mirror with the sign needs its states in pairs is there the rule that the rank is even. Each half is classical (Kramers; the parity of the order); new is the one statement.
 
 **How it came to build.** The tree's wrapper `WeakBSDApplied` brings in 42,471 files, 14 GB of them by way of `RankJoins`, which the proof does not use; and an ordinary file also loads the private half of OpenAI's compiled modules, 10 GB. As a `module` on OpenAI's theorems it needs neither: 3,026 MB. The same would help other files that rest on a large port.
+
+## 1105. The primes that split completely, counted as the primes are, 2027-01-02
+
+Item 5 of the number-field gas list, whose finite half was join 1098. `Vendor/Whole/Jan02/SplitPrimes/SplitPrimes.lean`, `RH.SplitPrimes`, standard axioms, built.
+
+**Proved**, for every number field `K` Galois over `ℚ` of degree `n`, with no hypothesis: **`split_primes`**: `|n · Σ_{p ≤ x, p splits completely} log p − x| ≤ C √x (1 + log x)²` for every `x ≥ 1`. So the primes that split completely are `1/n` of all primes, with the error of the primes themselves. **`split_window`**: for `x` large there is one in every window `(x, x + A √x (1 + log x)²]`. `single_split`: the primes with a place of degree one are those that split, each `n` times, and finitely many ramified ones; `efac_eq_one`: a prime that does not divide the discriminant is not ramified.
+
+**What was used.** OpenAI's bound `|ψ_K(t) − eᵗ| ≤ C e^(t/2) (1 + t)²` for a Galois field (`RH.RankCircuitsRH.psi_effective_galois`, from their `CriticalLine`), their step from prime powers to primes (`Zeta.higher`) and `e f g = n` (`Zeta.factor_count`); Mathlib's `not_dvd_discr_iff_forall_liesOver`. It imports neither `RH.GasCharge.degree_one_primes` nor join 1098: they rest on about 22 GB, this on 6.
+
+**What it teaches.** A Galois field shows each prime all of itself or nothing, and it shows a fixed share of them, `1/n`, with the same error as the primes. **Not here:** a constant that does not depend on `K` (the uniform Chebotarev bound of `RH.InputJoins.ZilberPinkInput.ChebotarevBound`), and the other classes of Frobenius.

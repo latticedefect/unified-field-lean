@@ -38,7 +38,7 @@ Tom: "follow the tree what else should this latch on to". `Vendor/Whole/Jan01/Ga
 - `H = ∏_{χ ≠ 1} L(χ, ·)` times the finitely many factors over `N`, on all of `Re s > ½`; at `s = 1`, Mathlib's residue of `ℚ(ζ_N)`
   (`2^{r₁}(2π)^{r₂} R h/(w√|D|)`) `= ∏_{χ ≠ 1} L(1, χ) ·` (factors over `N` at `1`). Not in the tree.
 
-## 5. **[the finite half done 2027-01-02, join 1098; the count itself open: its imports are 21,304 files]** Split primes with square-root error (moderate to heavy)
+## 5. **[done 2027-01-02: the finite half join 1098, the count and the window join 1105, `RH.SplitPrimes`, on OpenAI's bound for Galois fields; the classes other than the identity open]** Split primes with square-root error (moderate to heavy)
 
 - For Galois `K`, unramified `p`: `d₁(p) = [K:ℚ]` if `p` splits completely, else `0`. So `degree_one_primes` counts the split primes,
   `Σ_{p ≤ x split} log p = x/[K:ℚ] + O(√x log² x)`: a split prime in every `[x, x + C √x log² x]`, against OpenAI's `Chebotarev.auxPrime` (one in
