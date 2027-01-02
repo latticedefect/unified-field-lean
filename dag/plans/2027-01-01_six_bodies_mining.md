@@ -44,7 +44,7 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 22. **[new] Two charged holes with different charge for each unit of mass.** One can balance with the other at one distance only (Alekseev and Belinski, 2007). The boost of `charged_empty` gives one ratio to all.
 23. **[done in part] Bodies with as much charge as mass that move slowly.** `SmallMoves.lean`, `MergeOrPass.lean` (join 941): the small body derived, exactly and at every speed; for two of like size the law of Ferrell and Eardley is put in and its motion worked out, `b₀ = (3 + √3)/2 · M` for equal ones. Left: to derive that law. It needs the field to first order in the speeds and one integral over space.
 24. **[done] Making a pair.** `PairMaking.lean` (join 944): the positron as the electron backward in time, the price `2/V`, and the charged hole that pays it. `LightPays`, `OneWave`, `ElectronWave`, `HowOften` (join 982): what light must bring, and how often a uniform field makes a pair.
-25. **[new] How often at a hole.** The field there is not uniform. For a hole with charge equal to mass the space at the edge is one in which the equation of a charged wave has exact solutions, again by `Γ`; `OneWave.of_special` is the kind of argument to use.
+25. **[done in part] How often at a hole.** `HalfTurn`, `ThroatWave`, `Throat` (join 989): exact at the edge of a hole with as much charge as mass, for a particle without spin. Left: with spin (`OneWave` has it for the uniform field), the whole hole, and holes with less charge than mass.
 
 ## C. What it teaches
 

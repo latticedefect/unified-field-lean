@@ -165,7 +165,26 @@ For a particle let `e` be its charge for each unit of mass.
 - **How often.** With the field at the edge in Theorem 1, the exponent is `π (m r₊)/(eΦ)` (Lean, `edge_exponent`), with `m r₊` the radius in lengths of the particle's wave.
 
 So free is not often. At a fixed `eΦ > 1`, the chance goes to zero as the hole grows (Lean, `free_not_often`). The field of a hole is not uniform, so the second line is a good approximation only for holes that are large
-against the wave, and that step is a **reading**.
+against the wave, and that step is a **reading**. For one kind of hole the exact law is known:
+
+**Theorem 6** (Lean, `hole_makes`, `throat_wave`; join 989). Near the edge of a hole with as much charge as mass the metric and the field are those of `V = M/r`, which is an exact solution by itself (`throat_exact`). Let a particle without spin have
+the charge `q` and the mass `m`, turn `n` times, and let
+
+```
+u² = (qM)² − (mM)² − (n + 1/2)² > 0.
+```
+
+Then of every wave below zero energy that only falls in at the edge, `1 + N` times as much comes back from the hole as was sent, with
+
+```
+N = (e^(−2π(qM − u)) − e^(−2π(qM + u))) / (1 + e^(−2π(qM + u))).
+```
+
+*Proof.* The wave equation in this metric is `φ″ + (1 − 2qM/x + (1/4 + u²)/x²) φ = 0`, `x` large at the edge and small far out. One solution is an integral, `W(ζ) = e^(−ζ/2) ζ^(1/2 − iu) ∫ s^(a−1) e^(−s) (ζ + s)^c ds`, for a complex distance `ζ` in the half-plane to the right.
+On `ζ = −2ix` it is the wave for one sign of the charge, and on `ζ = 2ix` the wave for the other. At the edge each is simple, and what flows there is `e^(πl)` and `−e^(−πl)`, up to one factor, `l = ∓qM`. Far out `W` is made of `ζ^(1/2 + iu)` and `ζ^(1/2 − iu)`, and the two amounts are the same at both ends of a small half-circle, up to
+something that dies with its radius (`HalfTurn.arc`). But the powers themselves turn by `e^(±πu)`. What flows is what goes in less what goes out, so there are two equations for two amounts. ∎
+
+`N` is the number of pairs for each wave when nothing is sent. So pairs need more charge than mass (`border`), and a wave that fits: the border of `free_somewhere_iff`, with the wave's own size in it. And as the hole grows with the force `ε` at its edge held, `N → e^(−π(m² + p²)/ε)` (Lean, `flat_limit`): the uniform field is the face of this law for a large hole.
 
 Charge equal to mass, `e = 1`, is the border. Bodies with no more charge than that are never free in pairs (Lean, `no_own_kind`), and they are the ones that can rest beside each other or fall together. An electron has `2.04 · 10²¹` times more.
 
@@ -173,7 +192,7 @@ Charge equal to mass, `e = 1`, is the border. Bodies with no more charge than th
 
 The law of §4 asks only for two matrices that exchange with a minus. Let the mass grow as `γt`, with no field. Then mass and momentum change places:
 
-**Theorem 6** (Lean, `bang_chance`). For `i ψ′ = (γt β + p·α) ψ` the share is `e^(−πp²/γ)`.
+**Theorem 7** (Lean, `bang_chance`). For `i ψ′ = (γt β + p·α) ψ` the share is `e^(−πp²/γ)`.
 
 That is a neutrino of momentum `p` in a universe of radiation that goes through its bang: equation (125) of Boyle, Finn and Turok, for spin ½. A charge in a field and a mass in a growing universe are one law.
 
@@ -197,6 +216,7 @@ Between never and a flood the field grows tenfold. That is the `e^(−1/ε)`: no
 - **The positron as an electron backward in time** is Stueckelberg's and Feynman's; the crossing of the levels in a strong field, Klein's and Sauter's.
 - **The least energy** `2m + 2m²/M` is in the textbooks, and the `4m` at an electron with it.
 - **The neutrinos** are Boyle's, Finn's and Turok's.
+- **The number at a charged hole** is that of Chen, Kim, Lin, Sun and Wu (2012), by Whittaker's functions; the space at its edge is Bertotti's and Robinson's (1959).
 - **The Riemann–Roch theorem** of §5 is classical, and was in this tree.
 
 We have not found the proof of Theorem 2 by the turn `x → −x` and the two values of `Γ`, nor the count of §5 written by `h⁰`, in the few papers looked at. That was a short search, not a survey, and no priority is claimed. We found no
@@ -211,7 +231,7 @@ formal proof of the crossing or of the rate. What is new here is the proofs in L
 - A wave counts in the time `T` if its two levels are nearest within it.
 
 **Not shown.**
-- **The rate in a hole's own field**, which is not uniform.
+- **The rate in a hole's own field for an electron**, which has spin, and for the whole hole. Theorem 6 is for a particle without spin, at the edge. That its `N` counts pairs is how a quantised field without spin answers; that field is not built here.
 - **What the pairs do** to the field that makes them, and to each other.
 - **How often light makes a pair** at a nucleus (Bethe and Heitler). §2 has only the least energy.
 - **That an electron has 428 cells**, or why its mass is 0.511 MeV. §2.3.9 reads the pair as two rounds of cells; nothing here touches that.
@@ -219,7 +239,7 @@ formal proof of the crossing or of the rate. What is new here is the proofs in L
 
 ## 12. The Lean
 
-All in `Vendor/Whole/`. Each file of the first five prints the axioms of its theorems, and all are standard.
+All in `Vendor/Whole/`. Each file of `Jan01/ShrinkingPair` prints the axioms of its theorems, and all are standard.
 
 | file | theorems used here |
 |---|---|
@@ -228,16 +248,19 @@ All in `Vendor/Whole/`. Each file of the first five prints the axioms of its the
 | `Jan01/ShrinkingPair/OneWave.lean` | `chance`, `special`, `middle`, `of_special`, `starts_below` |
 | `Jan01/ShrinkingPair/ElectronWave.lean` | `levels`, `sea_to_air`, `dirac_matrices`, `two_turns`, `dirac_plane`, `electron_chance`, `bang_chance` |
 | `Jan01/ShrinkingPair/HowOften.lean` | `passes_iff`, `passes_count`, `across_sum`, `made_eq`, `how_often`, `none_at_all`, `no_mass`, `edge_exponent`, `free_not_often` |
+| `Jan01/ShrinkingPair/HalfTurn.lean`, `ThroatWave.lean`, `Throat.lean` | `arc`, `W1_deriv`; `far_end`, `comes_back`; `throat_exact`, `at_rest_iff`, `throat_wave`, `hole_makes`, `waves_exist`, `border`, `large_hole`, `flat_limit`, `rate_there` |
 | `Nov08/ThetaOrbits.lean`, `Theorems/Thm_RH_RiemannRochAttack_arakelov_rr.lean` | `hasSum_lattice`, `h0_scale`; `arakelov_rr` |
 | `Dec24/GravityLaw/Bogoliubov/Spectral.lean`, `Dec23/ChemicalPotential/ChargedGas.lean` | `gammaSq_eq`; `pair_summable_iff` |
 
-The joins: 944 and 982 in `dag/plans/2026-12-23_missing_joins.md`.
+The joins: 944, 982 and 989 in `dag/plans/2026-12-23_missing_joins.md`.
 
 ## References
 
 - J. Schwinger, On gauge invariance and vacuum polarization, *Phys. Rev.* 82 (1951) 664.
 - A. I. Nikishov, Pair production by a constant external field, *Zh. Eksp. Teor. Fiz.* 57 (1969) 1210; *Sov. Phys. JETP* 30 (1970) 660.
 - T. D. Cohen, D. A. McGady, The Schwinger mechanism revisited, *Phys. Rev. D* 78 (2008) 036008, [arXiv:0807.1117](https://arxiv.org/abs/0807.1117).
+- C.-M. Chen, S. P. Kim, I-C. Lin, J.-R. Sun, M.-F. Wu, Spontaneous pair production in Reissner–Nordström black holes (2012), [arXiv:1202.3224](https://arxiv.org/abs/1202.3224): its `|β|²/|α|²` is `N/(1 + N)` here.
+- C.-M. Chen, J.-R. Sun, F.-Y. Tang, Pair production in near extremal charged black holes (2015), [arXiv:1510.00141](https://arxiv.org/abs/1510.00141), with spin.
 - C. Zener, Non-adiabatic crossing of energy levels, *Proc. R. Soc. A* 137 (1932) 696.
 - L. T. A. Ho, L. F. Chibotaru, A simple derivation of the Landau–Zener formula, *Phys. Chem. Chem. Phys.* 16 (2014) 6942, [doi:10.1039/C4CP00262H](https://pubs.rsc.org/en/content/articlelanding/2014/cp/c4cp00262h).
 - C. Sun, Derivation of the Landau–Zener formula via functional equations, [arXiv:2504.02576](https://arxiv.org/abs/2504.02576).
