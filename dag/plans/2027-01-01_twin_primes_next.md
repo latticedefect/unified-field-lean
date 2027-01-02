@@ -167,3 +167,5 @@ satisfy `t′² − t² = 8 − D(u′² − u²)`; at `u = u′ = 1`, `D = 163`
 Open, as before: infinitely many `n` with both prime; the phase would have to act on the pair, not be read from it.
 
 Built 2027-01-01 (join 923, `Vendor/Whole/Jan01/Frobenius163/Frob167.lean`, standard axioms): `RH.Frobenius163.trace_eq` (`a₁₆₇ = −4` on LMFDB 26569.a1), `twist_trace_eq` (`+4` on its twist by `−1`), `frobenius_root` (`π = −2 + √−163`).
+
+On the shtuka (join 935, `Frobenius163/PlaceSteps{,Join}.lean`): across every cousin pair the supersingular places go up by exactly one (`cousin_places`); across twins they stay (`p ≡ 5 mod 12`) or drop by one (`p ≡ 11 mod 12`, `twin_places`). At a given pair, no count of pairs.

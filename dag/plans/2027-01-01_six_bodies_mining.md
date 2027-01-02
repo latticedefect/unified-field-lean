@@ -38,8 +38,10 @@ Marks: **[done]** in Lean here · **[join]** both halves exist, the join does no
 17. **[done] With a speed limit, every motion lasts for ever or ends in a collision.** `LimitEnds.lean`: `limit_every_start`, `limit_ends_iff`, with the longest motion for any smooth law (`longest`).
 18. **[done in part] What a detector feels.** `Holonomy.strain_is_holonomy` (join 874): for any number of bodies both polarisations seen from above are the second change of `Σ m (x + iy)²`, a contour integral of their force. Left: whether that part passes every bound in the flight, as the trace does (`source_diverges`).
 19. **[done] An exact field of two slow bodies.** `Weyl.lean`, `Rods.lean`, `TwoHoles.lean` (join 920): any number of black holes at rest on a line, and the force between two, `m₀m₁/(d² − (m₀ + m₁)²)`.
-20. **[new] Two bodies that stay at rest by themselves.** With charge the pull can be balanced and the angle would close (Majumdar and Papapetrou). Needs Einstein's equations with light as source: `RH.OneAction.EinsteinMaxwell` has them on the lattice for weak fields, `RH.GaugeUniverse` for a closed universe.
+20. **[done] Two bodies that stay at rest by themselves.** `StaticLight.lean`, `ChargedHoles.lean`, `Balanced.lean` (join 936): with charge the force is `(m₀m₁ − q₀q₁)/(d² − (σ₀ + σ₁)²)`; with `q = m` any number of bodies rest anywhere.
 21. **[new] That the rods are horizons for two holes.** `one_hole` has it for one.
+22. **[new] Two charged holes with different charge for each unit of mass.** One can balance with the other at one distance only (Alekseev and Belinski, 2007). The boost of `charged_empty` gives one ratio to all.
+23. **[new] Bodies with as much charge as mass that move slowly.** Their motion is that of geodesics on the space of their places (Ferrell and Eardley, 1987): the first motion of several holes in Einstein's theory that is known in closed form.
 
 ## C. What it teaches
 

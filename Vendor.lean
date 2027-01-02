@@ -17417,6 +17417,9 @@ import Vendor.Whole.Jan01.ShrinkingPair.Ring
 import Vendor.Whole.Jan01.ShrinkingPair.Weyl
 import Vendor.Whole.Jan01.ShrinkingPair.Rods
 import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
+import Vendor.Whole.Jan01.ShrinkingPair.StaticLight
+import Vendor.Whole.Jan01.ShrinkingPair.ChargedHoles
+import Vendor.Whole.Jan01.ShrinkingPair.Balanced
 import Vendor.Whole.Jan01.PairWaves.Source
 import Vendor.Whole.Jan01.PairWaves.Interference
 import Vendor.Whole.Jan01.PairWaves.Fringes
@@ -17578,8 +17581,13 @@ import Vendor.Whole.Jan01.PowerFreeValues.Erdos978
 import Vendor.Whole.Jan01.ZerosBalance.ZerosBalance
 import Vendor.Whole.Jan01.ZerosBalance.Fields
 import Vendor.Whole.Jan01.ZerosBalance.Gauss
+import Vendor.Whole.Jan01.ZerosBalance.Hecke
 import Vendor.Whole.Jan01.ZerosBalance.Axioms
 import Vendor.Whole.Jan01.PrimeSpeeds.Factor
 import Vendor.Whole.Jan01.PrimeSpeeds.Speeds
 import Vendor.Whole.Jan01.PrimeSpeeds.Golden
 import Vendor.Whole.Jan01.PrimeSpeeds.Axioms
+import Vendor.Whole.Jan01.DensityShtuka.Shtuka
+import Vendor.Whole.Jan01.DensityShtuka.Axioms
+import Vendor.Whole.Jan01.Frobenius163.PlaceSteps
+import Vendor.Whole.Jan01.Frobenius163.PlaceStepsJoin

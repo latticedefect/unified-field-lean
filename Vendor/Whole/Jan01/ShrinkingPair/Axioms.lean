@@ -8,6 +8,8 @@ import Vendor.Whole.Jan01.ShrinkingPair.FlightWaves
 import Vendor.Whole.Jan01.ShrinkingPair.LimitEnds
 import Vendor.Whole.Jan01.ShrinkingPair.Ring
 import Vendor.Whole.Jan01.ShrinkingPair.TwoHoles
+import Vendor.Whole.Jan01.ShrinkingPair.ChargedHoles
+import Vendor.Whole.Jan01.ShrinkingPair.Balanced
 import OAI.PortShim2
 import OAI.LinearAlgebra.SpectralBooks.Increment
 
@@ -86,3 +88,17 @@ Also the test that OpenAI's Newtonian modules can be imported beside the rest of
 #print axioms RH.ShrinkingPair.TwoHoles.cross_ratio
 #print axioms RH.ShrinkingPair.TwoHoles.newton_far
 #print axioms RH.ShrinkingPair.TwoHoles.blows_up
+#print axioms RH.ShrinkingPair.StaticLight.light_stress
+#print axioms RH.ShrinkingPair.StaticLight.electric_iff
+#print axioms RH.ShrinkingPair.ChargedHoles.charged_empty
+#print axioms RH.ShrinkingPair.ChargedHoles.charged_holes
+#print axioms RH.ShrinkingPair.ChargedHoles.one_charged
+#print axioms RH.ShrinkingPair.ChargedHoles.charged_angle
+#print axioms RH.ShrinkingPair.ChargedHoles.charged_force
+#print axioms RH.ShrinkingPair.ChargedHoles.less_with_charge
+#print axioms RH.ShrinkingPair.ChargedHoles.force_vanishes
+#print axioms RH.ShrinkingPair.Balanced.balanced_iff
+#print axioms RH.ShrinkingPair.Balanced.balanced_bodies
+#print axioms RH.ShrinkingPair.Balanced.between_regular
+#print axioms RH.ShrinkingPair.Balanced.hang_iff
+#print axioms RH.ShrinkingPair.Balanced.hang_anywhere

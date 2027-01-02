@@ -22396,7 +22396,7 @@ Tom: "now go after two slow bodies". `Vendor/Whole/Jan01/ShrinkingPair/{Weyl, Ro
 
 **Triviality.** Weyl, 1917; Bach and Weyl, 1922; Israel and Khan, 1964. `γ` has one function for each pair of ends (`slope_S`), which makes the proof short. New in the tree: an exact field of two slow bodies, and the force from it.
 
-**Not here.** That `(angle/2π − 1)/4` is a force is put in (Israel's reading of an angle that does not close); `newton_far` says that it has the right factor. That the rods are horizons is shown for one hole only. Two holes that move: they fall, and no exact solution of that is known. With charge the angle could close (Majumdar and Papapetrou): not done.
+**Not here.** That `(angle/2π − 1)/4` is a force is put in (Israel's reading of an angle that does not close); `newton_far` says that it has the right factor. That the rods are horizons is shown for one hole only. Two holes that move: they fall, and no exact solution of that is known. With charge: join 936.
 
 ## 921. OpenAI's strong BSD for every abelian variety over every number field, named on the tree's abelian varieties, 2027-01-01
 
@@ -22600,3 +22600,64 @@ does between them is hold a colour, which breaks the centre: the flux phase drop
 flux with vanishing Pfaffian.
 
 **Not here.** The quantum step of the `SU(2)` end (its Haar and Laplace integrals); a large volume; any placing of the Weinberg angle.
+
+## 933. The degree is the potential of the Hecke network, and infinity carries the flux of its loops, 2027-01-01
+
+Tom, 1 January: "Do the Hecke network join". `Vendor/Whole/Jan01/ZerosBalance/Hecke.lean`, `RH.ZerosBalance.Hecke`, 13 statements in `Axioms.lean`, standard axioms, no `sorry`, built (47 s, 12.9 GB).
+
+**Used by name.** `RH.CdBalance.InfModification`, `degChangeInf_eq_covolume`, `balancedInf_iff`, `cdInfMod` and `IsCdInf` with `cd_inf_two`, `cd_inf_three`, `cd_inf_five`, `cd_inf_seven`, `cd_inf_thirteen` (the definite algebras of class number one), `e8InfMod`, `e8InfMod_down_up`; `RH.CdBalance.cd_ss_shtuka` (on the supersingular genus the shift is Frobenius); `RH.ClosedSums.sum_mul_div`, `fieldOp`, `div`, `Joined`; `RH.MeetIntegers.ArakelovTime.arDeg`.
+
+**Proved.** `HeckeNetwork`: classes with a lattice each, arrows that are steps of the shtuka with `∞` as a leg between lattices of the classes' degrees. **`voltage`**: each arrow's change with `∞` is the degree of its end less that of its start, so the degree is a potential. **`kirchhoff`**: round every circulation the changes add to zero. **`gauss`**: the current `c · change` has the source `fieldOp c (−deg)`. **`equipotential`**: balanced arrows make each joined piece one degree. **`finite_flux`**: without `∞` the finite changes round a circulation add to `(n/2) Σ n_e log c_e`; **`no_finite_potential`**: when that is not zero, no function on the classes has the finite changes as differences. `loops`, `div_loops`: balanced steps at one lattice as self-loops. **`kneser_no_flux`**: Kneser's step at `p` (`e8InfMod`) has no finite change and scale `1`. **`cd_loop_flux`**, **`cd_no_finite_potential`**, **`cd_loop_closes`**: the Čerednik–Drinfeld shift at `q` carries `−2 log q` at its finite leg, has no finite potential, and closes with `∞`. **`supersingular_loops`**: at `q = 2, 3, 5, 7, 13`.
+
+**What it teaches.** Two kinds of Hecke arrow: on the definite genera of Kneser the finite legs are already a field with a potential and `∞` carries nothing; on the supersingular side each step loses `2 log q` at its leg, no potential on the classes accounts for it, and `∞` at the scale `1/q` is exactly the missing flux.
+
+**Triviality.** `voltage` is `degChangeInf_eq_covolume`; `kirchhoff`, `no_finite_potential` are summation by parts; the instances are one-class networks of self-loops, where `no_finite_potential` is `degChange ≠ 0`.
+
+**Not here.** The supersingular network with several classes, arrows the ideals `J ⊂ I` of reduced norm `q`: the tree has the Brandt matrices only as tables. On it `no_finite_potential` would be the statement with content beyond one class.
+
+## 934. Density functional theory on the shtuka: every cusp mode has a density, Hohenberg–Kohn and the minimum principle hold, and the Kohn–Sham density reads the trace, 2027-01-01
+
+Tom: "put density function teory on the shutka". `Vendor/Whole/Jan01/DensityShtuka/Shtuka.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
+
+**What was there.** The density functional for one wave (`RH.DensityFunctional`, joins of 24 December; `RH.DensityFabric`, 28 December) and the shtuka's network at every prime level with Ramanujan's bound (`RH.FltInputs.ramanujan_every_level`), its modes and its one photon (`RH.HoleNetwork.exists_zero`, `zero_unique`, `eig_bounds`, join 910). Nothing joined them; `KohnSham.lean` had the networks only for the covariance of two primes (`network_interaction_vanishes`).
+
+**Proved**, for every `HalfStepFamily` with Ramanujan's bound, so for the shtuka at every prime level and every `ℓ` (`shtuka_every_level`).
+- **`cusp_cone`**: every mode but the photon has `|λ| ≤ 2√q`, so an angle with `λ = 2√q cos θ` (`cos_modeAngle`, `heckeVal_eq`).
+- **`eigenvalue_of_density`**: `λ = √q/(π r) ∫ cos θ ρ(θ)` for the mode's density `ρ = P_r(θ − θ_k)`. **`hohenberg_kohn`**: two cusp modes whose densities agree at `0` have the same eigenvalue. **`mode_minimizes`**: each density is the one minimiser of the entropy in its potential, with minimum `2π log(1 − r²)`.
+- **`shtuka_ks`**: the cusp modes as one family; its Kohn–Sham density is the Gibbs state of the effective potential and the one minimiser.
+- **`card_cusp`**: `h − 1` cusp modes. **`sum_cusp`**: their eigenvalues add to `Tr B − (q + 1)`. **`first_moment`**: the first moment of the Kohn–Sham density is `2π r (Tr B − (q + 1))/(2√q (h − 1))`.
+
+**What it teaches.** On a wave the density reads one eigenvalue. On the shtuka the family's density reads the trace, the number of isogenies from a class to itself, which is what Eichler's trace formula counts.
+
+**Triviality.** The one-mode theorems are those of 24 and 28 December at the network's angles; the content is that every cusp mode is in the cone. `sum_cusp` is the trace as the sum of the eigenvalues.
+
+**Not here.** That the whole Kohn–Sham density fixes all the eigenvalues (its higher moments are the traces of `B(ℓⁿ)`). Joining `Tr B` to `RH.EichlerTrace.brandt_trace`, which is for the Brandt matrix of the class set: that needs the supersingular network and the class set to be identified (Čerednik–Drinfeld), which is not used.
+
+## 935. The shtuka's supersingular places across a pair of primes: one more across every cousin pair, the same or one fewer across twins, 2027-01-01
+
+Tom, 1 January: "163 and 167, 193, 197, 47-107-167", "143 147", "should be obvious off the stuhka", "Prove both steps". `Vendor/Whole/Jan01/Frobenius163/{PlaceSteps, PlaceStepsJoin}.lean`, `RH.Frobenius163`, standard axioms, built (12 s and 7 s).
+
+**Proved.** At a prime `q ≥ 5`, `ssCountFormula 1 q = (q − 1)/12 + ½[q ≡ 3 mod 4] + ⅔[q ≡ 2 mod 3]` (`ssCount_prime`, from `nuTwo_prime`, `nuThree_prime`: `(−4/q) = χ₄(q)`, `(−3/q) = (q/3)` by reciprocity). **`cousin_step`** / **`cousin_places`**: for primes `p`, `p + 4`, `p ≥ 5`, the supersingular places in characteristic `p + 4` are one more than in characteristic `p` (the mass adds `⅓`, the place `j = 0` comes in with `⅔`, `j = 1728` unchanged). **`twin_step`** / **`twin_places`**: for primes `p`, `p + 2`, as many when `p ≡ 5 mod 12`, one fewer when `p ≡ 11 mod 12` (mass `+1/6`, `j = 0` leaves, `j = 1728` changes sides). **`sixty_step`** / **`sixty_places`**: along `q ≡ 11 mod 12` the count is `(q + 13)/12` and sixty more is five more places. `tom_counts`: `163, 167 ↦ 14, 15`; `193, 197 ↦ 16, 17`; `47, 107 ↦ 5, 10` (`167 ↦ 15`).
+
+**Joined.** `ModularCurve.card_eq_ssCountFormula_of_ssPlaces` (FLT, Čerednik–Drinfeld count), the same count `RH.EichlerTrace.PartC` uses for Eichler's mass formula; join 923 (`Frob167`) in the same folder.
+
+**Not here.** A count of pairs: both steps hold at a pair that is given.
+
+## 936. Charge: the force between two holes is the pull less the push, and with as much charge as mass bodies rest anywhere by themselves, 2027-01-01
+
+Tom: "Add charge next". `Vendor/Whole/Jan01/ShrinkingPair/{StaticLight, ChargedHoles, Balanced}.lean`, `RH.ShrinkingPair`, standard axioms, no `sorry`, built through the queue. Join 920 had two holes without charge, which do not rest by themselves.
+
+**What was there.** An `SU(2)` field on any metric, with its equations and its stress (`RH.GaugeUniverse.IsYangMillsOn`, `gaugeStress`, 31 December), used for a closed universe; Einstein's equations with a source (`RH.GravityLaw.EinsteinEquation`); the Ricci tensor of diagonal metrics; Newton's potential of several bodies (`RH.ShrinkingPair.laplacian_sum`, `contDiffAt_term`). Looked for and not found: the metric of a charged hole.
+
+**Proved, no hypothesis.**
+- `strength_electric`, `light_stress`, **`electric_iff`**: light is one colour of that gauge field, with nothing turning. For a charge at rest on a diagonal metric Einstein's and Maxwell's equations together say that the Ricci tensor is twice the stress and that one divergence is zero.
+- **`charged_empty`**: a field at rest without charge, boosted with `C² − K² = 1`, is one with charge: an exact solution of both equations. **`charged_holes`**: any number of charged black holes at rest on a line, with one charge for each unit of mass. **`one_charged`**: for one hole the clock runs as `1 − 2m/r + q²/r²` with Coulomb's potential (Reissner and Nordström).
+- `charged_angle`, **`charged_force`**: the force between two of them is exactly `(m₀m₁ − q₀q₁)/(d² − (σ₀ + σ₁)²)`, `σ² = m² − q²`. `less_with_charge`, **`force_vanishes`**: less than without charge, and zero in the limit `q → m`.
+- **`balanced_iff`**, **`balanced_bodies`**: with `q = m` both equations are Laplace's equation for one function `V`. So any number of bodies at any places in space, not only on a line, is an exact solution off the bodies, and **`between_regular`**: the metric is smooth between them.
+- **`hang_iff`**, `hang_anywhere`: a small body with the charge `e` for each unit of mass hangs at rest exactly where `(1 − e)` times the slope of `V` is zero: with `e = 1` everywhere, without charge only where the pulls cancel.
+
+**What it teaches.** Mass and charge turn into each other by a boost, and what the boost keeps, `m² − q²` for one hole and `m₀m₁ − q₀q₁` for two, sets the horizon and the force. Where both vanish the exact equations are linear, as for bodies side by side at the speed of light (join 874): the two cases in which bodies do not pull on each other.
+
+**Triviality.** Reissner and Nordström, 1916, 1918; Weyl, 1917; Majumdar and Papapetrou, 1947; the boost is Harrison's. New in the tree: a charged hole at all, and its joins to the gauge field of `GaugeUniverse` and to Newton's potentials.
+
+**Not here.** Two holes with different charge for each unit of mass (Alekseev and Belinski). That the places of the balanced bodies are horizons (Hartle and Hawking). That an angle is a force is put in, as in join 920. Nothing in nature is known with as much charge as mass: an electron has `2 · 10²¹` times more.

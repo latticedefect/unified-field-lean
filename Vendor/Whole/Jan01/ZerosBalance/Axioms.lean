@@ -1,6 +1,7 @@
 import Vendor.Whole.Jan01.ZerosBalance.ZerosBalance
 import Vendor.Whole.Jan01.ZerosBalance.Fields
 import Vendor.Whole.Jan01.ZerosBalance.Gauss
+import Vendor.Whole.Jan01.ZerosBalance.Hecke
 
 #print axioms RH.ZerosBalance.arch_eq
 #print axioms RH.ZerosBalance.deg_line
@@ -30,3 +31,16 @@ import Vendor.Whole.Jan01.ZerosBalance.Gauss
 #print axioms RH.ZerosBalance.Gauss.zeros_gauss
 #print axioms RH.ZerosBalance.Gauss.divisor_gauss
 #print axioms RH.ZerosBalance.Gauss.one_law
+#print axioms RH.ZerosBalance.Hecke.degChangeInf_eq_arDeg
+#print axioms RH.ZerosBalance.Hecke.voltage
+#print axioms RH.ZerosBalance.Hecke.kirchhoff
+#print axioms RH.ZerosBalance.Hecke.gauss
+#print axioms RH.ZerosBalance.Hecke.equipotential
+#print axioms RH.ZerosBalance.Hecke.finite_flux
+#print axioms RH.ZerosBalance.Hecke.no_finite_potential
+#print axioms RH.ZerosBalance.Hecke.div_loops
+#print axioms RH.ZerosBalance.Hecke.kneser_no_flux
+#print axioms RH.ZerosBalance.Hecke.cd_loop_flux
+#print axioms RH.ZerosBalance.Hecke.cd_loop_closes
+#print axioms RH.ZerosBalance.Hecke.cd_no_finite_potential
+#print axioms RH.ZerosBalance.Hecke.supersingular_loops
