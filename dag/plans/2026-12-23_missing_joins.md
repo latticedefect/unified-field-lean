@@ -23601,3 +23601,33 @@ Tom: "Yes, go", to the rate in a charged hole's own field, which join 982 left o
 **Triviality.** The number is Chen's, Kim's, Lin's, Sun's and Wu's (2012, arXiv:1202.3224), by Whittaker's functions. New in the tree: the wave from the metric, the proof by half a turn, and the limit.
 
 **Not here.** Electrons, which have spin. The hole's whole field, from the edge to far away. Holes with less charge than mass, which are warm. What the lost charge does to the hole.
+
+## 990. The roots of `E₈` fix the level of α's network: `6 tr B(2)² − 4h = 240` at exactly one prime, 167, 2027-01-02
+
+Tom: "so figure out how to wire it more strongly", of the two 240s.
+
+**What was there.** The roots of `E₈`, 240 (`roots_E8_card`), on which the derivation of α runs (`RH.CuspDressing.chance_240`,
+`RH.OneLagrangian.alpha_chain`); the count `6σ₂ − 4H = 240` of the tree's `B₂(167)` (Ch. 6's `D4_167_eq_roots_E8`), the base of α's
+digits (`RH.AlphaNetwork.baseNet_eq`). `RH.CuspDressing.Price`: "No map from those walks to the roots is known". Eichler's trace formula
+at every prime level, proved (`RH.EichlerTrace.brandt_trace_sq`, `card_classSet`; `eichlerSumP`, `hurwitzP` computable).
+
+**Proved** (`Vendor/Whole/Jan02/E8Level/Level.lean`, `RH.E8Level`, 14 theorems, standard axioms, no `sorry`, built).
+- **`twoStep_eq_trace`**: at every prime level `p ≥ 5`, for every maximal order of the definite algebra ramified exactly at `p`,
+  `6 tr B(2)² − 4h = 6E_p(4) + 8E_p(1)`.
+- **`hurwitzP_nonneg`**, `eichlerSumP_four`, `eichlerSumP_one`, **`twoStep_ge`**: every modified Hurwitz class number is `≥ 0`, the terms
+  with `s² = 4m` are `(p − 1)/24`, so `6E_p(4) + 8E_p(1) ≥ 7(p − 1)/6`.
+- **`twoStep_small`**: for `5 ≤ p ≤ 206`, `p ≡ ±1 (mod 6)`, the count is 240 only at 167 (kernel check of 68 values); `twoStep_167`.
+- **`twoStep_eq_240_iff`**: for every prime `p ≥ 5`, the count is 240 exactly when `p = 167`.
+- **`e8_roots_fix_the_level`**: `6 tr B(2)² − 4h` is the number of roots of `E₈` exactly when `p = 167`. **`alpha_level`**: with the roots,
+  `6σ₂ − 4H = 240` of the tree's `B₂(167)` and `baseNet = 240`.
+
+**What it teaches.** The two 240s were a numerical match at one level. Eichler carries the count to every level, where it grows at
+least like `7(p − 1)/6`, and it takes the value `|Φ(E₈)|` at one prime. So the roots of `E₈` select 167, and with it the network α is
+read from: the level is an output of the root count.
+
+**What it is not.** Not a map from the 240 roots to the walks; `RH.CuspDressing.Price`'s sentence still stands. The coefficients 6 and −4
+are Ch. 6's; another combination of `tr B(2)²` and `h` would select another level or none. Computed across primes below 400 in Sage
+(`BrandtModule`), before the Lean: the count is 226 at 163, 240 at 167, 234 at 173.
+
+**Triviality.** `twoStep_eq_trace` is two theorems of `RH.EichlerTrace`; the bound is the positivity of each term; the finite part is a
+kernel check of small sums. The content is Eichler's formula at every prime level.

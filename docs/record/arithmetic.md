@@ -565,6 +565,12 @@ On the class set of a maximal order in the definite quaternion algebra ramified 
 `Vendor/Whole/Jan01/EichlerTrace`, 40 files). So `Tr B(ℓ) = Σ_{s² ≤ 4ℓ} H_p(4ℓ − s²)` at every prime `ℓ` (`brandt_trace`), `Tr B(ℓ)² = Σ_{s² ≤ 4ℓ²} H_p(4ℓ² − s²) + ℓ h` for `ℓ ≠ p` (`brandt_trace_sq`), and the class number is the case `m = 1` (`card_classSet`).
 The elements of norm `m` are sorted by trace, each trace by conductor, and Eichler's embedding theorem counts them over the classes. At the thesis's levels 167, 197, 263 and 349 the trace of `B₅²` is 136, 124, 178 and 200 (`trace_B5_sq_levels`).
 
+**The roots of `E₈` fix the level of α's network** (2 January, join 990). By the formula, `6 tr B(2)² − 4h = 6E_p(4) + 8E_p(1)` at every
+prime level `p ≥ 5` (`RH.E8Level.twoStep_eq_trace`). Every term of Eichler's sum is `≥ 0` and the two with `s² = 4m` are `(p − 1)/24`, so the count is
+at least `7(p − 1)/6` (`twoStep_ge`), and below 207 a kernel check leaves one level (`twoStep_small`). So `6 tr B(2)² − 4h` is the number of roots of
+`E₈`, 240, exactly at `p = 167` (`e8_roots_fix_the_level`), where it is the base of α's digits (`alpha_level`). It is a count and not a map from the
+roots to the walks; what it shows is that the root count selects the level. `Vendor/Whole/Jan02/E8Level/`.
+
 ## Birch and Swinnerton-Dyer over number fields (1 January, join 921)
 
 On OpenAI's theorem, named here on this tree's own abelian varieties: for every abelian variety `A` over every number field the order of `L(A, s)` at `s = 1` is the rank of `A`, and Ш is finite (`RH.NumberFieldBSD.rank_eq_order`, `sha_finite`). Lean: [NumberFieldBSD](../../Vendor/Whole/Jan01/NumberFieldBSD/).

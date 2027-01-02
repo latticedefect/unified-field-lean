@@ -17700,3 +17700,4 @@ import Vendor.Whole.Jan01.AbcErdos.SquarefreeGaps
 import Vendor.Whole.Jan01.AbcErdos.PowerfulParts
 import Vendor.Whole.Jan01.GhostAsymmetry.Asymmetry
 import Vendor.Whole.Jan01.Frobenius163.Frob167Deuring
+import Vendor.Whole.Jan02.E8Level.Level
