@@ -24538,3 +24538,15 @@ The overnight run; chapter 8, §8.1.4b (items 15, 102). `Vendor/Whole/Jan02/Nigh
 **Proved.** The turns of join 1047 (skew, commuting with the spins, nothing on time) of a rotating hole with `n` planes form a space of dimension **`n` when the spins all differ** (`different_spins`) and **`n²` when they are equal** (`equal_spins`). For three equal spins that is the octonions' eight and the hole's own rotation, and the two have nothing in common (**`eight_and_one`**); the ninth is no derivation of the octonions (`ninth_not_octonion`).
 
 **What it teaches.** Nine is eight and one because equal spins leave that much free, and not by a choice of a group. In 8, 16 and 24 dimensions `3, 7, 11` become `9, 49, 121`. **A reading:** that the ninth is the photon. Not proved: that the hole has no other Killing fields.
+
+## 1050. The electron's clock is Frobenius at 2, 2027-01-02
+
+The overnight run; chapter 6, item 114. `Vendor/Whole/Jan02/NightMatter/ElectronClock.lean`, `RH.NightMatter.ElectronClock`, standard axioms, built.
+
+**What was there.** At rest the electron's wave changes by `(−1 + i)/2` in a step of time: it shrinks by `1/√2`, turns by 135°, and is `−¼` of itself after four steps (`RH.ThesisDirac.electron_turns`); the steps in time of any wave at rest are the zeros of `det(1 − tB + 2t²)` (`rest_is_zeta`). The port of chapter 6 had the angle `3π/4` as a number.
+
+**Proved.** **`step_is_half_frobenius`**: for every network, `t ≠ 0` is such a step exactly when `2t` is a root of `z² − λz + 2` for a value `λ` of the network; **`step_is_horizon`**: so `t` is a complex horizon of the hole of that value (join 1032). **`electron_clock`**: the electron's curve 197 has five points over `𝔽₂` (`five_points`), and `2t = −1 + i` is a root of its Frobenius there; `(2t)⁴ = −4`.
+
+**What it teaches.** A wave at rest moves in time by Frobenius at 2, and the minus sign after four steps is the fourth power of that Frobenius. It is so at the prime 2 alone; at `q` the step is `2/q` of the horizon (`q_step`).
+
+**Limits.** That the network's line at 197 belongs to this curve at every prime is not in the tree: they are compared at 2. Nothing about a mass.
