@@ -22636,7 +22636,7 @@ Tom: "put density function teory on the shutka". `Vendor/Whole/Jan01/DensityShtu
 
 **Triviality.** The one-mode theorems are those of 24 and 28 December at the network's angles; the content is that every cusp mode is in the cone. `sum_cusp` is the trace as the sum of the eigenvalues.
 
-**Not here.** That the whole Kohn–Sham density fixes all the eigenvalues (its higher moments are the traces of `B(ℓⁿ)`); since, join 954. Joining `Tr B` to `RH.EichlerTrace.brandt_trace`, which is for the Brandt matrix of the class set: that needs the supersingular network and the class set to be identified (Čerednik–Drinfeld), which is not used.
+**Not here.** That the whole Kohn–Sham density fixes all the eigenvalues (its higher moments are the traces of `B(ℓⁿ)`); since, join 954. Joining `Tr B` to `RH.EichlerTrace.brandt_trace`, which is for the Brandt matrix of the class set: that needs the supersingular network and the class set to be identified (Čerednik–Drinfeld), which is not used. Since, join 975.
 
 ## 935. The shtuka's supersingular places across a pair of primes: one more across every cousin pair, the same or one fewer across twins, 2027-01-01
 
@@ -23304,3 +23304,21 @@ Tom, 1 January: "prove π is the Frobenius at 167 by Deuring". `Vendor/Whole/Jan
 **Proved.** `model167`: the curve at 167 as `y² = x³ + 87x + 54` over `𝔽₁₆₇` (join 923's `short_iff`); `trace_model`: its trace of Frobenius is `−4` (171 affine points, by the kernel). `frobenius_equation`: the Frobenius `φ : (x, y) ↦ (x¹⁶⁷, y¹⁶⁷)` on the points over `𝔽̄₁₆₇` satisfies `φ² + 4φ + 167 = 0`. `sqrt_neg_163`: `ρ = φ + 2` has `ρ² = −163`. `frobenius_is_pi`: `φ = ρ − 2`, the image of `π = ⟨−2, 1⟩ ∈ ℤ[√−163]`. `frobenius_lifts`: by Deuring, the reduced curve with `φ + n` lifts to characteristic zero (a curve with good reduction over the place over 167 and an endomorphism reducing to `φ + n`).
 
 **Not here.** That the lift is the curve 26569.a1 of join 923 (the lift has complex multiplication by an order containing the lift of `φ`; the tree does not identify it with the given model). The other direction, the given curve's complex multiplication reducing to `φ`, as `RH.PlaneSeven.reduction_is_frobenius` does at `D = −7`: at `−163` Vélu's formula has degree 167.
+
+## 975. The first moment of the shtuka's Kohn–Sham density is a sum of Hurwitz class numbers: the density functional on the quaternion side, 2027-01-01
+
+Tom: "the shutka and this should have joins or what are we diong to prove things", "Prove it". `Vendor/Whole/Jan01/DensityShtuka/ClassNumbers.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
+
+**What was there.** `RH.DensityShtuka.first_moment` (join 934): the first moment of the shtuka's Kohn–Sham density is `2π r (Tr B − (ℓ + 1))/(2√ℓ (h − 1))`, `B` the supersingular Hecke matrix. FLT's Deuring theorem (`WeierstrassCurve.exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`) and Čerednik–Drinfeld at level one (`CerednikDrinfeld.exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring`: the class set of a maximal order and the supersingular places, the Brandt matrix carried to the Hecke matrix at every `ℓ ≠ p`). Eichler's trace formula `RH.EichlerTrace.brandt_trace`.
+
+**Proved.**
+- **`trace_is_class_numbers`**: for every prime `p ≥ 5` and `ℓ ≠ p`, `Tr` of the supersingular Hecke matrix at `ℓ` is `Σ_(s² ≤ 4ℓ) H_p(4ℓ − s²)`.
+- **`first_moment_is_class_numbers`**: so the first moment of the Kohn–Sham density of the shtuka's cusp modes is `2π r (Σ_(s² ≤ 4ℓ) H_p(4ℓ − s²) − (ℓ + 1))/(2√ℓ (h − 1))`.
+
+**What it teaches.** The density functional on the shtuka reads, in its first moment, the Hurwitz class numbers of the quadratic orders of discriminant `s² − 4ℓ` that embed in the maximal order: on the quaternion side a loop of the network is a quadratic order inside the order of a class.
+
+**Triviality.** Three theorems joined: `first_moment`, Čerednik–Drinfeld with Deuring, and Eichler's formula.
+
+**Put in.** The algebra, its maximal order and the residue field's structure, as instance arguments, as in `RH.EichlerTrace` and `RH.ZerosBalance.Deuring`.
+
+**Next.** The second moment with `brandt_trace_sq` (`Tr B(ℓ)² = Σ H_p(4ℓ² − s²) + ℓ h`).

@@ -29,7 +29,7 @@ Here `F` is any `HalfStepFamily` with Ramanujan's bound: the shtuka's network at
 
 **Since, in `Family.lean`:** the whole Kohn–Sham density at one radius fixes the share of every Satake root `e^{±iθ_k}` among the cusp modes (`hohenberg_kohn_family`).
 
-**Not here.** `Tr B(ℓ)` as Eichler's class-number sum (`RH.EichlerTrace.brandt_trace`) is for the Brandt matrix of the class set, which is the supersingular network's under Čerednik–Drinfeld; that identification is not used here.
+**Since, in `ClassNumbers.lean`:** `Tr B(ℓ)` as Eichler's class-number sum through Čerednik–Drinfeld is in `ClassNumbers.lean` (`first_moment_is_class_numbers`).
 -/
 
 set_option autoImplicit false
