@@ -24932,3 +24932,13 @@ The overnight run, second round; §8.1.2. It completes `RH.NightMatter.ColourAct
 **`colour_closes`**: near every point of the hole's domain there is a family `F(A)` of Killing fields, `A` in the colour algebra, zero only for `A = 0`, with `[F(A), F(B)] = F(AB − BA)`. The sign is exact: `F(A)` is the field of `q ↦ −A q`. `carried_bracket`: a change of coordinates carries commutators to commutators.
 
 **What it teaches.** The octonions' rule for which two gluons make a third is the rule by which the symmetries of this hole combine. **What it is not:** a table of structure constants, all of the hole's Killing fields, or a global action.
+
+## 1095. To cover a universe is to boost it, 2027-01-02
+
+The overnight run, second round; proposed by two of the agents at once, it joins the covers of Gowdy's universes (1035) and Hecke's step on the crystal (1034). `Vendor/Whole/Jan02/NightLight/{ShapeVector, ShapePlane, CoverBoost}.lean`, `RH.NightLight`, standard axioms, built.
+
+**What was there.** The covers `(a z + b)/d` of a universe with the shape `z = Q + i e^(−P)`, on a circle `ad` times as long and earlier by `log(ad)` (`RH.GravityLaw.HoleLattice.degP`, `degQ`), and the half-space point on the shell `−2` with its two motions (`RH.PlaneJoins.RealPlane.hs`, `bo`, `shE`).
+
+**Proved.** **`universe_on_shell`**: at every place a universe is a point of one mass shell. **`cover_is_boost`**: its cover `(a, b, d)` is that point, at the stretched place, moved by the boost `d/a` and the shear `b/d`. **`rapidity_is_clock`**: the rapidity `log(d/a)` is in size at most the time `log(ad)` by which the cover is early, and equal to it exactly when `a = 1` or `d = 1`: so for each of the `p + 1` covers of a prime both are `log p` (`prime_covers`). **`lor_is_step`**: the same matrix moves the crystal's displacements by the same boost and shear (`ShapePlane`).
+
+**What it teaches.** To cover a universe by a prime is to boost it, by as much as the time it takes. A cover with `a = d` takes time and boosts nothing. **What it is not:** the boost is one of the shapes, in `A₁ ⊕ U`, not of the universe's own space.

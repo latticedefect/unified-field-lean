@@ -17852,3 +17852,6 @@ import Vendor.Whole.Jan02.NightSpace.HorizonClock
 import Vendor.Whole.Jan02.NightSpace.CentreBody
 import Vendor.Whole.Jan02.NightLight.PointsAndTrees
 import Vendor.Whole.Jan02.NightLight.ColourCloses
+import Vendor.Whole.Jan02.NightLight.ShapeVector
+import Vendor.Whole.Jan02.NightLight.ShapePlane
+import Vendor.Whole.Jan02.NightLight.CoverBoost
