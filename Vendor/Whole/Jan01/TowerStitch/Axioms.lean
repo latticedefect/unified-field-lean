@@ -1,5 +1,6 @@
 import Vendor.Whole.Jan01.TowerStitch.Tower
 import Vendor.Whole.Jan01.TowerStitch.AlphaTower
+import Vendor.Whole.Jan01.TowerStitch.Saddle
 
 #print axioms RH.TowerStitch.re_slits
 #print axioms RH.TowerStitch.char_rec
@@ -19,3 +20,5 @@ import Vendor.Whole.Jan01.TowerStitch.AlphaTower
 #print axioms RH.TowerStitch.ihara_tower
 #print axioms RH.TowerStitch.cuspDet_is_modes
 #print axioms RH.TowerStitch.delta_is_tower
+#print axioms RH.TowerStitch.bare_is_tower
+#print axioms RH.TowerStitch.saddle_is_tower
