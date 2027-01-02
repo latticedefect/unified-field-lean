@@ -24522,3 +24522,9 @@ The overnight run; chapter 8, §8.1.2, and nugget 18. `Vendor/Whole/Jan02/NightM
 **What it is not.** That this is the colour of the strong force is a reading. That these are all the Killing fields is not proved, and no global action of the group is built. The thesis puts time on `e₇`; here the real unit is on time and `e₇` on the hole's axis, and all eight leave both alone.
 
 **To fold later:** `mpMetric_local_spins` is the tree's `mpMetric_local` with two conclusions added.
+
+## 1048. Why 151 comes back in the chain, 2027-01-02
+
+The overnight run; items E 20 (in part) and E 22 of the derivation chain's list. `Vendor/Whole/Jan02/NightMatter/GoldenNumbers.lean`, `RH.NightMatter.GoldenNumbers`, standard axioms, built.
+
+**`cof_is_lucas`**: the cofactors of `RH.OpenEnd.Fractal` are the Lucas sequence with the sum 151 and the product 1008, the same law as Frobenius's. So **`cof_dvd`**: `m ∣ n` gives `cof m ∣ cof n`, and **`returns_151`**: 151 divides every second one. It says nothing special of 144 and 7: any two numbers in their place do the same. `never_closes`: no power of 144 is a multiple of 137. Beside them the golden identities, exactly: `φ¹² = 161 + 72√5`, `φ²⁷ = (439204 + 196418√5)/2`, `144 − 89φ = −φ⁻¹¹`, `φ³ + φ⁻³ = 2√5`, `29/8 − (2 + φ) = φ⁻⁶/8`. Numbers, so that the wrong ones cannot come back.

@@ -62,7 +62,7 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
     `1 − 1/φ = 1/φ²` (so `δ_CP = π/φ²` is half the golden angle), `6 − 1/φ² = 4 + φ`, `φ + φ⁻² = 2`, `φ³ + φ⁻³ = 2√5`, `¬ 137 ∣ 144ⁿ`. Beside
     `RH.OpenEnd.GoldenAngle` (`golden_angle_sub`, `pell`, `fib_add_two_phi`), `RH.ThesisCh12.Numbers.lucas_binet`, `two_sub_phi`.
 21. `(2 + φ)/(3 − φ) = φ²` on `RH.OpenEnd.breathing_modes`; `v_g = cos(π/N)` on `RH.ThesisCh11.line_dispersion`.
-22. The fractal cofactors are the Lucas sequence `U_n(151, 1008)`: `m ∣ n → cof m ∣ cof n` (why 151 returns), on `RH.OpenEnd.Fractal.cof_sum`.
+22. **[done 2027-01-02: `RH.NightMatter.GoldenNumbers.cof_is_lucas`, `cof_dvd`, join 1048]** The fractal cofactors are the Lucas sequence `U_n(151, 1008)`: `m ∣ n → cof m ∣ cof n` (why 151 returns), on `RH.OpenEnd.Fractal.cof_sum`.
 
 **F. Zeta, the lattice sum, scattering (Ch. 17).**
 23. `Z_Λ = 6ζ·L(χ₋₃)` has no zero with `Re s > ½`: join `RH.EisensteinTorus.hasSum_lattice` / `Leta0` with `RH.riemann_hypothesis` and
