@@ -1038,3 +1038,13 @@ lies at least the `SU(2)` end's step below the photon, and the zeros of its Ihar
 morph runs from the Ihara circle of `T₃` to that of `T₂` (`morph_ends_on_shtuka`). It is one function of the rung on both sides, the
 Wick ladder read as a translation: it does not make the Wilson step a Brandt step (`RH.FixedNetwork.no_fixed_network_su3`), and it
 meets α's network only at the edge of its band, far from where α's value is read.
+
+**Along the compression from rank 32 down to `E₈`** (`Vendor/Whole/Jan01/CrystalMorph/Compression.lean`, 2027-01-01, join 977).
+Going up eight ranks of `RH.ShtukaFamily` boosts the photon by `ε⁴` and multiplies the theta series by `Θ_E₈ = E₄`; from 24 to 32
+the extremal series is `Θ_E₈ Θ_Λ` less the 240 roots (`RH.Rank24Ladder.thetaBW_eq`). At the rung `q = p^{8k−2}` of the photon's outer
+pair the crystal's step is `spd(p^{4k−1})`, the speed of the centre mode (`RH.CrystalMorph.photon_step`), and each step of compression
+adds `spd(p⁴)` to it by Einstein's rule (`step_compress`). The compression factor's first coefficient is `E₈`'s 240 roots, the root set
+of α's derivation and the base `6σ₂ − 4H` of its digits read from `B₂(167)` (`alpha_base_is_compression_roots`). Ramanujan's band
+`|λ| ≤ 2√q` is `(q − 1) f ≤ q + 1 − λ ≤ (q − 1)/f` with `f` the crystal's step (`band_is_crystal_roots`; at 167,
+`alpha_network_band`). At rank 8 only the photon is left (`compression_to_e8`), so `E₈` has no gap floor for a crystal step to meet;
+what it passes to α is its 240 roots. No link of the crystal sits at the ladder's rungs.

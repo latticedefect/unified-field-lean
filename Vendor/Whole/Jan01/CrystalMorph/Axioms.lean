@@ -1,4 +1,4 @@
-import Vendor.Whole.Jan01.CrystalMorph.Shtuka
+import Vendor.Whole.Jan01.CrystalMorph.Compression
 
 #print axioms RH.CrystalMorph.sin_rung
 #print axioms RH.CrystalMorph.stepOf_eq_tan
@@ -64,3 +64,13 @@ import Vendor.Whole.Jan01.CrystalMorph.Shtuka
 #print axioms RH.CrystalMorph.alpha_spectrum_crystal
 #print axioms RH.CrystalMorph.colour_network_crystal
 #print axioms RH.CrystalMorph.morph_ends_on_shtuka
+#print axioms RH.CrystalMorph.rung_of_speed
+#print axioms RH.CrystalMorph.step_of_speed
+#print axioms RH.CrystalMorph.photon_exponents
+#print axioms RH.CrystalMorph.sqrt_outer
+#print axioms RH.CrystalMorph.photon_step
+#print axioms RH.CrystalMorph.step_compress
+#print axioms RH.CrystalMorph.alpha_base_is_compression_roots
+#print axioms RH.CrystalMorph.band_is_crystal_roots
+#print axioms RH.CrystalMorph.alpha_network_band
+#print axioms RH.CrystalMorph.compression_to_e8

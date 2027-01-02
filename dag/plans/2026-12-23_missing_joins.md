@@ -23349,3 +23349,38 @@ from hard kicks, where the running is the straight line that also takes `1/α` t
 
 **Not this.** The sharp constant. The estimate at hard kicks gives `chain n · 2·6ⁿ/n! → e^{−10/3} = 0.0357`, and the values
 `0.051, 0.045, 0.041` at `n = 4, 5, 6` fall toward it; not proved here.
+
+## 977. The compression from rank 32 down to `E₈`: the crystal's step gains `spd(p⁴)` at each rung, and the compression factor starts with the 240 roots α runs on, 2027-01-01
+
+Tom: "yeah e8 is it, and we know e8, d16, d24, d32 all connected", "if you join at 32 you know its a projection", "the compression from
+32 down to e8".
+
+**What was there.** `RH.ShtukaFamily.Shtuka k`, the genus of rank `8k`: going up eight ranks boosts the photon's Galois representation by
+`ε⁴` with four new modes at each end (`photon_compress_character`, `photonCount_compress`), the outer pair by the rapidity `4 log p`
+(`RH.BoostRotation.velocity_up_eight`); rank 8 has only the photon (`rank8_only_photon`). `Θ_E₈ = E₄` and `r(n) = 240 σ₃(n)`
+(`RH.CascadeBridge.D16Rung.thetaE8MF_eq_E4_vendored`, `rE8_eq_vendored`), `Θ_E₈⊕E₈ = E₈` (`thetaPairMF_eq_vendored`), and
+`Θ_BW = E₄ Θ_Λ − 240 E₄Δ` (`RH.Rank24Ladder.thetaBW_eq`). Join 970: the crystal's recursion is Einstein's addition, `step_is_speed`.
+α: `RH.OneLagrangian.alpha_chain` runs on the roots `e8RootsDbl`, and its base is `baseNet = 6σ₂ − 4H = 240` from `B₂(167)`.
+
+**Proved** (`Vendor/Whole/Jan01/CrystalMorph/Compression.lean`, `RH.CrystalMorph`, 10 theorems, standard axioms, no `sorry`, built).
+- **`photon_exponents`**, **`photon_step`**: the rank-`8k` photon has top exponent `8k − 2` and centre `4k − 1`; at the rung `q = p^{8k−2}` of
+  its outer pair the crystal's step is `spd(p^{4k−1})`, the speed of the centre mode, which sits at `√q`.
+- **`step_compress`**: from rank `8k` to `8(k + 1)` the strength over 4 gains `spd(p⁸)` and the step gains `spd(p⁴)`, by Einstein's rule.
+- **`alpha_base_is_compression_roots`**: `Θ_E₈ = E₄`; its `q¹` coefficient is the 240 roots; `e8RootsDbl` has 240 elements; `baseNet = 240`;
+  `6σ₂ − 4H = 240`; and `Θ_BW = Θ_E₈ Θ_Λ − 240 E₄Δ`.
+- **`band_is_crystal_roots`**: for `q > 1` and `f = stepOf (4 spd q)`, `|λ| ≤ 2√q` iff `(q − 1) f ≤ q + 1 − λ ≤ (q − 1)/f`.
+  **`alpha_network_band`**: every cusp eigenvalue of `B₂(167)` has `stepOf (4/3) ≤ 3 − λ ≤ 1/stepOf (4/3)`.
+- `rung_of_speed`, `step_of_speed`, `sqrt_outer`; **`compression_to_e8`**: the whole.
+
+**What it teaches.** Compression is one relativistic addition read at three levels: on the photon it adds the boost `p⁸`, on theta it
+multiplies by `Θ_E₈`, on the crystal's variable it adds `spd(p⁴)` to the step. Coming down from 32 each step takes off one `E₈`, and at
+rank 8 nothing but the photon is left: there is no cusp and no gap floor at `E₈` for a crystal step to equal. What `E₈` passes on is the
+first coefficient of the compression factor, its 240 roots, which are the roots α's derivation averages over and the base of its
+digits. Ramanujan's band at every rung lies between `q − 1` times the crystal's decaying root and `q − 1` times its growing root.
+
+**What does not join.** The crystal has no link at these rungs: its strengths are `1`, `2` (`sS`) and the `SU(2)` end `4/3`, rungs
+`5/3`, `3`, `2`. The 240 reaches the network as the count `6σ₂ − 4H` (a number equality in Ch. 6, not a map from the roots to the walks).
+The floors at 24 and 32 need the touch for `Δ` and `E₄Δ`, a hypothesis wherever used (`DeligneBound`).
+
+**Triviality.** §1 and §3 are algebra (`spd_mul`, the band); §2 is named counts equal to 240. What they join carries the content:
+`Θ_E₈ = E₄`, the compression of the photon's representation, `thetaBW_eq`, and α's corner system.

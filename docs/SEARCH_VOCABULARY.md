@@ -483,7 +483,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @glueball: Glueball mass; strong-coupling expansion
 - plain: the lightest lump of pure force: four links round one square
-- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3` `crystal step` `time along the diagonal` `wave_decay` `action_gap` `phase_gap` `levels_meet` `Laplace on SU(3)` `Haar measure near 1` `CrystalMorph` `colour morph` `stepOf_eq_tan` `rr_wick` `slow_is_strong_rung` `centre_lift` `clock_shift_bound` `held_pair` `held_step` `end_face_flux` `su2_colours` `modes_x` `flat_y` `face_hessian` `end_hessian` `colour_morph` `Wick half-turn` `held colour lifts the centre` `morph_ends_on_shtuka` `recursion_iff_circle` `recursion_iff_velocity` `step_is_speed` `step_floor` `step_eq_cayley` `tower_floor_is_step` `slow_links_are_T3_floor` `su2_end_is_T2_floor` `alpha_network_crystal` `alpha_spectrum_crystal` `colour_network_crystal` `ihara_norm` `crystal step is the Ihara circle` `Cayley map`
+- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links` `one_quark_su3` `quarkLink` `first_orbit_su3` `crystal step` `time along the diagonal` `wave_decay` `action_gap` `phase_gap` `levels_meet` `Laplace on SU(3)` `Haar measure near 1` `CrystalMorph` `colour morph` `stepOf_eq_tan` `rr_wick` `slow_is_strong_rung` `centre_lift` `clock_shift_bound` `held_pair` `held_step` `end_face_flux` `su2_colours` `modes_x` `flat_y` `face_hessian` `end_hessian` `colour_morph` `Wick half-turn` `held colour lifts the centre` `morph_ends_on_shtuka` `recursion_iff_circle` `recursion_iff_velocity` `step_is_speed` `step_floor` `step_eq_cayley` `tower_floor_is_step` `slow_links_are_T3_floor` `su2_end_is_T2_floor` `alpha_network_crystal` `alpha_spectrum_crystal` `colour_network_crystal` `ihara_norm` `crystal step is the Ihara circle` `Cayley map` `compression_to_e8` `photon_step` `step_compress` `alpha_base_is_compression_roots` `band_is_crystal_roots` `alpha_network_band` `compression from 32 to E8`
 - where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits, Jan01/QuarkFirst, Jan01/CrystalStep, Jan01/CrystalMorph
 
 ### @instanton: Fractional instantons; self-dual fields; topological charge ½
@@ -788,7 +788,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 ### @unimodular: Even unimodular lattices; Mordell, Witt and Niemeier classifications; Siegel–Weil mass formula
 - plain: the perfect grids: one in 8 dimensions, two in 16, twenty-four in 24
 - names: `mordellRank8` `wittRank16` `niemeier` `mass formula` `ShtukaMassLaw` `rank_dvd_eight` `photonGenus` `unimodular` `Rank24Ladder` `qr_evenUnimodular`
-- where: Dec24/WittEight, Dec24/WittRoots, Dec24/WittSixteen, Dec24/NiemeierClasses, Dec14/Rank24Ladder, Dec14/PrimeLadder, Dec14/DeltaStep, Dec14/ShtukaMassLaw
+- where: Dec24/WittEight, Dec24/WittRoots, Dec24/WittSixteen, Dec24/NiemeierClasses, Dec14/Rank24Ladder, Dec14/PrimeLadder, Dec14/DeltaStep, Dec14/ShtukaMassLaw, Jan01/CrystalMorph
 
 ### @theta: Theta series; Hecke's and Schoeneberg's theorem; Siegel theta; Jacobi theta
 - plain: count a grid's points by distance, and get a modular form
