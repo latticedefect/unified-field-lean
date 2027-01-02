@@ -1,5 +1,5 @@
 -- module Vendor/Whole/Dec14/AlphaDigits/AlphaDigits.lean 5cd339528294883b
--- module Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean c6155a4c9f720cd2
+-- module Vendor/Whole/Dec31/AlphaNetwork/FromNetwork.lean fb72858545d1590e
 -- module Vendor/Whole/Dec31/ThesisCh6/Degree16.lean 397e99286273d292
 -- module Vendor/Whole/Dec31/ThesisCh6/DegreeAlpha.lean 49cf3726fdd11780
 -- module Vendor/Whole/Dec31/ThesisCh6/DigitStructure.lean f8f38efe393e2885
@@ -13,8 +13,9 @@
 -- module Vendor/Whole/Jan01/CuspDressing/Price.lean 0ed303fc04292840
 -- module Vendor/Whole/Jan01/CuspDressing/Returns.lean 8f4d6326b17220db
 -- module Vendor/Whole/Jan01/CuspDressing/Sea.lean 6383b51bccea9949
--- module Vendor/Whole/Jan01/OneLagrangian/Between.lean 4c16eedfa399d7b6
--- module Vendor/Whole/Jan01/OneLagrangian/Cell.lean 2706fa9b26805a7f
+-- module Vendor/Whole/Jan01/OneLagrangian/Between.lean e434a0166bde4c6a
+-- module Vendor/Whole/Jan01/OneLagrangian/Cell.lean 9ac71f6ea09af936
+-- module Vendor/Whole/Jan01/OneLagrangian/Derivation.lean 3b0165129211efc3
 'RH.AlphaDigits.backbone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AlphaDigits.digits_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh6.Sectors.cavity_by_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,4 +52,5 @@
 'RH.OneLagrangian.two_deltas' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneLagrangian.dark_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneLagrangian.light_137' depends on axioms: [propext, Classical.choice, Quot.sound]
--- each line is read off the log of the build that printed it, off another page’s record of the same module, or was printed from the compiled module (2027-01-01)
+'RH.OneLagrangian.alpha_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26208 MB, largest Lean process 10656 MB, 21 s compiling, done

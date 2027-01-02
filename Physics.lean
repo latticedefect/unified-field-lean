@@ -124,7 +124,7 @@ structure Physics : Prop where
   out_or_inside : type_of% @OneLagrangian.out_or_inside
   /-- Among the ways the state with the most room, as a wave has it, gives each the same. -/
   ways_share : type_of% @OneLagrangian.ways_share
-  /-- So there is one strength, `1/α = 137.0359991494…`, and with it the action gives Maxwell's equation with `4πα`. The equation is `1/α = 137 + (the steps on the network at 167) + δ`, and `δ` is a hop among the 240 roots of `E₈` times one step of matter's filled sea, with no digit put in. The number is between the measured values of 2018 and 2022; which is right is for the measurements. -/
+  /-- So there is one strength, `1/α = 137.0359991494…`, and with it the action gives Maxwell's equation with `4πα`. The equation is `1/α = 137 + (the steps on the network at 167) + δ`, and `δ` is a hop among the 240 roots of `E₈` times one step of matter's filled sea. What is put in about light and matter stands in the statement of `OneLagrangian.alpha_chain`. The number is between the measured values of 2018 and 2022; which is right is for the measurements. -/
   light_between : type_of% @OneLagrangian.light_between
   /-- With `δ` by the eight digits that the thesis solves from its table of corners the same equation gives `137.035999083999997850…`, on the value of 2018. The two part at the third digit of `δ`. -/
   alpha_of_waves : type_of% @OneLagrangian.alpha_of_waves

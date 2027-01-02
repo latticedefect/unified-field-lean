@@ -65,9 +65,9 @@ One action on the lattice whose sites have 24 neighbours, the Hurwitz units.
 - Vary the electron and it is Dirac's equation; vary light and it is Maxwell's, with the electron's current as source: [`RH.OneLagrangian.dirac_of_action`](Vendor/Whole/Jan01/OneLagrangian/Action.lean),
   [`RH.OneLagrangian.maxwell_of_action`](Vendor/Whole/Jan01/OneLagrangian/Action.lean), and as the spacing goes to zero [`RH.OneLagrangian.maxwell`](Vendor/Whole/Jan01/OneLagrangian/Limit.lean).
 - Let the lengths vary too and it is Einstein's weak equation: [OneAction](Vendor/Whole/Jan01/OneAction).
-- The strength of light is derived: `1/α = 137.0359991494…` is the one solution of `1/α = 137 + (the steps on the network at 167) + δ`. The 137 are the patterns light can carry in a cell
+- The strength of light is derived from four premises: `1/α = 137.0359991494…` is the one solution of `1/α = 137 + (the steps on the network at 167) + δ`. The 137 are the patterns light can carry in a cell
   ([`RH.OneLagrangian.light_137`](Vendor/Whole/Jan01/OneLagrangian/Cell.lean)), and `δ` is a hop among the 240 roots of `E₈` times one step of matter's filled sea ([`RH.CuspDressing.rule_is_sea`](Vendor/Whole/Jan01/CuspDressing/Sea.lean)). The theorem:
-  [`RH.OneLagrangian.light_between`](Vendor/Whole/Jan01/OneLagrangian/Between.lean).
+  [`RH.OneLagrangian.light_between`](Vendor/Whole/Jan01/OneLagrangian/Between.lean), and from its premises to the number in one statement, [`RH.OneLagrangian.alpha_chain`](Vendor/Whole/Jan01/OneLagrangian/Derivation.lean).
 
 ## All of it as one theorem
 

@@ -24,8 +24,8 @@ photon, and it lies in `(137.035999083999997850019, 137.035999083999997850020)`.
 
 **What Lean cannot settle, and what it is.** The theorem has no hypothesis and no outside number. Two things are readings:
 which invariant sits at which corner functional (the chapter's table, §6.4.2), and that the number is the measured `α⁻¹`.
-The second is now a prediction, not a fit: measurement fixes the first three base-240 digits; digits 4–8 lie below
-`10⁻⁹` and are the network's (the Cs/Rb recoil values disagree at the 9th significant digit).
+The digits were first computed from the value of 2018 and the table came after, so the agreement with that value is no test. Measurement sees the first three base-240 digits; digits 4–8 lie below
+`10⁻⁹` (the Cs/Rb recoil values disagree at the 9th significant digit).
 -/
 
 set_option autoImplicit false

@@ -23097,6 +23097,20 @@ Tom: "Build it" (the general `(log u)ᵏ` machinery, `dag/plans/2027-01-01_bubbl
 
 **Not this.** The other graphs of `C₃, …, C₇`: this is the one family of them that is a single integral of the tree's loop.
 
+## 965. The derivation of `1/α = 137.0359991494…` as one theorem, from its premises to the number, 2027-01-01
+
+Tom: "we need to look up the derivation of alpha and tighten it up everywhere". `Vendor/Whole/Jan01/OneLagrangian/Derivation.lean`, `RH.OneLagrangian`, standard axioms, no `sorry`, built.
+
+**What was there, not joined.** `light_137` (the patterns light can carry), `RH.CuspDressing.light_law` (light's law is the equation), `chance_240` and `delta_from_roots` (`δ` from the chance of one root), `cusp_coupling` (the number). `light_between` starts from `δ` as a formula, and no theorem used `light_law`.
+
+**Proved.**
+- **`alpha_chain`**: for every chance on the roots of `E₈` that treats them alike and loses nothing, with `δ` the weight of one hop of matter at that price beside one step of its full sea (`hopBesideSea`), and light that goes out by the patterns it can carry (`1/β` each) and by matter's hop (`δ/β`), or walks on the network at 167 and comes back (`goesOut`): there is one `b`, `137.035999149400900 < b < 137.035999149400901`, such that for `β > 3` nothing is lost exactly if `β = b`.
+- `chain_starts`: the hypotheses can be met.
+
+**The premises**, which are the two definitions and are not proved: a site has the network inside, where a step costs light what a way out does; matter goes by the roots of `E₈`, its sea being that of the operator on `D₄`'s ways; its hop comes with one step of the whole sea, on one walk, the factor `−1/t` left out; `δ` stands beside the 137 as one more way out. And that the number is nature's.
+
+**Triviality.** Four named theorems end to end. It adds no evidence for the value: the form of `δ` was found by a search with the needed size known (`CuspDressing.lean`).
+
 ## 967. Prime pairs on the shtuka of `ℤ`: a pair at gap `h` is a Frey shtuka with exactly two simple legs off `h`; the twin parity counts the legs mod 2, 2027-01-01
 
 Tom, 2027-01-01: "connec to the stuka of z". `Vendor/Whole/Jan01/AlmostEveryGap/FreyLegs.lean`, `RH.AlmostEveryGap.FreyLegs`, standard axioms, built, in `Vendor.lean`.
