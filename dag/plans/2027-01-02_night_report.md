@@ -1,6 +1,6 @@
 # The night of 2 January 2027, in plain words
 
-79 pieces, each its own local commit, joins 1024 to 1103 (1025 is another session's). Every one is built, with the standard axioms and no `sorry`. **Nothing is pushed.** One file is written and not built (below).
+80 pieces, each its own local commit, joins 1024 to 1104 (1025 is another session's). Every one is built, with the standard axioms and no `sorry`. **Nothing is pushed.** No file of the night is left unbuilt.
 
 ## The picture that came out
 
@@ -11,7 +11,7 @@
 5. **The balance.** The zeros of `ζ` as bodies: a loop of their force counts them (1024). The energy between whole-number bodies is paid at the primes (1028). Every Hecke cover keeps a universe's momentum (1035). Chance goes along the ways of the network under the law of charge (1037, 1088). A star stands because its stress is kept (1058).
 6. **Warm and shared.** Two cells can share one pure state while each by itself is warm, exactly when the gas can be warm: for the numbers and the ideals above their last temperature, for the quantum lattice of gravity always, for the heights of `ζ`'s zeros never (1085). Born's rule is forced once the chances of exclusive outcomes add (1076, Busch's theorem).
 7. **Colour and the hole.** The octonions' `su(3)` acts on the hole with three equal spins, and the symmetries close by the octonions' own product (1047, 1094). Quarks have a colourless state exactly when three divides their number, and in `SU(N)` when `N` does (1102); this is not confinement.
-8. **The mirrors of the zeros.** The sign of the equation, the mass at the centre and the kind of the mirror are one parity (1039, 1063, 1092), and a zero and its image are a spinor (1064).
+8. **The mirrors of the zeros.** The sign of the equation, the mass at the centre and the kind of the mirror are one parity (1039, 1063, 1092), and a zero and its image are a spinor (1064). For every elliptic curve over ℚ, what the flow of its zeros leaves at rest has the dimension of its rank, and the mirror of square `−1` is there exactly when the rank is even (1104).
 
 On `α`: nothing is changed, in the value or the wording. The small term beside 137 was written once more, as Bose's law on the prime walks, the same exact term in another order (1082).
 
@@ -49,8 +49,9 @@ On `α`: nothing is changed, in the value or the wording. The small term beside 
 
 ## Stuck, and for Tom to decide
 
-- **One file written and NOT built:** `NightQuantum/RankMirror.lean`, for an elliptic curve over ℚ a mirror of square `−1` exactly when the rank is even. The memory cap stopped it at 9,014 MB of 9,000 in the night, and at 12,044 MB of 12,000 in the one further try that Tom approved. No Lean error was seen before either stop. It is on disk, marked so, and imported nowhere. It rests on OpenAI's `weakBSD`, whose imports are most of the weight.
-- `NightMatter/ElectronWave.lean`, stopped at 9,059 MB in the night, was built in the same way at 11,096 MB and is committed (1103).
+- **Settled since:** two files that the memory cap had stopped in the night.
+  - `NightQuantum/RankMirror.lean` (1104), stopped at 9,014 MB and again at 12,044, builds in 3,026 MB. It had loaded 24 GB that it did not use: unrelated files behind the tree's wrapper of OpenAI's theorem, and the private half of OpenAI's compiled files. As a Lean `module` on the theorems themselves it loads neither.
+  - `NightMatter/ElectronWave.lean` (1103) was built with the cap at 12,000, by Tom's yes, at 11,096 MB. Under the usual cap of 9,000 it would be stopped again.
 - **Primes that split completely, counted with the error of a square root:** the finite half is done (1098); the count is a short step behind 21,304 files.
 - The least strength of a knot as an integral over the crystal's waves: not tried. Its value, about 8.92, is in no theorem.
 - Measurement and the Ricci flow as one: not tried, for the size of its imports.
@@ -67,7 +68,7 @@ Comments out of date, left alone because a change rebuilds what stands on them: 
 
 ## What was checked, and what was not
 
-Each file's axioms, from its own build, and each statement read against Tom's idea. No name is declared twice among the 1,377 in the four Night folders. Every file but `RankMirror` is imported in `Vendor.lean`. **Not done:** one build that imports all of them together, and the whole `Vendor`.
+Each file's axioms, from its own build, and each statement read against Tom's idea. No name is declared twice among the 1,377 in the four Night folders. Every file is imported in `Vendor.lean`. **Not done:** one build that imports all of them together, and the whole `Vendor`.
 
 Two things went wrong in the running of it. MATTER stood idle from 04:30 to 05:06, because the main session had not sent it on. And the mains came back only at 03:42, so the start waited for it.
 
@@ -156,3 +157,4 @@ Usage of the week: 82% at the start (03:45), 85% at the end (05:17). Every list 
 | 1101 | `NightSpace/EvenCrystal` | `067c9c607` | in every even crystal of three or more dimensions a defect holds a wave only above a least strength that is not zero; averaging changes 1/∣x∣ by kappa (3 - m) |
 | 1102 | `NightMatter/Triality` | `fd6f0c5aa` | a quarks and b antiquarks of SU(N) have a colourless state exactly when N divides a - b, for every N; for SU(3) exactly when their electric charge is whole |
 | 1103 | `NightMatter/ElectronWave` | `a7298a0eb3` | the electron's own wave at 197 solves Dirac's operator at rest with a step that is half a root of Frobenius at 2 on its curve; on every network a wave at rest moves so |
+| 1104 | `NightQuantum/RankMirror` | `fa668e5b1` | the zeros of an elliptic curve over Q have a mirror of square -1 exactly when its rank is even; what their flow leaves at rest has the dimension of the rank |
