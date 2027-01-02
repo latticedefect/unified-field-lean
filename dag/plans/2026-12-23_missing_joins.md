@@ -24820,3 +24820,13 @@ The overnight run; nugget 20. `Vendor/Whole/Jan02/NightSpace/{DefectLevel, Cryst
 **What it teaches.** The least strength of a defect and the sum of the walks that come home are one number: in three dimensions a walk need not come home, and so a weak knot holds nothing.
 
 **Not here:** `V_c` as the integral over the waves of the crystal, and its value, which stays numerical. The tree's law is cited and not joined in Lean.
+
+## 1082. The walkers' steps, summed over the prime walks, 2027-01-02
+
+The overnight run, second round; chapters 6 and 10. `Vendor/Whole/Jan02/NightLight/PrimeSteps.lean`, `RH.NightLight.PrimeSteps`, standard axioms, built.
+
+**What was there.** The mean number of steps `RH.DressedLight.steps β = ∑ λ/(β − λ)`, chapter 10's action at rest exactly where `z = 137 + steps z` (`RH.ThesisCh10.Action.saddle_iff`), the full equation's expansion in all closed walks (`RH.AlphaDigits.alphaFull_expand`), and the prime walks (join 1054).
+
+**Proved.** With `π_d` the number of prime walks of length `d` and `β > 3`: **`steps_over_primes`**: `steps β = ∑_d d π_d/(β^d − 1)`; **`gas_over_primes`**: the walkers' sum is `∏_d (1 − β^(−d))^(−π_d)`; **`action_over_primes`**, **`full_over_primes`**: the two equations written so; `one_root`: one root above 3. `walks_over_primes` is the identity for every network of whole numbers.
+
+**What it teaches.** Each prime walk of length `d` holds quanta of the energy `d log β`, and how often a walk is repeated is Bose's law. **What it is not:** anything new on the value; it is the same exact term in another order.

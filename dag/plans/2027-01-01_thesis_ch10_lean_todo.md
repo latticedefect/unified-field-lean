@@ -35,7 +35,7 @@ Of 161 items: **95 done** (62 built in `Vendor/Whole/Dec31/ThesisCh10/`, the res
 ## §10.1.1b One Grassmann multiplet, a Gamma tree
 10. [done] [L] The saddle is a **maximum**: `Γ'` is strictly decreasing on `(3, ∞)` (Ac `gammaD_strictAnti`; `Γ'' = −Σ(z − λ)⁻² − 122/z² < 0`). Stronger than the chapter's one number (`Γ''(z*) = −0.0073`): Γ' is strictly decreasing on `(3, ∞)`, so **the saddle is unique there** (Ac `saddle_unique`, and with ch. 6's fixed point `saddle_exists_unique`: exactly one critical point on `(3, ∞)`, in `[137.0315, 137.0322]`), the exact content of §10.1.2's "unique fixed point".
 11. [done] [L] `−Γ_eff(z) = z − 137 log z − log det(I − B/z)` exactly. Ac `neg_gammaEff`.
-12. [out] `A_eff = tree − log det K`, `K = I − uB`, coefficient 1 = one complex Grassmann multiplet; a real boson gives `+½ log det K`. Reading (Berezin integral is Mathlib-free algebra; not built).
+12. **[the two sums done 2027-01-02: fermions `det(1 − zB)`, `RH.NightLight.FullPlaces.full_places`, join 1066; bosons one over its root, `RH.NightLight.BosonWalks.boson_times_fermion`, join 1074; the Grassmann integral itself is not defined]** `A_eff = tree − log det K`, `K = I − uB`, coefficient 1 = one complex Grassmann multiplet; a real boson gives `+½ log det K`. Reading (Berezin integral is Mathlib-free algebra; not built).
 13. [done] [L] `e^{Γ}` = `z^122 e^{−z} det(zI − B)`. Ac `exp_gammaEff`.
 14. [done] [L] `∫₀^∞ z^122 e^{−z} det(zI − B) dz = Γ(123) · 49 236 337 454 724 545 874 032 077 556 403`. Ac `gamma_integral` (the charpoly's coefficients `27, 324, −1113, …, −4, 1`, each `∫ z^{122+k}e^{−z} = (122+k)!`).
 15. [out] Gaussian saddle approximation 4.8592 × 10²³⁴, ratio 0.99939. Numerics.
