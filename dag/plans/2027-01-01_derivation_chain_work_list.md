@@ -20,11 +20,11 @@ Grouped by what they join. Each item names the tree's Lean it builds on.
 **A. Measurement, entanglement, the Born rule (continuing `RH.Snap`, the chain's §3, §4.2.6–4.2.8, T.9c.7, App. Q–R).**
 1. **[done 2027-01-01: `RH.SchrodingerJoin.phase_mean`, `time_reads`, `time_is_snap`, join 835]** Dephasing gives the Born weights: `ω ≠ 0 → ‖(1/T)∫₀ᵀ e^{iωt}‖ → 0`, so the long-time average of `e^{−iHt}ρe^{iHt}` is ρ's diagonal in H's basis. On
    `snap_diag`, `snapCoeff_norm_lt`, `snap_blurs`.
-2. The snapped state is the mixture `Σ ρᵢᵢ |i⟩⟨i|`, and the Bell pair: `Φ⁺` is not a product; the four Bell states are an orthonormal basis of `ℂ²⊗ℂ²`;
+2. **[the Bell pair: done 2027-01-02, `RH.NightQuantum.NoSignalling.bell_not_product`, `golden_far_reading`, join 1061; the mixture is `RH.Snap.snap_of_int`]** The snapped state is the mixture `Σ ρᵢᵢ |i⟩⟨i|`, and the Bell pair: `Φ⁺` is not a product; the four Bell states are an orthonormal basis of `ℂ²⊗ℂ²`;
    its reduced state is `½·1`, entropy `log 2`. On `RH.MeasurementFrobenius.GoldenBell`, `RH.ThesisCh11.Bell`.
-3. General no-signalling: `Tr_B((1 ⊗ Φ)ρ) = Tr_B ρ` for every channel Φ on B; with `local_chsh` and `chsh_golden` it refutes App. Q–R's signalling
+3. **[done 2027-01-02: `RH.NightQuantum.NoSignalling.near_channel`, join 1061]** General no-signalling: `Tr_B((1 ⊗ Φ)ρ) = Tr_B ρ` for every channel Φ on B; with `local_chsh` and `chsh_golden` it refutes App. Q–R's signalling
    and shared-register claims by theorem. Then CKW monogamy.
-4. Tsirelson is Ramanujan at `q = 2`: every photon-free eigenvalue of the 2-isogeny network at every odd prime level is a CHSH value `2√2 cos θ` of the
+4. **[looked at 2027-01-02: nothing joins them beyond the bound, `RH.ThesisCh11.Bounds.ramanujan_eq_tsirelson_iff`; every number in the band is a value of some turned frame]** Tsirelson is Ramanujan at `q = 2`: every photon-free eigenvalue of the 2-isogeny network at every odd prime level is a CHSH value `2√2 cos θ` of the
    golden Bell pair; the photon `3 > 2√2` is not (`ihara_rh_every_level`, `chsh_golden`, Mathlib `tsirelson_inequality`).
 5. No finite-dimensional `XP − PX = c·1` with `c ≠ 0` (trace); on `ℓ²(ℤ)` the lattice commutator is `iħ cos(ap/ħ)`. Corrects T.9c.7 and §0.
 6. The spinor's sign: `ker(SU(2) → SO(3)) = {±1}`, joined to `RH.ThesisCh4.SmallClosures.full_twist_to_SL2` (§3.0.7).

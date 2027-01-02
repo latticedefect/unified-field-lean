@@ -24632,3 +24632,13 @@ The overnight run; join 1033 at every level. `Vendor/Whole/Jan02/NightQuantum/Ev
 **What it teaches.** Light is one wave at every prime and has no dark twin, so the mirror done twice is nothing.
 
 **Corrects** item 76 of chapter 11's list, "KO-dimension 6 signs `(+, +, −)`, `W = J`": for the step itself there is no grading of any kind, at 167 or at any level, so the third sign does not exist. What holds of `W` is `W² = 1` and `WB = BW`.
+
+## 1061. What is done far away is not seen near, 2027-01-02
+
+The overnight run; items A 2 (in part) and A 3 of the derivation chain's list. `Vendor/Whole/Jan02/NightQuantum/NoSignalling.lean`, `RH.NightQuantum.NoSignalling`, standard axioms, built.
+
+**What was there.** One identity of chances (`RH.ThesisCh11.Bell.no_signalling`) and the golden pair with its value `2√2` (`chsh_golden`). No partial trace was in the tree or in Mathlib.
+
+**Proved**, for any finite systems. `near ρ`, the state seen near; `near_sees`: it gives every reading near. **`near_channel`**: nothing that is done to the far side alone, by any channel, changes it. **`golden_far_reading`**: reading the far golden qubit by `Z` or `X` leaves the near one at `½·1`. **`reading_changes_pair`**: it does change the pair: a chance goes from `0` to `⅕`. **`bell_not_product`**: the pair is no product of two states.
+
+**What it teaches.** What the pair has beyond its halves shows only when the two records are brought together. **Corrects** the chain's Appendix R (an exchange of signals through a shared state); its run is a simulation in which both sides follow one reference, which is not modelled here.
