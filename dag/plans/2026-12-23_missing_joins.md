@@ -23014,3 +23014,19 @@ Tom, 2027-01-01: "I want to solve the math".
 **Triviality.** Landau: `L(x) = O(x^(½+ε))` on RH, through `λ = Σ_{d²∣n} μ(n/d²)`. New in the tree: the proof, from `mertensSqrt`, with no hypothesis left.
 
 **Not here.** The sign of `L(N)` (Pólya's question, false). The same sign at `n` and `n + 2` together.
+
+## 962. The shtuka's cusp modes are weight-two cusp forms: the density functional is on the forms, with JLEveryLevel, 2027-01-01
+
+Tom: "stitch the next one". `Vendor/Whole/Jan01/DensityShtuka/Forms.lean`, `RH.DensityShtuka`, standard axioms, no `sorry`, built.
+
+**What was there.** The density functional on the shtuka's network (joins 934, 954), the network being the supersingular Hecke matrix transposed with Ramanujan's bound (`RH.FltInputs.ramanujan_every_level`). `Dec31/JLEveryLevel`, which no later folder imported: `RH.JLEveryLevel.jl_every_level_real` (every real eigenvalue of the supersingular Hecke matrix on a vector of sum zero is one of `T_ℓ` on `S₂(Γ₀(p))`).
+
+**Proved.**
+- **`mode_eigen_sum_zero`**: a cusp mode's eigenvalue has an eigenvector of the Hecke matrix itself, not its transpose, and of sum zero, because it is not the photon's `ℓ + 1` (the columns sum to `ℓ + 1`).
+- **`modes_are_cusp_forms`**, `modes_are_cusp_forms_every_level`: so at every prime level `p` and every `ℓ ≠ p`, every cusp mode's eigenvalue `λ_k = 2√ℓ cos θ_k` is an eigenvalue of `T_ℓ` on the weight-two cusp forms of level `p`, and the mode's density is the density of a cusp form's eigenvalue at `ℓ`.
+
+**What it teaches.** The density functional on the shtuka is one on the weight-two forms of level `p`.
+
+**Triviality.** `jl_every_level_real` at the modes; new is the passage from the transpose and the sum zero.
+
+**Not here.** The converse and the multiplicities, which `JLEveryLevel` does not have.
