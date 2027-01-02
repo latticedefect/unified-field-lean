@@ -99,7 +99,7 @@ receipts 191–194 (158, 159, 167), the stencil remainder (170), the windowed op
 55. [done] The Frobenius-odd space of `B₂(167)` is exactly the golden plane; the 13 others are even. join `RH.Connect.BrandtGolden.frob_minus_space_vendored`, `RH.ThesisCh7.H167.frob_odd`. **Built:** TM `cross_table`.
 56. [join] The eigenvalue table (3; twelve orbit-b; `1/φ`, `−φ`). join `RH.ThesisCh4.CharPoly.charpoly_roots`, `RH.ThesisCh4.OrbitThreshold.orbitB_roots`; values [spec/numeric].
 57. [P] "Chirality is time-antisymmetry". Identification on item 55.
-58. [done] Antiunitary `Θ U_s Θ⁻¹ = U_{−s}` for `U_s = e^{−isA}`, `A` real symmetric, `Θ` complex conjugation. FE `conj_reverses_time` (matrix exponential: `conj(e^{−isA}) = e^{isA}`). **Built:** FE `conj_reverses_time`.
+58. [done; the whole flow on the network: `RH.NightQuantum.NetworkKO.dirac_flow_reversed`, join 1033] Antiunitary `Θ U_s Θ⁻¹ = U_{−s}` for `U_s = e^{−isA}`, `A` real symmetric, `Θ` complex conjugation. FE `conj_reverses_time` (matrix exponential: `conj(e^{−isA}) = e^{isA}`). **Built:** FE `conj_reverses_time`.
 59. [done] `J_g = [[0,−1],[1,0]]`, `J_g² = −I`. KG `jg_sq`. **Built:** KG `jg_sq`.
 60. [L] Time reversal sends `ω_g ↦ −ω_g` (`φ(s) ↦ φ(−s)`). KG `omega_reverse` (derivative of `s ↦ f(−s)`).
 61. [done] Locking `(I − P_g)Ω = 0` ⇔ `Ω ∥ n̂_g`. FE `lock_iff` (projector on a unit vector). **Built:** FE `lock_iff`.

@@ -17785,3 +17785,5 @@ import Vendor.Whole.Jan02.NightMatter.Jarlskog
 import Vendor.Whole.Jan02.NightMatter.TwoThirds
 import Vendor.Whole.Jan02.NightMatter.MatterTones
 import Vendor.Whole.Jan02.NightMatter.OneQuadratic
+import Vendor.Whole.Jan02.NightQuantum.Kramers
+import Vendor.Whole.Jan02.NightQuantum.NetworkKO

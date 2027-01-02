@@ -118,7 +118,7 @@ identifications, citations and speculative readings as marked; 6 corrections (be
 | 73 | `det(I − uB + 2u²I) = u^H charpoly(B)((1 + 2u²)/u)` | Satake pairs | tree `RH.ThesisCh10.Ihara.bass_change` |
 | 74 | `−log det` at the muon root: fermionic sign | sign | number |
 | 75 | `W² = I`, projects on `±1`; `[W, T₂] = 0` | collapse | tree `RH.Connect.BrandtGolden.frob167_comm_vendored` |
-| 76 | KO-dimension 6 signs `(+, +, −)` | `W = J` | cited (Connes); ident |
+| 76 | KO-dimension 6 signs `(+, +, −)` | `W = J` | **corrected, join 1033**: with chapter 5's grading the network at 167 has KO-dimension 0 and no other (`RH.NightQuantum.NetworkKO.only_ko_zero`) |
 | 77 | "Sage's Fricke gives orbit-a `+1`" | convention catch | **corr**: the Fricke permutation `(4 6)(7 8)` is `−1` on orbit-a (`RH.ThesisCh4.fricke_minus`); orbit-a is the `N₋ = 2` sector, as §11.5.2b and §11.6.9 themselves say |
 | 78 | Hecke algebra `ℚ(√5) × K₁₂` | two factors | tree `RH.ThesisCh4.golden_split`, `RH.ThesisCh5.Wires2.hecke_algebra` |
 | 79 | `W = −1` eigenforms have zero component at `𝔽₁₆₇`-cells | observer dependence | tree `RH.ThesisCh4.golden_off_cm`, `frob_fixed_eleven` (the golden vectors vanish on all 11 fixed cells) |

@@ -24362,3 +24362,15 @@ The overnight run, on Tom's pattern "frobenius summing and multiplying". `Vendor
 **The line with content.** **`frobenius_is_horizon`**: for whole `a` and `q ≥ 0` a complex number `z` is a root of AxiomMath's Frobenius quadratic (`RH.WeilHodge.frobRoots a q`) exactly when `z/2` is a horizon, real or complex, of Kerr's hole with mass `a/4` and spin `√q/2`. **`curve_horizons`**: for an elliptic curve over a finite field both have the size of the spin. One direction for `a² ≤ 4q` was there (`RH.FabricEntropy.complex_horizon`, `RH.HeckeHoles.tempered_horizon`).
 
 **The definitions, compared:** `del_eq`, `kerrHorizon_eq`, `ergo_eq`, `flip_eq` (the hole of the codes is the hole of the step at 2), `kerrDelta_heckeQ`, `ergo_heckeQ`, `heckeQ_eval`, `frobRoots_two` (AxiomMath's roots are constantterm/gln's), `seq_lucas`. All substitution: here so that a theorem about one of them can be used for the others by name.
+
+## 1033. The network's Dirac operator has KO-dimension 0 and can have no other, because light is one wave, 2027-01-02
+
+The overnight run, on the inversion: why doing it twice gives a sign in one place and nothing in another. `Vendor/Whole/Jan02/NightQuantum/{Kramers, NetworkKO}.lean`, `RH.NightQuantum`, standard axioms, built.
+
+**What was there.** Chapter 5's Dirac operator on the curves and the oriented edges, with its grading and Tom's real structure `J_B` of square `+1` (`RH.ThesisCh5.Triple.real_structure_sq`, `brandt_triple`), and that only the constants have `d f = 0` (`DiracKernel.connected`). On the other side a mirror of square `−1` on the zeros of `ζ` (`RH.MeetIntegers.Quaternion.quat_quat`). Kramers' theorem was nowhere in the tree.
+
+**Proved.** **`kramers_iff`** (classical): an antilinear mirror with square `−1` exists exactly when the dimension is even; a state that it keeps to itself forbids it (`one_state_has_none`). **`only_zero`**: on any finite network with curves and edges not equal in number and light alone, a mirror with Connes' signs has `ε = 1` and `ε″ = 1`. **`only_ko_zero`**, **`ko_zero_167`**: at 167 KO-dimension 0 is the only one, and `J_B` has it. **`dirac_flow_reversed`**: `J_B e^(−is𝒟) J_B⁻¹ = e^(is𝒟)`, chapter 12's §12.1.3b for the whole flow.
+
+**What it teaches.** A mirror that changes the sign when done twice needs a second state for every state it keeps, and there is no second light. The two mirrors of the tree are of different kinds: `J_B` keeps the operator and turns its flow round (time reversal), the one on the zeros keeps the flow and turns its generator round (charge conjugation).
+
+**Corrects** item 76 of chapter 11's list ("KO-dimension 6") for the network with chapter 5's grading. **Not touched:** chapter 5's product with Connes' finite space `F`, where the 6 comes from `F`. At 167 alone part of it is that 53 is odd; `only_zero` does not use that.
