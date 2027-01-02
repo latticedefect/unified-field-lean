@@ -55,3 +55,8 @@ section "new and provable"). Each was searched in the tree by its mathematics an
   the Bardeen–Press–Teukolsky `E`, `L` for the converse.
 - 13, the travelling photon: `fderiv` of `e^{−ν|k|²t} cos⟪k, x⟫ ε` with the tree's `pd`, `lap`, `divergence` (`Dec25/ColeyProblems`).
 - 15, the jitterbug's volume: a triangulation of the hull of `P t` (20 triangles), or the volume as a sum of signed tetrahedra.
+
+## Wired (join 1018, `Wired.lean`)
+
+The clock and the ergoregion at every prime level through `RH.HoleNetwork.holes_every_level` (the hypothesis `λ ≤ 2√q` is now the
+tree's Ramanujan bound); the Fano result into PlaneSeven: the seven colours' corner triples have no straight drawing in the real plane.

@@ -3,6 +3,7 @@ import Vendor.Whole.Jan02.FreshNuggets.A2Mirrors
 import Vendor.Whole.Jan02.FreshNuggets.SpinOff
 import Vendor.Whole.Jan02.FreshNuggets.Clock
 import Vendor.Whole.Jan02.FreshNuggets.FanoTwo
+import Vendor.Whole.Jan02.FreshNuggets.Wired
 
 /-! Axioms of every theorem of `FreshNuggets`. -/
 
@@ -35,3 +36,9 @@ import Vendor.Whole.Jan02.FreshNuggets.FanoTwo
 #print axioms RH.FreshNuggets.labZ_realise
 #print axioms RH.FreshNuggets.labels_realise
 #print axioms RH.FreshNuggets.fano_iff_two
+#print axioms RH.FreshNuggets.sq_le_four_mul
+#print axioms RH.FreshNuggets.clocks_every_level
+#print axioms RH.FreshNuggets.ergo_every_level
+#print axioms RH.FreshNuggets.corner_iff_line
+#print axioms RH.FreshNuggets.corners_not_straight
+#print axioms RH.FreshNuggets.corners_straight_mod_two

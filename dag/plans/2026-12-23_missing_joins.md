@@ -24084,3 +24084,26 @@ Tom, 2 January: "Start it" (item 2 of `dag/plans/2027-01-02_balance_open_items_t
 **Triviality.** The translation is bookkeeping on exponents and the error budget; the content is OpenAI's `NoCrossing` and Alpöge's chain. New is that the engine is one theorem, proved once.
 
 **Not here.** That `toFlat H` is itself one of Alpöge's monotone points (`w078039`): the model built from OpenAI's price, not only from the common bound.
+
+## 1018. The nuggets wired in: the network's clocks fall back at Ramanujan's gap and the matter sits in the ergoregion at every prime level; the seven colours of the plane have no straight drawing, 2027-01-02
+
+Tom: "do they do anything or just sitting there", "Wire them in". `Vendor/Whole/Jan02/FreshNuggets/Wired.lean`, on join 1012; built
+through the queue; the folder has 35 theorems, standard axioms.
+
+**Used by name.** `RH.HoleNetwork.holes_every_level` (join 910, on `RH.FltInputs.ramanujan_every_level`), `YangMills.HalfStepFamily.ward`;
+`RH.ErgoTemp.ergo_outside_iff_ramanujan`; `RH.PlaneSeven.corners_are_fano`, `relabel`, `squares`; join 1012's `clock_sync`,
+`clock_decay`, `fano_iff_two`, `labels_realise`.
+
+- **`clocks_every_level`**: at every prime `p` and every prime `ℓ ≠ p`, on the `ℓ`-isogeny network of the supersingular places
+  (counts `ssHeckeMatrixC`), the Kuramoto–Sakaguchi clocks beat as one at `−(ℓ + 1)K sin α`, and every wave other than the photon's
+  falls back at `K cos α (ℓ + 1 − λ) ≥ K cos α (√ℓ − 1)²`, with no hypothesis: the hypothesis `λ ≤ 2√q` of `clock_decay` is now the
+  tree's Ramanujan bound. Every return of the clocks is at least as fast as the gap `(√ℓ − 1)²` of `RH.ThesisCh9.tower_gap`.
+- **`ergo_every_level`**: every such wave puts the ergosurface of the hole of `ℓ` at `λ/(2√ℓ)` at or outside its outer horizon: the
+  matter sits in the ergoregion at every level (join 1012 had 167 and `ℓ = 2`).
+- **`corners_not_straight`**, **`corners_straight_mod_two`**, **`corner_iff_line`**: the corner triples `{c + 1, c + 2, c + 4}` of the
+  Hadwiger–Nelson colouring, which `corners_are_fano` relabels as the tree's Fano lines, are not the collinear triples of any seven
+  points of the real projective plane; over a field with `2 = 0` they are. The colouring's corners form the Fano plane, and that
+  plane cannot be drawn with straight lines in the plane being coloured.
+
+**What it teaches.** The clocks, the holes and the lattice read Ramanujan's bound at every level: the clocks' rate is bounded below by
+the same `(√ℓ − 1)²` that bounds the lattice's gap, and the ergoregion is `λ² ≤ 4ℓ` itself.
